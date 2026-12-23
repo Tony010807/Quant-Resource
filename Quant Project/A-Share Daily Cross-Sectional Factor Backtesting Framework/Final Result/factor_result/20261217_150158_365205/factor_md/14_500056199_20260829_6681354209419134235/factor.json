@@ -1,0 +1,263 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 4,
+    "started": 1797501166.78874,
+    "tokens": "输入 78,706  输出 55,070  合计 133,776"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "浔兴股份财务费用与汇兑损益",
+      "mechanism": "财务费用率增加主要系实现汇兑损失720.29万元（同期汇兑收益251.98万元），汇率波动通过汇兑损益影响财务费用和净利率。",
+      "causal_chain": "汇兑由收益转为损失 → 财务费用率上升（26H1同比+0.66pct，Q2同比+0.47pct）→ 净利率承压 → 负向投资含义；汇率反向变动则相反。",
+      "observable_variables": [
+        "汇兑损益",
+        "汇兑损失金额",
+        "财务费用率",
+        "净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确“汇兑损失/收益→财务费用率→净利率”的传导，汇率是每日可观测的外部变量；可按个股外币收入、外币货币性项目或汇兑敞口构造每日汇率变动冲击，形成同日截面差异。需注意方向取决于净外币资产/负债和套保，敞口数据低频且可能滞后。三项均成立。",
+      "generalization": {
+        "core_mechanism": "汇率变动→公司汇兑损益变化→财务费用率变化→净利率和利润承压或改善→正向/负向投资含义。",
+        "generalized_logic": "可推广到所有具有外币收入、外币成本或外币货币性项目的公司：按个股汇率敞口乘以每日汇率变动，估计汇兑损益对利润的边际影响，构造汇率暴露因子。案例中的720.29万元损失仅为证据，不限定浔兴股份。",
+        "removed_constraints": [
+          "解除浔兴股份、拉链行业和2026H1时间限制；不要求公司实际披露汇兑损失金额，可用敞口代理。"
+        ],
+        "retained_constraints": [
+          "必须保留“汇率变动通过汇兑损益影响财务费用和净利率”这一必要条件；需有可识别外币敞口或汇兑敏感性的数据。"
+        ],
+        "proxies": [
+          "海外收入占比、外币货币性资产/负债净额、外币借款占比、汇兑损益历史敏感度；捕捉汇率对利润的翻译和交易影响。局限：套保、自然对冲、敞口数据滞后、币种结构不明会导致代理误差；方向需按净外币资产/负债确定。"
+        ],
+        "daily_driver": "每日汇率变动（如USD/CNY、EUR/CNY等）与个股外币敞口交互，产生每日新增的预期汇兑损益冲击。",
+        "cross_section": "各股海外收入占比、外币资产/负债净额、外币借款和套保比例不同；同一日汇率变动对不同股票形成不同的汇兑损益冲击。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "大客户及重点客户业务稳健增长，为公司整体业绩提供坚实支撑；拉链业务收入增长是公司业绩的主要支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有‘大客户及重点客户订单/收入增长→拉链业务收入增长→支撑整体业绩’的基本面增长传导，属于投资逻辑。但大客户订单和分部收入均为半年/季度披露，无真实日频来源；若在非公告日沿用最新分部收入增速，只是旧值重复，不能构成每日新增观测。截面层面可按有分部或前五大客户披露的公司计算同口径增长，形成个股差异，故截面规则可复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "在欧美及东南亚市场扩建本地化营销团队，贴近一线洞察区域需求，针对国际品牌客户建立贴身服务机制，强化响应速度与服务质量，成功开发二十余家国际品牌客户并实现销售落地，增强全球化经营能力并驱动拉链业务增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有海外本地化营销团队建设→国际品牌客户开发→销售落地→拉链业务收入增长的传导，属于投资逻辑。但团队建设、客户开发数量和国际品牌客户销售落地均为公司定性披露，无标准化日频或高频来源；若改用海外收入增速，则只是收入结果，不能保留‘客户开发’这一必要条件。截面需要公司专属的客户开发事实，无法形成通用同口径规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0003",
+      "mechanism": "跨境电商业务仍处于调整阶段，收入同比明显下降，拖累整体收入；但销售平台交易佣金及广告展览费下降带来销售费用率下降，部分对冲收入压力并改善盈利能力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文只是解释跨境电商收入下降及平台佣金/广告费下降带来的销售费用率变化，收入端负向与利润端正向相互抵消，未形成方向明确的投资判断；平台佣金和广告展览费也不是跨公司统一披露指标，难以构造同日可比截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "2026Q2收入及归母净利润同比增速较2026H1明显改善，毛利率、净利率、扣非归母净利率同比提升，期间费用控制良好，经营业绩表现良好。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有Q2收入、归母净利润和扣非净利润增速较H1改善，毛利率和净利率同比提升，构成“单季盈利加速/盈利能力改善→正向投资含义”的盈利动量逻辑。但这些都是季度财务数据，非公告日只能沿用旧值；用财报公告日事件虽可构造事件信号，但候选机制本身未给出每日更新的基本面驱动，日频条件不成立。截面可按季度盈利增速和利润率变化计算，具备个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "销售费用率同比下降，主要系跨境电商业务的销售平台交易佣金及广告展览费下降；销售费用率下降提升净利率和扣非归母净利率。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销售费用率下降源于跨境电商收入收缩带来的平台佣金和广告展览费减少，是收入下滑的伴生结果；原文未论证该费用下降能独立、持续地驱动正向收益，净投资含义不明确。且销售费用率和平台佣金均为定期披露，无日频来源。截面可按销售费用率变化计算，但该指标本身不能保留原文的特定驱动。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "管理费用率增加主要系修理费明显增加，形成费用端压力；若修理费持续上升，可能侵蚀利润。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅解释管理费用率上升的一次性原因（修理费明显增加），候选自身也以“若修理费持续上升”作条件表述，未形成明确的持续负向投资判断；修理费并非跨公司统一披露指标，难以构造同日可比截面。管理费用率为定期披露，无日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "拉链业务收入增长而跨境电商收入下降，分业务毛利率存在差异（拉链32.46%、跨境电商38.56%），收入结构变化会影响整体毛利率；26H1整体毛利率同比下降0.33pct。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "分业务收入结构变化对整体毛利率的影响是会计恒常关系；原文未给出结构变化驱动股价的明确投资判断，候选以“若高毛利业务恢复或结构改善则毛利率修复”条件表述，方向不明确。且分业务收入和毛利率均为定期披露，无日频来源。截面可按有分部披露的公司计算收入占比和毛利率，但该关系本身不构成独立投资逻辑。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "报告预计2026-2028年EPS分别为0.61/0.68/0.75元，参考可比公司估值给予2026年18XPE，对应合理价值10.95元/股；当前价格7.41元低于合理价值，报告给予“买入”评级。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有“盈利预测增长+可比公司PE→合理价值→当前价格低于合理价值→正向投资含义”的估值逻辑。但盈利预测和目标PE为低频/事件更新，日度仅价格变化；用静态目标价与日度价格构造空间本质是沿用旧值，不能形成与盈利预测机制直接相关的每日新增观测。截面可按分析师目标价/当前价格比较，但日频条件不成立。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "FXNetMonetaryPositionEarningsImpact",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 上一轮的关键缺口仍未解决：在给定 Wind 能力中，未找到可按个股、按公告时点取得的外币货币性资产和外币货币性负债明细，也未找到可与 A 股个股日频对齐的 USD/CNY 即期汇率及前一交易日汇率字段。AShareFinancialExpense 至多可提供报告期的汇兑损益或财务费用明细，AShareIncome 可提供营业收入，二者均为低频财务信息；若仅用“报告期汇兑损益/营业收入”，信号只会在财报发布时更新，其余交易日沿用旧值，不满足必须有真实日频观测参与计算或触发判断的要求。若改用日个股收益、资金流或市场行情作为日频驱动，则偏离原文“汇率变动→汇兑损益→财务费用率→净利率”的传导机制，属于无关变量或机制改造。由于无法同时满足日频、截面差异和原机制必要条件，且没有合理的替代物理实现，故拒绝该候选。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确“汇兑损失/收益→财务费用率→净利率”的传导，汇率是每日可观测的外部变量；可按个股外币收入、外币货币性项目或汇兑敞口构造每日汇率变动冲击，形成同日截面差异。需注意方向取决于净外币资产/负债和套保，敞口数据低频且可能滞后。三项均成立。",
+          "generalization": {
+            "core_mechanism": "汇率变动→公司汇兑损益变化→财务费用率变化→净利率和利润承压或改善→正向/负向投资含义。",
+            "generalized_logic": "可推广到所有具有外币收入、外币成本或外币货币性项目的公司：按个股汇率敞口乘以每日汇率变动，估计汇兑损益对利润的边际影响，构造汇率暴露因子。案例中的720.29万元损失仅为证据，不限定浔兴股份。",
+            "removed_constraints": [
+              "解除浔兴股份、拉链行业和2026H1时间限制；不要求公司实际披露汇兑损失金额，可用敞口代理。"
+            ],
+            "retained_constraints": [
+              "必须保留“汇率变动通过汇兑损益影响财务费用和净利率”这一必要条件；需有可识别外币敞口或汇兑敏感性的数据。"
+            ],
+            "proxies": [
+              "海外收入占比、外币货币性资产/负债净额、外币借款占比、汇兑损益历史敏感度；捕捉汇率对利润的翻译和交易影响。局限：套保、自然对冲、敞口数据滞后、币种结构不明会导致代理误差；方向需按净外币资产/负债确定。"
+            ],
+            "daily_driver": "每日汇率变动（如USD/CNY、EUR/CNY等）与个股外币敞口交互，产生每日新增的预期汇兑损益冲击。",
+            "cross_section": "各股海外收入占比、外币资产/负债净额、外币借款和套保比例不同；同一日汇率变动对不同股票形成不同的汇兑损益冲击。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FXNetMonetaryPositionEarningsImpact",
+            "entity": "A-share stocks with valid foreign-currency monetary assets and liabilities, TTM revenue, and daily USD/CNY spot and previous trading-day spot",
+            "family": "ForeignExchangeExposure",
+            "logic": "原文指出汇兑损失使财务费用率上升、净利率承压，汇兑收益则相反。将该机制推广到具有外币货币性项目的公司：净外币货币性资产为正时，人民币贬值（USD/CNY上升）产生汇兑收益，改善净利率；净外币货币性负债为负时，人民币贬值产生汇兑损失，压低净利率。每日汇率变动乘以个股净外币货币性头寸，再除以TTM营业收入，得到预期汇兑损益对净利率的边际影响。个股差异来自各股净外币货币性头寸和收入规模，同一汇率冲击下不同股票得到不同信号。",
+            "formula": "safe_divide((FOREIGN_CURRENCY_MONETARY_ASSETS - FOREIGN_CURRENCY_MONETARY_LIABILITIES) * (USDCNY_SPOT / USDCNY_SPOT_PREV - 1), REVENUE_TTM)",
+            "operators": {
+              "SAFE_DIVIDE": "按股票、按观察日计算；分母REVENUE_TTM严格大于0时返回分子/分母，否则返回缺失值；不分组、不排名、不填充。"
+            },
+            "inputs": {
+              "FOREIGN_CURRENCY_MONETARY_ASSETS": "每只股票最新已公告财务报表附注中的外币货币性资产，折算为人民币元，正数；按观察日实际可得版本对齐，未披露或不可得则缺失。",
+              "FOREIGN_CURRENCY_MONETARY_LIABILITIES": "每只股票最新已公告财务报表附注中的外币货币性负债，折算为人民币元，正数；按观察日实际可得版本对齐，未披露或不可得则缺失。",
+              "REVENUE_TTM": "每只股票最新已公告的最近四个报告期营业收入之和，人民币元；按观察日实际可得版本对齐，缺失或非正则不计算。",
+              "USDCNY_SPOT": "观察日USD/CNY即期汇率，人民币元/美元，日频；取当日收盘可得汇率，缺失则当日信号缺失。",
+              "USDCNY_SPOT_PREV": "观察日前一交易日的USD/CNY即期汇率，人民币元/美元，日频；用于计算日汇率变动，缺失则当日信号缺失。"
+            },
+            "daily_update_variables": [
+              "USDCNY_SPOT",
+              "USDCNY_SPOT_PREV"
+            ],
+            "daily_change_mechanism": "每个交易日USD/CNY即期汇率相对前一交易日的变化进入公式，与各股净外币货币性头寸相乘并按TTM营业收入缩放；因此同一汇率冲击下，净外币资产、净外币负债和收入规模不同的股票得到不同且逐日变化的信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；汇率取观察日及前一交易日；外币货币性项目和TTM营业收入取观察日之前最新已公告版本，不使用未来信息；2020-01-01之前数据不读取，窗口或披露不足时保留缺失。",
+            "comparison": "比较各股预期汇兑损益占TTM营业收入的比例；正值表示预期汇兑收益对净利率形成正向边际影响，负值表示预期汇兑损失形成负向边际影响；同一观察日进行截面排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅给出汇兑损失导致财务费用率上升和净利率承压的案例，未给出外币货币性项目明细；本因子以财务报表附注中的外币货币性资产减负债作为净敞口代理。",
+              "若公司未披露外币货币性资产或负债明细，则该股票当日信号缺失，不做插值或行业均值替代。",
+              "以USD/CNY作为共同汇率冲击代理，忽略其他币种结构、套期保值、自然对冲和汇率衍生品的影响。",
+              "以TTM营业收入作为规模分母，使不同收入规模公司的汇兑损益影响可比；营业收入为零或负值时信号缺失。",
+              "正号约定为预期汇兑收益改善净利率，负号约定为预期汇兑损失压低净利率；原文案例中的具体金额不作为常量或默认值。",
+              "财务数据按公告时点对齐，汇率按交易日可得时点对齐；不引入交易成本、税费或市场摩擦。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "1f84718d9030d7719e68474a1989bb0e5d1ad44130c66196a56832939a375576"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 FOREIGN_CURRENCY_MONETARY_ASSETS：wind_catalog 中未找到按个股披露外币货币性资产、折算人民币金额及可得公告时点的业务字段。",
+              "缺少 FOREIGN_CURRENCY_MONETARY_LIABILITIES：wind_catalog 中未找到按个股披露外币货币性负债、折算人民币金额及可得公告时点的业务字段。",
+              "缺少 USDCNY_SPOT 和 USDCNY_SPOT_PREV：wind_catalog 仅包含 A 股公司、行情及财务等表，未找到可关联个股且日频的 USD/CNY 即期汇率及前一交易日汇率字段。",
+              "因 FOREIGN_CURRENCY_MONETARY_ASSETS、FOREIGN_CURRENCY_MONETARY_LIABILITIES 和日频汇率字段缺失，无法按公式重建净外币货币性头寸×日汇率变动/TTM营业收入；不采用汇兑损益、海外收入占比等代理替代。REVENUE_TTM 可由 AShareIncome 等财务表重建，但因上述必要缺口整体不映射。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 FOREIGN_CURRENCY_MONETARY_ASSETS：wind_catalog 中未找到按个股披露外币货币性资产、折算人民币金额及可得公告时点的业务字段。；缺少 FOREIGN_CURRENCY_MONETARY_LIABILITIES：wind_catalog 中未找到按个股披露外币货币性负债、折算人民币金额及可得公告时点的业务字段。；缺少 USDCNY_SPOT 和 USDCNY_SPOT_PREV：wind_catalog 仅包含 A 股公司、行情及财务等表，未找到可关联个股且日频的 USD/CNY 即期汇率及前一交易日汇率字段。；因 FOREIGN_CURRENCY_MONETARY_ASSETS、FOREIGN_CURRENCY_MONETARY_LIABILITIES 和日频汇率字段缺失，无法按公式重建净外币货币性头寸×日汇率变动/TTM营业收入；不采用汇兑损益、海外收入占比等代理替代。REVENUE_TTM 可由 AShareIncome 等财务表重建，但因上述必要缺口整体不映射。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 上一轮的关键缺口仍未解决：在给定 Wind 能力中，未找到可按个股、按公告时点取得的外币货币性资产和外币货币性负债明细，也未找到可与 A 股个股日频对齐的 USD/CNY 即期汇率及前一交易日汇率字段。AShareFinancialExpense 至多可提供报告期的汇兑损益或财务费用明细，AShareIncome 可提供营业收入，二者均为低频财务信息；若仅用“报告期汇兑损益/营业收入”，信号只会在财报发布时更新，其余交易日沿用旧值，不满足必须有真实日频观测参与计算或触发判断的要求。若改用日个股收益、资金流或市场行情作为日频驱动，则偏离原文“汇率变动→汇兑损益→财务费用率→净利率”的传导机制，属于无关变量或机制改造。由于无法同时满足日频、截面差异和原机制必要条件，且没有合理的替代物理实现，故拒绝该候选。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "b37591afa4c1ca31bd2a960d12783963897b01eef81e1020ddb0e14db4fa87d3",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T095735_930439Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "b37591afa4c1ca31bd2a960d12783963897b01eef81e1020ddb0e14db4fa87d3",
+    "source_line_count": 323,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "14_500056199_20260829_6681354209419134235.md",
+  "source_index": 72
+}

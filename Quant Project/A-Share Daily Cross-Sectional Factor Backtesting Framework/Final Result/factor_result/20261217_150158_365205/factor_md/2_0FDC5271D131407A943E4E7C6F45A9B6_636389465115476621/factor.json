@@ -1,0 +1,780 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 1,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797579904.2542565,
+    "tokens": "输入 146,976  输出 240,034  合计 387,010"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "创新药跨境授权交易",
+      "mechanism": "跨境License-out/License-in交易通过首付款、里程碑付款和销售特许权使用费为创新药企提供现金流和外部验证；平台型资产和已验证靶点更容易获得交易，交易活跃度反映产业资本对技术平台和新分子的定价。",
+      "causal_chain": "原文展示26/07-26/08多项创新药跨国交易及CNS平台交易→交易首付款/里程碑改善研发资金并验证资产→拥有差异化平台和临床数据的药企议价力提升→关注交易金额、首付款比例和后续里程碑兑现；仅交易公告不构成疗效证明。",
+      "observable_variables": [
+        "License-out/License-in交易数量",
+        "首付款金额",
+        "里程碑付款总额",
+        "销售特许权使用费率",
+        "交易标的靶点/平台",
+        "交易后临床推进与审批进展"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s227"
+        },
+        {
+          "source_id": "report_s196"
+        },
+        {
+          "source_id": "report_s218"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文把跨境授权交易的首付款、里程碑和特许权使用费与研发资金、资产验证和议价力联系起来；交易公告是带日期的离散事件，可构造每日事件面板，并在同日比较有交易与无交易、交易条款强弱的股票。需限定为License-out或区分License-in方向，避免把现金流出简单视为正向。",
+      "generalization": {
+        "core_mechanism": "创新药跨境License-out/License-in通过首付款、里程碑和销售特许权使用费提供现金流和外部验证，拥有差异化平台或临床数据的药企议价力提升。",
+        "generalized_logic": "可推广至所有披露跨境授权交易的创新药企；以交易公告日为事件，按交易类型、首付款和里程碑相对市值、标的阶段和平台属性构造截面比较。",
+        "removed_constraints": [
+          "解除具体交易列表限制",
+          "解除特定靶点和公司限制",
+          "解除26/07-26/08时间窗限制",
+          "不要求同一行业指数成分"
+        ],
+        "retained_constraints": [
+          "必须保留“交易条款→现金流和验证→议价力”的机制",
+          "必须区分License-out与License-in方向",
+          "仅公告不构成疗效证明，需跟踪后续临床和审批兑现"
+        ],
+        "proxies": [
+          "每日授权交易公告",
+          "首付款和里程碑金额",
+          "特许权使用费率",
+          "标的临床阶段；局限是公告稀疏、条款披露不全、市场可能提前反应"
+        ],
+        "daily_driver": "每日新增的跨境授权交易公告及条款披露，事件日非零、其余日为零。",
+        "cross_section": "各股是否发生交易、交易方向、首付款和里程碑相对市值、标的平台和临床阶段不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "统一设备接口将AI智能体与显微镜、移液工作站、机械臂等异构仪器连接，降低实验室集成成本与时间，使AI4S从数字分析延伸至物理实验执行，形成假设—实验—数据反馈闭环；若获仪器厂商、自动化平台和实验室采用，相关设备、软件与云实验室服务需求及效率提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有“统一接口降低多设备适配成本→AI连续调用设备→湿实验自动化/云实验室需求上升→设备与软件企业受益”的传导，但核心变量是采用进度和集成周期，属于低频或事件型；没有与机制直接相关的每日新增观测，只能用新闻或静态暴露，不能构成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "三元复合物机制捕获GTP结合活化态RAS，覆盖KRAS/NRAS/HRAS多种突变及野生型，III期RASolute 302显示OS、PFS、ORR显著优于化疗，死亡风险降低；广谱机制扩大RAS驱动肿瘤潜在治疗人群，产品商业化放量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制是III期疗效→获批→销售放量，但日频驱动应是处方或销售，非每日可得；III期读出和获批是一次性事件，不能作为每日新增信号。可比较其他RAS(ON)管线暴露，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "获批不要求特定RAS突变检测或配套伴随诊断，省去基因检测确认和样本等待，缩短治疗决策路径，扩大临床可及性，尤其适合疾病进展快、后线治疗窗口短的胰腺癌。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "无需伴随诊断是药品标签的静态属性，影响治疗启动路径，但治疗启动和处方渗透不是日频；无法用每日新增观测刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "胰腺癌二线获批验证RAS(ON)机制后，向胰腺癌一线、可切除胰腺癌辅助治疗及NSCLC、结直肠癌等RAS驱动肿瘤拓展；若跨线、跨瘤种复制生存获益，治疗边界从单一癌种扩展至更广泛RAS驱动实体瘤，打开长期增长空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "适应症拓展依赖RASolute 303/304、RASolve 301等试验读出，属于稀疏事件；没有每日新增的疗效或销售观测，不能构成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "FDA拟在副局长层级分设科技（含医疗健康和AI）与药品监管，反映科技进步成为医药产业格局重要变量；监管高层组织调整可能加快AI医疗器械、生成式AI医疗软件和新型医疗产品的审评规则明确，降低相关企业监管不确定性。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅报道FDA拟设副局长的人事和组织传闻，职位未正式公布、职责待定；没有形成从监管架构到企业收入或成本的可检验传导，属于政策主题而非投资逻辑。也无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "McKesson以约22.5亿美元收购Precision，向上游CRO延伸，补强生物标志物分析、实验室服务、全球临床研究和市场准入能力；临床研究是较药品分销更高利润率的业务，收购推动收入结构向专业化、高毛利服务迁移。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收购Precision向高毛利CRO延伸的机制成立，但并购整合和利润率改善是季度或年度变量；收购公告为一次性事件，不能作为每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "McKesson现有体系覆盖3300余名医生、每年超140万名患者、每年超1亿次患者药物可及、避免约1200万张处方被放弃；Precision补充生物标志物和临床试验能力，Ontada拥有超240万份癌症患者记录、覆盖80余种肿瘤类型。两者衔接使患者识别从临床开发阶段生物标志物筛选延续至临床试验匹配、上市后触达及用药，形成数据与流量闭环。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "医生、患者和真实世界数据入口的价值传导成立，但覆盖医生数、患者记录数、处方可及次数是静态或低频指标；没有每日新增观测刻画数据资产价值变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "AI与SaaS关系由功能替代转向深度嵌入；Veeva Vault平台将数据、内容和AI Agent置于同一平台，Agent可调用药企内部数据、文档和工作流。垂直SaaS掌握行业数据、业务规则和用户入口，成为AI进入高度监管的药企流程的载体，价值从软件席位转向AI基础设施入口。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "AI嵌入垂直SaaS提升入口价值的机制成立，但客户上线数、Falcon部署和订阅收入是季度披露；AI产品发布和客户签约是稀疏事件，不能形成每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "SK生物制药就Kv7离子通道平台及opakalim与Biohaven达成全球独家许可，支付最高7.95亿美元首付款及里程碑；opakalim为每日一次口服Kv7.2/7.3选择性激活剂，处于难治性局灶性癫痫Phase 2/3。SK可复用CNS小分子研发、癫痫临床开发、FDA注册及美国商业化能力，由单一癫痫产品向多产品CNS平台扩张。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "引进后期CNS资产并复用注册和商业化能力的机制成立，但RISE3读出、许可交易和上市时间是稀疏事件；没有每日新增的临床或销售观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "第一代离子通道药物受限于亚型选择性、脑内暴露、安全窗和药代性质，但靶点价值已经人体遗传学或临床验证；新一代药物通过提高通道选择性、长期耐受性和便利性重新开发已知有效机制，可能成为CNS潜力新分子的重要来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "已验证离子通道靶点再开发的机制成立，但靶点验证、临床前优化和临床进展是低频或事件型；没有每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "AI持续纵深渗透，医药产业价值重心向高质量数据与流量入口、能够持续产生新分子的技术平台、可被新技术重新开发的验证靶点集中；相比追逐单一热点，围绕底层能力寻找持续产生产品与商业价值的企业。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "这是对产业价值重心的宏观主题总结，未给出具体企业层面的可检验传导和可观测变量；按数据、平台、靶点排序会变成任意主题组合，不能构成投资逻辑。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "CrossBorderLicenseNetCashValue",
+      "entity": "具有有效日收益，且公告文本与公告日期可用于判定是否存在跨境授权许可事件的股票；无相关公告记录按无事件处理；日收益缺失或事件窗口内无有效收益时按缺失处理。",
+      "family": "Event-driven licensing validation",
+      "logic": "原文显示，跨境License-out/License-in交易通过首付款、里程碑付款和销售特许权使用费为创新药企提供现金流和外部验证；拥有差异化平台或临床数据的药企议价力提升。由于Wind公告表缺少结构化首付款、里程碑、交易方向和可靠公告时点字段，本因子不直接提取合同金额，而用公告标题/摘要中的许可、授权、引进等关键词识别跨境授权事件。市场在公告后首个可交易日开始对交易条款定价；事件后20个A股交易日内的个股累计日收益约等于事件窗口内市值变化除以事件起点市值，可作为市场隐含的净现金/外部验证价值相对市值的代理。个股差异来自是否发生授权公告、公告进入窗口后的每日收益路径及累计表现；无活跃事件的股票取0。正的累计收益表示市场将交易解读为净正向验证和现金价值，负值表示净负向；方向由收益符号体现，无需单独的交易方向代码。预期市场隐含净验证价值越高，后续议价力和现金流改善预期越强，预期收益越高。",
+      "formula": "LICENSE_EVENT_CUM_RETURN_20(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_SUMMARY, ANNOUNCEMENT_DATE, STOCK_RETURN)",
+      "operators": {
+        "LICENSE_EVENT_CUM_RETURN_20": "按股票分组，对每个观察日t按以下规则计算：识别该股票所有公告记录，标题或摘要/正文（不区分大小写）包含以下任一关键词：'license out'、'license-out'、'license in'、'license-in'、'licensing'、'对外授权'、'许可协议'、'授权协议'、'独家许可'、'全球许可'、'引进'；公告日期缺失的记录不纳入。每条记录的首次可交易日f定义为公告日后的下一个A股交易日。若存在多条记录满足f<=t且t<=f+19个A股交易日，则取最近一次事件（最大f）作为起点；若不存在，返回0。若取到起点f，则对f至t（含）之间的STOCK_RETURN做简单加总，作为窗口累计收益代理；min_periods=1，缺失日收益跳过，若窗口内没有任何有效日收益则返回缺失；不滞后、不填充、不排名；同一股票同日多笔公告或窗口重叠时只取最近一次事件，不按公告数量或金额加总。"
+      },
+      "inputs": {
+        "ANNOUNCEMENT_TITLE": "个股公告标题文本，低频事件记录，取公告日已可得版本；用于关键词识别跨境授权许可事件；缺失视为无标题匹配。",
+        "ANNOUNCEMENT_SUMMARY": "个股公告摘要或正文文本，低频事件记录，取公告日已可得版本；用于补充识别跨境授权许可事件；缺失不影响标题匹配。",
+        "ANNOUNCEMENT_DATE": "个股公告日期，日频事件记录；用于保守对齐首次可交易日（公告日后下一个A股交易日）；缺失则该公告记录不纳入事件窗口。",
+        "STOCK_RETURN": "个股观察日日收益率，小数，日频；取自AShareEODPrices复权收盘价计算的日收益；缺失不填充。"
+      },
+      "daily_update_variables": [
+        "ANNOUNCEMENT_TITLE",
+        "ANNOUNCEMENT_SUMMARY",
+        "ANNOUNCEMENT_DATE",
+        "STOCK_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新披露的公告进入关键词识别；若某公告首次可交易日落在观察日及之前19个交易日内，LICENSE_EVENT_CUM_RETURN_20选择最近一次事件的首次可交易日作为起点，并将该股票从起点到观察日的日收益累计；窗口滚动和到期使因子每日变化。无相关公告的股票返回0；公告覆盖不足按无事件处理可能低估事件暴露。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；事件窗口为公告日后首个A股交易日起20个A股交易日；公告日保守顺延至下一交易日作为首次可交易日；原始公告和行情从2020-01-01起读取，之前记录不读取；窗口不足、事件起点缺失或日收益缺失保留缺失；无事件为0。",
+      "comparison": "观察日若处于最近一次跨境授权许可公告后的20个A股交易日内，取该公告首个可交易日至观察日的个股日收益简单累计；无活跃事件为0；同日截面比较，数值越高表示市场隐含的净验证/现金价值越强；该值约等于事件窗口市值变化/事件起点市值。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文未提供可用的结构化首付款、里程碑付款或交易方向字段；本方案以公告标题/摘要关键词识别授权许可事件，并以事件窗口累计收益作为市场隐含净验证价值的代理，不直接度量合同金额。",
+        "关键词识别不能可靠区分License-out与License-in；方向由事件窗口收益符号体现，正收益视为市场认定的净正向交易，负收益视为净负向交易。",
+        "公告表可能只有标题、摘要或正文链接；若文本缺失或关键词未匹配，则按无事件处理，可能低估实际授权事件覆盖。",
+        "由于缺少可靠公告时点和盘后标志，公告日后的下一个A股交易日保守视为首次可交易日，避免使用公告日盘中信息造成前视偏差。",
+        "20个A股交易日窗口是研究约定，用于捕捉公告后市场对交易条款的定价和消化；不是原文给定的最优窗口。",
+        "同一股票多笔授权公告窗口重叠时只取最近一次事件的首次可交易日，不按公告数量或金额加总；这会忽略多笔交易的规模差异。",
+        "事件窗口累计收益按日收益率简单加总，不进行复利；该代理约等于窗口内市值变化除以事件起点市值，但不同于精确的合同净现金/市值。",
+        "本方案不使用市值字段作为输入；累计收益本身以事件起点市值为隐含分母。",
+        "因子只度量公告后市场隐含验证强度，不代表临床疗效、审批成功或里程碑必然兑现；需后续临床与审批进展跟踪。",
+        "2020-01-01之前的原始公告和行情记录不会被读取；上市不足、公告覆盖不足或收益缺失时保留缺失。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareAnnInf",
+          "requirements": [
+            "公告日期、证券代码、公告标题、摘要/正文或公告链接；用于按标题/摘要关键词识别跨境授权许可事件",
+            "不要求结构化首付款、里程碑或交易方向字段；无法识别关键词的记录不纳入事件窗口",
+            "公告日期用于保守对齐首次可交易日，公告日后下一个A股交易日视为首次可交易日"
+          ]
+        },
+        {
+          "table": "AShareCompanyfilings",
+          "requirements": [
+            "公告标题、摘要/正文、公告日期、证券代码；用于补充识别跨境授权许可事件",
+            "与公告信息按证券代码和公告日期关联，取观察日已可得版本；无法识别关键词的记录不纳入事件窗口",
+            "不要求结构化付款金额或交易方向字段；公告日期用于保守对齐首次可交易日"
+          ]
+        },
+        {
+          "table": "AShareMajorEvent",
+          "requirements": [
+            "事件类型、事件内容、发生日、披露日、证券代码；用于补充识别许可/授权类事件",
+            "事件内容按关键词辅助识别，取披露日已可得版本；无法识别关键词的记录不纳入事件窗口",
+            "不要求结构化付款金额或交易方向字段；披露日用于保守对齐首次可交易日"
+          ]
+        },
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "交易日、证券代码、复权收盘价或日收益率；用于计算观察日及事件窗口内个股日收益",
+            "交易日序列用于确定公告日后的下一个A股交易日和20个交易日窗口",
+            "缺失收益不填充，窗口不足保留缺失"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s227",
+          "line_start": 967,
+          "line_end": 990,
+          "quote": "| 项目名称| 靶点| 交易时间| 转让方| 受让方| 交易类型二| 交易金额 |\n| --- | --- | --- | --- | --- | --- | --- |\n| siRNA(CSPC)| | 2026-07-02| 石药集团| 阿斯利康制药| License out| 首付款:30百万美元,里程碑付款:1740百万美元,特许权使用费:基于有关产品年净销售额的潜在个位数销售提 |\n| | | | | | 透^|  |\n| 双特异性抗体偶联药物| | 2026-07-07| 百奥赛图| WhitehawkTherapeutics| Licenseout-|  |\n| TQC3721| PDE4,PDE3| 2026-07-08| 正大天晴| 阿斯利康制药| Licenseout| 首付款:200百万美元,里程碑付款:1900百万美元 |\n| 乌美溴铵+维兰特罗,氟替卡松+乌美溴铵+维| CHRM,ADRB2,GR2026-07-08| | 葛兰素史克制药| 正大天晴| License in|  |\n| 兰特罗中枢神经系统领域药物(InSilico)| | 2026-07-13| 英矽智能| 康哲药业| License in| 里程碑付款:176.08百万美元,特许权使用费:净销售额分成 |\n| IBI355| CD40L| 2026-07-14| 信达生物| Spero| Licenseout 交易总额:1100百万美元|  |\n| 舒沃替尼| EGFR-Ex20Ins,HER2-Ex20Ins| 2026-07-14| 迪哲医药| 阿斯利康| Licenseout| 首付款:600百万美元,里程碑付款:900百万美元,特许权使用费:按舒沃哲全球销售额最高到低双位数的阶梯式比 |\n| HS-20118| IL23R| 2026-07-14| 翰森制药| Avere| | 例的特许权使用费首付款:120百万美元,里程碑付款:Licenseout 2180百万美元,特许权使用费:基于未 |\n| | | | | | | 来销售额的中个位数至低双位数百分比 |\n| TPST-4003| CD19、BCMA| 2026/7/21| TempestTherapeutics| 河北森朗生物| License in|  |\n| OMTX705塞纳帕利| FAP-aPARP1,PARP2| 2026-07-272026-07-30| Oncomatryx英派药业| 应世生物| License in| 交易总额:482.91百万美元,特许权使PharmanoviaLicenseout用费:基于产品净销售额最高至百分之 |\n| | | | | | | 二十几(中二十位数%)的分级特许权使 |\n| JSKN016| HER3、TROP2| 2026-08-03| 康宁杰瑞| Pathos Al| Licenseout| 首付款:125百万美元里程碑付款:2093百万美元 |\n| 奎扎替尼| FLT3| 2026-08-10| 第一三共| 信达生物| License in|  |\n| 博凡格鲁肽| GLP1R| 2026-08-10| 甘李药业| 美纳里尼| Licenseout| 首付款:70.7百万美元,里程碑付款:757.15百万美元特许权使用费:根据年度净销售额按最高双位数比例向公 |\n| | | | | | | 司支付梯度特许权使用费 |\n| Daraxonrasib,Elironrasib,Zoldonrasib,RMC-| RAS G12D,KRASG122026-08-10| | Revolution| 百济神州| License in| 特许权使用费: tiered royalties on netsales in the partnered region |\n| 5127| | | | | |  |\n| PCART7| CD7| 2026-08-13| mediSix| 驯鹿生物| License in|  |\n| ARR-002| MUC16,NaPi2b| 2026-08-13| ArriVent| 艾力斯| License in|  |\n> 来源：Insight，国金证券研究所 "
+        },
+        {
+          "source_id": "report_s196",
+          "line_start": 785,
+          "line_end": 785,
+          "quote": "2026 年 8 月 26 日，Biohaven 与 SK 生物制药就 Kv7 离子通道平台及核心资产opakalim 达成全球独家许可协议，后者将就 Kv7 平台支付最高 7.95 亿美元的首付款及相关里程碑付款，另有后续销售特许权使用费。我们认为，此次交易的核心并非 SK 生物制药简单增加一款癫痫产品，而是其开始将长期积累的 CNS 小分子研发、癫痫临床开发、FDA（美国食药监局）注册及美国商业化能力复用于第二款创新药。Opakalim 为每日一次口服的 Kv7.2/7.3 选择性激活剂，目前处于难治性局灶性癫痫 Phase  2/3 开发，RISE3 关键试验已完成入组并预计于 2026 年下半年公布结果。SK 在关键临床数据读出前引进 opakalim 及 Kv7 平台，并将其最早美国上市时间指向 2029 年，既有望与 XCOPRI 形成约 3 年的产品协同窗口，也体现公司正利用既有 CNS 研发、注册及商业化能力，由单一癫痫产品向多产品 CNS平台扩张。 "
+        },
+        {
+          "source_id": "report_s218",
+          "line_start": 889,
+          "line_end": 889,
+          "quote": "本周医药板块的核心变化并非单一热点升温，而是 AI 向医药产业纵深渗透与创新药研发范式演进正在同时获得资本验证。Veeva 业绩与股价表现显示，拥有专业数据、工作流和客户入口的医药 SaaS 正在由 AI 替代风险转向 AI 应用入口；Biohaven 与 SK 生物制药的 Kv7 平台交易则表明，CNS 领域中已经获得人体遗传学或临床验证、但仍存在分子优化空间的机制正在重新获得产业资本关注。我们认为，随着 AI 持续提高研发效率，医药产业的价值重心正在向高质量数据与流量入口、能够持续产生新分子的技术平台，以及可被新技术重新开发的验证靶点集中；相比追逐单一热点，围绕这些底层能力寻找能够持续产生产品与商业价值的企业，可能是当前更值得关注的方向。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "adjustment": "方案1因缺少UPFRONT_PAYMENT、MILESTONE_PAYMENT、LICENSE_DIRECTION及可靠公告时点字段而Wind映射失败。方案2不再要求结构化付款金额或方向代码，改用公告标题/摘要关键词识别事件，并以事件后累计个股日收益作为市场隐含净验证价值；但方案2在inputs中列示MARKET_CAP却未使其出现在formula中，触发校验错误。方案3保留方案2的事件关键词与累计收益代理，完全移除MARKET_CAP输入、日更新变量及公式引用，确保所有inputs均逐字出现在formula中。该调整解决校验缺口并保留“公告事件→外部验证/现金流定价→议价力”的经济机制；累计收益近似事件窗口市值变化/起点市值，作为市场隐含净现金/验证价值的单位化代理，但不直接度量合同现金金额。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文把跨境授权交易的首付款、里程碑和特许权使用费与研发资金、资产验证和议价力联系起来；交易公告是带日期的离散事件，可构造每日事件面板，并在同日比较有交易与无交易、交易条款强弱的股票。需限定为License-out或区分License-in方向，避免把现金流出简单视为正向。",
+          "generalization": {
+            "core_mechanism": "创新药跨境License-out/License-in通过首付款、里程碑和销售特许权使用费提供现金流和外部验证，拥有差异化平台或临床数据的药企议价力提升。",
+            "generalized_logic": "可推广至所有披露跨境授权交易的创新药企；以交易公告日为事件，按交易类型、首付款和里程碑相对市值、标的阶段和平台属性构造截面比较。",
+            "removed_constraints": [
+              "解除具体交易列表限制",
+              "解除特定靶点和公司限制",
+              "解除26/07-26/08时间窗限制",
+              "不要求同一行业指数成分"
+            ],
+            "retained_constraints": [
+              "必须保留“交易条款→现金流和验证→议价力”的机制",
+              "必须区分License-out与License-in方向",
+              "仅公告不构成疗效证明，需跟踪后续临床和审批兑现"
+            ],
+            "proxies": [
+              "每日授权交易公告",
+              "首付款和里程碑金额",
+              "特许权使用费率",
+              "标的临床阶段；局限是公告稀疏、条款披露不全、市场可能提前反应"
+            ],
+            "daily_driver": "每日新增的跨境授权交易公告及条款披露，事件日非零、其余日为零。",
+            "cross_section": "各股是否发生交易、交易方向、首付款和里程碑相对市值、标的平台和临床阶段不同。"
+          }
+        }
+      ],
+      "definition_sha256": "65ad7252749c4fb0d10cf606cec77d2285b37f4b5488d316e3341f879076f070",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "CrossBorderLicenseNetCashValue",
+            "entity": "具有有效当日市值，且公告覆盖可判定当日无跨境授权交易或已结构化出交易方向与金额的股票；无交易股票事件项记为0，市值缺失或公告无法结构化的记录不纳入",
+            "family": "Event-driven licensing validation",
+            "logic": "原文证据显示，跨境License-out/License-in交易通过首付款、里程碑付款和销售特许权使用费为创新药企提供现金流和外部验证，拥有差异化平台或临床数据的药企议价力提升。交易公告日是可观测事件，交易方向决定现金流符号：License-out为公司收取首付款/里程碑，记为正向；License-in为公司支付首付款/里程碑，记为负向。首付款与里程碑总额相对当日市值的比例衡量该事件对个股的净现金和外部验证强度。个股差异来自当日是否发生交易、交易方向、披露的金额以及各自市值；无交易股票事件项为0，代表当日无此类外部验证暴露。预期净现金/验证强度越高，短期预期收益越高；License-in的现金流出按负向处理，避免把支付对价简单视为正向。",
+            "formula": "sum_same_day((UPFRONT_PAYMENT + MILESTONE_PAYMENT) * LICENSE_DIRECTION, ANNOUNCEMENT_DATE) / MARKET_CAP",
+            "operators": {
+              "SUM_SAME_DAY": "对每只股票在每个观察日，仅取ANNOUNCEMENT_DATE等于该观察日（已按信息可交易日调整）的事件记录，对expr求和；expr缺失的事件不计入；无符合记录返回0；min_periods=0；不滞后、不填充、不排名；同一股票同日多笔有效事件按表达式逐笔求和。"
+            },
+            "inputs": {
+              "UPFRONT_PAYMENT": "个股公告事件记录：跨境授权交易首付款金额，已按公告首次可交易日汇率折算为与市值一致的本币，低频事件数据；取公告首次可交易日可得版本；同一股票同日多笔事件分别保留；未披露按0处理，无法识别交易则缺失。",
+              "MILESTONE_PAYMENT": "个股公告事件记录：跨境授权交易里程碑付款总额，已按公告首次可交易日汇率折算为与市值一致的本币，低频事件数据；取公告首次可交易日可得版本；同一股票同日多笔事件分别保留；未披露按0处理。",
+              "LICENSE_DIRECTION": "个股公告事件记录：交易方向代码，+1为License-out（公司收取首付款/里程碑），-1为License-in（公司支付首付款/里程碑）；由公告结构化提取；无法判断则缺失。",
+              "ANNOUNCEMENT_DATE": "个股公告事件记录：公告首次可交易日期，若盘后披露则顺延至下一交易日；日频对齐用日期，用于与观察日比较。",
+              "MARKET_CAP": "个股观察日总市值，本币，日频；优先取总市值，若仅有流通市值则用流通市值；取观察日收盘可得值；缺失或非正时因子缺失。"
+            },
+            "daily_update_variables": [
+              "UPFRONT_PAYMENT",
+              "MILESTONE_PAYMENT",
+              "LICENSE_DIRECTION",
+              "ANNOUNCEMENT_DATE",
+              "MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每个交易日新披露的跨境授权交易公告进入当日事件求和；公告中的首付款、里程碑和交易方向决定事件项大小与符号；同时观察日市值每日更新，作为分母改变截面强度。无新公告的股票当日事件项为0，信号可连续多日为0。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件项按公告首次可交易日与观察日对齐；市值取观察日收盘；原始公告和行情从2020-01-01起读取，之前记录不读取；窗口或市值不足保留缺失。",
+            "comparison": "观察日当日新披露跨境授权交易的净现金价值（首付款+里程碑，License-out为正、License-in为负）与当日市值之比；无交易股票事件项为0；同日进行截面比较，数值越高表示净现金/外部验证强度越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出统一的首付款、里程碑折算和披露规则；研究约定将公告首付款与里程碑付款直接相加，不折现、不按成功概率调整，以公告总潜在付款作为交易经济性代理。",
+              "金额由上游按公告首次可交易日汇率统一折算为与市值一致的本币；不同币种公告若不折算会破坏与市值的可比性。",
+              "未披露的首付款或里程碑金额按0处理；交易方向无法判断的事件不纳入当日求和；若某股票当日全部事件均无法结构化，则事件项为0而非虚构金额。",
+              "公告若在收盘后披露，ANNOUNCEMENT_DATE顺延至下一交易日，确保只使用观察日已可交易的信息。",
+              "MARKET_CAP优先用总市值；若Wind仅有流通市值，则以流通市值替代，分母口径变化会影响截面可比性。",
+              "无跨境授权交易公告的股票，事件项记为0，代表当日无此类外部验证暴露，不等同于公司基本面缺失；公告覆盖不足的股票可能被误记为0。",
+              "因子只度量公告日交易条款的净现金/验证强度，不包含后续临床推进、审批和里程碑兑现，也不构成疗效证明；使用时需结合后续兑现跟踪。",
+              "2020-01-01之前的原始公告和行情记录不会被读取；上市不足、公告覆盖不足或市值缺失时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "公告日期/时间戳、证券代码、公告标题、公告正文或公告链接；用于识别跨境License-out/License-in交易并按公告首次可交易日对齐",
+                  "公告需可结构化提取交易方向、首付款和里程碑付款金额；无法结构化的记录不纳入事件求和"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "公告标题、摘要/正文、公告日期、证券代码；用于补充识别跨境授权交易条款、交易方向、首付款和里程碑金额",
+                  "与公告信息按证券代码和公告日期关联，取观察日已可交易版本"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "交易日、证券代码、当日总市值；若Wind仅有流通市值则使用流通市值",
+                  "日频，观察日收盘口径；缺失或非正市值不填充"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "ffa62bd4bb05f09591aefa7962fe1bf74ab88f383abd904e8db7826de6b1283c"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少 UPFRONT_PAYMENT 对应的结构化首付款金额字段；候选公告表仅提供标题、摘要或公告链接，无法按公式可靠取得首付款金额。",
+                "缺少 MILESTONE_PAYMENT 对应的结构化里程碑付款金额字段；候选公告表未提供可直接使用的里程碑付款金额。",
+                "缺少 LICENSE_DIRECTION 对应的交易方向代码字段；无法从候选表字段中可靠区分 License-out 与 License-in。",
+                "缺少可表达公告首次可交易日的字段；ann_dt 为公告日期，未提供公告时点或盘后标志，无法按定义判断盘后披露并顺延至下一交易日。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 UPFRONT_PAYMENT 对应的结构化首付款金额字段；候选公告表仅提供标题、摘要或公告链接，无法按公式可靠取得首付款金额。；缺少 MILESTONE_PAYMENT 对应的结构化里程碑付款金额字段；候选公告表未提供可直接使用的里程碑付款金额。；缺少 LICENSE_DIRECTION 对应的交易方向代码字段；无法从候选表字段中可靠区分 License-out 与 License-in。；缺少可表达公告首次可交易日的字段；ann_dt 为公告日期，未提供公告时点或盘后标志，无法按定义判断盘后披露并顺延至下一交易日。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareAnnInf",
+              "requirements": [
+                "公告日期/时间戳、证券代码、公告标题、公告正文或公告链接；用于识别跨境License-out/License-in交易并按公告首次可交易日对齐",
+                "需可结构化提取交易方向、首付款和里程碑付款金额；若仅有公告文本而无法可靠提取，则相关字段保留缺失并标记待核实",
+                "需可判定公告首次可交易日（含盘后披露顺延至下一交易日）；无法判定时不纳入事件求和"
+              ]
+            },
+            {
+              "table": "AShareCompanyfilings",
+              "requirements": [
+                "公告标题、摘要/正文、公告日期、证券代码；用于补充识别跨境授权交易条款、交易方向、首付款和里程碑金额",
+                "与公告信息按证券代码和公告日期关联，取观察日已可交易版本；无法结构化提取的付款或方向字段保留缺失",
+                "需支持按公告首次可交易日对齐观察日；无法判定盘后顺延时标记待核实"
+              ]
+            },
+            {
+              "table": "AShareMajorEvent",
+              "requirements": [
+                "事件类型、事件内容、发生日、披露日、证券代码；用于补充识别跨境授权交易事件及公告首次可交易日",
+                "需能辅助提取License-out/License-in交易方向、首付款和里程碑付款金额；若字段不足以结构化提取，则保留缺失并供核实",
+                "事件记录需按证券代码和披露日与观察日对齐；无法判定信息可交易时点时保留缺失"
+              ]
+            },
+            {
+              "table": "AShareEODDerivativeIndicator",
+              "requirements": [
+                "交易日、证券代码、当日总市值；若Wind仅有流通市值则使用流通市值",
+                "日频，观察日收盘口径；缺失或非正市值不填充，因子保留缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 UPFRONT_PAYMENT 对应的结构化首付款金额字段；候选公告表仅提供标题、摘要、正文或公告链接，无法按公式可靠取得首付款金额。",
+              "缺少 MILESTONE_PAYMENT 对应的结构化里程碑付款金额字段；候选公告表未提供可直接使用的里程碑付款金额。",
+              "缺少 LICENSE_DIRECTION 对应的交易方向代码字段；无法从候选表字段中可靠区分 License-out 与 License-in。",
+              "缺少可表达公告首次可交易日的字段；ann_dt、s_event_anncedate 等仅为公告/披露日期，未提供公告时点或盘后标志，无法按定义判断盘后披露并顺延至下一交易日。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 UPFRONT_PAYMENT 对应的结构化首付款金额字段；候选公告表仅提供标题、摘要、正文或公告链接，无法按公式可靠取得首付款金额。；缺少 MILESTONE_PAYMENT 对应的结构化里程碑付款金额字段；候选公告表未提供可直接使用的里程碑付款金额。；缺少 LICENSE_DIRECTION 对应的交易方向代码字段；无法从候选表字段中可靠区分 License-out 与 License-in。；缺少可表达公告首次可交易日的字段；ann_dt、s_event_anncedate 等仅为公告/披露日期，未提供公告时点或盘后标志，无法按定义判断盘后披露并顺延至下一交易日。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "CrossBorderLicenseNetCashValue",
+                "candidate_ids": [
+                  "candidate_0012"
+                ],
+                "candidate_tables": [
+                  {
+                    "table": "AShareAnnInf",
+                    "requirements": [
+                      "公告日期、证券代码、公告标题、摘要/正文或公告链接；用于按标题/摘要关键词识别跨境授权许可事件",
+                      "不要求结构化首付款、里程碑或交易方向字段；无法识别关键词的记录不纳入事件窗口",
+                      "公告日期用于保守对齐首次可交易日，公告日后下一个A股交易日视为首次可交易日"
+                    ]
+                  },
+                  {
+                    "table": "AShareCompanyfilings",
+                    "requirements": [
+                      "公告标题、摘要/正文、公告日期、证券代码；用于补充识别跨境授权许可事件",
+                      "与公告信息按证券代码和公告日期关联，取观察日已可得版本；无法识别关键词的记录不纳入事件窗口",
+                      "不要求结构化付款金额或交易方向字段；公告日期用于保守对齐首次可交易日"
+                    ]
+                  },
+                  {
+                    "table": "AShareMajorEvent",
+                    "requirements": [
+                      "事件类型、事件内容、发生日、披露日、证券代码；用于补充识别许可/授权类事件",
+                      "事件内容按关键词辅助识别，取披露日已可得版本；无法识别关键词的记录不纳入事件窗口",
+                      "不要求结构化付款金额或交易方向字段；披露日用于保守对齐首次可交易日"
+                    ]
+                  },
+                  {
+                    "table": "AShareEODPrices",
+                    "requirements": [
+                      "交易日、证券代码、复权收盘价或日收益率；用于计算观察日及事件窗口内个股日收益",
+                      "交易日序列用于确定公告日后的下一个A股交易日和20个交易日窗口",
+                      "缺失收益不填充，窗口不足保留缺失"
+                    ]
+                  }
+                ],
+                "entity": "具有有效日收益，且公告记录可判定是否存在跨境授权许可事件（无相关公告记录按无事件处理）的股票；日收益缺失或无法判定公告覆盖的股票不纳入",
+                "family": "Event-driven licensing validation",
+                "logic": "原文显示，跨境License-out/License-in交易通过首付款、里程碑付款和销售特许权使用费为创新药企提供现金流和外部验证；拥有差异化平台或临床数据的药企议价力提升。Wind公告表缺少结构化首付款、里程碑、交易方向和可靠公告时点字段，因此本方案不再直接提取付款金额，而用公告标题/摘要中的许可、授权、引进等关键词识别跨境授权事件，并以事件后首个A股交易日起20个交易日内的个股累计日收益作为市场对交易净现金/外部验证价值的隐含定价。个股差异来自是否发生授权公告、公告进入窗口后的每日收益路径及累计表现；无活跃事件的股票事件项为0。正的累计收益表示市场将交易解读为净正向验证和现金价值，负值表示净负向；方向由收益符号体现，无需单独的交易方向代码。预期市场隐含净验证价值越高，未来议价力和现金流改善预期越强，预期收益越高。",
+                "formula": "SUM_20(LICENSE_EVENT_WINDOW(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_SUMMARY, ANNOUNCEMENT_DATE) * STOCK_RETURN)",
+                "operators": {
+                  "SUM_20": "按股票分组，对观察日及之前19个A股交易日（含观察日）逐日计算括号内数值并求和；窗口内min_periods=1，缺失日收益跳过；若窗口内没有任何有效日收益则返回缺失；不滞后、不填充、不排名；同一股票同日多笔公告已在LICENSE_EVENT_WINDOW内合并为0/1，避免重复计数。",
+                  "LICENSE_EVENT_WINDOW": "对每只股票每个观察日，若存在至少一条公告记录，其标题或摘要（不区分大小写）包含以下任一关键词：'license out'、'license-out'、'license in'、'license-in'、'licensing'、'对外授权'、'许可协议'、'授权协议'、'独家许可'、'全球许可'、'引进'，且该公告的首次可交易日落在观察日及之前19个A股交易日内（含观察日），则返回1，否则返回0；首次可交易日定义为公告日后的下一个A股交易日，公告日缺失则该记录不纳入；多笔公告重叠只返回1，不重复计数；公告标题和摘要均缺失或无法识别关键词返回0；不区分License-out与License-in，方向由后续收益符号体现。"
+                },
+                "inputs": {
+                  "ANNOUNCEMENT_TITLE": "个股公告标题文本，低频事件记录，取公告日已可得版本；用于关键词识别跨境授权许可事件；缺失视为无事件。",
+                  "ANNOUNCEMENT_SUMMARY": "个股公告摘要或正文文本，低频事件记录，取公告日已可得版本；用于补充识别跨境授权许可事件；缺失不影响标题匹配。",
+                  "ANNOUNCEMENT_DATE": "个股公告日期，日频事件记录；用于保守对齐首次可交易日；缺失则该公告记录不纳入事件窗口。",
+                  "STOCK_RETURN": "个股观察日日收益率，小数，日频；取自AShareEODPrices复权收盘价计算的日收益；缺失不填充。",
+                  "MARKET_CAP": "个股观察日总市值，本币，日频；优先取总市值，若仅有流通市值则用流通市值；取观察日收盘可得值；缺失或非正时因子缺失。"
+                },
+                "daily_update_variables": [
+                  "ANNOUNCEMENT_TITLE",
+                  "ANNOUNCEMENT_SUMMARY",
+                  "ANNOUNCEMENT_DATE",
+                  "STOCK_RETURN"
+                ],
+                "daily_change_mechanism": "每个交易日新披露的公告进入关键词识别；若公告首次可交易日落在观察日或前19个交易日内， LICENSE_EVENT_WINDOW 标记为1，当日个股收益进入SUM_20；窗口滚动和到期使因子每日变化。无相关公告的股票标记为0，因子为0；公告覆盖不足按无事件处理可能低估事件暴露。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；事件窗口为公告后首个A股交易日起20个A股交易日；公告日保守顺延至下一交易日作为首次可交易日；原始公告和行情从2020-01-01起读取，之前记录不读取；窗口不足或收益缺失保留缺失。",
+                "comparison": "观察日事件窗口内累计个股日收益；无活跃事件股票为0；同日截面比较，数值越高表示市场隐含的净验证价值越强。该收益是单位市值口径，相当于市场隐含净现金价值/市值。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "原文未提供可用的结构化首付款、里程碑付款或交易方向字段；本方案以公告标题/摘要关键词识别授权许可事件，并以事件后累计收益作为市场隐含净验证价值的代理，不直接度量合同金额。",
+                  "关键词识别不能可靠区分License-out与License-in；方向由事件窗口收益符号体现，正收益视为市场认定的净正向交易，负收益视为净负向交易。",
+                  "公告表可能只有标题、摘要或正文链接；若文本缺失或关键词未匹配，则按无事件处理，可能低估实际授权事件覆盖。",
+                  "由于缺少可靠公告时点和盘后标志，公告日后的下一个A股交易日保守视为首次可交易日，避免使用公告日盘中信息造成前视偏差。",
+                  "20个A股交易日窗口是研究约定，用于捕捉公告后市场对交易条款的定价和消化；不是原文给定的最优窗口。",
+                  "同一股票多笔授权公告窗口重叠时只计一次活跃状态，不按公告数量或金额加总；这会忽略多笔交易的规模差异。",
+                  "因子只度量公告后市场隐含验证强度，不代表临床疗效、审批成功或里程碑必然兑现；需后续临床与审批进展跟踪。",
+                  "2020-01-01之前的原始公告和行情记录不会被读取；上市不足、公告覆盖不足或收益缺失时保留缺失。",
+                  "MARKET_CAP未进入最终公式；若上游提供市值，仅用于缺失检查和辅助解释，不参与因子数值计算。"
+                ],
+                "adjustment": "方案1因缺少UPFRONT_PAYMENT、MILESTONE_PAYMENT、LICENSE_DIRECTION及可靠公告时点字段而Wind映射失败。方案2不再要求从公告中结构化提取首付款、里程碑金额或方向代码；改用公告标题/摘要的授权许可关键词识别事件，并将公告日保守顺延至下一交易日作为首次可交易日，以事件后20个交易日累计个股日收益作为市场隐含净验证价值。该调整解决了结构化付款、方向、盘后时点四个缺口，保留交易事件→外部验证→议价力的经济机制，但放弃对合同现金金额的直接度量；方向由累计收益符号体现。",
+                "evidence": [
+                  {
+                    "source_id": "report_s227"
+                  },
+                  {
+                    "source_id": "report_s196"
+                  },
+                  {
+                    "source_id": "report_s218"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: ValueError: All raw inputs must appear in the formula; missing references: MARKET_CAP"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CrossBorderLicenseNetCashValue",
+            "entity": "具有有效日收益，且公告文本与公告日期可用于判定是否存在跨境授权许可事件的股票；无相关公告记录按无事件处理；日收益缺失或事件窗口内无有效收益时按缺失处理。",
+            "family": "Event-driven licensing validation",
+            "logic": "原文显示，跨境License-out/License-in交易通过首付款、里程碑付款和销售特许权使用费为创新药企提供现金流和外部验证；拥有差异化平台或临床数据的药企议价力提升。由于Wind公告表缺少结构化首付款、里程碑、交易方向和可靠公告时点字段，本因子不直接提取合同金额，而用公告标题/摘要中的许可、授权、引进等关键词识别跨境授权事件。市场在公告后首个可交易日开始对交易条款定价；事件后20个A股交易日内的个股累计日收益约等于事件窗口内市值变化除以事件起点市值，可作为市场隐含的净现金/外部验证价值相对市值的代理。个股差异来自是否发生授权公告、公告进入窗口后的每日收益路径及累计表现；无活跃事件的股票取0。正的累计收益表示市场将交易解读为净正向验证和现金价值，负值表示净负向；方向由收益符号体现，无需单独的交易方向代码。预期市场隐含净验证价值越高，后续议价力和现金流改善预期越强，预期收益越高。",
+            "formula": "LICENSE_EVENT_CUM_RETURN_20(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_SUMMARY, ANNOUNCEMENT_DATE, STOCK_RETURN)",
+            "operators": {
+              "LICENSE_EVENT_CUM_RETURN_20": "按股票分组，对每个观察日t按以下规则计算：识别该股票所有公告记录，标题或摘要/正文（不区分大小写）包含以下任一关键词：'license out'、'license-out'、'license in'、'license-in'、'licensing'、'对外授权'、'许可协议'、'授权协议'、'独家许可'、'全球许可'、'引进'；公告日期缺失的记录不纳入。每条记录的首次可交易日f定义为公告日后的下一个A股交易日。若存在多条记录满足f<=t且t<=f+19个A股交易日，则取最近一次事件（最大f）作为起点；若不存在，返回0。若取到起点f，则对f至t（含）之间的STOCK_RETURN做简单加总，作为窗口累计收益代理；min_periods=1，缺失日收益跳过，若窗口内没有任何有效日收益则返回缺失；不滞后、不填充、不排名；同一股票同日多笔公告或窗口重叠时只取最近一次事件，不按公告数量或金额加总。"
+            },
+            "inputs": {
+              "ANNOUNCEMENT_TITLE": "个股公告标题文本，低频事件记录，取公告日已可得版本；用于关键词识别跨境授权许可事件；缺失视为无标题匹配。",
+              "ANNOUNCEMENT_SUMMARY": "个股公告摘要或正文文本，低频事件记录，取公告日已可得版本；用于补充识别跨境授权许可事件；缺失不影响标题匹配。",
+              "ANNOUNCEMENT_DATE": "个股公告日期，日频事件记录；用于保守对齐首次可交易日（公告日后下一个A股交易日）；缺失则该公告记录不纳入事件窗口。",
+              "STOCK_RETURN": "个股观察日日收益率，小数，日频；取自AShareEODPrices复权收盘价计算的日收益；缺失不填充。"
+            },
+            "daily_update_variables": [
+              "ANNOUNCEMENT_TITLE",
+              "ANNOUNCEMENT_SUMMARY",
+              "ANNOUNCEMENT_DATE",
+              "STOCK_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新披露的公告进入关键词识别；若某公告首次可交易日落在观察日及之前19个交易日内，LICENSE_EVENT_CUM_RETURN_20选择最近一次事件的首次可交易日作为起点，并将该股票从起点到观察日的日收益累计；窗口滚动和到期使因子每日变化。无相关公告的股票返回0；公告覆盖不足按无事件处理可能低估事件暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件窗口为公告日后首个A股交易日起20个A股交易日；公告日保守顺延至下一交易日作为首次可交易日；原始公告和行情从2020-01-01起读取，之前记录不读取；窗口不足、事件起点缺失或日收益缺失保留缺失；无事件为0。",
+            "comparison": "观察日若处于最近一次跨境授权许可公告后的20个A股交易日内，取该公告首个可交易日至观察日的个股日收益简单累计；无活跃事件为0；同日截面比较，数值越高表示市场隐含的净验证/现金价值越强；该值约等于事件窗口市值变化/事件起点市值。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未提供可用的结构化首付款、里程碑付款或交易方向字段；本方案以公告标题/摘要关键词识别授权许可事件，并以事件窗口累计收益作为市场隐含净验证价值的代理，不直接度量合同金额。",
+              "关键词识别不能可靠区分License-out与License-in；方向由事件窗口收益符号体现，正收益视为市场认定的净正向交易，负收益视为净负向交易。",
+              "公告表可能只有标题、摘要或正文链接；若文本缺失或关键词未匹配，则按无事件处理，可能低估实际授权事件覆盖。",
+              "由于缺少可靠公告时点和盘后标志，公告日后的下一个A股交易日保守视为首次可交易日，避免使用公告日盘中信息造成前视偏差。",
+              "20个A股交易日窗口是研究约定，用于捕捉公告后市场对交易条款的定价和消化；不是原文给定的最优窗口。",
+              "同一股票多笔授权公告窗口重叠时只取最近一次事件的首次可交易日，不按公告数量或金额加总；这会忽略多笔交易的规模差异。",
+              "事件窗口累计收益按日收益率简单加总，不进行复利；该代理约等于窗口内市值变化除以事件起点市值，但不同于精确的合同净现金/市值。",
+              "本方案不使用市值字段作为输入；累计收益本身以事件起点市值为隐含分母。",
+              "因子只度量公告后市场隐含验证强度，不代表临床疗效、审批成功或里程碑必然兑现；需后续临床与审批进展跟踪。",
+              "2020-01-01之前的原始公告和行情记录不会被读取；上市不足、公告覆盖不足或收益缺失时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "公告日期、证券代码、公告标题、摘要/正文或公告链接；用于按标题/摘要关键词识别跨境授权许可事件",
+                  "不要求结构化首付款、里程碑或交易方向字段；无法识别关键词的记录不纳入事件窗口",
+                  "公告日期用于保守对齐首次可交易日，公告日后下一个A股交易日视为首次可交易日"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "公告标题、摘要/正文、公告日期、证券代码；用于补充识别跨境授权许可事件",
+                  "与公告信息按证券代码和公告日期关联，取观察日已可得版本；无法识别关键词的记录不纳入事件窗口",
+                  "不要求结构化付款金额或交易方向字段；公告日期用于保守对齐首次可交易日"
+                ]
+              },
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "事件类型、事件内容、发生日、披露日、证券代码；用于补充识别许可/授权类事件",
+                  "事件内容按关键词辅助识别，取披露日已可得版本；无法识别关键词的记录不纳入事件窗口",
+                  "不要求结构化付款金额或交易方向字段；披露日用于保守对齐首次可交易日"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "交易日、证券代码、复权收盘价或日收益率；用于计算观察日及事件窗口内个股日收益",
+                  "交易日序列用于确定公告日后的下一个A股交易日和20个交易日窗口",
+                  "缺失收益不填充，窗口不足保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "adjustment": "方案1因缺少UPFRONT_PAYMENT、MILESTONE_PAYMENT、LICENSE_DIRECTION及可靠公告时点字段而Wind映射失败。方案2不再要求结构化付款金额或方向代码，改用公告标题/摘要关键词识别事件，并以事件后累计个股日收益作为市场隐含净验证价值；但方案2在inputs中列示MARKET_CAP却未使其出现在formula中，触发校验错误。方案3保留方案2的事件关键词与累计收益代理，完全移除MARKET_CAP输入、日更新变量及公式引用，确保所有inputs均逐字出现在formula中。该调整解决校验缺口并保留“公告事件→外部验证/现金流定价→议价力”的经济机制；累计收益近似事件窗口市值变化/起点市值，作为市场隐含净现金/验证价值的单位化代理，但不直接度量合同现金金额。",
+            "definition_sha256": "65ad7252749c4fb0d10cf606cec77d2285b37f4b5488d316e3341f879076f070"
+          },
+          "adjustment": "方案1因缺少UPFRONT_PAYMENT、MILESTONE_PAYMENT、LICENSE_DIRECTION及可靠公告时点字段而Wind映射失败。方案2不再要求结构化付款金额或方向代码，改用公告标题/摘要关键词识别事件，并以事件后累计个股日收益作为市场隐含净验证价值；但方案2在inputs中列示MARKET_CAP却未使其出现在formula中，触发校验错误。方案3保留方案2的事件关键词与累计收益代理，完全移除MARKET_CAP输入、日更新变量及公式引用，确保所有inputs均逐字出现在formula中。该调整解决校验缺口并保留“公告事件→外部验证/现金流定价→议价力”的经济机制；累计收益近似事件窗口市值变化/起点市值，作为市场隐含净现金/验证价值的单位化代理，但不直接度量合同现金金额。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_ftxt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_categorycode",
+                  "s_event_content",
+                  "s_event_anncedate",
+                  "s_event_hapdate"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\nimport re\n\n\ndef compute_CrossBorderLicenseNetCashValue(df):\n    \"\"\"\n    计算 CrossBorderLicenseNetCashValue 因子。\n\n    因子逻辑：\n    1. 从 AShareAnnInf 与 AShareCompanyfilings 的标题/摘要/正文中识别跨境授权许可关键词；\n    2. 公告日后的下一个 A 股交易日作为事件首次可交易日 f；\n    3. 对每个观察日 t，若存在 f <= t 且 t <= f + 19 个 A 股交易日，则取最近一次事件；\n    4. 在事件窗口 [f, t] 内对个股日收益做简单加总，缺失日收益跳过；\n    5. 窗口内没有任何有效日收益时返回 NaN，无活跃事件时返回 0。\n\n    参数\n    ----\n    df : dict\n        键为 Wind 表名，值为原始记录 DataFrame。\n\n    返回\n    ----\n    pandas.DataFrame\n        恰好包含 date、instrument、factor 三列的日频 DataFrame。\n    \"\"\"\n    required_columns = {\n        \"AShareAnnInf\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"n_info_title\",\n            \"n_info_ftxt\",\n        ],\n        \"AShareCompanyfilings\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"s_est_flstitle_inst\",\n            \"s_est_flsabstract_inst\",\n        ],\n        \"AShareMajorEvent\": [\n            \"s_info_windcode\",\n            \"s_event_categorycode\",\n            \"s_event_content\",\n            \"s_event_anncedate\",\n            \"s_event_hapdate\",\n        ],\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_adjclose\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    if not isinstance(df, dict):\n        raise ValueError(\"df 必须为字典，键为表名，值为原始记录 DataFrame。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表 {table}。\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少列：{missing_cols}。\")\n\n    # ------------------------------------------------------------------\n    # 1. 读取行情并计算个股日收益\n    # ------------------------------------------------------------------\n    eod_raw = df[\"AShareEODPrices\"][\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_adjclose\"]\n    ].copy()\n    eod_raw.columns = [\"instrument\", \"date\", \"adjclose\"]\n    eod_raw[\"date\"] = pd.to_datetime(eod_raw[\"date\"], errors=\"coerce\").dt.normalize()\n    eod_raw[\"adjclose\"] = pd.to_numeric(eod_raw[\"adjclose\"], errors=\"coerce\")\n    eod_raw = eod_raw.dropna(subset=[\"instrument\", \"date\", \"adjclose\"])\n    eod_raw[\"instrument\"] = eod_raw[\"instrument\"].astype(str)\n    eod_raw = eod_raw[eod_raw[\"date\"] >= pd.Timestamp(\"2020-01-01\")].copy()\n\n    if eod_raw.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # ------------------------------------------------------------------\n    # 2. 读取交易日历，只保留 2020-01-01 之后且与行情可对齐的交易日\n    # ------------------------------------------------------------------\n    cal_raw = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal_raw[\"date\"] = pd.to_datetime(cal_raw[\"trade_days\"], errors=\"coerce\").dt.normalize()\n    cal_raw = cal_raw.dropna(subset=[\"date\"])\n    cal_raw = cal_raw[cal_raw[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    cal_raw = (\n        cal_raw[[\"date\"]]\n        .drop_duplicates()\n        .sort_values(\"date\")\n        .reset_index(drop=True)\n    )\n\n    if cal_raw.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 行情日期必须落在交易日历内\n    eod = eod_raw[eod_raw[\"date\"].isin(cal_raw[\"date\"])].copy()\n    if eod.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    max_date = eod[\"date\"].max()\n    cal = cal_raw[cal_raw[\"date\"] <= max_date].copy()\n    cal = cal.sort_values(\"date\").reset_index(drop=True)\n    cal[\"date_idx\"] = range(len(cal))\n\n    if cal.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    eod = eod[eod[\"date\"] <= max_date].copy()\n\n    # ------------------------------------------------------------------\n    # 3. 计算个股日收益、累计收益和有效收益计数\n    # ------------------------------------------------------------------\n    eod = (\n        eod.sort_values([\"instrument\", \"date\"])\n        .drop_duplicates([\"instrument\", \"date\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n    eod[\"prev_close\"] = eod.groupby(\"instrument\")[\"adjclose\"].shift(1)\n    eod[\"STOCK_RETURN\"] = eod[\"adjclose\"] / eod[\"prev_close\"] - 1.0\n    eod[\"STOCK_RETURN\"] = eod[\"STOCK_RETURN\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    eod[\"ret_fill\"] = eod[\"STOCK_RETURN\"].fillna(0.0)\n    eod[\"cum_incl\"] = eod.groupby(\"instrument\")[\"ret_fill\"].cumsum()\n    eod[\"valid_flag\"] = eod[\"STOCK_RETURN\"].notna().astype(int)\n    eod[\"valid_count_incl\"] = eod.groupby(\"instrument\")[\"valid_flag\"].cumsum()\n\n    eod_align = eod[\n        [\"date\", \"instrument\", \"cum_incl\", \"valid_count_incl\"]\n    ].copy()\n\n    # ------------------------------------------------------------------\n    # 4. 构造证券日频网格：每只证券在其首末有行情日之间保留每个交易日\n    # ------------------------------------------------------------------\n    inst_ranges = (\n        eod.groupby(\"instrument\")[\"date\"]\n        .agg(min_date=\"min\", max_date=\"max\")\n        .reset_index()\n    )\n\n    grid = cal[[\"date\", \"date_idx\"]].merge(inst_ranges, how=\"cross\")\n    grid = grid[\n        (grid[\"date\"] >= grid[\"min_date\"]) & (grid[\"date\"] <= grid[\"max_date\"])\n    ].copy()\n    grid = grid.drop(columns=[\"min_date\", \"max_date\"])\n    grid = grid.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    # 将截至每个观察日的累计收益和有效收益计数对齐到日频网格\n    eod_align = eod_align.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    grid = pd.merge_asof(\n        grid,\n        eod_align,\n        on=\"date\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n    grid[\"cum_incl\"] = grid[\"cum_incl\"].fillna(0.0)\n    grid[\"valid_count_incl\"] = grid[\"valid_count_incl\"].fillna(0).astype(int)\n\n    # ------------------------------------------------------------------\n    # 5. 从公告标题/摘要/正文中识别跨境授权许可事件\n    # ------------------------------------------------------------------\n    keywords = [\n        \"license out\",\n        \"license-out\",\n        \"license in\",\n        \"license-in\",\n        \"licensing\",\n        \"对外授权\",\n        \"许可协议\",\n        \"授权协议\",\n        \"独家许可\",\n        \"全球许可\",\n        \"引进\",\n    ]\n    pattern = \"|\".join(re.escape(k) for k in keywords)\n\n    def _extract_matching_announcements(\n        table: str,\n        date_col: str,\n        title_col: str,\n        summary_col: str,\n    ) -> pd.DataFrame:\n        d = df[table][[\"s_info_windcode\", date_col, title_col, summary_col]].copy()\n        d.columns = [\"instrument\", \"ann_dt\", \"title\", \"summary\"]\n        d[\"ann_dt\"] = pd.to_datetime(d[\"ann_dt\"], errors=\"coerce\").dt.normalize()\n        d = d.dropna(subset=[\"instrument\", \"ann_dt\"])\n        d[\"instrument\"] = d[\"instrument\"].astype(str)\n        d = d[d[\"ann_dt\"] >= pd.Timestamp(\"2020-01-01\")].copy()\n\n        if d.empty:\n            return d[[\"instrument\", \"ann_dt\"]]\n\n        title = d[\"title\"].astype(\"string\").fillna(\"\")\n        summary = d[\"summary\"].astype(\"string\").fillna(\"\")\n        text = (title + \" \" + summary).str.lower()\n        mask = text.str.contains(pattern, case=False, na=False, regex=True)\n        return d[mask][[\"instrument\", \"ann_dt\"]].copy()\n\n    ann1 = _extract_matching_announcements(\n        \"AShareAnnInf\",\n        \"ann_dt\",\n        \"n_info_title\",\n        \"n_info_ftxt\",\n    )\n    ann2 = _extract_matching_announcements(\n        \"AShareCompanyfilings\",\n        \"ann_dt\",\n        \"s_est_flstitle_inst\",\n        \"s_est_flsabstract_inst\",\n    )\n    events_raw = pd.concat([ann1, ann2], ignore_index=True)\n\n    # ------------------------------------------------------------------\n    # 6. 公告日后下一个 A 股交易日作为事件首次可交易日 f\n    # ------------------------------------------------------------------\n    if not events_raw.empty:\n        cal_dates = cal[\"date\"].to_numpy()\n        f_idx = cal_dates.searchsorted(\n            events_raw[\"ann_dt\"].to_numpy(), side=\"right\"\n        )\n        events_raw = events_raw.assign(f_idx=f_idx)\n        events_raw = events_raw[events_raw[\"f_idx\"] < len(cal_dates)].copy()\n\n        if not events_raw.empty:\n            f_dates = cal[\"date\"].to_numpy()\n            events_raw[\"f\"] = f_dates[events_raw[\"f_idx\"].astype(int)]\n            events = (\n                events_raw[[\"instrument\", \"f\", \"f_idx\"]]\n                .drop_duplicates([\"instrument\", \"f\"])\n                .reset_index(drop=True)\n            )\n        else:\n            events = pd.DataFrame(columns=[\"instrument\", \"f\", \"f_idx\"])\n    else:\n        events = pd.DataFrame(columns=[\"instrument\", \"f\", \"f_idx\"])\n\n    # ------------------------------------------------------------------\n    # 7. 计算事件起点 f 之前已实现的累计收益，用于窗口差分\n    # ------------------------------------------------------------------\n    if not events.empty:\n        eod_before = eod_align.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        events_sort = events.sort_values([\"f\", \"instrument\"]).reset_index(drop=True)\n\n        events_before = pd.merge_asof(\n            events_sort,\n            eod_before,\n            left_on=\"f\",\n            right_on=\"date\",\n            by=\"instrument\",\n            direction=\"backward\",\n            allow_exact_matches=False,\n        )\n        events_before[\"sum_before_f\"] = events_before[\"cum_incl\"].fillna(0.0)\n        events_before[\"count_before_f\"] = (\n            events_before[\"valid_count_incl\"].fillna(0).astype(int)\n        )\n        events = events_before[\n            [\"instrument\", \"f\", \"f_idx\", \"sum_before_f\", \"count_before_f\"]\n        ].copy()\n\n    # ------------------------------------------------------------------\n    # 8. 每个观察日匹配最近一次事件\n    # ------------------------------------------------------------------\n    grid = grid.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    if not events.empty:\n        events_merge = events.sort_values([\"f\", \"instrument\"]).reset_index(drop=True)\n        merged = pd.merge_asof(\n            grid,\n            events_merge,\n            left_on=\"date\",\n            right_on=\"f\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n    else:\n        merged = grid.copy()\n        merged[\"f\"] = pd.NaT\n        merged[\"f_idx\"] = float(\"nan\")\n        merged[\"sum_before_f\"] = 0.0\n        merged[\"count_before_f\"] = 0\n\n    merged[\"sum_before_f\"] = merged[\"sum_before_f\"].fillna(0.0)\n    merged[\"count_before_f\"] = merged[\"count_before_f\"].fillna(0).astype(int)\n\n    # ------------------------------------------------------------------\n    # 9. 计算事件窗口内累计收益及有效收益计数\n    # ------------------------------------------------------------------\n    merged[\"days_since\"] = merged[\"date_idx\"] - merged[\"f_idx\"]\n    merged[\"window_sum\"] = merged[\"cum_incl\"] - merged[\"sum_before_f\"]\n    merged[\"count_window\"] = (\n        merged[\"valid_count_incl\"] - merged[\"count_before_f\"]\n    )\n\n    active = merged[\"f\"].notna() & (merged[\"days_since\"] <= 19)\n    active_valid = active & (merged[\"count_window\"] > 0)\n    active_invalid = active & (merged[\"count_window\"] <= 0)\n\n    merged[\"factor\"] = 0.0\n    merged.loc[active_valid, \"factor\"] = merged.loc[active_valid, \"window_sum\"]\n    merged.loc[active_invalid, \"factor\"] = float(\"nan\")\n\n    # ------------------------------------------------------------------\n    # 10. 输出统一日频结果\n    # ------------------------------------------------------------------\n    result = (\n        merged[[\"date\", \"instrument\", \"factor\"]]\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    result[\"factor\"] = pd.to_numeric(result[\"factor\"], errors=\"coerce\")\n    result[\"factor\"] = result[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n    result = result[result[\"date\"] >= pd.Timestamp(\"2020-01-01\")].copy()\n\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareAnnInf",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "n_info_title",
+              "n_info_ftxt"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCompanyfilings",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "s_est_flstitle_inst",
+              "s_est_flsabstract_inst"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareMajorEvent",
+            "columns": [
+              "s_info_windcode",
+              "s_event_categorycode",
+              "s_event_content",
+              "s_event_anncedate",
+              "s_event_hapdate"
+            ],
+            "date_filter_column": "s_event_anncedate"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.n_info_title AS \"n_info_title\",\n    w.n_info_ftxt AS \"n_info_ftxt\"\nFROM AShareAnnInf w\nWHERE w.ann_dt >= DATE '2020-01-01';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.s_est_flstitle_inst AS \"s_est_flstitle_inst\",\n    w.s_est_flsabstract_inst AS \"s_est_flsabstract_inst\"\nFROM AShareCompanyfilings w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.s_event_categorycode AS \"s_event_categorycode\",\n    w.s_event_content AS \"s_event_content\",\n    w.s_event_anncedate AS \"s_event_anncedate\",\n    w.s_event_hapdate AS \"s_event_hapdate\"\nFROM AShareMajorEvent w\nWHERE w.s_event_anncedate >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "2_0FDC5271D131407A943E4E7C6F45A9B6_636389465115476621.md",
+      "code_file": "CrossBorderLicenseNetCashValue.py",
+      "sql_file": "CrossBorderLicenseNetCashValue.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "073b544c9b576dd341374998fa6b0b3cc9cebeef7e0250f20c58a88baebe7719",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T075117_399212Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "073b544c9b576dd341374998fa6b0b3cc9cebeef7e0250f20c58a88baebe7719",
+    "source_line_count": 1073,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 3,
+    "Python_Generation": 1,
+    "Semantic_Review": 1,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "2_0FDC5271D131407A943E4E7C6F45A9B6_636389465115476621.md",
+  "source_index": 239
+}

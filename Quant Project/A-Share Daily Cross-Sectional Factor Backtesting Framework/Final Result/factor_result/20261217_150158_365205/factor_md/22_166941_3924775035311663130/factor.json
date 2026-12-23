@@ -1,0 +1,1386 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 17,
+    "reviewed": 7,
+    "sql": 4,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 11,
+    "started": 1797568691.3050473,
+    "tokens": "输入 281,270  输出 677,763  合计 959,033"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "三峰环境（601827）运营项目产能与投运进度",
+      "mechanism": "在手投运项目数量和设计处理能力构成运营量基础，新增项目投运及产能释放推动垃圾处理量和运营收入增长。",
+      "causal_chain": "原文列示53个投运项目、45个全资控股及受托运营项目及设计处理能力 → 新增投运和产能释放 → 垃圾处理量增长 → 项目运营收入增长；投运进度不及预期则形成反向风险。",
+      "observable_variables": [
+        "投运垃圾焚烧项目数",
+        "全资控股及受托运营项目数",
+        "参股项目数",
+        "设计处理能力（吨/日）",
+        "新增投运产能",
+        "垃圾处理量",
+        "产能利用率",
+        "项目投运进度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s80"
+        },
+        {
+          "source_id": "report_s96"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将投运项目数量、设计处理能力与垃圾处理量和运营收入相连，新增投运及产能释放是明确事件；可用项目投运、核准、环评、并网等公告作为每日新增观测，并按各公司项目管线和产能增量差异形成截面比较。需保留项目实际投运并贡献处理量的必要条件。",
+      "generalization": {
+        "core_mechanism": "新增焚烧项目投运/产能释放，推动垃圾处理量增加和项目运营收入增长；投运不及预期则形成反向风险。",
+        "generalized_logic": "可推广至具备垃圾焚烧或固废运营项目管线的公司，以项目投运公告和设计处理能力变化衡量未来运营量增长，不限定三峰环境。",
+        "removed_constraints": [
+          "解除三峰环境公司限定",
+          "解除53个项目、45个控股受托项目等案例数字",
+          "解除单一报告期限制"
+        ],
+        "retained_constraints": [
+          "必须有真实项目投运/核准/环评等公告",
+          "项目需实际进入运营并贡献处理量",
+          "需区分控股、参股、受托运营口径对收入归属的影响"
+        ],
+        "proxies": [
+          "项目投运公告、核准/环评/开工/并网公告、设计处理能力增量；代理捕捉未来处理量增长，失效于公告后延期、产能爬坡慢或项目不并表"
+        ],
+        "daily_driver": "每日新增的项目投运、核准、环评、并网公告及产能增量事件。",
+        "cross_section": "各公司项目管线、投运节奏、设计处理能力增量、控股运营比例不同。"
+      }
+    },
+    {
+      "entity": "三峰环境（601827）财务费用与融资成本",
+      "mechanism": "利息支出减少带动财务费用率下降，进而降低期间费用率并提升净利率。",
+      "causal_chain": "原文判断财务费用率同比下降主要受利息支出减少带动 → 财务费用率下降、期间费用率下降 → 净利润和盈利质量改善。",
+      "observable_variables": [
+        "财务费用",
+        "财务费用率",
+        "利息支出",
+        "期间费用率",
+        "有息负债",
+        "长期借款",
+        "资产负债率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s110"
+        },
+        {
+          "source_id": "report_s138"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "利息支出减少带动财务费用率下降、期间费用率下降并提升净利率的机制成立；可用每日利率曲线、LPR或信用利差变化乘以各公司净浮动有息负债敞口构造日频融资成本信号，并按债务结构和利率敏感性形成截面差异。需说明这是代理，不能直接等同于已实现利息支出。",
+      "generalization": {
+        "core_mechanism": "利息支出下降，财务费用率和期间费用率下降，净利润和盈利质量改善。",
+        "generalized_logic": "可推广至有有息负债的公司，以市场利率/信用利差变化×浮动负债敞口衡量预期融资成本变化，不限定三峰环境。",
+        "removed_constraints": [
+          "解除三峰环境公司限定",
+          "解除2026H1财务费用率案例数字"
+        ],
+        "retained_constraints": [
+          "必须有有息负债和可观测的利率/信用利差敞口",
+          "固定利率占比高或债务快速偿还时市场利率代理失效",
+          "财务费用还受利息资本化、汇兑和债务重组影响"
+        ],
+        "proxies": [
+          "每日LPR/基准利率/信用利差变化×净浮动有息负债/市值；代理捕捉预期利息费用变化，失效于固定利率、债务重组或利息资本化"
+        ],
+        "daily_driver": "每日利率曲线、LPR、信用利差及公司债务重定价信息。",
+        "cross_section": "各公司净有息负债、浮动利率占比、债务期限结构和利息覆盖不同。"
+      }
+    },
+    {
+      "entity": "三峰环境（601827）国补回款与经营现金流",
+      "mechanism": "国补资金回款增加带动经营活动现金流净额改善，提升盈利含金量和业绩质量。",
+      "causal_chain": "原文判断国补资金回款增加 → 经营活动现金流净额增长 → 盈利现金含量提升、业绩质量改善 → 投资价值提升；国补回款节奏不及预期则形成反向风险。",
+      "observable_variables": [
+        "经营活动现金流净额",
+        "经营活动现金流净额同比",
+        "国补资金回款",
+        "应收账款",
+        "应收和预付款项",
+        "销售商品提供劳务收到现金/营业收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s140"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "国补资金回款增加带动经营活动现金流净额改善、提升盈利现金含量的机制成立；可用国补资金到账/回款公告作为每日新增观测，并按各公司应收国补余额和回款节奏形成截面差异。需注意回款可能已被预期，不能把会计利润改善等同于现金回款。",
+      "generalization": {
+        "core_mechanism": "国补资金回款增加，经营活动现金流净额改善，盈利现金含量和业绩质量提升。",
+        "generalized_logic": "可推广至有可再生能源补贴应收款的公司，以补贴回款公告金额相对应收补贴余额和市值衡量现金流改善，不限定三峰环境。",
+        "removed_constraints": [
+          "解除三峰环境公司限定",
+          "解除2026H1现金流案例数字"
+        ],
+        "retained_constraints": [
+          "必须有真实国补应收和回款公告",
+          "需看相对应收余额和市值，不能只看绝对金额",
+          "回款延迟或一次性冲回会削弱信号"
+        ],
+        "proxies": [
+          "国补回款公告、应收补贴余额变化、经营现金流同比；代理捕捉现金回笼，失效于回款延迟、披露不全或一次性冲回"
+        ],
+        "daily_driver": "每日新增的国补资金到账/回款公告及应收补贴变动披露。",
+        "cross_section": "各公司应收国补规模、回款节奏和现金流对补贴依赖度不同。"
+      }
+    },
+    {
+      "entity": "三峰环境（601827）归母净利润与扣非归母净利润",
+      "mechanism": "归母净利润受季度结构扰动小幅回落但扣非净利润基本持平、现金流改善，表明核心盈利稳定和业绩质量提升。",
+      "causal_chain": "原文判断归母净利润下降主要受季度结构扰动、扣非利润基本持平且现金流改善 → 核心经营盈利稳定 → 业绩质量提升 → 对估值形成支撑。",
+      "observable_variables": [
+        "归母净利润",
+        "归母净利润同比",
+        "扣非归母净利润",
+        "扣非归母净利润同比",
+        "非经常性损益",
+        "经营活动现金流净额同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s96"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "归母净利润受季度结构扰动下降但扣非利润稳定、现金流改善，表明核心盈利稳定的机制成立；可用业绩预告/快报/财报公告作为每日新增观测，并以扣非利润相对归母利润的稳定性和现金流匹配度形成截面比较。",
+      "generalization": {
+        "core_mechanism": "归母净利润受季度结构扰动下降，但扣非利润稳定、现金流改善，核心盈利稳定，业绩质量提升。",
+        "generalized_logic": "可推广至发布业绩公告的公司，以扣非利润相对归母利润的稳定性及经营现金流匹配度衡量盈利质量，不限定三峰环境。",
+        "removed_constraints": [
+          "解除三峰环境公司限定",
+          "解除2026H1单期数字"
+        ],
+        "retained_constraints": [
+          "必须有财报或业绩公告及扣非数据",
+          "需区分季节性、非经常性损益和行业周期",
+          "现金流改善需可归因于核心经营"
+        ],
+        "proxies": [
+          "财报公告日、扣非净利润同比、非经常性损益占比、经营现金流/净利润；代理捕捉核心盈利质量，失效于非经常性项目重复出现或现金流一次性改善"
+        ],
+        "daily_driver": "每日新增的业绩预告、业绩快报、财报公告及扣非、现金流披露。",
+        "cross_section": "各公司扣非利润稳定性、非经常性损益占比和现金流匹配度不同。"
+      }
+    },
+    {
+      "entity": "三峰环境（601827）海外工程与设备业务",
+      "mechanism": "国内垃圾焚烧EPC市场趋于饱和、工程建造收入回落，公司加快海外设备及工程业务拓展，可对冲收入下滑并提升工程板块毛利率。",
+      "causal_chain": "原文判断国内EPC饱和导致工程收入回落 → 海外设备及工程拓展 → 对冲工程收入下降并改善工程毛利率 → 形成“国内运营+海外装备”双轮驱动。",
+      "observable_variables": [
+        "工程建造营业收入",
+        "工程建造收入增速",
+        "工程建造毛利率",
+        "境外项目数",
+        "境外收入",
+        "设备制造收入",
+        "海外焚烧炉应用项目数/焚烧线数"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s84"
+        },
+        {
+          "source_id": "report_s60"
+        },
+        {
+          "source_id": "report_s71"
+        },
+        {
+          "source_id": "report_s80"
+        },
+        {
+          "source_id": "report_s126"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "国内EPC饱和导致工程收入回落，海外设备及工程拓展可对冲收入下降并改善工程毛利率的机制成立；可用海外工程/设备中标、合同和订单公告作为每日新增观测，并按各公司海外收入占比和订单获取能力形成截面差异。",
+      "generalization": {
+        "core_mechanism": "国内EPC市场饱和使工程收入回落，海外设备及工程拓展对冲收入下降并改善工程毛利率。",
+        "generalized_logic": "可推广至有海外工程或设备业务的环保、电力工程公司，以海外订单和合同公告衡量外拓强度，不限定三峰环境。",
+        "removed_constraints": [
+          "解除三峰环境公司限定",
+          "解除国内垃圾焚烧EPC单一行业背景"
+        ],
+        "retained_constraints": [
+          "必须有海外合同/订单公告和可确认收入",
+          "海外业务受汇率、项目执行、回款和地缘风险影响",
+          "订单不等于当期收入"
+        ],
+        "proxies": [
+          "海外工程/设备中标或合同公告、境外收入占比、在手订单；代理捕捉外拓，失效于订单延期、汇率不利或毛利率不及预期"
+        ],
+        "daily_driver": "每日新增的海外工程/设备订单、合同和中标公告。",
+        "cross_section": "各公司海外收入占比、订单获取能力、工程毛利率和汇率敞口不同。"
+      }
+    },
+    {
+      "entity": "三峰环境（601827）相对估值",
+      "mechanism": "公司作为垃圾焚烧行业领先企业，当前PE低于可比公司平均值，盈利增长下估值存在向可比均值修复的空间。",
+      "causal_chain": "原文判断公司行业领先、未来三年归母净利润复合增长5.21% → 给予2026年13xPE、目标价10.01元，高于当前价8.20元 → 估值折价修复 → 买入评级。",
+      "observable_variables": [
+        "当前PE",
+        "2026E PE",
+        "可比公司平均PE",
+        "2026E EPS",
+        "归母净利润复合增长率",
+        "目标价",
+        "当前价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s132"
+        },
+        {
+          "source_id": "report_s134"
+        },
+        {
+          "source_id": "report_s3"
+        },
+        {
+          "source_id": "report_s2"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "相对可比公司估值折价且盈利增长可推动估值向可比均值修复的机制成立；每日股价和估值倍数变化可直接构造日频信号，并按各公司PE/EVEBITDA相对行业中位数、盈利增速和风险差异形成截面比较。这里不复制目标价和13xPE的具体算术，而是使用相对估值折价与增长匹配的研究假设。",
+      "generalization": {
+        "core_mechanism": "相对可比公司估值折价，且盈利增长匹配，估值存在向可比均值修复的空间。",
+        "generalized_logic": "可推广至有盈利预测和可比组的公司，以PE/EVEBITDA相对行业中位数折价及增长调整衡量估值修复空间，不限定三峰环境。",
+        "removed_constraints": [
+          "解除三峰环境公司限定",
+          "解除四家可比公司特定组合",
+          "解除目标价10.01元和13xPE案例数字"
+        ],
+        "retained_constraints": [
+          "必须有正盈利预测、可比组和每日价格",
+          "需控制行业、增长、风险和会计口径",
+          "折价可能反映风险而非错误定价"
+        ],
+        "proxies": [
+          "每日PE/PB/EVEBITDA相对行业中位数、PEG、盈利预测调整；代理捕捉相对估值，失效于价值陷阱、可比组不可比或盈利预测偏差"
+        ],
+        "daily_driver": "每日股价、估值倍数和盈利预测/一致预期变化。",
+        "cross_section": "各公司估值倍数、盈利增速、行业可比组和风险溢价不同。"
+      }
+    },
+    {
+      "entity": "三峰环境（601827）垃圾收运业务出表",
+      "mechanism": "转让三峰城服全部控股权使垃圾收运业务出表，属于国资体系内主业整合，推动收入结构聚焦垃圾焚烧核心赛道。",
+      "causal_chain": "原文判断垃圾收运业务出表为主业整合 → 低相关业务收入退出、资源聚焦垃圾焚烧运营 → 收入结构优化和高毛利运营占比提升 → 盈利质量改善。",
+      "observable_variables": [
+        "垃圾收运业务收入",
+        "三峰城服控股权状态",
+        "主营业务构成",
+        "项目运营收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s84"
+        },
+        {
+          "source_id": "report_s80"
+        }
+      ],
+      "candidate_id": "candidate_0017",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "转让非核心子公司控股权使垃圾收运业务出表，推动收入结构聚焦高毛利运营业务的机制成立；可用股权转让/剥离/出表公告作为每日新增观测，并按各公司非核心业务占比和剥离事件形成截面差异。需区分一次性处置收益与持续经营改善。",
+      "generalization": {
+        "core_mechanism": "转让非核心子公司控股权，使低相关业务出表，收入结构聚焦高毛利运营，盈利质量改善。",
+        "generalized_logic": "可推广至公告剥离非核心业务或子公司的公司，以剥离公告和出表收入占比衡量主业聚焦，不限定三峰环境。",
+        "removed_constraints": [
+          "解除三峰环境公司限定",
+          "解除三峰城服具体案例"
+        ],
+        "retained_constraints": [
+          "必须有真实剥离公告和出表口径",
+          "需区分一次性处置收益与持续经营改善",
+          "剥离可能减少收入规模"
+        ],
+        "proxies": [
+          "剥离/股权转让公告、出表业务收入占比、处置损益；代理捕捉主业聚焦，失效于剥离仅带来一次性收益或核心业务未改善"
+        ],
+        "daily_driver": "每日新增的股权转让、剥离和出表公告。",
+        "cross_section": "各公司非核心业务占比、剥离事件、处置损益和核心业务毛利率不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "项目运营业务毛利率高、稳定性强，收入占比提升可对冲工程建造业务波动并抬升综合毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "业务结构向高毛利运营倾斜可改善毛利率和盈利稳定性的机制成立；但项目运营与工程建造收入占比、分部毛利率仅随定期报告披露，缺乏与结构变化直接对应的每日新增观测，不能用旧财报值插值或拼接无关行情构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "垃圾处理量、发电量、上网电量和蒸汽销量按实际量及协议单价确认收入，运营量增长直接驱动项目运营收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "垃圾处理量、发电量、上网电量和蒸汽销量按实际量及协议单价确认收入，运营量增长驱动运营收入的机制成立；但这些运营量指标主要按季度或半年度披露，无公开日频厂级处理量/上网电量来源，无法形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "蒸汽销量增速领先，体现热电协同和资源化利用能力增强，为运营业务提供增量收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "蒸汽销量增长和供汽价格确认供汽收入，供热协同增强运营收入的机制成立；但蒸汽销量、供汽价格和供汽收入按定期报告或合同调整披露，非每日可观测，无日频公司级蒸汽销售数据。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "存量项目运营效率改善和挖潜空间释放，可提高项目运营毛利率并抬升整体毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "存量项目效率改善可提高项目运营毛利率并抬升整体毛利率的机制成立；但吨垃圾处理收入、吨运营成本、吨发电量、产能利用率等效率指标主要来自定期披露，无每日新增观测，AI等事件也不能直接等同于存量效率改善。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "重庆国资实控和多元股东结构可为公司项目资源获取、低成本融资和规范化运营治理提供支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "国资背景可能影响项目资源获取、低成本融资和治理规范化的机制成立；但股权结构是低频或静态变量，无每日新增观测，不能仅用旧持股比例构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "公司焚烧炉技术和产品形成全球市场应用业绩，技术国产化和专利储备支持设备制造竞争力及海外销售。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "技术和专利储备支持设备制造竞争力的机制成立；但专利授权、有效专利和全球应用项目数是低频或累计量，无每日新增观测，专利公告与设备订单/收入之间链条过长，不能作为直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "研发投入增加、专利储备扩容和AI智慧焚烧部署推进运营技术升级，智慧焚烧项目占比提升可改善焚烧线运营效率。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅列示研发费用、专利数量和AI焚烧部署数量，未建立“智慧焚烧→运营效率→盈利”的明确投资传导；AI部署公告稀疏且不能直接刻画运营效率，日频代理会变成主题事件而非原文机制，截面比较也缺乏统一口径。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0014",
+      "mechanism": "供电和供汽收入按实际上网电量、蒸汽供应量及协议单价确认，电价和蒸汽价格波动直接影响运营收入。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是风险提示和收入确认政策，只说明电价及蒸汽价格波动会影响运营收入，没有给出方向性投资判断或预期收益含义；且垃圾焚烧上网电价和供汽价格多为政策或合同定价，非每日可观测，无法形成直接日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "工程承包按履约进度确认收入，项目建设及收入确认节奏会影响工程建造收入和总营收的期间分布。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "工程建造按履约进度确认收入，收入确认节奏会影响工程收入和总营收波动的机制成立；高毛利运营占比提升可平滑波动。但合同履约进度、已发生成本占比和在项目进度仅定期披露，无每日新增观测，不能用日频行情替代项目进度。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "澳门联营体项目上年投运或接管后在次年形成同比翘尾贡献，影响短期运营收入和营收增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "澳门联营体项目上年投运形成同比翘尾是公司特定、一次性事件，依赖具体投运时点和项目；不能形成通用日频截面规则，且次年翘尾是旧事件机械延续，不属于每日新增信息。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "利息支出减少带动财务费用率下降，进而降低期间费用率并提升净利率。",
+      "reason": "原文机制依赖利息支出和浮动有息负债重定价，但Wind A股表索引未提供日频利率曲线、LPR或信用利差数据，也缺少按重定价日拆分的浮动/固定有息负债结构；仅用季度财务费用或债务余额无法构成日频截面信号。若用股价或无关行情代理利率会改变机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "利息支出减少带动财务费用率下降、期间费用率下降并提升净利率的机制成立；可用每日利率曲线、LPR或信用利差变化乘以各公司净浮动有息负债敞口构造日频融资成本信号，并按债务结构和利率敏感性形成截面差异。需说明这是代理，不能直接等同于已实现利息支出。",
+          "generalization": {
+            "core_mechanism": "利息支出下降，财务费用率和期间费用率下降，净利润和盈利质量改善。",
+            "generalized_logic": "可推广至有有息负债的公司，以市场利率/信用利差变化×浮动负债敞口衡量预期融资成本变化，不限定三峰环境。",
+            "removed_constraints": [
+              "解除三峰环境公司限定",
+              "解除2026H1财务费用率案例数字"
+            ],
+            "retained_constraints": [
+              "必须有有息负债和可观测的利率/信用利差敞口",
+              "固定利率占比高或债务快速偿还时市场利率代理失效",
+              "财务费用还受利息资本化、汇兑和债务重组影响"
+            ],
+            "proxies": [
+              "每日LPR/基准利率/信用利差变化×净浮动有息负债/市值；代理捕捉预期利息费用变化，失效于固定利率、债务重组或利息资本化"
+            ],
+            "daily_driver": "每日利率曲线、LPR、信用利差及公司债务重定价信息。",
+            "cross_section": "各公司净有息负债、浮动利率占比、债务期限结构和利息覆盖不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "国补资金回款增加带动经营活动现金流净额改善，提升盈利含金量和业绩质量。",
+      "reason": "国补回款和应收补贴余额缺少结构化日频字段；AShareCashFlow为定期报告低频数据，公告中的国补到账金额不完整且不可稳定识别。若仅按财报更新则不是日频信号，若用一般经营现金流同比则丢失国补回款机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "国补资金回款增加带动经营活动现金流净额改善、提升盈利现金含量的机制成立；可用国补资金到账/回款公告作为每日新增观测，并按各公司应收国补余额和回款节奏形成截面差异。需注意回款可能已被预期，不能把会计利润改善等同于现金回款。",
+          "generalization": {
+            "core_mechanism": "国补资金回款增加，经营活动现金流净额改善，盈利现金含量和业绩质量提升。",
+            "generalized_logic": "可推广至有可再生能源补贴应收款的公司，以补贴回款公告金额相对应收补贴余额和市值衡量现金流改善，不限定三峰环境。",
+            "removed_constraints": [
+              "解除三峰环境公司限定",
+              "解除2026H1现金流案例数字"
+            ],
+            "retained_constraints": [
+              "必须有真实国补应收和回款公告",
+              "需看相对应收余额和市值，不能只看绝对金额",
+              "回款延迟或一次性冲回会削弱信号"
+            ],
+            "proxies": [
+              "国补回款公告、应收补贴余额变化、经营现金流同比；代理捕捉现金回笼，失效于回款延迟、披露不全或一次性冲回"
+            ],
+            "daily_driver": "每日新增的国补资金到账/回款公告及应收补贴变动披露。",
+            "cross_section": "各公司应收国补规模、回款节奏和现金流对补贴依赖度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "归母净利润受季度结构扰动小幅回落但扣非净利润基本持平、现金流改善，表明核心盈利稳定和业绩质量提升。",
+      "reason": "归母/扣非利润和经营现金流均为定期报告低频数据；业绩预告/快报也按季度事件发布。缺少与核心盈利质量直接相关的日频观测，若用公告后价格反应或动量替代则改变原文机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "归母净利润受季度结构扰动下降但扣非利润稳定、现金流改善，表明核心盈利稳定的机制成立；可用业绩预告/快报/财报公告作为每日新增观测，并以扣非利润相对归母利润的稳定性和现金流匹配度形成截面比较。",
+          "generalization": {
+            "core_mechanism": "归母净利润受季度结构扰动下降，但扣非利润稳定、现金流改善，核心盈利稳定，业绩质量提升。",
+            "generalized_logic": "可推广至发布业绩公告的公司，以扣非利润相对归母利润的稳定性及经营现金流匹配度衡量盈利质量，不限定三峰环境。",
+            "removed_constraints": [
+              "解除三峰环境公司限定",
+              "解除2026H1单期数字"
+            ],
+            "retained_constraints": [
+              "必须有财报或业绩公告及扣非数据",
+              "需区分季节性、非经常性损益和行业周期",
+              "现金流改善需可归因于核心经营"
+            ],
+            "proxies": [
+              "财报公告日、扣非净利润同比、非经常性损益占比、经营现金流/净利润；代理捕捉核心盈利质量，失效于非经常性项目重复出现或现金流一次性改善"
+            ],
+            "daily_driver": "每日新增的业绩预告、业绩快报、财报公告及扣非、现金流披露。",
+            "cross_section": "各公司扣非利润稳定性、非经常性损益占比和现金流匹配度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "CommissionedWasteCapacityIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CommissionedWasteCapacityIntensity",
+            "entity": "具备项目投运/并网公告披露的新增设计处理能力以及日频总市值数据的股票",
+            "family": "ProjectPipelineCapacity",
+            "logic": "原文判断在手投运项目数量和设计处理能力是垃圾处理量及运营收入的基础，新增项目投运和产能释放推动处理量与收入增长，投运不及预期则形成反向风险。对具备项目投运公告的股票，以过去252个交易日公告的新增投运/并网设计处理能力相对总市值的强度度量未来运营量增长的单位市值暴露；新增产能越多且市值越小，预期运营收入增量对每股价值的贡献越大。个股差异来自各公司项目投运节奏、披露的新增处理能力和市值规模，而非行业共同值。",
+            "formula": "rolling_sum(COMMISSIONED_CAPACITY_INCREMENT, 252) / MARKET_CAP",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，窗口252个交易日，min_periods=1，对窗口内每日COMMISSIONED_CAPACITY_INCREMENT求和；无事件日记0；不滞后；不跨股票；窗口不足时按已有事件计算。"
+            },
+            "inputs": {
+              "COMMISSIONED_CAPACITY_INCREMENT": "每只股票在观察日公告的新增投运/并网垃圾焚烧项目设计处理能力，吨/日；无符合条件的公告为0；按公告披露日对齐；未披露产能的事件不计入。",
+              "MARKET_CAP": "每只股票观察日总市值，人民币亿元；日频；缺失或非正时因子缺失。"
+            },
+            "daily_update_variables": [
+              "COMMISSIONED_CAPACITY_INCREMENT",
+              "MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新披露的投运/并网公告把新增设计处理能力加入252日窗口，旧于窗口的事件移出；总市值按交易日更新并作为分母，因此即使无新公告，存量事件仍在窗口内随市值变化。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；事件滚动窗口252个交易日；公告按实际披露日对齐；不使用未来信息；窗口不足按可得事件计算。",
+            "comparison": "同日横截面比较过去252个交易日新增投运设计处理能力除以观察日总市值；值越高表示单位市值对应的新增运营产能越多，预期未来处理量和运营收入增长的单位市值贡献越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "项目投运公告需披露设计处理能力，未披露则不能计入。",
+              "仅纳入已投运或并网项目，不把单纯核准/环评当作已投产。",
+              "总市值口径以Wind可得字段为准；缺失或非正置缺失。",
+              "新增产能到收入存在爬坡期，因子不保证当期收入实现。",
+              "事件公告日按实际披露日对齐，防止前视。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "按证券代码、事件类型和事件内容识别垃圾焚烧项目投运、并网、延期等公告",
+                  "提取公告披露的新增设计处理能力（吨/日）及其发生日、披露日",
+                  "未披露设计处理能力或无法确认属于投运/并网的事件不进入求和"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "公告标题、摘要和披露日期，用于补充验证项目投运/并网公告及产能口径",
+                  "按公告实际披露日作为可得时点"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "观察日总市值（或可得的总市值口径），人民币亿元",
+                  "按交易日对齐，缺失或非正时因子置缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "f3cb4dde34963bcbac029469a5e695e6446547ff17a61ec1eb4fec2ff16eed50"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_templateid",
+                  "s_event_content"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断在手投运项目数量和设计处理能力是垃圾处理量及运营收入的基础，新增项目投运和产能释放推动处理量与收入增长，投运不及预期则形成反向风险。对具备项目投运公告的股票，以过去252个交易日公告的新增投运/并网设计处理能力相对总市值的强度度量未来运营量增长的单位市值暴露；新增产能越多且市值越小，预期运营收入增量对每股价值的贡献越大。个股差异来自各公司项目投运节奏、披露的新增处理能力和市值规模，而非行业共同值。",
+      "formula": "rolling_sum(COMMISSIONED_CAPACITY_INCREMENT, 252) / MARKET_CAP",
+      "daily_update_variables": [
+        "COMMISSIONED_CAPACITY_INCREMENT",
+        "MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每日新披露的投运/并网公告把新增设计处理能力加入252日窗口，旧于窗口的事件移出；总市值按交易日更新并作为分母，因此即使无新公告，存量事件仍在窗口内随市值变化。",
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将投运项目数量、设计处理能力与垃圾处理量和运营收入相连，新增投运及产能释放是明确事件；可用项目投运、核准、环评、并网等公告作为每日新增观测，并按各公司项目管线和产能增量差异形成截面比较。需保留项目实际投运并贡献处理量的必要条件。",
+          "generalization": {
+            "core_mechanism": "新增焚烧项目投运/产能释放，推动垃圾处理量增加和项目运营收入增长；投运不及预期则形成反向风险。",
+            "generalized_logic": "可推广至具备垃圾焚烧或固废运营项目管线的公司，以项目投运公告和设计处理能力变化衡量未来运营量增长，不限定三峰环境。",
+            "removed_constraints": [
+              "解除三峰环境公司限定",
+              "解除53个项目、45个控股受托项目等案例数字",
+              "解除单一报告期限制"
+            ],
+            "retained_constraints": [
+              "必须有真实项目投运/核准/环评等公告",
+              "项目需实际进入运营并贡献处理量",
+              "需区分控股、参股、受托运营口径对收入归属的影响"
+            ],
+            "proxies": [
+              "项目投运公告、核准/环评/开工/并网公告、设计处理能力增量；代理捕捉未来处理量增长，失效于公告后延期、产能爬坡慢或项目不并表"
+            ],
+            "daily_driver": "每日新增的项目投运、核准、环评、并网公告及产能增量事件。",
+            "cross_section": "各公司项目管线、投运节奏、设计处理能力增量、控股运营比例不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"产能提取对整篇公告按目标词句汇总，未与实际投运/并网判定绑定到同一子句；同一公告内计划/核准/环评/在建项目披露的日处理能力会被一并计入（例如“已投产500吨，另拟建2000吨”被提取为2500吨），违反“仅纳入已投运/并网项目、不把单纯核准/环评当作已投产”的必要条件。应只在被判定为实际投运/并网语义的子句内提取对应产能。；输出被硬性限制为 date >= 2020-01-01，定义对日频输出未规定起始日期；该截断会丢弃 2020 年以前全部日频观测，造成日期覆盖与按可得数据计算的口径不一致。应按可得数据输出完整日频区间，252 日窗口所需历史仅用于计算而非作为输出起点限制。；同一证券同一公告日无条件只保留 source_priority 最小的来源（filings 优先）并整表丢弃另一来源记录，若当日公司在两个表分别披露不同投运项目，会漏计独立项目的产能增量。去重应以确认是同一事件为前提，否则不应在同一证券同一公告日整表丢弃另一来源。\", \"evaluation\": {\"static_warnings\": [\"L348 B905 `zip()` without an explicit `strict=` parameter\"], \"attempts\": 3, \"review\": {\"errors\": [\"产能提取对整篇公告按目标词句汇总，未与实际投运/并网判定绑定到同一子句；同一公告内计划/核准/环评/在建项目披露的日处理能力会被一并计入（例如“已投产500吨，另拟建2000吨”被提取为2500吨），违反“仅纳入已投运/并网项目、不把单纯核准/环评当作已投产”的必要条件。应只在被判定为实际投运/并网语义的子句内提取对应产能。\", \"输出被硬性限制为 date >= 2020-01-01，定义对日频输出未规定起始日期；该截断会丢弃 2020 年以前全部日频观测，造成日期覆盖与按可得数据计算的口径不一致。应按可得数据输出完整日频区间，252 日窗口所需历史仅用于计算而非作为输出起点限制。\", \"同一证券同一公告日无条件只保留 source_priority 最小的来源（filings 优先）并整表丢弃另一来源记录，若当日公司在两个表分别披露不同投运项目，会漏计独立项目的产能增量。去重应以确认是同一事件为前提，否则不应在同一证券同一公告日整表丢弃另一来源。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码将输出起始日硬编码为 2020-01-01，并据此限定证券范围，因子定义未要求该日期限制，会遗漏 2020 年前的有效数据并改变输出覆盖；应移除该固定起始日，按可用市值数据确定输出日期范围。；事件去重使用 instrument、ann_date、capacity 作为键，会把同一天公告的多个相同设计处理能力项目误判为重复而只保留一个，导致新增产能低估；应使用能区分公告/项目的唯一标识或保留不同公告文本，避免按产能值去重。；extract_capacity 对同一公告文本内所有匹配到的产能直接求和，标题和摘要重复披露同一项目产能时会重复计入；应对同一公告内的重复产能提及去重，或采用能区分多项目与重复描述的提取方式。；产能提取正则要求“处理能力/处理规模/日处理能力”等词紧邻数字，常见“日处理生活垃圾2000吨”等披露会被漏掉，导致新增产能低估；应扩展提取规则覆盖此类明确披露日处理量的表述。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "公告筛选仅用“投运|投产|并网”，未排除“拟投运”“计划投产”“预计并网”“尚未投产”等计划性或否定性表述，会把未实际投运的项目按公告日计入252日新增产能；应增加实际投产/并网语义判断，并排除计划、核准、环评等未投产表述。；产能提取正则包含“污泥|污水”及泛化“处理能力”，且未要求产能数字与垃圾焚烧项目术语邻近，公告中同时出现垃圾焚烧和配套污水处理能力时会误计非焚烧或辅助产能；应将提取上下文限定为垃圾焚烧/生活垃圾焚烧/固废焚烧的设计处理能力，并排除污水、污泥等非目标口径。；AShareMajorEvent与AShareCompanyfilings直接拼接后仅按instrument+ann_date+text+capacity去重，同一公告在两表文本不同时仍会重复计入新增产能；应按事件/项目身份统一去重或设定主表优先，避免同一投运事件被重复求和。；同一公告内用set(nums)去重会把两个相同设计处理能力的独立项目合并为一个，导致新增产能低估；应只去除标题/摘要等重复文本造成的同一项目重复披露，不能按产能数值去重。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "IndustryRelativePEGDiscount",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "IndustryRelativePEGDiscount",
+            "entity": "具备日频PE_TTM、一致预期当前及下一财年净利润、观察日行业分类的股票",
+            "family": "RelativeValuation",
+            "logic": "原文判断公司作为行业领先企业，当前PE低于可比公司平均值，在盈利增长匹配下估值存在向可比均值修复空间。对具备一致预期和行业分类的股票，以个股PEG相对同日同行业中位PEG的折价度量增长调整后的相对估值折价；PEG=PE_TTM/下一财年预测净利润增速（百分点），折价越大表示相对行业增长调整后估值越便宜。个股差异来自各自PE、预测增速和行业基准。",
+            "formula": "industry_median(PE_TTM / ((FORECAST_NET_PROFIT_NEXT_FY / FORECAST_NET_PROFIT_CURRENT_FY - 1) * 100), INDUSTRY_CODE) - PE_TTM / ((FORECAST_NET_PROFIT_NEXT_FY / FORECAST_NET_PROFIT_CURRENT_FY - 1) * 100)",
+            "operators": {
+              "INDUSTRY_MEDIAN": "按交易日和INDUSTRY_CODE分组，对组内PE_TTM/((FORECAST_NET_PROFIT_NEXT_FY/FORECAST_NET_PROFIT_CURRENT_FY-1)*100)取中位数；仅组内有效值不少于3只时计算，否则置缺失；不滞后；中位数对并列不敏感，不做额外排名。"
+            },
+            "inputs": {
+              "PE_TTM": "每只股票观察日市盈率TTM，倍；日频；非正或缺失时因子缺失。",
+              "FORECAST_NET_PROFIT_CURRENT_FY": "每只股票最新可得一致预期当前财年归母净利润，人民币元；按数据发布时点对齐；非正或缺失时因子缺失。",
+              "FORECAST_NET_PROFIT_NEXT_FY": "每只股票最新可得一致预期下一财年归母净利润，人民币元；按数据发布时点对齐；非正或缺失时因子缺失。",
+              "INDUSTRY_CODE": "每只股票观察日有效的行业分类代码；用于同日同行业分组；行业归属按调整日期对齐。"
+            },
+            "daily_update_variables": [
+              "PE_TTM",
+              "FORECAST_NET_PROFIT_CURRENT_FY",
+              "FORECAST_NET_PROFIT_NEXT_FY"
+            ],
+            "daily_change_mechanism": "每日PE_TTM随收盘价变化，一致预期净利润在发布或修订时变化，行业PEG中位数随同日组内成分更新；因子每日重算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PE_TTM日频；一致预期取观察日最新可得版本；行业分类按观察日有效区间；不额外设置滚动窗口。",
+            "comparison": "同日同行业截面比较个股PEG与行业中位PEG之差；PEG=PE_TTM/预测净利润同比增速（百分点）；差值越高表示相对行业增长调整后估值折价越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "使用下一财年一致预期净利润同比增速作为原文三年复合增速的日频可得代理。",
+              "PEG仅在预测净利润增速为正且当前财年预测净利润为正时有意义，否则置缺失。",
+              "行业分组采用观察日有效行业分类；组内有效股票少于3只时中位数置缺失。",
+              "相对折价可能反映风险或预测偏差，不保证估值修复。",
+              "一致预期按实际发布时点对齐，不使用未来修订值。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "观察日PE_TTM，倍；若表内无现成字段，可由收盘价与每股收益字段计算",
+                  "按交易日对齐，PE非正或缺失置缺失"
+                ]
+              },
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "最新可得一致预期当前财年和下一财年归母净利润，人民币元",
+                  "按数据发布或修订时点对齐，缺失置缺失"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "观察日有效的行业分类代码，用于同日行业内截面中位数分组",
+                  "行业归属区间和调整日期，按观察日有效版本对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0013"
+            ],
+            "definition_sha256": "fe3f0f3119468916fa25d43a28cf0b775d18277afb0d75f00b341e3df87c2fdb"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "s_est_yeartype",
+                  "consen_data_cycle_typ",
+                  "net_profit_avg"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断公司作为行业领先企业，当前PE低于可比公司平均值，在盈利增长匹配下估值存在向可比均值修复空间。对具备一致预期和行业分类的股票，以个股PEG相对同日同行业中位PEG的折价度量增长调整后的相对估值折价；PEG=PE_TTM/下一财年预测净利润增速（百分点），折价越大表示相对行业增长调整后估值越便宜。个股差异来自各自PE、预测增速和行业基准。",
+      "formula": "industry_median(PE_TTM / ((FORECAST_NET_PROFIT_NEXT_FY / FORECAST_NET_PROFIT_CURRENT_FY - 1) * 100), INDUSTRY_CODE) - PE_TTM / ((FORECAST_NET_PROFIT_NEXT_FY / FORECAST_NET_PROFIT_CURRENT_FY - 1) * 100)",
+      "daily_update_variables": [
+        "PE_TTM",
+        "FORECAST_NET_PROFIT_CURRENT_FY",
+        "FORECAST_NET_PROFIT_NEXT_FY"
+      ],
+      "daily_change_mechanism": "每日PE_TTM随收盘价变化，一致预期净利润在发布或修订时变化，行业PEG中位数随同日组内成分更新；因子每日重算。",
+      "candidate_ids": [
+        "candidate_0013"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "相对可比公司估值折价且盈利增长可推动估值向可比均值修复的机制成立；每日股价和估值倍数变化可直接构造日频信号，并按各公司PE/EVEBITDA相对行业中位数、盈利增速和风险差异形成截面比较。这里不复制目标价和13xPE的具体算术，而是使用相对估值折价与增长匹配的研究假设。",
+          "generalization": {
+            "core_mechanism": "相对可比公司估值折价，且盈利增长匹配，估值存在向可比均值修复的空间。",
+            "generalized_logic": "可推广至有盈利预测和可比组的公司，以PE/EVEBITDA相对行业中位数折价及增长调整衡量估值修复空间，不限定三峰环境。",
+            "removed_constraints": [
+              "解除三峰环境公司限定",
+              "解除四家可比公司特定组合",
+              "解除目标价10.01元和13xPE案例数字"
+            ],
+            "retained_constraints": [
+              "必须有正盈利预测、可比组和每日价格",
+              "需控制行业、增长、风险和会计口径",
+              "折价可能反映风险而非错误定价"
+            ],
+            "proxies": [
+              "每日PE/PB/EVEBITDA相对行业中位数、PEG、盈利预测调整；代理捕捉相对估值，失效于价值陷阱、可比组不可比或盈利预测偏差"
+            ],
+            "daily_driver": "每日股价、估值倍数和盈利预测/一致预期变化。",
+            "cross_section": "各公司估值倍数、盈利增速、行业可比组和风险溢价不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码硬编码 2020-01-01 作为日历和最终输出的起始日，因子定义未要求该日期限制，会误删 2020 年前的有效交易日和股票；应移除该起始日过滤，按全部可用交易日计算并输出。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码硬编码 2020-01-01 作为日历和最终输出的起始日，因子定义未要求该日期限制，会误删 2020 年前的有效交易日和股票；应移除该起始日过滤，按全部可用交易日计算并输出。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "一致预期表已声明 s_est_yeartype 与 consen_data_cycle_typ 字段，但实现完全未使用，仅用 est_report_dt 的 12-31 与年份推断当前/下一财年，可能把非年度口径或不同周期类型的预测混入，导致当前/下一财年净利润取错。应按字段实际含义筛选年度预测及周期类型后再对齐，不得猜测编码。；一致预期按 (instrument, target_year, est_dt) 对 net_profit_avg 取均值，若同一发布日存在多个周期/口径记录会人为平均，改变“最新可得版本”的取值；应先按业务口径确定唯一记录，再按 est_dt 向后取最新值。；行业分类 merge_asof 仅取 entry_dt 最新的记录，若该记录 remove_dt 已过期则直接置空，未回退到仍有效的更早行业记录，会误删观察日实际有效的行业归属；应在有效区间内选择观察日有效的行业记录。；代码硬编码 start_date = 2020-01-01 并对日历、PE 及最终输出统一截断，因子定义未要求该起始日，会人为删除 2020 年以前的有效股票日记录；应移除此人为起点，按每日有效数据自然确定计算对象。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "NonCoreDivestitureRevenueShare",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "NonCoreDivestitureRevenueShare",
+            "entity": "具备非核心业务剥离/出表公告披露的被剥离业务收入及最新TTM营业收入数据的股票",
+            "family": "CorporateRestructuring",
+            "logic": "原文判断转让三峰城服全部控股权使垃圾收运业务出表，属国资体系内主业整合，推动收入结构聚焦垃圾焚烧核心赛道并提升高毛利运营占比。对公告剥离非核心业务的股票，以过去252个交易日公告的被剥离非核心业务收入相对最新TTM营业收入的比重度量主业聚焦强度；剥离收入占比越高，收入结构向核心业务集中的潜在幅度越大。个股差异来自各公司剥离标的、被剥离业务收入和营业收入规模。",
+            "formula": "rolling_sum(DIVESTED_NONCORE_REVENUE, 252) / OPERATING_REVENUE_TTM",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，窗口252个交易日，min_periods=1，对窗口内每日DIVESTED_NONCORE_REVENUE求和；无事件日记0；不滞后；不跨股票；窗口不足时按已有事件计算。"
+            },
+            "inputs": {
+              "DIVESTED_NONCORE_REVENUE": "每只股票在观察日公告的剥离/出表非核心业务最近年度营业收入，人民币元；无符合条件公告为0；按公告披露日对齐；无法确认被剥离业务收入口径的公告不计入。",
+              "OPERATING_REVENUE_TTM": "每只股票最新可得TTM营业收入，人民币元；按报告披露日对齐；分母非正或缺失时因子缺失。"
+            },
+            "daily_update_variables": [
+              "DIVESTED_NONCORE_REVENUE",
+              "OPERATING_REVENUE_TTM"
+            ],
+            "daily_change_mechanism": "每日新公告的剥离业务收入进入252日窗口，超过窗口的旧公告移出；营业收入TTM在财报更新时调整分母，从而改变剥离收入相对收入规模的比重。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；剥离事件滚动窗口252个交易日；营业收入取最新可得TTM；公告按披露日对齐；财务数据按观察日实际可得版本对齐。",
+            "comparison": "同日横截面比较过去252个交易日公告的被剥离非核心业务收入与最新TTM营业收入之比；值越高表示通过剥离非核心业务实现收入结构聚焦的幅度越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "被剥离业务需可识别为非核心且公告披露其最近年度营业收入；仅披露处置损益或交易对价的不计入。",
+              "剥离可能减少收入规模，因子度量聚焦强度而非当期利润增厚。",
+              "营业收入TTM按观察日实际可得版本对齐；缺失则因子缺失。",
+              "一次性处置收益与持续经营改善需区分，因子不使用处置损益。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "识别股权转让、子公司剥离、出表公告",
+                  "提取被剥离非核心业务最近年度营业收入及披露日",
+                  "区分处置损益与持续经营收入"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "公告标题、摘要和披露日期，用于补充验证剥离标的和出表口径",
+                  "按公告实际披露日作为可得时点"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "最新可得TTM营业收入，人民币元",
+                  "报告期和披露日期，按观察日实际可得版本对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0017"
+            ],
+            "definition_sha256": "f3057153aca868cdd8431a2cc6d6f2192c1c7110054ddab56f1b44cfd67ccb96"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_templateid",
+                  "s_event_content"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断转让三峰城服全部控股权使垃圾收运业务出表，属国资体系内主业整合，推动收入结构聚焦垃圾焚烧核心赛道并提升高毛利运营占比。对公告剥离非核心业务的股票，以过去252个交易日公告的被剥离非核心业务收入相对最新TTM营业收入的比重度量主业聚焦强度；剥离收入占比越高，收入结构向核心业务集中的潜在幅度越大。个股差异来自各公司剥离标的、被剥离业务收入和营业收入规模。",
+      "formula": "rolling_sum(DIVESTED_NONCORE_REVENUE, 252) / OPERATING_REVENUE_TTM",
+      "daily_update_variables": [
+        "DIVESTED_NONCORE_REVENUE",
+        "OPERATING_REVENUE_TTM"
+      ],
+      "daily_change_mechanism": "每日新公告的剥离业务收入进入252日窗口，超过窗口的旧公告移出；营业收入TTM在财报更新时调整分母，从而改变剥离收入相对收入规模的比重。",
+      "candidate_ids": [
+        "candidate_0017"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0017",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "转让非核心子公司控股权使垃圾收运业务出表，推动收入结构聚焦高毛利运营业务的机制成立；可用股权转让/剥离/出表公告作为每日新增观测，并按各公司非核心业务占比和剥离事件形成截面差异。需区分一次性处置收益与持续经营改善。",
+          "generalization": {
+            "core_mechanism": "转让非核心子公司控股权，使低相关业务出表，收入结构聚焦高毛利运营，盈利质量改善。",
+            "generalized_logic": "可推广至公告剥离非核心业务或子公司的公司，以剥离公告和出表收入占比衡量主业聚焦，不限定三峰环境。",
+            "removed_constraints": [
+              "解除三峰环境公司限定",
+              "解除三峰城服具体案例"
+            ],
+            "retained_constraints": [
+              "必须有真实剥离公告和出表口径",
+              "需区分一次性处置收益与持续经营改善",
+              "剥离可能减少收入规模"
+            ],
+            "proxies": [
+              "剥离/股权转让公告、出表业务收入占比、处置损益；代理捕捉主业聚焦，失效于剥离仅带来一次性收益或核心业务未改善"
+            ],
+            "daily_driver": "每日新增的股权转让、剥离和出表公告。",
+            "cross_section": "各公司非核心业务占比、剥离事件、处置损益和核心业务毛利率不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"TTM 公式中上一年度全年营业收入所用的报告期取成了“当前报告期所在年份的12-31”（prior_q4_period = year-12-31），而 Q1–Q3 的 TTM 需要的是“上一年度的12-31”年报。按现写法在观察日该年报尚未披露，会取到 NaN，导致 Q1–Q3 的 TTM 恒为缺失、因子在一年中大部分时间缺失或错误。应改为以报告期年份减一后的 12-31 作为上一年年报报告期。；计算 oper_rev 时按 statement_type 分组并用“最新可得时间、报告期、statement_type 排序取最后一条”的方式在三张报表口径间选取，未固定为合并报表口径；当同一报告期同时存在合并报表与母公司报表时会随机取到母公司单体营业收入，使 TTM 分母偏小、因子被放大且口径在日期上不稳定。应统一固定使用合并报表口径的 oper_rev，再计算 TTM 与分母。\", \"evaluation\": {\"static_warnings\": [\"L217 B023 Function definition does not bind loop variable `fv`\"], \"attempts\": 3, \"review\": {\"errors\": [\"TTM 公式中上一年度全年营业收入所用的报告期取成了“当前报告期所在年份的12-31”（prior_q4_period = year-12-31），而 Q1–Q3 的 TTM 需要的是“上一年度的12-31”年报。按现写法在观察日该年报尚未披露，会取到 NaN，导致 Q1–Q3 的 TTM 恒为缺失、因子在一年中大部分时间缺失或错误。应改为以报告期年份减一后的 12-31 作为上一年年报报告期。\", \"计算 oper_rev 时按 statement_type 分组并用“最新可得时间、报告期、statement_type 排序取最后一条”的方式在三张报表口径间选取，未固定为合并报表口径；当同一报告期同时存在合并报表与母公司报表时会随机取到母公司单体营业收入，使 TTM 分母偏小、因子被放大且口径在日期上不稳定。应统一固定使用合并报表口径的 oper_rev，再计算 TTM 与分母。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 203 行 merge_asof 右表需要按 'avail_date' 全局升序。请在参数中显式使用 .sort_values('avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "OverseasEngineeringOrderIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "OverseasEngineeringOrderIntensity",
+            "entity": "具备境外工程/设备订单公告金额及工程建造/设备制造业务收入数据的股票",
+            "family": "OverseasExpansion",
+            "logic": "原文判断国内垃圾焚烧EPC市场趋于饱和使工程建造收入回落，公司通过海外设备及工程业务拓展对冲收入下降并改善工程毛利率。对具备境外工程/设备合同公告的股票，以过去252个交易日公告的境外订单金额相对最新TTM工程建造/设备制造业务收入的强度度量外拓力度；境外订单相对现有工程收入越高，未来工程收入回补和结构改善的潜在幅度越大。个股差异来自各公司海外订单获取、合同金额和工程业务规模。",
+            "formula": "rolling_sum(OVERSEAS_ENGINEERING_ORDER_AMOUNT, 252) / ENGINEERING_REVENUE_TTM",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，窗口252个交易日，min_periods=1，对窗口内每日OVERSEAS_ENGINEERING_ORDER_AMOUNT求和；无事件日记0；不滞后；不跨股票；窗口不足时按已有事件计算。"
+            },
+            "inputs": {
+              "OVERSEAS_ENGINEERING_ORDER_AMOUNT": "每只股票在观察日公告的境外工程/设备合同、中标或订单金额，人民币元；无符合条件公告为0；按公告披露日对齐；仅计入项目所在地在境外且有明确金额的合同。",
+              "ENGINEERING_REVENUE_TTM": "每只股票最新可得TTM工程建造/设备制造业务收入，人民币元；按报告披露日对齐；分母非正或缺失时因子缺失。"
+            },
+            "daily_update_variables": [
+              "OVERSEAS_ENGINEERING_ORDER_AMOUNT",
+              "ENGINEERING_REVENUE_TTM"
+            ],
+            "daily_change_mechanism": "每日新公告的境外订单进入252日窗口，超过窗口的旧订单移出；工程收入TTM在财报或分部数据更新时调整分母，从而改变订单存量相对工程业务规模的强度。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；订单滚动窗口252个交易日；工程收入取最新可得TTM；公告按披露日对齐；财务数据按观察日实际可得版本对齐。",
+            "comparison": "同日横截面比较过去252个交易日境外工程/设备订单金额与最新TTM工程建造/设备制造收入之比；值越高表示海外外拓相对现有工程业务规模越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "境外订单公告需披露合同金额和项目所在地，未披露金额的订单不计入。",
+              "订单不等于当期收入，执行进度、汇率和回款风险会影响最终确认。",
+              "工程建造/设备制造收入从分部数据构造TTM；若公司不披露该分部则因子缺失。",
+              "因子不直接度量毛利率改善，只以外拓强度作为代理。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "识别海外工程/设备中标、合同签署、订单公告",
+                  "提取合同或订单金额、币种、披露日和项目所在地",
+                  "仅计入境外工程或设备合同"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "公告标题、摘要和披露日期，用于补充验证海外订单金额与合同对手方",
+                  "按公告实际披露日作为可得时点"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务项目拆分工程建造/设备制造收入，取最新可得报告期并构造TTM或年化口径",
+                  "报告期和披露日期，按观察日实际可得版本对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "cf69062c57eadf81b819fb7142f84420538f0ba7cf3a1694a56f16c7586f6e45"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 只有报告期 report_period 和入库更新时间 opdate，缺少披露日/实际可得日期，无法按观察日时点构造 ENGINEERING_REVENUE_TTM 并保证不使用未来信息（opdate 为入库时间不可替代业务可得时点）；同时 AShareMajorEvent 无结构化的境外工程/设备订单金额及项目所在地字段，仅有自由文本 s_event_content，OVERSEAS_ENGINEERING_ORDER_AMOUNT 的金额口径与可得时点不可可靠表达，故 denominator 与 numerator 均缺必要业务字段。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 只有报告期 report_period 和入库更新时间 opdate，缺少披露日/实际可得日期，无法按观察日时点构造 ENGINEERING_REVENUE_TTM 并保证不使用未来信息（opdate 为入库时间不可替代业务可得时点）；同时 AShareMajorEvent 无结构化的境外工程/设备订单金额及项目所在地字段，仅有自由文本 s_event_content，OVERSEAS_ENGINEERING_ORDER_AMOUNT 的金额口径与可得时点不可可靠表达，故 denominator 与 numerator 均缺必要业务字段。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareMajorEvent",
+              "requirements": [
+                "事件类型、事件内容、发生日、披露日、证券标识；用于识别境外工程/设备合同、中标或订单事件",
+                "提取合同或订单金额、币种、项目所在地；仅计入项目所在地在境外且有明确金额的合同，按公告披露日对齐",
+                "需核实是否具备结构化金额与项目所在地字段；若仅有自由文本，需保留用于公告核实与解析"
+              ]
+            },
+            {
+              "table": "AShareCompanyfilings",
+              "requirements": [
+                "公告标题、摘要、披露日期、证券标识；用于补充识别和验证境外工程/设备订单公告",
+                "提取或核验合同金额、币种、项目所在地及合同对手方；按公告实际披露日作为可得时点"
+              ]
+            },
+            {
+              "table": "AShareAnnInf",
+              "requirements": [
+                "公告标题、栏目、披露日期、证券标识、公告链接或正文；用于定位并核验境外工程/设备合同、中标或订单公告",
+                "提取或核验合同金额、币种、项目所在地；仅计入境外且有明确金额的合同，按实际披露日对齐"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按主营业务项目拆分工程建造/设备制造收入，提供分部收入金额和报告期",
+                "取最新可得报告期并构造TTM工程建造/设备制造业务收入；分母非正或缺失时因子缺失",
+                "需结合报告披露日期确定观察日实际可得版本，避免使用未来信息"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告预计披露日期、实际披露日期及更正披露日期，按报告期匹配",
+                "用于确定AShareSalesSegment分部收入在观察日的实际可得时点，保证ENGINEERING_REVENUE_TTM按披露日对齐"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "OVERSEAS_ENGINEERING_ORDER_AMOUNT 缺少结构化字段：AShareMajorEvent 仅有自由文本 s_event_content，AShareCompanyfilings/AShareAnnInf 仅有标题或摘要文本，均无境外工程/设备合同、中标或订单的金额、币种及项目所在地字段，无法按公告披露日可靠计算境外订单金额。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：OVERSEAS_ENGINEERING_ORDER_AMOUNT 缺少结构化字段：AShareMajorEvent 仅有自由文本 s_event_content，AShareCompanyfilings/AShareAnnInf 仅有标题或摘要文本，均无境外工程/设备合同、中标或订单的金额、币种及项目所在地字段，无法按公告披露日可靠计算境外订单金额。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "OverseasEngineeringOrderIntensity",
+            "entity": "具备境外工程/设备订单事件公告及工程建造/设备制造业务收入数据的股票",
+            "family": "OverseasExpansion",
+            "logic": "原文判断国内垃圾焚烧EPC市场趋于饱和使工程建造收入回落，公司通过海外设备及工程业务拓展对冲收入下降并改善工程毛利率。对具备境外工程/设备合同、中标或订单事件公告的股票，以过去252个交易日境外工程/设备订单事件数量相对最新TTM工程建造/设备制造业务收入的强度度量外拓力度；单位工程收入对应的境外订单事件越多，未来工程收入回补和结构改善的潜在幅度越大。个股差异来自各公司海外订单事件获取频率和工程业务规模。",
+            "formula": "ROLLING_SUM(OVERSEAS_ENGINEERING_ORDER_EVENT_COUNT, 252) / (ENGINEERING_REVENUE_TTM / 100000000)",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，窗口252个交易日，min_periods=1，对窗口内每日OVERSEAS_ENGINEERING_ORDER_EVENT_COUNT求和；无事件日记0；不滞后；不跨股票；窗口不足时按已有事件计算。"
+            },
+            "inputs": {
+              "OVERSEAS_ENGINEERING_ORDER_EVENT_COUNT": "每只股票在观察日公告的境外工程/设备合同、中标或订单事件数量，单位：件/日；无符合条件公告为0；按公告实际披露日对齐；事件类型和内容需明确指向境外工程或设备合同/订单。",
+              "ENGINEERING_REVENUE_TTM": "每只股票最新可得TTM工程建造/设备制造业务收入，人民币元；按报告期匹配实际披露日期，以观察日实际可得版本对齐；分母非正或缺失时因子缺失。"
+            },
+            "daily_update_variables": [
+              "OVERSEAS_ENGINEERING_ORDER_EVENT_COUNT",
+              "ENGINEERING_REVENUE_TTM"
+            ],
+            "daily_change_mechanism": "每日新增的境外工程/设备订单事件公告进入252个交易日滚动窗口，超过窗口的旧事件移出，从而改变分子；工程收入TTM在定期报告或分部数据实际披露日更新分母，进而改变订单事件强度。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；订单事件滚动窗口252个交易日；工程收入取最新可得TTM；公告按实际披露日对齐；财务数据按观察日实际可得版本对齐；2020-01-01之前记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "同日横截面比较过去252个交易日境外工程/设备订单事件数量与最新TTM工程建造/设备制造业务收入（以亿元计）之比；值越高表示海外外拓相对现有工程业务规模越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以事件数量而非金额度量订单强度，因Wind索引未提供结构化境外订单金额；该代理假设事件频率与订单获取强度正相关。",
+              "事件识别依赖公告事件类型和文本内容，若无法可靠识别境外工程/设备合同、中标或订单事件则因子缺失。",
+              "TTM工程建造/设备制造收入由分部数据构造；若公司不披露该分部或无法按实际披露日对齐，则因子缺失。",
+              "订单事件不等于当期收入，执行进度、汇率、回款和地缘风险会影响最终确认。",
+              "分母非正或缺失时因子缺失；不进行插值或回填。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "事件类型、事件内容、发生日、披露日、证券标识；用于识别境外工程/设备合同、中标或订单事件",
+                  "按公告实际披露日计数；仅计入事件类型和内容明确指向境外工程或设备合同/订单的事件；无符合条件事件日记0"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务项目拆分工程建造/设备制造收入，提供分部收入金额和报告期",
+                  "构造最新可得TTM工程建造/设备制造业务收入；分母非正或缺失时因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告预计披露日期、实际披露日期及更正披露日期，按报告期匹配",
+                  "用于确定AShareSalesSegment分部收入在观察日的实际可得时点，保证ENGINEERING_REVENUE_TTM按披露日对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "adjustment": "Plan 2 replaces the previously unmapped structured overseas order amount with a count of overseas engineering/equipment order events from AShareMajorEvent, using event type, event content and actual disclosure date. It aligns AShareSalesSegment report periods to actual disclosure dates via AShareIssuingDatePredict to avoid look-ahead, and scales engineering revenue TTM by 100 million yuan. This addresses the prior gaps in structured order amount and segment disclosure timing while preserving the overseas expansion mechanism.",
+            "definition_sha256": "9aabc53ee4a56aae478b1927b6ca8b2b4c13b8c5c2432f27eda70b138737430c"
+          },
+          "adjustment": "Plan 2 replaces the previously unmapped structured overseas order amount with a count of overseas engineering/equipment order events from AShareMajorEvent, using event type, event content and actual disclosure date. It aligns AShareSalesSegment report periods to actual disclosure dates via AShareIssuingDatePredict to avoid look-ahead, and scales engineering revenue TTM by 100 million yuan. This addresses the prior gaps in structured order amount and segment disclosure timing while preserving the overseas expansion mechanism.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_content"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num",
+                  "s_stm_predict_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断国内垃圾焚烧EPC市场趋于饱和使工程建造收入回落，公司通过海外设备及工程业务拓展对冲收入下降并改善工程毛利率。对具备境外工程/设备合同、中标或订单事件公告的股票，以过去252个交易日境外工程/设备订单事件数量相对最新TTM工程建造/设备制造业务收入的强度度量外拓力度；单位工程收入对应的境外订单事件越多，未来工程收入回补和结构改善的潜在幅度越大。个股差异来自各公司海外订单事件获取频率和工程业务规模。",
+      "formula": "ROLLING_SUM(OVERSEAS_ENGINEERING_ORDER_EVENT_COUNT, 252) / (ENGINEERING_REVENUE_TTM / 100000000)",
+      "daily_update_variables": [
+        "OVERSEAS_ENGINEERING_ORDER_EVENT_COUNT",
+        "ENGINEERING_REVENUE_TTM"
+      ],
+      "daily_change_mechanism": "每日新增的境外工程/设备订单事件公告进入252个交易日滚动窗口，超过窗口的旧事件移出，从而改变分子；工程收入TTM在定期报告或分部数据实际披露日更新分母，进而改变订单事件强度。",
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "国内EPC饱和导致工程收入回落，海外设备及工程拓展可对冲收入下降并改善工程毛利率的机制成立；可用海外工程/设备中标、合同和订单公告作为每日新增观测，并按各公司海外收入占比和订单获取能力形成截面差异。",
+          "generalization": {
+            "core_mechanism": "国内EPC市场饱和使工程收入回落，海外设备及工程拓展对冲收入下降并改善工程毛利率。",
+            "generalized_logic": "可推广至有海外工程或设备业务的环保、电力工程公司，以海外订单和合同公告衡量外拓强度，不限定三峰环境。",
+            "removed_constraints": [
+              "解除三峰环境公司限定",
+              "解除国内垃圾焚烧EPC单一行业背景"
+            ],
+            "retained_constraints": [
+              "必须有海外合同/订单公告和可确认收入",
+              "海外业务受汇率、项目执行、回款和地缘风险影响",
+              "订单不等于当期收入"
+            ],
+            "proxies": [
+              "海外工程/设备中标或合同公告、境外收入占比、在手订单；代理捕捉外拓，失效于订单延期、汇率不利或毛利率不及预期"
+            ],
+            "daily_driver": "每日新增的海外工程/设备订单、合同和中标公告。",
+            "cross_section": "各公司海外收入占比、订单获取能力、工程毛利率和汇率敞口不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"第9步人为引入“最后有效数据后最多保留252个交易日、之后因子置缺失”的截断逻辑，不符合因子定义。定义只要求“工程收入取最新可得TTM、按观察日实际可得版本对齐”，并未规定数据停止更新后要截断；该逻辑会把本应继续沿用最近可得TTM的日期强行置为缺失，导致部分股票/日期因子缺失，与标准计算结果不一致。应删除该截断，仅用 merge_asof 按观察日自然延续最近可得TTM，分母非正或缺失时才置缺失。\", \"evaluation\": {\"static_warnings\": [\"L576 PD011 Use `.to_numpy()` instead of `.values`\"], \"attempts\": 3, \"review\": {\"errors\": [\"第9步人为引入“最后有效数据后最多保留252个交易日、之后因子置缺失”的截断逻辑，不符合因子定义。定义只要求“工程收入取最新可得TTM、按观察日实际可得版本对齐”，并未规定数据停止更新后要截断；该逻辑会把本应继续沿用最近可得TTM的日期强行置为缺失，导致部分股票/日期因子缺失，与标准计算结果不一致。应删除该截断，仅用 merge_asof 按观察日自然延续最近可得TTM，分母非正或缺失时才置缺失。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIssuingDatePredict 的日期过滤使用了 report_period，而映射的 date_filter_column 是 s_stm_actual_issuingdate；这会错误丢弃实际披露日在 2020 后的旧报告期记录或保留不应读取的记录。应按 s_stm_actual_issuingdate 过滤，并在观察日仅使用当时已披露的版本。；事件识别仅用 s_event_content 的关键词，未使用 s_event_categorycode/事件类型，且 order_pat 含“成交”、仅“合同”也会把合同纠纷/终止等非订单公告计入；应按事件类型映射或更严格的“签订/中标/获得订单”等正向语义识别，避免分子高估。；分部收入筛选用宽泛文本匹配并包含“设备销售/设备供应/工程业务”等非最终定义的“工程建造/设备制造”收入，且可能同时命中母项和子项造成重复加总；应使用确定的 s_segment_itemcode 映射或精确项目名称，按同一业务口径汇总。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "当前 universe 取的是全部分部表股票与全部重大事件股票的并集，未按实体条件取“合格境外工程/设备订单事件”与“工程建造/设备制造收入TTM”的交集，导致从未有合格境外订单公告的股票也会以0进入横截面；应仅保留同时具备合格事件历史和有效工程收入TTM的股票，缺失者置缺失而非0。；TTM 构造要求连续四个单季收入（min_count=4），会误删仅披露年度/半年度或中间季度缺失但可由累计口径构造的TTM；应按累计YTD口径构造（Q4用年度累计，其他季度用本期累计+上年年度-上年同期累计），并按所需报告期的实际披露日取最大可得日。；事件负面词包含“风险提示”等宽泛词并对全文匹配，会误删带有风险提示段落的有效境外订单/合同公告；应仅用明确的负面事件动作或标题级关键词，避免因正文风险提示误杀正向事件。；同一报告期同一业务类别出现多个精确匹配项时取最大值，会漏计合法的工程建造/设备制造子项，改变“业务收入”口径；应按项目层级/项目码区分后汇总，不能无依据取最大值。；面板用全交易日×universe并向后填充TTM，股票退市或停止披露后仍会沿用旧TTM且事件窗口清零输出0；应按个股有效数据/上市区间限制日期，无最新有效数据时置缺失，避免产生虚假0值。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "7917b841cc2b8f4c808d9793dca2b4cf53c6a588c95f977e52797294fef12839",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T044440_060198Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "7917b841cc2b8f4c808d9793dca2b4cf53c6a588c95f977e52797294fef12839",
+    "source_line_count": 677,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 3,
+    "Python_Generation": 12,
+    "Semantic_Review": 9,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "22_166941_3924775035311663130.md",
+  "source_index": 150
+}

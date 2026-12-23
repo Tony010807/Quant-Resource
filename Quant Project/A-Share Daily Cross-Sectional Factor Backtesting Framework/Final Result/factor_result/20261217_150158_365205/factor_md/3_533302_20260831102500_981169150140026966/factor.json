@@ -1,0 +1,517 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 1,
+    "started": 1797581128.4807222,
+    "tokens": "输入 103,687  输出 154,652  合计 258,339"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国铁建估值水平（PB相对折价）",
+      "mechanism": "公司PB显著低于可比公司均值，作为建筑央企资产质量持续优化，估值折价存在修复空间，构成维持“增持”评级的核心依据。",
+      "causal_chain": "原文投资判断为维持“增持”评级；传导路径为公司PB仅0.30X，可比公司PB均值0.45X，折价明显，且资产质量持续优化，估值修复空间较大，对应26-28年PE约6X；预期含义是PB相对可比均值的折价程度可作为建筑央企估值修复空间的观测变量。",
+      "observable_variables": [
+        "公司PB",
+        "可比公司PB均值",
+        "PB相对折价率",
+        "资产负债率",
+        "每股净资产",
+        "PE"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s22"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确维持“增持”，并以公司PB仅0.30X、可比公司PB均值0.45X、资产质量持续优化解释估值修复空间，具备投资判断和传导机制。PB可由日频股价与最新披露每股净资产计算，相对折价可每日更新并横截面比较；可推广到具备PB和可比组的股票。",
+      "generalization": {
+        "core_mechanism": "PB相对可比公司折价且资产质量稳定或改善→估值修复空间→增持。",
+        "generalized_logic": "对资产重型或建筑类等具备PB和可比组的股票，按各自PB相对行业/可比组中位数的折价程度比较估值修复空间，并以资产质量、ROE、杠杆等条件过滤；不限定中国铁建和原报告特定可比公司。",
+        "removed_constraints": [
+          "解除中国铁建单一公司限制。",
+          "解除原报告特定可比公司均值0.45X和时点0.30X限制。",
+          "解除原报告特定日期和评级表述限制，保留相对估值折价修复机制。"
+        ],
+        "retained_constraints": [
+          "需有日频价格与最新每股净资产计算PB。",
+          "需有可比组或行业基准计算相对折价。",
+          "估值折价修复逻辑需资产质量不恶化作为条件或过滤，不能把纯低价当作原文机制。"
+        ],
+        "proxies": [
+          "PB相对行业中位数折价率作为估值修复代理；捕捉相对低估，失效于ROE、杠杆、资产质量差异导致折价合理时。",
+          "资产质量可用减值、不良率、ROE等低频指标辅助过滤，不直接日频化。"
+        ],
+        "daily_driver": "每日股价变化与最新披露每股净资产计算PB及相对折价。",
+        "cross_section": "各股PB、行业/可比组PB中位数、资产质量差异形成同日横截面排序。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "化债背景下基建投资节奏放缓，导致工程订单结转系数下调，进而使工程业务收入增速与公司盈利预测被下调。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有明确投资判断和传导机制：化债推进使基建节奏放缓，工程订单结转系数下调，进而下调工程收入增速和归母净利润预测，并维持“增持”。但核心变量为基建投资增速、化债政策节奏、新签订单、结转系数和分析师盈利预测，属于月度/季度/事件/假设数据，缺乏与机制直接相关的可靠日频个股观测；截面可推广到具备订单储备和基建敞口的建筑公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0002",
+      "mechanism": "工程承包业务收入承压，但毛利率同比提升，工程主业盈利能力有所改善，对收入下滑带来的利润冲击形成部分对冲。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "证据仅披露工程承包业务收入下降但毛利率同比提升，属于分部会计观察，未给出明确投资判断、估值含义或可检验的收益传导；不能仅凭毛利率对冲收入下滑就构成投资逻辑。分部毛利率为半年度/季度披露，无法形成日频信号；但该计算规则可在有分部披露的建筑公司间复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0003",
+      "mechanism": "各业务板块毛利率差异显著，板块收入占比变化会改变加权综合毛利率，从而影响公司整体盈利能力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "证据仅分板块披露收入、毛利率及同比变化，说明板块收入占比与毛利率共同影响综合毛利率，属于会计分解，未给出投资判断或收益传导；不能仅凭综合毛利率方向观察构成因子。板块数据为半年度/季度披露，无日频来源；但可在有多板块披露的公司间复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "收入下滑背景下期间费用率上升，尤其财务费用率明显提升，侵蚀净利率，导致毛利率改善未能转化为净利率改善。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "证据仅披露期间费用率、财务费用率和归母净利率的同比变化，说明费用率上升侵蚀净利率，属于利润表分解，未给出明确投资判断或可检验的收益传导；不能仅凭费用率变化构成投资逻辑。费用率为半年度/季度披露，无日频信号；但可在有费用披露的公司间复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "资产及信用减值损失占营业收入比重上升，直接侵蚀利润，是毛利率改善背景下净利率仍下降的来源之一。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "证据仅披露资产及信用减值损失金额及其占营业收入比重上升，说明减值侵蚀利润，属于利润表分解，未给出明确投资判断或收益传导；不能仅凭减值占比变化构成投资逻辑。减值为半年度/季度披露，无日频信号；但可在有减值披露的公司间复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "收现比下降、应收账款与合同资产增加、合同负债减少，反映营运资金占用加大，经营现金流净流出，收入含金量与回款质量弱化。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "证据仅披露经营性现金流、收现比、应收与合同资产、合同负债、付现比等营运资金数据，说明现金流压力和收入含金量弱化，属于财务质量观察，未给出明确投资判断或可检验的收益传导；不能仅凭现金流指标构成投资逻辑。相关数据为半年度/季度披露，无日频信号；但可在有现金流披露的公司间复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "单季度收入与归母净利润同比降幅逐季扩大，显示基本面边际走弱，对全年盈利预测形成下修压力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "证据仅披露26Q1/Q2单季收入与归母净利润同比数据，未在原文中给出明确投资判断或收益传导；单季增速边际变化属于财务观察，不能仅凭降幅扩大就构成投资逻辑。单季数据为季度披露，无日频信号；但可在有季度披露的公司间复用。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "RelativePBDiscountRepair",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "quantify",
+          "response": [
+            {
+              "error": "ValueError: Missing evidence",
+              "definition": {
+                "name": "RelativePBDiscountRepair",
+                "candidate_ids": [
+                  "candidate_0007"
+                ],
+                "candidate_tables": [
+                  {
+                    "table": "AShareEODDerivativeIndicator",
+                    "requirements": [
+                      "股票交易日PB（市净率）日频值，按观察日收盘后可得版本取数；缺失保留为缺失。"
+                    ]
+                  },
+                  {
+                    "table": "AShareIndustriesClass",
+                    "requirements": [
+                      "股票在观察日有效的Wind行业分类代码，用于同日行业内PB中位数分组；分类缺失的股票不参与中位数计算。"
+                    ]
+                  },
+                  {
+                    "table": "AShareFinancialIndicator",
+                    "requirements": [
+                      "最新已披露的ROE_TTM、上年同期同口径ROE_TTM、资产负债率、上年同期资产负债率，均按公告日实际可得版本对齐观察日；缺失则不满足质量门槛。"
+                    ]
+                  }
+                ],
+                "entity": "具备观察日有效PB、有效行业分类，以及按公告日可得的ROE_TTM、上年同期ROE_TTM、资产负债率和上年同期资产负债率的A股股票；PB和行业PB中位数须为正。",
+                "family": "RelativeValuation",
+                "logic": "原文以公司PB显著低于可比公司PB均值、且资产质量持续优化作为估值修复空间和维持增持的依据。将可比公司均值推广为同日同行业PB中位数：个股PB相对行业中位数的折价越大，若资产质量未恶化，则估值修复空间越大，预期未来收益越高。个股差异来自各自PB、所属行业当日PB中位数及质量门槛状态；行业仅作为基准，不构成固定股票池。",
+                "formula": "(INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) - PB) / INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) * QUALITY_GATE(ROE_TTM, ROE_TTM_PRIOR_YEAR, DEBT_RATIO, DEBT_RATIO_PRIOR_YEAR)",
+                "operators": {
+                  "INDUSTRY_MEDIAN": "按交易日和INDUSTRY_CODE分组，对组内所有PB为正且非缺失的股票计算算术中位数；min_periods=3，组内有效股票少于3只时返回缺失；不区分排名方向，不设并列特殊处理。",
+                  "QUALITY_GATE": "逐股逐日判断：当ROE_TTM >= ROE_TTM_PRIOR_YEAR且DEBT_RATIO <= DEBT_RATIO_PRIOR_YEAR时返回1，否则返回缺失；任一输入缺失时返回缺失；不做滞后、插值或向前填充。"
+                },
+                "inputs": {
+                  "PB": "每只股票在观察日的市净率，日频，来自日行情估值表，按当日收盘后可得版本取数，单位倍；缺失保留。",
+                  "INDUSTRY_CODE": "每只股票在观察日有效的Wind行业分类代码，低频更新，用于同日同行业分组；缺失时不参与行业中位数计算。",
+                  "ROE_TTM": "每只股票最新已披露的滚动四季净资产收益率，低频，按公告日实际可得版本对齐观察日，单位小数；缺失则质量门槛缺失。",
+                  "ROE_TTM_PRIOR_YEAR": "每只股票上年同期同口径ROE_TTM快照，低频，按观察日当时可得的同口径历史版本取数，单位小数；缺失则质量门槛缺失。",
+                  "DEBT_RATIO": "每只股票最新已披露的资产负债率，低频，按公告日实际可得版本对齐观察日，单位小数；缺失则质量门槛缺失。",
+                  "DEBT_RATIO_PRIOR_YEAR": "每只股票上年同期同口径资产负债率快照，低频，按观察日当时可得的同口径历史版本取数，单位小数；缺失则质量门槛缺失。"
+                },
+                "daily_update_variables": [
+                  "PB",
+                  "INDUSTRY_CODE"
+                ],
+                "daily_change_mechanism": "每个交易日收盘后更新个股PB，并按同日有效行业分类重新计算同行业PB中位数，折价率随个股PB与行业基准变化；质量门槛仅在财报公告日更新。新增日频PB观测会改变分子和分母，从而改变信号值。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；PB与行业分类按观察日对齐；财务质量指标取观察日已披露的最新报告期及上年同期同口径快照，公告前不可用，窗口不足或缺失时保留缺失。",
+                "comparison": "同日同行业内比较：个股PB低于行业中位数的相对折价率，乘以资产质量未恶化门槛；折价率越高表示相对估值修复空间越大，质量门槛不通过或数据不足时信号缺失。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "原文仅定性表述“资产质量持续优化”，未给出具体指标；本因子采用ROE_TTM不下降且资产负债率不上升作为可观测代理，属于研究约定。",
+                  "可比公司均值以同日同行业PB中位数作为统一可实现基准，要求组内至少3只有效股票；该门槛用于避免行业样本过少导致基准不稳定。",
+                  "PB和行业中位数须为正；非正PB或非正中位数不参与计算并保留缺失。",
+                  "财务指标按观察日实际可得的最新披露版本对齐，上年同期快照须为当时可得的同口径历史值，不使用全样本最新修正值回填。",
+                  "质量门槛不通过时返回缺失而非0，表示该股票不满足原文机制所需的“资产质量不恶化”条件。",
+                  "2020-01-01之前的原始记录不读取；上市或披露窗口不足时保留缺失。",
+                  "不限定中国铁建、建筑行业或任何固定证券清单，所有具备数据的股票按统一公式逐日计算。"
+                ]
+              }
+            }
+          ],
+          "error": "ValueError: Missing evidence"
+        },
+        {
+          "number": 2,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "RelativePBDiscountRepair",
+            "entity": "具备观察日有效正PB、有效行业分类，以及按公告日可得的ROE_TTM、上年同期ROE_TTM、资产负债率和上年同期资产负债率的A股股票；同行业组内须至少有3只有效正PB股票。",
+            "family": "RelativeValuation",
+            "logic": "原文以公司PB显著低于可比公司PB均值、且资产质量持续优化作为估值修复空间和维持“增持”的依据。将可比公司均值推广为同日同行业PB中位数：个股PB相对行业中位数的折价越大，若资产质量未恶化，则估值修复空间越大，预期未来收益越高。个股差异来自各自PB、所属行业当日PB中位数及质量门槛状态；行业仅作为基准，不构成固定股票池。",
+            "formula": "(INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) - PB) / INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) * QUALITY_GATE(ROE_TTM, ROE_TTM_PRIOR_YEAR, DEBT_RATIO, DEBT_RATIO_PRIOR_YEAR)",
+            "operators": {
+              "INDUSTRY_MEDIAN": "按交易日和INDUSTRY_CODE分组，对组内所有PB为正且非缺失的股票计算算术中位数；min_periods=3，组内有效股票少于3只时返回缺失；不区分排名方向，不设并列特殊处理。",
+              "QUALITY_GATE": "逐股逐日判断：当ROE_TTM >= ROE_TTM_PRIOR_YEAR且DEBT_RATIO <= DEBT_RATIO_PRIOR_YEAR时返回1，否则返回缺失；任一输入缺失时返回缺失；不做滞后、插值或向前填充。"
+            },
+            "inputs": {
+              "PB": "每只股票在观察日的市净率，日频，来自日行情估值表，按当日收盘后可得版本取数，单位倍；非正或缺失保留。",
+              "INDUSTRY_CODE": "每只股票在观察日有效的Wind行业分类代码，低频更新，用于同日同行业分组；分类缺失时不参与行业中位数计算。",
+              "ROE_TTM": "每只股票最新已披露的滚动四季净资产收益率，低频，按公告日实际可得版本对齐观察日，单位小数；缺失则质量门槛缺失。",
+              "ROE_TTM_PRIOR_YEAR": "每只股票上年同期同口径ROE_TTM快照，低频，按观察日当时可得的同口径历史版本取数，单位小数；缺失则质量门槛缺失。",
+              "DEBT_RATIO": "每只股票最新已披露的资产负债率，低频，按公告日实际可得版本对齐观察日，单位小数；缺失则质量门槛缺失。",
+              "DEBT_RATIO_PRIOR_YEAR": "每只股票上年同期同口径资产负债率快照，低频，按观察日当时可得的同口径历史版本取数，单位小数；缺失则质量门槛缺失。"
+            },
+            "daily_update_variables": [
+              "PB"
+            ],
+            "daily_change_mechanism": "每个交易日收盘后更新个股PB，并按同日有效行业分类重新计算同行业PB中位数，折价率随个股PB与行业基准变化；质量门槛仅在财报公告日更新。新增日频PB观测会改变分子和分母，从而改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB与行业分类按观察日对齐；财务质量指标取观察日已披露的最新报告期及上年同期同口径快照，公告前不可用，窗口不足或缺失时保留缺失；2020-01-01之前原始记录不读取。",
+            "comparison": "同日同行业内比较：个股PB低于行业中位数的相对折价率，乘以资产质量未恶化门槛；折价率越高表示相对估值修复空间越大，质量门槛不通过或数据不足时信号缺失。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅定性表述“资产质量持续优化”，未给出具体指标；本因子采用ROE_TTM不下降且资产负债率不上升作为可观测代理，属于研究约定。",
+              "可比公司均值以同日同行业PB中位数作为统一可实现基准，要求组内至少3只有效股票；该门槛用于避免行业样本过少导致基准不稳定。",
+              "PB和行业中位数须为正；非正PB或非正中位数不参与计算并保留缺失。",
+              "财务指标按观察日实际可得的最新披露版本对齐，上年同期快照须为当时可得的同口径历史值，不使用全样本最新修正值回填。",
+              "质量门槛不通过时返回缺失而非0，表示该股票不满足原文机制所需的“资产质量不恶化”条件。",
+              "行业分类仅作为必要基准，不限定中国铁建、建筑行业或任何固定证券清单；所有具备数据的股票按统一公式逐日计算。",
+              "上市或披露窗口不足时保留缺失，不虚构覆盖。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "股票交易日市净率（PB）日频值，按观察日收盘后可得版本取数；非正或缺失保留为缺失。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "股票在观察日有效的Wind行业分类代码，用于同日行业内PB中位数分组；分类缺失的股票不参与行业中位数计算，也不在当日形成有效信号。"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "最新已披露的ROE_TTM、上年同期同口径ROE_TTM、资产负债率、上年同期资产负债率，均按公告日实际可得版本对齐观察日；任一缺失则不满足质量门槛。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "1ef80242f6759560000132dedaf9efd8f8bc1822fa70ee28d7788ace1748b5f9"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "ROE_TTM：wind_catalog 的 AShareFinancialIndicator 中未提供滚动四季净资产收益率（ROE_TTM）物理字段；现有 s_fa_roe 为净资产收益率口径，不能作为 TTM 代理。",
+                "ROE_TTM_PRIOR_YEAR：上年同期同口径 ROE_TTM 快照依赖 ROE_TTM 字段，因该字段缺失无法构造。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：ROE_TTM：wind_catalog 的 AShareFinancialIndicator 中未提供滚动四季净资产收益率（ROE_TTM）物理字段；现有 s_fa_roe 为净资产收益率口径，不能作为 TTM 代理。；ROE_TTM_PRIOR_YEAR：上年同期同口径 ROE_TTM 快照依赖 ROE_TTM 字段，因该字段缺失无法构造。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODDerivativeIndicator",
+              "requirements": [
+                "股票交易日市净率（PB）日频值，按观察日收盘后可得版本取数；非正或缺失保留为缺失，用于PB及同日同行业PB中位数计算。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "股票在观察日有效的Wind行业分类代码，用于同日同行业PB中位数分组；分类缺失的股票不参与行业中位数计算，也不在当日形成有效信号。"
+              ]
+            },
+            {
+              "table": "AShareFinancialIndicator",
+              "requirements": [
+                "最新已披露的资产负债率及上年同期同口径快照，按公告日实际可得版本对齐观察日，单位小数；仅用于DEBT_RATIO和DEBT_RATIO_PRIOR_YEAR，不用于ROE_TTM。"
+              ]
+            },
+            {
+              "table": "AShareTTMAndMRQ",
+              "requirements": [
+                "最新已披露的滚动四季净资产收益率（ROE_TTM）及上年同期同口径历史快照，按公告日和报告期区分观察日当时可得版本，单位小数；用于ROE_TTM和ROE_TTM_PRIOR_YEAR，缺失保留。"
+              ]
+            }
+          ],
+          "error": "KeyError: 'results'"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RelativePBDiscountRepair",
+            "entity": "具备观察日有效正PB、有效行业分类，且按公告日可得的ROE_TTM、上年同期ROE_TTM、资产负债率和上年同期资产负债率的A股股票；同行业组内至少3只有效正PB股票。",
+            "family": "RelativeValuation",
+            "logic": "原文以公司PB显著低于可比公司PB均值、且资产质量持续优化作为估值修复空间和维持“增持”的依据。将可比公司均值推广为同日同行业PB中位数：个股PB相对行业中位数的折价越大，若资产质量未恶化，则估值修复空间越大，预期未来收益越高。个股差异来自各自PB、所属行业当日PB中位数及质量门槛状态；行业仅作为基准，不构成固定股票池。",
+            "formula": "(INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) - PB) / INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) * QUALITY_GATE(ROE_TTM, ROE_TTM_PRIOR_YEAR, DEBT_RATIO, DEBT_RATIO_PRIOR_YEAR)",
+            "operators": {
+              "INDUSTRY_MEDIAN": "按交易日和INDUSTRY_CODE分组，对组内所有PB为正且非缺失的股票计算算术中位数；min_periods=3，组内有效股票少于3只时返回缺失；不区分排名方向，不设并列特殊处理。",
+              "QUALITY_GATE": "逐股逐日判断：当ROE_TTM >= ROE_TTM_PRIOR_YEAR且DEBT_RATIO <= DEBT_RATIO_PRIOR_YEAR时返回1，否则返回缺失；任一输入缺失时返回缺失；不做滞后、插值或向前填充。"
+            },
+            "inputs": {
+              "PB": "每只股票在观察日的市净率，日频，来自日行情估值表，按当日收盘后可得版本取数，单位倍；非正或缺失保留。",
+              "INDUSTRY_CODE": "每只股票在观察日有效的Wind行业分类代码，低频更新，用于同日同行业分组；分类缺失时不参与行业中位数计算。",
+              "ROE_TTM": "每只股票最新已披露的滚动四季净资产收益率，低频，来自AShareTTMAndMRQ，按公告日实际可得版本对齐观察日，单位小数；缺失则质量门槛缺失。",
+              "ROE_TTM_PRIOR_YEAR": "每只股票上年同期同口径ROE_TTM快照，低频，来自AShareTTMAndMRQ，按观察日当时可得的同口径历史版本取数，单位小数；缺失则质量门槛缺失。",
+              "DEBT_RATIO": "每只股票最新已披露的资产负债率，低频，来自AShareFinancialIndicator，按公告日实际可得版本对齐观察日，单位小数；缺失则质量门槛缺失。",
+              "DEBT_RATIO_PRIOR_YEAR": "每只股票上年同期同口径资产负债率快照，低频，来自AShareFinancialIndicator，按观察日当时可得的同口径历史版本取数，单位小数；缺失则质量门槛缺失。"
+            },
+            "daily_update_variables": [
+              "PB"
+            ],
+            "daily_change_mechanism": "每个交易日收盘后更新个股PB，并按同日有效行业分类重新计算同行业PB中位数，折价率随个股PB与行业基准变化；质量门槛仅在财报公告日更新。新增日频PB观测会改变分子和分母，从而改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB与行业分类按观察日对齐；ROE_TTM、上年同期ROE_TTM、资产负债率、上年同期资产负债率取观察日已披露的最新报告期及上年同期同口径快照，公告前不可用；2020-01-01之前原始记录不读取；窗口不足或缺失保留缺失。",
+            "comparison": "同日同行业内比较：个股PB低于行业中位数的相对折价率，乘以资产质量未恶化门槛；折价率越高表示相对估值修复空间越大，质量门槛不通过或数据不足时信号缺失。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅定性表述“资产质量持续优化”，未给出具体指标；本因子采用ROE_TTM不下降且资产负债率不上升作为可观测代理，属于研究约定。",
+              "可比公司均值以同日同行业PB中位数作为统一可实现基准，要求组内至少3只有效股票；该门槛用于避免行业样本过少导致基准不稳定。",
+              "PB和行业中位数须为正；非正PB或非正中位数不参与计算并保留缺失。",
+              "财务指标按观察日实际可得的最新披露版本对齐，上年同期快照须为当时可得的同口径历史值，不使用全样本最新修正值回填。",
+              "质量门槛不通过时返回缺失而非0，表示该股票不满足原文机制所需的“资产质量不恶化”条件。",
+              "行业分类仅作为必要基准，不限定中国铁建、建筑行业或任何固定证券清单；所有具备数据的股票按统一公式逐日计算。",
+              "上市或披露窗口不足时保留缺失，不虚构覆盖。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "股票交易日市净率（PB）日频值，按观察日收盘后可得版本取数；非正或缺失保留为缺失，用于PB及同日同行业PB中位数计算。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "股票在观察日有效的Wind行业分类代码，用于同日同行业PB中位数分组；分类缺失的股票不参与行业中位数计算，也不在当日形成有效信号。"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "最新已披露的资产负债率及上年同期同口径快照，按公告日实际可得版本对齐观察日，单位小数；仅用于DEBT_RATIO和DEBT_RATIO_PRIOR_YEAR，缺失则质量门槛缺失。"
+                ]
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "requirements": [
+                  "最新已披露的滚动四季净资产收益率（ROE_TTM）及上年同期同口径历史快照，按公告日和报告期区分观察日当时可得版本，单位小数；用于ROE_TTM和ROE_TTM_PRIOR_YEAR，缺失保留。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "adjustment": "针对上一轮Wind映射失败，将ROE_TTM及上年同期同口径快照改由AShareTTMAndMRQ提供，资产负债率及上年同期快照仍由AShareFinancialIndicator提供；补充evidence字段并保持名称、candidate_ids和相对PB折价修复机制不变。",
+            "definition_sha256": "ab368ea190a826dcf2f4c84745eaf484f280620684f1616443fbe613f5ef4973"
+          },
+          "adjustment": "针对上一轮Wind映射失败，将ROE_TTM及上年同期同口径快照改由AShareTTMAndMRQ提供，资产负债率及上年同期快照仍由AShareFinancialIndicator提供；补充evidence字段并保持名称、candidate_ids和相对PB折价修复机制不变。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "s_fa_debttoassets"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "opdate",
+                  "s_fa_roe_ttm"
+                ],
+                "date_filter_column": "report_period"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文以公司PB显著低于可比公司PB均值、且资产质量持续优化作为估值修复空间和维持“增持”的依据。将可比公司均值推广为同日同行业PB中位数：个股PB相对行业中位数的折价越大，若资产质量未恶化，则估值修复空间越大，预期未来收益越高。个股差异来自各自PB、所属行业当日PB中位数及质量门槛状态；行业仅作为基准，不构成固定股票池。",
+      "formula": "(INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) - PB) / INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) * QUALITY_GATE(ROE_TTM, ROE_TTM_PRIOR_YEAR, DEBT_RATIO, DEBT_RATIO_PRIOR_YEAR)",
+      "daily_update_variables": [
+        "PB"
+      ],
+      "daily_change_mechanism": "每个交易日收盘后更新个股PB，并按同日有效行业分类重新计算同行业PB中位数，折价率随个股PB与行业基准变化；质量门槛仅在财报公告日更新。新增日频PB观测会改变分子和分母，从而改变信号值。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确维持“增持”，并以公司PB仅0.30X、可比公司PB均值0.45X、资产质量持续优化解释估值修复空间，具备投资判断和传导机制。PB可由日频股价与最新披露每股净资产计算，相对折价可每日更新并横截面比较；可推广到具备PB和可比组的股票。",
+          "generalization": {
+            "core_mechanism": "PB相对可比公司折价且资产质量稳定或改善→估值修复空间→增持。",
+            "generalized_logic": "对资产重型或建筑类等具备PB和可比组的股票，按各自PB相对行业/可比组中位数的折价程度比较估值修复空间，并以资产质量、ROE、杠杆等条件过滤；不限定中国铁建和原报告特定可比公司。",
+            "removed_constraints": [
+              "解除中国铁建单一公司限制。",
+              "解除原报告特定可比公司均值0.45X和时点0.30X限制。",
+              "解除原报告特定日期和评级表述限制，保留相对估值折价修复机制。"
+            ],
+            "retained_constraints": [
+              "需有日频价格与最新每股净资产计算PB。",
+              "需有可比组或行业基准计算相对折价。",
+              "估值折价修复逻辑需资产质量不恶化作为条件或过滤，不能把纯低价当作原文机制。"
+            ],
+            "proxies": [
+              "PB相对行业中位数折价率作为估值修复代理；捕捉相对低估，失效于ROE、杠杆、资产质量差异导致折价合理时。",
+              "资产质量可用减值、不良率、ROE等低频指标辅助过滤，不直接日频化。"
+            ],
+            "daily_driver": "每日股价变化与最新披露每股净资产计算PB及相对折价。",
+            "cross_section": "各股PB、行业/可比组PB中位数、资产质量差异形成同日横截面排序。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareTTMAndMRQ 的 statement_type 枚举含义未提供，代码却先跨所有 statement_type 取最新报告期、再按字符串排序保留最后一条并据此匹配上年同期，属于猜测编码，可能选错或漏掉同口径 ROE。应先按明确的报表类型映射（如合并报表）过滤 statement_type，再取最新报告期及上年同期；若映射不可得应报 [MAPPING]。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "c481e770f8829dd4b3fe5731c19e80ff6fa4e14c08708cb7d3c57b21c53ff820",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T080903_469925Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c481e770f8829dd4b3fe5731c19e80ff6fa4e14c08708cb7d3c57b21c53ff820",
+    "source_line_count": 229,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 3,
+    "Python_Generation": 1,
+    "Semantic_Review": 1,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "3_533302_20260831102500_981169150140026966.md",
+  "source_index": 252
+}

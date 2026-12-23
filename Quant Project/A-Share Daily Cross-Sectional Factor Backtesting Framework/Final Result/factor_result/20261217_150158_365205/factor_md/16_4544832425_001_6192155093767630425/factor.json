@@ -1,0 +1,647 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 1,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797560396.1006708,
+    "tokens": "输入 167,649  输出 99,689  合计 267,338"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "渝农商行金融投资组合与投资收益波动",
+      "mechanism": "金融投资规模持续扩张，投资收益受债券止盈节奏影响大幅波动，公允价值变动收益由亏转盈并部分对冲；其他非息收入因此波动，影响利润稳定性。",
+      "causal_chain": "原文投资判断：债券止盈和金融投资组合是其他非息收入波动的重要来源。传导路径：金融投资规模/交易性金融资产增加→投资收益和公允价值变动收益波动→其他非息收入和净利润波动。预期投资含义：投资收益依赖度高、交易性金融资产占比高的银行利润受债市和止盈决策影响更大；公允价值对冲能力强的银行波动较小。",
+      "observable_variables": [
+        "金融投资规模",
+        "交易性金融资产",
+        "债权投资",
+        "其他债权投资",
+        "投资收益同比",
+        "公允价值变动收益",
+        "其他非息收入同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s31"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持金融投资规模扩张→交易性金融资产和公允价值变动收益对债市波动更敏感→其他非息收入和净利润波动加大的传导，且可用每日债券市场变动与个股交易性金融资产敞口构造日频信号；不同银行金融投资和交易性资产占比不同，可形成同日可比差异。",
+      "generalization": {
+        "core_mechanism": "金融投资规模及交易性金融资产扩张→投资收益和公允价值变动收益对债市波动更敏感→其他非息收入和净利润波动加大；对冲能力较强的银行波动较小。",
+        "generalized_logic": "适用于有金融投资、交易性金融资产和公允价值变动收益披露的上市银行；以每日债券市场收益率或债券指数变动对个股交易性金融资产占权益比重进行敞口调整，刻画利润对债市波动的敏感度。",
+        "removed_constraints": [
+          "解除仅限渝农商行的案例限制，允许其他具备金融投资和交易性金融资产披露的银行",
+          "解除仅限特定报告期和A/H股评级的限制，按每日市场数据计算"
+        ],
+        "retained_constraints": [
+          "必须有金融投资、交易性金融资产或公允价值变动收益的可靠披露",
+          "需区分交易性金融资产与其他债权投资，避免把持有至到期资产错误计入每日公允价值敞口"
+        ],
+        "proxies": [
+          "以每日债券指数收益率对交易性金融资产占权益比重进行敞口调整，作为债市敏感度代理；捕捉公允价值变动和投资收益波动，债市单边或流动性冲击时可能失效",
+          "以其他非息收入同比波动率作为低频辅助验证"
+        ],
+        "daily_driver": "每日债券市场收益率或债券指数变动，以及由最新披露的交易性金融资产敞口形成的个股敏感度",
+        "cross_section": "各银行交易性金融资产占比、金融投资规模占权益比重、公允价值变动收益占比不同，导致同日债市变动下利润和账面价值敏感度不同"
+      }
+    },
+    {
+      "entity": "渝农商行A/H股相对可比银行的PB估值",
+      "mechanism": "原文以公司综合化经营显效为由，给予高于可比公司均值的目标PB；若盈利预测和经营质效兑现，当前PB向目标PB修复构成估值投资逻辑。",
+      "causal_chain": "原文投资判断：公司综合化经营显效，应享有相对可比公司的估值溢价，并维持A股增持、H股买入。传导路径：综合化经营/经营质效→相对可比公司的PB溢价→目标价和评级。预期投资含义：经营质效改善且当前PB低于目标PB和可比均值的银行存在估值修复空间；A/H股PB差异反映两地估值折价，需结合流动性等因素判断。",
+      "observable_variables": [
+        "PB",
+        "BVPS",
+        "可比公司PB均值",
+        "目标PB",
+        "A/H股PB差",
+        "净利润预测",
+        "ROE",
+        "成本收入比",
+        "不良贷款率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s38"
+        },
+        {
+          "source_id": "report_s81"
+        },
+        {
+          "source_id": "report_s82"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s94"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以经营质效和综合化经营显效为由给予相对可比公司的目标PB溢价，并形成增持/买入判断；可推广为经营质效改善且当前PB相对可比均值或目标PB存在折价的银行具有估值修复空间。每日PB和股价可形成日频信号，不同银行PB、ROE、成本收入比和不良率不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "经营质效改善→相对可比银行的PB溢价或目标PB修复→估值投资回报。",
+        "generalized_logic": "适用于有PB、BVPS和可比银行估值数据的上市银行；以当前PB相对可比银行PB均值或模型化合理PB的折价，结合ROE、成本收入比、不良率等经营质效变量，构造估值修复因子。",
+        "removed_constraints": [
+          "解除仅限渝农商行A/H股的案例限制，允许其他上市银行",
+          "解除特定目标PB和评级限制，改为相对可比均值和经营质效条件"
+        ],
+        "retained_constraints": [
+          "必须有可靠的PB、BVPS和可比银行估值数据",
+          "需控制A/H股流动性、市场分割和会计口径差异",
+          "目标PB不能直接作为通用常数，需用可比均值或模型化合理PB替代"
+        ],
+        "proxies": [
+          "以每日PB相对可比银行PB均值的折价作为估值信号；捕捉相对估值修复，但目标PB主观、行业整体重估时可能失效",
+          "以ROE、成本收入比、不良率作为经营质效条件变量"
+        ],
+        "daily_driver": "每日股价和PB变动，以及相对可比银行PB均值的折价变化",
+        "cross_section": "各银行PB、BVPS、ROE、成本收入比、不良率及A/H股流动性差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "长期限定期存款集中到期重定价持续释放效益，计息负债成本率和存款付息率下降幅度大于生息资产收益率和贷款收益率降幅，带动净息差企稳、利息净收入提速，并支撑营业收入和归母净利润增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持长期限定期存款到期重定价→计息负债成本率/存款付息率下降→净息差企稳或回升→利息净收入与盈利改善的传导，且可推广至有存款期限结构和息差披露的银行；但核心变量均为季度或半年度披露，缺乏与机制直接相关的每日新增观测，不能构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "存款定期化趋势延续、活期存款率下降，会提高计息负债成本或削弱负债成本改善的持续性，对净息差形成反向压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "存款定期化→活期存款率下降→负债成本改善受阻→净息差承压的机制成立，且可在有存款结构披露的银行间比较；但活期存款率、定期存款占比、存款付息率等均为低频数据，无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "对公贷款成为投放主力，零售贷款受信贷需求偏弱影响延续收缩，公司加大票据贴现投放以平滑信贷节奏；贷款结构变化会影响贷款收益率、规模增长和资产质量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "贷款投放结构→贷款收益率/风险结构→利息收入和资产质量的机制成立，且可横截面推广至有贷款结构披露的银行；但新增贷款结构、贷款收益率、零售不良率等均为低频披露，缺乏直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "中间业务收入延续正增长，代理及受托业务收入和其他收入支撑手续费收入，有助于改善收入结构、降低对利息净收入的单一依赖；但其他非息收入和投资收益下滑会部分抵消这一支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "中间业务收入→收入结构改善→盈利韧性增强的机制成立，且可横截面比较；但中间业务收入、代理及受托业务收入等为低频披露，无法构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "费用管控持续优化，成本收入比下降，在营业收入增长时提升拨备前利润和归母净利润，体现经营质效改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "费用管控→成本收入比下降→拨备前利润和归母净利润改善的机制成立，且可横截面比较；但成本收入比、营业费用等为低频数据，缺乏每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "对公资产质量持续改善，重点行业不良率下降，叠加较高的拨备覆盖率，风险抵补能力充足，有助于降低信用成本压力并支撑盈利和估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "对公资产质量改善→信用成本压力减轻→盈利和估值稳定的机制成立，且可横截面比较；但不良率、拨备覆盖率、关注贷款率等均为低频披露，无法形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "零售贷款资产质量出现阶段性波动，消费贷及信用卡等贷款不良率上升，是资产质量的主要波动项，可能通过信用成本和拨备计提拖累盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "零售及消费贷不良率上升→信用成本和拨备计提压力增加→净利润承压的机制成立，且可横截面比较；但零售不良率、消费贷及信用卡不良率等为低频数据，缺乏直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "资本充足率和核心一级资本充足率上升、资本水平充足，支撑信贷扩张和风险抵补，并影响分红能力与再融资压力；预测期内核心一级资本充足率随规模扩张下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "资本充足率→信贷扩张空间/风险抵补/分红能力→盈利与估值的机制成立，且可横截面比较；但资本充足率、风险加权资产等为低频披露，无法构造日频信号。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "BondTradingBookSensitivity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 上一方案依赖 BOND_INDEX_RETURN_DAILY（中国债券市场综合指数或代表性债券指数日收益），但可用 Wind 能力仅包含 A 股行情、收益率及估值等股票市场数据，没有可核验的债券指数或交易所债券 ETF 日行情字段。若改用 A 股市场收益、银行指数收益或个股收益作为共同日频冲击，将不再代表债券交易簿公允价值变动，改变原文机制；若仅用交易性金融资产/总权益的静态敞口，则只在低频财报披露时变化，无法提供与债券市场变动直接相关的真实日频观测。故在没有合理物理实现且不虚构数据的前提下，BondTradingBookSensitivity 机制无法按日频、截面可排序方式量化，拒绝该候选。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持金融投资规模扩张→交易性金融资产和公允价值变动收益对债市波动更敏感→其他非息收入和净利润波动加大的传导，且可用每日债券市场变动与个股交易性金融资产敞口构造日频信号；不同银行金融投资和交易性资产占比不同，可形成同日可比差异。",
+          "generalization": {
+            "core_mechanism": "金融投资规模及交易性金融资产扩张→投资收益和公允价值变动收益对债市波动更敏感→其他非息收入和净利润波动加大；对冲能力较强的银行波动较小。",
+            "generalized_logic": "适用于有金融投资、交易性金融资产和公允价值变动收益披露的上市银行；以每日债券市场收益率或债券指数变动对个股交易性金融资产占权益比重进行敞口调整，刻画利润对债市波动的敏感度。",
+            "removed_constraints": [
+              "解除仅限渝农商行的案例限制，允许其他具备金融投资和交易性金融资产披露的银行",
+              "解除仅限特定报告期和A/H股评级的限制，按每日市场数据计算"
+            ],
+            "retained_constraints": [
+              "必须有金融投资、交易性金融资产或公允价值变动收益的可靠披露",
+              "需区分交易性金融资产与其他债权投资，避免把持有至到期资产错误计入每日公允价值敞口"
+            ],
+            "proxies": [
+              "以每日债券指数收益率对交易性金融资产占权益比重进行敞口调整，作为债市敏感度代理；捕捉公允价值变动和投资收益波动，债市单边或流动性冲击时可能失效",
+              "以其他非息收入同比波动率作为低频辅助验证"
+            ],
+            "daily_driver": "每日债券市场收益率或债券指数变动，以及由最新披露的交易性金融资产敞口形成的个股敏感度",
+            "cross_section": "各银行交易性金融资产占比、金融投资规模占权益比重、公允价值变动收益占比不同，导致同日债市变动下利润和账面价值敏感度不同"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "BondTradingBookSensitivity",
+            "entity": "具备交易日债券指数收益、最近一期已披露交易性金融资产和总权益，且总权益为正的股票",
+            "family": "Bond market exposure / earnings sensitivity",
+            "logic": "原文判断金融投资扩张尤其是交易性金融资产增加，会使投资收益和公允价值变动更受债市波动和债券止盈节奏影响。交易性金融资产按公允价值计量，债券市场上涨时其公允价值收益更敏感，因此以交易性金融资产相对总权益的敞口乘以当日债券指数收益，刻画个股对债市变化的当日盈利敏感度。个股差异来自交易性金融资产占总权益比重；同一日债券指数收益为共同冲击，但高敞口银行受到更大影响。预期在债券指数上涨日，高敞口股票获得更强的账面收益敏感性和相对表现。",
+            "formula": "(TRADING_FINANCIAL_ASSETS / TOTAL_EQUITY) * BOND_INDEX_RETURN_DAILY",
+            "operators": {},
+            "inputs": {
+              "TRADING_FINANCIAL_ASSETS": "每只股票最近一期在观察日已披露资产负债表中的交易性金融资产金额，单位为人民币，低频快照，按公告可得时点对齐，缺失或负值不参与计算",
+              "TOTAL_EQUITY": "每只股票同一报告期在观察日已披露资产负债表中的总权益或归母股东权益金额，单位为人民币，低频快照，要求大于0，缺失或非正不参与计算",
+              "BOND_INDEX_RETURN_DAILY": "观察日中国债券市场综合指数或可代表银行债券组合的债券指数日收益率，单位为小数收益率，日频，按交易日收盘后可得时点对齐，缺失日不计算"
+            },
+            "daily_update_variables": [
+              "BOND_INDEX_RETURN_DAILY"
+            ],
+            "daily_change_mechanism": "每日债券指数收益率更新，并与该股最近披露的交易性金融资产/总权益敞口相乘，使同一敞口股票在不同债券收益日得到不同信号；新交易日债券收益变化会改变因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；交易性金融资产和总权益取观察日之前最近一期已披露报告期快照，债券指数收益取观察日当日值；2020-01-01之前不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较交易性金融资产/总权益敞口对同一日债券指数收益的敏感度；因子值越高表示在当日债券市场收益下潜在公允价值收益敏感度越高，按因子值排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未直接给出日频债券指数与银行交易性金融资产收益的映射，本研究约定用中国债券市场综合指数或代表性债券指数日收益作为交易性债券组合市值的日频代理。",
+              "以交易性金融资产/总权益作为个股债市敞口，假设总权益为正且同一报告期内交易性金融资产与总权益口径一致。",
+              "交易性金融资产可能包含非债券资产、基金和衍生品，且银行实际止盈节奏、会计分类和套保会影响敞口传导，代理存在误差。",
+              "其他债权投资和持有至到期资产不计入交易性敞口，避免把不按公允价值计量的债券资产错误纳入日频信号。",
+              "交易性金融资产和总权益采用观察日已披露版本，不使用后续修订值回填；缺失或总权益非正时因子缺失。",
+              "债券指数收益为共同市场变量，个股差异完全来自交易性金融资产相对总权益的不同敞口。"
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "c08f8c421c23c92535d959c7ab1e8d51c6b1b4311ea74792218ea19a4a112e80"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 BOND_INDEX_RETURN_DAILY 对应的中国债券市场综合指数或代表性债券指数日收益率字段；目录中仅有 A 股行情/收益率等股票市场字段，无法映射债券指数日收益，故无法按日计算交易性金融资产/总权益敞口乘以债券指数收益。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 BOND_INDEX_RETURN_DAILY 对应的中国债券市场综合指数或代表性债券指数日收益率字段；目录中仅有 A 股行情/收益率等股票市场字段，无法映射债券指数日收益，故无法按日计算交易性金融资产/总权益敞口乘以债券指数收益。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 上一方案依赖 BOND_INDEX_RETURN_DAILY（中国债券市场综合指数或代表性债券指数日收益），但可用 Wind 能力仅包含 A 股行情、收益率及估值等股票市场数据，没有可核验的债券指数或交易所债券 ETF 日行情字段。若改用 A 股市场收益、银行指数收益或个股收益作为共同日频冲击，将不再代表债券交易簿公允价值变动，改变原文机制；若仅用交易性金融资产/总权益的静态敞口，则只在低频财报披露时变化，无法提供与债券市场变动直接相关的真实日频观测。故在没有合理物理实现且不虚构数据的前提下，BondTradingBookSensitivity 机制无法按日频、截面可排序方式量化，拒绝该候选。"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "name": "QualityAdjustedPeerPBDiscount",
+      "entity": "Stocks with valid same-day PB, positive PE_TTM and an effective industry classification, and with at least 3 other stocks in the same industry on the same day having valid PB.",
+      "family": "Relative valuation / quality",
+      "logic": "The original report argues that comprehensive-operation effectiveness and operating quality justify a target PB premium over comparable banks; if earnings quality is delivered, the current PB can repair toward the target/peer valuation. Generalized to a cross-sectional valuation factor: within the same industry on the same day, a stock whose current PB is below the peer mean has a relative valuation discount, and a stock with higher market-implied profitability per book has better quality. The factor combines the magnitude of the peer-PB discount with market-implied ROE = PB/PE_TTM. Individual differences come from each stock's own PB discount, its own PE_TTM, and its own industry peer group; industry is used only as a necessary valuation benchmark, not as a stock-selection filter. A higher factor means a larger peer-PB discount combined with higher profitability per unit of book equity, which is expected to be associated with stronger relative valuation repair.",
+      "formula": "((PEER_MEAN_EXCL(PB, INDUSTRY_CODE) - PB) / PEER_MEAN_EXCL(PB, INDUSTRY_CODE)) * (PB / PE_TTM)",
+      "operators": {
+        "PEER_MEAN_EXCL": "Group by INDUSTRY_CODE on the same observation date; compute the arithmetic mean of PB over all other stocks in that group; require at least 3 valid peer PB observations excluding the current stock, otherwise return missing; no lag, no filling, no forward-looking use; duplicate or tied values do not affect the arithmetic mean."
+      },
+      "inputs": {
+        "PB": "Each stock's same-day closing price-to-book ratio, daily, from A-share daily valuation derivative data such as AShareEODDerivativeIndicator field s_val_pb_new; must be positive; missing or non-positive values are not used in the peer mean and make the current stock missing.",
+        "PE_TTM": "Each stock's same-day trailing twelve-month price-to-earnings ratio, daily, from A-share daily valuation derivative data such as AShareEODDerivativeIndicator field s_val_pe_ttm; must be positive; missing, zero or negative values make the current stock missing.",
+        "INDUSTRY_CODE": "Each stock's effective industry classification code on the observation date, daily point-in-time snapshot; used only to form the same-day peer group for the peer PB mean; missing classification makes the peer mean unavailable."
+      },
+      "daily_update_variables": [
+        "PB",
+        "PE_TTM",
+        "INDUSTRY_CODE"
+      ],
+      "daily_change_mechanism": "Each trading day new PB and PE_TTM observations enter the formula, and the same-day industry peer set is re-evaluated; thus the peer discount and market-implied ROE change, changing the factor value or missing status. Industry code is checked daily and can change the peer group when a reclassification becomes effective.",
+      "low_frequency_dependency": false,
+      "period": "Daily output on A-share trading days; same-day PB, PE_TTM and industry snapshot; no financial-statement lag; records before 2020-01-01 are not read; missing values or insufficient peers remain missing.",
+      "comparison": "Compare current PB with the same-day same-industry peer mean excluding self; multiply the relative discount by market-implied ROE PB/PE_TTM. Higher factor means larger peer PB discount combined with higher profitability per book. Cross-sectional ranking is by this factor.",
+      "expected_direction": 1,
+      "assumptions": [
+        "Plan 1 failed because the AShareTTMAndMRQ/AShareTTMHistory/AShareBankIndicator path raised ORA-00942. This plan uses only daily valuation fields from AShareEODDerivativeIndicator and industry classification from AShareIndustriesClass, avoiding unavailable specialized statement and bank tables.",
+        "PB/PE_TTM is treated as a market-implied ROE proxy: (P/B)/(P/E)=E/B. It measures trailing earnings per unit of book equity and preserves the profitability/quality dimension of the original valuation argument without using unavailable low-frequency bank indicators.",
+        "The proxy does not directly capture non-performing loan ratio or cost-income ratio; those original quality dimensions are omitted because their specialized table failed in the prior plan and no direct daily substitute is available in the surviving inputs. The factor is therefore a narrower quality-adjusted peer-PB discount.",
+        "The peer mean replaces the report's target PB, avoiding any case-specific target multiple or company constant. Industry classification is used only as a necessary peer benchmark, not as a stock-selection filter.",
+        "A same-day industry group must contain at least three other valid PB observations; otherwise the stock is missing, with no filling or expansion of the peer group.",
+        "PB and PE_TTM must be positive for this implementation; loss-making or missing-valuation stocks are excluded by data availability rather than by a named stock pool.",
+        "No adjustment is made for A/H share liquidity, market segmentation or accounting differences; such differences may weaken the valuation-repair relation."
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s38",
+          "line_start": 102,
+          "line_end": 102,
+          "quote": "预测 26-28 年净利润为 131.0/142.0/154.5 亿元（较前值基本持平/基本持平/-0.7%）。预测 26 年 BVPS 为 12.38 元（前值 12.38 元），A/H 股对应PB0.55/0.45 倍。A/H 股可比公司 26 年 Wind 一致预期  PB0.52/0.45 倍（前值 0.53/0.46 倍）。公司综合化经营显效，给予 A/H 股 26 年目标 PB0.69/0.66倍（前值 0.70/0.68 倍），A/H 股目标价 8.53 元/9.53 港币（8.67 元/9.57港币），A 股维持“增持”评级，H 股维持“买入”评级。 "
+        },
+        {
+          "source_id": "report_s81",
+          "line_start": 293,
+          "line_end": 302,
+          "quote": "| 代码| 简称| 2026 年 PB 估值（倍） |\n| --- | --- | --- |\n| 601860 CH| 紫金银行| 0.44 |\n| 601128 CH| 常熟银行| 0.65 |\n| 600908 CH| 无锡银行| 0.50 |\n| 603323 CH| 苏农银行| 0.47 |\n| 002807 CH| 江阴银行| 0.52 |\n| 002829 CH| 张家港行| 0.52 |\n| | 均值| 0.52 |\n> 资料来源：Wind，华泰研究 "
+        },
+        {
+          "source_id": "report_s94",
+          "line_start": 398,
+          "line_end": 431,
+          "quote": "| 业绩指标| | | | |  |\n| --- | --- | --- | --- | --- | --- |\n| 会计年度| 2024| 2025| 2026E| 2027E| 2028E |\n| 增长率(%)| | | | |  |\n| 贷款| 5.65| 12.00| 12.65| 14.04| 11.00 |\n| 存款| 5.10| 9.21| 13.14| 12.22| 11.06 |\n| 利息收入净额| (4.25)| 7.85| 13.00| 11.60| 10.80 |\n| 手续费收入净额| (10.00)| (19.70)| 5.00| 5.00| 5.00 |\n| 总营业费用| (4.34)| 0.33| 3.19| 7.19| 6.07 |\n| 归母净利润| 5.60| 5.35| 7.99| 8.44| 8.75 |\n| 盈利能力比率(%)| | | | |  |\n| ROA| 0.80| 0.78| 0.76| 0.75| 0.73 |\n| ROE| 9.40| 9.32| 9.52| 9.64| 9.77 |\n| 成本收入比| 31.86| 31.22| 29.80| 29.50| 28.80 |\n| 营业收入结构(%)| | | | |  |\n| 净利息收入/营业收入| 79.59| 84.68| 88.61| 91.23| 92.98 |\n| 净手续费收入/营业收入| 5.70| 4.52| 4.39| 4.26| 4.11 |\n| 成本收入比| 31.86| 31.22| 29.80| 29.50| 28.80 |\n| 减值损失/营业收入| 21.30| 19.15| 20.30| 20.58| 21.05 |\n| 资产质量(人民币百万)| | | | |  |\n| 贷款减值准备| 30,442| 31,394| 33,530| 36,389| 39,657 |\n| 不良贷款| 8,069| 8,272| 9,145| 10,330| 11,467 |\n| 不良贷款率(%)| 1.18| 1.08| 1.06| 1.05| 1.05 |\n| 不良贷款拨备覆盖率(%)| 363.44| 363.44| 366.65| 352.25| 345.84 |\n| 贷款拨备率(%)| 4.45| 4.10| 3.89| 3.70| 3.63 |\n| 信用成本(%)| 0.93| 0.80| 0.82| 0.80| 0.78 |\n| 资本(人民币百万)| | | | |  |\n| 核心一级资本净额| 126,456| 131,119| 140,593| 150,867| 162,053 |\n| 一级资本净额| 132,592| 137,275| 146,591| 156,865| 168,051 |\n| 资本净额| 143,120| 149,589| 161,305| 172,350| 184,393 |\n| RWA| | | | 860,8851,034,811 1,143,948 1,274,037 1,409,644|  |\n| 核心一级资本充足率(%)| 14.69| 12.67| 12.29| 11.84| 11.50 |\n| 一级资本充足率(%)| 15.40| 13.27| 12.81| 12.31| 11.92 |\n| 资本充足率(%)| 16.62| 14.46| 14.10| 13.53| 13.08 |"
+        },
+        {
+          "source_id": "report_s34",
+          "line_start": 80,
+          "line_end": 94,
+          "quote": "| 会计年度  (人民币)| 2025| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- |\n| 营业收入  (百万)| | 28,648  30,939  33,537  36,458| |  |\n| +/-%| 1.37| 8.00| 8.40| 8.71 |\n| 归母净利润  (百万)| | 12,128  13,098  14,204  15,447| |  |\n| +/-%| 5.35| 7.99| 8.44| 8.75 |\n| 不良贷款率  (%)| 1.08| 1.06| 1.05| 1.05 |\n| 核心一级资本充足| 12.67| 12.29| 11.84| 11.50 |\n| 率  (%)| | | |  |\n| ROE (%)| 9.32| 9.52| 9.64| 9.77 |\n| EPS| 1.07| 1.15| 1.25| 1.36 |\n| PE (倍)| 6.37| 5.90| 5.44| 5.00 |\n| PB (倍)| 0.59| 0.55| 0.51| 0.48 |\n| 股息率  (%)| 4.71| 5.09| 5.52| 6.00 |\n## 不良率稳步下行，资本水平充足   "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "adjustment": "Rebuilt from plan 1 by removing AShareTTMAndMRQ, AShareTTMHistory and AShareBankIndicator, which caused ORA-00942 in Oracle precheck. The physical implementation now uses daily PB and PE_TTM from AShareEODDerivativeIndicator and effective industry from AShareIndustriesClass. The quality score is changed from ROE_TTM/(COST_INCOME_RATIO+NPL_RATIO) to the daily market-implied ROE PB/PE_TTM, preserving the profitability-per-book mechanism while eliminating unavailable low-frequency bank fields. Peer PB mean excluding self and the at-least-three-peer requirement are retained.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以经营质效和综合化经营显效为由给予相对可比公司的目标PB溢价，并形成增持/买入判断；可推广为经营质效改善且当前PB相对可比均值或目标PB存在折价的银行具有估值修复空间。每日PB和股价可形成日频信号，不同银行PB、ROE、成本收入比和不良率不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "经营质效改善→相对可比银行的PB溢价或目标PB修复→估值投资回报。",
+            "generalized_logic": "适用于有PB、BVPS和可比银行估值数据的上市银行；以当前PB相对可比银行PB均值或模型化合理PB的折价，结合ROE、成本收入比、不良率等经营质效变量，构造估值修复因子。",
+            "removed_constraints": [
+              "解除仅限渝农商行A/H股的案例限制，允许其他上市银行",
+              "解除特定目标PB和评级限制，改为相对可比均值和经营质效条件"
+            ],
+            "retained_constraints": [
+              "必须有可靠的PB、BVPS和可比银行估值数据",
+              "需控制A/H股流动性、市场分割和会计口径差异",
+              "目标PB不能直接作为通用常数，需用可比均值或模型化合理PB替代"
+            ],
+            "proxies": [
+              "以每日PB相对可比银行PB均值的折价作为估值信号；捕捉相对估值修复，但目标PB主观、行业整体重估时可能失效",
+              "以ROE、成本收入比、不良率作为经营质效条件变量"
+            ],
+            "daily_driver": "每日股价和PB变动，以及相对可比银行PB均值的折价变化",
+            "cross_section": "各银行PB、BVPS、ROE、成本收入比、不良率及A/H股流动性差异"
+          }
+        }
+      ],
+      "definition_sha256": "df52323edf3dcbd4a21c2777f38f4a3163245548c99760a13e2b6a0956a258ea",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "QualityAdjustedPeerPBDiscount",
+            "entity": "具备日度PB、当日有效行业分类、最近披露ROE_TTM、不良贷款率和成本收入比，且同日同行业除自身外至少有3个有效PB同业数据的股票",
+            "family": "Relative valuation / quality",
+            "logic": "原文以经营质效改善和综合化经营显效为由，给予相对可比公司PB溢价或目标PB修复判断。推广为：同一行业内当前PB相对同业均值存在折价，且ROE较高、成本收入比较低、不良率较低的股票，更可能存在估值修复空间。个股差异来自各自PB相对同业均值的折价程度以及经营质效得分；行业只作为计算同业PB均值的必要基准，不作为筛选条件。预期相对折价更大且质量得分更高的股票未来相对收益更高。",
+            "formula": "((peer_mean_excl(PB, INDUSTRY_CODE) - PB) / peer_mean_excl(PB, INDUSTRY_CODE)) * (ROE_TTM / (COST_INCOME_RATIO + NPL_RATIO))",
+            "operators": {
+              "PEER_MEAN_EXCL": "按 INDUSTRY_CODE 在同一观察日分组，计算该组内除当前股票自身以外的PB算术均值；要求除自身外至少3个有效同业PB，否则返回缺失；不滞后，不填充，并列不影响均值，仅作为同业估值基准。"
+            },
+            "inputs": {
+              "PB": "每只股票观察日收盘的市净率，日频，来自日行情估值指标，要求大于0，缺失或非正不参与计算",
+              "INDUSTRY_CODE": "每只股票观察日有效的Wind或中信等行业分类代码，日频静态快照，仅用于同日同业PB均值分组，缺失则不计算同业均值",
+              "ROE_TTM": "每只股票最近一期在观察日已披露的滚动ROE，单位为百分比，低频快照，按公告可得时点对齐，缺失不参与计算",
+              "COST_INCOME_RATIO": "每只股票最近一期在观察日已披露的成本收入比，单位为百分比，低频快照，按公告可得时点对齐，缺失或非正不参与计算",
+              "NPL_RATIO": "每只股票最近一期在观察日已披露的不良贷款率，单位为百分比，低频快照，按公告可得时点对齐，缺失不参与计算"
+            },
+            "daily_update_variables": [
+              "PB"
+            ],
+            "daily_change_mechanism": "每日PB更新，并通过同日同行业除自身均值更新相对折价程度，使每只股票当日因子值发生变化；ROE、成本收入比、不良率和行业分类为低频或静态快照，但每日新PB观测会实际参与计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；PB取观察日收盘估值，行业分类取观察日有效版本，ROE_TTM、成本收入比和不良贷款率取观察日已披露最近报告期快照；2020-01-01之前不读取，数据不足时保留缺失。",
+            "comparison": "同日同行业除自身PB均值作为基准，比较当前PB相对同业均值的折价程度，并以ROE/(成本收入比+不良率)作为经营质效得分；因子值越高表示相对同业折价越大且质量越高，按因子值横截面排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文使用目标PB和可比银行PB均值，本研究用同日同行业除自身PB均值替代目标PB，避免把案例目标价或固定常数作为通用参数。",
+              "假设PB低于同业均值且经营质效更好时存在估值修复空间；该假设不构成对目标价的精确估计。",
+              "质量得分采用ROE_TTM/(成本收入比+不良率)，假设ROE越高越好、成本收入比和不良率越低越好，分母为正且单位为百分比；分母非正时因子缺失。",
+              "行业分类仅用于计算同业PB均值这一必要基准，不作为股票筛选条件；当行业内有效同业少于3个时因子缺失，不填充或人为扩展同业组。",
+              "ROE_TTM、成本收入比和不良贷款率采用观察日已披露版本，不使用后续修订值回填；不同会计口径和A/H市场差异不额外调整。",
+              "未对流动性、市场分割和会计口径差异做额外调整，这些因素可能削弱相对估值修复关系。"
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "09a0a8334e2fd6334329f474172b80c065b3888f965cdc6173944949484a1eaa"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_roe_ttm"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBankIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "cost_income_ratio",
+                  "npl_ratio"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "QualityAdjustedPeerPBDiscount",
+            "entity": "Stocks with valid same-day PB, positive PE_TTM and an effective industry classification, and with at least 3 other stocks in the same industry on the same day having valid PB.",
+            "family": "Relative valuation / quality",
+            "logic": "The original report argues that comprehensive-operation effectiveness and operating quality justify a target PB premium over comparable banks; if earnings quality is delivered, the current PB can repair toward the target/peer valuation. Generalized to a cross-sectional valuation factor: within the same industry on the same day, a stock whose current PB is below the peer mean has a relative valuation discount, and a stock with higher market-implied profitability per book has better quality. The factor combines the magnitude of the peer-PB discount with market-implied ROE = PB/PE_TTM. Individual differences come from each stock's own PB discount, its own PE_TTM, and its own industry peer group; industry is used only as a necessary valuation benchmark, not as a stock-selection filter. A higher factor means a larger peer-PB discount combined with higher profitability per unit of book equity, which is expected to be associated with stronger relative valuation repair.",
+            "formula": "((PEER_MEAN_EXCL(PB, INDUSTRY_CODE) - PB) / PEER_MEAN_EXCL(PB, INDUSTRY_CODE)) * (PB / PE_TTM)",
+            "operators": {
+              "PEER_MEAN_EXCL": "Group by INDUSTRY_CODE on the same observation date; compute the arithmetic mean of PB over all other stocks in that group; require at least 3 valid peer PB observations excluding the current stock, otherwise return missing; no lag, no filling, no forward-looking use; duplicate or tied values do not affect the arithmetic mean."
+            },
+            "inputs": {
+              "PB": "Each stock's same-day closing price-to-book ratio, daily, from A-share daily valuation derivative data such as AShareEODDerivativeIndicator field s_val_pb_new; must be positive; missing or non-positive values are not used in the peer mean and make the current stock missing.",
+              "PE_TTM": "Each stock's same-day trailing twelve-month price-to-earnings ratio, daily, from A-share daily valuation derivative data such as AShareEODDerivativeIndicator field s_val_pe_ttm; must be positive; missing, zero or negative values make the current stock missing.",
+              "INDUSTRY_CODE": "Each stock's effective industry classification code on the observation date, daily point-in-time snapshot; used only to form the same-day peer group for the peer PB mean; missing classification makes the peer mean unavailable."
+            },
+            "daily_update_variables": [
+              "PB",
+              "PE_TTM",
+              "INDUSTRY_CODE"
+            ],
+            "daily_change_mechanism": "Each trading day new PB and PE_TTM observations enter the formula, and the same-day industry peer set is re-evaluated; thus the peer discount and market-implied ROE change, changing the factor value or missing status. Industry code is checked daily and can change the peer group when a reclassification becomes effective.",
+            "low_frequency_dependency": false,
+            "period": "Daily output on A-share trading days; same-day PB, PE_TTM and industry snapshot; no financial-statement lag; records before 2020-01-01 are not read; missing values or insufficient peers remain missing.",
+            "comparison": "Compare current PB with the same-day same-industry peer mean excluding self; multiply the relative discount by market-implied ROE PB/PE_TTM. Higher factor means larger peer PB discount combined with higher profitability per book. Cross-sectional ranking is by this factor.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Plan 1 failed because the AShareTTMAndMRQ/AShareTTMHistory/AShareBankIndicator path raised ORA-00942. This plan uses only daily valuation fields from AShareEODDerivativeIndicator and industry classification from AShareIndustriesClass, avoiding unavailable specialized statement and bank tables.",
+              "PB/PE_TTM is treated as a market-implied ROE proxy: (P/B)/(P/E)=E/B. It measures trailing earnings per unit of book equity and preserves the profitability/quality dimension of the original valuation argument without using unavailable low-frequency bank indicators.",
+              "The proxy does not directly capture non-performing loan ratio or cost-income ratio; those original quality dimensions are omitted because their specialized table failed in the prior plan and no direct daily substitute is available in the surviving inputs. The factor is therefore a narrower quality-adjusted peer-PB discount.",
+              "The peer mean replaces the report's target PB, avoiding any case-specific target multiple or company constant. Industry classification is used only as a necessary peer benchmark, not as a stock-selection filter.",
+              "A same-day industry group must contain at least three other valid PB observations; otherwise the stock is missing, with no filling or expansion of the peer group.",
+              "PB and PE_TTM must be positive for this implementation; loss-making or missing-valuation stocks are excluded by data availability rather than by a named stock pool.",
+              "No adjustment is made for A/H share liquidity, market segmentation or accounting differences; such differences may weaken the valuation-repair relation."
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "adjustment": "Rebuilt from plan 1 by removing AShareTTMAndMRQ, AShareTTMHistory and AShareBankIndicator, which caused ORA-00942 in Oracle precheck. The physical implementation now uses daily PB and PE_TTM from AShareEODDerivativeIndicator and effective industry from AShareIndustriesClass. The quality score is changed from ROE_TTM/(COST_INCOME_RATIO+NPL_RATIO) to the daily market-implied ROE PB/PE_TTM, preserving the profitability-per-book mechanism while eliminating unavailable low-frequency bank fields. Peer PB mean excluding self and the at-least-three-peer requirement are retained.",
+            "definition_sha256": "df52323edf3dcbd4a21c2777f38f4a3163245548c99760a13e2b6a0956a258ea"
+          },
+          "adjustment": "Rebuilt from plan 1 by removing AShareTTMAndMRQ, AShareTTMHistory and AShareBankIndicator, which caused ORA-00942 in Oracle precheck. The physical implementation now uses daily PB and PE_TTM from AShareEODDerivativeIndicator and effective industry from AShareIndustriesClass. The quality score is changed from ROE_TTM/(COST_INCOME_RATIO+NPL_RATIO) to the daily market-implied ROE PB/PE_TTM, preserving the profitability-per-book mechanism while eliminating unavailable low-frequency bank fields. Peer PB mean excluding self and the at-least-three-peer requirement are retained.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new",
+                  "s_val_pe_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_QualityAdjustedPeerPBDiscount(df):\n    \"\"\"\n    计算 QualityAdjustedPeerPBDiscount 因子。\n\n    因子定义：\n        同一交易日、同一行业分类下，计算剔除自身后的行业 PB 均值；\n        再以相对行业 PB 均值的折价乘以市场隐含 ROE（PB / PE_TTM），\n        即：\n            ((PEER_MEAN_EXCL(PB, INDUSTRY_CODE) - PB)\n             / PEER_MEAN_EXCL(PB, INDUSTRY_CODE))\n            * (PB / PE_TTM)\n\n    约束：\n        - PB 必须为正，且属于有效行业分类，才可用于自身计算及同行均值。\n        - PE_TTM 必须为正，自身因子才有效。\n        - 同一日同一行业至少需要 3 个其他有效 PB 观测，否则该股票因子为缺失。\n        - 行业分类按 entry_dt / remove_dt 做观察日时点匹配，不使用未来行业状态。\n        - 仅输出 2020-01-01 起的 A 股交易日。\n        - 返回 date、instrument、factor 三列，保留缺失因子为 NaN。\n    \"\"\"\n    required_columns = {\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_val_pb_new\",\n            \"s_val_pe_ttm\",\n        ],\n        \"AShareIndustriesClass\": [\n            \"s_info_windcode\",\n            \"wind_ind_code\",\n            \"entry_dt\",\n            \"remove_dt\",\n            \"cur_sign\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise TypeError(\"df 必须是按表名索引的字典。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少输入表：{table}\")\n        missing_cols = [col for col in cols if col not in df[table].columns]\n        if missing_cols:\n            raise KeyError(f\"表 {table} 缺少字段：{missing_cols}\")\n\n    # 使用独立工作表，避免修改传入数据。\n    valuation = df[\"AShareEODDerivativeIndicator\"].copy()\n    industry = df[\"AShareIndustriesClass\"].copy()\n    calendar = df[\"AShareCalendar\"].copy()\n\n    # 交易日历：严格使用传入的 AShareCalendar.trade_days。\n    calendar[\"trade_days\"] = pd.to_datetime(calendar[\"trade_days\"], errors=\"coerce\")\n    calendar = calendar.dropna(subset=[\"trade_days\"])\n    trade_dates = (\n        calendar[\"trade_days\"]\n        .dt.normalize()\n        .drop_duplicates()\n        .sort_values()\n    )\n    trade_dates = trade_dates[trade_dates >= pd.Timestamp(\"2020-01-01\")]\n\n    if trade_dates.empty:\n        return pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"object\"),\n                \"factor\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    # 日频估值数据。\n    valuation[\"date\"] = pd.to_datetime(\n        valuation[\"trade_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    valuation = valuation.dropna(subset=[\"date\", \"s_info_windcode\"]).copy()\n    valuation = valuation[valuation[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    valuation[\"instrument\"] = valuation[\"s_info_windcode\"].astype(str)\n    valuation[\"PB\"] = pd.to_numeric(valuation[\"s_val_pb_new\"], errors=\"coerce\")\n    valuation[\"PE_TTM\"] = pd.to_numeric(\n        valuation[\"s_val_pe_ttm\"], errors=\"coerce\"\n    )\n\n    # 严格限定在交易日历内。\n    valuation = valuation[valuation[\"date\"].isin(trade_dates)].copy()\n\n    if valuation.empty:\n        return pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"object\"),\n                \"factor\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    # 每个交易日和证券最多保留一条记录；优先保留排序后的首条。\n    valuation = valuation.sort_values(\n        [\"date\", \"instrument\"], kind=\"mergesort\"\n    ).drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"first\")\n\n    panel = valuation[[\"date\", \"instrument\", \"PB\", \"PE_TTM\"]].copy()\n    panel = panel.sort_values([\"date\", \"instrument\"], kind=\"mergesort\")\n\n    # 行业分类：按 entry_dt / remove_dt 做 point-in-time 匹配。\n    industry = industry.dropna(subset=[\"s_info_windcode\", \"entry_dt\"]).copy()\n    industry[\"instrument\"] = industry[\"s_info_windcode\"].astype(str)\n    industry[\"entry_dt\"] = pd.to_datetime(\n        industry[\"entry_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    industry[\"remove_dt\"] = pd.to_datetime(\n        industry[\"remove_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    industry = industry.dropna(subset=[\"entry_dt\"])\n\n    # 去掉完全重复的行业记录，并保证 merge_asof 排序要求：\n    # 时间键 entry_dt 排第一，by 键 instrument 排第二。\n    industry_for_merge = industry[\n        [\"instrument\", \"entry_dt\", \"remove_dt\", \"wind_ind_code\"]\n    ].drop_duplicates(\n        subset=[\"instrument\", \"entry_dt\", \"remove_dt\", \"wind_ind_code\"]\n    )\n\n    if industry_for_merge.empty:\n        panel[\"entry_dt\"] = pd.NaT\n        panel[\"remove_dt\"] = pd.NaT\n        panel[\"wind_ind_code\"] = pd.NA\n    else:\n        industry_for_merge = industry_for_merge.sort_values(\n            [\"entry_dt\", \"instrument\", \"remove_dt\", \"wind_ind_code\"],\n            kind=\"mergesort\",\n        )\n        panel = pd.merge_asof(\n            panel.sort_values([\"date\", \"instrument\"], kind=\"mergesort\"),\n            industry_for_merge,\n            left_on=\"date\",\n            right_on=\"entry_dt\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n\n    # 行业记录在观察日有效：entry_dt <= date 且 remove_dt 为空或晚于 date。\n    effective_industry = panel[\"entry_dt\"].notna() & (\n        panel[\"remove_dt\"].isna() | (panel[\"remove_dt\"] > panel[\"date\"])\n    )\n\n    industry_code = panel[\"wind_ind_code\"].astype(\"string\").str.strip()\n    has_industry = (\n        effective_industry\n        & industry_code.notna()\n        & (industry_code != \"\")\n    )\n    panel[\"INDUSTRY_CODE\"] = industry_code.where(has_industry, pd.NA)\n\n    # 有效数值条件：正且有限的 PB / PE_TTM。\n    pb_finite = (\n        panel[\"PB\"].notna()\n        & (panel[\"PB\"] > 0)\n        & (panel[\"PB\"] < float(\"inf\"))\n    )\n    pe_finite = (\n        panel[\"PE_TTM\"].notna()\n        & (panel[\"PE_TTM\"] > 0)\n        & (panel[\"PE_TTM\"] < float(\"inf\"))\n    )\n\n    current_pb_valid = pb_finite & has_industry\n    current_pe_valid = pe_finite\n\n    # 计算同日同行业的有效 PB 统计量。\n    peer_base = panel.loc[\n        current_pb_valid, [\"date\", \"INDUSTRY_CODE\", \"instrument\", \"PB\"]\n    ].copy()\n    peer_base = peer_base.drop_duplicates(subset=[\"date\", \"instrument\"])\n\n    if peer_base.empty:\n        panel[\"peer_sum\"] = float(\"nan\")\n        panel[\"peer_count\"] = float(\"nan\")\n    else:\n        peer_stats = (\n            peer_base.groupby(\n                [\"date\", \"INDUSTRY_CODE\"],\n                as_index=False,\n                observed=True,\n            )\n            .agg(\n                peer_sum=(\"PB\", \"sum\"),\n                peer_count=(\"PB\", \"count\"),\n            )\n        )\n        panel = panel.merge(\n            peer_stats,\n            on=[\"date\", \"INDUSTRY_CODE\"],\n            how=\"left\",\n        )\n\n    # 剔除自身后的同行 PB 均值。\n    peer_n = panel[\"peer_count\"] - 1.0\n    pb_for_peer = panel[\"PB\"].where(current_pb_valid, other=float(\"nan\"))\n    peer_sum_excl_self = panel[\"peer_sum\"] - pb_for_peer\n    peer_mean = peer_sum_excl_self / peer_n.where(peer_n >= 3.0)\n\n    # 相对行业 PB 折价 * 市场隐含 ROE。\n    rel_discount = (peer_mean - panel[\"PB\"]) / peer_mean\n    implied_roe = panel[\"PB\"] / panel[\"PE_TTM\"]\n    factor = rel_discount * implied_roe\n\n    valid_factor = (\n        current_pb_valid\n        & current_pe_valid\n        & (peer_n >= 3.0)\n        & peer_mean.notna()\n    )\n    factor = factor.where(valid_factor)\n    factor = factor.replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    ).astype(\"float64\")\n\n    result = panel[[\"date\", \"instrument\"]].copy()\n    result[\"factor\"] = factor\n\n    result = result.sort_values(\n        [\"date\", \"instrument\"], kind=\"mergesort\"\n    ).reset_index(drop=True)\n\n    return result[[\"date\", \"instrument\", \"factor\"]]",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_pb_new",
+              "s_val_pe_ttm"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIndustriesClass",
+            "columns": [
+              "s_info_windcode",
+              "wind_ind_code",
+              "entry_dt",
+              "remove_dt",
+              "cur_sign"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_pb_new AS \"s_val_pb_new\",\n    w.s_val_pe_ttm AS \"s_val_pe_ttm\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.wind_ind_code AS \"wind_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\",\n    w.cur_sign AS \"cur_sign\"\nFROM AShareIndustriesClass w;\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "16_4544832425_001_6192155093767630425.md",
+      "code_file": "QualityAdjustedPeerPBDiscount.py",
+      "sql_file": "QualityAdjustedPeerPBDiscount.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "ec32f7c3903647b3160e3d55883efa83c06b0ddac82d18438c15fae57f058374",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T022348_266865Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "ec32f7c3903647b3160e3d55883efa83c06b0ddac82d18438c15fae57f058374",
+    "source_line_count": 619,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "16_4544832425_001_6192155093767630425.md",
+  "source_index": 114
+}

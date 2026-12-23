@@ -1,0 +1,402 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797561782.1419725,
+    "tokens": "输入 165,537  输出 179,411  合计 344,948"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "周大生加盟渠道（黄金珠宝品牌）",
+      "mechanism": "金价高位波动使加盟商补货谨慎并更倾向通过指定供应商补货，公司黄金批发收入大幅下降，拖累整体收入和利润；报告判断下半年金价波动带来的短期扰动有望趋缓。",
+      "causal_chain": "投资判断：短期业绩承压，但下半年金价波动趋缓有望改善；传导路径：金价波动上升→加盟商补货意愿下降、指定供应商补货占比上升→公司黄金批发收入下降→整体收入与归母净利润承压；预期投资含义：当金价波动下降或稳定时，加盟商补货恢复，公司收入与利润弹性修复。",
+      "observable_variables": [
+        "金价波动率",
+        "加盟商补货金额",
+        "加盟商补货频次",
+        "指定供应商补货占比",
+        "品牌使用费收入",
+        "黄金批发收入",
+        "加盟渠道收入",
+        "素金产品收入",
+        "镶嵌产品收入",
+        "公司整体收入",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出了完整链条：金价波动上升导致加盟商补货谨慎并转向指定供应商，进而使黄金批发收入下降、整体收入和利润承压；反向在波动下降时存在修复。该机制可用日频金价波动率刻画共同冲击，并以个股加盟、批发收入敞口和库存结构形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "金价高波动压制加盟商补货意愿并促使其转向指定供应商，降低品牌方黄金批发收入，进而拖累整体收入与利润；波动缓和后补货和利润弹性修复。",
+        "generalized_logic": "适用于有加盟、批发渠道且收入对黄金批发较敏感的黄金珠宝零售商。将案例公司替换为具备同口径渠道与财务披露的上市珠宝公司，以日频金价波动作为共同冲击，以个股加盟、批发敞口作为差异来源。",
+        "removed_constraints": [
+          "解除仅限周大生的公司范围，改为具备加盟、批发渠道的上市黄金珠宝公司",
+          "解除2026H1特定报告期限制，改用滚动可得财务数据构造敞口",
+          "解除具体收入降幅和利润降幅常数，保留方向性机制"
+        ],
+        "retained_constraints": [
+          "必须存在金价波动影响加盟商补货的传导链",
+          "标的需有可识别的加盟、批发收入敞口或黄金库存敞口",
+          "需有日频黄金价格以计算波动率"
+        ],
+        "proxies": [
+          "日频黄金现货或期货已实现波动率：捕捉金价波动冲击，失效于黄金价格与公司成本或需求脱钩时",
+          "加盟、批发收入占比、黄金库存占比、门店结构：刻画个股敞口，失效于披露滞后或业务结构快速变化",
+          "品牌使用费或指定供应商收入占比（低频辅助）：验证渠道转移方向，不能单独作为日频信号"
+        ],
+        "daily_driver": "每日更新的黄金价格及其滚动已实现波动率；用于形成对加盟商补货和批发收入的日频冲击。",
+        "cross_section": "各珠宝公司的加盟、批发收入占比、黄金库存、门店结构和品牌议价能力不同，对同一日金价波动具有不同敞口；用敞口交互日频波动形成同日可比差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "加盟商更倾向通过指定供应商补货（品牌使用费模式），品牌使用费占加盟收入比重上升，高毛利品牌使用费替代低毛利黄金批发，导致加盟收入下降但加盟毛利率大幅提升，并推高综合毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持品牌使用费替代黄金批发、改善加盟毛利率并推高综合毛利率的机制；但品牌使用费占加盟收入比重、加盟毛利率和综合毛利率均为定期财务披露，缺少与机制直接相关的日频新增观测。若仅用金价波动率，会退化为候选1的补货机制，不能直接刻画本候选的毛利率结构变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "高毛利自营零售及品牌使用费收入占比提升推高综合毛利率；自营渠道占比提升推高销售和管理费用率；综合影响下归母净利率小幅回落。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持收入结构变化推高毛利率、自营渠道占比上升推高费用率、净利率取决于二者相对幅度的机制；但核心变量均为定期财务比率，缺乏日频新增观测，无法用日频数据连续刻画毛利率与费用率的相对变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "自营渠道增势良好，自营门店单店质量明显提升，自营单店平均收入同比增长41.9%，带动自营收入和毛利率提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持自营门店优化与品牌矩阵建设提升自营单店收入、进而改善收入结构的机制；但自营单店平均收入需要门店数和自营收入，通常按月度、季度或半年度披露，缺少日频新增观测来直接刻画单店质量变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司主动出清低效门店，期内净关473家（其中加盟店净关454家），门店总数下降但自营单店平均收入提升，体现聚焦单店质量的渠道调整。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持主动出清低效门店、短期收入承压但留存门店单店质量和经营效率改善的机制；但净关店数和门店总数属于定期或事件披露，不是日频连续观测，且门店调整到收入利润的传导需要较长窗口。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司战略性推进品牌矩阵建设，发展定位高端文化黄金的“周大生×国家宝藏”、定位时尚非遗的“周大生经典”等子品牌，自营门店网络趋于多层次、体系化，并呈现更高单店质量，中长期看好增长潜力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文对品牌矩阵的论述主要是定性战略和长期看好，缺少可观测的量化变量与明确传导路径；子品牌数量、定位和收入占比并未形成可检验的投资机制。不能仅凭“多品牌矩阵提升增长潜力”构建因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "电商渠道销售中较低毛利的投资金占比上升，导致电商毛利率同比下降8.4个百分点，电商收入增长但盈利质量下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持电商渠道中低毛利投资金占比上升导致电商毛利率下降、收入增长与盈利质量背离的机制；但投资金销售占比和电商毛利率为定期披露，缺少日频新增观测来直接刻画电商产品结构变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "考虑到金价高位波动和终端消费不确定性，报告下调2026-28年归母净利预测4%/8%/8%，并参考可比公司2026年PE均值12倍（前值13倍）给予公司2026年12倍目标PE，目标价由15.3元下调至13.6元，维持买入评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文核心是下调盈利预测、下调目标PE和目标价并维持评级，属于分析师估值与评级更新，不是可独立检验的公司经营传导机制；且盈利预测修订和目标价并非日频连续观测。仅凭目标价和PE调整不足以构成投资逻辑因子。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "GoldVolatilityReplenishmentExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "GoldVolatilityReplenishmentExposure",
+            "entity": "A股上市公司中，在观察日可取得同口径黄金珠宝加盟/批发收入、对应期间总收入和足够黄金日收盘价历史，且分母非零的股票；不限定具体公司或指数成分。",
+            "family": "Commodity volatility exposure",
+            "logic": "原文判断金价高波动会使加盟商补货谨慎并更倾向通过指定供应商补货，从而压低品牌方黄金批发收入、拖累整体收入和利润；当金价波动趋缓时，补货和利润弹性有望修复。量化上以日频黄金已实现波动率相对其近期均值的缺口刻画金价波动冲击的方向与强度，以个股黄金珠宝加盟/批发收入占同期总收入的比例刻画其对补货恢复的敞口。对同一交易日所有具备数据的股票使用统一规则：当黄金当前波动低于近期常态波动时，加盟/批发收入占比越高的公司，因补货恢复带来的收入与利润弹性越大，因子值越高；当黄金波动高于常态时，高敞口公司受到的补货抑制更强，因子值越低。个股差异来自各公司自身的黄金珠宝加盟/批发收入占比，而不是共同的金价波动本身。",
+            "formula": "(FRANCHISE_WHOLESALE_REVENUE_LATEST / TOTAL_REVENUE_SAME_PERIOD) * (MEAN(REALIZED_VOL(GOLD_PRICE_CLOSE, 20), 60) - REALIZED_VOL(GOLD_PRICE_CLOSE, 20))",
+            "operators": {
+              "MEAN": "对REALIZED_VOL(GOLD_PRICE_CLOSE,20)这一日频序列取截至观察日最近60个交易日的算术平均值；至少需要40个有效观测，否则结果缺失；不插值。",
+              "REALIZED_VOL": "对GOLD_PRICE_CLOSE按A股交易日计算日对数收益率ln(P_t/P_{t-1})，取截至观察日最近20个交易日的样本标准差，ddof=1；至少需要15个有效日收益率，否则结果缺失；不插值、不作年化。"
+            },
+            "inputs": {
+              "GOLD_PRICE_CLOSE": "国内黄金基准日收盘价，建议采用上海黄金交易所Au9999收盘价或流动性最好的黄金期货连续合约收盘价，单位为元/克或元/手对应标准化价格；日频，每个A股交易日收盘后可得；若当日缺失则因子缺失，不用前后值填充。用于计算黄金已实现波动率。",
+              "FRANCHISE_WHOLESALE_REVENUE_LATEST": "个股最近一期已公告的黄金珠宝加盟/批发渠道营业收入，单位为人民币元；低频财务或主营构成数据，按公告实际可得时点对齐，观察日只能使用当时已披露且未使用未来修正版本的数值；若未披露该口径则缺失。",
+              "TOTAL_REVENUE_SAME_PERIOD": "与FRANCHISE_WHOLESALE_REVENUE_LATEST同一报告期的公司营业收入合计，单位为人民币元；低频财务数据，按公告实际可得时点对齐并使用当时可得版本；若为零或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "GOLD_PRICE_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的GOLD_PRICE_CLOSE会更新20日黄金已实现波动率及其60日均值，从而改变波动缺口项；个股加盟/批发收入占比在两次财报或主营构成披露之间保持不变，但日频金价波动仍会每日改变最终因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；黄金已实现波动率窗口为20个交易日，波动率均值窗口为60个交易日；财务敞口使用观察日已公告的最近一期同口径数据；2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "同一交易日横截面比较。因子值越高，表示在黄金当前波动低于近期常态波动时，该股黄金珠宝加盟/批发收入敞口越大，预期从加盟商补货恢复中受益越多；因子值越低，表示在黄金波动高于常态时，高敞口公司受到的补货抑制越强。缺失值不参与排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未提供日频加盟商补货或指定供应商补货占比数据，本因子以黄金珠宝加盟/批发收入占比作为补货恢复敏感度的可观测代理；该代理成立的前提是公司收入结构对加盟/批发渠道补货具有显著暴露。",
+              "以国内黄金日收盘价的20日已实现波动率代理加盟商感知的金价波动，以60日均值代理近期常态波动；该口径仅保留方向性机制，不声称与原文具体报告期或具体降幅一致。",
+              "假设金价波动下降会改善加盟商补货意愿，从而提升黄金珠宝品牌方的批发收入和利润弹性；若公司通过套期保值、定价机制或产品结构变化削弱该传导，因子解释力会下降。",
+              "财务数据按观察日实际可得版本对齐，加盟/批发收入和同期总收入必须同报告期、同口径；未披露或分母为零视为缺失，不做行业均值填充。",
+              "不限定具体公司、行业指数成分或固定代码清单；股票因具备可识别的黄金珠宝加盟/批发收入与总收入数据而进入计算，缺少必要数据的股票自然缺失。",
+              "黄金价格序列需保持同一基准和同一价格单位；若使用期货连续合约，应使用可复现的连续合约规则并避免换月造成的非经济跳变。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "502183354914dfd41e23d1c99197bd2a0fad9cad4caacb34310fc025441eddd5"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "GOLD_PRICE_CLOSE：wind_catalog 中未提供可关联 A 股证券标识与交易日的国内黄金基准日收盘价字段（如上海黄金交易所 Au9999 或黄金期货连续合约收盘价），无法按 A 股交易日计算 20 日已实现波动率及 60 日均值。",
+              "FRANCHISE_WHOLESALE_REVENUE_LATEST：AShareSalesSegment 虽包含主营业务项目与主营业务收入字段，但目录中该表没有公告日或实际可得日期字段，无法按观察日当时已披露且未使用未来修正版本的加盟/批发渠道收入进行时点对齐。",
+              "TOTAL_REVENUE_SAME_PERIOD：AShareIncome 可提供同报告期营业收入，但该变量必须与同口径加盟/批发收入及实际可得时点联动使用；在黄金日频驱动缺失且加盟/批发收入无法按可得时点对齐时，无法完成因子计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：GOLD_PRICE_CLOSE：wind_catalog 中未提供可关联 A 股证券标识与交易日的国内黄金基准日收盘价字段（如上海黄金交易所 Au9999 或黄金期货连续合约收盘价），无法按 A 股交易日计算 20 日已实现波动率及 60 日均值。；FRANCHISE_WHOLESALE_REVENUE_LATEST：AShareSalesSegment 虽包含主营业务项目与主营业务收入字段，但目录中该表没有公告日或实际可得日期字段，无法按观察日当时已披露且未使用未来修正版本的加盟/批发渠道收入进行时点对齐。；TOTAL_REVENUE_SAME_PERIOD：AShareIncome 可提供同报告期营业收入，但该变量必须与同口径加盟/批发收入及实际可得时点联动使用；在黄金日频驱动缺失且加盟/批发收入无法按可得时点对齐时，无法完成因子计算。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "GoldVolatilityReplenishmentExposure",
+            "entity": "A股上市公司中，在观察日可取得同口径黄金珠宝加盟/批发收入、对应报告期总收入、报告公告日期，以及足够黄金矿业行业日收益历史，且分母非零的股票；不限定具体公司或指数成分。",
+            "family": "Commodity volatility exposure",
+            "logic": "原文判断金价高波动会使加盟商补货谨慎并更倾向通过指定供应商补货，从而压低品牌方黄金批发收入、拖累整体收入和利润；当金价波动趋缓时，补货和利润弹性有望修复。量化上以A股黄金采掘/黄金行业等权日收益的已实现波动率相对其近期均值的缺口，作为金价波动冲击方向与强度的日频代理；以个股黄金珠宝加盟/批发收入占同期总收入的比例刻画其对补货恢复的敞口。对同一交易日所有具备数据的股票使用统一规则：当黄金行业波动低于近期常态波动时，加盟/批发收入占比越高的公司，因补货恢复带来的收入与利润弹性越大，因子值越高；当黄金行业波动高于常态时，高敞口公司受到的补货抑制更强，因子值越低。个股差异来自各公司自身的黄金珠宝加盟/批发收入占比，而不是共同的行业波动本身。",
+            "formula": "(LATEST_ANNOUNCED(FRANCHISE_WHOLESALE_REVENUE, REPORT_PERIOD, REPORT_ANNOUNCEMENT_DATE) / LATEST_ANNOUNCED(TOTAL_REVENUE, REPORT_PERIOD, REPORT_ANNOUNCEMENT_DATE)) * (MEAN(REALIZED_VOL(GOLD_MINING_INDUSTRY_RETURN(AShareEODPrices, AShareIndustriesClass), 20), 60) - REALIZED_VOL(GOLD_MINING_INDUSTRY_RETURN(AShareEODPrices, AShareIndustriesClass), 20))",
+            "operators": {
+              "GOLD_MINING_INDUSTRY_RETURN": "对每个A股交易日，取AShareIndustriesClass中最细可得行业名称包含“黄金”或“Gold”且分类属于采掘/勘探的股票，使用AShareEODPrices计算日对数收益率ln(P_t/P_{t-1})，再取等权平均值作为黄金矿业行业日收益；至少需要3只有效成分股，否则返回缺失；不插值。",
+              "LATEST_ANNOUNCED": "对每只股票和观察日，在REPORT_ANNOUNCEMENT_DATE不晚于观察日的记录中，选择REPORT_PERIOD最大的报告期；若同一报告期有多次公告，取最新REPORT_ANNOUNCEMENT_DATE对应的记录；返回第一个参数在该记录中的数值。若无可用记录或数值缺失，则返回缺失。观察日为调用者提供的A股交易日。",
+              "MEAN": "对REALIZED_VOL(...,20)日频序列取截至观察日最近60个A股交易日的算术平均值；至少需要40个有效观测，否则返回缺失；不插值。",
+              "REALIZED_VOL": "对日频序列计算截至观察日最近20个A股交易日的日对数收益率ln(P_t/P_{t-1})的样本标准差，ddof=1；至少需要15个有效日收益率，否则返回缺失；不作年化、不插值。"
+            },
+            "inputs": {
+              "AShareEODPrices": "A股日行情收盘价，人民币元/股，日频，交易日收盘后可得；用于计算黄金矿业行业等权日收益。缺失日不填充，行业收益缺失。",
+              "AShareIndustriesClass": "A股Wind行业分类，低频/日频快照，按观察日可得版本；用于识别黄金采掘/黄金行业成分，形成行业等权收益。缺失分类的股票不进入行业基准。",
+              "FRANCHISE_WHOLESALE_REVENUE": "个股黄金珠宝加盟/批发渠道营业收入，人民币元，报告期低频；来源AShareSalesSegment，按报告期和公告日对齐，观察日只使用已公告且未使用未来修正版本；未披露该口径则缺失。",
+              "REPORT_PERIOD": "报告期标识（如2026H1），低频；用于将加盟/批发收入与同期总收入按同一报告期匹配。",
+              "REPORT_ANNOUNCEMENT_DATE": "对应报告期的实际公告日期，日频时间戳；来源AShareIssuingDatePredict，用于LATEST_ANNOUNCED按观察日选择已公告报告期；缺失则该报告期不可用。",
+              "TOTAL_REVENUE": "与FRANCHISE_WHOLESALE_REVENUE同一报告期的公司营业收入合计，人民币元，报告期低频；来源AShareIncome，按公告日对齐；为零或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "AShareEODPrices"
+            ],
+            "daily_change_mechanism": "每个交易日新增的AShareEODPrices会更新黄金矿业行业等权日收益，进而改变20日已实现波动率及其60日均值，从而改变波动缺口项；个股加盟/批发收入占比在两次财报或主营构成披露之间保持不变，但日频行业收益仍会每日改变最终因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；黄金矿业行业等权日收益的20日已实现波动率窗口，波动率均值窗口为60个交易日；财务敞口使用观察日已公告的最近一期同口径数据；2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "同一交易日横截面比较。因子值越高，表示在黄金矿业行业波动低于近期常态波动时，该股黄金珠宝加盟/批发收入敞口越大，预期从加盟商补货恢复中受益越多；因子值越低，表示在波动高于常态时，高敞口公司受到的补货抑制越强。缺失值不参与排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未提供日频加盟商补货或指定供应商补货占比数据，本因子以黄金珠宝加盟/批发收入占比作为补货恢复敏感度的可观测代理；该代理成立的前提是公司收入结构对加盟/批发渠道补货具有显著暴露。",
+              "Wind目录无直接黄金价格字段，本因子以A股黄金采掘/黄金行业等权日收益的20日已实现波动率代理金价波动，以60日均值代理近期常态波动；该代理成立的前提是黄金矿业股票收益与金价波动同向相关，若脱钩则因子解释力下降。",
+              "假设金价波动下降会改善加盟商补货意愿，从而提升黄金珠宝品牌方的批发收入和利润弹性；若公司通过套期保值、定价机制或产品结构变化削弱该传导，因子解释力会下降。",
+              "财务数据按观察日实际可得版本对齐，加盟/批发收入和同期总收入必须同报告期、同口径；未披露或分母为零视为缺失，不做行业均值填充。",
+              "不限定具体公司、行业指数成分或固定代码清单；股票因具备可识别的黄金珠宝加盟/批发收入与总收入数据而进入计算，缺少必要数据的股票自然缺失。",
+              "黄金矿业行业等权收益使用观察日可得的行业分类和日行情；行业分类调整或成分股缺失可能造成基准变化，要求至少3只有效成分股，否则缺失。",
+              "2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Plan 1 failed because GOLD_PRICE_CLOSE and announcement-date-aligned franchise revenue were unavailable. This reconstruction replaces direct gold price with a daily A-share gold mining industry equal-weight return series computed from AShareEODPrices and AShareIndustriesClass, and explicitly uses REPORT_ANNOUNCEMENT_DATE with LATEST_ANNOUNCED to align segment and total revenue to the observation date. The economic mechanism and candidate_0001 are unchanged; the proxy is documented as an assumption.",
+            "definition_sha256": "c88a9d07f18d8bd9ecc2edf3ad0a75a3cc2ed69d7bc6f271d27cdfa8a63c863b"
+          },
+          "adjustment": "Plan 1 failed because GOLD_PRICE_CLOSE and announcement-date-aligned franchise revenue were unavailable. This reconstruction replaces direct gold price with a daily A-share gold mining industry equal-weight return series computed from AShareEODPrices and AShareIndustriesClass, and explicitly uses REPORT_ANNOUNCEMENT_DATE with LATEST_ANNOUNCED to align segment and total revenue to the observation date. The economic mechanism and candidate_0001 are unchanged; the proxy is documented as an assumption.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "oper_rev",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断金价高波动会使加盟商补货谨慎并更倾向通过指定供应商补货，从而压低品牌方黄金批发收入、拖累整体收入和利润；当金价波动趋缓时，补货和利润弹性有望修复。量化上以A股黄金采掘/黄金行业等权日收益的已实现波动率相对其近期均值的缺口，作为金价波动冲击方向与强度的日频代理；以个股黄金珠宝加盟/批发收入占同期总收入的比例刻画其对补货恢复的敞口。对同一交易日所有具备数据的股票使用统一规则：当黄金行业波动低于近期常态波动时，加盟/批发收入占比越高的公司，因补货恢复带来的收入与利润弹性越大，因子值越高；当黄金行业波动高于常态时，高敞口公司受到的补货抑制更强，因子值越低。个股差异来自各公司自身的黄金珠宝加盟/批发收入占比，而不是共同的行业波动本身。",
+      "formula": "(LATEST_ANNOUNCED(FRANCHISE_WHOLESALE_REVENUE, REPORT_PERIOD, REPORT_ANNOUNCEMENT_DATE) / LATEST_ANNOUNCED(TOTAL_REVENUE, REPORT_PERIOD, REPORT_ANNOUNCEMENT_DATE)) * (MEAN(REALIZED_VOL(GOLD_MINING_INDUSTRY_RETURN(AShareEODPrices, AShareIndustriesClass), 20), 60) - REALIZED_VOL(GOLD_MINING_INDUSTRY_RETURN(AShareEODPrices, AShareIndustriesClass), 20))",
+      "daily_update_variables": [
+        "AShareEODPrices"
+      ],
+      "daily_change_mechanism": "每个交易日新增的AShareEODPrices会更新黄金矿业行业等权日收益，进而改变20日已实现波动率及其60日均值，从而改变波动缺口项；个股加盟/批发收入占比在两次财报或主营构成披露之间保持不变，但日频行业收益仍会每日改变最终因子值。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出了完整链条：金价波动上升导致加盟商补货谨慎并转向指定供应商，进而使黄金批发收入下降、整体收入和利润承压；反向在波动下降时存在修复。该机制可用日频金价波动率刻画共同冲击，并以个股加盟、批发收入敞口和库存结构形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "金价高波动压制加盟商补货意愿并促使其转向指定供应商，降低品牌方黄金批发收入，进而拖累整体收入与利润；波动缓和后补货和利润弹性修复。",
+            "generalized_logic": "适用于有加盟、批发渠道且收入对黄金批发较敏感的黄金珠宝零售商。将案例公司替换为具备同口径渠道与财务披露的上市珠宝公司，以日频金价波动作为共同冲击，以个股加盟、批发敞口作为差异来源。",
+            "removed_constraints": [
+              "解除仅限周大生的公司范围，改为具备加盟、批发渠道的上市黄金珠宝公司",
+              "解除2026H1特定报告期限制，改用滚动可得财务数据构造敞口",
+              "解除具体收入降幅和利润降幅常数，保留方向性机制"
+            ],
+            "retained_constraints": [
+              "必须存在金价波动影响加盟商补货的传导链",
+              "标的需有可识别的加盟、批发收入敞口或黄金库存敞口",
+              "需有日频黄金价格以计算波动率"
+            ],
+            "proxies": [
+              "日频黄金现货或期货已实现波动率：捕捉金价波动冲击，失效于黄金价格与公司成本或需求脱钩时",
+              "加盟、批发收入占比、黄金库存占比、门店结构：刻画个股敞口，失效于披露滞后或业务结构快速变化",
+              "品牌使用费或指定供应商收入占比（低频辅助）：验证渠道转移方向，不能单独作为日频信号"
+            ],
+            "daily_driver": "每日更新的黄金价格及其滚动已实现波动率；用于形成对加盟商补货和批发收入的日频冲击。",
+            "cross_section": "各珠宝公司的加盟、批发收入占比、黄金库存、门店结构和品牌议价能力不同，对同一日金价波动具有不同敞口；用敞口交互日频波动形成同日可比差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: TOTAL_REVENUE 未按 statement_type 选择合并报表营业收入口径，同一报告期可能混入母公司/其他口径并因唯一值检查置缺失；需补充 Wind 合并报表类型映射后只取公司营业收入合计。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "4d8f9ba2d3792a59f23682d7ffcdd6f201c3d65f316792ca1db5768d35ddd086",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T025033_503395Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4d8f9ba2d3792a59f23682d7ffcdd6f201c3d65f316792ca1db5768d35ddd086",
+    "source_line_count": 463,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "16_4545433570_001_3157561823679598761.md",
+  "source_index": 134
+}

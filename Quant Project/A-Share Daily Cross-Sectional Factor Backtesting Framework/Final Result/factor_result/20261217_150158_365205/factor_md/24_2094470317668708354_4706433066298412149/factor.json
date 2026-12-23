@@ -1,0 +1,515 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 5,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797573253.8667166,
+    "tokens": "输入 38,033  输出 79,572  合计 117,605"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国石油（601857.SH）上游板块及整体盈利",
+      "mechanism": "油价上涨通过上游实现油价提升传导至上游经营利润和归母净利润",
+      "causal_chain": "投资判断：公司受益油价上涨，Q2归母净利润同比大增且业绩符合预期；传导路径：Q2实现油价同比+27美金/桶，上游经营利润同比+191亿元，带动归母净利润同比+184亿元；预期含义：油价上行或维持高位时上游盈利和整体业绩改善，支撑增持判断，油价大幅下跌则反向压制（风险提示）。",
+      "observable_variables": [
+        "Q2实现油价（美金/桶）",
+        "实现油价同比变化",
+        "Brent期货价格",
+        "上游经营利润",
+        "归母净利润",
+        "归母净利润同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s1"
+        },
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s23"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出油价上涨→上游实现油价提升→上游经营利润和归母净利润改善的传导链，属于可检验的投资逻辑；日频原油价格可刻画每日新增信息，个股上游敞口可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "原油价格上行提高上游实现油价，进而放大上游经营利润和归母净利润；油价下行则反向压制。",
+        "generalized_logic": "适用于拥有上游油气生产或销售业务的公司；以每日原油基准价格变动乘以公司上游产量或收入敞口构造个股油价敏感度，保留油价→实现价格→上游利润的传导链。",
+        "removed_constraints": [
+          "中国石油单一公司限制",
+          "2026Q2单季限制",
+          "A/H股范围限制",
+          "报告评级和具体利润数字"
+        ],
+        "retained_constraints": [
+          "公司须有上游油气生产或销售业务",
+          "油价是上游收入的核心定价变量",
+          "实现价格与基准油价之间存在可建模的传导关系"
+        ],
+        "proxies": [
+          "Brent/WTI/迪拜原油日频期货或现货价格",
+          "上游产量、上游收入占比、历史油价beta作为敞口代理；局限是套保、合同定价、税费和产量变化会削弱代理效果"
+        ],
+        "daily_driver": "每日原油基准价格变动及期限结构变化",
+        "cross_section": "各公司上游产量或收入占比、实现价格对基准油价的敏感度、成本与套保差异"
+      }
+    },
+    {
+      "entity": "中国石油上游实现油价与Brent价差",
+      "mechanism": "上游实现油价相对Brent的折价变化调节油价上涨对上游利润的传导",
+      "causal_chain": "投资判断：上游盈利对实现油价敏感；传导路径：Q2实现油价89.7美金/桶，较Q2 Brent期货折价7美金/桶，较25/12-26/5 Brent均价折价12美金/桶，折价收窄意味着同等Brent下实现油价更高；预期含义：折价收窄利好上游经营利润，折价扩大则削弱油价上涨的盈利效果。",
+      "observable_variables": [
+        "Q2实现油价",
+        "Q2 Brent期货价格",
+        "实现油价对Brent折价",
+        "上游经营利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出实现油价相对Brent的折价，折价变化会改变同等基准油价下的上游收入，属于油价传导中的可检验环节；日频区域原油价差可作代理，个股实现价差暴露可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "实现油价相对基准油价的折价收窄，会提高同等基准油价下的上游收入；折价扩大则削弱油价上涨的盈利传导。",
+        "generalized_logic": "适用于以上游油气销售为主的公司；用日频区域原油价差或品质价差代理实现价格与基准的价差，结合公司历史实现价差暴露构造个股因子。",
+        "removed_constraints": [
+          "中国石油单一公司限制",
+          "2026Q2单季限制",
+          "具体7美元/12美元折价数字"
+        ],
+        "retained_constraints": [
+          "公司上游销售价格以某基准油价加或减价差定价",
+          "价差变化能传导至上游收入",
+          "需有可观测的日频基准价差或历史实现价差数据"
+        ],
+        "proxies": [
+          "Brent-Dubai、WTI-Brent、区域现货升贴水等日频价差",
+          "公司历史实现价格对基准价差的回归暴露；局限是合同、运输、品质、套保和滞后会使代理不完美"
+        ],
+        "daily_driver": "每日基准原油价差或区域升贴水变化",
+        "cross_section": "各公司原油品质、销售区域、合同定价和实现价差历史敏感度"
+      }
+    },
+    {
+      "entity": "中国石油炼油板块",
+      "mechanism": "原油加工量下降导致炼油经营利润下滑，单位利润改善不足以抵消量减",
+      "causal_chain": "投资判断：炼油利润由加工量和单位利润共同决定；传导路径：Q2原油加工量同比-12.5%、成品油产量同比-16.8%，炼油单位利润同比+0.14美金/桶，但炼油经营利润同比-5.6亿元，下滑主要受量减影响；预期含义：加工量收缩时炼油利润承压，单位利润回升只能部分对冲。",
+      "observable_variables": [
+        "原油加工量",
+        "原油加工量同比",
+        "成品油产量同比",
+        "炼油单位利润",
+        "炼油经营利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出加工量下降和单位利润改善不足以抵消量减的炼油利润机制；日频成品油裂解价差可代理单位炼油毛利，个股炼油产能和产品结构可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "炼油利润由加工量和单位炼油毛利共同决定；加工量收缩或单位毛利不足以对冲时，炼油经营利润承压。",
+        "generalized_logic": "适用于拥有炼油业务的公司；以日频成品油裂解价差或炼油毛利代理单位利润，以产能利用率和加工量趋势作为量端辅助，构造个股炼油利润暴露。",
+        "removed_constraints": [
+          "中国石油单一公司限制",
+          "2026Q2单季限制",
+          "具体加工量和利润数字"
+        ],
+        "retained_constraints": [
+          "公司有原油加工或成品油生产业务",
+          "炼油利润对裂解价差和加工量敏感",
+          "需有日频成品油或原油价格或价差数据"
+        ],
+        "proxies": [
+          "汽油、柴油、石脑油裂解价差及炼油毛利日频数据",
+          "产能、加工量、产品结构作为敞口；局限是库存、检修、定价机制和产品结构变化会影响代理效果"
+        ],
+        "daily_driver": "每日成品油裂解价差和原油价格变动",
+        "cross_section": "各公司炼油产能、加工量、产品结构和裂解价差敏感度"
+      }
+    },
+    {
+      "entity": "中国石油化工板块",
+      "mechanism": "乙烯/新材料销量增长和单位毛利改善提升化工经营利润",
+      "causal_chain": "投资判断：化工利润受益于销量和毛利增加；传导路径：Q2乙烯产量同比+20.2%、新材料同比+68.8%，化工单位利润同比+0.57美金/桶，化工经营利润同比+11.3亿元；预期含义：销量和毛利继续改善时化工利润上行，销量或毛利回落则削弱。",
+      "observable_variables": [
+        "乙烯产量同比",
+        "新材料产量同比",
+        "化工单位利润",
+        "化工经营利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出乙烯和新材料销量增长、单位毛利改善提升化工经营利润的机制；日频化工品价差可代理单位毛利，个股化工产能和产品结构可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "化工品销量和单位毛利改善提升化工经营利润；销量或毛利回落则削弱利润。",
+        "generalized_logic": "适用于有乙烯或新材料等化工业务的公司；用日频化工品价差和公司化工产能或收入敞口构造个股化工利润敏感度。",
+        "removed_constraints": [
+          "中国石油单一公司限制",
+          "2026Q2单季限制",
+          "具体产量和利润数字"
+        ],
+        "retained_constraints": [
+          "公司有化工品生产销售业务",
+          "化工利润对产品价差和销量敏感",
+          "需有日频化工品价格或价差数据"
+        ],
+        "proxies": [
+          "乙烯-石脑油、聚乙烯、聚丙烯等日频价差",
+          "化工产能、收入占比、产品结构作为敞口；局限是原料路线、检修、库存和需求波动会影响代理效果"
+        ],
+        "daily_driver": "每日化工品价格与原料价差变化",
+        "cross_section": "各公司化工产能、产品结构和价差敏感度"
+      }
+    },
+    {
+      "entity": "中国石油天然气板块",
+      "mechanism": "天然气销售量增长和单位价差变化驱动天然气经营利润",
+      "causal_chain": "投资判断：天然气经营利润受销售量、单价和单位成本共同影响；传导路径：Q2天然气总销售同比+3.5%，单价同比+0.05元/方，单位成本同比+0.05元/方，经营利润同比+0.9亿元；预期含义：气量增长和价差扩大提升利润，成本同步上升会削弱价格改善的传导。",
+      "observable_variables": [
+        "天然气总销售量",
+        "天然气销售量同比",
+        "天然气单价",
+        "天然气单位成本",
+        "天然气经营利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出天然气销售量、单价、单位成本和经营利润的关系，气量增长与单位价差变化驱动利润属于可检验机制；日频天然气价格可刻画每日新增信息，个股销量和成本结构可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "天然气销售量增长和单位价差变化驱动天然气经营利润；成本同步上升会削弱价格改善的传导。",
+        "generalized_logic": "适用于有天然气销售或生产业务的公司；用日频天然气价格和公司销售或成本敞口构造个股价差敏感度。",
+        "removed_constraints": [
+          "中国石油单一公司限制",
+          "2026Q2单季限制",
+          "具体销量和利润数字"
+        ],
+        "retained_constraints": [
+          "公司有天然气销售或生产业务",
+          "利润对气量和单位价差敏感",
+          "需有日频天然气价格或价差数据"
+        ],
+        "proxies": [
+          "Henry Hub、TTF、国内天然气日频价格",
+          "销售量、成本结构、长协比例作为敞口；局限是管制定价、长协、季节性和成本滞后会影响代理效果"
+        ],
+        "daily_driver": "每日天然气价格及售价与成本价差变化",
+        "cross_section": "各公司天然气销量、成本结构、长协和区域定价差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "海外原油产量下滑拖累总原油产量，削弱油价上涨对上游利润的传导",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产量下滑拖累上游利润属于经济机制，但原油产量和海外项目产量为季度或月度披露，缺乏每日新增观测；用日频油价替代会改变机制，不能构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "国际贸易业务毛利增加提升销售板块经营利润，抵消成品油销量下降",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "国际贸易业务毛利增加提升销售板块利润属于经济机制，但该毛利为分部季度披露，日频成品油价差不能直接代表贸易毛利；缺乏真实日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "车用LNG零售、充电量和非油业务利润增长提升销售板块经营利润",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "车用LNG零售量、充电量和非油业务利润增长提升销售板块利润属于经济机制，但这些均为低频经营数据，无每日新增观测；不能以股价或油价拼接替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "高分红比例和股息率提升估值吸引力",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅列示分红比例、股息率和PE预测，未论证高分红或高股息率通过何种机制提升估值；属于估值指标罗列，不能构成独立投资逻辑。DPS和分红比例为年度预测，日频信号只能由股价变动驱动，机制不充分。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "实际业绩基本符合预期降低盈利不及预期风险",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "仅为实际业绩与分析师预期接近的季度比较，未形成方向性投资机制；预期值和实际值均非日频，无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "项目投产不及预期或产量增速不及预期拖累上游及整体盈利",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "项目投产不及预期或产量增速不及预期拖累上游盈利属于风险机制，但项目进度和产量增速为事件或季度数据，无每日新增观测；事件驱动但缺乏系统日频来源，不能构造日频因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "油价上涨通过上游实现油价提升传导至上游经营利润和归母净利润",
+      "reason": "原文机制要求日频原油基准价格变动与个股上游敞口共同作用，但 Wind A 股表索引中仅有股票行情、财务与经营数据，没有可用的日频 Brent/WTI/迪拜原油价格或原油期货序列；仅用低频上游收入占比或产量无法构造每日可变的油价敏感度信号，若改用个股或行业日收益代理则会改变原文的油价→实现油价→上游利润机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出油价上涨→上游实现油价提升→上游经营利润和归母净利润改善的传导链，属于可检验的投资逻辑；日频原油价格可刻画每日新增信息，个股上游敞口可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "原油价格上行提高上游实现油价，进而放大上游经营利润和归母净利润；油价下行则反向压制。",
+            "generalized_logic": "适用于拥有上游油气生产或销售业务的公司；以每日原油基准价格变动乘以公司上游产量或收入敞口构造个股油价敏感度，保留油价→实现价格→上游利润的传导链。",
+            "removed_constraints": [
+              "中国石油单一公司限制",
+              "2026Q2单季限制",
+              "A/H股范围限制",
+              "报告评级和具体利润数字"
+            ],
+            "retained_constraints": [
+              "公司须有上游油气生产或销售业务",
+              "油价是上游收入的核心定价变量",
+              "实现价格与基准油价之间存在可建模的传导关系"
+            ],
+            "proxies": [
+              "Brent/WTI/迪拜原油日频期货或现货价格",
+              "上游产量、上游收入占比、历史油价beta作为敞口代理；局限是套保、合同定价、税费和产量变化会削弱代理效果"
+            ],
+            "daily_driver": "每日原油基准价格变动及期限结构变化",
+            "cross_section": "各公司上游产量或收入占比、实现价格对基准油价的敏感度、成本与套保差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "上游实现油价相对Brent的折价变化调节油价上涨对上游利润的传导",
+      "reason": "该机制需要日频区域原油价差、品质价差或实现价格对基准油价的折溢价观测，Wind A 股表索引未提供日频原油现货升贴水、Brent-Dubai 价差或公司实现价格序列；仅有低频财务和经营披露，无法按日频截面计算折价变化对上游利润的传导。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出实现油价相对Brent的折价，折价变化会改变同等基准油价下的上游收入，属于油价传导中的可检验环节；日频区域原油价差可作代理，个股实现价差暴露可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "实现油价相对基准油价的折价收窄，会提高同等基准油价下的上游收入；折价扩大则削弱油价上涨的盈利传导。",
+            "generalized_logic": "适用于以上游油气销售为主的公司；用日频区域原油价差或品质价差代理实现价格与基准的价差，结合公司历史实现价差暴露构造个股因子。",
+            "removed_constraints": [
+              "中国石油单一公司限制",
+              "2026Q2单季限制",
+              "具体7美元/12美元折价数字"
+            ],
+            "retained_constraints": [
+              "公司上游销售价格以某基准油价加或减价差定价",
+              "价差变化能传导至上游收入",
+              "需有可观测的日频基准价差或历史实现价差数据"
+            ],
+            "proxies": [
+              "Brent-Dubai、WTI-Brent、区域现货升贴水等日频价差",
+              "公司历史实现价格对基准价差的回归暴露；局限是合同、运输、品质、套保和滞后会使代理不完美"
+            ],
+            "daily_driver": "每日基准原油价差或区域升贴水变化",
+            "cross_section": "各公司原油品质、销售区域、合同定价和实现价差历史敏感度"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原油加工量下降导致炼油经营利润下滑，单位利润改善不足以抵消量减",
+      "reason": "炼油利润机制需要日频成品油裂解价差或炼油毛利作为单位利润代理，并与个股炼油产能或加工量敞口结合；Wind A 股表索引没有日频汽油、柴油、石脑油裂解价差或炼厂毛利数据，低频加工量和产品结构无法单独产生符合原文机制的日频信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出加工量下降和单位利润改善不足以抵消量减的炼油利润机制；日频成品油裂解价差可代理单位炼油毛利，个股炼油产能和产品结构可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "炼油利润由加工量和单位炼油毛利共同决定；加工量收缩或单位毛利不足以对冲时，炼油经营利润承压。",
+            "generalized_logic": "适用于拥有炼油业务的公司；以日频成品油裂解价差或炼油毛利代理单位利润，以产能利用率和加工量趋势作为量端辅助，构造个股炼油利润暴露。",
+            "removed_constraints": [
+              "中国石油单一公司限制",
+              "2026Q2单季限制",
+              "具体加工量和利润数字"
+            ],
+            "retained_constraints": [
+              "公司有原油加工或成品油生产业务",
+              "炼油利润对裂解价差和加工量敏感",
+              "需有日频成品油或原油价格或价差数据"
+            ],
+            "proxies": [
+              "汽油、柴油、石脑油裂解价差及炼油毛利日频数据",
+              "产能、加工量、产品结构作为敞口；局限是库存、检修、定价机制和产品结构变化会影响代理效果"
+            ],
+            "daily_driver": "每日成品油裂解价差和原油价格变动",
+            "cross_section": "各公司炼油产能、加工量、产品结构和裂解价差敏感度"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "乙烯/新材料销量增长和单位毛利改善提升化工经营利润",
+      "reason": "化工利润机制需要日频乙烯、聚乙烯、聚丙烯等化工品价格或与石脑油等原料的价差作为单位毛利代理；Wind A 股表索引未提供日频化工品价差数据，仅用低频乙烯产量、新材料产量或化工收入占比不能构造每日变化的化工利润敏感度。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出乙烯和新材料销量增长、单位毛利改善提升化工经营利润的机制；日频化工品价差可代理单位毛利，个股化工产能和产品结构可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "化工品销量和单位毛利改善提升化工经营利润；销量或毛利回落则削弱利润。",
+            "generalized_logic": "适用于有乙烯或新材料等化工业务的公司；用日频化工品价差和公司化工产能或收入敞口构造个股化工利润敏感度。",
+            "removed_constraints": [
+              "中国石油单一公司限制",
+              "2026Q2单季限制",
+              "具体产量和利润数字"
+            ],
+            "retained_constraints": [
+              "公司有化工品生产销售业务",
+              "化工利润对产品价差和销量敏感",
+              "需有日频化工品价格或价差数据"
+            ],
+            "proxies": [
+              "乙烯-石脑油、聚乙烯、聚丙烯等日频价差",
+              "化工产能、收入占比、产品结构作为敞口；局限是原料路线、检修、库存和需求波动会影响代理效果"
+            ],
+            "daily_driver": "每日化工品价格与原料价差变化",
+            "cross_section": "各公司化工产能、产品结构和价差敏感度"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "天然气销售量增长和单位价差变化驱动天然气经营利润",
+      "reason": "天然气利润机制需要日频天然气价格或售价与单位成本价差作为驱动变量，并结合个股销量和成本结构形成截面差异；Wind A 股表索引没有 Henry Hub、TTF 或国内天然气日频价格序列，低频销量、单价和单位成本披露不足以构造符合原文机制的日频因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出天然气销售量、单价、单位成本和经营利润的关系，气量增长与单位价差变化驱动利润属于可检验机制；日频天然气价格可刻画每日新增信息，个股销量和成本结构可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "天然气销售量增长和单位价差变化驱动天然气经营利润；成本同步上升会削弱价格改善的传导。",
+            "generalized_logic": "适用于有天然气销售或生产业务的公司；用日频天然气价格和公司销售或成本敞口构造个股价差敏感度。",
+            "removed_constraints": [
+              "中国石油单一公司限制",
+              "2026Q2单季限制",
+              "具体销量和利润数字"
+            ],
+            "retained_constraints": [
+              "公司有天然气销售或生产业务",
+              "利润对气量和单位价差敏感",
+              "需有日频天然气价格或价差数据"
+            ],
+            "proxies": [
+              "Henry Hub、TTF、国内天然气日频价格",
+              "销售量、成本结构、长协比例作为敞口；局限是管制定价、长协、季节性和成本滞后会影响代理效果"
+            ],
+            "daily_driver": "每日天然气价格及售价与成本价差变化",
+            "cross_section": "各公司天然气销量、成本结构、长协和区域定价差异"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "5345f870833682f2b988119b25d693d184a07f39f8d66e1e3972d0dfbfbf1842",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T060102_778203Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "5345f870833682f2b988119b25d693d184a07f39f8d66e1e3972d0dfbfbf1842",
+    "source_line_count": 251,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470317668708354_4706433066298412149.md",
+  "source_index": 187
+}

@@ -1,0 +1,340 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 15,
+    "reviewed": 2,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797664389.9300163,
+    "tokens": "输入 46,664  输出 28,750  合计 75,414"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "轮胎行业原材料成本",
+      "mechanism": "原文风险提示原材料价格上涨；2Q26原材料综合采购价格同比+6.8%、环比+15.9%。若原材料价格继续上涨而均价或产品结构不能对冲，毛利率将承压，构成毛利率回升机制的反向风险。",
+      "causal_chain": "原材料采购价格上行→单位营业成本上升→毛利率下行→净利润和盈利预测下修；成本上行期毛利率能否维持，是观察公司成本传导能力和产品结构对冲效果的关键变量。",
+      "observable_variables": [
+        "原材料综合采购价格",
+        "原材料价格同比变化",
+        "原材料价格环比变化",
+        "营业成本",
+        "单位成本",
+        "毛利率",
+        "轮胎平均价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s35"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将原材料采购价格上行作为毛利率和盈利的反向驱动，并强调成本上行期毛利率能否维持是成本传导能力的观察点，具备投资传导。天然橡胶、合成橡胶、炭黑、钢丝帘线等有日频期货或现货价格，可每日形成成本冲击观测；各公司原材料成本占营业成本比重和毛利率敏感度不同，可构造截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料采购价格上行导致单位营业成本上升、毛利率下行、净利润和盈利预测下修；成本传导能力强的公司相对占优。",
+        "generalized_logic": "适用于原材料成本占比高且产品价格可调整的制造业；用日频原材料价格变动乘以个股成本敞口形成每日成本压力信号，比较各公司毛利率和盈利敏感度。",
+        "removed_constraints": [
+          "解除仅限赛轮轮胎单一公司的限制",
+          "解除仅限轮胎行业的限制，可扩展至橡胶制品、化工、汽车零部件等使用同类原材料的公司"
+        ],
+        "retained_constraints": [
+          "保留原材料价格→营业成本→毛利率的传导",
+          "需要原材料价格日频来源和公司成本结构披露，低频数据可辅助"
+        ],
+        "proxies": [
+          "天然橡胶、合成橡胶、炭黑、钢丝帘线期货或现货价格指数；个股原材料成本占营业成本比例、历史毛利率对原材料价格的回归敏感度。代理捕捉成本冲击，当公司套期保值、长协价、产品结构快速变化或原材料占比披露缺失时失效"
+        ],
+        "daily_driver": "每日原材料期货或现货价格变动，形成成本冲击的新增观测。",
+        "cross_section": "各公司原材料成本占比、采购合约、套保比例和产品定价能力不同，导致同日成本冲击的盈利敏感度差异。"
+      }
+    },
+    {
+      "entity": "赛轮轮胎汇率与财务费用",
+      "mechanism": "原文披露1H26汇兑损失2.42亿元；2Q26财务费用2.31亿元、同比+550.7%，财务费用率上升；汇率波动是净利润的负向传导变量，原文亦将汇率波动列为风险。",
+      "causal_chain": "汇率不利变动→汇兑损失增加→财务费用上升→净利率承压，2Q26净利率环比-0.7ppt，尽管毛利率环比+0.2ppt；汇率稳定或反向变动则释放利润弹性，是毛利率向净利率传导的重要扰动项。",
+      "observable_variables": [
+        "汇兑损益",
+        "财务费用",
+        "财务费用率",
+        "汇率",
+        "净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s42"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "汇率不利变动→汇兑损失→财务费用上升→净利率承压的传导明确，原文披露1H26汇兑损失2.42亿元、2Q26财务费用同比大幅上升。汇率有日频报价，可每日形成新增冲击；各公司海外收入占比、外币负债和外币资产不同，汇率敏感度存在截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率不利变动导致汇兑损失和财务费用上升，净利率承压；汇率稳定或反向变动则释放利润弹性。",
+        "generalized_logic": "适用于有外币收入、外币负债或跨境经营的公司；用日频汇率变动乘以个股外币敞口构造每日汇率冲击，比较净利率敏感度。",
+        "removed_constraints": [
+          "解除仅限赛轮轮胎单一公司的限制",
+          "可扩展至出口制造、航空、跨境服务等有外汇敞口的公司"
+        ],
+        "retained_constraints": [
+          "保留汇率→汇兑损益和财务费用→净利率的传导",
+          "需要汇率日频数据和公司外币敞口披露，低频数据可辅助"
+        ],
+        "proxies": [
+          "美元兑人民币等主要货币日频汇率；海外收入占比、外币净负债除以总资产、历史汇兑损益对汇率的敏感度。代理捕捉汇兑和财务费用渠道，当自然对冲、外汇衍生品套保、敞口披露不全或汇率通过售价和成本间接传导时失效"
+        ],
+        "daily_driver": "每日主要货币汇率变动，形成汇兑损益和财务费用的新增观测。",
+        "cross_section": "各公司海外收入占比、外币负债和资产、套保比例不同，导致汇率冲击的净利率敏感度差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文判断2Q26业绩略超预期，原因是在原材料价格上涨背景下毛利率回升；毛利率同比和环比同时改善，是盈利超预期的核心来源，体现产品结构、定价或成本控制对成本上行的对冲能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“原材料成本上行背景下毛利率同比和环比改善→收入更多转化为毛利→净利润增速高于收入→盈利超预期→维持跑赢”的传导，且各公司季度毛利率可按同口径比较。但毛利率是季度财报项目，日频没有直接观测，只能在财报公布后沿用至下一季；产品价格与原材料价差只能作为行业成本售价方向的间接代理，不能直接刻画个股毛利率及其同比环比改善，因此不满足每日新增观测要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文以“轮胎产销快速增长”描述2Q26经营，轮胎销量2,372万条（同比+20.0%、环比+11.4%）是收入增长的主要来源；平均价格同比-2.5%、环比+1.3%，均价环比企稳。销量增长叠加均价环比回升，推动收入环比+11.7%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销量增长与均价环比企稳推动收入增长和利润弹性的机制成立，且各公司销量和均价可同口径比较。但公司轮胎销量和平均价格按季度披露，没有真实的日频公司销量来源；行业价格或产量指数不能替代公司销量与均价，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文将轮胎平均价格同比-2.5%、环比+1.3%归因于“产品结构变化”，并把“液体黄金”轮胎研发推广、品牌知名度与影响力建设作为公司战略；研究约定：产品结构是均价和毛利率的驱动变量，高附加值产品占比变化会传导至均价与毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "产品结构变化→高附加值产品占比→均价和毛利率的传导可以理解，但“产品结构”没有统一披露口径，高附加值产品占比和“液体黄金”轮胎推广属于赛轮专属事实，无法替换为其他公司同口径数据；同时没有日频产品结构观测，因此截面和日频均不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文判断公司在越南、柬埔寨、印尼、墨西哥和埃及共规划1,275万条全钢胎、8,900万条半钢胎和13万吨非公路轮胎产能，是海外产能布局最大的中国轮胎企业；2026年欧盟对中国乘用车胎贸易壁垒提升，公司海外新增产能充足，有望进一步扩大海外市场占有率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "贸易壁垒提升→直接出口受阻→拥有海外产能的企业承接订单→海外份额提升的机制成立，且各公司海外产能占比可形成截面差异。但贸易壁垒是离散政策事件，海外产能为年报或公告低频数据，没有每日新增观测可连续刻画，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文强调公司全球化布局领先、产能快速增长，并持续进行资本开支和产能建设；产能释放支撑轮胎产销增长和收入扩张。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "资本开支和在建工程增加→新产能投产→销量和收入增长的机制成立，且各公司资本开支强度可比较。但资本开支、在建工程和产能均为季度或年度低频数据，没有日频来源，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文判断公司现金流强劲，2025年经营活动现金净流量41.79亿元、同比+82.58%；除产能扩张外，三项费用继续攀升，公司积极投入产品矩阵和材料研发、品牌建设和销售网络建设，有望形成正向循环。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经营现金流增长支撑研发、品牌和渠道投入，进而提升竞争力的正向循环有投资含义，且各公司现金流和费用投入可比较。但经营现金流、费用和资本开支为季度或年度数据，没有日频来源，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文基于2Q26毛利率回升，上调2026年归母净利润预测5.3%至43.53亿元；盈利预测调整表显示收入预测下调8.0%，但毛利率上调1.9ppt、归母净利润上调5.3%，说明盈利上修主要由毛利率而非收入规模驱动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确由毛利率回升上调利润率假设和净利润预测，即使收入预测下修，仍上调目标价并维持跑赢，具备盈利修正传导。但盈利预测调整是离散事件，单一券商预测调整不是每日新增观测；一致预期日频数据只能辅助且原文未提供，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文将估值切换至2027年，上调目标价14.7%至18.7元，对应2026/2027年P/E 14.1倍/12.0倍，较当前股价有30.0%上行空间，维持跑赢行业；当前股价对应2026/2027年P/E为10.9倍/9.3倍。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的目标价上调、估值切换和30%上行空间是研究结论与分析师假设，不是由可观测经济变量驱动的投资机制；估值基准切换是人为约定，目标价和评级是输出而非原始变量，不能作为因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文给出历史P/E band（8x、10x、13x、15x）和历史P/B band（1.4x、1.8x、2.2x、2.6x），并给出当前2026/2027年P/E 10.9倍/9.3倍，以及高于当前的目标P/E 14.1倍/12.0倍；研究约定：历史估值band可作为估值中枢参照，目标P/E高于当前隐含估值修复判断。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文只展示历史P/E和P/B band，没有论证低估值会向历史中枢回归；研究约定的均值回归不是原文机制，不能据此构造因子。虽然估值分位可横截面计算，但机制不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原文数据显示2Q26毛利率同比+2.7ppt、环比+0.2ppt，但净利率环比-0.7ppt，同时财务费用、管理费用和有效税率上升；毛利率改善能否转化为净利率改善，取决于费用率和税率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率改善能否传导至净利率取决于费用率和税率，机制成立且各公司费用率和税率可同口径比较。但费用率、有效税率和净利率为季度财报数据，没有日频来源，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原文风险提示行业竞争加剧；竞争加剧可能表现为轮胎均价下行或费用投入上升，削弱销量增长对收入和利润的贡献。2Q26轮胎平均价格同比-2.5%，可作为竞争压力的观测信号。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业竞争加剧→降价或费用投入上升→均价和毛利率承压的机制成立，且各公司均价和毛利率可比较。但公司轮胎均价、毛利率和竞争程度均为季度或行业低频数据，行业价格指数不能形成个股日频信号，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "原文风险提示贸易壁垒增加；2026年欧盟对中国乘用车胎贸易壁垒提升。若公司海外产能布局不足以覆盖，出口与海外销售将受冲击；但对已布局海外产能的企业，贸易壁垒反而构成相对优势。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "贸易壁垒增加→直接出口受阻或海外产能相对受益的机制成立，且各公司海外产能和出口占比可形成截面差异。但贸易壁垒是离散政策事件，出口量和海外产能为月度或年度低频数据，没有每日新增观测，因此日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0015",
+      "mechanism": "原文可比公司估值表显示赛轮2026E P/E 10.9倍、ROE 18.7%，中策橡胶P/E 9.8倍、ROE 17.0%，玲珑轮胎P/E 33.5倍、ROE 2.1%；结合原文维持跑赢行业并给出高于当前的目标P/E，研究约定：相对估值与ROE的匹配可作为横截面重估依据。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅列示可比公司P/E、ROE和股息率，没有论证“ROE高而P/E低→资金选择→相对收益”的传导；维持跑赢来自盈利上调和目标价，不是相对估值机制。研究约定不能替代原文事实，因此投资逻辑不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文风险提示原材料价格上涨；2Q26原材料综合采购价格同比+6.8%、环比+15.9%。若原材料价格继续上涨而均价或产品结构不能对冲，毛利率将承压，构成毛利率回升机制的反向风险。",
+      "reason": "该机制需要每日天然橡胶、合成橡胶、炭黑、钢丝帘线等原材料价格或期货价格作为成本冲击观测，但 wind_capabilities 仅提供 A 股行情、财务与经营等表，未包含商品期货或现货价格表；可用的营业成本、毛利率等均为低频财务数据，无法按日形成原材料价格变动。若改用个股日收益率、换手率或资金流作为代理，会改变“原材料价格→单位成本→毛利率”的原文机制，且缺乏原文证据支持，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将原材料采购价格上行作为毛利率和盈利的反向驱动，并强调成本上行期毛利率能否维持是成本传导能力的观察点，具备投资传导。天然橡胶、合成橡胶、炭黑、钢丝帘线等有日频期货或现货价格，可每日形成成本冲击观测；各公司原材料成本占营业成本比重和毛利率敏感度不同，可构造截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料采购价格上行导致单位营业成本上升、毛利率下行、净利润和盈利预测下修；成本传导能力强的公司相对占优。",
+            "generalized_logic": "适用于原材料成本占比高且产品价格可调整的制造业；用日频原材料价格变动乘以个股成本敞口形成每日成本压力信号，比较各公司毛利率和盈利敏感度。",
+            "removed_constraints": [
+              "解除仅限赛轮轮胎单一公司的限制",
+              "解除仅限轮胎行业的限制，可扩展至橡胶制品、化工、汽车零部件等使用同类原材料的公司"
+            ],
+            "retained_constraints": [
+              "保留原材料价格→营业成本→毛利率的传导",
+              "需要原材料价格日频来源和公司成本结构披露，低频数据可辅助"
+            ],
+            "proxies": [
+              "天然橡胶、合成橡胶、炭黑、钢丝帘线期货或现货价格指数；个股原材料成本占营业成本比例、历史毛利率对原材料价格的回归敏感度。代理捕捉成本冲击，当公司套期保值、长协价、产品结构快速变化或原材料占比披露缺失时失效"
+            ],
+            "daily_driver": "每日原材料期货或现货价格变动，形成成本冲击的新增观测。",
+            "cross_section": "各公司原材料成本占比、采购合约、套保比例和产品定价能力不同，导致同日成本冲击的盈利敏感度差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文披露1H26汇兑损失2.42亿元；2Q26财务费用2.31亿元、同比+550.7%，财务费用率上升；汇率波动是净利润的负向传导变量，原文亦将汇率波动列为风险。",
+      "reason": "该机制需要每日主要货币汇率变动作为汇兑损益和财务费用的新增冲击，但 wind_capabilities 未提供汇率日频表；AShareFinancialExpense 等仅能提供低频汇兑损益或财务费用，无法逐日观测汇率冲击。若以个股日收益率或市场资金流替代汇率变动，会改变“汇率→汇兑损失→财务费用→净利率”的原文机制，且无原文证据支持，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "汇率不利变动→汇兑损失→财务费用上升→净利率承压的传导明确，原文披露1H26汇兑损失2.42亿元、2Q26财务费用同比大幅上升。汇率有日频报价，可每日形成新增冲击；各公司海外收入占比、外币负债和外币资产不同，汇率敏感度存在截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率不利变动导致汇兑损失和财务费用上升，净利率承压；汇率稳定或反向变动则释放利润弹性。",
+            "generalized_logic": "适用于有外币收入、外币负债或跨境经营的公司；用日频汇率变动乘以个股外币敞口构造每日汇率冲击，比较净利率敏感度。",
+            "removed_constraints": [
+              "解除仅限赛轮轮胎单一公司的限制",
+              "可扩展至出口制造、航空、跨境服务等有外汇敞口的公司"
+            ],
+            "retained_constraints": [
+              "保留汇率→汇兑损益和财务费用→净利率的传导",
+              "需要汇率日频数据和公司外币敞口披露，低频数据可辅助"
+            ],
+            "proxies": [
+              "美元兑人民币等主要货币日频汇率；海外收入占比、外币净负债除以总资产、历史汇兑损益对汇率的敏感度。代理捕捉汇兑和财务费用渠道，当自然对冲、外汇衍生品套保、敞口披露不全或汇率通过售价和成本间接传导时失效"
+            ],
+            "daily_driver": "每日主要货币汇率变动，形成汇兑损益和财务费用的新增观测。",
+            "cross_section": "各公司海外收入占比、外币负债和资产、套保比例不同，导致汇率冲击的净利率敏感度差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "e0929f9307eb50bc0c79079f5b511b985acf7e23b555f288a3c56009642369ec",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T071621_477472Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "e0929f9307eb50bc0c79079f5b511b985acf7e23b555f288a3c56009642369ec",
+    "source_line_count": 531,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "6_399528_1788232169000_5602412421616662688.md",
+  "source_index": 327
+}

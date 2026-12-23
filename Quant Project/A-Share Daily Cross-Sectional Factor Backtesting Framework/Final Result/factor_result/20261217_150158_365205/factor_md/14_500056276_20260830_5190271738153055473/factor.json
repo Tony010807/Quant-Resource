@@ -1,0 +1,760 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 15,
+    "reviewed": 4,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 13,
+    "started": 1797506027.2302003,
+    "tokens": "输入 247,652  输出 388,641  合计 636,293"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "美国第14421号行政令限制的外国大容量电力系统电气设备及中国电力设备出口敞口",
+      "mechanism": "行政令以风险认定为实施前提，并非自动适用于所有外国电气设备，且保留合格设备或供应商名单、存量替换考量和分阶段执行弹性；短期情绪冲击可能过度计价政策影响，实际执行存在弱化或取消可能。",
+      "causal_chain": "美国签署行政令→市场担忧中国电力设备被禁→相关公司股价和估值短期承压→但禁令需风险认定、合格名单和分阶段执行，且存在元首会晤后软化可能→实际出口和订单影响小于情绪冲击→短期过度计价后估值修复。",
+      "observable_variables": [
+        "美国第14421号行政令实施状态",
+        "风险认定结果",
+        "合格电气设备或供应商名单",
+        "豁免与分阶段执行安排",
+        "120天实施细则发布",
+        "中美元首会晤",
+        "公司美国收入占比",
+        "美国订单敞口",
+        "事件窗口股价与估值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s49"
+        },
+        {
+          "source_id": "report_s62"
+        },
+        {
+          "source_id": "report_s63"
+        },
+        {
+          "source_id": "report_s64"
+        },
+        {
+          "source_id": "report_s65"
+        },
+        {
+          "source_id": "report_s66"
+        },
+        {
+          "source_id": "report_s83"
+        },
+        {
+          "source_id": "report_s84"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出行政令事件→风险认定/豁免/分阶段执行→短期情绪过度计价→估值修复的完整传导，且可用公司美国收入或订单敞口形成同日横截面；政策公告、风险认定、豁免名单、会晤等构成日频事件更新。",
+      "generalization": {
+        "core_mechanism": "监管事件冲击造成对暴露公司的短期情绪定价，因实施前提、豁免名单、分阶段执行和外交博弈使实际影响可能小于初始预期，随后出现估值修复。",
+        "generalized_logic": "推广到任何面临新增海外监管限制、但执行细则和豁免机制存在不确定性的行业与市场；按个股对受限市场或产品的收入、订单敞口构建事件暴露，事件本身保留。",
+        "removed_constraints": [
+          "具体美国第14421号行政令及中美会晤背景，仅作为事件案例，可替换为其他具有实施不确定性的监管事件",
+          "具体电力设备子行业和推荐公司名单，改为具备所需敞口数据的股票",
+          "具体BPS电压等级和设备清单，作为事件定义而非因子适用范围"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的监管事件及其实施不确定性",
+          "必须能取得个股对受限市场或产品的暴露数据",
+          "事件窗口和后续政策更新必须保留，不能仅用价格动量替代"
+        ],
+        "proxies": [
+          "美国收入占比、美国订单或在手订单占比、受限产品收入占比作为事件暴露代理；捕捉受影响程度，失效于敞口披露滞后或事件不改变实际现金流",
+          "事件窗口异常收益与估值变化作为过度反应代理；捕捉情绪冲击，失效于同期其他宏观冲击"
+        ],
+        "daily_driver": "每日新增的政策公告、风险认定、合格供应商名单、豁免或分阶段执行安排、外交会晤与相关新闻事件。",
+        "cross_section": "各股美国收入或订单敞口、产品是否属于受限大容量电力系统设备、供应链替代难度不同，导致同日事件冲击和修复幅度不同。"
+      }
+    },
+    {
+      "entity": "风电整机厂海外高毛利增量业务",
+      "mechanism": "海外高毛利增量赛道布局差距拉大；海外收入与订单占比高且交付组织、汇率管理、物流和本地化能力强的公司利润支撑强；出海是经营能力放大器，能力不足时高价格会被高成本吞掉。",
+      "causal_chain": "海外风电高毛利订单→海外收入占比提升→若交付组织、汇率管理、物流和本地化能力强→毛利率和利润增长；若能力弱→成本与汇率冲击→利润受损。",
+      "observable_variables": [
+        "海外收入",
+        "海外收入占比",
+        "海外在手订单",
+        "海外订单增速",
+        "覆盖国家数",
+        "汇率",
+        "物流成本",
+        "本地化能力"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s68"
+        },
+        {
+          "source_id": "report_s70"
+        },
+        {
+          "source_id": "report_s76"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确海外高毛利订单可支撑利润，但交付组织、汇率、物流和本地化不足会把高价格变成高成本；可用每日汇率和运价变化与个股海外收入占比构造条件暴露，形成同日横截面。",
+      "generalization": {
+        "core_mechanism": "海外高毛利订单提升利润，但汇率、运价和本地化执行能力决定高价格能否转化为高毛利；成本冲击会放大弱执行公司的利润压力。",
+        "generalized_logic": "推广到有海外收入暴露的出口制造企业；用个股海外收入占比作为敞口，与每日汇率和运价变化交互，捕捉海外高毛利被成本侵蚀的风险和有利成本环境下的收益。",
+        "removed_constraints": [
+          "具体风电整机厂和推荐名单，改为具备海外收入披露的出口制造股票",
+          "具体海外国家数和订单案例，作为暴露维度而非限制"
+        ],
+        "retained_constraints": [
+          "公司必须具备可确认的海外收入或海外订单",
+          "海外高毛利与成本、执行能力之间的传导必须保留",
+          "汇率和运价冲击需与海外收入敞口结合，不能只用行业汇率水平"
+        ],
+        "proxies": [
+          "海外收入占比、海外在手订单占比作为敞口代理；季度披露，假设短期稳定",
+          "每日汇率变化、运价指数变化作为成本冲击代理；捕捉汇兑和物流成本，失效于套保充分或成本转嫁能力强",
+          "海外毛利率与海外收入增速作为结果验证代理；低频"
+        ],
+        "daily_driver": "每日汇率变动、航运或物流运价指数及公司海外收入暴露对应的汇兑和运输成本变化。",
+        "cross_section": "各股海外收入占比、计价货币、套保比例、物流安排和本地化能力不同。"
+      }
+    },
+    {
+      "entity": "中东地缘局势与海外风电及电力设备项目",
+      "mechanism": "中东地缘冲突升级并持续超预期，或导致区域需求修复延后、项目建设及交付节奏放缓，并加大运输、汇率及地缘政治风险扰动。",
+      "causal_chain": "中东冲突升级→区域需求修复和项目进度放缓→交付延迟、运输和汇率成本上升→海外收入和盈利下修→相关公司股价压力。",
+      "observable_variables": [
+        "中东地缘冲突烈度",
+        "区域需求修复",
+        "项目建设和交付节奏",
+        "运输成本",
+        "汇率",
+        "地缘政治风险"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s90"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s52"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有中东冲突升级→区域需求修复和项目交付放缓→运输、汇率和地缘风险上升→海外盈利下修的负向传导；每日地缘冲突强度、运价和汇率可构成日频驱动，个股中东收入或项目敞口形成横截面。",
+      "generalization": {
+        "core_mechanism": "中东地缘冲突升级会延迟区域需求修复和项目交付，并提高运输、汇率和地缘政治风险，压制暴露公司的海外收入和盈利。",
+        "generalized_logic": "推广到其他地缘冲突区域有项目或收入暴露的出口与工程企业；用每日冲突强度事件指标与个股区域收入或订单敞口交互。",
+        "removed_constraints": [
+          "具体中东区域和风电、电力设备案例，改为一般地缘冲突区域和具备区域敞口的股票",
+          "具体运输、汇率风险表述，作为成本渠道"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的区域冲突升级事件",
+          "个股必须具备该区域收入或项目敞口",
+          "冲突到交付延迟和成本上升的传导必须保留"
+        ],
+        "proxies": [
+          "每日地缘政治风险指数、冲突事件计数、航运运价和汇率变化作为日频驱动；捕捉冲突强度和成本冲击，失效于冲突未影响项目或公司快速转嫁成本",
+          "公司中东收入占比、项目订单占比作为暴露代理；披露滞后时失效"
+        ],
+        "daily_driver": "每日地缘冲突事件或风险指数、航运运价和汇率变化。",
+        "cross_section": "各股中东收入占比、项目所在地、运输路线、计价货币和套保能力不同。"
+      }
+    },
+    {
+      "entity": "中国电新企业出海与海外市场拓展",
+      "mechanism": "大国博弈下，若出口面临关税上调、本地化要求提高、认证审查趋严及反倾销调查，将扰动中国电新企业出海节奏、盈利水平和市场拓展。",
+      "causal_chain": "贸易壁垒和本地化要求上升→出口成本增加、订单获取难度提高→海外收入和毛利率承压→出海逻辑受挫。",
+      "observable_variables": [
+        "关税税率",
+        "本地化要求",
+        "认证审查",
+        "反倾销调查",
+        "海外收入增速",
+        "海外毛利率",
+        "出口份额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s92"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s53"
+        }
+      ],
+      "candidate_id": "candidate_0014",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有贸易壁垒上升→出口成本增加和订单获取难度提高→海外收入和毛利率承压→出海逻辑受挫的负向传导；每日关税、反倾销、认证和本地化政策事件可构成日频驱动，个股出口或海外收入敞口形成横截面。",
+      "generalization": {
+        "core_mechanism": "关税上调、本地化要求、认证审查趋严和反倾销调查提高出口成本与订单获取难度，压制出口企业的海外收入和毛利率。",
+        "generalized_logic": "推广到面临贸易政策不确定性的出口制造和新能源企业；用每日贸易壁垒政策事件与个股海外收入或出口区域敞口交互。",
+        "removed_constraints": [
+          "具体中国电新企业和出海案例，改为具备海外收入披露的出口企业",
+          "具体关税、本地化、认证、反倾销清单，作为贸易壁垒类型"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的贸易壁垒政策事件",
+          "个股必须具备海外收入或出口敞口",
+          "贸易壁垒到成本、订单和毛利率的传导必须保留"
+        ],
+        "proxies": [
+          "每日关税公告、反倾销立案、认证或本地化政策新闻作为事件代理；捕捉政策冲击，失效于政策未落地或公司已本地化生产",
+          "公司海外收入占比、出口区域集中度作为暴露代理；披露滞后时失效"
+        ],
+        "daily_driver": "每日新增的关税、反倾销、认证审查和本地化要求等贸易政策事件。",
+        "cross_section": "各股海外收入占比、出口区域、本地化产能和认证覆盖不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "全球变压器供不应求，替代设备可获得性低；禁令或延缓美国数据中心建设进度，数据中心项目为避免并网延期，在120天细则制定期内游说相关设备使用准许，从而减弱限制程度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文机制是变压器供给紧张与数据中心游说弱化禁令，能推出暴露公司受益，但全球变压器交期、数据中心并网进度和游说活动均为低频或非公开信息，缺乏与机制直接相关的每日新增观测；可用美国数据中心或变压器订单敞口做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "除美国外全球其他国家和地区也面临不同程度缺电，电网设备和电力设备需求延续；具备全球竞争力、海外渠道和认证的公司受益于出口增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有非美缺电→海外电网投资→具备全球竞争力公司获订单→海外收入利润增长的传导，但出口金额、海外收入、订单和认证均为月度、季度或公告数据，缺乏直接日频新增观测；可用海外收入占比和出口敞口做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "2026H1国内风电终端需求偏弱，新增并网和招标同比下滑；但“十五五”装机目标、绿证与绿电直连、算电协同、陆上大基地加海风加深远海接力支撑中长期需求，行业需求无虞。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出短期并网和招标下滑压制整机出货，政策与消纳空间支撑后续需求，但新增并网、招标和装机目标均为月度、季度或政策低频数据，缺乏直接日频新增观测；可用整机收入敞口和在手订单做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "风机收入确认存在滞后，2026H1集中交付2024至2025年价格战时期低毛利陆风订单，直接压制报表利润；旧订单出清节奏不同导致整机厂盈利分化，出清接近尾声且高毛利订单占比高的公司先修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有低价订单集中确认→毛利率受压→旧订单出清快且高毛利订单占比高的公司先修复的传导，但订单价格年代、收入确认和毛利率均为季度或公告数据，缺乏直接日频新增观测；可用公司订单结构做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "单一卖设备模式盈利天花板显现，头部企业推进整机制造加自持风场加运维服务加EPC一体化转型；风场开发运营高毛利形成利润底仓，转型进度不同导致利润分化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有制造毛利承压→向自持风场、运维和EPC延伸→高毛利运营收入形成利润底仓→转型进度导致利润分化的传导，但风场运营收入、毛利率、发电量和电价均为季度、月度或政策数据，缺乏直接日频新增观测；可用业务收入占比做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "期间费用率、减值、经营现金流和资产负债表质量影响利润修复的可持续性；费用率下降、减值可控、现金流和杠杆健康的公司盈利修复更可信，弱现金流和高杠杆会放大利润压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有费用率、减值、经营现金流和资产负债质量→利润修复可持续性→估值分化的传导，但均为季度财务数据，缺乏与机制直接相关的日频新增观测；可用公司财务质量做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "2025年下半年以来风机投标均价企稳回升，2026年新签订单价格中枢明显改善，意味着低价单报表出清集中在2026H1至2027H1，预计下半年起整机毛利率逐季修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有投标均价企稳→新签订单价格改善→低价订单出清→毛利率逐季修复的传导，但投标均价和新签订单价格不是可靠日频数据，多为周度、月度或公告；可用公司订单价格结构做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "136号文推动电价市场化后，业主对机组发电能力、全生命周期度电成本重视度提升，单纯低价中标模式松动，利好高质量机组和龙头。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有电价市场化→业主重视发电能力和全生命周期度电成本→招标从低价转向全生命周期价值→高质量机组溢价和龙头份额提升的传导，但政策落地和招标评价标准为低频或事件数据，缺乏直接日频新增观测；可用公司机组质量和技术指标做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "金风在手订单54.1GW、三一国内在手近20GW，头部订单厚度拉开身位，行业集中度有望提升，看好具备高毛利订单与一体化能力龙头。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有头部整机厂在手订单充足→交付确定性和规模效应→行业集中度提升→龙头议价能力和盈利修复的传导，但在手订单、市场份额和集中度为季度或公告数据，缺乏直接日频新增观测；可用公司订单厚度做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "“两海”战略彰显阿尔法；整机环节关注海外客户占比较高及积极推进海风部署的厂商，海风高毛利但受施工和并网周期约束，海外客户占比高者盈利更强。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有海外客户占比高加海风部署推进→高毛利订单和收入结构→盈利韧性和阿尔法的传导，但海外客户收入、海风订单、施工并网进度为季度或项目公告数据，缺乏直接日频新增观测；可用海外客户和海风订单占比做横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "若风电行业发展政策不及预期，可能导致产业化进程放缓、客户导入延迟及相关企业订单兑现不及预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有风电政策不及预期→装机或招标放缓→客户导入和订单兑现延迟→产业链收入利润不及预期的负向传导，但政策、装机、客户导入和订单兑现均为低频或公告数据，缺乏直接日频新增观测；且原文只给行业共同政策风险，未给出可复用的个股差异观测，横截面构造不足。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "中东地缘冲突升级并持续超预期，或导致区域需求修复延后、项目建设及交付节奏放缓，并加大运输、汇率及地缘政治风险扰动。",
+      "reason": "中东地缘冲突烈度缺乏统一、可逐日对齐的原始数据字段；个股中东收入或项目订单敞口在公开财报中未必单独披露，项目交付节奏也不可日频观测。若仅用运价和汇率替代，会与candidate_0006的海外成本冲击机制重复，无法保留冲突升级这一独立因果环节。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有中东冲突升级→区域需求修复和项目交付放缓→运输、汇率和地缘风险上升→海外盈利下修的负向传导；每日地缘冲突强度、运价和汇率可构成日频驱动，个股中东收入或项目敞口形成横截面。",
+          "generalization": {
+            "core_mechanism": "中东地缘冲突升级会延迟区域需求修复和项目交付，并提高运输、汇率和地缘政治风险，压制暴露公司的海外收入和盈利。",
+            "generalized_logic": "推广到其他地缘冲突区域有项目或收入暴露的出口与工程企业；用每日冲突强度事件指标与个股区域收入或订单敞口交互。",
+            "removed_constraints": [
+              "具体中东区域和风电、电力设备案例，改为一般地缘冲突区域和具备区域敞口的股票",
+              "具体运输、汇率风险表述，作为成本渠道"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的区域冲突升级事件",
+              "个股必须具备该区域收入或项目敞口",
+              "冲突到交付延迟和成本上升的传导必须保留"
+            ],
+            "proxies": [
+              "每日地缘政治风险指数、冲突事件计数、航运运价和汇率变化作为日频驱动；捕捉冲突强度和成本冲击，失效于冲突未影响项目或公司快速转嫁成本",
+              "公司中东收入占比、项目订单占比作为暴露代理；披露滞后时失效"
+            ],
+            "daily_driver": "每日地缘冲突事件或风险指数、航运运价和汇率变化。",
+            "cross_section": "各股中东收入占比、项目所在地、运输路线、计价货币和套保能力不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0014",
+      "mechanism": "大国博弈下，若出口面临关税上调、本地化要求提高、认证审查趋严及反倾销调查，将扰动中国电新企业出海节奏、盈利水平和市场拓展。",
+      "reason": "关税、反倾销、认证审查和本地化要求等贸易壁垒事件缺乏系统、可逐日对齐的原始事件强度字段；个股对具体壁垒的暴露难以从公开财报中稳定拆分。若用海外收入占比乘以新闻计数，事件计数为未定义复合指标，且无法区分已本地化生产或豁免情形，不满足可计算和日频要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0014",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有贸易壁垒上升→出口成本增加和订单获取难度提高→海外收入和毛利率承压→出海逻辑受挫的负向传导；每日关税、反倾销、认证和本地化政策事件可构成日频驱动，个股出口或海外收入敞口形成横截面。",
+          "generalization": {
+            "core_mechanism": "关税上调、本地化要求、认证审查趋严和反倾销调查提高出口成本与订单获取难度，压制出口企业的海外收入和毛利率。",
+            "generalized_logic": "推广到面临贸易政策不确定性的出口制造和新能源企业；用每日贸易壁垒政策事件与个股海外收入或出口区域敞口交互。",
+            "removed_constraints": [
+              "具体中国电新企业和出海案例，改为具备海外收入披露的出口企业",
+              "具体关税、本地化、认证、反倾销清单，作为贸易壁垒类型"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的贸易壁垒政策事件",
+              "个股必须具备海外收入或出口敞口",
+              "贸易壁垒到成本、订单和毛利率的传导必须保留"
+            ],
+            "proxies": [
+              "每日关税公告、反倾销立案、认证或本地化政策新闻作为事件代理；捕捉政策冲击，失效于政策未落地或公司已本地化生产",
+              "公司海外收入占比、出口区域集中度作为暴露代理；披露滞后时失效"
+            ],
+            "daily_driver": "每日新增的关税、反倾销、认证审查和本地化要求等贸易政策事件。",
+            "cross_section": "各股海外收入占比、出口区域、本地化产能和认证覆盖不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "RegulatoryEventOverreactionExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "RegulatoryEventOverreactionExposure",
+            "entity": "具备受限市场收入占比、日行情和监管事件日期数据的A股股票",
+            "family": "Event-driven overreaction",
+            "logic": "监管事件公告后，市场可能对受限市场收入敞口高的公司过度定价负面冲击；但行政令以风险认定、合格名单、豁免和分阶段执行为前提，实际影响可能小于初始情绪。因此，事件后累计异常收益越负且受限市场收入占比越高的股票，后续估值修复空间越大。个股差异来自受限市场收入占比和自身事件后异常收益。",
+            "formula": "-1 * RESTRICTED_MARKET_REVENUE_SHARE * (CUMRET(STOCK_RETURN, REGULATORY_EVENT_DATE, 120) - CUMRET(MARKET_RETURN, REGULATORY_EVENT_DATE, 120))",
+            "operators": {
+              "CUMRET": "对每只股票或市场基准，在观察日t，若t位于监管事件日（含）之后120个交易日内，则计算从事件日次一交易日至t的日收益率复利累计值减1；若t早于事件日或超过事件日后120个交易日，返回缺失；min_periods=1；不分组；不使用未来数据；事件日取事件时间戳当日或其后第一个A股交易日。"
+            },
+            "inputs": {
+              "RESTRICTED_MARKET_REVENUE_SHARE": "每只股票最近一期已披露的受监管事件影响市场（本方案为美国）营业收入占营业收入比例，单位小数，低频（财报/主营构成），按公告日可得版本对齐，缺失则剔除。",
+              "STOCK_RETURN": "每只股票日度考虑现金红利再投资的日收益率，单位小数，日频，交易日收盘后可得。",
+              "MARKET_RETURN": "A股市场基准日度收益率，单位小数，日频，交易日收盘后可得；作为共同市场基准。",
+              "REGULATORY_EVENT_DATE": "美国第14421号行政令签署日或所研究监管事件公告日，日期型，事件发生日收盘后或公告时点可得；用于计算事件后累计收益。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN",
+              "MARKET_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股和市场日收益率进入CUMRET，改变事件后累计异常收益，从而改变信号值；受限市场收入占比为低频敞口，事件日为固定事件参数。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件后至观察日累计收益窗口，最长120个交易日；事件前或超过窗口后缺失；财务敞口按最近公告日对齐。",
+            "comparison": "同一观察日横截面比较：受限市场收入占比越高且事件后累计异常收益越负，信号越高；信号为负表示事件后相对市场表现强于预期，预期反转方向相反。",
+            "expected_direction": 1,
+            "assumptions": [
+              "受限市场收入占比作为监管事件暴露的代理，未区分具体受限产品收入，存在测量误差。",
+              "事件后累计异常收益相对A股市场基准计算，用于代理短期情绪冲击和过度反应；其他同期新闻可能污染该代理。",
+              "监管事件日期为外生给定，因子仅在事件后120个交易日内有效；窗口外缺失，不填充。",
+              "财务敞口按公告日可得版本对齐，未披露或缺失的股票不纳入当日横截面。",
+              "假设事件实际执行弱于初始情绪冲击时，高暴露且超跌股票出现估值修复；若事件严格执行，该假设不成立。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "63c94cba9e6f5ad274381ae40e34e63741548fd2aef34a82f144adf4c177396f"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 RESTRICTED_MARKET_REVENUE_SHARE：AShareSalesSegment 无公告日期 ann_dt，且无美国/受限市场地区标识字段，无法按公告日对齐受限市场营业收入占比",
+              "缺少 MARKET_RETURN：wind_catalog 无 A 股市场基准指数日收益率字段",
+              "缺少 REGULATORY_EVENT_DATE：wind_catalog 无美国第14421号行政令或对应监管事件公告日期字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 RESTRICTED_MARKET_REVENUE_SHARE：AShareSalesSegment 无公告日期 ann_dt，且无美国/受限市场地区标识字段，无法按公告日对齐受限市场营业收入占比；缺少 MARKET_RETURN：wind_catalog 无 A 股市场基准指数日收益率字段；缺少 REGULATORY_EVENT_DATE：wind_catalog 无美国第14421号行政令或对应监管事件公告日期字段"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RegulatoryEventOverreactionExposure",
+            "entity": "具备至少一个匹配行政令受限设备类别的产品分部收入、同一报告期总营业收入、报告披露日期和日收益率数据的A股股票；无匹配产品或数据缺失时该股当日信号缺失。",
+            "family": "Event-driven overreaction",
+            "logic": "监管事件公告后，市场担忧受限的大容量电力系统电气设备出口受到限制，相关公司股价短期承压；但行政令以风险认定、合格供应商名单、豁免和分阶段执行为前提，且存在外交博弈后弱化执行和全球变压器供不应求下业主游说的可能，实际影响可能小于初始情绪冲击。个股差异来自公司受限设备产品收入占比和事件后自身相对全A等权市场的累计异常收益：受限设备收入占比越高、事件后累计异常收益越负，短期过度反应越可能越大，后续估值修复空间越高。产品分部收入占比作为美国区域收入敞口不可得时的物理代理，保留事件窗口和横截面差异，不使用原文推荐公司名单或行业筛选。",
+            "formula": "-1 * ASOF_RESTRICTED_REVENUE_SHARE(SEGMENT_PRODUCT_NAME, SEGMENT_REVENUE, TOTAL_OPERATING_REVENUE, REPORT_PERIOD, REPORT_DISCLOSURE_DATE) * (CUMRET(STOCK_RETURN, REGULATORY_EVENT_DATE, 120) - CUMRET(CROSS_SECTION_MEAN(STOCK_RETURN), REGULATORY_EVENT_DATE, 120))",
+            "operators": {
+              "ASOF_RESTRICTED_REVENUE_SHARE": "按股票分组；在观察日t，仅使用REPORT_DISCLOSURE_DATE<=t且报告期在2020-01-01之后的最新REPORT_PERIOD；对该期所有SEGMENT_REVENUE行，若SEGMENT_PRODUCT_NAME包含变压器、电抗器、电池储能、逆变器、发电机、工业控制、开关设备、组合电器、高压开关、输电设备等行政令列明设备类别关键词之一，则求和；分母为同一股票同一报告期最新披露的TOTAL_OPERATING_REVENUE；无匹配行、分母缺失或<=0、披露日缺失时返回缺失；不填充、不插值、不使用全样本最新修正值回填。",
+              "CROSS_SECTION_MEAN": "按交易日横截面分组，不按行业；每日对全部A股非缺失STOCK_RETURN取等权算术平均；min_count=100，当日有效股票少于100只时返回缺失；不使用未来数据，作为市场基准。",
+              "CUMRET": "对输入序列在观察日t计算事件后累计收益：若t位于REGULATORY_EVENT_DATE次一A股交易日至其后第120个A股交易日（含）之间，则对事件日次一交易日至t的每日(1+x)连乘后减1；t早于事件日次一日或晚于第120日返回缺失；min_periods=1，窗口内缺失日跳过，若窗口内全缺失返回缺失；不分组、不使用未来数据。"
+            },
+            "inputs": {
+              "SEGMENT_PRODUCT_NAME": "每只股票在AShareSalesSegment中按报告期披露的产品或业务分部名称，文本，低频；用于匹配行政令列明的受限大容量电力系统设备类别，按披露日可得版本使用，缺失不填充。",
+              "SEGMENT_REVENUE": "每只股票对应产品分部在报告期的营业收入，货币单位与总营业收入一致，低频；来自AShareSalesSegment，按披露日可得版本使用，缺失不填充。",
+              "TOTAL_OPERATING_REVENUE": "每只股票同一报告期的营业总收入，货币单位与分部收入一致，低频；来自AShareIncome，按同一披露日可得版本使用，缺失则该期暴露缺失。",
+              "REPORT_PERIOD": "每只股票财务分部及总营业收入所属报告期截止日，日期型，低频；用于选取观察日已披露的最新报告期。",
+              "REPORT_DISCLOSURE_DATE": "每只股票对应报告期的实际公告或披露日期，日期型，低频；由AShareAnnInf或AShareIssuingDatePredict的可得版本提供，用于确保观察日只使用已披露数据；缺失则该期不可用。",
+              "STOCK_RETURN": "每只股票A股日度考虑现金红利再投资收益率或等价日涨跌幅，单位小数，日频，交易日收盘后可得；用于计算个股事件窗口累计收益和横截面等权市场基准。",
+              "REGULATORY_EVENT_DATE": "监管事件日期参数，日期型，由上游研究设定为美国第14421号行政令签署日2025-08-26；非Wind字段，仅用于锚定事件窗口，不作为股票筛选条件。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增STOCK_RETURN进入CUMRET，改变个股事件后累计收益、横截面等权市场累计收益和累计异常收益，从而改变信号值；当新的REPORT_DISCLOSURE_DATE到达时，受限设备产品收入占比按最新已披露报告期更新，进一步改变信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件窗口为事件日次一交易日至事件日后第120个A股交易日（含），事件前或超过窗口后缺失；产品暴露使用观察日已披露的最新报告期，财务数据从2020-01-01起可读取，窗口或基期不足保留缺失；不插值。",
+            "comparison": "同一观察日横截面比较：在事件后120个交易日内，具备有效产品暴露的股票按 -1×受限设备收入占比×事件后累计异常收益排序；受限设备收入占比越高且事件后相对等权A股市场累计异常收益越负，信号越高。市场基准为当日全A等权平均日收益复利累计，非官方指数；暴露使用观察日已披露最新报告期。",
+            "expected_direction": 1,
+            "assumptions": [
+              "行政令列明的受限设备用主营业务构成中的产品分部名称关键词匹配；产品名称粒度不足、电压等级缺失或设备类别表述差异会造成暴露测量误差。",
+              "用受限设备产品收入占比替代不可得的美国区域收入占比；若公司产品不直接出口美国，仍可能通过全球供需或供应链受影响，代理方向保留但强度可能有误。",
+              "市场基准用全A等权平均日收益计算，非官方指数；当日有效收益股票少于100只时市场基准缺失，相关个股信号缺失。",
+              "事件日2025-08-26为研究参数；若上游设定不同事件日，窗口相应移动；事件日不是Wind字段，也不作为股票筛选条件。",
+              "事件窗口120个交易日依据原文120天实施细则制定期，不是参数优化；窗口外不填充。",
+              "财务分部收入与总营业收入按同一报告期和披露日对齐；若披露日缺失、产品无匹配或总营业收入非正，暴露缺失；不使用最新修正值回填。",
+              "异常收益可能受同期其他新闻、行业冲击和停牌影响；停牌日收益缺失时CUMRET按min_periods=1跳过缺失日，可能造成测量误差。",
+              "不包含原文推荐公司名单或行业筛选；所有具备匹配产品分部数据的股票按统一规则计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "保留名称RegulatoryEventOverreactionExposure、candidate_0001和原经济机制：监管事件冲击→暴露公司短期情绪过度计价→实际执行不确定→后续估值修复。针对上一方案WindFieldsUnmapped做三项物理实现调整：第一，将失败的RESTRICTED_MARKET_REVENUE_SHARE（需美国区域收入和ann_dt）改为ASOF_RESTRICTED_REVENUE_SHARE，使用AShareSalesSegment的产品分部名称与收入匹配行政令列明设备类别，并以AShareIncome同一报告期营业总收入为分母，按AShareAnnInf/AShareIssuingDatePredict的REPORT_DISCLOSURE_DATE对齐，避开区域字段和分部表ann_dt缺失。第二，将不可得的MARKET_RETURN改为由STOCK_RETURN逐日横截面等权平均再复利累计得到的全A市场基准。第三，将不可得的REGULATORY_EVENT_DATE改为上游研究设定的固定事件参数2025-08-26，仅用于锚定事件窗口，不作为股票筛选。公式仍以个股自身受限设备收入占比和事件后自身相对市场累计异常收益产生横截面差异，并保留日频收益驱动。",
+            "definition_sha256": "833d5ccecc6345668cebe38096f642bda794f275409f7bf3ed09c062a50a85e9"
+          },
+          "adjustment": "保留名称RegulatoryEventOverreactionExposure、candidate_0001和原经济机制：监管事件冲击→暴露公司短期情绪过度计价→实际执行不确定→后续估值修复。针对上一方案WindFieldsUnmapped做三项物理实现调整：第一，将失败的RESTRICTED_MARKET_REVENUE_SHARE（需美国区域收入和ann_dt）改为ASOF_RESTRICTED_REVENUE_SHARE，使用AShareSalesSegment的产品分部名称与收入匹配行政令列明设备类别，并以AShareIncome同一报告期营业总收入为分母，按AShareAnnInf/AShareIssuingDatePredict的REPORT_DISCLOSURE_DATE对齐，避开区域字段和分部表ann_dt缺失。第二，将不可得的MARKET_RETURN改为由STOCK_RETURN逐日横截面等权平均再复利累计得到的全A市场基准。第三，将不可得的REGULATORY_EVENT_DATE改为上游研究设定的固定事件参数2025-08-26，仅用于锚定事件窗口，不作为股票筛选。公式仍以个股自身受限设备收入占比和事件后自身相对市场累计异常收益产生横截面差异，并保留日频收益驱动。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjfactor"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "监管事件公告后，市场担忧受限的大容量电力系统电气设备出口受到限制，相关公司股价短期承压；但行政令以风险认定、合格供应商名单、豁免和分阶段执行为前提，且存在外交博弈后弱化执行和全球变压器供不应求下业主游说的可能，实际影响可能小于初始情绪冲击。个股差异来自公司受限设备产品收入占比和事件后自身相对全A等权市场的累计异常收益：受限设备收入占比越高、事件后累计异常收益越负，短期过度反应越可能越大，后续估值修复空间越高。产品分部收入占比作为美国区域收入敞口不可得时的物理代理，保留事件窗口和横截面差异，不使用原文推荐公司名单或行业筛选。",
+      "formula": "-1 * ASOF_RESTRICTED_REVENUE_SHARE(SEGMENT_PRODUCT_NAME, SEGMENT_REVENUE, TOTAL_OPERATING_REVENUE, REPORT_PERIOD, REPORT_DISCLOSURE_DATE) * (CUMRET(STOCK_RETURN, REGULATORY_EVENT_DATE, 120) - CUMRET(CROSS_SECTION_MEAN(STOCK_RETURN), REGULATORY_EVENT_DATE, 120))",
+      "daily_update_variables": [
+        "STOCK_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增STOCK_RETURN进入CUMRET，改变个股事件后累计收益、横截面等权市场累计收益和累计异常收益，从而改变信号值；当新的REPORT_DISCLOSURE_DATE到达时，受限设备产品收入占比按最新已披露报告期更新，进一步改变信号。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出行政令事件→风险认定/豁免/分阶段执行→短期情绪过度计价→估值修复的完整传导，且可用公司美国收入或订单敞口形成同日横截面；政策公告、风险认定、豁免名单、会晤等构成日频事件更新。",
+          "generalization": {
+            "core_mechanism": "监管事件冲击造成对暴露公司的短期情绪定价，因实施前提、豁免名单、分阶段执行和外交博弈使实际影响可能小于初始预期，随后出现估值修复。",
+            "generalized_logic": "推广到任何面临新增海外监管限制、但执行细则和豁免机制存在不确定性的行业与市场；按个股对受限市场或产品的收入、订单敞口构建事件暴露，事件本身保留。",
+            "removed_constraints": [
+              "具体美国第14421号行政令及中美会晤背景，仅作为事件案例，可替换为其他具有实施不确定性的监管事件",
+              "具体电力设备子行业和推荐公司名单，改为具备所需敞口数据的股票",
+              "具体BPS电压等级和设备清单，作为事件定义而非因子适用范围"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的监管事件及其实施不确定性",
+              "必须能取得个股对受限市场或产品的暴露数据",
+              "事件窗口和后续政策更新必须保留，不能仅用价格动量替代"
+            ],
+            "proxies": [
+              "美国收入占比、美国订单或在手订单占比、受限产品收入占比作为事件暴露代理；捕捉受影响程度，失效于敞口披露滞后或事件不改变实际现金流",
+              "事件窗口异常收益与估值变化作为过度反应代理；捕捉情绪冲击，失效于同期其他宏观冲击"
+            ],
+            "daily_driver": "每日新增的政策公告、风险认定、合格供应商名单、豁免或分阶段执行安排、外交会晤与相关新闻事件。",
+            "cross_section": "各股美国收入或订单敞口、产品是否属于受限大容量电力系统设备、供应链替代难度不同，导致同日事件冲击和修复幅度不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"事件窗口计算要求交易日历覆盖完整120个交易日，否则直接返回空表；因子定义只要求观察日t在窗口内即可用截至t的数据计算，窗口未走完应保留已有日期的值，不应整体缺失。；个股日收益由相邻可得复权收盘价直接相除得到，未校验前一可得日是否为上一交易日；停牌或缺失交易日后的复权收益会被当作单日收益，进入全A等权市场均值和累计收益，导致日频驱动和基准失真。应按交易日历对齐，仅对连续交易日计算日收益，缺失日保留缺失，或直接使用声明的STOCK_RETURN。；总营业收入在同一报告期同一披露日存在多报表类型时取最大值，未按声明的“最新披露的TOTAL_OPERATING_REVENUE”和statement_type选择；这会改变分母和暴露。应按定义选择最新披露版本，若statement_type映射无依据则报[MAPPING]。；分部收入按报告期直接汇总所有匹配行，未按披露日可得版本去重/选择；若同一报告期存在多版本会重复计入或使用未来修订值。应按披露日可得版本取最新/首次可用值，缺失不填充；若AShareSalesSegment无披露日字段且无法映射，应报[MAPPING]。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"事件窗口计算要求交易日历覆盖完整120个交易日，否则直接返回空表；因子定义只要求观察日t在窗口内即可用截至t的数据计算，窗口未走完应保留已有日期的值，不应整体缺失。\", \"个股日收益由相邻可得复权收盘价直接相除得到，未校验前一可得日是否为上一交易日；停牌或缺失交易日后的复权收益会被当作单日收益，进入全A等权市场均值和累计收益，导致日频驱动和基准失真。应按交易日历对齐，仅对连续交易日计算日收益，缺失日保留缺失，或直接使用声明的STOCK_RETURN。\", \"总营业收入在同一报告期同一披露日存在多报表类型时取最大值，未按声明的“最新披露的TOTAL_OPERATING_REVENUE”和statement_type选择；这会改变分母和暴露。应按定义选择最新披露版本，若statement_type映射无依据则报[MAPPING]。\", \"分部收入按报告期直接汇总所有匹配行，未按披露日可得版本去重/选择；若同一报告期存在多版本会重复计入或使用未来修订值。应按披露日可得版本取最新/首次可用值，缺失不填充；若AShareSalesSegment无披露日字段且无法映射，应报[MAPPING]。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "事件窗口结束日计算错误。代码用 `start_pos + 119` 取第120个交易日，但 `start_pos` 是事件次一交易日的索引，`start_pos + 119` 实际是第120个交易日（含起始日共120天），与定义“次一交易日至其后第120个交易日（含）”一致；然而当窗口超出可用交易日时，代码将 `end_date` 截断为 `trade_days.iloc[-1]`，这会使窗口内累计收益在数据不足时仍被计算并输出，而定义要求窗口不足保留缺失。应改为当 `end_pos >= len(trade_days)` 时令 `end_date = pd.NaT` 或直接不截断，避免用不完整窗口产生信号。；市场基准的累计收益使用了 `panel` 中全市场股票池的等权平均，但 `panel` 的证券范围来自 `AShareEODPrices` 2020-01-01 之后出现过的全部证券，未按定义“全部A股非缺失STOCK_RETURN”限定为 A 股；同时 `market` 的 `valid_count` 统计的是 `panel` 中非缺失收益的股票数，若 `panel` 含非 A 股或重复证券会污染等权均值与 min_count=100 判断。应确保市场基准仅基于 A 股日收益横截面计算，并核对证券范围与去重。；`statement_type` 处理逻辑与定义不符。定义要求“分母为同一股票同一报告期最新披露的TOTAL_OPERATING_REVENUE”，未要求按 `statement_type` 分组并要求各类型数值唯一；当前实现对同一报告期存在多个 `statement_type` 且数值不同时直接置为缺失，会误删本应可用的总营业收入，导致暴露缺失。应按定义选取同一股票同一报告期最新披露的营业总收入（如合并报表口径），而不是因多报表类型存在就丢弃。；分部收入未按“披露日可得版本”处理。`AShareSalesSegment` 仅有 `report_period` 而无披露日，代码直接用报告期汇总分部收入，未与 `AShareIncome`/`AShareIssuingDatePredict` 的披露日版本对齐；当同一报告期存在修订或不同披露版本时，会使用全样本最新值回填，违反“不使用全样本最新修正值回填、按披露日可得版本使用”的要求。应将分部收入按可得披露日版本与总营业收入对齐后再计算占比。；输出包含大量无匹配产品分部或窗口外股票的全 NaN 行，且未按定义“无匹配产品或数据缺失时该股当日信号缺失”进行有效过滤/标记；同时 `instruments` 取 2020-01-01 后价格表出现过的全部证券，未体现“具备至少一个匹配受限设备类别的产品分部收入、同一报告期总营业收入、报告披露日期和日收益率数据”的实体范围。应确保最终输出仅保留具备所需数据的股票-日期，或至少保证缺失逻辑与定义一致，避免用全价格表证券范围稀释横截面。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Ruff：L294 F821 Undefined name `trade_dates`"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "OverseasRevenueCostShockExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在Wind能力范围内构造可检验的日频横截面因子：缺少美元兑人民币汇率日收益率、运价或物流成本指数日收益率等日频冲击字段；AShareSalesSegment等低频主营构成缺少可用的公告日期与海外/地区标识，无法按观察日对齐海外收入占比。若仅用低频海外收入占比或仅用共同市场冲击，均不能保留原文“海外收入敞口×汇率/运价成本冲击”的个股差异机制，故拒绝。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确海外高毛利订单可支撑利润，但交付组织、汇率、物流和本地化不足会把高价格变成高成本；可用每日汇率和运价变化与个股海外收入占比构造条件暴露，形成同日横截面。",
+          "generalization": {
+            "core_mechanism": "海外高毛利订单提升利润，但汇率、运价和本地化执行能力决定高价格能否转化为高毛利；成本冲击会放大弱执行公司的利润压力。",
+            "generalized_logic": "推广到有海外收入暴露的出口制造企业；用个股海外收入占比作为敞口，与每日汇率和运价变化交互，捕捉海外高毛利被成本侵蚀的风险和有利成本环境下的收益。",
+            "removed_constraints": [
+              "具体风电整机厂和推荐名单，改为具备海外收入披露的出口制造股票",
+              "具体海外国家数和订单案例，作为暴露维度而非限制"
+            ],
+            "retained_constraints": [
+              "公司必须具备可确认的海外收入或海外订单",
+              "海外高毛利与成本、执行能力之间的传导必须保留",
+              "汇率和运价冲击需与海外收入敞口结合，不能只用行业汇率水平"
+            ],
+            "proxies": [
+              "海外收入占比、海外在手订单占比作为敞口代理；季度披露，假设短期稳定",
+              "每日汇率变化、运价指数变化作为成本冲击代理；捕捉汇兑和物流成本，失效于套保充分或成本转嫁能力强",
+              "海外毛利率与海外收入增速作为结果验证代理；低频"
+            ],
+            "daily_driver": "每日汇率变动、航运或物流运价指数及公司海外收入暴露对应的汇兑和运输成本变化。",
+            "cross_section": "各股海外收入占比、计价货币、套保比例、物流安排和本地化能力不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "OverseasRevenueCostShockExposure",
+            "entity": "具备海外收入占比、日度汇率和运价数据的A股股票",
+            "family": "Overseas exposure cost shock",
+            "logic": "海外收入占比高的公司对汇率和运价成本更敏感；人民币贬值或运价下降改善海外业务人民币收入和毛利，运价上升或人民币升值则侵蚀利润。个股差异来自海外收入占比，同一日汇率和运价冲击通过该敞口产生不同影响。",
+            "formula": "OVERSEAS_REVENUE_SHARE * (USDCNY_RETURN - FREIGHT_INDEX_RETURN)",
+            "operators": {},
+            "inputs": {
+              "OVERSEAS_REVENUE_SHARE": "每只股票最近一期已披露的海外营业收入占营业收入比例，单位小数，低频（财报/主营构成），按公告日可得版本对齐，缺失则剔除。",
+              "USDCNY_RETURN": "美元兑人民币即期汇率日收益率，单位小数，日频，交易日收盘后可得；正值为人民币贬值/美元升值。",
+              "FREIGHT_INDEX_RETURN": "全球或中国出口集装箱运价指数日收益率，单位小数，日频，交易日收盘后可得；正值为运价上涨。"
+            },
+            "daily_update_variables": [
+              "USDCNY_RETURN",
+              "FREIGHT_INDEX_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的汇率和运价指数收益率进入公式，与个股海外收入占比相乘，改变信号值；海外收入占比为低频敞口。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率和运价使用当日日收益率；海外收入占比按最近公告日对齐。",
+            "comparison": "同一观察日横截面比较：海外收入占比越高且汇率/运价净冲击越有利，信号越高；净冲击为USDCNY_RETURN减FREIGHT_INDEX_RETURN。",
+            "expected_direction": 1,
+            "assumptions": [
+              "海外收入占比作为海外高毛利业务敞口的代理，未区分具体币种、套保比例和本地化生产，存在测量误差。",
+              "USDCNY_RETURN作为人民币汇率冲击的通用代理，未按公司实际计价货币拆分。",
+              "FREIGHT_INDEX_RETURN作为物流成本冲击的通用代理，未按公司实际运输合同和运价指数拆分。",
+              "假设汇率和运价冲击通过海外收入敞口影响利润，且未在当期被套保或成本转嫁完全抵消。",
+              "海外收入占比按公告日可得版本对齐，未披露或缺失的股票不纳入当日横截面。"
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "67141d3f388872b1ff9920cc78506fd94cc88ef7e273fbc3c7c4f76628ff651e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 USDCNY_RETURN：wind_catalog 无美元兑人民币即期汇率日收益率字段",
+              "缺少 FREIGHT_INDEX_RETURN：wind_catalog 无全球或中国出口集装箱运价指数日收益率字段",
+              "缺少 OVERSEAS_REVENUE_SHARE：AShareSalesSegment 无公告日期 ann_dt，且无海外/地区标识字段，无法按公告日对齐海外营业收入占营业收入比例"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 USDCNY_RETURN：wind_catalog 无美元兑人民币即期汇率日收益率字段；缺少 FREIGHT_INDEX_RETURN：wind_catalog 无全球或中国出口集装箱运价指数日收益率字段；缺少 OVERSEAS_REVENUE_SHARE：AShareSalesSegment 无公告日期 ann_dt，且无海外/地区标识字段，无法按公告日对齐海外营业收入占营业收入比例"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在Wind能力范围内构造可检验的日频横截面因子：缺少美元兑人民币汇率日收益率、运价或物流成本指数日收益率等日频冲击字段；AShareSalesSegment等低频主营构成缺少可用的公告日期与海外/地区标识，无法按观察日对齐海外收入占比。若仅用低频海外收入占比或仅用共同市场冲击，均不能保留原文“海外收入敞口×汇率/运价成本冲击”的个股差异机制，故拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "16e1fc5978f322553979abf1e7e5dda9b29258dc24431f6ed898c5bd0dceac96",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T112004_101807Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "16e1fc5978f322553979abf1e7e5dda9b29258dc24431f6ed898c5bd0dceac96",
+    "source_line_count": 404,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "14_500056276_20260830_5190271738153055473.md",
+  "source_index": 104
+}

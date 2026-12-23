@@ -1,0 +1,567 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797496763.2284677,
+    "tokens": "输入 235,659  输出 395,235  合计 630,894"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "外币汇率波动与财务费用",
+      "mechanism": "2026H1公司期间费用率6.98%，同比+4.29pct；其中财务费用率4.27%，同比+4.08pct，原文明确主要由于1H2026外币汇率同比波动较大。汇率波动通过汇兑损益影响财务费用，进而侵蚀净利润，风险提示亦列汇率波动风险。",
+      "causal_chain": "外币汇率大幅波动 → 汇兑损益变化 → 财务费用率上升 → 净利润承压；汇率反向变动则财务费用压力缓解。",
+      "observable_variables": [
+        "财务费用率及同比",
+        "汇兑损益",
+        "外币汇率变动",
+        "期间费用率",
+        "汇率波动风险"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s17"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确外币汇率波动→汇兑损益→财务费用率上升→净利润承压的传导，且汇率有每日报价；可按公司外币净负债或外币收入成本敞口构造截面敏感度，三项均成立。",
+      "generalization": {
+        "core_mechanism": "外币汇率波动通过汇兑损益影响财务费用，进而影响净利润；存在外币净负债或外币收入成本敞口的公司，在汇率变动时利润敏感度不同。",
+        "generalized_logic": "可推广至所有具有外币敞口的上市公司：以最新披露的外币净负债或外币收入成本占比作为敞口，以每日汇率变动作为冲击，构造汇率暴露因子；高外币净负债公司在人民币贬值时财务费用上升、利润承压，反之受益。",
+        "removed_constraints": [
+          "解除仅限中谷物流的案例限制，按公司外币敞口推广到具备披露的上市公司",
+          "解除仅限2026年上半年的时间限制，使用滚动最新披露敞口与每日汇率变动"
+        ],
+        "retained_constraints": [
+          "必须存在可观测的外币敞口或汇兑损益披露",
+          "汇率变动需能通过财务费用或汇兑损益传导至利润",
+          "需控制其他费用和经营因素"
+        ],
+        "proxies": [
+          "外币净负债/总资产或外币净资产/总资产作为敞口代理；捕捉汇率变动对财务费用的敏感度，局限是套期保值、外币收入成本自然对冲和披露频率低",
+          "汇兑损益/营业收入作为历史敏感度代理；捕捉已实现汇率影响，局限是仅能事后验证"
+        ],
+        "daily_driver": "每日人民币对主要外币汇率变动，如USD/CNY、EUR/CNY",
+        "cross_section": "各公司外币净负债或净资产、外币收入成本占比及套期保值程度不同，导致对同一汇率冲击的利润敏感度不同"
+      }
+    },
+    {
+      "entity": "中谷物流股东回报规划与现金牛属性",
+      "mechanism": "根据公司股东回报规划，2026-2028年以现金形式累计分配的利润原则上不少于最近三年累计实现可分配利润的60%，分红预期稳定；相关报告显示公司首次中期分红、分红率90%，凸显现金牛属性与信心。稳定分红提高股息回报并支撑估值。",
+      "causal_chain": "股东回报规划设定60%分红下限 + 历史中期分红与90%分红率 → 分红预期稳定、现金牛属性强化 → 股息回报与估值支撑增强 → 提升投资吸引力。",
+      "observable_variables": [
+        "现金分红比例或分红率",
+        "2026-2028年累计现金分配下限",
+        "最近三年累计可分配利润",
+        "中期分红实施情况",
+        "历史分红率",
+        "经营活动现金流",
+        "现金余额",
+        "净负债比率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s39"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确稳定分红政策与现金牛属性→股息回报和估值支撑的投资含义；可用每日股价与最新分红数据计算股息率，并按分红率、现金流和净负债率形成截面差异，三项均成立。",
+      "generalization": {
+        "core_mechanism": "稳定且可预期的现金分红政策提高股息回报并降低估值不确定性，从而支撑估值；高分红率且现金流稳健的现金牛公司更具投资吸引力。",
+        "generalized_logic": "可推广至所有具有稳定分红政策和现金流披露的上市公司：以最新公告的分红率、股息率、经营现金流和净负债率构造股东回报或现金牛因子；高股息率且现金流稳健的公司预期回报更高。",
+        "removed_constraints": [
+          "解除仅限中谷物流的案例限制，推广到具备分红公告和现金流数据的上市公司",
+          "解除仅限2026-2028年规划的时间限制，使用滚动最新分红政策"
+        ],
+        "retained_constraints": [
+          "必须有可验证的分红政策或历史分红数据",
+          "分红需有经营现金流和可分配利润支撑",
+          "需控制估值和行业差异"
+        ],
+        "proxies": [
+          "股息率=最近12个月现金分红/总市值；捕捉股东回报，局限是分红滞后且受价格影响",
+          "分红率=现金分红/归母净利润；捕捉分红意愿，局限是单年波动",
+          "经营现金流/净利润和净负债率作为现金牛质量代理；捕捉分红可持续性，局限是行业资本开支差异"
+        ],
+        "daily_driver": "每日股价变动带来的股息率变化，以及最新分红公告或实施公告的新增信息",
+        "cross_section": "各公司分红率、股息率、现金流稳定性和净负债率不同，形成同日可比的股东回报差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "2Q2026公司营业收入同比+4.0%、扣非归母净利润同比+28.2%，原文明确归因于公司主动优化运力部署；在外贸集装箱运价上涨背景下，公司将运力向外贸市场倾斜并锁定收益，使核心利润增速显著高于收入增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文存在“运力向高收益外贸市场倾斜→营收增长、扣非利润更快增长”的传导，但核心观测为季度营收、利润和运力部署，属于低频经营数据；虽可按外贸运力占比构造截面敞口，但缺乏与“主动优化部署”直接对应的每日新增观测，故日频项不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "2024年年中以来，外贸集装箱运价尤其是欧洲航线运价上涨幅度较大；公司为适应当前集装箱物流行业市场情况，优化运力部署并增加外贸市场运力布局，锁定一定收益。欧线运价上涨是公司外贸运力配置收益提升的外部价格条件。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "运价上涨→外贸运输与期租收益提升→公司增加外贸运力并锁定收益的机制成立；但欧洲及外贸集装箱运价指数为周度或更低频数据，原文未给出日频来源，不能构造每日新增观测。可按公司外贸航线收入敞口形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "根据克拉克森，1H2026由于地缘冲突红海航线高景气，上海至红海航线均价同比增长139%，Q3景气延续，8月第三周运价同比增长191%。红海航线运价高企提升拥有外贸运力的航运公司收益，并成为报告给予估值溢价的重要依据。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "地缘冲突→红海航线高景气→上海至红海运价大涨→拥有红海或外贸运力的公司盈利预期和估值溢价提升的机制成立；但红海航线运价为周度或事件性数据，地缘冲突状态难以形成稳定日频数值信号，故日频项不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "1H2026公司保持国际船舶期租业务规模，同时陆续开通印巴快线、红海快线、海防快线等多条外贸自营航线，为海外业务探索奠定基础；期租与自营航线构成外贸双模式，共同打开成长空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "期租规模与外贸自营航线扩张→外贸业务多元化→成长空间的逻辑偏长期定性；航线开通和期租规模为事件或季度数据，无每日新增观测。可按航线数量或外贸运力形成截面差异，但日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "2026H1毛利率30.93%，同比+7.57pct，原文归因于增加外贸运力投入；虽然期间费用率同比+4.29pct，扣非归母净利率仍达18.03%，同比+2.60pct。财务摘要预测2026-2028年营业收入增速5.97%/3.29%/9.22%，归母净利增速15.44%/19.69%/17.60%，毛利率由2025A的23.54%升至25.29%/29.81%，净利率由18.85%升至20.53%/23.79%，ROE由19.14%升至21.27%/23.67%，利润增速持续高于收入增速，显示外贸运力投入带来盈利能力扩张。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "外贸运力投入→高毛利业务占比提升→毛利率和扣非净利率改善→利润增速高于收入的机制成立；但毛利率、费用率、净利率和盈利预测均为季度或年度财务数据，无每日新增观测。可按公司利润率变化形成截面差异，但日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "1H2026公司分别向恒力造船（大连）有限公司、招商局金陵船舶（江苏）有限公司以及长航集团武汉青山船厂有限公司签署造船合同，合计建造18艘集装箱船舶，主要用以扩充国际航线的运力规模；未来运力投放支撑外贸业务规模与收入增长。附录在建工程由2025A的44百万元升至2026E的94百万元、2027E的194百万元，与运力扩张相印证。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "造船合同→国际航线运力扩张→未来收入增长的逻辑偏长期；合同签署和在建工程为事件或季度数据，无每日新增观测。可按订单或运力扩张形成截面差异，但日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "考虑到公司增加外贸航线运力投入，报告新增2026-2028年归母净利预测23.1亿元、27.6亿元、32.5亿元，对应PE为11.7倍、9.7倍、8.3倍；考虑外贸运力投入以及红海航线高景气给予溢价，给予2026年13倍PE的溢价估值、目标价14.3元，维持买入。即运力投入与行业景气带来盈利增长，并触发估值溢价定价。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选主要是盈利预测、目标PE、目标价和买入评级，属于估值结论而非独立投资机制；原文未提供可检验的每日新增变量，且目标价和评级为个股专属输出，不能形成通用截面规则。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "CashFlowCoveredDividendYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "CashFlowCoveredDividendYield",
+            "entity": "具备近12个月现金分红、日收盘价、TTM经营现金流和正TTM归母净利润有效数据的股票",
+            "family": "Shareholder Return",
+            "logic": "原文强调稳定分红规划、首次中期分红和高分红率体现现金牛属性，稳定现金回报可提高股息回报并支撑估值。以近12个月每股现金分红除以日收盘价得到股息率，再乘以经营现金流/归母净利润的现金转化质量，形成现金流覆盖的股息率。个股差异来自各自分红水平、当日股价和现金流质量；股价每日变化使同一机制产生日频截面差异。",
+            "formula": "safe_divide(CASH_DIVIDEND_PER_SHARE_TTM, CLOSE_PRICE) * safe_divide(OPERATING_CASH_FLOW_TTM, NET_PROFIT_TTM)",
+            "operators": {
+              "SAFE_DIVIDE": "Returns numerator/denominator; returns missing if denominator is zero; for NET_PROFIT_TTM returns missing if denominator <=0; no winsorization or clipping."
+            },
+            "inputs": {
+              "CASH_DIVIDEND_PER_SHARE_TTM": "Per stock, sum of cash dividends per share with ex-date in the trailing 12 months as of the observation date, RMB/share; low-frequency; use announced amounts available by the observation date; set to 0 only when dividend-table coverage exists and no cash dividend record is found; otherwise missing.",
+              "CLOSE_PRICE": "Per stock, daily unadjusted close price on the observation date, RMB/share; daily; missing on suspension or no valid close.",
+              "OPERATING_CASH_FLOW_TTM": "Per stock, latest disclosed trailing 12-month net cash flow from operating activities, RMB; low-frequency; available from the announcement timestamp as of the observation date; missing if insufficient history.",
+              "NET_PROFIT_TTM": "Per stock, latest disclosed trailing 12-month net profit attributable to parent, RMB; low-frequency; available from the announcement timestamp as of the observation date; missing if insufficient history; ratio is missing when <=0."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's close price updates the dividend-yield denominator; dividend and financial amounts are held at the latest announced versions, so the signal changes with daily price and with new dividend or financial disclosures.",
+            "low_frequency_dependency": true,
+            "period": "Daily output; cash dividend per share sums ex-dates in the prior 12 months; operating cash flow and net profit are trailing 12-month values from the latest disclosed statements as of the observation date; close price is current day; no pre-2020 data; missing if data are insufficient.",
+            "comparison": "Cross-sectional raw score; higher means a higher cash-flow-covered dividend yield; no industry benchmark is applied.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Cash dividends per share include ordinary cash dividends; special cash dividends are included when classified as cash dividends in the source.",
+              "Trailing 12-month financial values are aligned to the same reporting period and use only versions available at the observation date; no restated-look-ahead data are used.",
+              "A positive net profit is required for the cash conversion ratio; loss-makers are missing.",
+              "Operating cash flow divided by net profit is used as a simple cash-conversion quality proxy for dividend sustainability, not as a guarantee of future dividends.",
+              "Net debt and payout ratio are not separately included; the formula focuses on the two directly evidenced dimensions: dividend yield and cash-flow support.",
+              "No cash dividend record is set to zero only under dividend-table coverage; otherwise it remains missing to avoid fabricating absence."
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "934c6c09d76d698c5337cb7e5a29036d2fe4e9f3c8fab2ec8cc7f3340c52ee59"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "ann_dt",
+                  "s_div_prelandate",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_cash_flows_oper_act_ttm",
+                  "net_profit_parent_comp_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CashFlowCoveredDividendYield",
+            "entity": "具备近12个月现金分红记录或已确认无分红、日收盘价、TTM经营现金流和正TTM归母净利润有效数据的股票",
+            "family": "Shareholder Return",
+            "logic": "原文强调稳定分红规划、首次中期分红和高分红率体现现金牛属性，稳定现金回报可提高股息回报并支撑估值。以近12个月每股现金分红除以日收盘价得到股息率，再乘以经营现金流/归母净利润的现金转化质量，形成现金流覆盖的股息率。个股差异来自各自分红水平、当日股价和现金流质量；股价每日变化使同一机制产生日频截面差异。",
+            "formula": "SAFE_DIVIDE(CASH_DIVIDEND_PER_SHARE_TTM, CLOSE_PRICE) * SAFE_DIVIDE(OPERATING_CASH_FLOW_TTM, NET_PROFIT_TTM)",
+            "operators": {
+              "SAFE_DIVIDE": "Element-wise numerator/denominator; returns missing when denominator is zero or missing; for the NET_PROFIT_TTM denominator also returns missing when <=0; no winsorization, clipping, or ranking."
+            },
+            "inputs": {
+              "CASH_DIVIDEND_PER_SHARE_TTM": "Per stock, sum of cash dividends per share with ex-date in the trailing 12 months ending on the observation date, RMB/share, pre-tax; low-frequency event data from AShareDividend; use only records with ex-date <= observation date and announced by observation date; set to 0 only when dividend-table coverage for the stock is confirmed and no cash dividend record exists in the window; otherwise missing.",
+              "CLOSE_PRICE": "Per stock, daily unadjusted close price on the observation date, RMB/share; daily from AShareEODPrices; missing on suspension or no valid close.",
+              "OPERATING_CASH_FLOW_TTM": "Per stock, latest disclosed trailing 12-month net cash flow from operating activities, RMB; low-frequency from AShareCashFlow; use consolidated statement version available by the observation date's announcement timestamp; missing if fewer than four quarters or insufficient history.",
+              "NET_PROFIT_TTM": "Per stock, latest disclosed trailing 12-month net profit attributable to parent, RMB; low-frequency from AShareIncome; use consolidated statement version available by the observation date's announcement timestamp; missing if fewer than four quarters or insufficient history; ratio missing when <=0."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's close price updates the dividend-yield denominator; dividend and financial amounts are held at the latest announced versions, so the signal changes with daily price and with new dividend or financial disclosures.",
+            "low_frequency_dependency": true,
+            "period": "Daily output; cash dividend per share sums ex-dates in the prior 12 months; operating cash flow and net profit are trailing 12-month values from the latest disclosed statements as of the observation date; close price is current day; no pre-2020 data; missing if data are insufficient.",
+            "comparison": "Cross-sectional raw score; higher means a higher cash-flow-covered dividend yield; no industry benchmark is applied.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Plan 2 replaces the unavailable AShareTTMHistory physical path with AShareCashFlow and AShareIncome, using report_period and ann_dt to prepare the same TTM operating cash flow and TTM net profit snapshots; formula, mechanism, and candidate coverage are unchanged.",
+              "Cash dividends per share include ordinary cash dividends; special cash dividends are included when classified as cash dividends in the source.",
+              "Trailing 12-month financial values are aligned to the same reporting period and use only versions available at the observation date; no restated-look-ahead data are used.",
+              "A positive net profit is required for the cash conversion ratio; loss-makers are missing.",
+              "Operating cash flow divided by net profit is used as a simple cash-conversion quality proxy for dividend sustainability, not as a guarantee of future dividends.",
+              "Net debt and payout ratio are not separately included; the formula focuses on the two directly evidenced dimensions: dividend yield and cash-flow support.",
+              "No cash dividend record is set to zero only under dividend-table coverage; otherwise it remains missing to avoid fabricating absence.",
+              "If fewer than four quarters of operating cash flow or net profit are available, the TTM snapshot is missing."
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "adjustment": "Plan 2 replaces the unavailable AShareTTMHistory physical path with AShareCashFlow and AShareIncome, using report_period and ann_dt to prepare the same TTM operating cash flow and TTM net profit snapshots; formula, mechanism, and candidate coverage are unchanged. This addresses ORA-00942 by avoiding the missing table/view while preserving the cash-flow-covered dividend yield logic.",
+            "definition_sha256": "833c5dbd3df18f7510cfb266d7a95f3799e1af34ccdbe3abfa5c87ddee8eccbb"
+          },
+          "adjustment": "Plan 2 replaces the unavailable AShareTTMHistory physical path with AShareCashFlow and AShareIncome, using report_period and ann_dt to prepare the same TTM operating cash flow and TTM net profit snapshots; formula, mechanism, and candidate coverage are unchanged. This addresses ORA-00942 by avoiding the missing table/view while preserving the cash-flow-covered dividend yield logic.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "ann_dt",
+                  "s_div_prelandate",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "net_cash_flows_oper_act"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文强调稳定分红规划、首次中期分红和高分红率体现现金牛属性，稳定现金回报可提高股息回报并支撑估值。以近12个月每股现金分红除以日收盘价得到股息率，再乘以经营现金流/归母净利润的现金转化质量，形成现金流覆盖的股息率。个股差异来自各自分红水平、当日股价和现金流质量；股价每日变化使同一机制产生日频截面差异。",
+      "formula": "SAFE_DIVIDE(CASH_DIVIDEND_PER_SHARE_TTM, CLOSE_PRICE) * SAFE_DIVIDE(OPERATING_CASH_FLOW_TTM, NET_PROFIT_TTM)",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "Each trading day's close price updates the dividend-yield denominator; dividend and financial amounts are held at the latest announced versions, so the signal changes with daily price and with new dividend or financial disclosures.",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确稳定分红政策与现金牛属性→股息回报和估值支撑的投资含义；可用每日股价与最新分红数据计算股息率，并按分红率、现金流和净负债率形成截面差异，三项均成立。",
+          "generalization": {
+            "core_mechanism": "稳定且可预期的现金分红政策提高股息回报并降低估值不确定性，从而支撑估值；高分红率且现金流稳健的现金牛公司更具投资吸引力。",
+            "generalized_logic": "可推广至所有具有稳定分红政策和现金流披露的上市公司：以最新公告的分红率、股息率、经营现金流和净负债率构造股东回报或现金牛因子；高股息率且现金流稳健的公司预期回报更高。",
+            "removed_constraints": [
+              "解除仅限中谷物流的案例限制，推广到具备分红公告和现金流数据的上市公司",
+              "解除仅限2026-2028年规划的时间限制，使用滚动最新分红政策"
+            ],
+            "retained_constraints": [
+              "必须有可验证的分红政策或历史分红数据",
+              "分红需有经营现金流和可分配利润支撑",
+              "需控制估值和行业差异"
+            ],
+            "proxies": [
+              "股息率=最近12个月现金分红/总市值；捕捉股东回报，局限是分红滞后且受价格影响",
+              "分红率=现金分红/归母净利润；捕捉分红意愿，局限是单年波动",
+              "经营现金流/净利润和净负债率作为现金牛质量代理；捕捉分红可持续性，局限是行业资本开支差异"
+            ],
+            "daily_driver": "每日股价变动带来的股息率变化，以及最新分红公告或实施公告的新增信息",
+            "cross_section": "各公司分红率、股息率、现金流稳定性和净负债率不同，形成同日可比的股东回报差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"现金分红覆盖判定使用全样本 AShareDividend 中出现过的证券，未按观察日截断，导致首次分红公告前也把无分红窗口置 0 并引入未来数据；应仅用公告日不晚于观察日的记录确认覆盖，未确认时保持缺失。；分红事件过滤直接丢弃 ex_dt 或 ann_dt 缺失的记录，随后又可能因覆盖标记把窗口内无有效事件置 0；若窗口内原始记录缺少除权日或公告日，无法确认“无现金分红记录”，应保持缺失而不是置 0。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"现金分红覆盖判定使用全样本 AShareDividend 中出现过的证券，未按观察日截断，导致首次分红公告前也把无分红窗口置 0 并引入未来数据；应仅用公告日不晚于观察日的记录确认覆盖，未确认时保持缺失。\", \"分红事件过滤直接丢弃 ex_dt 或 ann_dt 缺失的记录，随后又可能因覆盖标记把窗口内无有效事件置 0；若窗口内原始记录缺少除权日或公告日，无法确认“无现金分红记录”，应保持缺失而不是置 0。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "unterminated string literal (detected at line 377) (<unknown>, line 377)"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务数据可得日期使用了 actual_ann_dt 优先，而口径明确要求使用 ann_dt 作为公告可得时间。这会导致 TTM 经营现金流和归母净利润的可用时点与定义不一致，可能引入未来数据或延迟可用信息。应改为仅使用 ann_dt 作为 avail_date，并据此进行版本选择和 TTM 计算。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "FXTranslationEarningsSensitivity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 本轮仅重构 FXTranslationEarningsSensitivity。原文机制要求以外币汇率变动作为日频冲击，并结合个股汇兑损益或外币敞口形成截面敏感度。上一方案所需的 USD/CNY 报告期期初/期末汇率及日频汇率变动在可用 Wind 字段目录中无对应实现路径；现有目录仅提供 A 股财务、行情、资金流等数据，未提供可验证的汇率现货或日频变动字段。若改用个股日收益、资金流或市场交易数据代替汇率冲击，则会改变原文“汇率波动→汇兑损益→财务费用→净利润”的经济机制，不能作为同一因子的合理代理；若仅使用低频汇兑损益或财务费用数据，则缺少真实日频观测实际参与信号计算，不满足日频输出要求。因此该候选无法在不虚构汇率数据、不改变投资机制的前提下量化，予以拒绝。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确外币汇率波动→汇兑损益→财务费用率上升→净利润承压的传导，且汇率有每日报价；可按公司外币净负债或外币收入成本敞口构造截面敏感度，三项均成立。",
+          "generalization": {
+            "core_mechanism": "外币汇率波动通过汇兑损益影响财务费用，进而影响净利润；存在外币净负债或外币收入成本敞口的公司，在汇率变动时利润敏感度不同。",
+            "generalized_logic": "可推广至所有具有外币敞口的上市公司：以最新披露的外币净负债或外币收入成本占比作为敞口，以每日汇率变动作为冲击，构造汇率暴露因子；高外币净负债公司在人民币贬值时财务费用上升、利润承压，反之受益。",
+            "removed_constraints": [
+              "解除仅限中谷物流的案例限制，按公司外币敞口推广到具备披露的上市公司",
+              "解除仅限2026年上半年的时间限制，使用滚动最新披露敞口与每日汇率变动"
+            ],
+            "retained_constraints": [
+              "必须存在可观测的外币敞口或汇兑损益披露",
+              "汇率变动需能通过财务费用或汇兑损益传导至利润",
+              "需控制其他费用和经营因素"
+            ],
+            "proxies": [
+              "外币净负债/总资产或外币净资产/总资产作为敞口代理；捕捉汇率变动对财务费用的敏感度，局限是套期保值、外币收入成本自然对冲和披露频率低",
+              "汇兑损益/营业收入作为历史敏感度代理；捕捉已实现汇率影响，局限是仅能事后验证"
+            ],
+            "daily_driver": "每日人民币对主要外币汇率变动，如USD/CNY、EUR/CNY",
+            "cross_section": "各公司外币净负债或净资产、外币收入成本占比及套期保值程度不同，导致对同一汇率冲击的利润敏感度不同"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FXTranslationEarningsSensitivity",
+            "entity": "具备最新汇兑损益、匹配报告期美元兑人民币汇率、总资产及日频汇率数据有效值的股票",
+            "family": "Currency Exposure",
+            "logic": "原文指出外币汇率波动通过汇兑损益抬高财务费用并侵蚀净利润。将公司最新披露的汇兑损益除以同一报告期美元兑人民币汇率变动，得到每单位汇率变动对应的已揭示汇兑敏感度；再乘以观察日美元兑人民币日变动并按总资产标准化，度量当日汇率冲击下该公司预期的汇兑损益（正为收益增厚，负为利润承压）。个股差异来自各自历史汇兑损益对汇率的敏感度，而非共同汇率变动本身。",
+            "formula": "safe_divide(safe_divide(EXCHANGE_GAIN_LOSS_LAST, safe_divide(USDCNY_PERIOD_END_LAST, USDCNY_PERIOD_START_LAST) - 1) * USDCNY_DAILY_RETURN, TOTAL_ASSETS)",
+            "operators": {
+              "SAFE_DIVIDE": "Division with missing rather than error: return missing if denominator is zero; for the denominator (USDCNY_PERIOD_END_LAST/USDCNY_PERIOD_START_LAST - 1) return missing when its absolute value is below 1e-6; for TOTAL_ASSETS return missing when <=0; no winsorization or clipping."
+            },
+            "inputs": {
+              "EXCHANGE_GAIN_LOSS_LAST": "Per stock, latest disclosed exchange gain (positive) or loss (negative) within financial expense notes for the latest reporting period, RMB; low-frequency; use only the version available from the announcement timestamp as of each observation date; missing if not separately disclosed.",
+              "USDCNY_PERIOD_START_LAST": "USD/CNY spot at the start of the same reporting period used for EXCHANGE_GAIN_LOSS_LAST, RMB per USD; low-frequency matched snapshot; available with the period report; missing if period dates cannot be matched.",
+              "USDCNY_PERIOD_END_LAST": "USD/CNY spot at the end of the same reporting period used for EXCHANGE_GAIN_LOSS_LAST, RMB per USD; low-frequency matched snapshot; available with the period report; missing if period dates cannot be matched.",
+              "USDCNY_DAILY_RETURN": "Daily return of USD/CNY spot from the prior available close to the current observation day's latest available pre-close fixing, decimal; daily; common market series; missing on non-trading or unavailable days.",
+              "TOTAL_ASSETS": "Per stock, latest disclosed total assets for the same reporting period as EXCHANGE_GAIN_LOSS_LAST, RMB; low-frequency; available from announcement timestamp; missing if unavailable or <=0."
+            },
+            "daily_update_variables": [
+              "USDCNY_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "Each trading day's new USD/CNY return multiplies the firm-specific historical FX sensitivity estimated from its exchange gain/loss; fixed financial inputs are held at the latest announced version, so the signal changes daily with the FX shock.",
+            "low_frequency_dependency": true,
+            "period": "Daily signal on A-share trading days; daily FX return uses one-day change; FX sensitivity uses the most recent reporting period with both exchange gain/loss and matched USD/CNY period levels; no pre-2020 data; missing when window insufficient.",
+            "comparison": "Cross-sectional comparison of predicted daily FX translation gain/loss scaled by total assets; higher (more positive) means a more favorable FX effect on earnings; values are comparable across stocks on the same day.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Exchange gain/loss is assumed to be separately disclosed or derivable from financial expense notes; if not, the stock is missing.",
+              "USD/CNY is used as the proxy for the firm's foreign currency exposure because a complete currency-by-currency net exposure is not uniformly disclosed.",
+              "Historical exchange gain/loss is treated as a revealed sensitivity to FX changes; hedges and natural offsets are implicitly embedded in that history.",
+              "The matched-period USD/CNY change must be non-zero and not near zero; otherwise the sensitivity estimate is unstable and set missing.",
+              "Total assets are used only to scale the predicted RMB gain/loss for cross-sectional comparability.",
+              "Positive values indicate favorable FX translation effects and are expected to be associated with higher returns; this is an earnings-transmission hypothesis, not a risk-premium test."
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "f96a68153afe7668e1a8b0482de504ddf8bc5a6fc5dba5d46a1a81f36813186e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 USDCNY_PERIOD_START_LAST：wind_catalog 中无 USD/CNY 报告期起始汇率现货字段。",
+              "缺少 USDCNY_PERIOD_END_LAST：wind_catalog 中无 USD/CNY 报告期期末汇率现货字段。",
+              "缺少 USDCNY_DAILY_RETURN：wind_catalog 中无 USD/CNY 日频汇率或日变动字段。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 USDCNY_PERIOD_START_LAST：wind_catalog 中无 USD/CNY 报告期起始汇率现货字段。；缺少 USDCNY_PERIOD_END_LAST：wind_catalog 中无 USD/CNY 报告期期末汇率现货字段。；缺少 USDCNY_DAILY_RETURN：wind_catalog 中无 USD/CNY 日频汇率或日变动字段。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 本轮仅重构 FXTranslationEarningsSensitivity。原文机制要求以外币汇率变动作为日频冲击，并结合个股汇兑损益或外币敞口形成截面敏感度。上一方案所需的 USD/CNY 报告期期初/期末汇率及日频汇率变动在可用 Wind 字段目录中无对应实现路径；现有目录仅提供 A 股财务、行情、资金流等数据，未提供可验证的汇率现货或日频变动字段。若改用个股日收益、资金流或市场交易数据代替汇率冲击，则会改变原文“汇率波动→汇兑损益→财务费用→净利润”的经济机制，不能作为同一因子的合理代理；若仅使用低频汇兑损益或财务费用数据，则缺少真实日频观测实际参与信号计算，不满足日频输出要求。因此该候选无法在不虚构汇率数据、不改变投资机制的前提下量化，予以拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "0dd981ef44463e40870c4e91ccaa5e1eab58109f7e4ee8475cec339dd16064a8",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T084436_749373Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "0dd981ef44463e40870c4e91ccaa5e1eab58109f7e4ee8475cec339dd16064a8",
+    "source_line_count": 276,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "132_2093268318210658305-v1_8857273197376469631.md",
+  "source_index": 41
+}

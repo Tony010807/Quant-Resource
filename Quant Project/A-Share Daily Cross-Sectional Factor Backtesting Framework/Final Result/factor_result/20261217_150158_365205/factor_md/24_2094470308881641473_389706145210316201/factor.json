@@ -1,0 +1,696 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 16,
+    "reviewed": 2,
+    "sql": 2,
+    "first": 1,
+    "retried": 0,
+    "daily_rejected": 14,
+    "started": 1797572391.1952336,
+    "tokens": "输入 100,528  输出 265,505  合计 366,033"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "苏州银行前十大股东持股变动",
+      "mechanism": "地方国资与媒体股东增持传递价值认可信号，改善筹码结构与市场预期。",
+      "causal_chain": "原文判断苏州国发集团、新华报业增持公司→2026Q2苏州国发集团增持0.59pct至16.08%、新华报业增持0.73pct至4.01%，中国人寿减持0.29pct至3.09%→股东结构变化→市场信心与估值支撑。",
+      "observable_variables": [
+        "苏州国发集团持股比例",
+        "新华报业持股比例",
+        "中国人寿持股比例",
+        "前十大股东持股比例变动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "重要股东增持是公开事件，原文机制为增持传递价值认可和信心信号，可保留事件属性并利用公告日形成每日新增观测；不同公司可按净增持比例和增持主体形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "重要股东或国资股东增持→价值认可与信心信号→筹码结构改善和市场预期提升→估值支撑或相对收益。",
+        "generalized_logic": "将苏州国发集团、新华报业增持苏州银行的案例，推广为任何有公开披露的重要股东、董监高或产业资本净增持事件的上市公司；用增持公告日及净增持比例/金额构造事件信号，不删除事件本身。",
+        "removed_constraints": [
+          "解除仅限苏州银行",
+          "解除仅限苏州国发集团、新华报业、中国人寿等特定股东",
+          "解除2026Q2窗口，改为公告日滚动窗口"
+        ],
+        "retained_constraints": [
+          "必须是真实公开披露的股东增持/减持事件",
+          "需区分增持主体身份和增持金额相对市值",
+          "不能删除事件日或用季度持股变化替代日频公告"
+        ],
+        "proxies": [
+          "事件日净增持金额、净增持比例、增持公告次数；局限是公告稀疏，增持可能含政策或被动因素，需剔除回购、员工持股等不同事件。"
+        ],
+        "daily_driver": "新增股东增持/减持公告、权益变动公告、董监高持股变动披露。",
+        "cross_section": "同日不同股票近期净增持比例、增持金额/市值、增持主体类型的差异。"
+      }
+    },
+    {
+      "entity": "苏州银行估值水平",
+      "mechanism": "以2026年8月27日收盘价对应2026年底PB仅0.73倍，低估值提供安全边际，是维持增持评级的依据。",
+      "causal_chain": "原文判断维持增持评级→预计2026年底每股净资产12.08元，收盘价对应2026年底PB 0.73倍→估值处于低位→预期估值修复与相对收益。",
+      "observable_variables": [
+        "收盘价",
+        "每股净资产（BVPS）",
+        "市净率（PB）",
+        "EPS预测"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以PB估值水平作为维持增持评级的依据，可抽象为低估值提供安全边际和估值修复空间；每日收盘价可更新PB，具备日频信号，且可在银行或具备每股净资产的公司间做同日估值比较。",
+      "generalization": {
+        "core_mechanism": "个股估值相对每股净资产偏低→安全边际和估值修复预期→增持评级或相对收益。",
+        "generalized_logic": "将原文苏州银行基于2026年底PB 0.73倍的估值判断，推广为具备每股净资产数据的上市银行或金融股横截面估值比较；以每日价格与最新披露的每股净资产构造PB，比较同日PB相对水平和历史分位，低PB假设对应更高安全边际和修复空间。",
+        "removed_constraints": [
+          "解除仅限苏州银行",
+          "解除2026年8月27日单日收盘价",
+          "解除仅用2026年底预测BVPS，改为最新可用同口径BVPS"
+        ],
+        "retained_constraints": [
+          "需要真实每日价格和可比每股净资产",
+          "PB需同报告期、同币种、同会计口径",
+          "低PB可能反映资产质量或盈利风险，需保留风险调整或行业中性化"
+        ],
+        "proxies": [
+          "每日PB=收盘价/最新BVPS；或用PB历史分位、行业相对PB。局限是BVPS低频更新，低PB可能是价值陷阱，需结合资产质量和ROE。"
+        ],
+        "daily_driver": "每日收盘价变化及估值分位变化；BVPS按最新财报更新。",
+        "cross_section": "同日不同银行或公司的PB相对水平、PB历史分位和行业相对折溢价差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "对公贷款（租赁和商务服务业、建筑业）高速增长带动贷款总额两位数扩张，在息差同比改善配合下推动净利息收入高增，进而支撑营收提速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有对公贷款扩张→生息资产增长→净利息收入/营收提速的传导，但贷款增速、净利息收入、营收均为半年/季度披露，日频只能用股价等非机制变量，不能形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "存款成本下降幅度（-30bp）大于贷款收益率下降幅度（-20bp），使净息差同比提升、环比持平，成为净利息收入高增的核心支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "净息差、贷款收益率、存款成本率均为季度或半年披露，原文机制成立但无法形成每日新增观测；日频价格变化不是该机制的原始变量。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "对公活期存款占比提升带动整体活期存款占比上升，改善计息负债成本，进而支撑息差与净利息收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "活期存款占比、存款成本率和净息差均为定期披露指标，机制可检验但无每日新增观测；不能用股价或宏观利率简单替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "不良率维持低位且拨备覆盖率极高，风险抵补能力充足，信用成本可控，为利润稳定提供缓冲。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "不良率、拨备覆盖率、拨贷比和不良生成率均为季度披露，原文有风险抵补与利润稳定机制，但无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "减值损失同比大幅多提、信用成本上升，侵蚀营业利润，使利润增速明显低于营收增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "减值损失和信用成本为定期财务数据，原文机制是减值多提侵蚀利润，但无法用每日新增观测刻画；日频缺少直接对应变量。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "代客理财收入承压导致手续费净收入同比下降，拖累非息收入与营收结构。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "手续费净收入和代客理财收入为季度披露，原文机制是中间业务承压拖累营收结构，但无法用每日新增观测刻画；日频无直接对应数据。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "汇率波动下汇兑损益大幅增长，支撑投资相关收入同比转正，非息收入受市场因子扰动明显。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资相关收入和汇兑损益为定期财务数据，原文强调非息收入受市场因子扰动、需区分核心与非核心；日频汇率是共同冲击，缺少个股外汇敞口的每日新增观测，不能形成该机制的日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "零售贷款同比收缩、个人经营贷与票据减少，信贷增量高度依赖对公，贷款结构与收益风险特征随之变化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "零售贷款增速、个人经营贷和票据变化为定期披露数据，原文机制是贷款结构向对公集中并改变收益风险特征，但无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "零售不良率下降、个人经营贷不良率大幅改善，零售风险缓释对冲对公地产不良上升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "零售不良率、个人经营贷不良率和消费贷不良率为季度披露，原文机制是零售风险缓释对冲对公风险，但无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "对公房地产不良率较年初明显上升，是结构性风险点，可能影响后续信用成本与拨备计提。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "对公房地产、制造业和批发零售业不良率为季度披露，原文机制是结构性风险影响未来信用成本，但无法用每日新增观测刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "单季营收与净利息收入增速高于累计增速，显示增长动能边际加速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "单季营收、净利息收入和归母净利润增速来自季度报告，原文机制是增长动能边际加速改善盈利预期，但无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "预测期ROAE稳定在10.6%-10.7%、EPS与BVPS逐年增长，盈利留存推动净资产增厚，支撑估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "ROAE、EPS、BVPS和净利润预测为定期或预测数据，原文机制是盈利留存推动净资产增厚并支撑估值，但无法用每日新增观测刻画；预测数据也不宜作为日频原始信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "总负债与存款同步较快增长、存款占付息负债比重稳定，为资产投放提供资金来源并支撑负债成本稳定。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "总负债、存款增速和存款占比为季度披露，原文机制是存款扩张稳定资金来源并支撑资产投放，但无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "规模扩张速度不及预期或资产质量超预期波动，将削弱营收增长与利润稳定性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文风险提示给出规模扩张不及预期和资产质量超预期波动削弱营收与利润的负向机制，但贷款增速、不良率和信用成本均为定期披露，无法形成每日新增观测。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "MajorHolderNetIncreaseIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MajorHolderNetIncreaseIntensity",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "ShareholderTrading",
+            "logic": "原文判断重要股东增持传递价值认可和信心信号。将苏州国发集团、新华报业增持苏州银行的案例推广为任何公开披露的重要股东、董监高或产业资本净增持事件：净增持金额相对市值越高，筹码结构改善和市场预期提升越强，预期相对收益越高。个股差异来自公告净增持金额、方向和市值规模。",
+            "formula": "rolling_sum(MAJOR_HOLDER_NET_INCREASE_AMOUNT, 60) / MARKET_CAP",
+            "operators": {
+              "ROLLING_SUM": "对每只股票按交易日升序，计算截至观察日（含）最近60个交易日MAJOR_HOLDER_NET_INCREASE_AMOUNT的算术和；min_periods=1；无公告日记0；公告日按实际可得日进入；缺失值不插值。"
+            },
+            "inputs": {
+              "MAJOR_HOLDER_NET_INCREASE_AMOUNT": "每只股票每个公告日的重要股东、董监高或产业资本净增持金额（增持金额减减持金额，元）；按公告日可得版本对齐，缺失均价或数量的记录剔除；无事件日记0。",
+              "MARKET_CAP": "每只股票观察日市值（元），优先总市值，缺失时用流通市值，统一口径；日频。"
+            },
+            "daily_update_variables": [
+              "MAJOR_HOLDER_NET_INCREASE_AMOUNT",
+              "MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每个交易日，新披露的增减持公告进入60日窗口、过期公告移出，且市值按当日更新，故信号随公告和价格变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；净增持金额滚动60个交易日；市值取观察日；公告日滞后至可得日；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "个股60个交易日净增持金额除以观察日市值，横截面比较；正值越大表示净增持强度越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "重要股东增减持公告日作为信息可得日，公告前不可用。",
+              "净增持金额由变动数量乘变动均价得到；缺失均价或数量的记录不参与，不插值。",
+              "60个交易日为研究约定，用于覆盖近期股东行为；窗口不足保留缺失。",
+              "仅使用重要股东、董监高或产业资本公开交易，不含回购、员工持股计划、股权激励等非二级市场增持。",
+              "市值口径统一，优先总市值，缺失时用流通市值；不跨口径混合。",
+              "事件稀疏，无事件时净增持金额记为0；数据缺失不视为0。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMjrHolderTrade",
+                "requirements": [
+                  "重要股东、董监高及产业资本增减持公告的证券代码、公告日期、变动日期、买卖方向、变动数量、变动均价、变动后持股比例；按公告日实际可得版本对齐，排除回购、员工持股计划和股权激励等非二级市场增持。"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "观察日市值（优先总市值，缺失时用流通市值，统一口径），用于将净增持金额标准化；按交易日可得。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "04cdd33a6eb789a8d7744cb46a482bbb55f27fbbad1ecdcc17e9b66db2ffd2ea"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMjrHolderTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "transact_startdate",
+                  "transact_enddate",
+                  "transact_type",
+                  "transact_quantity",
+                  "avg_price",
+                  "holder_type",
+                  "holder_quantity_new_ratio",
+                  "is_restricted",
+                  "whether_agreed_repur_trans"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv",
+                  "s_dq_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断重要股东增持传递价值认可和信心信号。将苏州国发集团、新华报业增持苏州银行的案例推广为任何公开披露的重要股东、董监高或产业资本净增持事件：净增持金额相对市值越高，筹码结构改善和市场预期提升越强，预期相对收益越高。个股差异来自公告净增持金额、方向和市值规模。",
+      "formula": "rolling_sum(MAJOR_HOLDER_NET_INCREASE_AMOUNT, 60) / MARKET_CAP",
+      "daily_update_variables": [
+        "MAJOR_HOLDER_NET_INCREASE_AMOUNT",
+        "MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每个交易日，新披露的增减持公告进入60日窗口、过期公告移出，且市值按当日更新，故信号随公告和价格变化。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "重要股东增持是公开事件，原文机制为增持传递价值认可和信心信号，可保留事件属性并利用公告日形成每日新增观测；不同公司可按净增持比例和增持主体形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "重要股东或国资股东增持→价值认可与信心信号→筹码结构改善和市场预期提升→估值支撑或相对收益。",
+            "generalized_logic": "将苏州国发集团、新华报业增持苏州银行的案例，推广为任何有公开披露的重要股东、董监高或产业资本净增持事件的上市公司；用增持公告日及净增持比例/金额构造事件信号，不删除事件本身。",
+            "removed_constraints": [
+              "解除仅限苏州银行",
+              "解除仅限苏州国发集团、新华报业、中国人寿等特定股东",
+              "解除2026Q2窗口，改为公告日滚动窗口"
+            ],
+            "retained_constraints": [
+              "必须是真实公开披露的股东增持/减持事件",
+              "需区分增持主体身份和增持金额相对市值",
+              "不能删除事件日或用季度持股变化替代日频公告"
+            ],
+            "proxies": [
+              "事件日净增持金额、净增持比例、增持公告次数；局限是公告稀疏，增持可能含政策或被动因素，需剔除回购、员工持股等不同事件。"
+            ],
+            "daily_driver": "新增股东增持/减持公告、权益变动公告、董监高持股变动披露。",
+            "cross_section": "同日不同股票近期净增持比例、增持金额/市值、增持主体类型的差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码用 is_restricted 与 whether_agreed_repur_trans 均须明确为“非限售/非约定购回”来过滤事件，但因子剔除对象是回购、员工持股、股权激励，二者并非对应口径；该过滤把 null/空值记录也一并丢弃，会误删真实增持/减持公告。应去掉这两个字段的强制过滤（或至少不因缺失而删除），仅按因子口径保留公开增减持事件。；方向由 transact_type 映射，且额外把 \\\"1\\\"/\\\"1.0\\\" 当增持、\\\"2\\\"/\\\"2.0\\\" 当减持，并对 transact_quantity 取 abs 再乘方向，属于对枚举含义和数量符号的无依据猜测；若实际编码与此不同会使增/减符号反转、因子失效。应按 Wind 字段实际取值确定方向（数量本身是否带符号需确认），无可靠依据时按 [MAPPING] 处理而非猜测。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码用 is_restricted 与 whether_agreed_repur_trans 均须明确为“非限售/非约定购回”来过滤事件，但因子剔除对象是回购、员工持股、股权激励，二者并非对应口径；该过滤把 null/空值记录也一并丢弃，会误删真实增持/减持公告。应去掉这两个字段的强制过滤（或至少不因缺失而删除），仅按因子口径保留公开增减持事件。\", \"方向由 transact_type 映射，且额外把 \\\"1\\\"/\\\"1.0\\\" 当增持、\\\"2\\\"/\\\"2.0\\\" 当减持，并对 transact_quantity 取 abs 再乘方向，属于对枚举含义和数量符号的无依据猜测；若实际编码与此不同会使增/减符号反转、因子失效。应按 Wind 字段实际取值确定方向（数量本身是否带符号需确认），无可靠依据时按 [MAPPING] 处理而非猜测。\"], \"warnings\": [\"用 from_product 构造全日期×全证券网格再对每只证券 transform 滚动求和，规模大且可能含未上市阶段的空行；可在按 instrument 分组的交易日序列上直接做 60 日滚动（或仅在有市值观测的证券-交易日上累计），减少内存与计算开销。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码通过字符串匹配 transact_type 中的\"增持\"/\"减持\"/\"增\"/\"减\"来猜测枚举含义，违反\"不得猜测编码含义\"的要求；若实际枚举值不同，方向识别失败会得到错误符号，且用 abs(quantity)×direction 覆盖带符号数量可能引入错误。应按因子定义直接用带符号的 transact_quantity × avg_price 计算净增持金额，或使用有明确依据的映射，不要猜测 transact_type 编码。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "净增持金额方向未按定义实现：代码直接使用 transact_quantity×avg_price 并假定变动数量自带正负号，未使用 transact_type 或经确认的方向映射；若 Wind 变动数量为正数，则减持会被当成增持计入，因子方向与“增持金额减减持金额”相反。应基于已确认的字段映射计算净额，并仅保留增持/减持事件。；未落实“仅使用重要股东、董监高或产业资本公开二级市场交易，排除回购、员工持股、股权激励等非二级市场增持”的约束：代码未使用 is_restricted、whether_agreed_repur_trans 等字段做条件筛选，可能把限售股交易、约定购回等非目标事件计入净增持金额。应依据字段映射补充筛选，保留符合公开交易口径的事件。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "IndustryRelativePBDiscount",
+      "entity": "具备公式所需有效数据的股票",
+      "family": "RelativeValuation",
+      "logic": "原文以2026年底PB 0.73倍作为维持增持评级的估值依据。将单案例推广为：个股PB低于同日同行业PB中位数时，安全边际和估值修复空间更大，预期相对收益更高。个股差异来自每日收盘价、最新BVPS和行业归属。",
+      "formula": "industry_median(CLOSE_PRICE / BOOK_VALUE_PER_SHARE, INDUSTRY_CODE) - (CLOSE_PRICE / BOOK_VALUE_PER_SHARE)",
+      "operators": {
+        "INDUSTRY_MEDIAN": "对每个交易日按INDUSTRY_CODE分组，计算CLOSE_PRICE / BOOK_VALUE_PER_SHARE的横截面中位数；仅纳入PB非缺失且BOOK_VALUE_PER_SHARE大于0的股票；组内有效股票少于5只时改用全市场PB中位数；并列不影响中位数。"
+      },
+      "inputs": {
+        "CLOSE_PRICE": "每只股票观察日未复权收盘价（元/股），日频，交易时点可得。",
+        "BOOK_VALUE_PER_SHARE": "每只股票观察日已披露最新报告期的每股净资产（元/股），按公告日对齐，不使用预测值或未来修正值；缺失或非正剔除。",
+        "INDUSTRY_CODE": "每只股票观察日有效的行业分类代码，按归属区间对齐，用于同日同行业分组。"
+      },
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每个交易日收盘价变化直接改变个股PB及行业相对折价；BVPS和行业分类仅在公告或调整日更新。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；收盘价取观察日；BVPS取观察日已披露最新报告期；行业分类取观察日有效版本；2020-01-01前不读取，窗口不足保留缺失。",
+      "comparison": "同日同行业PB中位数减个股PB，横截面比较；正值越大表示相对行业折价越深。",
+      "expected_direction": 1,
+      "assumptions": [
+        "BVPS取最新已披露报告期，按公告日对齐，不使用预测值或未来修正值。",
+        "PB使用未复权收盘价与每股净资产同币种、同会计口径；负净资产或缺失剔除。",
+        "行业中性化使用观察日有效行业分类，同日同行业至少5只股票；不足时用全市场PB中位数替代。",
+        "低PB可能反映资产质量或盈利风险，本因子仅做行业相对估值，不额外风险调整。",
+        "2020-01-01前不读取，窗口不足保留缺失。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "观察日未复权收盘价，按交易日可得；用于计算个股PB。"
+          ]
+        },
+        {
+          "table": "AShareFinancialIndicator",
+          "requirements": [
+            "最新已披露报告期的每股净资产（BVPS）及报告期、公告日期；按观察日实际可得版本对齐，不使用预测值或未来修正值。"
+          ]
+        },
+        {
+          "table": "AShareIndustriesClass",
+          "requirements": [
+            "观察日有效的行业分类代码，按归属区间对齐；用于同日同行业PB中位数计算。"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22",
+          "line_start": 43,
+          "line_end": 43,
+          "quote": "⚫  盈利预测与评级：我们小幅调整盈利预测，预计公司 2026 年/2027 年/2028 年EPS 分别为 1.23 元/1.34 元/1.45 元，预计 2026 年底每股净资产为 12.08 元。"
+        },
+        {
+          "source_id": "report_s24",
+          "line_start": 53,
+          "line_end": 53,
+          "quote": "以 2026 年 8 月 27 日收盘价计算，对应 2026 年底的 PB 为 0.73 倍，维持\"增持\"评级。 "
+        },
+        {
+          "source_id": "report_s30",
+          "line_start": 93,
+          "line_end": 114,
+          "quote": "| 年份| 2024| 2025| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- | --- |\n| 营业总收入| 12,224| 12,356| 14,216| 15,869| 17,208 |\n| 净利息收入| 7,905| 8,660| 10,766| 12,419| 13,759 |\n| 手续费净收入| 1,059| 1,066| 980| 980| 980 |\n| 投资相关收入| 3,068| 2,413| 2,437| 2,437| 2,437 |\n| 其他收入| 191| 217| 33| 33| 33 |\n| 营业总支出| 5,834| 5,739| 7,016| 7,959| 8,679 |\n| 营业税金| 136| 153| 176| 197| 213 |\n| 业务及管理费| 4,454| 4,279| 4,833| 5,554| 6,023 |\n| 资产减值损失| 1,128| 1,182| 1,881| 2,082| 2,317 |\n| 营业利润| 6,390| 6,616| 7,199| 7,911| 8,530 |\n| 营业外收支合计| -14| -13| -13| -13| -13 |\n| 利润总额| 6,376| 6,603| 7,187| 7,898| 8,517 |\n| 所得税| 1,103| 1,025| 1,116| 1,343| 1,448 |\n| 净利润| 5,273| 5,578| 6,071| 6,555| 7,069 |\n| 归属母公司净利润| 5,068| 5,348| 5,831| 6,306| 6,809 |\n| EPS（元）| 1.31| 1.14| 1.23| 1.34| 1.45 |\n| BVPS（元）| 11.46| 11.19| 12.08| 13.04| 14.08 |\n| ROAE| 11.68%| 10.66%| 10.61%| 10.67%| 10.72% |\n| ROAA| 0.81%| 0.75%| 0.72%| 0.69%| 0.67% |\n> 数据来源：公司公告，iFind，兴业证券经济与金融研究院整理 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以PB估值水平作为维持增持评级的依据，可抽象为低估值提供安全边际和估值修复空间；每日收盘价可更新PB，具备日频信号，且可在银行或具备每股净资产的公司间做同日估值比较。",
+          "generalization": {
+            "core_mechanism": "个股估值相对每股净资产偏低→安全边际和估值修复预期→增持评级或相对收益。",
+            "generalized_logic": "将原文苏州银行基于2026年底PB 0.73倍的估值判断，推广为具备每股净资产数据的上市银行或金融股横截面估值比较；以每日价格与最新披露的每股净资产构造PB，比较同日PB相对水平和历史分位，低PB假设对应更高安全边际和修复空间。",
+            "removed_constraints": [
+              "解除仅限苏州银行",
+              "解除2026年8月27日单日收盘价",
+              "解除仅用2026年底预测BVPS，改为最新可用同口径BVPS"
+            ],
+            "retained_constraints": [
+              "需要真实每日价格和可比每股净资产",
+              "PB需同报告期、同币种、同会计口径",
+              "低PB可能反映资产质量或盈利风险，需保留风险调整或行业中性化"
+            ],
+            "proxies": [
+              "每日PB=收盘价/最新BVPS；或用PB历史分位、行业相对PB。局限是BVPS低频更新，低PB可能是价值陷阱，需结合资产质量和ROE。"
+            ],
+            "daily_driver": "每日收盘价变化及估值分位变化；BVPS按最新财报更新。",
+            "cross_section": "同日不同银行或公司的PB相对水平、PB历史分位和行业相对折溢价差异。"
+          }
+        }
+      ],
+      "definition_sha256": "ea4349cc5f4b0b3900dba76bbfa8c332227d37f25efdd01f662b4b75b45d13f1",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "IndustryRelativePBDiscount",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "RelativeValuation",
+            "logic": "原文以2026年底PB 0.73倍作为维持增持评级的估值依据。将单案例推广为：个股PB低于同日同行业PB中位数时，安全边际和估值修复空间更大，预期相对收益更高。个股差异来自每日收盘价、最新BVPS和行业归属。",
+            "formula": "industry_median(CLOSE_PRICE / BOOK_VALUE_PER_SHARE, INDUSTRY_CODE) - (CLOSE_PRICE / BOOK_VALUE_PER_SHARE)",
+            "operators": {
+              "INDUSTRY_MEDIAN": "对每个交易日按INDUSTRY_CODE分组，计算CLOSE_PRICE / BOOK_VALUE_PER_SHARE的横截面中位数；仅纳入PB非缺失且BOOK_VALUE_PER_SHARE大于0的股票；组内有效股票少于5只时改用全市场PB中位数；并列不影响中位数。"
+            },
+            "inputs": {
+              "CLOSE_PRICE": "每只股票观察日未复权收盘价（元/股），日频，交易时点可得。",
+              "BOOK_VALUE_PER_SHARE": "每只股票观察日已披露最新报告期的每股净资产（元/股），按公告日对齐，不使用预测值或未来修正值；缺失或非正剔除。",
+              "INDUSTRY_CODE": "每只股票观察日有效的行业分类代码，按归属区间对齐，用于同日同行业分组。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日收盘价变化直接改变个股PB及行业相对折价；BVPS和行业分类仅在公告或调整日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；收盘价取观察日；BVPS取观察日已披露最新报告期；行业分类取观察日有效版本；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "同日同行业PB中位数减个股PB，横截面比较；正值越大表示相对行业折价越深。",
+            "expected_direction": 1,
+            "assumptions": [
+              "BVPS取最新已披露报告期，按公告日对齐，不使用预测值或未来修正值。",
+              "PB使用未复权收盘价与每股净资产同币种、同会计口径；负净资产或缺失剔除。",
+              "行业中性化使用观察日有效行业分类，同日同行业至少5只股票；不足时用全市场PB中位数替代。",
+              "低PB可能反映资产质量或盈利风险，本因子仅做行业相对估值，不额外风险调整。",
+              "2020-01-01前不读取，窗口不足保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "观察日未复权收盘价，按交易日可得；用于计算个股PB。"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "最新已披露报告期的每股净资产（BVPS）及报告期、公告日期；按观察日实际可得版本对齐，不使用预测值或未来修正值。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "观察日有效的行业分类代码，按归属区间对齐；用于同日同行业PB中位数计算。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "ea4349cc5f4b0b3900dba76bbfa8c332227d37f25efdd01f662b4b75b45d13f1"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "s_fa_bps",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_IndustryRelativePBDiscount(df):\n    \"\"\"\n    计算行业相对 PB 折价因子 IndustryRelativePBDiscount。\n\n    因子定义：\n        同日同行业 PB 中位数 - 个股 PB\n\n    处理口径：\n        1. 个股 PB = 观察日未复权收盘价 / 观察日已披露最新报告期每股净资产(BPS)。\n        2. 仅使用 PB 非缺失且 BPS 大于 0 的股票参与中位数计算。\n        3. 行业分组以观察日有效行业分类为准；组内有效股票少于 5 只时使用全市场 PB 中位数。\n        4. 财务数据严格按公告日对齐，不使用观察日之后公告的版本。\n        5. 输出 2020-01-01 起的 A 股交易日，保留首末观察日之间的交易日，缺失保留 NaN。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_close\"],\n        \"AShareFinancialIndicator\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"s_fa_bps\",\n            \"opdate\",\n        ],\n        \"AShareIndustriesClass\": [\n            \"s_info_windcode\",\n            \"wind_ind_code\",\n            \"entry_dt\",\n            \"remove_dt\",\n            \"cur_sign\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    for table_name, cols in required_columns.items():\n        if table_name not in df:\n            raise ValueError(f\"缺少输入表: {table_name}\")\n        missing_cols = [col for col in cols if col not in df[table_name].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table_name} 缺少字段: {missing_cols}\")\n\n    def empty_result():\n        return pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"string\"),\n                \"factor\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # ------------------------------------------------------------------\n    # 1. 交易日历\n    # ------------------------------------------------------------------\n    calendar = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    calendar[\"trade_days\"] = pd.to_datetime(\n        calendar[\"trade_days\"], errors=\"coerce\"\n    ).dt.normalize()\n    trade_days = (\n        calendar[\"trade_days\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    trade_days = trade_days[trade_days >= start_date].reset_index(drop=True)\n    if trade_days.empty:\n        return empty_result()\n\n    # ------------------------------------------------------------------\n    # 2. 日频收盘价\n    # ------------------------------------------------------------------\n    eod = df[\"AShareEODPrices\"][[\"s_info_windcode\", \"trade_dt\", \"s_dq_close\"]].copy()\n    eod[\"instrument\"] = eod[\"s_info_windcode\"].astype(\"string\")\n    eod[\"date\"] = pd.to_datetime(eod[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    eod[\"close\"] = pd.to_numeric(eod[\"s_dq_close\"], errors=\"coerce\")\n    eod = eod.dropna(subset=[\"instrument\", \"date\"])\n    eod = eod[eod[\"date\"] >= start_date]\n    eod = eod[eod[\"date\"].isin(trade_days)]\n    if eod.empty:\n        return empty_result()\n\n    max_date = eod[\"date\"].max()\n    trade_days = trade_days[trade_days <= max_date].reset_index(drop=True)\n    if trade_days.empty:\n        return empty_result()\n\n    instruments = (\n        eod[\"instrument\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if instruments.empty:\n        return empty_result()\n\n    # 同一证券同一交易日去重；排序后保留最后一条，避免依赖查询返回顺序。\n    eod_prices = eod[[\"date\", \"instrument\", \"close\"]].copy()\n    eod_prices = (\n        eod_prices.sort_values(\n            [\"date\", \"instrument\", \"close\"], na_position=\"first\"\n        )\n        .drop_duplicates([\"date\", \"instrument\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n\n    # 每个证券的首末价格观察日，用于保留其上市/观察区间内的全部交易日。\n    ranges = (\n        eod.groupby(\"instrument\", as_index=False)[\"date\"]\n        .agg(start_date=\"min\", end_date=\"max\")\n    )\n\n    # ------------------------------------------------------------------\n    # 3. 构建日频观察面板：证券 × 交易日，并按各证券首末价格日截取\n    # ------------------------------------------------------------------\n    dates_df = pd.DataFrame({\"date\": trade_days})\n    inst_df = pd.DataFrame({\"instrument\": instruments})\n    panel = dates_df.merge(inst_df, how=\"cross\")\n    panel = panel.merge(ranges, on=\"instrument\", how=\"inner\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"start_date\"])\n        & (panel[\"date\"] <= panel[\"end_date\"])\n    ]\n    panel = panel.drop(columns=[\"start_date\", \"end_date\"]).reset_index(drop=True)\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    panel = panel.merge(\n        eod_prices, on=[\"date\", \"instrument\"], how=\"left\", sort=False\n    )\n\n    # ------------------------------------------------------------------\n    # 4. 财务每股净资产：按公告日对齐，并选择观察日已披露最新报告期\n    # ------------------------------------------------------------------\n    fin = df[\"AShareFinancialIndicator\"][\n        [\"s_info_windcode\", \"report_period\", \"ann_dt\", \"s_fa_bps\", \"opdate\"]\n    ].copy()\n    fin[\"instrument\"] = fin[\"s_info_windcode\"].astype(\"string\")\n    fin[\"report_period\"] = pd.to_datetime(\n        fin[\"report_period\"], errors=\"coerce\"\n    ).dt.normalize()\n    fin[\"ann_dt\"] = pd.to_datetime(fin[\"ann_dt\"], errors=\"coerce\").dt.normalize()\n    fin[\"bps\"] = pd.to_numeric(fin[\"s_fa_bps\"], errors=\"coerce\")\n    fin = fin.dropna(subset=[\"instrument\", \"report_period\", \"ann_dt\"])\n    fin = fin[fin[\"instrument\"].isin(instruments)]\n    fin = fin[fin[\"ann_dt\"] <= max_date]\n\n    fin_events = fin[[\"instrument\", \"report_period\", \"ann_dt\", \"bps\"]].copy()\n    if not fin_events.empty:\n        # 同一证券、同一报告期、同一公告日存在重复时，保留确定的一条。\n        fin_events = fin_events.sort_values(\n            [\"ann_dt\", \"instrument\", \"report_period\", \"bps\"],\n            na_position=\"first\",\n        ).drop_duplicates(\n            [\"instrument\", \"report_period\", \"ann_dt\"], keep=\"last\"\n        )\n\n    if fin_events.empty:\n        panel[\"report_period_current\"] = pd.NaT\n        panel[\"bps\"] = float(\"nan\")\n    else:\n        # 每个报告期首次可得的公告日。\n        avail = (\n            fin_events.groupby(\n                [\"instrument\", \"report_period\"], as_index=False, sort=False\n            )[\"ann_dt\"]\n            .min()\n            .rename(columns={\"ann_dt\": \"avail_date\"})\n        )\n\n        # 按公告日推进，当前最新报告期取截至该日已披露报告期的最大值。\n        avail = avail.sort_values(\n            [\"instrument\", \"avail_date\", \"report_period\"]\n        ).reset_index(drop=True)\n        avail[\"report_period_current\"] = avail.groupby(\"instrument\")[\n            \"report_period\"\n        ].cummax()\n\n        # 同一证券同一公告日只保留当日结束后的当前最新报告期。\n        avail_events = (\n            avail.sort_values([\"avail_date\", \"instrument\", \"report_period\"])\n            .drop_duplicates([\"instrument\", \"avail_date\"], keep=\"last\")\n            .sort_values([\"avail_date\", \"instrument\"])\n            .reset_index(drop=True)\n        )\n\n        panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        panel = pd.merge_asof(\n            panel,\n            avail_events[[\"avail_date\", \"instrument\", \"report_period_current\"]],\n            left_on=\"date\",\n            right_on=\"avail_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n            allow_exact_matches=True,\n        )\n        panel = panel.reset_index(drop=True)\n        panel[\"bps\"] = float(\"nan\")\n\n        # 对当前最新报告期，再取观察日当时已公告的最新版本。\n        mask = panel[\"report_period_current\"].notna()\n        if mask.any():\n            left = panel.loc[\n                mask, [\"date\", \"instrument\", \"report_period_current\"]\n            ].copy()\n            left[\"_orig_idx\"] = left.index\n            left = left.rename(\n                columns={\"report_period_current\": \"report_period\"}\n            )\n            left = left.sort_values(\n                [\"date\", \"instrument\", \"report_period\"]\n            ).reset_index(drop=True)\n\n            right = (\n                fin_events[\n                    [\"ann_dt\", \"instrument\", \"report_period\", \"bps\"]\n                ]\n                .sort_values([\"ann_dt\", \"instrument\", \"report_period\"])\n                .reset_index(drop=True)\n            )\n\n            merged = pd.merge_asof(\n                left,\n                right,\n                left_on=\"date\",\n                right_on=\"ann_dt\",\n                by=[\"instrument\", \"report_period\"],\n                direction=\"backward\",\n                allow_exact_matches=True,\n            )\n            bps_series = merged.set_index(\"_orig_idx\")[\"bps\"]\n            panel[\"bps\"] = bps_series.reindex(panel.index)\n\n    # ------------------------------------------------------------------\n    # 5. 行业分类：按证券和归属区间对齐观察日有效行业\n    # ------------------------------------------------------------------\n    ind = df[\"AShareIndustriesClass\"][\n        [\"s_info_windcode\", \"wind_ind_code\", \"entry_dt\", \"remove_dt\", \"cur_sign\"]\n    ].copy()\n    ind[\"instrument\"] = ind[\"s_info_windcode\"].astype(\"string\")\n    ind[\"industry\"] = ind[\"wind_ind_code\"].astype(\"string\")\n    ind[\"industry\"] = ind[\"industry\"].where(ind[\"industry\"] != \"\", pd.NA)\n    ind[\"entry_dt\"] = pd.to_datetime(\n        ind[\"entry_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    ind[\"remove_dt\"] = pd.to_datetime(\n        ind[\"remove_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    ind = ind.dropna(subset=[\"instrument\", \"entry_dt\"])\n    ind = ind[ind[\"instrument\"].isin(instruments)]\n    ind = ind[ind[\"entry_dt\"] <= max_date]\n\n    if ind.empty:\n        panel[\"industry\"] = pd.NA\n    else:\n        # 同一证券同一进入日存在多条记录时，按行业代码确定性保留一条。\n        ind_sorted = (\n            ind.sort_values(\n                [\"entry_dt\", \"instrument\", \"industry\"], na_position=\"first\"\n            )\n            .drop_duplicates([\"instrument\", \"entry_dt\"], keep=\"last\")\n            .sort_values([\"entry_dt\", \"instrument\"])\n            .reset_index(drop=True)\n        )\n\n        panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        panel = pd.merge_asof(\n            panel,\n            ind_sorted[[\"entry_dt\", \"instrument\", \"industry\", \"remove_dt\"]],\n            left_on=\"date\",\n            right_on=\"entry_dt\",\n            by=\"instrument\",\n            direction=\"backward\",\n            allow_exact_matches=True,\n        )\n\n        # 归属区间按 [entry_dt, remove_dt) 理解；remove_dt 缺失表示仍然有效。\n        invalid = panel[\"remove_dt\"].notna() & (\n            panel[\"date\"] >= panel[\"remove_dt\"]\n        )\n        panel.loc[invalid, \"industry\"] = pd.NA\n\n    # ------------------------------------------------------------------\n    # 6. 计算个股 PB，并做同日同行业中位数比较\n    # ------------------------------------------------------------------\n    close = pd.to_numeric(panel[\"close\"], errors=\"coerce\")\n    bps = pd.to_numeric(panel[\"bps\"], errors=\"coerce\")\n    pb = close / bps\n    valid_pb = (bps > 0) & (close > 0) & pb.notna()\n    pb = pb.where(valid_pb, float(\"nan\"))\n    pb = pb.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n    panel[\"pb\"] = pb\n    panel[\"factor\"] = float(\"nan\")\n\n    valid = panel.loc[\n        panel[\"pb\"].notna(), [\"date\", \"instrument\", \"industry\", \"pb\"]\n    ].copy()\n\n    if not valid.empty:\n        valid[\"_orig_idx\"] = valid.index\n\n        # 全市场 PB 中位数用于行业有效样本少于 5 只时的回退。\n        market_med = (\n            valid.groupby(\"date\", sort=False)[\"pb\"]\n            .median()\n            .rename(\"market_median\")\n        )\n\n        valid_ind = valid.loc[valid[\"industry\"].notna()].copy()\n        if not valid_ind.empty:\n            group_stats = (\n                valid_ind.groupby(\n                    [\"date\", \"industry\"], sort=False\n                )[\"pb\"]\n                .agg(group_median=\"median\", group_count=\"size\")\n                .reset_index()\n            )\n\n            valid_ind = valid_ind.merge(\n                group_stats,\n                on=[\"date\", \"industry\"],\n                how=\"left\",\n                sort=False,\n            )\n            valid_ind = valid_ind.merge(\n                market_med.reset_index(),\n                on=\"date\",\n                how=\"left\",\n                sort=False,\n            )\n\n            use_group_median = valid_ind[\"group_count\"] >= 5\n            valid_ind[\"industry_median\"] = valid_ind[\n                \"group_median\"\n            ].where(use_group_median, valid_ind[\"market_median\"])\n            valid_ind[\"factor\"] = (\n                valid_ind[\"industry_median\"] - valid_ind[\"pb\"]\n            )\n\n            panel.loc[\n                valid_ind[\"_orig_idx\"], \"factor\"\n            ] = valid_ind[\"factor\"]\n\n    # ------------------------------------------------------------------\n    # 7. 输出\n    # ------------------------------------------------------------------\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out[\"instrument\"] = out[\"instrument\"].astype(\"string\")\n    out = (\n        out.sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_close"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareFinancialIndicator",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "s_fa_bps",
+              "opdate"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareIndustriesClass",
+            "columns": [
+              "s_info_windcode",
+              "wind_ind_code",
+              "entry_dt",
+              "remove_dt",
+              "cur_sign"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_close AS \"s_dq_close\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.s_fa_bps AS \"s_fa_bps\",\n    w.opdate AS \"opdate\"\nFROM AShareFinancialIndicator w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.wind_ind_code AS \"wind_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\",\n    w.cur_sign AS \"cur_sign\"\nFROM AShareIndustriesClass w;\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "24_2094470308881641473_389706145210316201.md",
+      "code_file": "IndustryRelativePBDiscount.py",
+      "sql_file": "IndustryRelativePBDiscount.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "9a727518ef2cdf3a983360296acefb0cd2571bc80cfcdd89195e5b27e0f771be",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T054327_784468Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "9a727518ef2cdf3a983360296acefb0cd2571bc80cfcdd89195e5b27e0f771be",
+    "source_line_count": 197,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 4,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470308881641473_389706145210316201.md",
+  "source_index": 182
+}

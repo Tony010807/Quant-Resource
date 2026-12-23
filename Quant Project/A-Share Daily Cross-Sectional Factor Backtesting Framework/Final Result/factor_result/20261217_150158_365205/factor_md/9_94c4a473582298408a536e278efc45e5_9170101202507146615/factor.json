@@ -1,0 +1,226 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797683787.7807834,
+    "tokens": "输入 30,895  输出 71,171  合计 102,066"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "特海国际外汇敞口与汇兑损益",
+      "mechanism": "公司门店布局世界各地，国际市场汇率波动可能影响企业成本和收益；2026年二季度净利润转亏主要受外汇波动影响。",
+      "causal_chain": "报告提示外汇波动会掩盖经营改善。传导路径：汇率波动→汇兑损益/成本收益变化→净利润波动；即使经营利润率提升，净利润仍可能下降。预期含义：汇率和汇兑损益可用于区分经营性与非经营性利润变化。",
+      "observable_variables": [
+        "汇率变动",
+        "汇兑损益",
+        "净利润",
+        "归母净利润",
+        "经营利润率",
+        "海外门店区域分布"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s65"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确外汇波动可通过汇兑损益和外币折算影响净利润，并提示应区分经营性与非经营性利润变化，具备投资判断与传导机制。每日主要货币对报告货币的汇率变动是直接相关的日频新增信息，可与公司外币敞口结合构造信号；不同公司海外收入、成本币种和外币负债不同，对同一汇率变动的敏感度存在截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率波动→外币收入/成本折算及汇兑损益变化→净利润波动；经营利润率可能不变但净利润因汇兑而波动。",
+        "generalized_logic": "对具有海外收入、海外成本或外币负债的公司，报告货币与当地货币之间的汇率变动会通过折算和汇兑损益影响利润；在经营基本面不变时，汇率变动造成的利润波动可被识别，并用于区分经营性与非经营性业绩变化，进而影响预期和股价。",
+        "removed_constraints": [
+          "解除仅限特海国际的案例限制，可推广到任何有海外收入、海外成本或外币资产负债的公司。",
+          "解除餐饮行业限制，外汇敞口影响利润的机制跨行业适用。"
+        ],
+        "retained_constraints": [
+          "必须能获得公司外币收入、成本或负债敞口，或至少获得海外经营区域分布，以确定汇率敏感度。",
+          "必须保留汇率变动通过折算和汇兑损益影响利润的传导机制，不能仅用股价动量或无关行情替代。",
+          "需要每日汇率数据，且公司敞口更新可低频辅助。"
+        ],
+        "proxies": [
+          "用分地区收入占比、海外门店分布、外币负债占比作为敞口权重，乘以每日主要货币对报告货币的汇率变动。依据是原文所述外汇波动影响成本和收益；局限是敞口数据低频更新、公司可能对冲、汇兑损益确认时点与即期汇率变动不完全同步，无海外业务或本币为主的公司信号接近零。"
+        ],
+        "daily_driver": "每日主要货币对报告货币的即期或远期汇率变动，以及公司公告的汇率敏感性和敞口更新。",
+        "cross_section": "各公司海外收入占比、成本币种结构、外币负债比例和区域分布不同，导致对同一汇率变动的敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "门店数量增加是公司成长的重要驱动力；新店选址、租金、人才储备、装修进展等影响开店节奏，进而影响收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确门店净增/新开门店是收入增长驱动力，具备投资判断与传导机制。但门店数、新开店和分区域门店数通常按季度或更低频披露，缺乏可复用的真实日频新增观测；用股价或新闻拼接不是机制直接相关的日频信号，故日频不通过。门店扩张速度可在有披露的餐饮公司间比较，截面构造可行。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "翻台率及客流提升带动餐厅经营收入增长；顾客人均消费和每家餐厅平均每日收入反映单店量价变化，区域间存在分化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "翻台率、客流、客单价和单店日均收入是餐饮同店经营的核心量价观测，原文支持其影响收入。披露频率通常为月度或季度，无法形成每日新增的同店经营观测；日频不通过。对有同店销售披露的餐饮公司可做截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "公司单店模型不断优化，新店快速实现盈亏平衡，使门店扩张具备更好的盈利性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "单店模型优化→新店盈亏平衡加快→利润拖累减小→扩张可持续，方向上是投资逻辑；但“单店模型优化”为原文定性表述，新店盈亏平衡时间缺乏统一披露口径，难以形成可复用的截面计算规则，故截面不通过；同时该信息按季度或事件披露，无每日新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "持续优化产品及范围并拓展外卖渠道，推动外卖业务收入大幅增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "外卖收入增长由产品优化和渠道拓展驱动，具备投资逻辑。但外卖收入、渠道覆盖和SKU通常按季度披露，缺乏每日新增的真实观测；第三方日频订单数据并非所有股票可得且口径不一，日频不通过。对有外卖业务披露的餐饮公司可比较外卖收入增速，截面可行。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "火锅调味品在当地受欢迎程度提升，以及第二品牌餐厅贡献，推动其他业务收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "其他业务收入增长由调味品动销和第二品牌贡献驱动，属于增量收入逻辑。其他业务收入增速可在有分部披露的公司间比较，截面构造可行；但收入、调味品销售和第二品牌门店数按季度披露，缺乏每日新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "收入增长带来的正向经营杠杆及运营成本优化措施，使员工成本占比下降、经营利润率提升；原材料及易耗品成本占比与业务扩张节奏基本一致。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收入增长摊薄员工成本、运营优化提升经营利润率，属于经营杠杆逻辑；成本占比和经营利润率是标准财务指标，可在有财报的公司间比较。但财务数据按季度披露，无法形成每日新增的成本或利润率观测；日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "不同区域门店数量、翻台率、人均消费和单店日均收入存在分化；区域扩张/收缩和经营差异影响整体收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "区域门店组合和经营分化影响整体收入，逻辑成立；分区域门店数、翻台率、客单价和单店日均收入可在有分部披露的餐饮公司间比较。但这些指标按季度披露，缺乏每日新增观测；日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "在餐饮出海浪潮下，公司以独特服务形式、品牌力和快速本土化适应能力形成竞争优势，在规模庞大且竞争格局分散的国际餐饮市场中具备发展空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "品牌力和本土化适应能力是定性竞争优势描述，原文未给出独立于结果变量的可观测代理；以海外门店数或分区域收入增速衡量品牌力会把结果当原因，无法形成可检验传导链。日频和截面构造也缺乏直接依据。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "主品牌餐厅经营维持稳健，外卖及其他业务快速增长，收入结构多元化支撑整体收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "主品牌堂食、外卖及其他业务共同驱动收入，收入结构多元化可跟踪增长韧性，具备投资逻辑。各业务收入及占比按季度披露，无法形成每日新增观测；日频不通过。对有分部收入披露的公司可比较业务结构和增速，截面可行。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "公司门店布局世界各地，国际市场汇率波动可能影响企业成本和收益；2026年二季度净利润转亏主要受外汇波动影响。",
+      "reason": "该候选的核心日频驱动应为个股外币敞口与每日汇率变动，但可用 Wind A 股表索引中未提供可核验的日频汇率数据表；海外收入/分地区收入、外币资产负债和汇兑损益均为低频财务披露，且不一定能拆出与每日汇率变动一一对应的币种敞口。若仅用季度汇兑损益或海外收入占比并沿用至下一报告期，信号只在低频披露时更新，不符合日频观测要求；用日线股价或成交量替代汇率变动则会改变原文机制。公司对冲、汇兑损益确认时点和折算口径也使其难以按统一规则逐日构造可比截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确外汇波动可通过汇兑损益和外币折算影响净利润，并提示应区分经营性与非经营性利润变化，具备投资判断与传导机制。每日主要货币对报告货币的汇率变动是直接相关的日频新增信息，可与公司外币敞口结合构造信号；不同公司海外收入、成本币种和外币负债不同，对同一汇率变动的敏感度存在截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率波动→外币收入/成本折算及汇兑损益变化→净利润波动；经营利润率可能不变但净利润因汇兑而波动。",
+            "generalized_logic": "对具有海外收入、海外成本或外币负债的公司，报告货币与当地货币之间的汇率变动会通过折算和汇兑损益影响利润；在经营基本面不变时，汇率变动造成的利润波动可被识别，并用于区分经营性与非经营性业绩变化，进而影响预期和股价。",
+            "removed_constraints": [
+              "解除仅限特海国际的案例限制，可推广到任何有海外收入、海外成本或外币资产负债的公司。",
+              "解除餐饮行业限制，外汇敞口影响利润的机制跨行业适用。"
+            ],
+            "retained_constraints": [
+              "必须能获得公司外币收入、成本或负债敞口，或至少获得海外经营区域分布，以确定汇率敏感度。",
+              "必须保留汇率变动通过折算和汇兑损益影响利润的传导机制，不能仅用股价动量或无关行情替代。",
+              "需要每日汇率数据，且公司敞口更新可低频辅助。"
+            ],
+            "proxies": [
+              "用分地区收入占比、海外门店分布、外币负债占比作为敞口权重，乘以每日主要货币对报告货币的汇率变动。依据是原文所述外汇波动影响成本和收益；局限是敞口数据低频更新、公司可能对冲、汇兑损益确认时点与即期汇率变动不完全同步，无海外业务或本币为主的公司信号接近零。"
+            ],
+            "daily_driver": "每日主要货币对报告货币的即期或远期汇率变动，以及公司公告的汇率敏感性和敞口更新。",
+            "cross_section": "各公司海外收入占比、成本币种结构、外币负债比例和区域分布不同，导致对同一汇率变动的敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "4dbb192ef6af97ef1cf477546e3988330c386158d55bb276d1fb0feda5c1dd64",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T124500_673211Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4dbb192ef6af97ef1cf477546e3988330c386158d55bb276d1fb0feda5c1dd64",
+    "source_line_count": 235,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "9_94c4a473582298408a536e278efc45e5_9170101202507146615.md",
+  "source_index": 488
+}

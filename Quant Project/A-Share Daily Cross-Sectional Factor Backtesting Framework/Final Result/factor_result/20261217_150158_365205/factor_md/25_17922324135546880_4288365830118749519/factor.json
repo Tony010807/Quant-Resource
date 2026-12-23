@@ -1,0 +1,589 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 3,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797574223.221032,
+    "tokens": "输入 69,862  输出 155,537  合计 225,399"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中熔电气境外业务",
+      "mechanism": "2023年以来境外新能源车项目定点陆续量产，泰国工厂产能爬升提高交付能力，境外业务进入放量阶段，推动境外收入高增。",
+      "causal_chain": "境外新能源车项目定点 → 2026年项目陆续量产 + 泰国工厂产能爬升 → 交付能力提升 → 境外业务收入增长 → 公司总营收增长。",
+      "observable_variables": [
+        "境外业务收入及同比",
+        "境外收入占总收入比重及同比变动",
+        "境外新能源车项目定点数量/金额",
+        "泰国工厂产能爬升进度",
+        "美国新势力车企900VDC平台车型电池包多工位转换开关全球独家定点",
+        "项目周期销售总金额",
+        "SOP时间"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "海外项目定点→SOP/量产与海外产能爬坡→交付能力提升→海外收入增长→公司营收增长的传导成立；事件本身是增长驱动，不能删除定点/SOP事件。每日公司公告的海外定点、SOP、投产爬坡和出口订单可作为日频新增信息，各股事件强度、SOP时间和海外收入占比不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "海外项目定点→SOP/量产与海外产能爬坡→交付能力提升→海外收入增长→公司营收增长。",
+        "generalized_logic": "适用于任何有海外项目定点、SOP、产能投产/爬坡和海外收入披露的制造商；将案例公司替换为各股自身公告与分部数据。事件公告是日频新增信息，不能删除定点/SOP事件。",
+        "removed_constraints": [
+          "解除仅限中熔电气及特定美国客户、泰国工厂、2026年时点的案例限制；保留机制所需的事件与分部数据。",
+          "解除仅限熔断器/转换开关的产品范围，允许同属电路保护、电力设备或汽车零部件等项目型海外扩张公司。"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的海外项目定点/SOP/产能爬坡事件或公告。",
+          "必须有海外收入等分部披露，用于验证交付与收入传导。",
+          "事件是增长驱动的一部分，不能仅用海外收入存量替代新增定点事件。"
+        ],
+        "proxies": [
+          "每日公司公告的海外定点、SOP、投产/爬坡、出口订单事件；以项目生命周期金额/市值或海外收入占比衡量强度。",
+          "海外收入占比和海外产能进度作为慢变量修正；公告缺失时不以新闻传闻替代。代理失效于定点金额小、SOP时间过远或产能爬坡不及预期时。"
+        ],
+        "daily_driver": "公司每日披露的海外项目定点、SOP、产能投产/爬坡及出口订单等新增事件。",
+        "cross_section": "各股海外定点事件强度、SOP时间、海外产能进度和海外收入占比差异。"
+      }
+    },
+    {
+      "entity": "中熔电气毛利率与原材料成本传导",
+      "mechanism": "铜、银等原材料涨价压制毛利率，但公司通过套期保值平缓价格波动并通过谈价将成本压力向下游传导；Q2原材料价格回落叠加成本传导，驱动毛利率环比回升。",
+      "causal_chain": "铜/银价格波动 → 原材料成本变化 → 套期保值和产品谈价/价格传导 → 毛利率变化 → 盈利能力变化。",
+      "observable_variables": [
+        "铜价",
+        "银价",
+        "公司毛利率及同比、环比",
+        "套期保值覆盖情况",
+        "产品谈价/价格传导幅度",
+        "原材料价格回落"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s37"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "铜/银等原材料价格→成本→套期保值和谈价传导→毛利率→盈利能力的链条成立；每日商品期货价格提供直接相关的日频新增观测，各股原材料成本占比、套保比例、库存和调价能力不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格波动→成本变化→套期保值与产品谈价/价格传导→毛利率变化→盈利能力变化。",
+        "generalized_logic": "适用于任何原材料成本占比高且使用期货/远期套保、具备一定定价权的制造企业；用每日商品价格变化与个股成本敞口、套保和传导能力交互形成截面信号。",
+        "removed_constraints": [
+          "解除仅限中熔电气、铜/银和特定报告期的限制；可扩展到其他有日频期货价格的原材料。",
+          "解除仅限熔断器行业的限制，保留原材料成本传导机制。"
+        ],
+        "retained_constraints": [
+          "必须有可观测的原材料日频价格和公司成本暴露。",
+          "必须有套保、库存或调价机制等条件，否则价格波动未必传导至毛利率。",
+          "毛利率/净利率仍为低频验证变量，不能替代日频商品价格信号。"
+        ],
+        "proxies": [
+          "每日铜、银等期货价格收益；以原材料成本占营业成本比重、套保比例和库存周期构造个股敞口。",
+          "产品谈价/价格传导能力可用历史毛利率对原材料价格的敏感度或议价能力代理；失效于套保完全对冲、调价滞后或需求崩塌时。"
+        ],
+        "daily_driver": "铜、银等原材料期货每日价格变动。",
+        "cross_section": "各股原材料成本占比、套保覆盖、库存周期、向下游调价能力和毛利率敏感度。"
+      }
+    },
+    {
+      "entity": "中熔电气财务费用与汇率波动",
+      "mechanism": "汇率波动导致财务费用率增长，部分抵消费用管控带来的盈利能力改善。",
+      "causal_chain": "汇率波动 → 财务费用率上升 → 期间费用率上升 → 净利率承压。",
+      "observable_variables": [
+        "汇率",
+        "财务费用率及同比、环比",
+        "财务费用",
+        "扣非归母净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "汇率波动→外币资产/负债或外币收支折算→财务费用率变化→期间费用率和净利率承压或改善的传导成立；每日汇率提供直接相关的日频新增观测，各股海外收入占比、外币负债和套保比例不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率波动→外币资产负债/外币收支折算→财务费用率变化→期间费用率和净利率承压或改善。",
+        "generalized_logic": "适用于有外币收入、成本、负债或套保的上市公司；用每日汇率变动与个股净外币敞口交互，形成截面盈利风险信号。",
+        "removed_constraints": [
+          "解除仅限中熔电气和特定报告期的限制；不限定具体币种，按公司实际敞口选择汇率。",
+          "解除仅限电路保护行业的限制，保留汇率→财务费用→净利率机制。"
+        ],
+        "retained_constraints": [
+          "必须有可识别的外币收入/成本/负债或套保披露。",
+          "汇率变动需能影响财务费用或折算损益；若公司完全对冲或敞口不可识别，则信号失效。",
+          "财务费用率与净利率为低频验证变量，不能替代日频汇率观测。"
+        ],
+        "proxies": [
+          "每日本币兑美元/欧元等汇率变动；以海外收入占比、外币负债占比、套保比例构造净敞口。",
+          "以历史财务费用率对汇率的敏感度作为传导系数代理；失效于套保充分、外币敞口小或汇率与实际结算币种错配时。"
+        ],
+        "daily_driver": "每日汇率变动（按公司实际外币敞口选择对应币种）。",
+        "cross_section": "各股海外收入占比、外币负债/资产、套保比例和财务费用汇率敏感度。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "新能源汽车销量及出口高增、800V高压平台趋势提升单车配套熔断器价值量，叠加产品市场认可度提升带来份额增长，推动公司新能源汽车领域收入增速显著高于行业销量增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有明确传导链：新能源车销量和出口增长、800V高压平台渗透提升单车价值量，公司份额提升放大新能源收入增速；可按个股新能源收入敞口和单车价值量差异做截面。但核心观测为中国新能源车销量、出口、800V渗透和公司分部收入，均为季度/月度或更低频数据，缺乏与机制直接相关的真实日频新增观测；用季度值插值或仅拼接相关股价不满足日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "全球储能电芯出货高增，海外大储、AI算力配储、欧洲户储共同拉动储能需求，带动公司风光储领域收入高增。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "储能电芯出货增长带动电路保护需求、进而提升公司风光储收入的传导成立，且可用个股储能收入占比和客户结构形成截面差异。但全球储能电芯出货、海外大储、AI配储和欧洲户储均为季度或更低频行业数据，没有与机制直接相关的真实日频新增观测，无法通过日频审核。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "AI浪潮驱动全球云厂商资本开支高增，数据中心建设需求延续高增，公司为数据中心交流、直流供电架构的各类电力设备提供一站式电路保护解决方案，带动数据中心、通讯、轨交、工控及其他领域收入增长，数据中心贡献主要增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "AI算力需求→云厂商资本开支→数据中心供电投资→电路保护需求→公司数据中心相关收入的链条成立，且可按个股数据中心收入占比和供电架构覆盖形成截面差异。但云厂商资本开支和数据中心建设需求为季度披露，缺少直接相关的日频新增观测；用季度值插值或泛化的算力行情拼接不满足要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "境外业务毛利率显著高于境内，境外收入占比提升将改善公司整体毛利率和盈利能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "境外收入占比提升→高毛利业务占比上升→整体毛利率和净利率改善的机制成立，且可按个股海外收入占比和海外/境内毛利率差形成截面差异。但海外收入占比、分部毛利率和整体毛利率均为季度披露，没有与机制直接相关的真实日频新增观测；用季度值插值不满足日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "营收规模增长带来规模效应，叠加良好费用管控，驱动研发、管理、销售费用率下降，推动扣非归母净利率回升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "营收增长→规模效应和费用管控→研发/管理/销售费用率下降→扣非净利率提升的机制成立，且可按个股营收增速、费用率和经营杠杆形成截面差异。但营收、费用率和净利率均为季度财务数据，没有与机制直接相关的真实日频新增观测；用季度值插值或仅用股价代理不满足日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "预计2026-2028年营收和归母净利润持续增长，摊薄EPS上升，对应PE下降，报告维持“推荐”评级；盈利增长消化估值，形成估值支撑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "核心内容是盈利预测、摊薄EPS、PE和评级，属于估值算术与分析师预测，不是原文独立论证的经济机制；预测更新非日频，不能由旧预测和每日价格形成合格日频新增信号，也不能仅凭PE差异构造截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "下游客户销量、新业务市场拓展和市场竞争格局是影响公司增长和盈利的风险因素；若不及预期或竞争加剧，可能使营收增速和毛利率低于预期。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "仅为风险提示清单，未给出可检验的收益驱动或明确的投资传导规则；下游销量、新业务拓展和竞争程度均为低频或定性变量，缺少可构造的日频新增观测和同日截面差异来源。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "2023年以来境外新能源车项目定点陆续量产，泰国工厂产能爬升提高交付能力，境外业务进入放量阶段，推动境外收入高增。",
+      "reason": "机制的核心驱动是“境外新能源车项目定点→陆续量产/SOP→泰国工厂产能爬坡→交付能力提升→境外收入增长”。量化该机制需要结构化的海外定点事件、SOP时间与项目生命周期销售金额字段；可得数据中只有公告标题/摘要类文本表与重大事件表，缺少可稳定提取的定点/SOP/产能爬坡结构化字段，项目金额也仅偶发披露。事件在单个股票上极其稀疏，绝大多数交易日没有新增定点或投产信息，信号只能沿用旧事件值，属于仅在低频信息发布时更新的形态，不符合日频观测须实际改变信号的要求；境外收入占比本身也只是分部低频披露，无法替代新增事件驱动。若改用日频股价或成交类变量代替事件，将改变原文机制，故不构造该因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "海外项目定点→SOP/量产与海外产能爬坡→交付能力提升→海外收入增长→公司营收增长的传导成立；事件本身是增长驱动，不能删除定点/SOP事件。每日公司公告的海外定点、SOP、投产爬坡和出口订单可作为日频新增信息，各股事件强度、SOP时间和海外收入占比不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "海外项目定点→SOP/量产与海外产能爬坡→交付能力提升→海外收入增长→公司营收增长。",
+            "generalized_logic": "适用于任何有海外项目定点、SOP、产能投产/爬坡和海外收入披露的制造商；将案例公司替换为各股自身公告与分部数据。事件公告是日频新增信息，不能删除定点/SOP事件。",
+            "removed_constraints": [
+              "解除仅限中熔电气及特定美国客户、泰国工厂、2026年时点的案例限制；保留机制所需的事件与分部数据。",
+              "解除仅限熔断器/转换开关的产品范围，允许同属电路保护、电力设备或汽车零部件等项目型海外扩张公司。"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的海外项目定点/SOP/产能爬坡事件或公告。",
+              "必须有海外收入等分部披露，用于验证交付与收入传导。",
+              "事件是增长驱动的一部分，不能仅用海外收入存量替代新增定点事件。"
+            ],
+            "proxies": [
+              "每日公司公告的海外定点、SOP、投产/爬坡、出口订单事件；以项目生命周期金额/市值或海外收入占比衡量强度。",
+              "海外收入占比和海外产能进度作为慢变量修正；公告缺失时不以新闻传闻替代。代理失效于定点金额小、SOP时间过远或产能爬坡不及预期时。"
+            ],
+            "daily_driver": "公司每日披露的海外项目定点、SOP、产能投产/爬坡及出口订单等新增事件。",
+            "cross_section": "各股海外定点事件强度、SOP时间、海外产能进度和海外收入占比差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "FXFinancialExpenseExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FXFinancialExpenseExposure",
+            "entity": "具备可得境外/海外业务收入拆分与营业收入合计，且公式所需日频汇率序列有效的股票",
+            "family": "FXExposure",
+            "logic": "原文判断：汇率波动导致财务费用率上升，部分抵消费用管控带来的盈利能力改善。传导机制：汇率变动→外币收入/成本折算与外币资产负债重估→汇兑损益计入财务费用→财务费用率与期间费用率变化→净利率与预期收益变化。可观测变量：日频人民币兑美元汇率变动衡量共同汇率冲击；个股境外收入占营业收入比重衡量其外币计价业务规模与汇率折算敞口。个体差异来源：同一交易日汇率变动对所有股票相同，但各股境外收入占比不同，外币计价收支规模不同，同一汇率冲击对其财务费用与净利率的影响强度不同，因此形成同日可排序的截面差异。预期投资含义：汇率变动对高境外敞口股票的盈利影响更大；由于净敞口可能同时包含外币收入（折算收益）与外币负债/成本（汇兑损失），方向不做先验假定。",
+            "formula": "ts_return(USDCNY_CLOSE, 60) * OVERSEAS_REVENUE_SHARE",
+            "operators": {
+              "TS_RETURN": "对人民币兑美元汇率日收盘序列按交易日升序计算 window=60 个交易日的简单比率减1（即 P_t/P_{t-60}-1）；min_periods=60，窗口内缺失则该值为缺失，不插值、不前向填充；汇率序列为全市场公共序列，同一观察日对所有股票取同一值。"
+            },
+            "inputs": {
+              "USDCNY_CLOSE": "人民币兑美元即期汇率日收盘价（元/美元），日频，每交易日可得；由上游市场行情数据准备提供，缺失日不插值，缺失则当日公式值为缺失。",
+              "OVERSEAS_REVENUE_SHARE": "个股最近一个在观察日已实际披露的报告期境外/海外业务收入除以同期营业收入合计得到的比重（0-1，无量纲）；来源于分部披露与利润表口径匹配，按披露时点对齐；未披露境外分部或营业收入非正时保留缺失。"
+            },
+            "daily_update_variables": [
+              "USDCNY_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的汇率收盘价进入60交易日变动计算，改变共同汇率冲击项的数值；该数值与当日各股自身最新的境外收入占比相乘，使同一汇率变动在高敞口与低敞口股票上得到不同因子值，信号逐日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；汇率窗口为60个交易日（约一个季度，对应原文按报告期讨论的财务费用率变化）；境外收入占比取观察日已披露的最新报告期快照并长期沿用，2020-01-01之前记录不读取，窗口或披露不足保留缺失。",
+            "comparison": "横截面比较各股在同一观察日的“汇率变动×境外收入占比”取值：汇率变动为人民币兑美元60交易日变动，敞口为个股境外收入占营业收入比重；与同日全市场可比股票的截面分布比较，不使用固定股票池或案例公司取值。",
+            "expected_direction": 0,
+            "assumptions": [
+              "原文案例同时涉及外币收入折算与财务费用中的汇兑损益，但可得结构化数据无法拆分净外币资产与净外币负债，故方向不先验设定为0；境外收入占比仅度量外币计价业务规模，是净敞口的部分代理。",
+              "原文未给出具体结算币种，统一以人民币兑美元汇率作为共同汇率冲击代理；若公司实际敞口以欧元等其他币种为主，代理存在误差。",
+              "套期保值比例与外币负债结构不可从结构化字段稳定获得，未进入公式；假设其不改变同一汇率冲击下境外业务占比越高、财务费用与净利率受影响越大的排序方向。",
+              "60交易日窗口为研究约定，用于匹配原文按季度讨论的财务费用率变化，不代表原文给定统计区间。",
+              "境外收入分部未披露、占比口径不一致或营业收入非正的股票当日不参与计算，不插值、不用案例数值替代；覆盖数量随日期与披露进度变化。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务项目/地区拆分的主营业务收入、成本与利润（元），含报告期，用于提取境外或海外收入规模",
+                  "需保留分部口径与报告期字段，按披露时点对齐，不用未来修订值回填"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "个股利润表营业收入合计（元）与报告期，用于构造境外收入占营业收入比重",
+                  "按观察日实际可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "个股财务费用明细中的汇兑损益与财务费用项目（元）及报告期，用于核验汇率波动确实传导至财务费用",
+                  "按报告期对齐，仅作适用性核验，不进入主公式"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "85ffb785622df36908a1274f0aeebdb18ff769a5d1336c4ff7866a974d6f7287"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_typecode",
+                  "s_stmnote_exch",
+                  "s_stmnote_finexp"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断：汇率波动导致财务费用率上升，部分抵消费用管控带来的盈利能力改善。传导机制：汇率变动→外币收入/成本折算与外币资产负债重估→汇兑损益计入财务费用→财务费用率与期间费用率变化→净利率与预期收益变化。可观测变量：日频人民币兑美元汇率变动衡量共同汇率冲击；个股境外收入占营业收入比重衡量其外币计价业务规模与汇率折算敞口。个体差异来源：同一交易日汇率变动对所有股票相同，但各股境外收入占比不同，外币计价收支规模不同，同一汇率冲击对其财务费用与净利率的影响强度不同，因此形成同日可排序的截面差异。预期投资含义：汇率变动对高境外敞口股票的盈利影响更大；由于净敞口可能同时包含外币收入（折算收益）与外币负债/成本（汇兑损失），方向不做先验假定。",
+      "formula": "ts_return(USDCNY_CLOSE, 60) * OVERSEAS_REVENUE_SHARE",
+      "daily_update_variables": [
+        "USDCNY_CLOSE"
+      ],
+      "daily_change_mechanism": "每个交易日新增的汇率收盘价进入60交易日变动计算，改变共同汇率冲击项的数值；该数值与当日各股自身最新的境外收入占比相乘，使同一汇率变动在高敞口与低敞口股票上得到不同因子值，信号逐日变化。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "汇率波动→外币资产/负债或外币收支折算→财务费用率变化→期间费用率和净利率承压或改善的传导成立；每日汇率提供直接相关的日频新增观测，各股海外收入占比、外币负债和套保比例不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率波动→外币资产负债/外币收支折算→财务费用率变化→期间费用率和净利率承压或改善。",
+            "generalized_logic": "适用于有外币收入、成本、负债或套保的上市公司；用每日汇率变动与个股净外币敞口交互，形成截面盈利风险信号。",
+            "removed_constraints": [
+              "解除仅限中熔电气和特定报告期的限制；不限定具体币种，按公司实际敞口选择汇率。",
+              "解除仅限电路保护行业的限制，保留汇率→财务费用→净利率机制。"
+            ],
+            "retained_constraints": [
+              "必须有可识别的外币收入/成本/负债或套保披露。",
+              "汇率变动需能影响财务费用或折算损益；若公司完全对冲或敞口不可识别，则信号失效。",
+              "财务费用率与净利率为低频验证变量，不能替代日频汇率观测。"
+            ],
+            "proxies": [
+              "每日本币兑美元/欧元等汇率变动；以海外收入占比、外币负债占比、套保比例构造净敞口。",
+              "以历史财务费用率对汇率的敏感度作为传导系数代理；失效于套保充分、外币敞口小或汇率与实际结算币种错配时。"
+            ],
+            "daily_driver": "每日汇率变动（按公司实际外币敞口选择对应币种）。",
+            "cross_section": "各股海外收入占比、外币负债/资产、套保比例和财务费用汇率敏感度。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 当前实现未计算因子，直接将 factor 全部置为 NaN；缺少 USDCNY_CLOSE 的日频汇率原始表/字段映射，无法计算 60 交易日汇率变动。应补充汇率日频数据及字段映射，或明确报缺失，不能静默输出全缺失因子。；未从 AShareSalesSegment 与 AShareIncome 构造 OVERSEAS_REVENUE_SHARE；缺少境外/海外分部项目枚举口径及分部披露时点映射，无法按观察日已披露的最新报告期计算境外收入/营业收入。应提供可靠的分部项目到境外收入的映射，并按公告可得日对齐、oper_rev<=0 或未披露时保留缺失。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "MaterialCostShockExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MaterialCostShockExposure",
+            "entity": "具备可得TTM营业收入与营业成本，且公式所需日频商品价格序列有效的股票",
+            "family": "CostShockExposure",
+            "logic": "原文判断：铜、银等原材料涨价压制毛利率，Q2原材料价格回落叠加套期保值与谈价传导推动毛利率环比回升，即原材料价格上行对盈利能力构成压力、回落构成改善。传导机制：原材料价格变动→单位成本变动→毛利率与净利率变动→盈利能力与预期收益变动。可观测变量：日频铜、白银期货收盘价变动衡量原材料价格冲击的共同部分，个股营业成本/营业收入衡量其成本敞口与利润缓冲（成本占收入越高、毛利缓冲越薄，对同一原材料价格冲击的盈利敏感度越高）。个体差异来源：同一交易日所有股票面对相同的商品价格变动，但各自的营业成本占营业收入比重不同，因而冲击对盈利的传导强度不同，形成同日可比较的截面差异；预期投资含义：原材料价格上行期，成本占比高的股票预期收益更低，价格回落期相反。该定义保留机制所需的成本暴露与商品价格共同冲击，未把套期保值与谈价能力直接写入公式（不可直接观测），作为信号衰减因素在假设中记录。",
+            "formula": "-1 * (0.5 * ts_return(COPPER_FUTURES_CLOSE, 60) + 0.5 * ts_return(SILVER_FUTURES_CLOSE, 60)) * (OPERATING_COST_TTM / REVENUE_TTM)",
+            "operators": {
+              "TS_RETURN": "对给定日收盘价序列按交易日升序计算 window=60 个交易日的简单比率减1（即 P_t/P_{t-60}-1）；min_periods=60，窗口内任一日缺失则该值为缺失，不做插值、不前向填充；商品价格序列为全市场公共序列，同一观察日对所有股票取同一值；财务字段按个股自身取值。"
+            },
+            "inputs": {
+              "COPPER_FUTURES_CLOSE": "铜期货主力连续合约日收盘价（元/吨），日频，每交易日收盘后可得；由上游商品行情数据准备提供，缺失日不插值，缺失则当日该股票的公式值为缺失。",
+              "SILVER_FUTURES_CLOSE": "白银期货主力连续合约日收盘价（元/千克），日频，每交易日收盘后可得；由上游商品行情数据准备提供，缺失日不插值，缺失则当日该股票的公式值为缺失。",
+              "OPERATING_COST_TTM": "个股最近一个在观察日已实际披露的滚动四季营业成本（元）；按报告期与披露日期对齐到观察日，不允许用未来修订值回填；缺失或非正数营业收入导致比值不可计算时保留缺失。",
+              "REVENUE_TTM": "个股与OPERATING_COST_TTM同报告期、同披露时点的滚动四季营业收入（元），用于构造成本占收入比重。"
+            },
+            "daily_update_variables": [
+              "COPPER_FUTURES_CLOSE",
+              "SILVER_FUTURES_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的铜、白银期货收盘价进入60交易日收益计算，改变共同冲击项的符号与幅度；该变化与当日各股自身最新的OPERATING_COST_TTM/REVENUE_TTM相乘，因此同一价格变动在不同成本占比股票上产生不同数值，信号逐日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；商品价格窗口为60个交易日（约一个季度，对应原文按季度讨论的毛利率变化）；财务输入取观察日已实际披露的最新TTM快照并长期沿用，2020-01-01之前记录不读取，窗口或披露不足保留缺失。",
+            "comparison": "横截面比较各股在同一观察日的“原材料价格冲击×成本强度”取值：冲击项为铜、白银期货60交易日收益的等权均值，成本强度为个股TTM营业成本/营业收入；不使用行业均值或其他基准，比较基准是同一日全市场可比股票的截面分布。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只给出铜、银两类原材料与特定公司敞口，本文把机制推广为“存在日频商品价格且成本占收入比重高”的制造类股票；具体原材料品类由可得的期货连续合约代表，等权合成是研究约定。",
+              "个股原材料成本明细未在可得数据中披露，用TTM营业成本/营业收入作为成本敞口与毛利缓冲的统一代理；该代理忽略不同公司原材料占营业成本比重的差异，会使信号强度被低估或稀释。",
+              "套期保值覆盖比例与向下游谈价/调价能力不可从结构化字段直接观测，未进入公式；假设其差异不改变同一商品冲击下成本占比越高、盈利敏感度越高的排序方向。",
+              "60交易日窗口为研究约定，用于匹配原文按季度观察的毛利率环比变化，不代表原文给定的统计区间。",
+              "营业收入非正或TTM数据缺失的股票当日不参与计算，不做替代或填充；覆盖数量随日期与披露进度变化。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "个股利润表口径的营业收入、营业成本累计值（元），含报告期字段，用于构造成本强度分母与分子",
+                  "按观察日实际可得版本对齐，不使用全样本最新修正值回填"
+                ]
+              },
+              {
+                "table": "AShareTTMHistory",
+                "requirements": [
+                  "按证券代码与报告期提供滚动四季营业收入、营业成本（元），用于统一为TTM口径",
+                  "需可从观察日回溯到已披露的最新TTM快照"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "个股定期报告预计/实际披露日期，用于把TTM财务快照对齐到观察日的可得时点",
+                  "披露日期缺失时该股票该时点视为不可得"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "d73871f6ac6570d3479f135c5ff05f19930f8f4c1c9264d4336fd78b0ff5492d"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "oper_rev",
+                  "less_oper_cost"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "s_stm_predict_issuingdate",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断：铜、银等原材料涨价压制毛利率，Q2原材料价格回落叠加套期保值与谈价传导推动毛利率环比回升，即原材料价格上行对盈利能力构成压力、回落构成改善。传导机制：原材料价格变动→单位成本变动→毛利率与净利率变动→盈利能力与预期收益变动。可观测变量：日频铜、白银期货收盘价变动衡量原材料价格冲击的共同部分，个股营业成本/营业收入衡量其成本敞口与利润缓冲（成本占收入越高、毛利缓冲越薄，对同一原材料价格冲击的盈利敏感度越高）。个体差异来源：同一交易日所有股票面对相同的商品价格变动，但各自的营业成本占营业收入比重不同，因而冲击对盈利的传导强度不同，形成同日可比较的截面差异；预期投资含义：原材料价格上行期，成本占比高的股票预期收益更低，价格回落期相反。该定义保留机制所需的成本暴露与商品价格共同冲击，未把套期保值与谈价能力直接写入公式（不可直接观测），作为信号衰减因素在假设中记录。",
+      "formula": "-1 * (0.5 * ts_return(COPPER_FUTURES_CLOSE, 60) + 0.5 * ts_return(SILVER_FUTURES_CLOSE, 60)) * (OPERATING_COST_TTM / REVENUE_TTM)",
+      "daily_update_variables": [
+        "COPPER_FUTURES_CLOSE",
+        "SILVER_FUTURES_CLOSE"
+      ],
+      "daily_change_mechanism": "每个交易日新增的铜、白银期货收盘价进入60交易日收益计算，改变共同冲击项的符号与幅度；该变化与当日各股自身最新的OPERATING_COST_TTM/REVENUE_TTM相乘，因此同一价格变动在不同成本占比股票上产生不同数值，信号逐日变化。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "铜/银等原材料价格→成本→套期保值和谈价传导→毛利率→盈利能力的链条成立；每日商品期货价格提供直接相关的日频新增观测，各股原材料成本占比、套保比例、库存和调价能力不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格波动→成本变化→套期保值与产品谈价/价格传导→毛利率变化→盈利能力变化。",
+            "generalized_logic": "适用于任何原材料成本占比高且使用期货/远期套保、具备一定定价权的制造企业；用每日商品价格变化与个股成本敞口、套保和传导能力交互形成截面信号。",
+            "removed_constraints": [
+              "解除仅限中熔电气、铜/银和特定报告期的限制；可扩展到其他有日频期货价格的原材料。",
+              "解除仅限熔断器行业的限制，保留原材料成本传导机制。"
+            ],
+            "retained_constraints": [
+              "必须有可观测的原材料日频价格和公司成本暴露。",
+              "必须有套保、库存或调价机制等条件，否则价格波动未必传导至毛利率。",
+              "毛利率/净利率仍为低频验证变量，不能替代日频商品价格信号。"
+            ],
+            "proxies": [
+              "每日铜、银等期货价格收益；以原材料成本占营业成本比重、套保比例和库存周期构造个股敞口。",
+              "产品谈价/价格传导能力可用历史毛利率对原材料价格的敏感度或议价能力代理；失效于套保完全对冲、调价滞后或需求崩塌时。"
+            ],
+            "daily_driver": "铜、银等原材料期货每日价格变动。",
+            "cross_section": "各股原材料成本占比、套保覆盖、库存周期、向下游调价能力和毛利率敏感度。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 财务数据按 statement_type 分组但未筛选到唯一报表口径，同一证券同一报告期会同时保留合并/母公司等多套 TTM 序列，随后 `duplicated([\"instrument\",\"avail_date\"])` 会把它们全部剔除，导致大量股票因子缺失。需明确并固定使用单一报表口径（如合并报表），该业务映射在输入中未给出。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "94fbc399e94a4d40600e9003ba48eafbd15cce8092db4008626c6262928134eb",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T061402_015573Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "94fbc399e94a4d40600e9003ba48eafbd15cce8092db4008626c6262928134eb",
+    "source_line_count": 334,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 2,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "25_17922324135546880_4288365830118749519.md",
+  "source_index": 195
+}

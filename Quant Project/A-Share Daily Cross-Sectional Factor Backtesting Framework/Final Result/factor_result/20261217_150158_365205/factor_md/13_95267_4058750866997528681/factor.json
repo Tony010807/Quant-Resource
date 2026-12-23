@@ -1,0 +1,375 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797498842.6312413,
+    "tokens": "输入 177,101  输出 198,055  合计 375,156"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "汇率波动下的汇兑损失与财务费用（利润增速与收入增速背离）",
+      "mechanism": "人民币升值导致汇兑损失增加、财务费用上升，使利润增速低于收入增速，这一影响来自费用端的非经营性扰动，并非需求或盈利质量恶化。",
+      "causal_chain": "原文：26H1汇兑损失4,516万元，同比增加4,225万元；26Q2财务费用4,245万元，同比增长3,457万元、环比增加1,493万元。由此26Q2营收9.19亿元（+30.43% YOY）而归母净利润1.03亿元（+15.64% YOY）、扣非归母净利润0.89亿元（+8.54% YOY），利润增速低于收入增速。报告因汇率波动下调26-27年归母净利润12%/3%，但仍维持“买入”评级。预期投资含义：人民币升值期间，外币敞口较大的公司会出现收入增速与利润增速背离扩大；汇兑损失与财务费用是可观测的短期压制变量，若市场按利润增速定价而忽略汇兑扰动，可能形成预期差；汇率变动同时是原文列示的风险提示变量。",
+      "observable_variables": [
+        "汇兑损失",
+        "汇兑损失同比变动",
+        "财务费用",
+        "财务费用同比变动",
+        "财务费用环比变动",
+        "财务费用率",
+        "人民币汇率（人民币升值）",
+        "营业收入同比增速",
+        "归母净利润同比增速",
+        "扣非归母净利润同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s26"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出完整传导：人民币升值→外币敞口产生汇兑损失→财务费用上升→利润增速低于收入增速（26Q2营收+30.43%而归母净利+15.64%），并因汇率下调盈利预测但维持买入，属“非经营性扰动造成利润与收入背离、市场若按利润增速定价则形成预期差”的投资逻辑。汇率是每日新增观测且与机制直接相关；个股外币敞口（海外收入占比、外币货币性项目净额）提供截面差异，可构造“汇率日变动×个股敞口”的同日可比信号。三项均成立。",
+      "generalization": {
+        "core_mechanism": "本币升值→外币净敞口产生汇兑损失→财务费用上升→利润增速低于收入增速；若市场以利润增速定价而忽略汇兑的非经营性扰动，则形成预期差与后续修复空间",
+        "generalized_logic": "把案例公司替换为任何具有显著外币敞口的上市公司，用日度汇率变动乘以个股外币净敞口构造汇兑冲击信号；预期高敞口公司在汇率大幅变动后利润增速被压制而收入与经营性现金流不受影响，市场过度反应时存在修复。该推广为研究约定，原文仅以单一公司为例",
+        "removed_constraints": [
+          "解除案例公司皓元医药限制，机制对任何有外币敞口的公司通用",
+          "解除医药/CDMO行业限制，汇兑传导与行业无关",
+          "解除A股限制，可迁移至其他本币升值的市场",
+          "解除26H1/26Q2特定窗口，改为滚动汇率变动窗口"
+        ],
+        "retained_constraints": [
+          "必须存在可计量的外币净敞口（海外收入占比或外币货币性项目净额），否则无法形成个股差异",
+          "必须能区分经营性汇兑与交易性汇兑，避免把真实经营恶化误判为汇兑扰动",
+          "汇率变动方向须与敞口方向匹配，否则符号相反",
+          "敞口数据为定期披露，存在滞后，需接受低频辅助"
+        ],
+        "proxies": [
+          "海外收入占比——代理外币收入敞口，季度披露，局限为不区分收入与成本币种",
+          "外币货币性项目净额/总资产——更贴近汇兑损益来源，需报表附注",
+          "历史汇兑损失/营业收入——代理敞口敏感度，季度披露",
+          "人民币名义/有效汇率指数日变动——日频驱动变量"
+        ],
+        "daily_driver": "人民币兑美元及一篮子货币的每日汇率变动，以及由个股外币敞口推算的当日汇兑损益冲击",
+        "cross_section": "各公司外币净敞口的规模与方向不同，同一汇率变动下汇兑冲击与利润增速压制程度不同，形成同日可比差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "全球新药研发投入持续提升，叠加国内科研试剂领域国产替代加速，共同带动科研试剂与工具化合物需求增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文确实给出行业β传导：全球新药研发投入提升+国内科研试剂国产替代加速→国产厂商可获取份额扩大→前端工具化合物/生化试剂与分子砌块收入高增→盈利预期改善，属投资逻辑。但机制变量（全球研发投入、国产替代进度）均为年度或更低频的行业总量，缺乏与机制直接相关的每日新增观测；可想到的日频代理（XBI、医药生物指数）只是市场共同行情，与“研发投入/替代进度”非同一口径，属拼接无关行情。截面层面原文只提供行业共同景气，个股差异只能依赖半年报分部收入占比，无法形成同日可比的日频差异。故日频与截面均不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "“分子砌块”“工具化合物及生化试剂”双引擎协同发力，并持续完善全球销售网络，使公司前端收入增速超越行业景气本身。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确区分行业β与公司α：双引擎协同与全球销售网络完善使前端收入增速超越行业景气，属“份额提升→盈利上修”的投资逻辑，传导成立。截面可复用于任何披露分部收入的生命科学上游/CDMO公司，用分部收入增速相对行业基准的超额刻画α，形成同日可比差异。但分部收入、销售网络覆盖均为半年报/事件披露，无每日新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "分子砌块收入增速高于工具化合物及生化试剂，收入向分子砌块倾斜改变业务结构，导致前端业务整体毛利率同比下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文把前端毛利率下降归因于高增速的分子砌块占比提升带来的结构效应，并据此维持“高质量增长”判断，具备“结构变化→毛利率→盈利质量判断”的传导，属投资逻辑但偏会计归因。截面可复用于多分部公司，用分部占比变化解释毛利率变动。但分部收入与毛利率均为半年报数据，且占比与毛利率是同期恒等关系、无领先性，无法构造每日新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "后端业务在手订单高增长，预示后续后端收入确认加速；订单是后端收入的领先指标。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出清晰的领先指标逻辑：后端在手订单同比+72.6%显著高于当期后端收入+6.45%，指向未来收入确认加速，是维持买入评级的依据，投资逻辑成立。截面可复用于披露在手订单或合同负债的CXO/CDMO及订单驱动型公司，用订单增速与订单/收入比形成同日可比差异。但在手订单为半年度披露，合同公告稀疏且非原文机制，缺乏每日新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "后端业务毛利率同比提升，反映后端业务盈利质量改善，并改善公司整体毛利结构。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出后端毛利率同比+1.69pp、CRDMO收入+15.5%，并对应整体毛利率预测由48.0%升至49.8%，具备“分部毛利率回升→盈利质量改善→利润弹性”的传导，投资逻辑成立。截面可复用于披露分部毛利率的公司。但分部毛利率为半年报数据，无每日新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "加强XDC细分领域优势，并扩建抗体蛋白原液、ADC偶联原液及抗体制剂灌装商业化产线，提升后端订单承接与商业化交付能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出产能与交付能力传导：XDC三位一体布局与重庆ADC CDMO抗体制剂扩建→订单承接与商业化交付能力提升→支撑大分子在手订单转化，同时资本开支带来折旧与财务费用压力，投资逻辑成立。截面可复用于资本开支驱动的CDMO/制造业公司，用在建工程、资本开支强度形成同日可比差异。但在建工程与资本开支为季度披露，项目公告稀疏，无每日新增观测，日频不通过。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "FXExposureTransitoryEarningsPressure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FXExposureTransitoryEarningsPressure",
+            "entity": "具备公式所需海外收入、营业收入及日度人民币汇率数据的股票",
+            "family": "汇率敞口与暂时性盈利扰动",
+            "logic": "原文机制是人民币升值使外币敞口产生汇兑损失，推高财务费用并压低利润增速，而收入与经营性现金流未必同步恶化。若市场把这种非经营性汇兑扰动外推为盈利质量恶化，利润增速与收入增速的背离会带来过度反应，后续存在修复空间。个股差异来自每家公司海外收入占比所代理的外币敞口：同一日人民币升值对高海外收入占比公司的暂时性利润压制更大，因而潜在预期差和后续修复空间也更大。日度汇率变动使同一敞口在不同交易日产生不同的汇兑冲击，而低频海外收入占比只作为个股敞口状态，不单独构成日频变化。",
+            "formula": "(OVERSEAS_OPERATING_REVENUE / TOTAL_OPERATING_REVENUE) * (MEAN(FX_CNY_PER_USD, 20) / FX_CNY_PER_USD - 1)",
+            "operators": {
+              "MEAN": "对每只股票所在观察日及之前最近20个A股交易日的人民币兑美元汇率取算术平均；包含当前交易日；min_periods=20；不分组；若不足20个有效交易日则为缺失。"
+            },
+            "inputs": {
+              "OVERSEAS_OPERATING_REVENUE": "个股最近一期已披露的海外业务营业收入，单位为人民币元；低频数据；按公告日判断可得性，观察日只使用公告日不晚于该日的最新版本，不插值，缺失则因子缺失。",
+              "TOTAL_OPERATING_REVENUE": "个股与海外业务收入同一报告期、同一披露口径的营业收入合计，单位为人民币元；低频数据；按公告日判断可得性，观察日只使用公告日不晚于该日的最新版本，不插值，缺失或非正则因子缺失。",
+              "FX_CNY_PER_USD": "人民币兑美元即期汇率，单位为人民币元/美元，日频收盘价；观察日使用当日收盘可得值；人民币升值表现为该数值下降；缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "FX_CNY_PER_USD"
+            ],
+            "daily_change_mechanism": "每个A股交易日新增的人民币兑美元收盘汇率进入20日汇率均值比较项；海外收入占比在两次财报之间保持不变，因此信号仍会随每日汇率变动而改变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为A股交易日；汇率使用截至观察日最近20个交易日窗口；海外收入占比使用观察日已公告可得的最近一期财报/分部数据，不做时间插值或最新值回填；2020-01-01前不足窗口或披露不足时保留缺失。",
+            "comparison": "同一观察日横截面比较各股“海外收入占比×20日人民币升值幅度”的乘积；数值越高表示该股海外收入敞口对当期人民币升值更敏感、暂时性汇兑压制更强，若市场过度外推利润增速下降，则潜在修复空间更大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅以单一公司说明汇兑损失、财务费用上升及利润增速低于收入增速，本文将其推广为汇率敞口的一般机制，属于研究约定而非原文事实。",
+              "海外收入占比是外币敞口的可得代理，不能完全区分外币收入、外币成本、外币货币性项目及套期保值，可能高估或低估净敞口；更精确的外币货币性项目净额若可取得应作为替代口径。",
+              "假设市场存在对暂时性汇兑扰动的过度反应，因子方向依赖后续盈利修复或预期修正；若市场未过度反应，则高信号可能只反映当期盈利压力而非正预期收益。",
+              "财报和分部收入存在披露滞后，且不同公司披露频率和口径可能不同；缺失时不使用行业均值、案例值或最新修正值填充。",
+              "人民币兑美元即期汇率作为共同汇率冲击，个股差异完全来自各自海外收入占比；对无海外收入披露或收入合计非正的公司保留缺失，不把海外收入占比设为零。",
+              "未考虑外汇衍生品对冲、外币债务和以外币计价的成本，这些因素可能改变实际净敞口方向。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "b3cbcf5bbb8c99d643e6daa2b92d24749898f8d293834f2b5bd2a2e26d5d6dfd"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频人民币兑美元即期汇率（FX_CNY_PER_USD）字段：给定 wind_catalog 中未找到可按 A 股交易日读取、且可关联个股观察日的汇率日频收盘字段，无法构建 20 日汇率均值和当日升值幅度项。",
+              "缺少海外业务收入按公告日判断可得性的原始字段：AShareSalesSegment 提供 report_period、s_segment_itemcode/s_segment_item、s_segment_sales 等，但无公告日或实际可得日期，无法确定观察日已披露的最新版本；其他表未提供个股海外业务收入分部数据。",
+              "营业收入合计可在 AShareIncome 中通过 report_period、ann_dt/actual_ann_dt、statement_type、oper_rev 等字段表达，但因上述汇率日频驱动变量和海外业务收入可得时点缺失，整体无法按定义完整实现。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频人民币兑美元即期汇率（FX_CNY_PER_USD）字段：给定 wind_catalog 中未找到可按 A 股交易日读取、且可关联个股观察日的汇率日频收盘字段，无法构建 20 日汇率均值和当日升值幅度项。；缺少海外业务收入按公告日判断可得性的原始字段：AShareSalesSegment 提供 report_period、s_segment_itemcode/s_segment_item、s_segment_sales 等，但无公告日或实际可得日期，无法确定观察日已披露的最新版本；其他表未提供个股海外业务收入分部数据。；营业收入合计可在 AShareIncome 中通过 report_period、ann_dt/actual_ann_dt、statement_type、oper_rev 等字段表达，但因上述汇率日频驱动变量和海外业务收入可得时点缺失，整体无法按定义完整实现。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FXExposureTransitoryEarningsPressure",
+            "entity": "具备有效财务费用、营业收入、公告日期及公告后日度行情数据的股票",
+            "family": "Transitory earnings pressure and post-announcement overreaction",
+            "logic": "原文机制是人民币升值使外币敞口产生汇兑损失，推高财务费用并压低利润增速，而收入与经营性现金流未必同步恶化。若市场把这种非经营性财务费用扰动外推为盈利质量恶化，公告后股价会过度下跌，后续存在修复空间。个股差异来自每家公司财务费用率所代理的暂时性财务费用压力，以及公告后累计异常收益所代理的市场过度反应程度：同一日，财务费用率越高且公告后累计异常收益越负的公司，信号越高，预期修复空间越大。日度个股涨跌幅使累计异常收益每日更新，低频财务费用率只作为个股敞口状态。",
+            "formula": "(fin_exp / oper_rev) * (-CUM_ABNORMAL_RET(pct_chg, ann_dt))",
+            "operators": {
+              "CUM_ABNORMAL_RET": "对每只股票，在观察日 t，取该股用于 fin_exp/oper_rev 的财务报告公告日 ann_dt；确定 ann_dt 之后首个 A 股交易日为起点 s。对 s 至 t 的每个交易日 d，计算该股当日 pct_chg 减去当日全市场所有有效 pct_chg 的等权平均值（公共市场基准）；将 s 至 t 的差值逐日求和。若 t < s 或区间内无有效 pct_chg，则返回缺失。min_periods=1；不分组；不涉及 ddof、排名或并列处理；基准为当日全市场等权平均涨跌幅。"
+            },
+            "inputs": {
+              "fin_exp": "个股最近一期已披露的财务费用，单位为人民币元；低频；来自 AShareFinancialExpense 的 fin_exp 字段；按 ann_dt 判断可得性，观察日只使用公告日不晚于该日的最新版本；缺失或非数值则因子缺失。",
+              "oper_rev": "个股与 fin_exp 同一报告期、同一披露口径的营业收入，单位为人民币元；低频；来自 AShareIncome 的 oper_rev 字段；按 ann_dt/actual_ann_dt 判断可得性，观察日只使用公告日不晚于该日的最新版本；缺失或非正则因子缺失。",
+              "ann_dt": "个股上述财务报告的实际公告日期，日频时间戳；来自 AShareFinancialExpense 或 AShareIncome 的 ann_dt/actual_ann_dt；用于确定异常收益累计窗口起点；缺失则因子缺失。",
+              "pct_chg": "个股A股日行情涨跌幅，单位为百分比，日频；来自 AShareEODPrices 的 pct_chg；观察日使用当日收盘可得值；缺失则当日累计异常收益缺失。"
+            },
+            "daily_update_variables": [
+              "pct_chg"
+            ],
+            "daily_change_mechanism": "每个A股交易日新增的个股涨跌幅进入公告后累计异常收益，使信号随日度行情变化；财务费用率在两次财报之间保持不变，仅提供截面敞口。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为A股交易日；财务费用和营业收入使用观察日已公告可得的最近一期同一报告期数据；异常收益窗口从该报告公告日之后首个A股交易日开始至观察日，min_periods=1；2020-01-01前不足窗口或披露不足时保留缺失。",
+            "comparison": "同一观察日横截面比较各股信号值：财务费用率越高且公告后累计异常收益越负，信号越高，表示暂时性财务费用冲击被市场过度定价的程度越大，预期后续修复空间越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅以单一公司说明汇兑损失推高财务费用、利润增速低于收入增速；本文推广为一般机制，属于研究约定。",
+              "财务费用总额是汇兑损失的宽泛代理，包含利息费用等非汇兑成分；若可取得汇兑损益明细，应优先使用。",
+              "假设市场在公告后对暂时性财务费用冲击过度反应，累计异常收益越负后续修复越大；若市场未过度反应，信号可能无效。",
+              "财务数据按公告日对齐，不使用最新修正值回填；缺失不插值。",
+              "异常收益窗口从公告后首个交易日开始，至观察日；公告日当天不计入，避免前视；窗口长度随公告日变化。",
+              "营业收入非正或财务费用缺失时因子缺失。",
+              "市场基准采用当日全市场有效个股等权平均涨跌幅，作为公共基准；个股差异来自自身财务费用率和公告后异常收益。",
+              "未考虑对冲、外币债务等，财务费用率可能不能完全代表净FX敞口。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "Plan 1 failed because the Wind catalog lacks a daily RMB/USD FX field and lacks overseas revenue with announcement-date availability. This plan replaces the unavailable FX daily driver and overseas revenue exposure with (i) reported financial expense (fin_exp) as a broader proxy for transitory FX-induced financial expense pressure, and (ii) daily cumulative abnormal return since the report announcement as the daily market-overreaction observation. The core mechanism—transitory financial expense shock causes profit growth below revenue growth, and market overreaction creates repair potential—is retained. The daily signal changes with each new stock return; the low-frequency financial expense ratio provides cross-sectional exposure. This is a different physical implementation, not a mere window or name change.",
+            "definition_sha256": "900951abfead0f1479e8b9e84548b62d0ba4ddac538b216f67fb8d4071127537"
+          },
+          "adjustment": "Plan 1 failed because the Wind catalog lacks a daily RMB/USD FX field and lacks overseas revenue with announcement-date availability. This plan replaces the unavailable FX daily driver and overseas revenue exposure with (i) reported financial expense (fin_exp) as a broader proxy for transitory FX-induced financial expense pressure, and (ii) daily cumulative abnormal return since the report announcement as the daily market-overreaction observation. The core mechanism—transitory financial expense shock causes profit growth below revenue growth, and market overreaction creates repair potential—is retained. The daily signal changes with each new stock return; the low-frequency financial expense ratio provides cross-sectional exposure. This is a different physical implementation, not a mere window or name change.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareFinancialExpense",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "statement_typecode",
+                  "s_stmnote_finexp",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文机制是人民币升值使外币敞口产生汇兑损失，推高财务费用并压低利润增速，而收入与经营性现金流未必同步恶化。若市场把这种非经营性财务费用扰动外推为盈利质量恶化，公告后股价会过度下跌，后续存在修复空间。个股差异来自每家公司财务费用率所代理的暂时性财务费用压力，以及公告后累计异常收益所代理的市场过度反应程度：同一日，财务费用率越高且公告后累计异常收益越负的公司，信号越高，预期修复空间越大。日度个股涨跌幅使累计异常收益每日更新，低频财务费用率只作为个股敞口状态。",
+      "formula": "(fin_exp / oper_rev) * (-CUM_ABNORMAL_RET(pct_chg, ann_dt))",
+      "daily_update_variables": [
+        "pct_chg"
+      ],
+      "daily_change_mechanism": "每个A股交易日新增的个股涨跌幅进入公告后累计异常收益，使信号随日度行情变化；财务费用率在两次财报之间保持不变，仅提供截面敞口。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出完整传导：人民币升值→外币敞口产生汇兑损失→财务费用上升→利润增速低于收入增速（26Q2营收+30.43%而归母净利+15.64%），并因汇率下调盈利预测但维持买入，属“非经营性扰动造成利润与收入背离、市场若按利润增速定价则形成预期差”的投资逻辑。汇率是每日新增观测且与机制直接相关；个股外币敞口（海外收入占比、外币货币性项目净额）提供截面差异，可构造“汇率日变动×个股敞口”的同日可比信号。三项均成立。",
+          "generalization": {
+            "core_mechanism": "本币升值→外币净敞口产生汇兑损失→财务费用上升→利润增速低于收入增速；若市场以利润增速定价而忽略汇兑的非经营性扰动，则形成预期差与后续修复空间",
+            "generalized_logic": "把案例公司替换为任何具有显著外币敞口的上市公司，用日度汇率变动乘以个股外币净敞口构造汇兑冲击信号；预期高敞口公司在汇率大幅变动后利润增速被压制而收入与经营性现金流不受影响，市场过度反应时存在修复。该推广为研究约定，原文仅以单一公司为例",
+            "removed_constraints": [
+              "解除案例公司皓元医药限制，机制对任何有外币敞口的公司通用",
+              "解除医药/CDMO行业限制，汇兑传导与行业无关",
+              "解除A股限制，可迁移至其他本币升值的市场",
+              "解除26H1/26Q2特定窗口，改为滚动汇率变动窗口"
+            ],
+            "retained_constraints": [
+              "必须存在可计量的外币净敞口（海外收入占比或外币货币性项目净额），否则无法形成个股差异",
+              "必须能区分经营性汇兑与交易性汇兑，避免把真实经营恶化误判为汇兑扰动",
+              "汇率变动方向须与敞口方向匹配，否则符号相反",
+              "敞口数据为定期披露，存在滞后，需接受低频辅助"
+            ],
+            "proxies": [
+              "海外收入占比——代理外币收入敞口，季度披露，局限为不区分收入与成本币种",
+              "外币货币性项目净额/总资产——更贴近汇兑损益来源，需报表附注",
+              "历史汇兑损失/营业收入——代理敞口敏感度，季度披露",
+              "人民币名义/有效汇率指数日变动——日频驱动变量"
+            ],
+            "daily_driver": "人民币兑美元及一篮子货币的每日汇率变动，以及由个股外币敞口推算的当日汇兑损益冲击",
+            "cross_section": "各公司外币净敞口的规模与方向不同，同一汇率变动下汇兑冲击与利润增速压制程度不同，形成同日可比差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"invalid character '，' (U+FF0C) (<unknown>, line 299)\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "invalid syntax (<unknown>, line 48)"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码在合并财务费用与营业收入时，按 `statement_code` 进行匹配，但 `AShareFinancialExpense.statement_typecode` 与 `AShareIncome.statement_type` 可能并非同一编码体系，直接按字符串相等匹配会错误关联或大量丢失记录。应确认两表报表口径编码的对应关系，或改用定义中明确的“同一披露口径”字段进行匹配，避免因编码不一致导致因子缺失或错配。；代码在 `combos` 阶段按 `[\"instrument\", \"report_period\", \"ann_dt_eff\"]` 统计 `statement_code` 唯一数，若同一报告期同一公告日存在多个报表口径（如合并报表与母公司报表），会将该股票该报告期全部记录删除，导致大量股票因子缺失。定义仅要求“同一披露口径”，并未要求多口径时全部剔除；应明确选取口径（如合并报表）或保留可匹配口径，而非直接丢弃。；代码在 `ok` 条件中要求观察日 `pct_chg` 非缺失，但算子定义仅要求“t < s 或区间内无有效 pct_chg 时返回缺失”，即窗口内只要存在有效 pct_chg 即可计算。若观察日当日 pct_chg 缺失而窗口内其他日有效，当前实现会错误返回缺失，与算子口径不一致。应仅以窗口内有效 pct_chg 数量判断是否缺失，而非强制观察日当日非缺失。；代码在构造 `events` 时使用 `cum_max_rp` 保留报告期历史最大值，但当同一公告日同时披露不同报告期（如年报与一季报同日公告）时，会保留多个事件，随后 `merge_asof` 依赖排序取最后一条，行为不稳定且可能选错报告期。应显式按公告日取最新报告期，或明确同日多报告期的处理规则，避免依赖隐式排序。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "380af7bc9f799aa80aa7719311c34ac1f54c4416e442a8f3c6d9735e671a4831",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T091556_510536Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "380af7bc9f799aa80aa7719311c34ac1f54c4416e442a8f3c6d9735e671a4831",
+    "source_line_count": 276,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "13_95267_4058750866997528681.md",
+  "source_index": 53
+}

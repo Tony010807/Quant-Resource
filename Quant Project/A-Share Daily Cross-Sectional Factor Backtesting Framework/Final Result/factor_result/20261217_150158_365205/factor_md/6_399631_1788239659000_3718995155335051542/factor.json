@@ -1,0 +1,424 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 6,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797665717.8312914,
+    "tokens": "输入 67,049  输出 46,332  合计 113,381"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "上游大宗商品价格与下游行业利润率",
+      "mechanism": "贵金属、有色金属、原油等大宗商品价格上升，推高PMI原材料购进价格和出厂价格；但需求偏弱，上游价格上升挤压下游利润率。",
+      "causal_chain": "原文判断大宗商品价格上涨，原材料购进价格上升，出厂价格被动上升但需求偏弱限制传导，上游成本压力向中下游利润挤压。预期投资含义：上游原材料价格上行阶段，上游行业相对受益，下游制造业利润率承压；需同时观察需求端能否承接价格。",
+      "observable_variables": [
+        "贵金属价格",
+        "有色金属价格",
+        "原油价格",
+        "PMI:主要原材料购进价格",
+        "PMI:出厂价格",
+        "PMI:新订单"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出“大宗商品价格上涨→原材料购进价格和出厂价格上升→需求偏弱时成本向中下游传导受限→上游相对受益、下游利润率承压”的投资传导链。贵金属、有色金属、原油等有连续日频价格，可作为成本冲击的每日新增观测；个股和行业可按投入品/产出品净暴露、成本占比和定价能力形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "大宗商品价格上涨→原材料购进价格和出厂价格上升→需求偏弱时价格传导受限→上游相对受益、下游利润率承压。",
+        "generalized_logic": "在任意市场，可用每日商品价格变动与个股或行业成本暴露构造上游受益、下游承压的横截面因子；需求强弱决定价格传导和利润率挤压程度。",
+        "removed_constraints": [
+          "解除中国PMI和8月案例限制",
+          "解除仅限贵金属、有色金属、原油的限制，允许扩展至有连续期货价格的能源、金属、农产品等"
+        ],
+        "retained_constraints": [
+          "必须保留商品价格上行作为成本冲击源",
+          "必须保留价格传导与需求承接条件",
+          "必须保留上游与下游利润分配机制"
+        ],
+        "proxies": [
+          "每日商品期货价格",
+          "行业投入产出表或财报成本结构",
+          "商品价格beta",
+          "毛利率和定价能力指标"
+        ],
+        "daily_driver": "每日商品期货价格涨跌及波动，辅以PMI价格分项验证传导。",
+        "cross_section": "个股或行业对商品作为投入品或产出品的净暴露、成本占比、定价能力和需求弹性不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "7月台风、高温、暴雨等自然灾害和中东冲突造成供给冲击，8月冲击边际缓和，供应商配送时间加快，带动新订单、生产和新出口订单回升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有“供给冲击缓和→产需修复→制造业景气和顺周期需求预期改善”的宏观投资判断，但核心观测是月度制造业PMI及分项；台风、高温、中东冲突等属于不连续事件，难以构成稳定、直接且每日更新的PMI供需信号。该机制主要形成全国制造业共同景气值，无法在同一日形成个股可比差异；若使用区域或行业敞口需额外假设，原文未支持。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "建筑业低位运行，短期受暴雨台风等极端天气影响施工进度；恢复仍待财政资金和项目进一步落地，8月建筑业新订单已环比回升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有“财政资金和项目落地→建筑业活动和新订单修复→基建产业链需求预期改善”的传导，但建筑业商务活动和新订单为月度指标；财政资金投放、项目落地属于低频政策事件，天气仅解释短期施工扰动。该机制主要得到建筑业共同景气值，不能在同一日形成个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "消费品制造业和高耗能行业8月环比降幅收窄但仍处收缩区间，是PMI回升的主要推动；装备制造业持平于51.4%，高技术制造业降至52.9%，但绝对景气仍高于消费品和高耗能；电气机械、计算机通信电子等行业生产和新订单高于53.0%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持“高技术与装备制造景气相对占优、消费和高耗能低位修复”的行业配置判断，但观测变量是高技术、装备、消费品、高耗能等月度PMI及行业生产/新订单指数；缺少与这些大类行业景气直接对应的稳定日频新增观测。计算结果主要是行业共同值，不能在同一日形成个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "服务业商务活动指数持平于49.3%，新订单和业务活动预期下降，整体延续偏弱；但邮政、电信广播电视及卫星传输服务、互联网软件及信息技术服务等行业商务活动指数高于55.0%，批发、零售、资本市场服务低于临界点。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有“服务业总量偏弱、内部景气分化→邮政/电信/互联网软件信息服务相对占优、批发零售和资本市场服务承压”的配置判断，但服务业商务活动、新订单和分行业商务活动指数均为月度数据；缺少与这些服务行业直接对应的稳定日频新增观测。该机制主要形成行业共同景气值，不能在同一日形成个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "供给扰动缓解和财政资金加速投放可能边际支撑经济动能，但内需偏弱态势或抑制PMI改善幅度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文表达的是“供给扰动缓解和财政资金投放形成支撑，但内需偏弱抑制PMI改善幅度”的宏观约束与风险提示，可作为周期需求修复的谨慎条件，但缺少独立、明确的资产定价传导和可操作方向。观测变量为月度PMI、新订单、生产经营活动预期及低频财政/内需指标，没有稳定日频新增观测；且为总量约束，不能形成个股同日可比差异。"
+    }
+  ],
+  "errors": [
+    {
+      "name": "CommodityBetaMomentum",
+      "stage": "quantify",
+      "error": "ValueError: 重复历史公式、输入口径和算子，请明确不同的数据实现路径",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出“大宗商品价格上涨→原材料购进价格和出厂价格上升→需求偏弱时成本向中下游传导受限→上游相对受益、下游利润率承压”的投资传导链。贵金属、有色金属、原油等有连续日频价格，可作为成本冲击的每日新增观测；个股和行业可按投入品/产出品净暴露、成本占比和定价能力形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "大宗商品价格上涨→原材料购进价格和出厂价格上升→需求偏弱时价格传导受限→上游相对受益、下游利润率承压。",
+            "generalized_logic": "在任意市场，可用每日商品价格变动与个股或行业成本暴露构造上游受益、下游承压的横截面因子；需求强弱决定价格传导和利润率挤压程度。",
+            "removed_constraints": [
+              "解除中国PMI和8月案例限制",
+              "解除仅限贵金属、有色金属、原油的限制，允许扩展至有连续期货价格的能源、金属、农产品等"
+            ],
+            "retained_constraints": [
+              "必须保留商品价格上行作为成本冲击源",
+              "必须保留价格传导与需求承接条件",
+              "必须保留上游与下游利润分配机制"
+            ],
+            "proxies": [
+              "每日商品期货价格",
+              "行业投入产出表或财报成本结构",
+              "商品价格beta",
+              "毛利率和定价能力指标"
+            ],
+            "daily_driver": "每日商品期货价格涨跌及波动，辅以PMI价格分项验证传导。",
+            "cross_section": "个股或行业对商品作为投入品或产出品的净暴露、成本占比、定价能力和需求弹性不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "CommodityBetaMomentum",
+            "entity": "具备至少60个交易日股票和商品期货收益率、且商品期货收益率方差非零的A股股票",
+            "family": "CommodityExposure",
+            "logic": "原文判断大宗商品价格上升会推高原材料购进价格和出厂价格，但在需求偏弱时价格传导受限，上游相对受益、下游利润率承压。个股对商品价格的净暴露不同，因此同一商品价格冲击下会产生横截面收益差异。用个股日收益率对商品期货日收益率的滚动回归斜率度量该净暴露：斜率越高，说明商品价格上涨时个股相对受益越多；斜率越低或为负，说明商品价格上涨时个股相对承压。再乘以商品期货近期累计收益，形成对商品价格上行敏感度的横截面信号。",
+            "formula": "BETA(STOCK_RETURN, COMMODITY_RETURN, 120) * SUM(COMMODITY_RETURN, 20)",
+            "operators": {
+              "BETA": "滚动OLS斜率：以STOCK_RETURN为因变量、COMMODITY_RETURN为自变量，窗口120个交易日，min_periods=60，使用截至t-1日的数据（lag=1）；若商品收益率方差为零或有效观测不足60个，则返回缺失值。",
+              "SUM": "滚动求和：对COMMODITY_RETURN在截至t日的20个交易日窗口内求和，min_periods=20；有效观测不足20个则返回缺失值。"
+            },
+            "inputs": {
+              "STOCK_RETURN": "每只A股股票的日收益率，单位：小数；由日收盘价及复权因子计算，按交易日和证券代码对齐，停牌或缺失日不插值。",
+              "COMMODITY_RETURN": "代表性商品期货指数或一篮子能源、金属、农产品期货的日收益率，单位：小数；作为外部日频市场数据，按A股交易日对齐，缺失日不插值。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN",
+              "COMMODITY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股收益率和商品期货收益率会更新120日滚动beta与20日商品期货累计收益，二者乘积随之变化，形成逐日可排序的横截面信号。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；beta窗口为120个交易日并滞后1日，商品动量窗口为20个交易日，均以A股交易日计。",
+            "comparison": "在具备有效数据的股票之间进行横截面排序；因子值越高表示个股对商品价格上涨的净暴露越高且商品近期动量为正，预期相对受益；因子值越低或为负表示商品价格上涨时相对承压。",
+            "expected_direction": 1,
+            "assumptions": [
+              "商品期货日收益率作为外部日频输入可得；若不可得，则该因子缺失，不用其他变量替代。",
+              "滚动beta是商品价格净暴露的简化代理，同时包含现金流和贴现率渠道，不单独区分投入品成本占比与产出品收入占比。",
+              "需求偏弱对价格传导的限制不单独建模，由滚动beta在样本窗口内已实现的价格敏感度吸收。",
+              "股票收益率需做复权处理；停牌或缺失日不插值，窗口内有效观测不足60个的股票不参与当日横截面排序。",
+              "beta使用t-1及以前的数据，商品动量使用截至t日的数据，避免使用未来信息。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价及复权因子，用于计算日收益率；按证券代码和交易日对齐，停牌或缺失日不插值。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "0c509cc2098b097c4ce9920dacc589f00a39e4ff20b3f25fc93cc4389f313247"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少 COMMODITY_RETURN 所需的代表性商品期货指数或一篮子能源、金属、农产品期货日收益率字段；AShareEODPrices 仅提供 A 股个股日行情，无法构造该外部日频商品收益率输入，且定义要求不得用其他变量替代。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 COMMODITY_RETURN 所需的代表性商品期货指数或一篮子能源、金属、农产品期货日收益率字段；AShareEODPrices 仅提供 A 股个股日行情，无法构造该外部日频商品收益率输入，且定义要求不得用其他变量替代。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "STOCK_RETURN：个股日收盘价及复权因子，用于计算日收益率；按证券代码和交易日对齐，停牌或缺失日不插值。",
+                "COMMODITY_RETURN：该表仅覆盖A股个股行情，不能提供代表性商品期货指数或一篮子能源、金属、农产品期货日收益率；商品期货日收益率需外部数据源核实，且不得用其他变量替代。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 COMMODITY_RETURN 所需的代表性商品期货指数或一篮子能源、金属、农产品期货日收益率字段；AShareEODPrices 仅提供 A 股个股日行情，无法构造该外部日频商品收益率输入，且定义要求不得用其他变量替代，因此该因子缺少必要业务字段。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 COMMODITY_RETURN 所需的代表性商品期货指数或一篮子能源、金属、农产品期货日收益率字段；AShareEODPrices 仅提供 A 股个股日行情，无法构造该外部日频商品收益率输入，且定义要求不得用其他变量替代，因此该因子缺少必要业务字段。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "CommodityBetaMomentum",
+            "entity": "具备至少60个交易日自身和商品上游篮子日收益率、且商品上游篮子收益率方差非零的A股股票",
+            "family": "CommodityExposure",
+            "logic": "原文判断贵金属、有色金属、原油等大宗商品价格上升会推高PMI原材料购进价格和出厂价格，但在需求偏弱时价格传导受限，上游相对受益、下游利润率承压。Wind索引缺少商品期货日收益率字段，因此改用A股上游资源品生产行业的等权日收益率作为商品周期的日频可交易基准；该基准只用于提供共同商品冲击，不限制目标股票池。个股对商品周期的净暴露不同：用个股日收益率对商品上游篮子日收益率的滚动回归斜率度量该净暴露，再乘以篮子近期累计收益以对齐商品上行阶段的方向。斜率越高，说明商品周期上行时个股相对受益越多；斜率越低或为负，说明商品周期上行时个股相对承压。个股差异来自每只股票自身收益率与共同商品基准的滚动敏感度，而不是共同基准本身。",
+            "formula": "BETA(STOCK_RETURN, COMMODITY_BASKET_RETURN, 120) * SUM(COMMODITY_BASKET_RETURN, 20)",
+            "operators": {
+              "BETA": "滚动OLS斜率：以STOCK_RETURN为因变量、COMMODITY_BASKET_RETURN为自变量，窗口120个交易日，min_periods=60，使用截至t-1日的数据（lag=1）；若商品上游篮子收益率方差为零或有效配对观测不足60个，则返回缺失值。逐股独立估计，不进行行业分组。",
+              "SUM": "滚动求和：对COMMODITY_BASKET_RETURN在截至t日的20个交易日窗口内求和，min_periods=20；有效观测不足20个则返回缺失值。所有具备数据的股票共用同一日篮子收益，但BETA逐股不同，因此因子值逐股不同。"
+            },
+            "inputs": {
+              "STOCK_RETURN": "每只A股股票的日收益率，单位：小数；由日收盘价及复权因子计算，按交易日和证券代码对齐，停牌或缺失日不插值。",
+              "COMMODITY_BASKET_RETURN": "商品上游等权篮子日收益率，单位：小数；按观察日可得的Wind行业分类，将属于上游资源品生产行业的全部A股股票等权平均其日收益率构造。成分股日收益率由日收盘价及复权因子计算，停牌或缺失日剔除且不插值；该篮子收益作为共同商品周期基准，不限制目标股票池。若当日有效上游成分股不足20只，则该日篮子收益缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN",
+              "COMMODITY_BASKET_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股收益率和商品上游篮子收益率会更新120日滚动beta与20日篮子累计收益，二者乘积随之变化，形成逐日可排序的横截面信号；行业归属更新会偶尔改变篮子成分，但日频变化主要由收益率观测驱动。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；beta窗口为120个交易日并滞后1日，商品上游篮子动量窗口为20个交易日，均以A股交易日计；行业归属按观察日实际可得版本对齐。",
+            "comparison": "在具备有效数据的股票之间进行横截面排序；因子值越高表示个股对商品上游篮子收益的正向敏感度越高且商品上游篮子近期累计收益越高，预期相对受益；因子值越低或为负表示商品周期上行时相对承压。行业分类仅用于构造共同基准，不用于限制目标股票池或做行业中性化。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind索引未提供商品期货日收益率字段；用A股上游资源品生产行业等权日收益率作为共同商品周期冲击的日频可交易代理，该代理可能混入权益市场风险偏好和公司特有冲击，但不使用外部不可得数据。",
+              "上游资源品行业由观察日可得的Wind行业分类识别，仅用于构造共同基准；若行业分类字段不可得或当日有效上游成分股不足20只，则商品上游篮子收益缺失，不插值。",
+              "滚动beta是商品周期净暴露的简化代理，同时包含现金流和贴现率渠道，不单独区分投入品成本占比与产出品收入占比。",
+              "原文PMI价格分项和需求强弱不单独建模；需求偏弱对价格传导的限制由滚动beta在样本窗口内已实现的价格敏感度吸收。",
+              "股票收益率需做复权处理；停牌或缺失日不插值，窗口内有效配对观测不足60个的股票不参与当日横截面排序。",
+              "beta使用t-1及以前的数据，商品上游篮子动量使用截至t日的数据，避免使用未来信息。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价及复权因子，用于计算目标股票及商品上游篮子成分股的日收益率；按证券代码和交易日对齐，停牌或缺失日不插值。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "requirements": [
+                  "行业名称、行业代码、证券代码及归属区间，用于按观察日识别商品上游资源品生产行业并构造等权日收益基准；该行业识别仅用于共同商品周期基准，不作为目标股票池筛选条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "adjustment": "上一轮因Wind A股索引缺少商品期货日收益率而映射失败。本次保留CommodityBetaMomentum名称、candidate_0003和商品周期净暴露机制，将不可得的COMMODITY_RETURN替换为可由AShareEODPrices与AShareIndustriesClassView构造的商品上游行业等权日收益率篮子。行业分类只用于生成共同商品周期基准，不作为目标股票池筛选条件；目标股票仍为所有具备自身收益率和篮子收益率数据的A股股票。",
+            "definition_sha256": "343b296c3cc2a8cdfada775170fbfddd0668d8b44f2c08bc555281e59e37d130"
+          },
+          "adjustment": "上一轮因Wind A股索引缺少商品期货日收益率而映射失败。本次保留CommodityBetaMomentum名称、candidate_0003和商品周期净暴露机制，将不可得的COMMODITY_RETURN替换为可由AShareEODPrices与AShareIndustriesClassView构造的商品上游行业等权日收益率篮子。行业分类只用于生成共同商品周期基准，不作为目标股票池筛选条件；目标股票仍为所有具备自身收益率和篮子收益率数据的A股股票。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_adjfactor",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "CommodityBetaMomentum",
+                "candidate_ids": [
+                  "candidate_0003"
+                ],
+                "candidate_tables": [
+                  {
+                    "table": "AShareEODPrices",
+                    "requirements": [
+                      "个股日收盘价及复权因子，用于计算目标股票及商品上游篮子成分股的日收益率；按证券代码和交易日对齐，停牌或缺失日不插值。"
+                    ]
+                  },
+                  {
+                    "table": "AShareIndustriesClass",
+                    "requirements": [
+                      "Wind行业名称、行业代码、证券代码及归属区间，用于按观察日识别上游资源品生产行业并构造等权日收益基准；该识别仅用于共同商品周期基准，不作为目标股票池筛选条件。"
+                    ]
+                  }
+                ],
+                "entity": "具备至少60个交易日自身和商品上游篮子日收益率、且商品上游篮子收益率方差非零的A股股票",
+                "family": "CommodityExposure",
+                "logic": "原文判断贵金属、有色金属、原油等大宗商品价格上升会推高PMI原材料购进价格和出厂价格，但在需求偏弱时价格传导受限，上游相对受益、下游利润率承压。Wind索引缺少商品期货日收益率字段，因此改用A股上游资源品生产行业的等权日收益率作为商品周期的日频可交易基准；该基准只用于提供共同商品冲击，不限制目标股票池。个股对商品周期的净暴露不同：用个股日收益率对商品上游篮子日收益率的滚动回归斜率度量该净暴露，再乘以篮子近期累计收益以对齐商品上行阶段的方向。斜率越高，说明商品周期上行时个股相对受益越多；斜率越低或为负，说明商品周期上行时个股相对承压。个股差异来自每只股票自身收益率与共同商品基准的滚动敏感度，而不是共同基准本身。",
+                "formula": "BETA(STOCK_RETURN, COMMODITY_BASKET_RETURN, 120) * SUM(COMMODITY_BASKET_RETURN, 20)",
+                "operators": {
+                  "BETA": "滚动OLS斜率：以STOCK_RETURN为因变量、COMMODITY_BASKET_RETURN为自变量，窗口120个交易日，min_periods=60，使用截至t-1日的数据（lag=1）；若商品上游篮子收益率方差为零或有效配对观测不足60个，则返回缺失值。逐股独立估计，不进行行业分组。",
+                  "SUM": "滚动求和：对COMMODITY_BASKET_RETURN在截至t日的20个交易日窗口内求和，min_periods=20；有效观测不足20个则返回缺失值。所有具备数据的股票共用同一日篮子收益，但BETA逐股不同，因此因子值逐股不同。"
+                },
+                "inputs": {
+                  "STOCK_RETURN": "每只A股股票的日收益率，单位：小数；由日收盘价及复权因子计算，按交易日和证券代码对齐，停牌或缺失日不插值。",
+                  "COMMODITY_BASKET_RETURN": "商品上游等权篮子日收益率，单位：小数；按观察日可得的Wind行业分类，将属于上游资源品生产行业的全部A股股票等权平均其日收益率构造。成分股日收益率由日收盘价及复权因子计算，停牌或缺失日剔除且不插值；该篮子收益作为共同商品周期基准，不限制目标股票池。若当日有效上游成分股不足20只，则该日篮子收益缺失。"
+                },
+                "daily_update_variables": [
+                  "STOCK_RETURN",
+                  "COMMODITY_BASKET_RETURN"
+                ],
+                "daily_change_mechanism": "每个交易日新增的个股收益率和商品上游篮子收益率会更新120日滚动beta与20日篮子累计收益，二者乘积随之变化，形成逐日可排序的横截面信号；行业归属更新会偶尔改变篮子成分，但日频变化主要由收益率观测驱动。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；beta窗口为120个交易日并滞后1日，商品上游篮子动量窗口为20个交易日，均以A股交易日计；行业归属按观察日实际可得版本对齐。",
+                "comparison": "在具备有效数据的股票之间进行横截面排序；因子值越高表示个股对商品上游篮子收益的正向敏感度越高且商品上游篮子近期累计收益越高，预期相对受益；因子值越低或为负表示商品周期上行时相对承压。行业分类仅用于构造共同基准，不用于限制目标股票池或做行业中性化。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "Wind索引未提供商品期货日收益率字段；用A股上游资源品生产行业等权日收益率作为共同商品周期冲击的日频可交易代理，该代理可能混入权益市场风险偏好和公司特有冲击，但不使用外部不可得数据。",
+                  "上游资源品生产行业由观察日可得的Wind行业分类识别，覆盖能源、金属矿产、农业原料等以大宗商品生产为主业的行业；具体行业映射由Wind_Mapping确认。该识别仅用于构造共同基准；若行业分类字段不可得或当日有效上游成分股不足20只，则商品上游篮子收益缺失，不插值。",
+                  "滚动beta是商品周期净暴露的简化代理，同时包含现金流和贴现率渠道，不单独区分投入品成本占比与产出品收入占比。",
+                  "原文PMI价格分项和需求强弱不单独建模；需求偏弱对价格传导的限制由滚动beta在样本窗口内已实现的价格敏感度吸收。",
+                  "股票收益率需做复权处理；停牌或缺失日不插值，窗口内有效配对观测不足60个的股票不参与当日横截面排序。",
+                  "beta使用t-1及以前的数据，商品上游篮子动量使用截至t日的数据，避免使用未来信息。"
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s18"
+                  },
+                  {
+                    "source_id": "report_s14"
+                  }
+                ],
+                "adjustment": "上一轮使用 AShareIndustriesClassView 导致 Oracle 预检 ORA-00942；本轮保留 CommodityBetaMomentum 名称、candidate_0003 和商品周期净暴露机制，将行业归属的物理实现改为基础表 AShareIndustriesClass，仅用于构造共同商品上游等权日收益基准；目标股票仍为所有具备自身收益率和篮子收益率数据的A股股票，行业分类不限制股票池。"
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重复历史公式、输入口径和算子，请明确不同的数据实现路径"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "4bddc73e6f9e84a2a04724d09c37304eed5e16c7ef52dc3030a036ba1e06f000",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T073844_440031Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4bddc73e6f9e84a2a04724d09c37304eed5e16c7ef52dc3030a036ba1e06f000",
+    "source_line_count": 307,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 3,
+    "Python_Generation": 0,
+    "Semantic_Review": 0,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399631_1788239659000_3718995155335051542.md",
+  "source_index": 338
+}

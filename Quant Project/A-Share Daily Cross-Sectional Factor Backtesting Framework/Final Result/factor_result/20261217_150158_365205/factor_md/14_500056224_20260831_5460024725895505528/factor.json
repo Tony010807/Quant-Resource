@@ -1,0 +1,2059 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 7,
+    "sql": 7,
+    "first": 0,
+    "retried": 3,
+    "daily_rejected": 1,
+    "started": 1797502484.0116308,
+    "tokens": "输入 553,471  输出 1,216,877  合计 1,770,348"
+  },
+  "candidate_count": 7,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国银河经纪业务与财富管理",
+      "mechanism": "市场活跃度回升叠加客户基础扩容，推动经纪业务手续费净收入增长；客户基础与财富管理服务体系持续完善，有望推动经纪业务向综合财富管理加快转型。",
+      "causal_chain": "市场交易活跃度提升、客户总数突破2050万户 → 证券交易量和佣金收入增加 → 经纪业务手续费净收入同比增长53.34% → 公司盈利改善并支撑财富管理转型预期。",
+      "observable_variables": [
+        "市场交易活跃度",
+        "客户总数",
+        "经纪业务手续费净收入",
+        "经纪业务收入同比",
+        "证券交易量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s117"
+        },
+        {
+          "source_id": "report_s118"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出完整链路：市场成交活跃度回升与客户基础扩容使经纪业务手续费净收入同比增长53.34%，进而改善盈利并支持财富管理转型。这是一条可检验的投资传导链，而非单纯罗列指标。每日新增信息可以由两市成交额、换手率以及个股成交额增速提供。不同券商的经纪业务收入占营业收入比重不同，因此对同一成交额冲击的盈利敏感度也不同，可以形成同日可比差异。客户总数等半年度数据只作为辅助，不承担日频信号职责。",
+      "generalization": {
+        "core_mechanism": "市场成交活跃度上升带来证券交易量与佣金收入增加，经纪业务手续费净收入增长，盈利改善并支撑财富管理转型预期",
+        "generalized_logic": "推广到所有经纪佣金收入占比较高、且经纪业务收入口径可得的上市金融机构：以个股经纪业务收入占营业收入比重作为对市场成交额冲击的敞口，占比越高，成交额回升对该股盈利预期和估值的边际改善越大。原文中的公司只是机制的观测样本，不构成适用范围的限制。",
+        "removed_constraints": [
+          "解除对中国银河单一主体的限制：机制由市场成交量和佣金率驱动，任何具备经纪业务的机构都适用",
+          "解除2026H1的时间窗口与客户总数2050万户、53.34%等案例数值：这些是当期观测，不是机制的必要条件",
+          "解除对A股市场和单一股票池的限制：只要存在可比的成交活跃度观测即可迁移"
+        ],
+        "retained_constraints": [
+          "必须保留市场成交活跃度（成交量/换手率）这一驱动变量，机制的核心是量升带动佣金收入",
+          "必须保留经纪业务收入占营业收入比重这一业务口径，否则无法形成个股差异",
+          "标的必须具备可得的经纪业务收入披露"
+        ],
+        "proxies": [
+          "每日两市成交额与换手率的环比或同比变化：直接刻画市场交易活跃度，属于真实日频数据",
+          "个股经纪业务收入/营业收入（半年报、年报）：作为敞口权重，捕捉佣金弹性；局限是低频更新，若业务结构在报告期后剧变，则会失效",
+          "个股相对成交额增速：捕捉个股层面客户资金流入；局限是无法区分经纪与自营成交"
+        ],
+        "daily_driver": "每日沪深两市成交额、换手率及个股成交额的新增变化",
+        "cross_section": "各机构经纪业务收入占营业收入比重与佣金率的差异，决定同一成交额冲击下盈利敏感度的差异"
+      }
+    },
+    {
+      "entity": "中国银河财富管理代销业务",
+      "mechanism": "客户基础扩容和金融产品保有规模增长，推动代销金融产品业务收入高增；投顾人数、资产配置品牌和养老产品布局完善增强财富管理服务能力。",
+      "causal_chain": "客户数增加、金融产品保有规模较上年末增长13.9% → 代销金融产品收入同比增长95.5% → 财富管理收入占比提升 → 盈利增长和估值支撑。",
+      "observable_variables": [
+        "客户总数",
+        "金融产品保有规模",
+        "代销金融产品业务收入",
+        "代销金融产品收入同比",
+        "投资顾问人数",
+        "个人养老金累计开户数",
+        "养老基金销量同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s126"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确说明：客户基础扩容与金融产品保有规模较上年末增长13.9%，推动代销金融产品收入同比增长95.5%，属于可检验的投资链条（客户资产转化为代销收入，进而提升财富管理收入占比与盈利）。日频层面，可以用偏股基金指数的每日收益来刻画保有规模市值变动与申购意愿，并用新发基金规模作为辅助。各机构代销收入占营业收入比重不同，因此对同一财富管理景气的暴露度不同，可以形成截面差异。",
+      "generalization": {
+        "core_mechanism": "客户基础与金融产品保有规模扩大，带动代销金融产品收入高增，财富管理收入占比提升，盈利和估值得到支撑",
+        "generalized_logic": "推广到所有具备代销或财富管理业务收入口径的金融机构（券商、银行理财与代销、第三方代销平台）：以代销金融产品收入占营业收入比重作为对基金净值与新发规模的敞口。原文中的保有规模2870亿元、投顾4400人、养老金开户数属于案例观测，不作为必要条件。",
+        "removed_constraints": [
+          "解除对中国银河及具体保有规模数值的限定：机制依赖客户资产规模与产品代销费率，不依赖某一家公司的绝对规模",
+          "解除对投资顾问人数、养老产品销量等案例指标的强制要求：它们是服务能力的佐证，不是传导机制的必要环节",
+          "解除2026H1时间窗口限制"
+        ],
+        "retained_constraints": [
+          "必须保留代销或财富管理业务收入这一业务口径，否则无法量化传导终点",
+          "必须保留基金净值变动与新发规模作为保有规模和代销收入的驱动",
+          "标的必须披露可用的代销金融产品收入或财富管理手续费收入"
+        ],
+        "proxies": [
+          "偏股混合型基金指数的每日收益：代理保有规模的市值变动与客户申购意愿；局限是净值上涨也可能诱发赎回，方向不一定为正",
+          "新发基金份额（周度或月度）：代理代销增量收入来源，属于低频辅助数据，非日频",
+          "个股代销金融产品收入/营业收入（半年报）：敞口权重；局限是占比较低时，信号容易被其他业务噪声淹没"
+        ],
+        "daily_driver": "基金指数每日收益以及市场新发基金规模增量带来的客户资产与代销需求变化",
+        "cross_section": "各机构代销金融产品收入占营业收入比重、客户资产结构的差异，使同一财富管理景气冲击对盈利的贡献不同"
+      }
+    },
+    {
+      "entity": "中国银河投资交易与自营业务",
+      "mechanism": "公司持续优化权益、固定收益及衍生品投资布局，泛自营完善多资产、多策略、均衡配置投资框架，有助于增强投资业务稳定性；自营投资收益增长支撑盈利。",
+      "causal_chain": "多资产、多策略、均衡配置降低单一资产波动 → 自营投资收益稳定性提升 → 盈利波动下降、估值溢价 → 投资价值提升。",
+      "observable_variables": [
+        "自营投资收益",
+        "投资净收益（含公允价值变动）",
+        "公允价值变动收益",
+        "自营权益类/净资本",
+        "其他债权投资利息收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s103"
+        },
+        {
+          "source_id": "report_s162"
+        },
+        {
+          "source_id": "report_s164"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文提出多资产、多策略、均衡配置可以增强投资业务稳定性，并给出自营投资收益75.77亿元、同比+6%以及自营权益类/净资本降至27.98%的可观测口径，构成“风险敞口下降，盈利波动降低，估值获得溢价”的投资链条。日频上可以用自营权益敞口乘以市场指数收益，来代理自营收益的日内驱动。不同机构权益自营敞口不同，截面可以比较。",
+      "generalization": {
+        "core_mechanism": "多资产、多策略、均衡配置降低单一资产波动，提高自营投资收益的稳定性，进而降低盈利波动并获得估值溢价",
+        "generalized_logic": "推广到所有披露投资资产结构与自营敞口的金融机构：以权益自营敞口（自营权益类/净资本，或交易性金融资产中权益占比）乘以每日市场冲击，来代理自营收益弹性；敞口越低且资产越分散，预期盈利波动越小。原文的75.77亿元与27.98%是案例取值。",
+        "removed_constraints": [
+          "解除对中国银河单一公司的限定：敞口与分散度是行业通用可比的资产负债表属性",
+          "解除具体自营收益金额和同比增速数值：它们是当期结果，不是机制条件",
+          "解除对半年度披露节奏的限制：日频冲击由市场变量提供"
+        ],
+        "retained_constraints": [
+          "必须保留自营权益敞口与投资资产结构这两个必要条件，否则无法刻画波动来源",
+          "必须保留“稳定性改善”这一投资含义，不能仅以自营收益水平高低替代",
+          "标的必须具备可得的自营或投资资产规模与结构披露"
+        ],
+        "proxies": [
+          "权益自营敞口乘以每日市场指数收益：代理自营收益的日频弹性；局限是敞口仅按季度或半年度更新，衍生品与非权益仓位会使代理失真",
+          "交易性金融资产/净资产：代理杠杆化投资规模与收益贡献度",
+          "近若干期自营投资收益率的标准差或最大回撤（低频辅助）：直接度量稳定性；局限是样本期短"
+        ],
+        "daily_driver": "市场指数与利率的每日变动同个股自营敞口交互，以及财报期披露的投资结构更新",
+        "cross_section": "各机构权益自营敞口、投资资产占净资产比例与资产分散度的差异，决定同一市场波动下收益波动的差异"
+      }
+    },
+    {
+      "entity": "中国银河资本中介与融资融券业务",
+      "mechanism": "市场交易活跃度提升及客户融资需求增长，推动融资融券余额扩张，进而带来两融利息收入增长，资本中介业务有望继续贡献稳定收入。",
+      "causal_chain": "沪深两市两融余额和公司融资融券余额增长 → 两融利息收入增加 → 利息净收入稳定增长 → 盈利稳定性提升。",
+      "observable_variables": [
+        "沪深两市两融余额",
+        "公司融资融券余额",
+        "两融利息收入",
+        "买入返售利息收入",
+        "利息净收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s178"
+        },
+        {
+          "source_id": "report_s179"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出：交易活跃度提升与客户融资需求增长推动公司融资融券余额较上年末增长21.0%、两融利息收入33.05亿元同比增长20.3%，资本中介业务贡献稳定收入，传导链清晰。沪深两市两融余额是真实日频公开数据，可作为每日新增信息。各机构融出资金占总资产比重、两融利息收入占比不同，截面可比。",
+      "generalization": {
+        "core_mechanism": "市场交易活跃度提升和融资需求增长带来两融余额扩张，进而带动两融利息收入增长，使利息净收入稳定增长、盈利稳定性提升",
+        "generalized_logic": "推广到所有具备融资融券或类似保证金融资业务的金融机构：以融出资金/总资产（或两融利息收入占利息收入比重）作为对市场两融余额变化的敞口，敞口越高，两融扩张对利息收入的边际贡献越大。原文的1647.57亿元与21.0%属于案例取值。",
+        "removed_constraints": [
+          "解除对中国银河单一主体与具体余额数值的限定：机制由市场两融规模和机构份额驱动",
+          "解除2026H1时间窗口限制",
+          "解除对买入返售等具体科目组合的强制要求：它是同期观测，不是机制核心"
+        ],
+        "retained_constraints": [
+          "必须保留两融余额（市场规模）这一驱动变量与两融利息收入这一终点口径",
+          "必须保留个股融资融券业务规模或占比作为敞口，否则无法形成截面差异",
+          "标的必须具备可得的融出资金或两融业务披露"
+        ],
+        "proxies": [
+          "每日沪深两市融资融券余额与融资买入额：真实日频市场冲击变量",
+          "个股融出资金/总资产或两融利息收入/利息收入（季报、半年报）：敞口权重；局限是拆分数据低频",
+          "市场两融余额增速与个股业务份额的乘积：代理利息收入增量；局限是利率下行会压缩利差，使余额增长不能完全转化为收入"
+        ],
+        "daily_driver": "每日两市融资融券余额、融资买入额及个股两融份额的变化",
+        "cross_section": "各机构融出资金占总资产比重、两融利息收入占比与客户结构的差异"
+      }
+    },
+    {
+      "entity": "中国银河投资银行业务",
+      "mechanism": "债券承销规模稳健增长且增速高于行业平均，叠加IPO、再融资和重大资产重组项目，推动投行业务净收入增长。",
+      "causal_chain": "债券承销规模同比增长14.9%、行业排名第6，IPO/再融资/重组项目增加 → 承销保荐费收入上升 → 投行业务净收入增长 → 收入结构多元化。",
+      "observable_variables": [
+        "债券承销规模",
+        "债券承销规模同比",
+        "投行业务净收入",
+        "IPO项目数",
+        "再融资项目数",
+        "重大资产重组交易金额",
+        "地方政府债承销规模",
+        "金融债承销规模"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s150"
+        },
+        {
+          "source_id": "report_s151"
+        },
+        {
+          "source_id": "report_s152"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文记载投行业务净收入3.38亿元同比增长6.9%，债券承销规模3751.29亿元同比增长14.9%且行业排名第6，并列出IPO、再融资、重组项目，构成“承销规模与项目数增长→承销保荐费收入上升→投行净收入增长→收入结构多元化”的传导。承销项目的受理、发行和上市是每日新增事件流，承销规模可以由发行数据累积得到，因此事件本身必须保留。各机构投行收入占比与项目储备不同，可以形成截面差异。",
+      "generalization": {
+        "core_mechanism": "承销规模与项目数量增长带动承销保荐费收入上升，投行业务净收入增长，收入结构多元化",
+        "generalized_logic": "推广到所有具备承销保荐业务的金融机构：以投行净收入占营业收入比重和项目储备作为敞口，用每日新增的股权与债券承销发行事件及规模增量作为冲击，衡量单位承销规模对个股盈利预期的贡献。原文的行业排名与3751.29亿元是案例取值。",
+        "removed_constraints": [
+          "解除对中国银河及行业排名第6、具体承销金额的限定：机制由承销规模和费率驱动",
+          "解除对地方政府债、金融债等具体券种结构的强制要求：它们是案例构成，不是机制必要条件",
+          "解除2026H1时间窗口限制"
+        ],
+        "retained_constraints": [
+          "必须保留承销项目与承销规模这一事件性驱动，事件本身不可删除或替换为无关行情",
+          "必须保留投行业务净收入这一终点口径",
+          "标的必须具备可得的投行收入或承销业务披露"
+        ],
+        "proxies": [
+          "每日新增IPO、再融资受理与发行、上市事件，以及债券承销发行公告累积的规模：真实事件流，日频可得",
+          "月度股权融资与债券承销规模：由发行数据累积，与日频事件相容",
+          "个股投行净收入/营业收入（半年报）：敞口权重；局限是投行收入占比通常较低，对整体盈利的解释力有限，且收入确认滞后于项目发行"
+        ],
+        "daily_driver": "每日新增的IPO、再融资、重大资产重组与债券承销发行事件及其承销金额增量",
+        "cross_section": "各机构投行收入占比、承销项目储备与券种结构的差异，决定同一承销事件冲击下的收入弹性"
+      }
+    },
+    {
+      "entity": "中国银河资产负债表与杠杆",
+      "mechanism": "总资产扩张和杠杆率提升增强业绩弹性，年化ROE升至约12%；调整后杠杆和整体杠杆率均较上年末提升。",
+      "causal_chain": "总资产较上年末增长23.92%、杠杆率上升 → 生息资产和投资规模扩张 → 净利润和ROE提升 → 业绩弹性增强。",
+      "observable_variables": [
+        "总资产",
+        "总资产同比",
+        "调整后杠杆",
+        "整体杠杆率",
+        "加权平均ROE",
+        "年化ROE",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s81"
+        },
+        {
+          "source_id": "report_s196"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文提出总资产较上年末增长23.92%、调整后杠杆从4.28倍升至4.66倍，推动年化ROE升至约12%，属于“扩表加杠杆→生息资产与投资规模扩张→净利润与ROE提升→业绩弹性增强”的传导。杠杆存量本身低频，但可作为对每日市场与利率冲击的敞口，与冲击变量交互后每日产生新的截面差异，因此不构成单纯沿用旧值。",
+      "generalization": {
+        "core_mechanism": "总资产扩张与杠杆率提升带动生息资产与投资规模扩大，净利润与ROE提升，业绩弹性增强",
+        "generalized_logic": "推广到所有资产负债表可得的金融机构：以总资产/净资产、调整后杠杆作为对市场收益与利率变动的敞口，杠杆越高，在盈利上行期净利润弹性越大（下行期亏损也放大）。原文的10605亿元、4.66倍与ROE 12%属于案例取值。",
+        "removed_constraints": [
+          "解除对中国银河单一主体与具体资产规模、杠杆倍数的限定：杠杆是通用资产负债表属性",
+          "解除对2026H1时点与年化ROE数值的限定",
+          "解除必须使用A股券商样本的限制：任何具备可比杠杆口径的金融机构均可"
+        ],
+        "retained_constraints": [
+          "必须保留杠杆/总资产扩张这一必要条件，并把弹性与市场或利率冲击配对，不能单独以杠杆水平断言收益",
+          "必须保留ROE或净利润作为传导终点",
+          "标的存在客户资金与自有资金混同问题时，须采用调整后杠杆口径"
+        ],
+        "proxies": [
+          "杠杆倍数乘以每日市场指数收益或利率变动：把存量杠杆转化为每日弹性敞口；局限是敞口仅随财报更新，且高杠杆在下行期放大亏损",
+          "总资产与净资产环比变动（季报）：直接度量扩表速度；局限是低频",
+          "ROE与ROA（半年、年度）：结果性验证指标"
+        ],
+        "daily_driver": "每日市场指数与利率的变动同个股杠杆敞口交互产生的弹性差异，以及财报期杠杆与总资产的更新",
+        "cross_section": "各机构杠杆倍数、总资产中客户资金与自有资金结构、生息资产占比的差异"
+      }
+    },
+    {
+      "entity": "证券行业与中国银河估值",
+      "mechanism": "增量资金入市趋势不改，稳增长政策发力改善风险偏好，证券行业估值和基金持仓双低，行业盈利仍处上行通道，估值修复空间可期；公司当前景气度上行、政策催化可期，给予2026年1.2倍PB估值。",
+      "causal_chain": "增量资金入市和政策发力 → 风险偏好提升、行业盈利上行 → 低估值和低基金持仓修复 → PB估值提升。",
+      "observable_variables": [
+        "增量资金入市指标",
+        "稳增长政策变量",
+        "证券行业PB估值",
+        "基金持仓比例",
+        "行业盈利增速",
+        "公司PB",
+        "公司归母净利润预测"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s188"
+        },
+        {
+          "source_id": "report_s189"
+        },
+        {
+          "source_id": "report_s190"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文构建了“增量资金入市与政策发力改善风险偏好，行业盈利处于上行通道，估值与基金持仓双低带来估值修复”的投资判断，并落到PB估值上，属于可检验的估值修复机制。个股PB由每日收盘价与净资产计算，每日更新；市场成交额、两融余额等风险偏好代理也是日频的。各券商PB水平与历史分位不同，截面可比。原文的1.2倍PB与14.24元属于估值结论，不作为因子取值。",
+      "generalization": {
+        "core_mechanism": "增量资金入市与政策发力改善风险偏好，行业盈利处于上行通道，低估值与低机构持仓带来估值修复",
+        "generalized_logic": "推广到证券及金融板块个股：以个股PB相对自身历史分位和同业分位衡量低估程度，以每日成交额、两融余额、新发基金规模等刻画风险偏好改善的催化，低估且催化出现时预期估值修复。原文的单一目标价与评级只是估值结论实例。",
+        "removed_constraints": [
+          "解除对中国银河单一标的与1.2倍PB、14.24元合理价值的限定：具体倍数属于估值结论而非机制",
+          "解除对AH溢价换算及汇率常数的依赖",
+          "解除对2026-2027年盈利预测数值的强制要求"
+        ],
+        "retained_constraints": [
+          "必须同时保留低估（PB分位偏低）与风险偏好改善两个必要条件，只取其一则不构成原文机制",
+          "必须保留盈利处于上行通道这一方向性条件，以避免低估值陷阱",
+          "标的必须具备可得的PB与净资产口径"
+        ],
+        "proxies": [
+          "PB(LF)：价格日频、净资产按财报更新，每日可计算；局限是净资产变动低频，PB日频变化主要来自价格",
+          "PB相对自身历史分位数与行业内分位：度量低估程度；局限是分位窗口选择影响结论",
+          "市场成交额、两融余额、新发基金份额：风险偏好与增量资金代理，其中前两者日频，新发规模为周或月度；局限是无法直接观测政策变量"
+        ],
+        "daily_driver": "个股每日收盘价带来的PB与其历史分位更新，以及市场成交额、两融余额的每日变化",
+        "cross_section": "各券商PB水平、历史分位、盈利预期修正方向与资产质量的差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "国际化深化发展，银河国际净利润同比+175%，跨境衍生品业务一体化管理，海外业务成为利润增长点。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "机制本身（境外业务扩张成为利润增长点）可以理解，但可观测变量银河国际净利润4.49亿元、境外业务收入与跨境衍生品收入均来自半年度报告的子公司专属披露，没有与机制直接相关的每日新增公开观测；只能沿用旧值或依赖内部数据，故日频不成立。同时该传导的关键节点是特定境外子公司的净利润，若替换为其他公司，需以其各自境外收入占比为敞口，但缺少可日频更新的冲击变量，也无法形成稳定的同日截面可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "报告基于AH溢价对应H股合理价值9.21港元/股，维持A、H股买入评级；AH溢价和汇率是跨市场估值联动变量。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文中“A股合理价值经AH溢价与HKD/CNY=0.86换算得到H股合理价值9.21港元”是同一次估值结论的换算约定，未论证AH溢价为何变化、如何收敛的传导机制，属于算术换算而非投资因果链。其成立依赖A+H两地上市这一公司专属结构，替换到其他股票需另建溢价收敛机制，无法形成通用计算规则，故三项均不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "银河金汇推进精品化发展，产品创设数量同比大幅增长，大集合公募化转型完成，私募资管规模增长150亿元，为资管业务收入提供规模基础；但2026H1资管净收入同比下降36%，规模扩张尚未转化为收入增长。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文明确记载资管业务净收入1.73亿元、同比下滑36%，并自述规模扩张“尚未转化为收入增长”，即传导链在观察期内未成立，原文也未给出修复时点或可检验条件，因此不构成支持投资判断的机制。资管规模、产品创设数量、ABS发行规模均为半年度披露，没有每日新增观测；即便扩展到其他资管机构，也只能得到低频规模数据。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "公司加强AI芯片、量子计算、生物医药、新能源材料、空天科技等先进技术领域前瞻性研究，投资布局相关产业链和个股，取得阶段性优异投资业绩；银河源汇聚焦科技自主创新，新增股权投资约4.97亿元，净利润3.08亿元。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文描述银河源汇聚焦科技领域、新增股权投资4.97亿元、净利润3.08亿元，并称“取得阶段性优异的投资业绩”，属于对子公司个案投资结果的陈述，未给出可复用的投资判断与传导机制（何种敞口在何种条件下带来可预期的收益）。股权投资新增出资与子公司净利润均为半年度披露，无日频来源；所需数据完全依赖该子公司专属事实，无法替换为其他公司各自的同口径日频数据，截面不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "持续优化场外衍生品交易结构和业务模式，业务收入稳步增长，推进跨境衍生品业务一体化管理，为中长期资金提供风险管理解决方案。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文只有“持续优化交易结构和业务模式、业务收入稳步增长、推进跨境衍生品一体化管理”的定性描述，没有披露场外或跨境衍生品业务收入的数值口径，也没有给出收入增长到盈利或估值的可检验传导，属于业务描述而非投资判断。该业务收入缺少公开日频来源，且交易结构属于业务内部变量，无法形成截面可比规则。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "InvestmentBankingUnderwritingFlow",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "InvestmentBankingUnderwritingFlow",
+            "entity": "具备投行收入、营业收入、总资产与承销事件金额有效数据的股票",
+            "family": "UnderwritingEventFlow",
+            "logic": "IPO、再融资、重组与债券承销项目增加及承销规模增长，带动承销保荐费收入上升，投行业务净收入增长并改善收入结构。个股差异来自投行收入占比与承销事件流；日频变化来自每日新增承销金额，过去20个交易日承销金额越大的机构，收入弹性越高。",
+            "formula": "(INVESTMENT_BANKING_REVENUE / OPERATING_REVENUE) * (SUM(DAILY_UNDERWRITING_AMOUNT, 20) / TOTAL_ASSETS)",
+            "operators": {
+              "SUM": "对DAILY_UNDERWRITING_AMOUNT按股票分组滚动20个交易日求和，min_periods=20；无承销事件当日以0计入，缺失值不参与，有效值不足20返回NaN。"
+            },
+            "inputs": {
+              "INVESTMENT_BANKING_REVENUE": "每只股票最近一期已公告的投资银行业务净收入或承销保荐费收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+              "OPERATING_REVENUE": "每只股票同一报告期已公告营业收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "DAILY_UNDERWRITING_AMOUNT": "每只股票当日作为主承销商新增的IPO、再融资、重大资产重组及债券承销等项目金额合计，人民币元，日频；无事件记0，事件按公告日归集到主承销商股票。",
+              "TOTAL_ASSETS": "每只股票同一报告期已公告总资产，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。"
+            },
+            "daily_update_variables": [
+              "DAILY_UNDERWRITING_AMOUNT"
+            ],
+            "daily_change_mechanism": "每个交易日新增承销事件金额改变过去20个交易日累计承销规模；与个股投行收入占比相乘后，使有新增承销项目的机构获得更高信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；承销事件金额滚动求和窗口为20个交易日；财务敞口取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+            "comparison": "过去20个交易日个股新增承销金额/总资产，乘以投行净收入/营业收入占比；以总资产缩放承销规模，形成同一日跨股票可比的投行事件弹性。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设承销事件按主承销商归属，且项目金额可代表未来承销保荐费收入；收入确认可能滞后于发行事件。",
+              "DAILY_UNDERWRITING_AMOUNT由IPO、再融资、重组和债券承销公告按公告日归集，无事件日记0；若上游无法覆盖债券承销事件，则该部分缺失并保留NaN口径。",
+              "不将原文中国银河的3.38亿元、3751.29亿元、行业排名第6等案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "2d14926182b5c474347c48102ab187ae331b9799e1f29b8cac2d2862419f7fac"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_inc_sec_uw_bus",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_assets"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "columns": [
+                  "s_info_compcod",
+                  "s_lu_annissuedate",
+                  "s_lu_totalissuecollection",
+                  "s_lu_issuetype",
+                  "s_lu_name"
+                ],
+                "date_filter_column": "s_lu_annissuedate"
+              },
+              {
+                "table": "AShareDescription",
+                "columns": [
+                  "s_info_compcod",
+                  "s_info_windcode"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00904: \"W\".\"S_INFO_COMPCOD\": invalid identifier"
+        },
+        {
+          "number": 2,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "InvestmentBankingUnderwritingFlow",
+            "entity": "具备投行收入、营业收入、总资产与承销事件金额有效数据的股票",
+            "family": "UnderwritingEventFlow",
+            "logic": "IPO、再融资、配股、可转债及可得的债券承销项目增加与承销规模增长，会带动承销保荐费收入上升，并改善投行业务净收入及收入结构。个股差异来自投行净收入占营业收入比重、总资产规模以及过去20个交易日新增承销金额；同一承销事件流下，投行收入占比高、单位资产承销流量大的机构信号更高。",
+            "formula": "(NET_INC_SEC_UW_BUS / OPER_REV) * (SUM(S_LU_TOTALISSUECOLLECTION, 20) / TOT_ASSETS)",
+            "operators": {
+              "SUM": "按股票分组，对S_LU_TOTALISSUECOLLECTION在观察日及前19个A股交易日滚动求和，min_periods=20；同一股票同一日多笔承销事件先加总，无事件日记0；缺失值不参与，有效值不足20个交易日返回NaN。"
+            },
+            "inputs": {
+              "NET_INC_SEC_UW_BUS": "每只股票最近一期已公告的投资银行业务净收入或承销保荐费收入，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐，缺失为NaN。",
+              "OPER_REV": "每只股票同一报告期已公告营业收入，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐，小于等于0或缺失为NaN。",
+              "TOT_ASSETS": "每只股票同一报告期已公告总资产，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐，小于等于0或缺失为NaN。",
+              "S_LU_TOTALISSUECOLLECTION": "每笔IPO、增发、配股、可转债及可得的债券承销事件的承销金额，人民币元，事件级；按主承销商公司代码s_info_compcode与AShareDescription.s_info_compcode关联到股票代码s_info_windcode，并按公告日s_lu_annissuedate归集到观察日；无事件日记0，无法映射或未覆盖记NaN。"
+            },
+            "daily_update_variables": [
+              "S_LU_TOTALISSUECOLLECTION"
+            ],
+            "daily_change_mechanism": "每个交易日新增的承销事件金额进入20个交易日滚动求和；无事件日记0，因此即使财务敞口不变，新增承销事件仍会改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；承销事件金额按公告日归集并滚动20个A股交易日求和；财务敞口取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口或财务数据不足保留NaN。",
+            "comparison": "过去20个交易日个股作为主承销商的新增承销金额合计/总资产，乘以投行净收入/营业收入占比；以总资产缩放承销规模，形成同一日跨股票可比的投行事件弹性。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设承销事件按主承销商归属，且项目金额可代表未来承销保荐费收入；收入确认可能滞后于发行事件。",
+              "上一版SQL预检因AShareLeadUnderwriter/AShareDescription中误写s_info_compcod触发ORA-00904；本版将主承销商公司代码统一为s_info_compcode，并明确通过AShareDescription.s_info_compcode关联到s_info_windcode。",
+              "无承销事件日记0；若上游未覆盖某类承销事件（如部分债券承销），该部分缺失，不虚构规模。",
+              "财务数据按公告日不晚于观察日的最新可得版本对齐；同一公式内投行收入、营业收入和总资产取同一报告期，若无法同报告期匹配则NaN。",
+              "20个交易日窗口为研究约定，用于衡量近期承销事件流；窗口不足保留NaN。",
+              "不将原文中国银河的3.38亿元、3751.29亿元、行业排名第6等案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "上一版SQL预检因AShareLeadUnderwriter/AShareDescription中误写s_info_compcod触发ORA-00904；本版将主承销商公司代码统一为s_info_compcode，并明确通过AShareDescription.s_info_compcode关联到s_info_windcode。公式保留承销事件流与投行收入敞口的经济机制，仅修正物理字段和映射口径；财务字段改用AShareIncome.NET_INC_SEC_UW_BUS、OPER_REV与AShareBalanceSheet.TOT_ASSETS，承销金额改用AShareLeadUnderwriter.S_LU_TOTALISSUECOLLECTION按公告日归集。",
+            "definition_sha256": "e4c139e3950daf0d2572fd406ca118d6c624a1fa8eaf234c6f9a3f8a76cba548"
+          },
+          "adjustment": "上一版SQL预检因AShareLeadUnderwriter/AShareDescription中误写s_info_compcod触发ORA-00904；本版将主承销商公司代码统一为s_info_compcode，并明确通过AShareDescription.s_info_compcode关联到s_info_windcode。公式保留承销事件流与投行收入敞口的经济机制，仅修正物理字段和映射口径；财务字段改用AShareIncome.NET_INC_SEC_UW_BUS、OPER_REV与AShareBalanceSheet.TOT_ASSETS，承销金额改用AShareLeadUnderwriter.S_LU_TOTALISSUECOLLECTION按公告日归集。",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少将承销事件按主承销商归集到个股的有效关联键：wind_catalog 的 AShareLeadUnderwriter/AShareDescription 仅有 s_info_compcod，但上一轮 Oracle 预检对该字段报 ORA-00904；adjustment 提到的 s_info_compcode 不在 wind_catalog 中。因此无法可靠地把 S_LU_TOTALISSUECOLLECTION 按主承销商关联到 s_info_windcode，InvestmentBankingUnderwritingFlow 无法构建。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少将承销事件按主承销商归集到个股的有效关联键：wind_catalog 的 AShareLeadUnderwriter/AShareDescription 仅有 s_info_compcod，但上一轮 Oracle 预检对该字段报 ORA-00904；adjustment 提到的 s_info_compcode 不在 wind_catalog 中。因此无法可靠地把 S_LU_TOTALISSUECOLLECTION 按主承销商关联到 s_info_windcode，InvestmentBankingUnderwritingFlow 无法构建。"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InvestmentBankingUnderwritingFlow",
+            "entity": "具备投行净收入、营业收入、总资产与可唯一映射承销事件金额有效数据的股票",
+            "family": "UnderwritingEventFlow",
+            "logic": "原文记载投行业务净收入3.38亿元同比增长6.9%，债券承销规模3751.29亿元同比增长14.9%且行业排名第6，并完成1单IPO、4单再融资项目承销21.69亿元、2单重大资产重组交易3.38亿元。其机制是：承销项目与承销规模增长带动承销保荐费收入上升，进而推动投行业务净收入增长并改善收入结构。个股差异来自投行净收入占营业收入比重、总资产规模，以及按主承销商名称映射到该股的过去20个交易日新增承销金额；同一承销事件流下，投行收入占比高、单位资产承销流量大的机构信号更高。",
+            "formula": "(NET_INC_SEC_UW_BUS / OPER_REV) * (SUM(S_LU_TOTALISSUECOLLECTION, 20) / TOT_ASSETS)",
+            "operators": {
+              "SUM": "按股票分组，对S_LU_TOTALISSUECOLLECTION在观察日及前19个A股交易日滚动求和，min_periods=20；同一股票同一日多笔承销事件先加总，无事件日记0；缺失值不参与，有效值不足20个交易日返回NaN。"
+            },
+            "inputs": {
+              "NET_INC_SEC_UW_BUS": "每只股票最近一期已公告的投资银行业务净收入或承销保荐费收入，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐，缺失为NaN。",
+              "OPER_REV": "每只股票同一报告期已公告营业收入，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐，小于等于0或缺失为NaN。",
+              "S_LU_TOTALISSUECOLLECTION": "每笔IPO、增发、配股、可转债及可得的债券承销事件的承销金额，人民币元，事件级；按主承销商名称s_lu_name与AShareDescription.s_info_compname精确规范化匹配到唯一上市股票代码s_info_windcode，并按公告日s_lu_annissuedate归集到观察日；无事件日记0，无法唯一匹配或未覆盖记NaN。",
+              "TOT_ASSETS": "每只股票同一报告期已公告总资产，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐，小于等于0或缺失为NaN。"
+            },
+            "daily_update_variables": [
+              "S_LU_TOTALISSUECOLLECTION"
+            ],
+            "daily_change_mechanism": "每个交易日新增的承销事件金额进入20个交易日滚动求和；无事件日记0，因此即使财务敞口不变，新增承销事件仍会改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；承销事件金额按公告日归集并滚动20个A股交易日求和；财务敞口取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口或财务数据不足保留NaN。",
+            "comparison": "过去20个交易日个股作为主承销商的新增承销金额合计/总资产，乘以投行净收入/营业收入占比；以总资产缩放承销规模，形成同一日跨股票可比的投行事件弹性。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文机制为承销规模与项目数量增长带动承销保荐费收入上升、投行净收入增长并改善收入结构；假设承销事件按主承销商归属，且项目金额可代表未来承销保荐费收入；收入确认可能滞后于发行事件。",
+              "上一轮因AShareLeadUnderwriter/AShareDescription公司代码字段不可用（s_info_compcod报ORA-00904，s_info_compcode不在wind_catalog）导致无法将承销事件按主承销商归集到个股；本版改用主承销商名称s_lu_name与AShareDescription.s_info_compname精确规范化匹配到唯一s_info_windcode，仅唯一匹配时归集，否则NaN；不虚构覆盖。",
+              "无承销事件日记0；若上游未覆盖某类承销事件（如部分债券承销），该部分缺失，不虚构规模。",
+              "财务数据按公告日不晚于观察日的最新可得版本对齐；同一公式内投行收入、营业收入和总资产取同一报告期，若无法同报告期匹配则NaN。",
+              "20个交易日窗口为研究约定，用于衡量近期承销事件流；窗口不足保留NaN。",
+              "名称匹配可能漏掉子公司、名称变更或非上市主承销商，导致覆盖不足；这是数据限制，不改变机制。",
+              "不将原文中国银河的3.38亿元、3751.29亿元、行业排名第6等案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "上一轮因AShareLeadUnderwriter/AShareDescription公司代码字段不可用（s_info_compcod报ORA-00904，s_info_compcode不在wind_catalog）导致无法将承销事件按主承销商归集到个股。本版保留承销事件流与投行收入敞口的经济机制，改用AShareLeadUnderwriter.s_lu_name与AShareDescription.s_info_compname精确规范化匹配到唯一s_info_windcode，仅唯一匹配时归集S_LU_TOTALISSUECOLLECTION；财务字段沿用AShareIncome.NET_INC_SEC_UW_BUS、OPER_REV与AShareBalanceSheet.TOT_ASSETS。该调整只改变事件到个股的物理映射路径，不改变因子名称、候选和经济机制。",
+            "definition_sha256": "2e810ef49f9a44f46192151b213b3b816e0283e4426eefcb051eb1c15fad41e5"
+          },
+          "adjustment": "上一轮因AShareLeadUnderwriter/AShareDescription公司代码字段不可用（s_info_compcod报ORA-00904，s_info_compcode不在wind_catalog）导致无法将承销事件按主承销商归集到个股。本版保留承销事件流与投行收入敞口的经济机制，改用AShareLeadUnderwriter.s_lu_name与AShareDescription.s_info_compname精确规范化匹配到唯一s_info_windcode，仅唯一匹配时归集S_LU_TOTALISSUECOLLECTION；财务字段沿用AShareIncome.NET_INC_SEC_UW_BUS、OPER_REV与AShareBalanceSheet.TOT_ASSETS。该调整只改变事件到个股的物理映射路径，不改变因子名称、候选和经济机制。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_inc_sec_uw_bus",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_assets"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "columns": [
+                  "s_lu_name",
+                  "s_lu_annissuedate",
+                  "s_lu_totalissuecollection",
+                  "s_lu_issuetype"
+                ],
+                "date_filter_column": "s_lu_annissuedate"
+              },
+              {
+                "table": "AShareDescription",
+                "columns": [
+                  "s_info_compname",
+                  "s_info_windcode"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文记载投行业务净收入3.38亿元同比增长6.9%，债券承销规模3751.29亿元同比增长14.9%且行业排名第6，并完成1单IPO、4单再融资项目承销21.69亿元、2单重大资产重组交易3.38亿元。其机制是：承销项目与承销规模增长带动承销保荐费收入上升，进而推动投行业务净收入增长并改善收入结构。个股差异来自投行净收入占营业收入比重、总资产规模，以及按主承销商名称映射到该股的过去20个交易日新增承销金额；同一承销事件流下，投行收入占比高、单位资产承销流量大的机构信号更高。",
+      "formula": "(NET_INC_SEC_UW_BUS / OPER_REV) * (SUM(S_LU_TOTALISSUECOLLECTION, 20) / TOT_ASSETS)",
+      "daily_update_variables": [
+        "S_LU_TOTALISSUECOLLECTION"
+      ],
+      "daily_change_mechanism": "每个交易日新增的承销事件金额进入20个交易日滚动求和；无事件日记0，因此即使财务敞口不变，新增承销事件仍会改变信号值。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文记载投行业务净收入3.38亿元同比增长6.9%，债券承销规模3751.29亿元同比增长14.9%且行业排名第6，并列出IPO、再融资、重组项目，构成“承销规模与项目数增长→承销保荐费收入上升→投行净收入增长→收入结构多元化”的传导。承销项目的受理、发行和上市是每日新增事件流，承销规模可以由发行数据累积得到，因此事件本身必须保留。各机构投行收入占比与项目储备不同，可以形成截面差异。",
+          "generalization": {
+            "core_mechanism": "承销规模与项目数量增长带动承销保荐费收入上升，投行业务净收入增长，收入结构多元化",
+            "generalized_logic": "推广到所有具备承销保荐业务的金融机构：以投行净收入占营业收入比重和项目储备作为敞口，用每日新增的股权与债券承销发行事件及规模增量作为冲击，衡量单位承销规模对个股盈利预期的贡献。原文的行业排名与3751.29亿元是案例取值。",
+            "removed_constraints": [
+              "解除对中国银河及行业排名第6、具体承销金额的限定：机制由承销规模和费率驱动",
+              "解除对地方政府债、金融债等具体券种结构的强制要求：它们是案例构成，不是机制必要条件",
+              "解除2026H1时间窗口限制"
+            ],
+            "retained_constraints": [
+              "必须保留承销项目与承销规模这一事件性驱动，事件本身不可删除或替换为无关行情",
+              "必须保留投行业务净收入这一终点口径",
+              "标的必须具备可得的投行收入或承销业务披露"
+            ],
+            "proxies": [
+              "每日新增IPO、再融资受理与发行、上市事件，以及债券承销发行公告累积的规模：真实事件流，日频可得",
+              "月度股权融资与债券承销规模：由发行数据累积，与日频事件相容",
+              "个股投行净收入/营业收入（半年报）：敞口权重；局限是投行收入占比通常较低，对整体盈利的解释力有限，且收入确认滞后于项目发行"
+            ],
+            "daily_driver": "每日新增的IPO、再融资、重大资产重组与债券承销发行事件及其承销金额增量",
+            "cross_section": "各机构投行收入占比、承销项目储备与券种结构的差异，决定同一承销事件冲击下的收入弹性"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"财务口径处理会误删/混用有效数据：同一(股票,报告期)出现多个 statement_type 时把投行净收入与营业收入整体置为 NaN，而 AShareIncome 通常同时包含合并与母公司等多口径，会导致大量本应有效的股票变为 NaN；且去重时按 statement_type 排序取 first 可能选中母公司口径而非合并口径，形成口径不一致的错值。应统一、确定性地选择一种报表口径（与基准一致），不得因多口径直接作废整个报告期，也不能随 dropna 结果在不同口径间漂移。；总资产用利润表的 statement_type 做关联条件：若资产负债表的口径集合与利润表不一致，tot_assets 将关联不到而使因子为 NaN，偏离“同一股票同一报告期取总资产（公告日不晚于观察日的最新版本）”的要求。应按股票、报告期（各自 ann_dt 不晚于观察日的最新可得版本）对齐总资产，并采用其自身一致口径，而非强制与利润表 statement_type 相同。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"财务口径处理会误删/混用有效数据：同一(股票,报告期)出现多个 statement_type 时把投行净收入与营业收入整体置为 NaN，而 AShareIncome 通常同时包含合并与母公司等多口径，会导致大量本应有效的股票变为 NaN；且去重时按 statement_type 排序取 first 可能选中母公司口径而非合并口径，形成口径不一致的错值。应统一、确定性地选择一种报表口径（与基准一致），不得因多口径直接作废整个报告期，也不能随 dropna 结果在不同口径间漂移。\", \"总资产用利润表的 statement_type 做关联条件：若资产负债表的口径集合与利润表不一致，tot_assets 将关联不到而使因子为 NaN，偏离“同一股票同一报告期取总资产（公告日不晚于观察日的最新版本）”的要求。应按股票、报告期（各自 ann_dt 不晚于观察日的最新可得版本）对齐总资产，并采用其自身一致口径，而非强制与利润表 statement_type 相同。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 155 行 merge_asof 左表需要按 'ann_dt' 全局升序。请在参数中显式使用 .sort_values('ann_dt', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "承销事件按 s_lu_annissuedate 与日频面板做精确日期连接（panel.merge(daily_events, on=['date','instrument'])），若公告日落在非 A 股交易日（周末/节假日），这些事件不会匹配任何面板行而被丢弃，导致 20 日滚动求和系统性低估；应将每笔事件按其公告日归集到对应的 A 股交易日（如映射到公告日当天或之后的最近交易日、或按交易日窗口 as-of 纳入），保证观察日及前 19 个交易日内所有事件都被计入。；财务数据未按定义确定统一报表口径，而是在同一(股票,报告期,公告日)上按 statement_type 字符串排序取最后一条，当同一报告期同时存在多个完整口径（如合并报表与母公司报表）时会任意选中其中一种，可能取到非目标口径的数值导致与“同一报告期对齐”的要求不符；应显式、一致地按定义选定报表口径后再做同报告期对齐。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "ProprietaryEquityStability",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "ProprietaryEquityStability",
+            "entity": "具备自营权益敞口与基准市场指数日收益有效数据的股票",
+            "family": "RiskStability",
+            "logic": "自营权益敞口越低、资产配置越均衡，单一资产波动对自营投资收益的冲击越小，盈利波动下降并可能获得稳定性溢价。个股差异来自自营权益类/净资本敞口；日频变化来自市场指数绝对波动幅度，敞口越低者在市场大幅波动日的稳定性得分越高。",
+            "formula": "0 - SELF_OPERATED_EQUITY_TO_NET_CAPITAL * ABS(MARKET_INDEX_RETURN)",
+            "operators": {
+              "ABS": "对MARKET_INDEX_RETURN逐元素取绝对值，缺失保持缺失。"
+            },
+            "inputs": {
+              "SELF_OPERATED_EQUITY_TO_NET_CAPITAL": "每只股票最近一期已公告的自营权益类投资规模/净资本，比例小数，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+              "MARKET_INDEX_RETURN": "观察日基准市场指数日收益率，小数，日频；缺失日不填充。"
+            },
+            "daily_update_variables": [
+              "MARKET_INDEX_RETURN"
+            ],
+            "daily_change_mechanism": "每日市场指数收益更新，其绝对值刻画市场冲击幅度；与个股自营权益敞口相乘并取负后，低敞口股票在市场大幅波动日获得更高稳定性得分。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；自营权益敞口取观察日可得的最新报告期；市场冲击为观察日单日收益绝对值；2020-01-01之前原始记录不读取。",
+            "comparison": "负的自营权益类/净资本敞口乘以基准市场指数日收益绝对值；横截面比较同一市场冲击下不同股票的自营权益波动暴露。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文所述多资产、多策略、均衡配置无法完全观测，以自营权益类/净资本敞口作为权益波动暴露的核心代理；未覆盖衍生品和非权益仓位。",
+              "假设市场更偏好盈利波动较低的业务结构，低权益自营敞口获得稳定性溢价；若市场处于高波动高风险偏好阶段，该方向可能减弱。",
+              "不将原文中国银河的75.77亿元、27.98%等案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "e42dddbfb19728b0d1ed2ae9ad164fde4bb0d7b76445853d1a8c29941d9fbca4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 MARKET_INDEX_RETURN：wind_catalog 无基准市场指数日收益率字段，无法按公式计算市场冲击绝对值"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 MARKET_INDEX_RETURN：wind_catalog 无基准市场指数日收益率字段，无法按公式计算市场冲击绝对值"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ProprietaryEquityStability",
+            "entity": "披露自营权益类投资规模与净资本、且具备日收益率数据的股票",
+            "family": "RiskStability",
+            "logic": "原文指出公司通过优化权益、固定收益及衍生品投资布局，完善多资产、多策略、均衡配置的泛自营框架，有助于增强投资业务稳定性；自营权益类/净资本回落被作为权益自营风险敞口下降的证据。推广后的机制是：个股自营权益类/净资本越高，单位净资本承担的市场权益波动越大；在给定市场冲击下，自营投资收益和盈利波动更高，稳定性溢价更低。个股差异来自各自的自营权益类/净资本敞口；日频变化来自当日全体A股日收益率横截面等权均值所代表的市场冲击幅度。由于Wind未提供基准市场指数日收益率，改用全体A股等权平均日收益的绝对值作为公共市场冲击代理，保留原“个股敞口×市场冲击”的机制，而不是改用个股自身波动。",
+            "formula": "0 - SELF_OPERATED_EQUITY_TO_NET_CAPITAL * ABS(CS_MEAN(DAILY_RETURN))",
+            "operators": {
+              "ABS": "对CS_MEAN(DAILY_RETURN)的结果逐元素取绝对值；缺失保持缺失。",
+              "CS_MEAN": "在每个交易日横截面，对当日DAILY_RETURN非缺失的全体A股股票取等权算术平均，作为公共市场冲击代理；min_periods=30，若有效股票数少于30只则当日市场冲击记为NaN；不分组、不滞后、不排名，并列不适用。"
+            },
+            "inputs": {
+              "SELF_OPERATED_EQUITY_TO_NET_CAPITAL": "每只股票最近一期已公告的自营权益类投资规模除以净资本，比例小数，低频（季/半年），按公告时间戳不晚于观察日的最新可得版本对齐；若公告在收盘后发布，则下一交易日可用；缺失不填充。",
+              "DAILY_RETURN": "每只股票观察日日行情中的日收益率，小数，日频，来自AShareEODPrices日行情，按交易日收盘后可得；缺失日不填充。该字段既作为个股日收益率记录，也用于横截面等权平均构造公共市场冲击代理。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增全体A股DAILY_RETURN，经CS_MEAN得到当日等权市场收益，再取绝对值得到市场冲击幅度；该幅度乘以个股自营权益类/净资本敞口并取负，使低敞口股票在冲击日得分更高。若当日有效股票少于30只，则市场冲击缺失，因子缺失。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；SELF_OPERATED_EQUITY_TO_NET_CAPITAL取观察日之前（含当日交易时段前）已公告的最新报告期版本；DAILY_RETURN为观察日单日收益；CS_MEAN按交易日横截面等权平均，至少30只有效股票；2020-01-01之前原始记录不读取，窗口或数据不足时保留缺失。",
+            "comparison": "同一观察日，CS_MEAN(DAILY_RETURN)的绝对值对所有具备自营权益敞口的股票相同，个股得分差异来自SELF_OPERATED_EQUITY_TO_NET_CAPITAL；敞口越低，0 - 敞口×冲击 越接近0且越高。比较的是单位净资本权益自营敞口对同一市场冲击的敏感度，而不是自营收益水平本身。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以自营权益类/净资本作为权益自营敞口的核心代理；未覆盖衍生品、固定收益和非权益仓位对稳定性的影响。",
+              "市场冲击代理采用全体A股日收益率横截面等权平均的绝对值，而非官方市场指数；该代理不依赖指数成分或固定股票清单，但可能受小市值股票影响，且要求每日至少30只有效股票。",
+              "假设市场对盈利波动较低的业务结构给予稳定性溢价；若市场处于高波动高风险偏好阶段，该方向可能减弱。",
+              "因子天然覆盖披露自营权益类/净资本的券商类金融机构；非该类机构因缺少该字段保留缺失，这是数据条件而非行业筛选。",
+              "不将原文中国银河的75.77亿元、27.98%等案例数值作为常量、筛选条件或缺失替代值。",
+              "财务敞口按公告可得时间对齐，避免使用未来修正值；日收益率按交易日收盘后可得，不向前泄露。"
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "adjustment": "Plan 1 failed because MARKET_INDEX_RETURN was unavailable in Wind. Plan 2 replaces the missing official index return with a broad A-share equal-weighted daily return cross-sectional mean computed from AShareEODPrices, then takes its absolute value as the common market shock. This preserves the original mechanism: individual self-operated equity/net capital exposure times the same market shock, with daily variation from DAILY_RETURN and cross-sectional variation from the exposure ratio. No index constituents or fixed stock list are used.",
+            "definition_sha256": "3b9f0a47c5130d807552d48b841a4a805a103c2b9c0e3742cc6b822c2fbf4f5b"
+          },
+          "adjustment": "Plan 1 failed because MARKET_INDEX_RETURN was unavailable in Wind. Plan 2 replaces the missing official index return with a broad A-share equal-weighted daily return cross-sectional mean computed from AShareEODPrices, then takes its absolute value as the common market shock. This preserves the original mechanism: individual self-operated equity/net capital exposure times the same market shock, with daily variation from DAILY_RETURN and cross-sectional variation from the exposure ratio. No index constituents or fixed stock list are used.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIBrokerIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "prop_equ_der_netcap"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文指出公司通过优化权益、固定收益及衍生品投资布局，完善多资产、多策略、均衡配置的泛自营框架，有助于增强投资业务稳定性；自营权益类/净资本回落被作为权益自营风险敞口下降的证据。推广后的机制是：个股自营权益类/净资本越高，单位净资本承担的市场权益波动越大；在给定市场冲击下，自营投资收益和盈利波动更高，稳定性溢价更低。个股差异来自各自的自营权益类/净资本敞口；日频变化来自当日全体A股日收益率横截面等权均值所代表的市场冲击幅度。由于Wind未提供基准市场指数日收益率，改用全体A股等权平均日收益的绝对值作为公共市场冲击代理，保留原“个股敞口×市场冲击”的机制，而不是改用个股自身波动。",
+      "formula": "0 - SELF_OPERATED_EQUITY_TO_NET_CAPITAL * ABS(CS_MEAN(DAILY_RETURN))",
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增全体A股DAILY_RETURN，经CS_MEAN得到当日等权市场收益，再取绝对值得到市场冲击幅度；该幅度乘以个股自营权益类/净资本敞口并取负，使低敞口股票在冲击日得分更高。若当日有效股票少于30只，则市场冲击缺失，因子缺失。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文提出多资产、多策略、均衡配置可以增强投资业务稳定性，并给出自营投资收益75.77亿元、同比+6%以及自营权益类/净资本降至27.98%的可观测口径，构成“风险敞口下降，盈利波动降低，估值获得溢价”的投资链条。日频上可以用自营权益敞口乘以市场指数收益，来代理自营收益的日内驱动。不同机构权益自营敞口不同，截面可以比较。",
+          "generalization": {
+            "core_mechanism": "多资产、多策略、均衡配置降低单一资产波动，提高自营投资收益的稳定性，进而降低盈利波动并获得估值溢价",
+            "generalized_logic": "推广到所有披露投资资产结构与自营敞口的金融机构：以权益自营敞口（自营权益类/净资本，或交易性金融资产中权益占比）乘以每日市场冲击，来代理自营收益弹性；敞口越低且资产越分散，预期盈利波动越小。原文的75.77亿元与27.98%是案例取值。",
+            "removed_constraints": [
+              "解除对中国银河单一公司的限定：敞口与分散度是行业通用可比的资产负债表属性",
+              "解除具体自营收益金额和同比增速数值：它们是当期结果，不是机制条件",
+              "解除对半年度披露节奏的限制：日频冲击由市场变量提供"
+            ],
+            "retained_constraints": [
+              "必须保留自营权益敞口与投资资产结构这两个必要条件，否则无法刻画波动来源",
+              "必须保留“稳定性改善”这一投资含义，不能仅以自营收益水平高低替代",
+              "标的必须具备可得的自营或投资资产规模与结构披露"
+            ],
+            "proxies": [
+              "权益自营敞口乘以每日市场指数收益：代理自营收益的日频弹性；局限是敞口仅按季度或半年度更新，衍生品与非权益仓位会使代理失真",
+              "交易性金融资产/净资产：代理杠杆化投资规模与收益贡献度",
+              "近若干期自营投资收益率的标准差或最大回撤（低频辅助）：直接度量稳定性；局限是样本期短"
+            ],
+            "daily_driver": "市场指数与利率的每日变动同个股自营敞口交互，以及财报期披露的投资结构更新",
+            "cross_section": "各机构权益自营敞口、投资资产占净资产比例与资产分散度的差异，决定同一市场波动下收益波动的差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"对同一(证券,报告期,公告时间,可用日)下存在多条不同 statement_type/口径且数值不一致的记录整体置 NaN 的处理不符合定义——定义要求按公告可得时间取最新可得版本的 prop_equ_der_netcap 直接换算为比例，并未要求因多口径而整体置缺，这会错误抹掉本可用的券商敞口；更严重的是当较高报告期的新公告恰好被判为 NaN 时，该 NaN 仍因 report_period 等于 cummax 被判为有效状态，经 merge_asof 覆盖此前有效敞口，令其后所有日期因子变缺。应按定义选定一致口径记录而非整体置 NaN，确保最新报告期始终带有效敞口。；输出以 AShareEODPrices 全部 A 股为基础构造面板，未披露自营权益敞口的非券商股票会以大量 factor=NaN 的行进入结果，计算对象并非“披露自营权益类/净资本的股票”。应按每日有效数据（敞口与当日市场冲击均有效）确定输出对象，仅保留具备敞口的股票，避免输出全市场 NaN 行、覆盖范围与因子定义不符。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"对同一(证券,报告期,公告时间,可用日)下存在多条不同 statement_type/口径且数值不一致的记录整体置 NaN 的处理不符合定义——定义要求按公告可得时间取最新可得版本的 prop_equ_der_netcap 直接换算为比例，并未要求因多口径而整体置缺，这会错误抹掉本可用的券商敞口；更严重的是当较高报告期的新公告恰好被判为 NaN 时，该 NaN 仍因 report_period 等于 cummax 被判为有效状态，经 merge_asof 覆盖此前有效敞口，令其后所有日期因子变缺。应按定义选定一致口径记录而非整体置 NaN，确保最新报告期始终带有效敞口。\", \"输出以 AShareEODPrices 全部 A 股为基础构造面板，未披露自营权益敞口的非券商股票会以大量 factor=NaN 的行进入结果，计算对象并非“披露自营权益类/净资本的股票”。应按每日有效数据（敞口与当日市场冲击均有效）确定输出对象，仅保留具备敞口的股票，避免输出全市场 NaN 行、覆盖范围与因子定义不符。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 216 行 merge_asof 右表需要按 'avail_date' 全局升序。请在参数中显式使用 .sort_values('avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务敞口对齐仅按公告可得日做 merge_asof 取最近公告，遇到旧报告期的更正公告晚于新报告期公告时，会用旧报告期数据覆盖新报告期数据；应先按观察日筛选公告可得日不晚于当日的记录，再取报告期最新的版本，同一报告期取公告时间最新的版本。；同一证券同一公告日存在多条不同 statement_type 记录时，按字符串排序去重会任意选择一条，可能选到非预期报表口径；应按明确报表口径筛选，若口径未定义则不能以枚举字符串排序决定敞口取值。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "BrokerageTurnoverExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BrokerageTurnoverExposure",
+            "entity": "具备经纪业务手续费收入、营业收入与市场成交额有效数据的股票",
+            "family": "MarketActivityExposure",
+            "logic": "市场成交活跃度回升提高证券交易量与佣金收入；经纪业务手续费净收入占营业收入越高的公司，对同一成交额冲击的盈利敏感度越大，预期盈利改善和估值支撑越强。个股差异来自经纪业务收入占比，日频变化来自市场成交额相对近期均值的回升。",
+            "formula": "(BROKERAGE_FEE_INCOME / OPERATING_REVENUE) * (MARKET_TURNOVER / MEAN(MARKET_TURNOVER, 20) - 1)",
+            "operators": {
+              "MEAN": "对MARKET_TURNOVER按交易日滚动20个交易日算术平均，min_periods=20，缺失不填充；该市场基准对所有股票相同。"
+            },
+            "inputs": {
+              "BROKERAGE_FEE_INCOME": "每只股票最近一期已公告的经纪业务手续费净收入，人民币元，低频（半年报、年报或券商专项指标），按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+              "OPERATING_REVENUE": "每只股票同一报告期已公告营业收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "MARKET_TURNOVER": "观察日A股市场总成交额，人民币元，日频，来源于交易所日行情汇总；缺失日不填充。"
+            },
+            "daily_update_variables": [
+              "MARKET_TURNOVER"
+            ],
+            "daily_change_mechanism": "每个交易日市场总成交额更新，改变其相对20个交易日均值的偏离；与个股经纪业务收入占比相乘后，使高敞口股票在成交额回升日获得更高信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场成交额窗口为20个交易日；财务敞口取观察日可得的最新报告期，且公告日不晚于观察日；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+            "comparison": "观察日市场成交额相对过去20个交易日均值的偏离，乘以个股经纪业务手续费净收入/营业收入占比；横截面比较同一日不同股票的佣金收入敏感度。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设经纪业务手续费净收入与营业收入同报告期同口径，且该收入占比可代表观察日业务敞口；若报告期后业务结构剧变则代理失效。",
+              "市场总成交额采用全A股成交额；若上游只能提供沪深两市成交额，则作为可接受口径；缺失日保留NaN。",
+              "不将原文中国银河的55.92亿元、53.34%等案例数值作为常量或股票筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "61f3cb3b333d2b619849c639fadcffbcb07640848efddc26742e204c6569814f"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_inc_sec_trading_brok_bus",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "市场成交活跃度回升提高证券交易量与佣金收入；经纪业务手续费净收入占营业收入越高的公司，对同一成交额冲击的盈利敏感度越大，预期盈利改善和估值支撑越强。个股差异来自经纪业务收入占比，日频变化来自市场成交额相对近期均值的回升。",
+      "formula": "(BROKERAGE_FEE_INCOME / OPERATING_REVENUE) * (MARKET_TURNOVER / MEAN(MARKET_TURNOVER, 20) - 1)",
+      "daily_update_variables": [
+        "MARKET_TURNOVER"
+      ],
+      "daily_change_mechanism": "每个交易日市场总成交额更新，改变其相对20个交易日均值的偏离；与个股经纪业务收入占比相乘后，使高敞口股票在成交额回升日获得更高信号。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出完整链路：市场成交活跃度回升与客户基础扩容使经纪业务手续费净收入同比增长53.34%，进而改善盈利并支持财富管理转型。这是一条可检验的投资传导链，而非单纯罗列指标。每日新增信息可以由两市成交额、换手率以及个股成交额增速提供。不同券商的经纪业务收入占营业收入比重不同，因此对同一成交额冲击的盈利敏感度也不同，可以形成同日可比差异。客户总数等半年度数据只作为辅助，不承担日频信号职责。",
+          "generalization": {
+            "core_mechanism": "市场成交活跃度上升带来证券交易量与佣金收入增加，经纪业务手续费净收入增长，盈利改善并支撑财富管理转型预期",
+            "generalized_logic": "推广到所有经纪佣金收入占比较高、且经纪业务收入口径可得的上市金融机构：以个股经纪业务收入占营业收入比重作为对市场成交额冲击的敞口，占比越高，成交额回升对该股盈利预期和估值的边际改善越大。原文中的公司只是机制的观测样本，不构成适用范围的限制。",
+            "removed_constraints": [
+              "解除对中国银河单一主体的限制：机制由市场成交量和佣金率驱动，任何具备经纪业务的机构都适用",
+              "解除2026H1的时间窗口与客户总数2050万户、53.34%等案例数值：这些是当期观测，不是机制的必要条件",
+              "解除对A股市场和单一股票池的限制：只要存在可比的成交活跃度观测即可迁移"
+            ],
+            "retained_constraints": [
+              "必须保留市场成交活跃度（成交量/换手率）这一驱动变量，机制的核心是量升带动佣金收入",
+              "必须保留经纪业务收入占营业收入比重这一业务口径，否则无法形成个股差异",
+              "标的必须具备可得的经纪业务收入披露"
+            ],
+            "proxies": [
+              "每日两市成交额与换手率的环比或同比变化：直接刻画市场交易活跃度，属于真实日频数据",
+              "个股经纪业务收入/营业收入（半年报、年报）：作为敞口权重，捕捉佣金弹性；局限是低频更新，若业务结构在报告期后剧变，则会失效",
+              "个股相对成交额增速：捕捉个股层面客户资金流入；局限是无法区分经纪与自营成交"
+            ],
+            "daily_driver": "每日沪深两市成交额、换手率及个股成交额的新增变化",
+            "cross_section": "各机构经纪业务收入占营业收入比重与佣金率的差异，决定同一成交额冲击下盈利敏感度的差异"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIncome 的 statement_type 未被使用，同一报告期多口径记录被置为 NaN，且可能对仅存单一非目标口径的股票使用错误口径，导致不同股票混用累计/单季或合并/母公司数据并丢失有效股票；应依据 Wind 映射固定选择同一报表类型后再计算经纪业务手续费净收入与营业收入之比。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "LeverageMarketElasticity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "LeverageMarketElasticity",
+            "entity": "具备总资产、净资产、ROE与基准市场指数日行情有效数据的股票",
+            "family": "BalanceSheetElasticity",
+            "logic": "总资产扩张与杠杆率提升放大生息资产和投资规模，在盈利上行期提高净利润与ROE弹性；杠杆越高，对同一市场上涨的业绩弹性越大。个股差异来自总资产/净资产杠杆和ROE水平，日频变化来自基准市场指数相对60个交易日前的位置。",
+            "formula": "(TOTAL_ASSETS / EQUITY) * (MARKET_INDEX_CLOSE / DELAY(MARKET_INDEX_CLOSE, 60) - 1) * MAX(ROE_TTM, 0)",
+            "operators": {
+              "DELAY": "对MARKET_INDEX_CLOSE取60个交易日前同一序列值，min_periods=61；不足返回NaN，不填充。",
+              "MAX": "对ROE_TTM逐元素与0比较取较大值，缺失保持缺失。"
+            },
+            "inputs": {
+              "TOTAL_ASSETS": "每只股票最近一期已公告总资产，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "EQUITY": "每只股票同一报告期已公告归母净资产或股东权益，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "MARKET_INDEX_CLOSE": "基准市场指数日收盘点位，日频；缺失日不填充。",
+              "ROE_TTM": "每只股票最近一期已公告滚动净资产收益率，小数，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。"
+            },
+            "daily_update_variables": [
+              "MARKET_INDEX_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日基准指数收盘更新，改变60个交易日市场收益；与个股杠杆和正ROE相乘后，使高杠杆且盈利为正的股票在市场上涨期获得更高弹性信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场收益窗口为60个交易日；财务杠杆和ROE取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+            "comparison": "总资产/净资产杠杆乘以基准指数60个交易日收益率，再乘以正ROE；横截面比较同一市场上行冲击下不同机构的盈利弹性。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设总资产/净资产可代表杠杆敞口；若客户资金占比很高，未调整杠杆可能高估自有资金杠杆，原文的调整后杠杆更优但需可得字段支持。",
+              "假设高杠杆在市场上行期放大利润，在下行期放大亏损；因子为带符号弹性，正向预期仅在市场上行或风险偏好改善时成立。",
+              "不将原文中国银河的10605亿元、4.66倍、12%等案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "df850bc65ccdeed1ca3810f5933433d329650598829f6ebae5dc035e0819bc15"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 MARKET_INDEX_CLOSE：wind_catalog 无基准市场指数日收盘点位字段，无法按公式计算60个交易日市场收益"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 MARKET_INDEX_CLOSE：wind_catalog 无基准市场指数日收盘点位字段，无法按公式计算60个交易日市场收益"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "LeverageMarketElasticity",
+                "candidate_ids": [
+                  "candidate_0006"
+                ],
+                "entity": "具备总资产、净资产、ROE_TTM、日收盘价与前收盘价有效数据的股票",
+                "family": "BalanceSheetElasticity",
+                "logic": "总资产扩张与杠杆率提升放大生息资产和投资规模，在盈利上行期提高净利润与ROE弹性；杠杆越高，对同一市场冲击的业绩弹性越大。个股差异来自各股总资产/净资产杠杆和正ROE水平；日频变化来自全市场等权平均日收益所代表的市场冲击。高杠杆且正ROE的股票在市场上涨日获得更高弹性信号，在市场下跌日则放大亏损弹性。",
+                "formula": "(TOTAL_ASSETS / EQUITY) * CS_MEAN(S_DQ_CLOSE / S_DQ_PRECLOSE - 1) * MAX(ROE_TTM, 0)",
+                "operators": {
+                  "CS_MEAN": "在每个A股交易日，对当日所有具备有效S_DQ_CLOSE和S_DQ_PRECLOSE且S_DQ_PRECLOSE>0的A股股票，计算(S_DQ_CLOSE/S_DQ_PRECLOSE-1)的等权截面均值；缺失值剔除，不填充；min_periods=20，有效股票数少于20时返回NaN；该均值作为当日市场收益冲击代理。",
+                  "MAX": "对ROE_TTM逐元素与0比较取较大值；ROE_TTM缺失时保持缺失。"
+                },
+                "inputs": {
+                  "TOTAL_ASSETS": "每只股票最近一期已公告总资产，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+                  "EQUITY": "每只股票同一报告期已公告归母净资产或股东权益，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+                  "ROE_TTM": "每只股票最近一期已公告滚动净资产收益率，小数，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+                  "S_DQ_CLOSE": "每只股票日收盘价，人民币元，日频，观察日可得；缺失不填充。",
+                  "S_DQ_PRECLOSE": "每只股票前收盘价，人民币元，日频，观察日可得；小于等于0或缺失不填充。"
+                },
+                "daily_update_variables": [
+                  "S_DQ_CLOSE",
+                  "S_DQ_PRECLOSE"
+                ],
+                "daily_change_mechanism": "每个交易日新增的S_DQ_CLOSE和S_DQ_PRECLOSE更新全市场等权平均日收益，该市场冲击与个股总资产/净资产杠杆及正ROE相乘，使高杠杆且盈利为正的股票在市场上涨日获得更高弹性信号，在市场下跌日获得更负的弹性信号。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；市场收益为当日S_DQ_CLOSE/S_DQ_PRECLOSE-1的截面等权均值；财务杠杆和ROE取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口或基期不足时保留NaN。",
+                "comparison": "总资产/净资产杠杆乘以当日A股等权平均日收益，再乘以正ROE；横截面比较同一市场冲击下不同股票的盈利弹性。",
+                "expected_direction": 0,
+                "assumptions": [
+                  "假设总资产/净资产可代表杠杆敞口；未调整客户资金占比，可能高估自有资金杠杆，原文调整后杠杆更优但需可得字段支持。",
+                  "假设高杠杆在市场上行期放大利润，在下行期放大亏损；因子为带符号弹性，方向依赖市场状态，故预期方向设为0。",
+                  "使用等权A股日收益均值作为市场冲击代理，因无基准市场指数收盘字段；该代理受成分和等权影响，与原文市场指数不完全一致。",
+                  "财务数据按公告日不晚于观察日的最新可得版本对齐；缺失或非正分母返回NaN。",
+                  "CS_MEAN的min_periods=20，有效股票数不足时返回NaN；日收盘价和前收盘价缺失不填充。",
+                  "不将原文中国银河的10605亿元、4.66倍、12%等案例数值作为常量或筛选条件。",
+                  "未考虑停牌、涨跌停等交易限制；2020-01-01之前原始记录不读取，窗口不足保留缺失。"
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s9"
+                  },
+                  {
+                    "source_id": "report_s81"
+                  },
+                  {
+                    "source_id": "report_s196"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": [],
+            "adjustment": "上一方案因缺少MARKET_INDEX_CLOSE（基准市场指数日收盘点位）无法计算60个交易日市场收益。本方案保留“杠杆放大市场冲击下盈利弹性”的经济机制，改用AShareEODPrices中的S_DQ_CLOSE和S_DQ_PRECLOSE构造全A股等权平均日收益作为市场冲击代理，并以CS_MEAN算子逐日计算；个股差异仍来自各股总资产/净资产杠杆和正ROE。该调整仅更换市场冲击的物理实现路径，不改变因子名称、候选编号和核心传导逻辑。"
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LeverageMarketElasticity",
+            "entity": "具备总资产、净资产、ROE_TTM、日收盘价和前收盘价有效数据的股票",
+            "family": "BalanceSheetElasticity",
+            "logic": "原文以总资产扩张和杠杆率提升解释业绩弹性：总资产/净资产杠杆放大生息资产与投资规模，在盈利上行期提高净利润和ROE；对同一市场冲击，高杠杆且ROE为正的股票盈利弹性更大，市场上涨时应有更高预期收益，市场下跌时亏损放大。个股差异来自各股总资产/净资产杠杆与正ROE；日频变化来自全A股等权平均日收益所代表的市场冲击。",
+            "formula": "(TOTAL_ASSETS / EQUITY) * CS_MEAN(S_DQ_CLOSE / S_DQ_PRECLOSE - 1) * MAX(ROE_TTM, 0)",
+            "operators": {
+              "CS_MEAN": "在每个A股交易日，对当日所有具备有效S_DQ_CLOSE和S_DQ_PRECLOSE且二者均大于0的A股股票，计算(S_DQ_CLOSE/S_DQ_PRECLOSE-1)的等权截面均值；缺失值剔除且不填充；min_periods=20，有效股票数少于20时返回NaN；该均值作为当日共同市场收益冲击代理。",
+              "MAX": "对ROE_TTM逐元素与0比较取较大值；ROE_TTM缺失时保持NaN，不做填充或插值。"
+            },
+            "inputs": {
+              "TOTAL_ASSETS": "每只股票最近一期已公告总资产，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "EQUITY": "每只股票同一报告期已公告归母净资产或股东权益，人民币元，低频；按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "ROE_TTM": "每只股票最近一期已公告滚动净资产收益率，小数，低频；按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+              "S_DQ_CLOSE": "每只A股股票观察日日收盘价，人民币元，日频，收盘后可得；用于逐日构造全A股等权平均日收益；缺失或非正不参与CS_MEAN。",
+              "S_DQ_PRECLOSE": "每只A股股票观察日前收盘价，人民币元，日频，观察日可得；用于逐日构造全A股等权平均日收益；小于等于0或缺失不参与CS_MEAN。"
+            },
+            "daily_update_variables": [
+              "S_DQ_CLOSE",
+              "S_DQ_PRECLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的S_DQ_CLOSE和S_DQ_PRECLOSE更新全A股等权平均日收益；该共同市场冲击与个股总资产/净资产杠杆及正ROE相乘，使同一冲击下高杠杆、正ROE股票获得更大弹性值；冲击为正和为负时符号相反。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；观察日为A股交易日；市场冲击使用观察日当日S_DQ_CLOSE/S_DQ_PRECLOSE计算，不滞后；财务字段按观察日实际可得的最新报告期快照对齐；CS_MEAN min_periods=20；2020-01-01之前原始记录不读取，数据不足时保留NaN。",
+            "comparison": "总资产/净资产杠杆乘以当日全A股等权平均日收益，再乘以MAX(ROE_TTM,0)；横截面比较同一共同市场冲击下不同股票的盈利弹性，个股差异来自杠杆和正ROE。选择全A股等权平均日收益作为市场冲击基准，是因为缺少可用基准指数收盘点位字段；该基准仅提供共同冲击，不替代个股敞口。",
+            "expected_direction": 0,
+            "assumptions": [
+              "总资产/净资产作为杠杆敞口代理；若金融机构客户资金占比较高，未调整杠杆可能高估自有资金杠杆，原文调整后杠杆更优但当前未假设客户资金字段可得。",
+              "保留正ROE条件（MAX(ROE_TTM,0)）以对应原文盈利上行期放大净利润弹性的机制；负ROE股票因子为0，不表达其亏损放大。",
+              "以全A股等权平均日收益代理市场冲击；该代理受成分和等权影响，与原文市场指数不完全一致，但只作为共同冲击，个股差异仍由杠杆和正ROE提供。",
+              "财务字段按公告日不晚于观察日的最新可得版本对齐；不同字段若最新报告期不同，按各自最新可得版本计算；缺失不填充，非正分母或总资产返回NaN。",
+              "日收盘价和前收盘价采用AShareEODPrices原始日行情口径，不进行复权调整；除权除息日可能使日收益代理产生偏差。",
+              "CS_MEAN仅使用当日有效价格股票，min_periods=20；有效股票数不足时因子为NaN。",
+              "不将原文中国银河的10605亿元、4.66倍、12%等案例数值作为常量、筛选条件或缺失替代值。",
+              "未考虑停牌、涨跌停、交易成本等限制；2020-01-01之前原始记录不读取，窗口或基期不足保留缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "adjustment": "本版保留因子名称LeverageMarketElasticity、candidate_0006及“杠杆放大市场冲击下盈利弹性”的核心机制。相较上一版，市场冲击的物理实现明确为基于AShareEODPrices的S_DQ_CLOSE/S_DQ_PRECLOSE逐日截面等权平均收益（CS_MEAN，min_periods=20），以替代不可得的基准指数收盘点位；个股差异仍由各股TOTAL_ASSETS/EQUITY杠杆与MAX(ROE_TTM,0)提供。该调整仅改变共同市场冲击的代理路径，不改变经济机制、候选编号或比较口径。",
+            "definition_sha256": "fcad1b58b51210e785f0b9838b3fd3e902ebd280b118a93390a67bdd0f0f0f8b"
+          },
+          "adjustment": "本版保留因子名称LeverageMarketElasticity、candidate_0006及“杠杆放大市场冲击下盈利弹性”的核心机制。相较上一版，市场冲击的物理实现明确为基于AShareEODPrices的S_DQ_CLOSE/S_DQ_PRECLOSE逐日截面等权平均收益（CS_MEAN，min_periods=20），以替代不可得的基准指数收盘点位；个股差异仍由各股TOTAL_ASSETS/EQUITY杠杆与MAX(ROE_TTM,0)提供。该调整仅改变共同市场冲击的代理路径，不改变经济机制、候选编号或比较口径。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_assets",
+                  "tot_shrhldr_eqy_excl_min_int"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_roe_ttm"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_preclose"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文以总资产扩张和杠杆率提升解释业绩弹性：总资产/净资产杠杆放大生息资产与投资规模，在盈利上行期提高净利润和ROE；对同一市场冲击，高杠杆且ROE为正的股票盈利弹性更大，市场上涨时应有更高预期收益，市场下跌时亏损放大。个股差异来自各股总资产/净资产杠杆与正ROE；日频变化来自全A股等权平均日收益所代表的市场冲击。",
+      "formula": "(TOTAL_ASSETS / EQUITY) * CS_MEAN(S_DQ_CLOSE / S_DQ_PRECLOSE - 1) * MAX(ROE_TTM, 0)",
+      "daily_update_variables": [
+        "S_DQ_CLOSE",
+        "S_DQ_PRECLOSE"
+      ],
+      "daily_change_mechanism": "每个交易日新增的S_DQ_CLOSE和S_DQ_PRECLOSE更新全A股等权平均日收益；该共同市场冲击与个股总资产/净资产杠杆及正ROE相乘，使同一冲击下高杠杆、正ROE股票获得更大弹性值；冲击为正和为负时符号相反。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文提出总资产较上年末增长23.92%、调整后杠杆从4.28倍升至4.66倍，推动年化ROE升至约12%，属于“扩表加杠杆→生息资产与投资规模扩张→净利润与ROE提升→业绩弹性增强”的传导。杠杆存量本身低频，但可作为对每日市场与利率冲击的敞口，与冲击变量交互后每日产生新的截面差异，因此不构成单纯沿用旧值。",
+          "generalization": {
+            "core_mechanism": "总资产扩张与杠杆率提升带动生息资产与投资规模扩大，净利润与ROE提升，业绩弹性增强",
+            "generalized_logic": "推广到所有资产负债表可得的金融机构：以总资产/净资产、调整后杠杆作为对市场收益与利率变动的敞口，杠杆越高，在盈利上行期净利润弹性越大（下行期亏损也放大）。原文的10605亿元、4.66倍与ROE 12%属于案例取值。",
+            "removed_constraints": [
+              "解除对中国银河单一主体与具体资产规模、杠杆倍数的限定：杠杆是通用资产负债表属性",
+              "解除对2026H1时点与年化ROE数值的限定",
+              "解除必须使用A股券商样本的限制：任何具备可比杠杆口径的金融机构均可"
+            ],
+            "retained_constraints": [
+              "必须保留杠杆/总资产扩张这一必要条件，并把弹性与市场或利率冲击配对，不能单独以杠杆水平断言收益",
+              "必须保留ROE或净利润作为传导终点",
+              "标的存在客户资金与自有资金混同问题时，须采用调整后杠杆口径"
+            ],
+            "proxies": [
+              "杠杆倍数乘以每日市场指数收益或利率变动：把存量杠杆转化为每日弹性敞口；局限是敞口仅随财报更新，且高杠杆在下行期放大亏损",
+              "总资产与净资产环比变动（季报）：直接度量扩表速度；局限是低频",
+              "ROE与ROA（半年、年度）：结果性验证指标"
+            ],
+            "daily_driver": "每日市场指数与利率的变动同个股杠杆敞口交互产生的弹性差异，以及财报期杠杆与总资产的更新",
+            "cross_section": "各机构杠杆倍数、总资产中客户资金与自有资金结构、生息资产占比的差异"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 代码未按 statement_type 选择报表口径，而是将同一报告期多个报表类型的值视为冲突并置 NaN；Wind 资产负债表和 TTM 表通常包含合并/母公司等多个报表类型，这会导致总资产、净资产和 ROE 大面积缺失。应依据数据字典确定并筛选正确的 statement_type，若无法确定则报 [MAPPING]。"
+    }
+  ],
+  "factors": [
+    {
+      "name": "LowPBRiskAppetiteRepair",
+      "entity": "具备PB、市场成交额、当期净利润与上年同期净利润有效数据的股票",
+      "family": "ValuationRepair",
+      "logic": "增量资金入市与风险偏好改善、行业盈利处于上行通道时，PB处于自身历史低位的公司估值修复空间更大。个股差异来自PB历史分位和净利润同比；日频变化来自PB更新与市场成交额相对60日均值的扩张，只有低估、风险偏好改善且盈利为正增长同时成立时才形成修复信号。",
+      "formula": "(1 - PERCENTILE_RANK(PB_LF, 750)) * MAX(MARKET_TURNOVER / MEAN(MARKET_TURNOVER, 60) - 1, 0) * MAX((NET_PROFIT_CURRENT - NET_PROFIT_PRIOR_YEAR_SAME_PERIOD) / ABS(NET_PROFIT_PRIOR_YEAR_SAME_PERIOD), 0)",
+      "operators": {
+        "ABS": "逐元素取绝对值，缺失保持缺失。",
+        "MAX": "逐元素与0比较取较大值，缺失保持缺失。",
+        "MEAN": "对MARKET_TURNOVER按交易日滚动60个交易日算术平均，min_periods=60，缺失不填充；该市场基准对所有股票相同。",
+        "PERCENTILE_RANK": "按股票分组，对PB_LF取包含当前值在内的过去750个交易日滚动百分位排名，min_periods=250；返回0到1，0为窗口最低、1为最高，并列取平均秩；不足min_periods返回NaN。"
+      },
+      "inputs": {
+        "PB_LF": "观察日个股PB(LF)估值，倍数，日频，由当日收盘价与最新可得净资产计算；缺失日不填充。",
+        "MARKET_TURNOVER": "观察日A股市场总成交额，人民币元，日频；缺失日不填充。",
+        "NET_PROFIT_CURRENT": "每只股票最近一期已公告归母净利润，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+        "NET_PROFIT_PRIOR_YEAR_SAME_PERIOD": "与NET_PROFIT_CURRENT同口径、同报告期的上年同期归母净利润快照，人民币元，低频，由上游按观察日可得版本提供；等于0或缺失为NaN。"
+      },
+      "daily_update_variables": [
+        "PB_LF",
+        "MARKET_TURNOVER"
+      ],
+      "daily_change_mechanism": "每个交易日PB更新改变其在过去750个交易日中的历史分位，市场成交额更新改变其相对60日均值的扩张幅度；两者与最新净利润同比共同决定低估、风险偏好改善和盈利上行的三重条件信号。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；PB历史分位窗口750个交易日、最少250个有效值；市场成交额窗口60个交易日；净利润同比取观察日可得的最新报告期与同口径上年同期；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+      "comparison": "1减PB的750日历史分位，乘以市场成交额相对60日均值的正偏离，再乘以净利润同比的正值；PB历史分位越低、成交额扩张越强、盈利同比增长越高，修复信号越强。",
+      "expected_direction": 1,
+      "assumptions": [
+        "假设PB历史分位可代表相对自身估值高低，市场成交额相对60日均值的扩张可代表风险偏好和增量资金改善，净利润同比为正可代表盈利上行。",
+        "若上年同期净利润小于等于0，同比口径不稳定，按缺失处理；若上游只能提供已计算同比而不提供上年同期快照，则不符合本公式输入要求。",
+        "未将基金持仓比例纳入公式，因为原文只将其作为行业低估佐证；本因子保留低估、风险偏好改善和盈利上行三个必要条件。",
+        "不将原文中国银河的1.2倍PB、14.24元、1-1.9xPB区间等案例估值结论作为常量或筛选条件。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s188",
+          "line_start": 662,
+          "line_end": 662,
+          "quote": "增量资金入市趋势不改，稳增长下政策发力有望改善风险偏好，证券行业估值和基金持仓双低，行业盈利仍处于上行通道，估值修复空间可期。 "
+        },
+        {
+          "source_id": "report_s189",
+          "line_start": 664,
+          "line_end": 664,
+          "quote": "公司业务综合优势突出，财富管理深化转型，泛自营持续完善多资产、多策略、均衡配置投资框架。预计公司2026-2027 年归母净利润为 147.6/173.7 亿元，考虑公司近年来估值区间在 1-1.9xPB，当前景气度同样上行，政策催化可期，给予 2026 年 1.2 倍 PB 估值，A  股合理价值为 14.24 元/股，鉴于 AH 溢价对应 H  股合理价值 9.21 港元/股，维持 A、H 股“买入”评级。（HKD/CNY=0.86） "
+        },
+        {
+          "source_id": "report_s190",
+          "line_start": 666,
+          "line_end": 704,
+          "quote": "#### 图  14：中国银河的 PB（LF）估值和收盘价（元） \n![图  14：中国银河的 PB（LF）估值和收盘价（元） ](report-parsed-markdown/research_parsed/20260901/00/cirs_new/figure/figure_10/14_500056224_20260831_5460024725895505528_15.png, \"中国银河 601881.SH\n25.000\n20.000\n15.000\n10.000\n5.000\n0.000\n18/08/31\n18/12/31\n19/04/30\n19/08/31\n19/12/31\n20/04/30\n20/08/31\n20/12/31\n21/04/30\n21/08/31\n21/12/31\n22/04/30\n22/08/31\n22/12/31\n23/04/30\n23/08/31\n23/12/31\n24/04/30\n24/08/31\n24/12/31\n25/04/30\n25/08/31\n25/12/31\n26/04/30\n收盘价\n1.856X\n1.625X\n1.394X\n1.163X\n0.932X\nNBOU\")"
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文构建了“增量资金入市与政策发力改善风险偏好，行业盈利处于上行通道，估值与基金持仓双低带来估值修复”的投资判断，并落到PB估值上，属于可检验的估值修复机制。个股PB由每日收盘价与净资产计算，每日更新；市场成交额、两融余额等风险偏好代理也是日频的。各券商PB水平与历史分位不同，截面可比。原文的1.2倍PB与14.24元属于估值结论，不作为因子取值。",
+          "generalization": {
+            "core_mechanism": "增量资金入市与政策发力改善风险偏好，行业盈利处于上行通道，低估值与低机构持仓带来估值修复",
+            "generalized_logic": "推广到证券及金融板块个股：以个股PB相对自身历史分位和同业分位衡量低估程度，以每日成交额、两融余额、新发基金规模等刻画风险偏好改善的催化，低估且催化出现时预期估值修复。原文的单一目标价与评级只是估值结论实例。",
+            "removed_constraints": [
+              "解除对中国银河单一标的与1.2倍PB、14.24元合理价值的限定：具体倍数属于估值结论而非机制",
+              "解除对AH溢价换算及汇率常数的依赖",
+              "解除对2026-2027年盈利预测数值的强制要求"
+            ],
+            "retained_constraints": [
+              "必须同时保留低估（PB分位偏低）与风险偏好改善两个必要条件，只取其一则不构成原文机制",
+              "必须保留盈利处于上行通道这一方向性条件，以避免低估值陷阱",
+              "标的必须具备可得的PB与净资产口径"
+            ],
+            "proxies": [
+              "PB(LF)：价格日频、净资产按财报更新，每日可计算；局限是净资产变动低频，PB日频变化主要来自价格",
+              "PB相对自身历史分位数与行业内分位：度量低估程度；局限是分位窗口选择影响结论",
+              "市场成交额、两融余额、新发基金份额：风险偏好与增量资金代理，其中前两者日频，新发规模为周或月度；局限是无法直接观测政策变量"
+            ],
+            "daily_driver": "个股每日收盘价带来的PB与其历史分位更新，以及市场成交额、两融余额的每日变化",
+            "cross_section": "各券商PB水平、历史分位、盈利预期修正方向与资产质量的差异"
+          }
+        }
+      ],
+      "definition_sha256": "29677bcec0d695e85caea709c482d7a6a06672ad4d24e33136372c154eb4699d",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LowPBRiskAppetiteRepair",
+            "entity": "具备PB、市场成交额、当期净利润与上年同期净利润有效数据的股票",
+            "family": "ValuationRepair",
+            "logic": "增量资金入市与风险偏好改善、行业盈利处于上行通道时，PB处于自身历史低位的公司估值修复空间更大。个股差异来自PB历史分位和净利润同比；日频变化来自PB更新与市场成交额相对60日均值的扩张，只有低估、风险偏好改善且盈利为正增长同时成立时才形成修复信号。",
+            "formula": "(1 - PERCENTILE_RANK(PB_LF, 750)) * MAX(MARKET_TURNOVER / MEAN(MARKET_TURNOVER, 60) - 1, 0) * MAX((NET_PROFIT_CURRENT - NET_PROFIT_PRIOR_YEAR_SAME_PERIOD) / ABS(NET_PROFIT_PRIOR_YEAR_SAME_PERIOD), 0)",
+            "operators": {
+              "ABS": "逐元素取绝对值，缺失保持缺失。",
+              "MAX": "逐元素与0比较取较大值，缺失保持缺失。",
+              "MEAN": "对MARKET_TURNOVER按交易日滚动60个交易日算术平均，min_periods=60，缺失不填充；该市场基准对所有股票相同。",
+              "PERCENTILE_RANK": "按股票分组，对PB_LF取包含当前值在内的过去750个交易日滚动百分位排名，min_periods=250；返回0到1，0为窗口最低、1为最高，并列取平均秩；不足min_periods返回NaN。"
+            },
+            "inputs": {
+              "PB_LF": "观察日个股PB(LF)估值，倍数，日频，由当日收盘价与最新可得净资产计算；缺失日不填充。",
+              "MARKET_TURNOVER": "观察日A股市场总成交额，人民币元，日频；缺失日不填充。",
+              "NET_PROFIT_CURRENT": "每只股票最近一期已公告归母净利润，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+              "NET_PROFIT_PRIOR_YEAR_SAME_PERIOD": "与NET_PROFIT_CURRENT同口径、同报告期的上年同期归母净利润快照，人民币元，低频，由上游按观察日可得版本提供；等于0或缺失为NaN。"
+            },
+            "daily_update_variables": [
+              "PB_LF",
+              "MARKET_TURNOVER"
+            ],
+            "daily_change_mechanism": "每个交易日PB更新改变其在过去750个交易日中的历史分位，市场成交额更新改变其相对60日均值的扩张幅度；两者与最新净利润同比共同决定低估、风险偏好改善和盈利上行的三重条件信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB历史分位窗口750个交易日、最少250个有效值；市场成交额窗口60个交易日；净利润同比取观察日可得的最新报告期与同口径上年同期；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+            "comparison": "1减PB的750日历史分位，乘以市场成交额相对60日均值的正偏离，再乘以净利润同比的正值；PB历史分位越低、成交额扩张越强、盈利同比增长越高，修复信号越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设PB历史分位可代表相对自身估值高低，市场成交额相对60日均值的扩张可代表风险偏好和增量资金改善，净利润同比为正可代表盈利上行。",
+              "若上年同期净利润小于等于0，同比口径不稳定，按缺失处理；若上游只能提供已计算同比而不提供上年同期快照，则不符合本公式输入要求。",
+              "未将基金持仓比例纳入公式，因为原文只将其作为行业低估佐证；本因子保留低估、风险偏好改善和盈利上行三个必要条件。",
+              "不将原文中国银河的1.2倍PB、14.24元、1-1.9xPB区间等案例估值结论作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "29677bcec0d695e85caea709c482d7a6a06672ad4d24e33136372c154eb4699d"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_LowPBRiskAppetiteRepair(df):\n    \"\"\"\n    计算 LowPBRiskAppetiteRepair 日频因子。\n\n    已审核公式：\n        (1 - PERCENTILE_RANK(PB_LF, 750))\n        * MAX(MARKET_TURNOVER / MEAN(MARKET_TURNOVER, 60) - 1, 0)\n        * MAX((NET_PROFIT_CURRENT - NET_PROFIT_PRIOR_YEAR_SAME_PERIOD)\n              / ABS(NET_PROFIT_PRIOR_YEAR_SAME_PERIOD), 0)\n\n    实现口径：\n    - PB_LF 来自 Wind 字段 s_val_pb_new，按证券、交易日去重后使用，缺失不填充。\n    - MARKET_TURNOVER 为 A 股市场日成交额汇总，按交易日滚动 60 日算术平均；\n      缺失不填充，min_periods=60。\n    - PB 历史分位按证券分组、交易日排序，使用包含当前值在内的过去 750 个交易日，\n      min_periods=250，返回 0 到 1，0 为窗口最低、1 为窗口最高，并列取平均秩。\n    - 财务数据仅使用 Wind 合并报表累计口径（含合并报表调整版本），\n      按公告日不晚于观察日的最新可得版本对齐。\n    - 当前净利润取观察日已公告的最新报告期；上年同期取该报告期上一年同期。\n    - 按审核假设，上年同期净利润小于等于 0 或缺失时同比口径不稳定，置为缺失。\n    - 仅输出 2020-01-01 起的 A 股交易日，按日频返回 date、instrument、factor。\n    \"\"\"\n    required_columns = {\n        \"AShareEODDerivativeIndicator\": [\"s_info_windcode\", \"trade_dt\", \"s_val_pb_new\"],\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_amount\"],\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"statement_type\",\n            \"net_profit_excl_min_int_inc\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    for table_name, cols in required_columns.items():\n        if table_name not in df:\n            raise ValueError(f\"缺少输入表: {table_name}\")\n        missing_cols = [c for c in cols if c not in df[table_name].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table_name} 缺少列: {missing_cols}\")\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n    start_date = pd.Timestamp(\"2020-01-01\")\n    inf_vals = [float(\"inf\"), float(\"-inf\")]\n\n    # ------------------------------------------------------------------\n    # 交易日历：严格使用传入的 AShareCalendar.trade_days\n    # ------------------------------------------------------------------\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"date\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\").dt.normalize()\n    cal = cal.dropna(subset=[\"date\"])\n    cal = cal[cal[\"date\"] >= start_date][[\"date\"]]\n    cal = cal.drop_duplicates().sort_values(\"date\").reset_index(drop=True)\n    if cal.empty:\n        return empty_result\n\n    # ------------------------------------------------------------------\n    # PB(LF) 日频数据\n    # ------------------------------------------------------------------\n    pb = df[\"AShareEODDerivativeIndicator\"].copy()\n    raw_code = pb[\"s_info_windcode\"]\n    pb[\"date\"] = pd.to_datetime(pb[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    pb[\"instrument\"] = raw_code.astype(str).str.strip()\n    pb.loc[raw_code.isna(), \"instrument\"] = pd.NA\n    pb[\"instrument\"] = pb[\"instrument\"].replace({\"\": pd.NA})\n    pb[\"PB_LF\"] = pd.to_numeric(pb[\"s_val_pb_new\"], errors=\"coerce\")\n    pb = pb.dropna(subset=[\"date\", \"instrument\"])\n    pb = pb[pb[\"date\"] >= start_date].copy()\n    pb[\"PB_LF\"] = pb[\"PB_LF\"].replace(inf_vals, float(\"nan\"))\n    pb = pb[[\"date\", \"instrument\", \"PB_LF\"]].copy()\n    if not pb.empty:\n        pb = pb.groupby(\n            [\"date\", \"instrument\"], as_index=False, sort=False\n        )[\"PB_LF\"].mean()\n\n    # ------------------------------------------------------------------\n    # 个股成交额汇总为 A 股市场总成交额\n    # ------------------------------------------------------------------\n    px = df[\"AShareEODPrices\"].copy()\n    raw_code = px[\"s_info_windcode\"]\n    px[\"date\"] = pd.to_datetime(px[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    px[\"instrument\"] = raw_code.astype(str).str.strip()\n    px.loc[raw_code.isna(), \"instrument\"] = pd.NA\n    px[\"instrument\"] = px[\"instrument\"].replace({\"\": pd.NA})\n    px[\"s_dq_amount\"] = pd.to_numeric(px[\"s_dq_amount\"], errors=\"coerce\")\n    px = px.dropna(subset=[\"date\", \"instrument\"])\n    px = px[px[\"date\"] >= start_date].copy()\n    px = px[[\"date\", \"instrument\", \"s_dq_amount\"]].copy()\n\n    if not px.empty:\n        px = px.groupby(\n            [\"date\", \"instrument\"], as_index=False, sort=False\n        )[\"s_dq_amount\"].mean()\n        market = (\n            px.groupby(\"date\", as_index=False, sort=False)[\"s_dq_amount\"]\n            .sum(min_count=1)\n            .rename(columns={\"s_dq_amount\": \"mkt_turnover\"})\n        )\n    else:\n        market = pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"mkt_turnover\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    # ------------------------------------------------------------------\n    # 财务数据：合并报表累计口径（含调整版本）\n    # Wind AShareIncome statement_type 映射：\n    #   408001000 = 合并报表\n    #   408003000 = 合并报表(调整)\n    # 不使用单季度报表或母公司报表口径。\n    # ------------------------------------------------------------------\n    inc = df[\"AShareIncome\"].copy()\n    raw_code = inc[\"s_info_windcode\"]\n    inc[\"instrument\"] = raw_code.astype(str).str.strip()\n    inc.loc[raw_code.isna(), \"instrument\"] = pd.NA\n    inc[\"instrument\"] = inc[\"instrument\"].replace({\"\": pd.NA})\n    inc[\"report_period\"] = pd.to_datetime(\n        inc[\"report_period\"], errors=\"coerce\"\n    ).dt.normalize()\n    inc[\"ann_dt\"] = pd.to_datetime(inc[\"ann_dt\"], errors=\"coerce\").dt.normalize()\n    inc[\"net_profit\"] = pd.to_numeric(\n        inc[\"net_profit_excl_min_int_inc\"], errors=\"coerce\"\n    )\n    inc[\"statement_type\"] = (\n        inc[\"statement_type\"]\n        .astype(str)\n        .str.strip()\n        .str.replace(r\"\\.0$\", \"\", regex=True)\n    )\n\n    inc_instruments = inc[\"instrument\"].dropna().unique()\n\n    inc = inc.dropna(subset=[\"instrument\", \"report_period\", \"ann_dt\"])\n    inc = inc[inc[\"ann_dt\"] >= start_date].copy()\n    inc[\"net_profit\"] = inc[\"net_profit\"].replace(inf_vals, float(\"nan\"))\n    inc = inc[inc[\"statement_type\"].isin([\"408001000\", \"408003000\"])].copy()\n\n    if not inc.empty:\n        # 同一证券、报告期、公告日、报表类型内，若净利润唯一则保留，否则缺失。\n        grouped_inc = inc.groupby(\n            [\"instrument\", \"report_period\", \"ann_dt\", \"statement_type\"],\n            as_index=False,\n            sort=False,\n        ).agg(\n            np_min=(\"net_profit\", \"min\"),\n            np_nunique=(\"net_profit\", \"nunique\"),\n        )\n        grouped_inc[\"net_profit\"] = grouped_inc[\"np_min\"].where(\n            grouped_inc[\"np_nunique\"] <= 1\n        )\n        grouped_inc[\"type_priority\"] = grouped_inc[\"statement_type\"].map(\n            {\"408001000\": 1, \"408003000\": 2}\n        ).fillna(0)\n        grouped_inc[\"_has_np\"] = grouped_inc[\"net_profit\"].notna()\n\n        # 同一公告日同时存在普通合并报表与调整版时，优先使用有有效值的调整版；\n        # 若调整版无有效值，则回退到普通合并报表。\n        grouped_inc = grouped_inc.sort_values(\n            [\"_has_np\", \"type_priority\"], ascending=[False, False]\n        )\n        versions = grouped_inc.drop_duplicates(\n            subset=[\"instrument\", \"report_period\", \"ann_dt\"], keep=\"first\"\n        )\n        versions = (\n            versions[[\"instrument\", \"report_period\", \"ann_dt\", \"net_profit\"]]\n            .sort_values([\"ann_dt\", \"instrument\", \"report_period\"])\n            .reset_index(drop=True)\n        )\n    else:\n        versions = pd.DataFrame(\n            columns=[\"instrument\", \"report_period\", \"ann_dt\", \"net_profit\"]\n        )\n\n    # ------------------------------------------------------------------\n    # 观察区间与证券范围\n    # ------------------------------------------------------------------\n    daily_max_candidates = []\n    if not pb.empty and not pd.isna(pb[\"date\"].max()):\n        daily_max_candidates.append(pb[\"date\"].max())\n    if not px.empty and not pd.isna(px[\"date\"].max()):\n        daily_max_candidates.append(px[\"date\"].max())\n    if not daily_max_candidates:\n        return empty_result\n\n    daily_max = max(daily_max_candidates)\n    dates = cal[\n        (cal[\"date\"] >= start_date) & (cal[\"date\"] <= daily_max)\n    ][\"date\"]\n    dates = dates.drop_duplicates().sort_values().reset_index(drop=True)\n    if dates.empty:\n        return empty_result\n\n    inst_series = []\n    if not pb.empty:\n        inst_series.append(pb[\"instrument\"])\n    if not px.empty:\n        inst_series.append(px[\"instrument\"])\n    if len(inc_instruments) > 0:\n        inst_series.append(pd.Series(inc_instruments, dtype=\"object\"))\n    if not inst_series:\n        return empty_result\n\n    instruments = pd.Index(\n        pd.unique(pd.concat(inst_series, ignore_index=True).dropna())\n    ).sort_values()\n    if len(instruments) == 0:\n        return empty_result\n\n    # 交易日 × 证券日频观察面板；缺失输入保留 NaN。\n    panel = pd.MultiIndex.from_product(\n        [dates.tolist(), instruments.tolist()], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    panel[\"_row_id\"] = range(len(panel))\n\n    panel = panel.merge(pb, on=[\"date\", \"instrument\"], how=\"left\", sort=False)\n\n    # ------------------------------------------------------------------\n    # 市场成交额相对 60 日均值的扩张幅度\n    # ------------------------------------------------------------------\n    market_daily = pd.DataFrame({\"date\": dates})\n    market_daily = market_daily.merge(market, on=\"date\", how=\"left\", sort=False)\n    market_daily = market_daily.sort_values(\"date\").reset_index(drop=True)\n\n    mkt_turnover = market_daily[\"mkt_turnover\"]\n    mean_60 = mkt_turnover.rolling(window=60, min_periods=60).mean()\n    market_expansion = mkt_turnover / mean_60 - 1.0\n    market_expansion = market_expansion.replace(inf_vals, float(\"nan\"))\n    market_expansion = market_expansion.clip(lower=0)\n    market_daily[\"market_expansion\"] = market_expansion\n\n    panel = panel.merge(\n        market_daily[[\"date\", \"market_expansion\"]],\n        on=\"date\",\n        how=\"left\",\n        sort=False,\n    )\n\n    # ------------------------------------------------------------------\n    # PB 过去 750 个交易日滚动百分位排名\n    # ------------------------------------------------------------------\n    p_sorted = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n    grouped_pb = p_sorted.groupby(\"instrument\", sort=False)[\"PB_LF\"]\n\n    pb_rank = grouped_pb.rolling(window=750, min_periods=250).rank(\n        method=\"average\"\n    )\n    pb_rank = pb_rank.reset_index(level=0, drop=True)\n\n    pb_count = grouped_pb.rolling(window=750, min_periods=250).count()\n    pb_count = pb_count.reset_index(level=0, drop=True)\n\n    # 0 为窗口最低、1 为窗口最高；并列由 average 平均秩处理。\n    pb_pct_rank = (pb_rank - 1.0) / (pb_count - 1.0)\n    pb_pct_rank = pb_pct_rank.replace(inf_vals, float(\"nan\"))\n    p_sorted[\"low_pb_score\"] = 1.0 - pb_pct_rank\n\n    panel = panel.merge(\n        p_sorted[[\"_row_id\", \"low_pb_score\"]],\n        on=\"_row_id\",\n        how=\"left\",\n        sort=False,\n    )\n\n    # ------------------------------------------------------------------\n    # 财务数据对齐：当前净利润与同报告期上年同期净利润\n    # ------------------------------------------------------------------\n    if versions.empty:\n        panel[\"profit_growth\"] = float(\"nan\")\n    else:\n        # 每个报告期的首次公告日，用于确定观察日已公告的最新报告期。\n        first_ann = versions.groupby(\n            [\"instrument\", \"report_period\"], as_index=False, sort=False\n        )[\"ann_dt\"].min()\n\n        schedule = first_ann.sort_values(\n            [\"ann_dt\", \"instrument\", \"report_period\"]\n        ).reset_index(drop=True)\n        schedule[\"current_report_period\"] = schedule.groupby(\n            \"instrument\", sort=False\n        )[\"report_period\"].cummax()\n\n        schedule_day = schedule.groupby(\n            [\"instrument\", \"ann_dt\"], as_index=False, sort=False\n        )[\"current_report_period\"].max()\n        schedule_day = schedule_day.sort_values(\n            [\"ann_dt\", \"instrument\"]\n        ).reset_index(drop=True)\n\n        fin_left = panel[[\"_row_id\", \"date\", \"instrument\"]].copy()\n        fin_left = fin_left.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        fin_left = pd.merge_asof(\n            fin_left,\n            schedule_day,\n            left_on=\"date\",\n            right_on=\"ann_dt\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n        fin_left = fin_left.drop(columns=[\"ann_dt\"], errors=\"ignore\")\n\n        # 当前报告期净利润：取观察日当时该报告期最新可得版本。\n        cur_left = fin_left[fin_left[\"current_report_period\"].notna()].copy()\n        cur_left[\"report_period\"] = cur_left[\"current_report_period\"]\n        cur_left = cur_left.sort_values(\n            [\"date\", \"instrument\", \"report_period\"]\n        ).reset_index(drop=True)\n\n        cur_right = versions.sort_values(\n            [\"ann_dt\", \"instrument\", \"report_period\"]\n        ).reset_index(drop=True)\n\n        if cur_left.empty:\n            cur_merged = cur_left.copy()\n            cur_merged[\"NET_PROFIT_CURRENT\"] = float(\"nan\")\n        else:\n            cur_merged = pd.merge_asof(\n                cur_left,\n                cur_right,\n                left_on=\"date\",\n                right_on=\"ann_dt\",\n                left_by=[\"instrument\", \"report_period\"],\n                right_by=[\"instrument\", \"report_period\"],\n                direction=\"backward\",\n                suffixes=(\"\", \"_fin\"),\n            )\n            cur_merged = cur_merged.rename(\n                columns={\"net_profit\": \"NET_PROFIT_CURRENT\"}\n            )\n\n        cur_invalid = fin_left[fin_left[\"current_report_period\"].isna()].copy()\n        cur_invalid[\"NET_PROFIT_CURRENT\"] = float(\"nan\")\n        cur_all = pd.concat(\n            [cur_merged, cur_invalid], ignore_index=True, sort=False\n        )\n        cur_all = cur_all[\n            [\n                \"_row_id\",\n                \"date\",\n                \"instrument\",\n                \"current_report_period\",\n                \"NET_PROFIT_CURRENT\",\n            ]\n        ].copy()\n\n        # 上年同期报告期净利润。\n        cur_all[\"prior_report_period\"] = (\n            cur_all[\"current_report_period\"] - pd.DateOffset(years=1)\n        )\n        prior_left = cur_all[cur_all[\"prior_report_period\"].notna()].copy()\n        prior_left = prior_left.rename(columns={\"prior_report_period\": \"report_period\"})\n        prior_left = prior_left.sort_values(\n            [\"date\", \"instrument\", \"report_period\"]\n        ).reset_index(drop=True)\n\n        if prior_left.empty:\n            prior_merged = prior_left.copy()\n            prior_merged[\"NET_PROFIT_PRIOR_YEAR_SAME_PERIOD\"] = float(\"nan\")\n        else:\n            prior_merged = pd.merge_asof(\n                prior_left,\n                cur_right,\n                left_on=\"date\",\n                right_on=\"ann_dt\",\n                left_by=[\"instrument\", \"report_period\"],\n                right_by=[\"instrument\", \"report_period\"],\n                direction=\"backward\",\n                suffixes=(\"\", \"_fin\"),\n            )\n            prior_merged = prior_merged.rename(\n                columns={\"net_profit\": \"NET_PROFIT_PRIOR_YEAR_SAME_PERIOD\"}\n            )\n\n        prior_invalid = cur_all[cur_all[\"prior_report_period\"].isna()].copy()\n        prior_invalid[\"NET_PROFIT_PRIOR_YEAR_SAME_PERIOD\"] = float(\"nan\")\n        prior_all = pd.concat(\n            [prior_merged, prior_invalid], ignore_index=True, sort=False\n        )\n        prior_all = prior_all[\n            [\"_row_id\", \"NET_PROFIT_PRIOR_YEAR_SAME_PERIOD\"]\n        ].copy()\n\n        fin = cur_all[[\"_row_id\", \"NET_PROFIT_CURRENT\"]].merge(\n            prior_all, on=\"_row_id\", how=\"left\", sort=False\n        )\n\n        current_profit = pd.to_numeric(fin[\"NET_PROFIT_CURRENT\"], errors=\"coerce\")\n        prior_profit = pd.to_numeric(\n            fin[\"NET_PROFIT_PRIOR_YEAR_SAME_PERIOD\"], errors=\"coerce\"\n        )\n\n        # 按审核假设：上年同期净利润小于等于 0 或缺失时，同比口径不稳定，置缺失。\n        prior_profit_valid = prior_profit.where(prior_profit > 0.0)\n        profit_growth = (\n            current_profit - prior_profit_valid\n        ) / prior_profit_valid.abs()\n        profit_growth = profit_growth.replace(inf_vals, float(\"nan\"))\n        profit_growth = profit_growth.clip(lower=0)\n        fin[\"profit_growth\"] = profit_growth\n\n        panel = panel.merge(\n            fin[[\"_row_id\", \"profit_growth\"]],\n            on=\"_row_id\",\n            how=\"left\",\n            sort=False,\n        )\n\n    if \"profit_growth\" not in panel.columns:\n        panel[\"profit_growth\"] = float(\"nan\")\n\n    # ------------------------------------------------------------------\n    # 合成因子\n    # ------------------------------------------------------------------\n    factor = (\n        panel[\"low_pb_score\"]\n        * panel[\"market_expansion\"]\n        * panel[\"profit_growth\"]\n    )\n    factor = factor.replace(inf_vals, float(\"nan\"))\n    factor = pd.to_numeric(factor, errors=\"coerce\")\n\n    result = panel[[\"date\", \"instrument\"]].copy()\n    result[\"factor\"] = factor\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return result[[\"date\", \"instrument\", \"factor\"]]",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_pb_new"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "statement_type",
+              "net_profit_excl_min_int_inc"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_pb_new AS \"s_val_pb_new\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.net_profit_excl_min_int_inc AS \"net_profit_excl_min_int_inc\"\nFROM AShareIncome w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [
+            "先用全部交易日与全部证券的笛卡尔积构造稠密面板，再对这块大面板反复 merge 和分组滚动，股票池较大时内存与耗时都会明显偏高；建议直接在长表或按 (date, instrument) 的实际有效组合上，按证券计算 PB 滚动分位，按交易日计算市场成交额滚动均值，并按 instrument 做财务 asof 对齐，避免每日对全部证券展开。",
+            "财务对齐（先构造 first_ann/cummax 再 merge_asof）和大面板的多次 sort_values、merge 都作用在整块面板上，其中包含大量全为 NaN 的行；建议先在去重后的 (instrument, report_period, ann_dt) 小表上完成版本选择与同比计算，再按 _row_id 精确回填，以减少重复排序与合并开销。"
+          ],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "净利润同比把上年同期净利润小于0（负值）也置为NaN，标准写的是“等于0或缺失为NaN”，且最终公式分母带有 ABS(NET_PROFIT_PRIOR_YEAR_SAME_PERIOD)，其作用正是在上年同期为负时保留 (本期-去年)/|去年| 的扭亏信号。当前写法会把这些股票 profit_growth 全部置NaN，偏离公式/输入口径并丢失截面差异。应仅在上年同期为0或缺失时置NaN，负值保留并交由 ABS 计算。；对 AShareIncome 仅按 statement_type==\"408001000\" 硬编码过滤并假定其为合并报表口径，属未验证的编码假设；若同一报告期的修订/调整版本存放在其它 statement_type 下，会被整体丢弃，使“按观察日最新可得版本、历史修订”要求失效而使用过时净利润。应确认该编码确为取得归母净利润所需口径，并保证同一报告期的最新修订版本被正确采用、不误删。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "上年同期净利润小于等于0时应按缺失处理，当前仅将等于0置为缺失，负值仍参与同比计算，违反假设；应改为仅保留大于0的上年同期净利润。；AShareIncome 的 statement_type 未处理，同一公告日存在合并/母公司等多版本净利润时当前实现会全部置为缺失，导致大量股票无因子值；应使用明确的合并报表口径或按规范报告 [MAPPING]，不能以缺失替代必要映射。"
+          }
+        ]
+      },
+      "source_report": "14_500056224_20260831_5460024725895505528.md",
+      "code_file": "LowPBRiskAppetiteRepair.py",
+      "sql_file": "LowPBRiskAppetiteRepair.sql"
+    },
+    {
+      "name": "MarginFinancingBalanceExposure",
+      "entity": "具备融出资金、总资产与市场两融余额有效数据的股票",
+      "family": "CapitalIntermediationExposure",
+      "logic": "市场交易活跃度提升和融资需求增长推动两融余额扩张，进而带动两融利息收入增长；融出资金/总资产越高的机构，对市场两融余额扩张的利息收入弹性越大，预期盈利稳定性改善越明显。个股差异来自两融业务敞口，日频变化来自市场两融余额相对20日均值的扩张。",
+      "formula": "(MARGIN_LENDING_BALANCE / TOTAL_ASSETS) * (MARKET_MARGIN_BALANCE / MEAN(MARKET_MARGIN_BALANCE, 20) - 1)",
+      "operators": {
+        "MEAN": "对MARKET_MARGIN_BALANCE按交易日滚动20个交易日算术平均，min_periods=20，缺失不填充；该市场基准对所有股票相同。"
+      },
+      "inputs": {
+        "MARGIN_LENDING_BALANCE": "每只股票最近一期已公告的融出资金或融资融券业务余额，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+        "TOTAL_ASSETS": "每只股票同一报告期已公告总资产，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+        "MARKET_MARGIN_BALANCE": "观察日沪深两市融资融券余额，人民币元，日频；缺失日不填充。"
+      },
+      "daily_update_variables": [
+        "MARKET_MARGIN_BALANCE"
+      ],
+      "daily_change_mechanism": "每个交易日市场两融余额更新，改变其相对20个交易日均值的扩张幅度；与个股融出资金/总资产相乘后，使高两融敞口股票在两融余额扩张日获得更高信号。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；市场两融余额窗口为20个交易日；财务敞口取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+      "comparison": "市场两融余额相对过去20个交易日均值的偏离，乘以个股融出资金/总资产占比；横截面比较同一两融扩张冲击下不同机构的利息收入敏感度。",
+      "expected_direction": 1,
+      "assumptions": [
+        "假设融出资金/总资产可代表两融业务敞口，且市场两融余额扩张能转化为个股两融利息收入；若利差收窄或份额下降，则转化可能弱化。",
+        "未使用两融利息收入/利息收入作为主口径，因为融出资金/总资产与市场余额的资产负债表口径更直接匹配；缺失时保留NaN。",
+        "不将原文中国银河的1647.57亿元、21.0%、33.05亿元等案例数值作为常量或筛选条件。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6",
+          "line_start": 11,
+          "line_end": 11,
+          "quote": "市场活跃度回升叠加客户基础壮大，财富管理、投资交易与资本中介业务共同推动业绩增长。（1）财富管理业务：市场活跃度回升叠加客户基础扩容，推动经纪业务手续费净收入达到 55.92 亿元，同比增长 53.34%；代销金融产品业务收入 4.60 亿元，同比增长 95.50%。截至 2026H1 末，公司客户总数突破 2050 万户，金融产品保有规模较上年末增长 13.9%，客户基础与财富管理服务体系持续完善，有望推动经纪业务向综合财富管理加快转型。（2）投资交易业务：自营投资收益 75.77 亿元，同比+6%；自营权益类/净资本回落至 27.98%，公司持续优化权益、固定收益及衍生品投资布局，有助于增强投资业务稳定性。 （3）融资融券业务稳步扩张：截至 2026H1 末融资融券余额较上年末增长 21.0%，"
+        },
+        {
+          "source_id": "report_s7",
+          "line_start": 13,
+          "line_end": 13,
+          "quote": "利息收入 33.05 亿元，同比增长 20.3%；随着市场交易活跃度提升及客户融资需求增长，资本中介业务有望继续贡献稳定收入。（4）投行业务收入 3.38 亿元，同比+6.8%。债券承销规模增速高于行业平均增速。 "
+        },
+        {
+          "source_id": "report_s178",
+          "line_start": 621,
+          "line_end": 621,
+          "quote": "据 Wind 数据，2026 上半年沪深两市两融余额 3.02 万亿元，较上年末增长 18.9%；公司融资融券余额 1647.57亿元，较上年末增长 21.0%。 "
+        },
+        {
+          "source_id": "report_s179",
+          "line_start": 623,
+          "line_end": 623,
+          "quote": "公司两融利息收入 33.05 亿元，同比+20.3%；买入返售利息收入 3.94 亿元，同比-16.0%。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出：交易活跃度提升与客户融资需求增长推动公司融资融券余额较上年末增长21.0%、两融利息收入33.05亿元同比增长20.3%，资本中介业务贡献稳定收入，传导链清晰。沪深两市两融余额是真实日频公开数据，可作为每日新增信息。各机构融出资金占总资产比重、两融利息收入占比不同，截面可比。",
+          "generalization": {
+            "core_mechanism": "市场交易活跃度提升和融资需求增长带来两融余额扩张，进而带动两融利息收入增长，使利息净收入稳定增长、盈利稳定性提升",
+            "generalized_logic": "推广到所有具备融资融券或类似保证金融资业务的金融机构：以融出资金/总资产（或两融利息收入占利息收入比重）作为对市场两融余额变化的敞口，敞口越高，两融扩张对利息收入的边际贡献越大。原文的1647.57亿元与21.0%属于案例取值。",
+            "removed_constraints": [
+              "解除对中国银河单一主体与具体余额数值的限定：机制由市场两融规模和机构份额驱动",
+              "解除2026H1时间窗口限制",
+              "解除对买入返售等具体科目组合的强制要求：它是同期观测，不是机制核心"
+            ],
+            "retained_constraints": [
+              "必须保留两融余额（市场规模）这一驱动变量与两融利息收入这一终点口径",
+              "必须保留个股融资融券业务规模或占比作为敞口，否则无法形成截面差异",
+              "标的必须具备可得的融出资金或两融业务披露"
+            ],
+            "proxies": [
+              "每日沪深两市融资融券余额与融资买入额：真实日频市场冲击变量",
+              "个股融出资金/总资产或两融利息收入/利息收入（季报、半年报）：敞口权重；局限是拆分数据低频",
+              "市场两融余额增速与个股业务份额的乘积：代理利息收入增量；局限是利率下行会压缩利差，使余额增长不能完全转化为收入"
+            ],
+            "daily_driver": "每日两市融资融券余额、融资买入额及个股两融份额的变化",
+            "cross_section": "各机构融出资金占总资产比重、两融利息收入占比与客户结构的差异"
+          }
+        }
+      ],
+      "definition_sha256": "92a4c7bbb0f7c2145ba32847b63292a4206977ee8fe4af7885825e9c4cd536b0",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MarginFinancingBalanceExposure",
+            "entity": "具备融出资金、总资产与市场两融余额有效数据的股票",
+            "family": "CapitalIntermediationExposure",
+            "logic": "市场交易活跃度提升和融资需求增长推动两融余额扩张，进而带动两融利息收入增长；融出资金/总资产越高的机构，对市场两融余额扩张的利息收入弹性越大，预期盈利稳定性改善越明显。个股差异来自两融业务敞口，日频变化来自市场两融余额相对20日均值的扩张。",
+            "formula": "(MARGIN_LENDING_BALANCE / TOTAL_ASSETS) * (MARKET_MARGIN_BALANCE / MEAN(MARKET_MARGIN_BALANCE, 20) - 1)",
+            "operators": {
+              "MEAN": "对MARKET_MARGIN_BALANCE按交易日滚动20个交易日算术平均，min_periods=20，缺失不填充；该市场基准对所有股票相同。"
+            },
+            "inputs": {
+              "MARGIN_LENDING_BALANCE": "每只股票最近一期已公告的融出资金或融资融券业务余额，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+              "TOTAL_ASSETS": "每只股票同一报告期已公告总资产，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "MARKET_MARGIN_BALANCE": "观察日沪深两市融资融券余额，人民币元，日频；缺失日不填充。"
+            },
+            "daily_update_variables": [
+              "MARKET_MARGIN_BALANCE"
+            ],
+            "daily_change_mechanism": "每个交易日市场两融余额更新，改变其相对20个交易日均值的扩张幅度；与个股融出资金/总资产相乘后，使高两融敞口股票在两融余额扩张日获得更高信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场两融余额窗口为20个交易日；财务敞口取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+            "comparison": "市场两融余额相对过去20个交易日均值的偏离，乘以个股融出资金/总资产占比；横截面比较同一两融扩张冲击下不同机构的利息收入敏感度。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设融出资金/总资产可代表两融业务敞口，且市场两融余额扩张能转化为个股两融利息收入；若利差收窄或份额下降，则转化可能弱化。",
+              "未使用两融利息收入/利息收入作为主口径，因为融出资金/总资产与市场余额的资产负债表口径更直接匹配；缺失时保留NaN。",
+              "不将原文中国银河的1647.57亿元、21.0%、33.05亿元等案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "92a4c7bbb0f7c2145ba32847b63292a4206977ee8fe4af7885825e9c4cd536b0"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "lending_funds",
+                  "tot_assets"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareMarginTradeSum",
+                "columns": [
+                  "s_marsum_exchmarket",
+                  "trade_dt",
+                  "s_marsum_margintradebalance"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_MarginFinancingBalanceExposure(df):\n    \"\"\"\n    计算两融余额敞口因子。\n\n    因子公式：\n        (MARGIN_LENDING_BALANCE / TOTAL_ASSETS) *\n        (MARKET_MARGIN_BALANCE / MEAN(MARKET_MARGIN_BALANCE, 20) - 1)\n\n    口径说明：\n    - MARGIN_LENDING_BALANCE 与 TOTAL_ASSETS 取同一证券、同一报告期、\n      观察日不晚于公告日的最新可得版本；\n    - 同一股票同一公告日存在多个报告期时，仅保留最新报告期；\n    - 对较晚公告的旧报告期不覆盖已披露的新报告期；\n    - MARKET_MARGIN_BALANCE 按交易日聚合，不猜测交易所枚举值；\n      若数据中存在明确的合计行，则使用合计行，否则对当日可用记录求和；\n      当日有效记录数少于典型记录数时按整体缺失处理；\n    - 20 日均值按交易日滚动，min_periods=20，缺失不填充；\n    - 仅输出 2020-01-01 起的 A 股交易日，每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareBalanceSheet\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"statement_type\",\n            \"lending_funds\",\n            \"tot_assets\",\n        ],\n        \"AShareMarginTradeSum\": [\n            \"s_marsum_exchmarket\",\n            \"trade_dt\",\n            \"s_marsum_margintradebalance\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表与字段是否齐备\n    for table_name, cols in required_columns.items():\n        if table_name not in df:\n            raise KeyError(f\"缺少输入表: {table_name}\")\n        missing_cols = [c for c in cols if c not in df[table_name].columns]\n        if missing_cols:\n            raise KeyError(f\"表 {table_name} 缺少字段: {missing_cols}\")\n\n    # 使用独立副本，保持传入数据不变\n    bs = df[\"AShareBalanceSheet\"].copy()\n    mt = df[\"AShareMarginTradeSum\"].copy()\n    cal = df[\"AShareCalendar\"].copy()\n\n    # 日期字段解析\n    bs[\"ann_dt\"] = pd.to_datetime(bs[\"ann_dt\"], errors=\"coerce\")\n    bs[\"report_period\"] = pd.to_datetime(bs[\"report_period\"], errors=\"coerce\")\n    mt[\"trade_dt\"] = pd.to_datetime(mt[\"trade_dt\"], errors=\"coerce\")\n    cal[\"trade_days\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\")\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 2020-01-01 之前原始记录不读取\n    bs = bs[bs[\"ann_dt\"].notna() & (bs[\"ann_dt\"] >= start_date)].copy()\n    mt = mt[mt[\"trade_dt\"].notna() & (mt[\"trade_dt\"] >= start_date)].copy()\n    cal = cal[cal[\"trade_days\"].notna() & (cal[\"trade_days\"] >= start_date)].copy()\n\n    # 数值字段转换\n    bs[\"lending_funds\"] = pd.to_numeric(bs[\"lending_funds\"], errors=\"coerce\")\n    bs[\"tot_assets\"] = pd.to_numeric(bs[\"tot_assets\"], errors=\"coerce\")\n    mt[\"s_marsum_margintradebalance\"] = pd.to_numeric(\n        mt[\"s_marsum_margintradebalance\"], errors=\"coerce\"\n    )\n\n    # 总资产小于等于 0 按缺失处理\n    bs.loc[bs[\"tot_assets\"] <= 0, \"tot_assets\"] = float(\"nan\")\n\n    # 过滤必要键\n    bs = bs[\n        bs[\"s_info_windcode\"].notna()\n        & bs[\"report_period\"].notna()\n        & bs[\"ann_dt\"].notna()\n    ].copy()\n    bs[\"instrument\"] = bs[\"s_info_windcode\"].astype(str).str.strip()\n\n    # 交易日序列\n    trade_days = (\n        cal[\"trade_days\"]\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n\n    if trade_days.empty or bs.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 财务记录去重：\n    # 不按 statement_type 枚举值过滤，避免无依据地猜测报表类型编码；\n    # 对同一证券、公告日、报告期的多条记录，按字段完整性及数值确定性排序。\n    bs[\"_non_null_count\"] = bs[[\"lending_funds\", \"tot_assets\"]].notna().sum(axis=1)\n    bs[\"_both_notna\"] = (\n        bs[\"lending_funds\"].notna() & bs[\"tot_assets\"].notna()\n    ).astype(int)\n    bs[\"_stmt_key\"] = bs[\"statement_type\"].astype(\"string\").fillna(\"\")\n\n    bs = bs.sort_values(\n        [\n            \"instrument\",\n            \"ann_dt\",\n            \"report_period\",\n            \"_non_null_count\",\n            \"_both_notna\",\n            \"tot_assets\",\n            \"lending_funds\",\n            \"_stmt_key\",\n        ],\n        ascending=[True, True, True, False, False, False, False, True],\n        na_position=\"last\",\n    ).reset_index(drop=True)\n    bs = bs.drop_duplicates(\n        subset=[\"instrument\", \"ann_dt\", \"report_period\"], keep=\"first\"\n    )\n\n    # 同一股票同一公告日存在多个报告期时，只保留最新报告期\n    bs = bs.sort_values(\n        [\"instrument\", \"ann_dt\", \"report_period\"],\n        ascending=[True, True, True],\n        na_position=\"last\",\n    ).reset_index(drop=True)\n    bs = bs.drop_duplicates(subset=[\"instrument\", \"ann_dt\"], keep=\"last\")\n\n    # 按公告日推进，仅保留报告期达到历史最大值的版本，\n    # 避免较晚公告的旧报告期覆盖较新的报告期\n    bs = bs.sort_values([\"instrument\", \"ann_dt\"]).reset_index(drop=True)\n    bs[\"_cummax_report_period\"] = (\n        bs.groupby(\"instrument\", sort=False)[\"report_period\"].cummax()\n    )\n    active_events = bs[\n        bs[\"report_period\"] == bs[\"_cummax_report_period\"]\n    ].copy()\n\n    active_events = active_events[\n        [\n            \"instrument\",\n            \"ann_dt\",\n            \"report_period\",\n            \"lending_funds\",\n            \"tot_assets\",\n        ]\n    ].copy()\n    active_events = active_events.sort_values(\n        [\"ann_dt\", \"instrument\", \"report_period\"]\n    ).reset_index(drop=True)\n\n    # 证券范围来自资产负债表在 2020 年起可得的证券，不按行业、指数或固定代码缩小\n    instruments = (\n        active_events[\"instrument\"]\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n\n    if instruments.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 市场两融余额聚合：\n    # 不猜测交易所编码；按交易日聚合，动态处理缺失交易所与合计行。\n    mt_valid = mt[\n        mt[\"trade_dt\"].notna()\n        & mt[\"s_marsum_margintradebalance\"].notna()\n    ].copy()\n\n    if mt_valid.empty:\n        market_balance = pd.Series(\n            index=trade_days, dtype=\"float64\", name=\"market_balance\"\n        )\n    else:\n        agg = (\n            mt_valid.groupby(\"trade_dt\")[\"s_marsum_margintradebalance\"]\n            .agg(count=\"count\", sum_val=\"sum\", max_val=\"max\")\n        )\n\n        # 典型每日有效记录数，用于识别缺失交易所记录的交易日\n        counts = agg[\"count\"].astype(int)\n        mode_counts = counts.mode()\n        if mode_counts.empty:\n            n_mode = int(counts.max()) if not counts.empty else 0\n        else:\n            n_mode = int(mode_counts.iloc[0])\n        if n_mode <= 0:\n            n_mode = 1\n\n        enough = agg[\"count\"] >= n_mode\n\n        # 判断是否存在明确的合计行：至少 3 条记录，且最大值约等于其余记录之和。\n        # 该判断仅依赖数值关系，不依赖交易所或汇总枚举值。\n        max_val = agg[\"max_val\"]\n        sum_val = agg[\"sum_val\"]\n        is_total = (\n            (agg[\"count\"] >= 3)\n            & max_val.gt(0)\n            & ((max_val - (sum_val - max_val)).abs() <= max_val.abs() * 1e-9)\n        )\n\n        values = pd.Series(float(\"nan\"), index=agg.index, dtype=\"float64\")\n        values.loc[enough & is_total] = max_val.loc[enough & is_total]\n        values.loc[enough & ~is_total] = sum_val.loc[enough & ~is_total]\n\n        market_balance = values.reindex(trade_days)\n        market_balance.name = \"market_balance\"\n\n    # 20 个交易日滚动均值，min_periods=20，缺失不填充\n    market_mean_20 = market_balance.rolling(\n        window=20, min_periods=20\n    ).mean()\n\n    # 市场两融余额相对 20 日均值的扩张幅度\n    market_expansion = market_balance / market_mean_20 - 1.0\n    market_expansion = market_expansion.replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    market_df = pd.DataFrame(\n        {\n            \"date\": trade_days.to_numpy(),\n            \"market_expansion\": market_expansion.to_numpy(),\n        }\n    )\n\n    # 构造日频面板\n    panel = (\n        pd.MultiIndex.from_product(\n            [trade_days, instruments], names=[\"date\", \"instrument\"]\n        )\n        .to_frame(index=False)\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    # 按公告日向后对齐，只使用观察日当时已公告的版本\n    panel = pd.merge_asof(\n        panel.sort_values([\"date\", \"instrument\"]),\n        active_events.sort_values([\"ann_dt\", \"instrument\", \"report_period\"]),\n        left_on=\"date\",\n        right_on=\"ann_dt\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    # 合并市场两融余额扩张幅度\n    panel = panel.merge(market_df, on=\"date\", how=\"left\")\n\n    # 个股两融敞口：融出资金 / 总资产\n    panel[\"ratio\"] = panel[\"lending_funds\"] / panel[\"tot_assets\"]\n    panel.loc[panel[\"tot_assets\"] <= 0, \"ratio\"] = float(\"nan\")\n    panel[\"ratio\"] = panel[\"ratio\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 最终因子 = 个股两融敞口 * 市场两融余额扩张幅度\n    panel[\"factor\"] = panel[\"ratio\"] * panel[\"market_expansion\"]\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out[out[\"date\"] >= start_date]\n    out = out.drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"first\")\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareBalanceSheet",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "statement_type",
+              "lending_funds",
+              "tot_assets"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareMarginTradeSum",
+            "columns": [
+              "s_marsum_exchmarket",
+              "trade_dt",
+              "s_marsum_margintradebalance"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.lending_funds AS \"lending_funds\",\n    w.tot_assets AS \"tot_assets\"\nFROM AShareBalanceSheet w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_marsum_exchmarket AS \"s_marsum_exchmarket\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_marsum_margintradebalance AS \"s_marsum_margintradebalance\"\nFROM AShareMarginTradeSum w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "市场两融余额聚合未按交易所筛选，直接对同一交易日所有记录求和，可能混入其他市场或汇总行，导致 MARKET_MARGIN_BALANCE 取值错误。应使用 s_marsum_exchmarket 过滤出沪深两市后再求和。；资产负债表数据未按报表类型（如合并报表）筛选，仅用非空字段数和 statement_type 排序作为去重启发式，可能选中母公司报表或其他版本，导致融出资金/总资产取值错误。应显式过滤到正确的 statement_type。；同一股票同一公告日存在多个报告期时，active_events 仅按 ann_dt 和 instrument 排序，merge_asof 可能选中较旧报告期而非最新报告期。应确保同一公告日只保留最新报告期，或在排序中使最新报告期位于最后。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "对 AShareBalanceSheet 用猜测的合并报表编码 408001000 过滤 statement_type，而因子定义并未要求按报表类型筛选；若实际编码不符，或某股票只有母公司等其他报表类型，会误删有效的融出资金/总资产记录甚至剔除整只股票。应依据实际数据口径确认报表类型取值后筛选，不做无依据的枚举猜测。；对 AShareMarginTradeSum 用猜测的交易所编码（SSE/SZSE/SH/SZ/上海/深圳）筛选 s_marsum_exchmarket 再 groupby 求和：未依据实际字段取值，编码不符会整体过滤致市场余额及因子全为 NaN；且未确认该字段是分交易所明细还是已汇总合计，若是合计则求和会重复计数。另 sum(min_count=1) 在仅有一个交易所数据时会得到部分和而非 NaN，会扭曲相对 20 日均值的偏离度；应确认实际取值与聚合口径，缺失时按整体缺失处理。"
+          }
+        ]
+      },
+      "source_report": "14_500056224_20260831_5460024725895505528.md",
+      "code_file": "MarginFinancingBalanceExposure.py",
+      "sql_file": "MarginFinancingBalanceExposure.sql"
+    },
+    {
+      "name": "WealthManagementFundFlowExposure",
+      "entity": "具备手续费及佣金净收入、营业收入有效数据，且观察日全市场A股资金净流入额与成交额聚合有效的股票",
+      "family": "WealthManagementExposure",
+      "logic": "财富管理景气（以全市场A股资金净流入强度代理）上升时，客户风险偏好和基金产品申购/保有规模趋于改善，代销及财富管理手续费收入增加；手续费及佣金净收入占营业收入越高的机构，对同一资金流冲击的盈利弹性越大，预期盈利和估值支撑越强。个股差异来自费用型收入占比；日频变化来自全市场资金净流入/成交额。",
+      "formula": "(FEE_AND_COMMISSION_NET_INCOME / OPERATING_REVENUE) * (MARKET_SUM(NET_INFLOW) / MARKET_SUM(AMOUNT))",
+      "operators": {
+        "MARKET_SUM": "对每个观察日，将输入字段在全部A股有效样本上做横截面求和；不分组、不滞后、无窗口；min_periods=1；缺失值忽略；若求和结果缺失或分母为0则返回NaN；不涉及排名和并列处理。"
+      },
+      "inputs": {
+        "FEE_AND_COMMISSION_NET_INCOME": "每只股票最近一期已公告的手续费及佣金净收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+        "OPERATING_REVENUE": "每只股票同一报告期已公告营业收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+        "NET_INFLOW": "每只股票每个交易日的A股资金净流入额，人民币元，日频，当日收盘后可得；用于按观察日横截面求和得到全市场资金净流入额；个股缺失时从当日市场聚合中剔除。",
+        "AMOUNT": "每只股票每个交易日的A股成交额，人民币元，日频，当日收盘后可得；用于按观察日横截面求和得到全市场成交额；个股缺失时从当日市场聚合中剔除。"
+      },
+      "daily_update_variables": [
+        "NET_INFLOW",
+        "AMOUNT"
+      ],
+      "daily_change_mechanism": "每个交易日NET_INFLOW和AMOUNT更新，改变全市场资金净流入强度；该公共冲击乘以个股费用型收入占比后，使高敞口股票的信号随资金流变化而更大幅度变化。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；财务字段取观察日已公告的最新报告期；市场资金流与成交额为当日日频值；无历史窗口；2020-01-01之前原始记录不读取，缺失保留NaN。",
+      "comparison": "同一观察日，以个股手续费及佣金净收入/营业收入度量费用型财富管理敞口，乘以全市场A股资金净流入额/全市场A股成交额度量当日资金流强度；截面排序由个股敞口差异决定，市场资金流强度为公共冲击。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文未披露单独代销金融产品收入，使用手续费及佣金净收入作为更宽的代理；该科目包含经纪、投行、资管等费用，可能稀释纯财富管理信号。",
+        "使用全市场A股资金净流入额/成交额作为基金申赎与财富管理景气的日频代理；并非基金产品资金流本身，可能受股票交易、融资等影响。",
+        "假设资金净流入增加提升客户风险偏好和基金产品申购/保有规模，进而提升代销收入；若赎回主导或资金流与基金申赎背离，方向可能相反。",
+        "财务数据按公告日不晚于观察日的最新可得版本对齐，不使用未来信息；缺失保留NaN。",
+        "个股自身NET_INFLOW或AMOUNT缺失不影响其信号，只要其财务字段有效且当日市场聚合有效；市场聚合剔除缺失个股。",
+        "非金融企业费用收入占比可能不反映财富管理业务，信号噪声较大；因子不按行业筛选，仅要求公式所需数据有效。",
+        "不将中国银河案例数值作为常量或筛选条件。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6",
+          "line_start": 11,
+          "line_end": 11,
+          "quote": "市场活跃度回升叠加客户基础壮大，财富管理、投资交易与资本中介业务共同推动业绩增长。（1）财富管理业务：市场活跃度回升叠加客户基础扩容，推动经纪业务手续费净收入达到 55.92 亿元，同比增长 53.34%；代销金融产品业务收入 4.60 亿元，同比增长 95.50%。截至 2026H1 末，公司客户总数突破 2050 万户，金融产品保有规模较上年末增长 13.9%，客户基础与财富管理服务体系持续完善，有望推动经纪业务向综合财富管理加快转型。（2）投资交易业务：自营投资收益 75.77 亿元，同比+6%；自营权益类/净资本回落至 27.98%，公司持续优化权益、固定收益及衍生品投资布局，有助于增强投资业务稳定性。 （3）融资融券业务稳步扩张：截至 2026H1 末融资融券余额较上年末增长 21.0%，"
+        },
+        {
+          "source_id": "report_s126",
+          "line_start": 418,
+          "line_end": 418,
+          "quote": "中国银河 2026 上半年实现代销金融产品收入 4.60 亿元，同比+95.5%。截至报告期末，公司金融产品保有规模超 2870 亿元，较上年末增长 13.9%；投资顾问人数超 4400 人；  “金·耀”资产配置品牌规模超 120 亿元，较上年末增长 88%；个人养老金累计开户超 23 万户，“银河星安养”综合养老服务品牌规模突破 8.7 亿元，养老基金销量同比增长 455%。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "adjustment": "上一版因缺少代销金融产品业务收入与偏股基金指数字段失败。本版改用A股利润表的手续费及佣金净收入/营业收入作为费用型财富管理敞口的更宽代理，并用A股资金流向表的全市场净流入额/日行情成交额作为日频资金流强度代理；保留‘财富管理景气×个股代销/费用收入敞口’的核心机制，不改变候选经济逻辑。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确说明：客户基础扩容与金融产品保有规模较上年末增长13.9%，推动代销金融产品收入同比增长95.5%，属于可检验的投资链条（客户资产转化为代销收入，进而提升财富管理收入占比与盈利）。日频层面，可以用偏股基金指数的每日收益来刻画保有规模市值变动与申购意愿，并用新发基金规模作为辅助。各机构代销收入占营业收入比重不同，因此对同一财富管理景气的暴露度不同，可以形成截面差异。",
+          "generalization": {
+            "core_mechanism": "客户基础与金融产品保有规模扩大，带动代销金融产品收入高增，财富管理收入占比提升，盈利和估值得到支撑",
+            "generalized_logic": "推广到所有具备代销或财富管理业务收入口径的金融机构（券商、银行理财与代销、第三方代销平台）：以代销金融产品收入占营业收入比重作为对基金净值与新发规模的敞口。原文中的保有规模2870亿元、投顾4400人、养老金开户数属于案例观测，不作为必要条件。",
+            "removed_constraints": [
+              "解除对中国银河及具体保有规模数值的限定：机制依赖客户资产规模与产品代销费率，不依赖某一家公司的绝对规模",
+              "解除对投资顾问人数、养老产品销量等案例指标的强制要求：它们是服务能力的佐证，不是传导机制的必要环节",
+              "解除2026H1时间窗口限制"
+            ],
+            "retained_constraints": [
+              "必须保留代销或财富管理业务收入这一业务口径，否则无法量化传导终点",
+              "必须保留基金净值变动与新发规模作为保有规模和代销收入的驱动",
+              "标的必须披露可用的代销金融产品收入或财富管理手续费收入"
+            ],
+            "proxies": [
+              "偏股混合型基金指数的每日收益：代理保有规模的市值变动与客户申购意愿；局限是净值上涨也可能诱发赎回，方向不一定为正",
+              "新发基金份额（周度或月度）：代理代销增量收入来源，属于低频辅助数据，非日频",
+              "个股代销金融产品收入/营业收入（半年报）：敞口权重；局限是占比较低时，信号容易被其他业务噪声淹没"
+            ],
+            "daily_driver": "基金指数每日收益以及市场新发基金规模增量带来的客户资产与代销需求变化",
+            "cross_section": "各机构代销金融产品收入占营业收入比重、客户资产结构的差异，使同一财富管理景气冲击对盈利的贡献不同"
+          }
+        }
+      ],
+      "definition_sha256": "7762cc1cd657eddb0f7201f256aa30459d0718baf0304b4d18c77e1c4a271daa",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "WealthManagementFundFlowExposure",
+            "entity": "具备代销金融产品收入、营业收入与基金指数日行情有效数据的股票",
+            "family": "WealthManagementExposure",
+            "logic": "客户资产与金融产品保有规模扩大带动代销金融产品收入增长；代销金融产品收入占营业收入越高的机构，对基金净值上涨和客户资产扩张带来的财富管理景气越敏感，预期盈利改善和估值支撑越强。个股差异来自代销收入占比，日频变化来自偏股基金指数相对20个交易日前的位置。",
+            "formula": "(DISTRIBUTION_FEE_REVENUE / OPERATING_REVENUE) * (EQUITY_FUND_INDEX_CLOSE / DELAY(EQUITY_FUND_INDEX_CLOSE, 20) - 1)",
+            "operators": {
+              "DELAY": "对EQUITY_FUND_INDEX_CLOSE取20个交易日前同一序列值，min_periods=21；不足返回NaN，不填充。"
+            },
+            "inputs": {
+              "DISTRIBUTION_FEE_REVENUE": "每只股票最近一期已公告的代销金融产品业务收入或可比的财富管理代销手续费收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；缺失为NaN。",
+              "OPERATING_REVENUE": "每只股票同一报告期已公告营业收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "EQUITY_FUND_INDEX_CLOSE": "偏股混合型基金指数或可比的权益类基金指数日收盘点位，日频；缺失日不填充。"
+            },
+            "daily_update_variables": [
+              "EQUITY_FUND_INDEX_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日基金指数收盘更新，改变其20个交易日收益；与个股代销收入占比相乘后，使高代销敞口股票在基金净值上行期获得更高信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；基金指数收益窗口为20个交易日；财务敞口取观察日可得的最新报告期；2020-01-01之前原始记录不读取，窗口不足保留NaN。",
+            "comparison": "偏股基金指数20个交易日收益率乘以个股代销金融产品收入/营业收入占比；以20日收益作为客户资产市值变动与申购意愿的短期代理。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设基金净值上涨提升保有规模和代销收入，净申购效应大于赎回效应；若赎回主导，则方向可能相反。",
+              "使用偏股混合型基金指数作为基金产品保有规模市值变动的代理，未必覆盖全部代销产品；缺失时保留NaN。",
+              "不将原文中国银河的4.60亿元、95.5%、2870亿元等案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "a85246944c33916e8c6a3005dbafc11511a64f33cd88c76f8741254012f4809c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 DISTRIBUTION_FEE_REVENUE：wind_catalog 无代销金融产品业务收入或可比的财富管理代销手续费收入字段",
+              "缺少 EQUITY_FUND_INDEX_CLOSE：wind_catalog 无偏股混合型基金指数或可比权益类基金指数日收盘点位字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 DISTRIBUTION_FEE_REVENUE：wind_catalog 无代销金融产品业务收入或可比的财富管理代销手续费收入字段；缺少 EQUITY_FUND_INDEX_CLOSE：wind_catalog 无偏股混合型基金指数或可比权益类基金指数日收盘点位字段"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "WealthManagementFundFlowExposure",
+            "entity": "具备手续费及佣金净收入、营业收入有效数据，且观察日全市场A股资金净流入额与成交额聚合有效的股票",
+            "family": "WealthManagementExposure",
+            "logic": "财富管理景气（以全市场A股资金净流入强度代理）上升时，客户风险偏好和基金产品申购/保有规模趋于改善，代销及财富管理手续费收入增加；手续费及佣金净收入占营业收入越高的机构，对同一资金流冲击的盈利弹性越大，预期盈利和估值支撑越强。个股差异来自费用型收入占比；日频变化来自全市场资金净流入/成交额。",
+            "formula": "(FEE_AND_COMMISSION_NET_INCOME / OPERATING_REVENUE) * (MARKET_SUM(NET_INFLOW) / MARKET_SUM(AMOUNT))",
+            "operators": {
+              "MARKET_SUM": "对每个观察日，将输入字段在全部A股有效样本上做横截面求和；不分组、不滞后、无窗口；min_periods=1；缺失值忽略；若求和结果缺失或分母为0则返回NaN；不涉及排名和并列处理。"
+            },
+            "inputs": {
+              "FEE_AND_COMMISSION_NET_INCOME": "每只股票最近一期已公告的手续费及佣金净收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "OPERATING_REVENUE": "每只股票同一报告期已公告营业收入，人民币元，低频，按公告日不晚于观察日的最新可得版本对齐；小于等于0或缺失为NaN。",
+              "NET_INFLOW": "每只股票每个交易日的A股资金净流入额，人民币元，日频，当日收盘后可得；用于按观察日横截面求和得到全市场资金净流入额；个股缺失时从当日市场聚合中剔除。",
+              "AMOUNT": "每只股票每个交易日的A股成交额，人民币元，日频，当日收盘后可得；用于按观察日横截面求和得到全市场成交额；个股缺失时从当日市场聚合中剔除。"
+            },
+            "daily_update_variables": [
+              "NET_INFLOW",
+              "AMOUNT"
+            ],
+            "daily_change_mechanism": "每个交易日NET_INFLOW和AMOUNT更新，改变全市场资金净流入强度；该公共冲击乘以个股费用型收入占比后，使高敞口股票的信号随资金流变化而更大幅度变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务字段取观察日已公告的最新报告期；市场资金流与成交额为当日日频值；无历史窗口；2020-01-01之前原始记录不读取，缺失保留NaN。",
+            "comparison": "同一观察日，以个股手续费及佣金净收入/营业收入度量费用型财富管理敞口，乘以全市场A股资金净流入额/全市场A股成交额度量当日资金流强度；截面排序由个股敞口差异决定，市场资金流强度为公共冲击。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未披露单独代销金融产品收入，使用手续费及佣金净收入作为更宽的代理；该科目包含经纪、投行、资管等费用，可能稀释纯财富管理信号。",
+              "使用全市场A股资金净流入额/成交额作为基金申赎与财富管理景气的日频代理；并非基金产品资金流本身，可能受股票交易、融资等影响。",
+              "假设资金净流入增加提升客户风险偏好和基金产品申购/保有规模，进而提升代销收入；若赎回主导或资金流与基金申赎背离，方向可能相反。",
+              "财务数据按公告日不晚于观察日的最新可得版本对齐，不使用未来信息；缺失保留NaN。",
+              "个股自身NET_INFLOW或AMOUNT缺失不影响其信号，只要其财务字段有效且当日市场聚合有效；市场聚合剔除缺失个股。",
+              "非金融企业费用收入占比可能不反映财富管理业务，信号噪声较大；因子不按行业筛选，仅要求公式所需数据有效。",
+              "不将中国银河案例数值作为常量或筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "adjustment": "上一版因缺少代销金融产品业务收入与偏股基金指数字段失败。本版改用A股利润表的手续费及佣金净收入/营业收入作为费用型财富管理敞口的更宽代理，并用A股资金流向表的全市场净流入额/日行情成交额作为日频资金流强度代理；保留‘财富管理景气×个股代销/费用收入敞口’的核心机制，不改变候选经济逻辑。",
+            "definition_sha256": "7762cc1cd657eddb0f7201f256aa30459d0718baf0304b4d18c77e1c4a271daa"
+          },
+          "adjustment": "上一版因缺少代销金融产品业务收入与偏股基金指数字段失败。本版改用A股利润表的手续费及佣金净收入/营业收入作为费用型财富管理敞口的更宽代理，并用A股资金流向表的全市场净流入额/日行情成交额作为日频资金流强度代理；保留‘财富管理景气×个股代销/费用收入敞口’的核心机制，不改变候选经济逻辑。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_handling_chrg_comm_inc",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareMoneyflow",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_mfd_inflow"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _empty_result():\n    \"\"\"返回规范的空结果。\"\"\"\n    return pd.DataFrame({\n        \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n        \"instrument\": pd.Series(dtype=\"object\"),\n        \"factor\": pd.Series(dtype=\"float64\"),\n    })\n\n\ndef _to_wind_date(series):\n    \"\"\"将 Wind 常见日期格式转换为 pandas 日期；无法转换的保留 NaT。\"\"\"\n    s = series if isinstance(series, pd.Series) else pd.Series(series)\n\n    if pd.api.types.is_datetime64_any_dtype(s):\n        return pd.to_datetime(s, errors=\"coerce\").dt.normalize()\n\n    txt = s.astype(\"string\").str.strip()\n    # 兼容 20200101.0 / 20200101 这类数值转字符串后的形式\n    txt = txt.str.replace(r\"\\.0$\", \"\", regex=True)\n    parsed = pd.to_datetime(txt, format=\"%Y%m%d\", errors=\"coerce\")\n\n    mask = parsed.isna() & txt.notna() & txt.ne(\"\")\n    if mask.any():\n        try:\n            parsed2 = pd.to_datetime(s.loc[mask], errors=\"coerce\", format=\"mixed\")\n        except TypeError:\n            parsed2 = pd.to_datetime(s.loc[mask], errors=\"coerce\")\n        parsed.loc[mask] = parsed2\n\n    return parsed.dt.normalize()\n\n\ndef _to_num(series):\n    \"\"\"转为浮点数，并将正负无穷设为缺失。\"\"\"\n    out = pd.to_numeric(series, errors=\"coerce\").astype(\"float64\")\n    return out.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n\n\ndef _clean_instrument(series):\n    \"\"\"清洗证券代码为字符串，空串转为缺失。\"\"\"\n    s = series.astype(\"string\").str.strip()\n    s = s.mask(s.eq(\"\"))\n    return s.astype(\"object\")\n\n\ndef compute_WealthManagementFundFlowExposure(df):\n    \"\"\"\n    计算财富管理资金流暴露因子。\n\n    因子：\n        (手续费及佣金净收入 / 营业收入) *\n        (全市场A股资金净流入额 / 全市场A股成交额)\n\n    其中：\n    - 财务字段使用观察日已公告的最新报告期版本，且手续费及佣金净收入、营业收入\n      必须来自同一证券、同一报告期，并均大于 0；\n    - 同一证券、同一报告期、同一公告日若存在多个 statement_type，按稳定排序\n      选取单一记录参与计算，不解释枚举含义，也不要求不同 statement_type 数值一致；\n    - 市场资金流强度按每个交易日对全部 A 股有效样本横截面求和后计算；\n    - 个股自身 NET_INFLOW 或 AMOUNT 缺失不影响其信号，只要其财务字段有效且当日\n      市场聚合有效；\n    - 仅读取 2020-01-01 起的数据，缺失保留 NaN。\n    \"\"\"\n    required_columns = {\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"statement_type\",\n            \"net_handling_chrg_comm_inc\",\n            \"oper_rev\",\n        ],\n        \"AShareMoneyflow\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_mfd_inflow\",\n        ],\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_amount\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    # 检查输入表及列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表：{table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列：{missing}\")\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # ------------------------------------------------------------------\n    # 交易日历\n    # ------------------------------------------------------------------\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"date\"] = _to_wind_date(cal[\"trade_days\"])\n    cal = cal.dropna(subset=[\"date\"])\n    cal = cal[cal[\"date\"] >= start_date]\n    cal_dates = cal[\"date\"].drop_duplicates().sort_values().reset_index(drop=True)\n\n    if cal_dates.empty:\n        return _empty_result()\n\n    # ------------------------------------------------------------------\n    # 日频资金流与成交额\n    # ------------------------------------------------------------------\n    flow = df[\"AShareMoneyflow\"][[\"s_info_windcode\", \"trade_dt\", \"s_mfd_inflow\"]].copy()\n    flow[\"date\"] = _to_wind_date(flow[\"trade_dt\"])\n    flow[\"instrument\"] = _clean_instrument(flow[\"s_info_windcode\"])\n    flow[\"net_inflow\"] = _to_num(flow[\"s_mfd_inflow\"])\n    flow = flow.dropna(subset=[\"date\", \"instrument\"])\n    flow = flow[(flow[\"date\"] >= start_date) & (flow[\"date\"].isin(cal_dates))]\n    flow = flow[[\"date\", \"instrument\", \"net_inflow\"]].copy()\n\n    amount = df[\"AShareEODPrices\"][[\"s_info_windcode\", \"trade_dt\", \"s_dq_amount\"]].copy()\n    amount[\"date\"] = _to_wind_date(amount[\"trade_dt\"])\n    amount[\"instrument\"] = _clean_instrument(amount[\"s_info_windcode\"])\n    amount[\"amount\"] = _to_num(amount[\"s_dq_amount\"])\n    amount = amount.dropna(subset=[\"date\", \"instrument\"])\n    amount = amount[(amount[\"date\"] >= start_date) & (amount[\"date\"].isin(cal_dates))]\n    amount = amount[[\"date\", \"instrument\", \"amount\"]].copy()\n\n    # 当日 A 股证券范围：由资金流表与行情表当日出现的证券共同决定\n    flow_keys = flow[[\"date\", \"instrument\"]].copy()\n    amount_keys = amount[[\"date\", \"instrument\"]].copy()\n    daily_universe = pd.concat([flow_keys, amount_keys], ignore_index=True)\n    daily_universe = daily_universe.dropna(subset=[\"date\", \"instrument\"])\n    daily_universe = daily_universe.drop_duplicates(subset=[\"date\", \"instrument\"])\n\n    if daily_universe.empty:\n        return _empty_result()\n\n    # 全市场横截面求和：缺失值忽略，全缺失时保留 NaN\n    if flow.empty:\n        m_inflow = pd.DataFrame({\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"market_inflow\": pd.Series(dtype=\"float64\"),\n        })\n    else:\n        m_inflow = (\n            flow.groupby(\"date\", as_index=False)[\"net_inflow\"]\n            .sum(min_count=1)\n            .rename(columns={\"net_inflow\": \"market_inflow\"})\n        )\n\n    if amount.empty:\n        m_amount = pd.DataFrame({\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"market_amount\": pd.Series(dtype=\"float64\"),\n        })\n    else:\n        m_amount = (\n            amount.groupby(\"date\", as_index=False)[\"amount\"]\n            .sum(min_count=1)\n            .rename(columns={\"amount\": \"market_amount\"})\n        )\n\n    market = m_inflow.merge(m_amount, on=\"date\", how=\"outer\")\n    market[\"market_ratio\"] = market[\"market_inflow\"] / market[\"market_amount\"]\n    market[\"market_ratio\"] = market[\"market_ratio\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n    # 分母为 0 时返回 NaN\n    market.loc[market[\"market_amount\"].eq(0), \"market_ratio\"] = float(\"nan\")\n\n    # ------------------------------------------------------------------\n    # 财务数据：按证券、报告期、公告日选取单一报表记录参与计算\n    # ------------------------------------------------------------------\n    inc = df[\"AShareIncome\"][\n        [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"statement_type\",\n            \"net_handling_chrg_comm_inc\",\n            \"oper_rev\",\n        ]\n    ].copy()\n\n    inc[\"instrument\"] = _clean_instrument(inc[\"s_info_windcode\"])\n    inc[\"ann_dt\"] = _to_wind_date(inc[\"ann_dt\"])\n    inc[\"report_period\"] = _to_wind_date(inc[\"report_period\"])\n    inc[\"fee\"] = _to_num(inc[\"net_handling_chrg_comm_inc\"])\n    inc[\"revenue\"] = _to_num(inc[\"oper_rev\"])\n\n    # 2020-01-01 之前原始记录不读取\n    inc = inc.dropna(subset=[\"instrument\", \"ann_dt\", \"report_period\"])\n    inc = inc[inc[\"ann_dt\"] >= start_date]\n\n    if inc.empty:\n        return _empty_result()\n\n    # 同一证券、同一报告期、同一公告日可能存在多个 statement_type。\n    # 不解释报表类型枚举，仅按稳定排序选取单一记录，避免依赖查询返回顺序。\n    inc[\"_stmt_sort\"] = inc[\"statement_type\"].astype(\"string\")\n    inc = inc.sort_values(\n        [\"instrument\", \"ann_dt\", \"report_period\", \"_stmt_sort\"],\n        kind=\"mergesort\",\n        na_position=\"last\",\n    )\n    inc_single = inc.drop_duplicates(\n        subset=[\"instrument\", \"ann_dt\", \"report_period\"],\n        keep=\"first\",\n    ).copy()\n\n    inc_single[\"fin_ratio\"] = (\n        inc_single[\"fee\"] / inc_single[\"revenue\"]\n    ).where(\n        (inc_single[\"fee\"] > 0) & (inc_single[\"revenue\"] > 0)\n    )\n    inc_single[\"fin_ratio\"] = inc_single[\"fin_ratio\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    if inc_single.empty:\n        return _empty_result()\n\n    # 为 merge_asof 准备财务版本记录：同一报告期保留不同公告日版本\n    records = inc_single[[\"instrument\", \"report_period\", \"ann_dt\", \"fin_ratio\"]].copy()\n    records[\"chosen_period_int\"] = records[\"report_period\"].astype(\"int64\")\n    records = records[[\"instrument\", \"chosen_period_int\", \"ann_dt\", \"fin_ratio\"]].copy()\n\n    # 每个公告日，计算截至该日已公告的最大报告期作为当时的最新报告期\n    ann_max = (\n        inc_single.groupby([\"instrument\", \"ann_dt\"], as_index=False)[\"report_period\"]\n        .max()\n    )\n    ann_max[\"report_period_int\"] = ann_max[\"report_period\"].astype(\"int64\")\n    ann_max = ann_max.sort_values([\"instrument\", \"ann_dt\"], kind=\"mergesort\")\n    ann_max[\"chosen_period_int\"] = (\n        ann_max.groupby(\"instrument\", sort=False)[\"report_period_int\"].cummax()\n    )\n\n    events_base = ann_max[[\"instrument\", \"ann_dt\", \"chosen_period_int\"]].rename(\n        columns={\"ann_dt\": \"avail_date\"}\n    )\n    events_base = events_base.sort_values(\n        [\"avail_date\", \"instrument\", \"chosen_period_int\"],\n        kind=\"mergesort\",\n    )\n    records = records.sort_values(\n        [\"ann_dt\", \"instrument\", \"chosen_period_int\"],\n        kind=\"mergesort\",\n    )\n\n    # 对每个公告事件，取当时最新报告期下、公告日不晚于该事件的最新版本\n    events = pd.merge_asof(\n        events_base,\n        records,\n        left_on=\"avail_date\",\n        right_on=\"ann_dt\",\n        by=[\"instrument\", \"chosen_period_int\"],\n        direction=\"backward\",\n    )\n    events = events[[\"avail_date\", \"instrument\", \"fin_ratio\"]].copy()\n\n    # 只保留在 2020 年后至少出现过一次有效财务比率的证券\n    valid_inst = set(events.loc[events[\"fin_ratio\"].notna(), \"instrument\"])\n    if not valid_inst:\n        return _empty_result()\n\n    # ------------------------------------------------------------------\n    # 构造日频面板：按证券在 A 股日频数据中的首末出现日保留交易日\n    # ------------------------------------------------------------------\n    active_range = (\n        daily_universe.groupby(\"instrument\", as_index=False)\n        .agg(min_date=(\"date\", \"min\"), max_date=(\"date\", \"max\"))\n    )\n    active_range = active_range[active_range[\"instrument\"].isin(valid_inst)]\n\n    if active_range.empty:\n        return _empty_result()\n\n    cal_df = cal_dates.rename(\"date\").to_frame()\n    panel = active_range.merge(cal_df, how=\"cross\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"min_date\"]) & (panel[\"date\"] <= panel[\"max_date\"])\n    ]\n    panel = panel[[\"date\", \"instrument\"]].copy()\n\n    if panel.empty:\n        return _empty_result()\n\n    # ------------------------------------------------------------------\n    # 财务比率按公告日 as-of 对齐到日频；市场资金流强度按日期对齐\n    # ------------------------------------------------------------------\n    panel = panel.sort_values([\"date\", \"instrument\"], kind=\"mergesort\")\n    events = events.sort_values([\"avail_date\", \"instrument\"], kind=\"mergesort\")\n\n    panel = pd.merge_asof(\n        panel,\n        events,\n        left_on=\"date\",\n        right_on=\"avail_date\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    panel = panel.merge(\n        market[[\"date\", \"market_ratio\"]],\n        on=\"date\",\n        how=\"left\",\n        sort=False,\n    )\n\n    panel[\"factor\"] = panel[\"fin_ratio\"] * panel[\"market_ratio\"]\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out.drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n    out = out.sort_values([\"date\", \"instrument\"], kind=\"mergesort\").reset_index(drop=True)\n\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "statement_type",
+              "net_handling_chrg_comm_inc",
+              "oper_rev"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareMoneyflow",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_mfd_inflow"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.net_handling_chrg_comm_inc AS \"net_handling_chrg_comm_inc\",\n    w.oper_rev AS \"oper_rev\"\nFROM AShareIncome w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_mfd_inflow AS \"s_mfd_inflow\"\nFROM AShareMoneyflow w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "财务口径去重按 (instrument, ann_dt, report_period) 分组并要求 fee/revenue 的 nunique==1，而原始 AShareIncome 同一报告期、同一公告日通常存在多个 statement_type（合并报表与母公司报表等）且数值不同，该条件会把大量有效记录置为 NaN，进而使 valid_inst 为空或因子大面积为 NaN。应改为在每个报告期/公告日选取单一一致的报表记录参与计算，而不是要求所有 statement_type 数值完全一致；若区分报表类型确为实现必需但缺乏映射依据，则应按映射缺失处理而非静默置 NaN。"
+          }
+        ]
+      },
+      "source_report": "14_500056224_20260831_5460024725895505528.md",
+      "code_file": "WealthManagementFundFlowExposure.py",
+      "sql_file": "WealthManagementFundFlowExposure.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "20f5be8fd69d252cf231c6a7cd1d6d57c63537194f20666eca64ee1a7f871206",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T101909_100927Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "20f5be8fd69d252cf231c6a7cd1d6d57c63537194f20666eca64ee1a7f871206",
+    "source_line_count": 907,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 7,
+    "Wind_Mapping": 3,
+    "Python_Generation": 16,
+    "Semantic_Review": 14
+  },
+  "generation_completed": true,
+  "source_report": "14_500056224_20260831_5460024725895505528.md",
+  "source_index": 85
+}

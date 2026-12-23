@@ -1,0 +1,571 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 6,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797582690.5791094,
+    "tokens": "输入 27,160  输出 37,940  合计 65,100"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "比亚迪出口业务",
+      "mechanism": "海外销量持续增长且出口占比提升，对冲国内销量下滑和毛利率压力，是公司增长的主要来源。",
+      "causal_chain": "投资判断：看好产品力全球兑现，出海增速是增长主旋律 → 国内车市竞争激烈、国内销量同比下降，出口销量同比高增、出口占比提升 → 对冲国内销量下滑和毛利率压力，支撑收入与利润 → 出口增速和占比是判断增长持续性的核心变量。",
+      "observable_variables": [
+        "出口销量",
+        "出口销量同比增速",
+        "出口销量占比",
+        "国内销量同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s31"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：出口销量增速和占比提升可对冲国内销量下滑并支撑收入利润，可用日频出口/海外注册或港口发运数据构造个股出口动能信号，并在车企间比较出口敞口差异。",
+      "generalization": {
+        "core_mechanism": "出口销量增长和出口占比提升，对冲国内销量下滑与毛利率压力，支撑收入与利润增长。",
+        "generalized_logic": "对具备出口业务的车企，出口销量增速和出口占比相对国内销量的强弱，可刻画其增长韧性和盈利支撑；将比亚迪个案替换为各车企可得的同口径出口与国内销量数据。",
+        "removed_constraints": [
+          "解除对比亚迪单一公司的限定，允许覆盖有出口销量数据的汽车制造商",
+          "解除对特定报告期和特定车型的限定，按每日有效数据滚动计算"
+        ],
+        "retained_constraints": [
+          "必须保留出口销量、国内销量及占比等业务口径",
+          "出口增长必须能传导至收入或利润，需控制车型结构和价格因素"
+        ],
+        "proxies": [
+          "日频/周频海外注册或出口发运数据作为出口销量代理；月度海关出口数据作辅助。代理捕捉出口数量动能，失效于出口单价、产品结构或汇率大幅变化时。"
+        ],
+        "daily_driver": "每日新增的出口发运、海外注册或港口吞吐等出口动能观测。",
+        "cross_section": "各车企出口销量增速、出口占比及国内销量增速的差异。"
+      }
+    },
+    {
+      "entity": "比亚迪高端品牌组合（方程豹、腾势、仰望）",
+      "mechanism": "高端品牌销量占比环比提升，推动产品结构上移，对单车ASP和整体毛利率形成支撑。",
+      "causal_chain": "投资判断：公司盈利素质扎实，产品结构是盈利质量的重要来源 → 高端品牌合计销量14.4万辆、占比约13%、环比提升1pct → 产品结构改善，支撑单车ASP和毛利率 → 高端品牌占比是观测结构升级和盈利质量改善的变量。",
+      "observable_variables": [
+        "高端品牌销量",
+        "高端品牌销量占比",
+        "单车ASP",
+        "整体毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：高端品牌销量占比提升可改善产品结构并支撑ASP和毛利率，可用日频分品牌/车型保险注册数据构造高端化信号，并在车企间比较高端品牌占比变化。",
+      "generalization": {
+        "core_mechanism": "高端品牌销量占比提升推动产品结构上移，对单车ASP和整体毛利率形成支撑。",
+        "generalized_logic": "对拥有多品牌或分价格带车型的车企，高端品牌/高价车型销量占比的环比提升可刻画结构升级和盈利质量改善；将比亚迪高端品牌组合替换为各车企可定义的高端产品线。",
+        "removed_constraints": [
+          "解除对方程豹、腾势、仰望等比亚迪专属品牌的限定",
+          "解除对单一报告期的限定，按每日有效数据滚动计算"
+        ],
+        "retained_constraints": [
+          "必须保留高端品牌/高价车型销量及总销量口径",
+          "高端化需能影响ASP或毛利率，需控制终端折扣和产品周期"
+        ],
+        "proxies": [
+          "日频分品牌/车型保险注册数据作为高端销量代理；月度批销数据作辅助。代理捕捉销量结构，失效于品牌重新分类或终端价格大幅变动时。"
+        ],
+        "daily_driver": "每日新增的高端品牌/高价车型注册量及其占总销量比例。",
+        "cross_section": "各车企高端品牌销量占比及其环比变化的差异。"
+      }
+    },
+    {
+      "entity": "比亚迪乘用车销量与单车ASP",
+      "mechanism": "乘用车销量环比高增抵消单车ASP环比小幅下滑，推动营业收入环比增长；销量是营收增长的核心驱动。",
+      "causal_chain": "投资判断：2Q26营业收入环比+29.5%，业绩符合预期 → 乘用车销量110.8万辆、环比+58.2%，单车ASP约13.6万、环比略降 → 销量增长主导营收环比增长，ASP下滑是次要拖累 → 销量增速是营收增长的核心观测变量。",
+      "observable_variables": [
+        "乘用车销量",
+        "乘用车销量环比",
+        "单车ASP",
+        "营业收入环比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：乘用车销量增长可抵消ASP小幅下滑并驱动营收环比增长，可用日频保险注册/零售数据构造销量动能信号，并在车企间比较销量增速与ASP变化。",
+      "generalization": {
+        "core_mechanism": "乘用车销量增长主导营业收入增长，单车ASP小幅下滑是次要拖累。",
+        "generalized_logic": "对汽车制造商，销量增速与ASP变化的组合可刻画营收增长质量；将比亚迪个案替换为各车企可得的同口径销量和ASP数据。",
+        "removed_constraints": [
+          "解除对比亚迪单一公司的限定",
+          "解除对26Q2特定报告期的限定，按每日有效数据滚动计算"
+        ],
+        "retained_constraints": [
+          "必须保留乘用车销量、ASP和营业收入口径",
+          "销量增长需能传导至营收，需控制车型结构和终端折扣"
+        ],
+        "proxies": [
+          "日频/周频保险注册或零售销量作为销量代理；月度批销和财报ASP作辅助。代理捕捉终端需求，失效于渠道库存和批零差异较大时。"
+        ],
+        "daily_driver": "每日新增的乘用车保险注册量或零售销量。",
+        "cross_section": "各车企销量增速、ASP变化及营收增速的差异。"
+      }
+    },
+    {
+      "entity": "比亚迪海外销量与成本及汇兑压力",
+      "mechanism": "海外销量持续增长对冲海外汇兑损失和国内原材料成本压力对毛利率的负面影响。",
+      "causal_chain": "投资判断：海外销量增长是对冲毛利率压力的关键 → Q2业绩受海外汇兑损失和国内原材料成本压力影响，但海外销量持续增长 → 带来收入或利润增量，对冲毛利率压力，整体毛利率仍提升 → 海外销量是判断成本及汇兑冲击抵御能力的关键变量。",
+      "observable_variables": [
+        "海外销量",
+        "海外汇兑损失",
+        "原材料成本",
+        "整体毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s17"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：海外销量增长可对冲汇兑损失和原材料成本压力，可用日频汇率、商品价格与个股海外收入敞口构造成本对冲信号，并在车企间比较海外敞口和成本敏感度。",
+      "generalization": {
+        "core_mechanism": "海外销量持续增长带来收入或利润增量，对冲海外汇兑损失和国内原材料成本压力，支撑整体毛利率。",
+        "generalized_logic": "对具备海外收入的车企，海外销量增长与汇率/原材料成本压力的相对强弱可刻画其毛利率抵御能力；将比亚迪个案替换为各车企可得的海外销量、汇率和成本敞口数据。",
+        "removed_constraints": [
+          "解除对比亚迪单一公司的限定",
+          "解除对特定季度和特定汇兑/原材料事件的限定，按每日有效数据滚动计算"
+        ],
+        "retained_constraints": [
+          "必须保留海外销量、汇兑损失和原材料成本口径",
+          "对冲效果需能体现在毛利率或利润上，需控制套保和价格传导"
+        ],
+        "proxies": [
+          "日频汇率和商品期货价格作为成本压力代理，日频/周频出口发运或海外注册作为海外销量代理；月度销量作辅助。代理捕捉成本和数量敞口，失效于套保比例、价格传导和产品结构变化时。"
+        ],
+        "daily_driver": "每日新增的汇率变动、原材料价格变动及出口/海外销量动能。",
+        "cross_section": "各车企海外收入占比、汇兑敞口和原材料成本敏感度的差异。"
+      }
+    },
+    {
+      "entity": "比亚迪国内销量",
+      "mechanism": "下半年国内销量持续性是关键；国内销量降幅收窄或企稳将减轻整体增长压力。",
+      "causal_chain": "投资判断：下半年更多关注国内销量的持续性 → 26Q2国内销量63.8万辆、同比下降28.1%，但较26Q1降幅收窄 → 若国内销量持续性改善，将缓解竞争和出口依赖；若继续下滑，则增长压力加大 → 国内销量增速及降幅是判断下半年经营压力的核心变量。",
+      "observable_variables": [
+        "国内销量",
+        "国内销量同比增速",
+        "国内销量环比变化",
+        "降幅收窄幅度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s23"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：国内销量降幅收窄或企稳可减轻整体增长压力，可用日频国内保险注册数据构造国内销量趋势信号，并在车企间比较国内销量增速和降幅变化。",
+      "generalization": {
+        "core_mechanism": "国内销量降幅收窄或企稳，可缓解车市竞争和出口依赖带来的增长压力。",
+        "generalized_logic": "对以国内销售为主的车企，国内销量同比降幅和环比变化可刻画经营压力边际；将比亚迪个案替换为各车企可得的同口径国内销量数据。",
+        "removed_constraints": [
+          "解除对比亚迪单一公司的限定",
+          "解除对26Q2特定报告期的限定，按每日有效数据滚动计算"
+        ],
+        "retained_constraints": [
+          "必须保留国内销量及同比/环比口径",
+          "销量趋势需能反映经营压力，需控制出口和渠道库存影响"
+        ],
+        "proxies": [
+          "日频/周频国内保险注册或零售销量作为国内销量代理；月度批销作辅助。代理捕捉终端需求，失效于批零差异和补贴政策扰动时。"
+        ],
+        "daily_driver": "每日新增的国内乘用车保险注册量或零售销量。",
+        "cross_section": "各车企国内销量增速、降幅收窄幅度及环比变化的差异。"
+      }
+    },
+    {
+      "entity": "比亚迪产品力（全球与国内）",
+      "mechanism": "产品力全球兑现的确定性和国内产品持续进化潜力，是公司超越短期竞争与政策压力的长期增长来源。",
+      "causal_chain": "投资判断：看好产品力全球兑现的确定性和国内后续产品持续进化的潜力 → 新车型或出口产品竞争力提升 → 驱动销量、出口和盈利增长 → 新车型销量和出口销量是长期增长观测变量。",
+      "observable_variables": [
+        "新车型销量",
+        "出口销量",
+        "国内销量",
+        "单车ASP"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s17"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：产品力全球兑现和国内产品进化可通过新车型/出口销量增长驱动盈利，可用日频分车型保险注册数据构造新品销售动能信号，并在车企间比较新车型和出口销量表现。",
+      "generalization": {
+        "core_mechanism": "产品力全球兑现和国内产品持续进化，通过新车型和出口销量增长驱动销量、ASP和盈利。",
+        "generalized_logic": "对具备新车型投放的车企，新车型销量和出口销量动能可刻画产品竞争力兑现程度；将比亚迪个案替换为各车企可得的同口径新车型和出口销量数据。",
+        "removed_constraints": [
+          "解除对比亚迪单一公司和特定车型的限定",
+          "解除对特定报告期的限定，按每日有效数据滚动计算"
+        ],
+        "retained_constraints": [
+          "必须保留新车型销量、出口销量和ASP口径",
+          "产品力需能传导至销量或盈利，需控制促销和渠道库存"
+        ],
+        "proxies": [
+          "日频分车型保险注册数据作为新车型销量代理；月度批销和出口数据作辅助。代理捕捉产品需求，失效于车型改款、降价促销或数据覆盖不足时。"
+        ],
+        "daily_driver": "每日新增的新车型保险注册量及出口销量动能。",
+        "cross_section": "各车企新车型销量、出口销量和ASP变化的差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "报告将海外工厂盈利视为公司盈利素质的关键；海外工厂盈利改善会通过出口业务贡献利润、改善整体毛利率，提升盈利质量和业绩弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：海外工厂盈利改善可通过出口利润和毛利率提升盈利质量；但海外工厂盈利为低频财务/经营数据，缺乏与机制直接相关的每日新增个股观测，出口销量多为月度且不能单独构成日频信号，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "还原质保金调整后的整体毛利率同比、环比提升并创近一年新高，体现实质盈利素质改善，支撑盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：毛利率改善体现实质盈利素质；但整体毛利率及质保金调整为季度财务口径，缺乏与机制直接相关的每日新增个股观测，日频原材料/汇率代理仅覆盖成本侧且不能直接刻画毛利率，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "车市竞争激烈、内卷与反内卷、后续政策退坡对公司经营形成压力；需跟踪竞争强度和政策变化。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅将车市竞争、内卷与政策退坡作为经营压力和风险提示，未形成可检验的收益驱动判断；政策与竞争强度为低频/事件型变量，缺乏稳定的每日新增个股观测和明确个股敞口规则，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "海外政策不确定性是核心假设风险，影响海外工厂盈利和出口业务；政策落地或恶化会影响盈利预测。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "海外政策不确定性属于风险提示，原文未给出可检验的收益传导和个股敞口规则；政策事件低频且事件驱动，难以形成稳定的每日新增个股信号，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "宏观经济波动和原材料价格上涨是核心假设风险，可能压制销量和毛利率。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "宏观经济和原材料价格是通用风险因素，原文未形成具体投资判断和差异化传导机制；宏观数据低频，原材料价格仅覆盖成本侧，不能直接刻画盈利或形成稳定日频个股信号，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "2Q26归母净利润同比、环比大幅改善，业绩低点已过，盈利处于修复通道。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：归母净利润同比/环比改善体现盈利修复；但季度归母净利润为低频财务数据，缺乏与机制直接相关的每日新增个股观测，日频分析师预测修正仅反映预期而非实际盈利，故日频不通过。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "海外销量持续增长且出口占比提升，对冲国内销量下滑和毛利率压力，是公司增长的主要来源。",
+      "reason": "机制核心是车企逐期出口销量增速与出口占销量比重（原文为26Q2出口47.0万辆、占比42.4%、同比+82.2%）。Wind A股表索引中不存在分车企的出口发运、海外注册或港口吞吐数据；可用于刻画海外敞口的仅有AShareSalesSegment（主营业务/地区构成）等半年报或年报低频快照，以及AShareIncome等季度财务数据。若以地区收入占比作为敞口并在无新数据日沿用旧值，则信号在两次报告期之间完全不变，属于以低频信息加填充制造日频序列，违反日频观测要求；若强行与日频股价收益相乘，则属于机械相乘无关个股指标，不能体现原文的增长传导机制。因此缺乏真实日频驱动变量，拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：出口销量增速和占比提升可对冲国内销量下滑并支撑收入利润，可用日频出口/海外注册或港口发运数据构造个股出口动能信号，并在车企间比较出口敞口差异。",
+          "generalization": {
+            "core_mechanism": "出口销量增长和出口占比提升，对冲国内销量下滑与毛利率压力，支撑收入与利润增长。",
+            "generalized_logic": "对具备出口业务的车企，出口销量增速和出口占比相对国内销量的强弱，可刻画其增长韧性和盈利支撑；将比亚迪个案替换为各车企可得的同口径出口与国内销量数据。",
+            "removed_constraints": [
+              "解除对比亚迪单一公司的限定，允许覆盖有出口销量数据的汽车制造商",
+              "解除对特定报告期和特定车型的限定，按每日有效数据滚动计算"
+            ],
+            "retained_constraints": [
+              "必须保留出口销量、国内销量及占比等业务口径",
+              "出口增长必须能传导至收入或利润，需控制车型结构和价格因素"
+            ],
+            "proxies": [
+              "日频/周频海外注册或出口发运数据作为出口销量代理；月度海关出口数据作辅助。代理捕捉出口数量动能，失效于出口单价、产品结构或汇率大幅变化时。"
+            ],
+            "daily_driver": "每日新增的出口发运、海外注册或港口吞吐等出口动能观测。",
+            "cross_section": "各车企出口销量增速、出口占比及国内销量增速的差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "高端品牌销量占比环比提升，推动产品结构上移，对单车ASP和整体毛利率形成支撑。",
+      "reason": "机制核心是高端品牌（原文为方程豹+腾势+仰望合计14.4万辆、占比约13%、环比+1pct）销量占比提升推动结构上移。该口径需要分品牌或分价格带的车型销量数据，Wind A股索引仅提供财务、行情、资金流、股东与公告类表，无分品牌月度销量、也无分车型保险注册数据。可得的收入结构数据来自AShareSalesSegment，为半年度/年度披露且不区分品牌价格带，无法构造日频占比变化；高端产品线的划分亦需发行人自定义，跨公司不可比。故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：高端品牌销量占比提升可改善产品结构并支撑ASP和毛利率，可用日频分品牌/车型保险注册数据构造高端化信号，并在车企间比较高端品牌占比变化。",
+          "generalization": {
+            "core_mechanism": "高端品牌销量占比提升推动产品结构上移，对单车ASP和整体毛利率形成支撑。",
+            "generalized_logic": "对拥有多品牌或分价格带车型的车企，高端品牌/高价车型销量占比的环比提升可刻画结构升级和盈利质量改善；将比亚迪高端品牌组合替换为各车企可定义的高端产品线。",
+            "removed_constraints": [
+              "解除对方程豹、腾势、仰望等比亚迪专属品牌的限定",
+              "解除对单一报告期的限定，按每日有效数据滚动计算"
+            ],
+            "retained_constraints": [
+              "必须保留高端品牌/高价车型销量及总销量口径",
+              "高端化需能影响ASP或毛利率，需控制终端折扣和产品周期"
+            ],
+            "proxies": [
+              "日频分品牌/车型保险注册数据作为高端销量代理；月度批销数据作辅助。代理捕捉销量结构，失效于品牌重新分类或终端价格大幅变动时。"
+            ],
+            "daily_driver": "每日新增的高端品牌/高价车型注册量及其占总销量比例。",
+            "cross_section": "各车企高端品牌销量占比及其环比变化的差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "乘用车销量环比高增抵消单车ASP环比小幅下滑，推动营业收入环比增长；销量是营收增长的核心驱动。",
+      "reason": "机制为乘用车销量增长主导营业收入增长、ASP小幅下滑为次要拖累，需要逐期销量与单车ASP两个口径。ASP理论上可用营业收入除以销量近似，但销量（保险注册/零售/批销）在Wind A股表索引中没有对应数据表，仅有季度营业收入（AShareIncome）等低频财务项；单独使用营收同比会退化为一般财务成长信号，丢失原文'量增价减'的结构判断，且为季度低频、非日频观测。因此无法在保持机制的前提下构造日频截面信号，拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：乘用车销量增长可抵消ASP小幅下滑并驱动营收环比增长，可用日频保险注册/零售数据构造销量动能信号，并在车企间比较销量增速与ASP变化。",
+          "generalization": {
+            "core_mechanism": "乘用车销量增长主导营业收入增长，单车ASP小幅下滑是次要拖累。",
+            "generalized_logic": "对汽车制造商，销量增速与ASP变化的组合可刻画营收增长质量；将比亚迪个案替换为各车企可得的同口径销量和ASP数据。",
+            "removed_constraints": [
+              "解除对比亚迪单一公司的限定",
+              "解除对26Q2特定报告期的限定，按每日有效数据滚动计算"
+            ],
+            "retained_constraints": [
+              "必须保留乘用车销量、ASP和营业收入口径",
+              "销量增长需能传导至营收，需控制车型结构和终端折扣"
+            ],
+            "proxies": [
+              "日频/周频保险注册或零售销量作为销量代理；月度批销和财报ASP作辅助。代理捕捉终端需求，失效于渠道库存和批零差异较大时。"
+            ],
+            "daily_driver": "每日新增的乘用车保险注册量或零售销量。",
+            "cross_section": "各车企销量增速、ASP变化及营收增速的差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "海外销量持续增长对冲海外汇兑损失和国内原材料成本压力对毛利率的负面影响。",
+      "reason": "机制需要'海外销量增长带来的收入/利润增量'与'海外汇兑损失+国内原材料成本压力'的相对强弱，属于个股敞口乘以共同冲击的构造。但本次Wind A股表索引仅包含A股行情、估值、资金流、两融、财务与公司治理类表，不含汇率、大宗商品或期货价格等日频宏观/商品序列，无法得到日频汇兑与原材料成本冲击；海外销量同样只有半年报/年报的地区收入占比等低频数据。若以静态海外收入占比乘以日频股价收益作为替代，既不来自原文机制，也属于机械相乘，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：海外销量增长可对冲汇兑损失和原材料成本压力，可用日频汇率、商品价格与个股海外收入敞口构造成本对冲信号，并在车企间比较海外敞口和成本敏感度。",
+          "generalization": {
+            "core_mechanism": "海外销量持续增长带来收入或利润增量，对冲海外汇兑损失和国内原材料成本压力，支撑整体毛利率。",
+            "generalized_logic": "对具备海外收入的车企，海外销量增长与汇率/原材料成本压力的相对强弱可刻画其毛利率抵御能力；将比亚迪个案替换为各车企可得的海外销量、汇率和成本敞口数据。",
+            "removed_constraints": [
+              "解除对比亚迪单一公司的限定",
+              "解除对特定季度和特定汇兑/原材料事件的限定，按每日有效数据滚动计算"
+            ],
+            "retained_constraints": [
+              "必须保留海外销量、汇兑损失和原材料成本口径",
+              "对冲效果需能体现在毛利率或利润上，需控制套保和价格传导"
+            ],
+            "proxies": [
+              "日频汇率和商品期货价格作为成本压力代理，日频/周频出口发运或海外注册作为海外销量代理；月度销量作辅助。代理捕捉成本和数量敞口，失效于套保比例、价格传导和产品结构变化时。"
+            ],
+            "daily_driver": "每日新增的汇率变动、原材料价格变动及出口/海外销量动能。",
+            "cross_section": "各车企海外收入占比、汇兑敞口和原材料成本敏感度的差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "下半年国内销量持续性是关键；国内销量降幅收窄或企稳将减轻整体增长压力。",
+      "reason": "机制为国内销量同比降幅收窄或环比企稳可缓解经营压力，核心变量是分车企国内终端销量及其同比/环比。Wind A股索引不含分车企国内零售或上牌数据，季度财务数据无法拆出国内销量口径（新能源与出口结构混同）；用季度营收或利润同比替代会更换原文机制，并只能形成低频更新。因此缺少真实日频驱动变量，拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：国内销量降幅收窄或企稳可减轻整体增长压力，可用日频国内保险注册数据构造国内销量趋势信号，并在车企间比较国内销量增速和降幅变化。",
+          "generalization": {
+            "core_mechanism": "国内销量降幅收窄或企稳，可缓解车市竞争和出口依赖带来的增长压力。",
+            "generalized_logic": "对以国内销售为主的车企，国内销量同比降幅和环比变化可刻画经营压力边际；将比亚迪个案替换为各车企可得的同口径国内销量数据。",
+            "removed_constraints": [
+              "解除对比亚迪单一公司的限定",
+              "解除对26Q2特定报告期的限定，按每日有效数据滚动计算"
+            ],
+            "retained_constraints": [
+              "必须保留国内销量及同比/环比口径",
+              "销量趋势需能反映经营压力，需控制出口和渠道库存影响"
+            ],
+            "proxies": [
+              "日频/周频国内保险注册或零售销量作为国内销量代理；月度批销作辅助。代理捕捉终端需求，失效于批零差异和补贴政策扰动时。"
+            ],
+            "daily_driver": "每日新增的国内乘用车保险注册量或零售销量。",
+            "cross_section": "各车企国内销量增速、降幅收窄幅度及环比变化的差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "产品力全球兑现的确定性和国内产品持续进化潜力，是公司超越短期竞争与政策压力的长期增长来源。",
+      "reason": "机制为产品力全球兑现与国内产品迭代通过新车型与出口销量增长驱动销量、ASP与盈利，需要分车型/新车型的日频或月频销量。Wind A股索引没有分车型销量、新车型上市后销量跟踪或出口销量数据表；可得的新品信息仅为公告文本类（AShareAnnInf、AShareMajorEvent）等事件型数据，无法形成统一口径的连续日频强度度量，且事件文本抽取口径无法在无原文依据下稳定定义。故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：产品力全球兑现和国内产品进化可通过新车型/出口销量增长驱动盈利，可用日频分车型保险注册数据构造新品销售动能信号，并在车企间比较新车型和出口销量表现。",
+          "generalization": {
+            "core_mechanism": "产品力全球兑现和国内产品持续进化，通过新车型和出口销量增长驱动销量、ASP和盈利。",
+            "generalized_logic": "对具备新车型投放的车企，新车型销量和出口销量动能可刻画产品竞争力兑现程度；将比亚迪个案替换为各车企可得的同口径新车型和出口销量数据。",
+            "removed_constraints": [
+              "解除对比亚迪单一公司和特定车型的限定",
+              "解除对特定报告期的限定，按每日有效数据滚动计算"
+            ],
+            "retained_constraints": [
+              "必须保留新车型销量、出口销量和ASP口径",
+              "产品力需能传导至销量或盈利，需控制促销和渠道库存"
+            ],
+            "proxies": [
+              "日频分车型保险注册数据作为新车型销量代理；月度批销和出口数据作辅助。代理捕捉产品需求，失效于车型改款、降价促销或数据覆盖不足时。"
+            ],
+            "daily_driver": "每日新增的新车型保险注册量及出口销量动能。",
+            "cross_section": "各车企新车型销量、出口销量和ASP变化的差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "8efb38b4561794ebc85286dd3228413a1dc7f3c4ac3151c0ae57e0a35d802cfc",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T083605_809724Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "8efb38b4561794ebc85286dd3228413a1dc7f3c4ac3151c0ae57e0a35d802cfc",
+    "source_line_count": 220,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "3_533369_20260831132400_7623290079017368444.md",
+  "source_index": 262
+}

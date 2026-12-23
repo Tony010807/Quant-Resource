@@ -1,0 +1,899 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 20,
+    "reviewed": 6,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797499555.0157902,
+    "tokens": "输入 141,179  输出 88,453  合计 229,632"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "国内五大交易所商品期货品种（全合约期限曲线）",
+      "mechanism": "Backwardation（近高远低、现货升水）反映近端供给偏紧或库存偏低；Contango（近低远高、现货贴水）反映近端供给宽松或库存充裕。",
+      "causal_chain": "投资判断：期限结构形态可作为近端现货供需温度计；传导路径：近端供给紧张或库存低→现货升水、近月相对远月走强→Backwardation；近端供给宽松或库存高→现货贴水、近月相对远月走弱→Contango；预期投资含义：Backwardation品种偏紧、Contango品种偏松，为供需边际变化提供领先观测。",
+      "observable_variables": [
+        "各月合约收盘价",
+        "近远月价差",
+        "期限曲线斜率或形态",
+        "结构类型（Backwardation/Contango/Flat）",
+        "现货升贴水",
+        "库存",
+        "仓单"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s50"
+        },
+        {
+          "source_id": "report_s62"
+        },
+        {
+          "source_id": "report_s77"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将Backwardation/Contango定义为近端现货供需松紧的温度计，并指出结构变化可用于观察供需边际；每日各月合约收盘价可计算近远月价差和曲线形态。迁移到股票时，用商品敞口把商品级信号映射为个股同日差异，而非复刻原公式。",
+      "generalization": {
+        "core_mechanism": "近端供给偏紧或库存低→现货升水、近月相对远月走强→Backwardation；近端供给宽松或库存高→现货贴水、近月相对远月走弱→Contango；曲线形态是供需边际的领先观测。",
+        "generalized_logic": "将商品期货期限结构信号迁移到有相应商品敞口的上市资源品或加工品股票：高正敞口公司受Backwardation所指示的紧供给利好，高负敞口公司受影响相反；按每日有效数据计算。",
+        "removed_constraints": [
+          "解除仅限国内五大交易所64品种的限制，任何有足够流动性和多期限合约的商品市场均可计算。",
+          "解除仅限商品期货为对象的限制，允许迁移到商品生产商或消费者股票。"
+        ],
+        "retained_constraints": [
+          "必须有多月份合约价格以形成近远月价差和曲线形态。",
+          "必须保留近端供需松紧这一经济机制，不能用无关行情拼接。",
+          "映射到股票时必须有可定义的商品敞口，敞口符号和稳定性是必要条件。"
+        ],
+        "proxies": [
+          "商品营收占比、产量占比、成本占比或商品价格beta作为个股敞口代理；捕捉商品价格冲击向个股利润的传导，失效于套保充分、业务多元化或敞口快速变化的公司。"
+        ],
+        "daily_driver": "每日各月合约收盘价计算出的近远月价差、曲线斜率和结构分类变化。",
+        "cross_section": "不同股票对同一商品曲线的敞口不同，生产者正敞口、消费者负敞口、敞口比例不同，形成同日截面差异。"
+      }
+    },
+    {
+      "entity": "期限结构由Contango转向Flat或Backwardation的商品品种",
+      "mechanism": "结构转强：便利收益回升，近端供给转紧或库存去化；在价格低位出现时，是熊市底部结构渐变的早期信号，配合库存或仓单数据更有效。",
+      "causal_chain": "投资判断：低位结构转强是熊市底部渐变的早期信号；传导路径：近端供给转紧或库存去化→便利收益回升→近月相对远月走强→Contango转向Flat或Backwardation；预期投资含义：关注价格低位且结构转强的品种，作为供需边际改善的领先观测，需库存或仓单确认。",
+      "observable_variables": [
+        "结构类型及日度切换",
+        "近远月价差",
+        "价格位置（低位）",
+        "库存变化",
+        "仓单",
+        "现货升贴水"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s47"
+        },
+        {
+          "source_id": "report_s77"
+        },
+        {
+          "source_id": "report_s190"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确Contango→Flat/Backwardation表示便利收益回升、近端供给转紧或库存去化，在价格低位出现时是熊市底部结构渐变的早期信号，并建议配合库存/仓单确认。结构切换和价格位置均可日频计算，可映射到商品敞口股票。",
+      "generalization": {
+        "core_mechanism": "Contango→Flat/Backwardation（结构转强）反映便利收益回升、近端供给转紧或库存去化；在价格低位出现时是底部渐变的早期信号。",
+        "generalized_logic": "对有商品敞口的股票，按每日结构切换和商品价格位置构造事件信号；低位转强对高正敞口生产者偏多，对高负敞口消费者偏空；库存/仓单作确认。",
+        "removed_constraints": [
+          "解除仅限苹果、沪锡等案例品种的限制，任何有流动期限曲线的商品均可计算。",
+          "解除国内交易所和64品种的样本限制，允许迁移到商品生产商或消费者股票。"
+        ],
+        "retained_constraints": [
+          "必须保留结构切换方向和价格低位条件。",
+          "库存或仓单确认是提高可靠性的必要条件，不能只用单一结构信号。",
+          "映射到股票时必须定义商品敞口和方向。"
+        ],
+        "proxies": [
+          "商品营收/产量敞口、库存或仓单敏感度作为个股代理；捕捉紧供给向企业盈利的传导，失效于套保、长协定价或业务多元化。"
+        ],
+        "daily_driver": "每日期限结构分类切换和商品价格位置分位。",
+        "cross_section": "不同股票的商品敞口、库存敏感度和成本转嫁能力不同，形成同日截面差异。"
+      }
+    },
+    {
+      "entity": "期限结构由Backwardation转向Flat或Contango的商品品种",
+      "mechanism": "结构转弱：便利收益下降，近端紧张缓解；在价格高位出现时，是顶部多杀多、期现价差坍缩的早期信号。",
+      "causal_chain": "投资判断：高位结构转弱是顶部风险信号；传导路径：近端紧张缓解→便利收益下降→近月相对远月走弱→Backwardation转向Flat或Contango；预期投资含义：警惕价格高位且结构转弱品种的价差坍缩或多杀多风险。",
+      "observable_variables": [
+        "结构类型及日度切换",
+        "近远月价差",
+        "价格位置（高位）",
+        "库存变化",
+        "仓单",
+        "现货升贴水"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s47"
+        },
+        {
+          "source_id": "report_s77"
+        },
+        {
+          "source_id": "report_s190"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确Backwardation→Flat/Contango表示便利收益下降、近端紧张缓解，在价格高位出现时是顶部价差坍缩或多杀多的早期信号。结构切换和价格位置可日频计算，可映射到商品敞口股票。",
+      "generalization": {
+        "core_mechanism": "Backwardation→Flat/Contango（结构转弱）反映便利收益下降、近端紧张缓解；在价格高位出现时是顶部价差坍缩或多杀多的早期风险信号。",
+        "generalized_logic": "对有商品敞口的股票，按每日结构转弱和商品价格高位构造风险信号；高位转弱对高正敞口生产者偏空，对高负敞口消费者偏多；库存累积或仓单上升作确认。",
+        "removed_constraints": [
+          "解除仅限沪锡、焦炭等案例品种的限制，任何有流动期限曲线的商品均可计算。",
+          "解除国内交易所和64品种的样本限制，允许迁移到商品生产商或消费者股票。"
+        ],
+        "retained_constraints": [
+          "必须保留结构转弱方向和价格高位条件。",
+          "库存或仓单确认是提高可靠性的必要条件。",
+          "映射到股票时必须定义商品敞口和方向。"
+        ],
+        "proxies": [
+          "商品营收/产量敞口、库存或仓单敏感度作为个股代理；捕捉紧张缓解向企业盈利的传导，失效于套保、长协定价或业务多元化。"
+        ],
+        "daily_driver": "每日期限结构分类切换和商品价格位置分位。",
+        "cross_section": "不同股票的商品敞口、库存敏感度和成本转嫁能力不同，形成同日截面差异。"
+      }
+    },
+    {
+      "entity": "商品期货期限结构信号与库存、仓单、价格位置的组合",
+      "mechanism": "期限结构变化、持仓分位与拥挤度回归均为结构性或统计性描述，而非价格预测；结构信号需结合价格位置与库存、仓单等基本面数据确认，单一交易日或单一信号不构成交易依据。",
+      "causal_chain": "投资判断：单一结构信号不足以交易，需组合确认；传导路径：结构转强叠加库存去化或仓单下降→近端紧张确认→信号可靠性提高；结构转弱叠加库存累积或仓单上升→近端宽松确认；预期投资含义：用价格位置、库存、仓单过滤期限结构信号，提高底部或顶部判断置信度。",
+      "observable_variables": [
+        "结构类型及切换",
+        "价格位置",
+        "库存",
+        "仓单",
+        "现货升贴水",
+        "近远月价差"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s77"
+        },
+        {
+          "source_id": "report_s190"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文强调结构信号需结合价格位置与库存、仓单等基本面确认，单一结构信号不构成交易依据；这形成结构切换、价格位置和库存/仓单确认的组合逻辑。结构切换和价格位置可日频计算，库存/仓单可作低频确认，能映射到商品敞口股票。",
+      "generalization": {
+        "core_mechanism": "结构转强叠加库存去化或仓单下降→近端紧张确认→信号可靠性提高；结构转弱叠加库存累积或仓单上升→近端宽松确认；价格位置决定信号处于底部还是顶部情境。",
+        "generalized_logic": "对商品敞口股票，用每日结构切换和价格位置形成基础信号，再用库存或仓单变化确认；正敞口生产者按紧供给方向，负敞口消费者反向；库存/仓单缺失时只保留结构加价格位置。",
+        "removed_constraints": [
+          "解除仅限特定案例品种的限制，任何有期限曲线、库存和仓单数据的商品均可计算。",
+          "解除国内交易所样本限制，允许迁移到商品生产商或消费者股票。"
+        ],
+        "retained_constraints": [
+          "必须保留结构切换、价格位置和库存/仓单确认的组合关系。",
+          "库存/仓单是确认条件，不是可任意替换的无关指标。",
+          "映射到股票时必须定义商品敞口和方向。"
+        ],
+        "proxies": [
+          "商品营收/产量敞口、库存敏感度、仓单敏感度作为个股代理；捕捉紧供给确认向企业盈利的传导，失效于套保、长协定价或业务多元化。"
+        ],
+        "daily_driver": "每日结构切换和价格位置；库存/仓单按可得频率更新作确认。",
+        "cross_section": "不同股票的商品敞口、库存敏感度和成本转嫁能力不同，形成同日截面差异。"
+      }
+    },
+    {
+      "entity": "铜（沪铜、LME铜、COMEX铜）",
+      "mechanism": "铜精矿TC处近5年低位，伦铜挤仓风险与美国铜关税未落地；SMM 1#铜现货升贴水535元/吨；美铜库存续累库。这些反映铜精矿紧张、挤仓风险和关税不确定性。",
+      "causal_chain": "投资判断：铜精矿TC低位显示原料紧张，挤仓风险与关税不确定性影响铜的区域库存和价差；传导路径：TC低→冶炼利润压缩或精矿紧张→精铜供给受限；关税未落地→美国铜库存累积或区域价差；预期投资含义：关注铜精矿TC、LME挤仓、美国关税与库存变化作为铜供需或价差信号。",
+      "observable_variables": [
+        "铜精矿TC",
+        "LME铜价",
+        "沪铜主连价格",
+        "SMM 1#铜现货升贴水",
+        "美国铜库存",
+        "美国铜关税状态",
+        "伦铜挤仓风险"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s169"
+        },
+        {
+          "source_id": "report_s174"
+        },
+        {
+          "source_id": "report_s189"
+        }
+      ],
+      "candidate_id": "candidate_0015",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持铜精矿TC低位显示原料紧张、伦铜挤仓风险和美国铜关税未落地影响区域库存与价差，并给出SMM现货升贴水和库存变化。TC、LME价差、现货升贴水和库存可按日或高频更新；可映射到铜矿商、冶炼商等不同敞口股票。",
+      "generalization": {
+        "core_mechanism": "铜精矿TC低位→冶炼利润压缩或精矿紧张→精铜供给受限；LME挤仓和关税不确定性→区域库存与价差变化；现货升贴水和库存反映近端松紧。",
+        "generalized_logic": "将铜精矿TC、LME/COMEX/沪铜价差、现货升贴水、库存和关税状态映射到铜产业链股票：矿商与冶炼商、进口依赖与本地供应敞口不同，受益方向不同；按每日有效数据计算。",
+        "removed_constraints": [
+          "解除仅限当前新闻日期和具体报价案例的限制，可对任何有TC、库存、现货升贴水和期货价差的铜市场计算。",
+          "解除仅限铜期货的限制，允许迁移到铜矿商、冶炼商和铜加工股。"
+        ],
+        "retained_constraints": [
+          "必须保留铜精矿TC、现货升贴水、库存和区域价差等铜专属口径。",
+          "关税和挤仓是事件或状态条件，不能删除。",
+          "映射到股票时必须区分矿商、冶炼商和加工商的敞口方向。"
+        ],
+        "proxies": [
+          "铜营收占比、自产矿比例、冶炼加工费敞口、进口依赖度和库存敏感度作为个股代理；捕捉原料紧张和区域价差向盈利的传导，失效于套保、长协、库存缓冲或关税落地改变贸易流。"
+        ],
+        "daily_driver": "每日铜精矿TC、现货升贴水、LME/COMEX/沪铜价差、库存变化和关税状态更新。",
+        "cross_section": "不同铜产业链公司的自产矿比例、冶炼敞口、进口依赖和库存敏感度不同，形成同日截面差异。"
+      }
+    },
+    {
+      "entity": "铜矿企业财报与公告事件",
+      "mechanism": "财报披露倒计时和最新公告可提示信息事件；公告中的产量、指引、项目进展影响供给预期。",
+      "causal_chain": "投资判断：财报或公告是供给信息释放节点；传导路径：披露超预期或低于预期→修正供给预期→影响铜价；预期投资含义：关注披露日历和公告事件带来的供给预期修正。",
+      "observable_variables": [
+        "财报披露日期",
+        "倒计时",
+        "公告",
+        "产量",
+        "指引",
+        "项目进展",
+        "公司",
+        "报告期",
+        "数据来源与状态"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s87"
+        },
+        {
+          "source_id": "report_s98"
+        },
+        {
+          "source_id": "report_s99"
+        },
+        {
+          "source_id": "report_s101"
+        }
+      ],
+      "candidate_id": "candidate_0017",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持财报披露和公告事件释放铜矿产量、指引和项目进展信息，从而修正供给预期。公告和财报日期是每日新增事件，事件内容可形成铜矿公司之间的同日截面差异；不是把季度产量当作日频连续变量。",
+      "generalization": {
+        "core_mechanism": "铜矿公司财报或公告披露产量、指引和项目进展→修正铜供给预期→影响铜价和矿企盈利预期。",
+        "generalized_logic": "迁移到任何有公告和财报披露的铜矿公司：按事件日公告内容相对市场预期的产量、指引或项目进展做截面比较；事件本身是信号，不能删除。",
+        "removed_constraints": [
+          "解除仅限42家重点企业的限制，任何有同口径公告披露的铜矿公司均可纳入。",
+          "解除仅限特定财报窗口的限制，事件日可按公告发布时间确定。"
+        ],
+        "retained_constraints": [
+          "必须保留财报或公告事件这一驱动条件。",
+          "必须保留产量、指引和项目进展的内容口径。",
+          "公告稀疏、披露时滞和口径差异是必要条件。"
+        ],
+        "proxies": [
+          "公告中的产量/指引相对预期作为事件惊喜代理；捕捉供给预期修正向铜价和矿企盈利的传导，失效于公告内容不可结构化、口径不可比或市场已提前定价。"
+        ],
+        "daily_driver": "每日新增的财报披露、公告和项目进展事件。",
+        "cross_section": "各铜矿公司在同一日披露的产量、指引和项目进展不同，形成截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0004",
+      "mechanism": "Contango深度逼近Full Carry（全持有成本）时，结构或已定价充分，提示“买近抛远”的仓单转抛或期现套利窗口。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文机制是深度Contango接近Full Carry时的买近抛远、仓单转抛或期现套利窗口，属于期货-现货或跨期套利，不是股票收益截面。若映射到股票需额外假设仓储或库存公司敞口，原文未支持，无法在不改变机制下形成个股同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "极端期限结构是极端情绪信号，提示反转与逼仓风险。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文仅提示Super Contango/Super Backwardation是极端情绪信号，需注意反转与逼仓风险，没有给出可检验的预期收益方向、阈值或传导强度。该候选是风险提示而非完整投资逻辑；且极端斜率是商品级状态，不能直接形成股票截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "管理基金（Managed Money）净多持仓是观测资金情绪与拥挤度的核心工具；净多占OI比重与近两年分位刻画资金站位，拥挤度高时需警惕踩踏式平仓。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持管理基金净多、占OI比重和近两年分位刻画资金情绪与拥挤度，并提示高拥挤度踩踏风险。但CFTC/ICE持仓为周频发布，不能形成每日新增观测；只能沿用旧值或插值，故日频不成立。按商品敞口可映射到股票截面，但受周频限制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "研究持仓极端拥挤后对未来行情的指引；阈值子样本显示极端高拥挤度后未来8周收益显著为负（NYMEX WTI、ICE Brent），极端低拥挤度在ICE Brent显著为正、在NYMEX WTI不显著；ICE WTI滚动相关不显著或为正，高持仓本身不构成逆向信号，仅提示仓位拥挤。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有拥挤多头→平仓压力的经济机制，但候选主要依赖极端分位阈值子样本和未来8周收益检验，且结论按合约分化、ICE WTI不显著，并明确不可跨品种直接套用。CFTC/ICE持仓为周频，不能形成日频信号；也难以在不改变机制下形成统一股票截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "直接受地缘冲击的Brent更受管理基金青睐；地缘冲突爆发后，管理基金做多Brent的热情更高。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持地缘冲突后管理基金更偏好直接受冲击的Brent，形成Brent与WTI相对资金流观测。但管理基金持仓为周频，事件日只能做事件窗口，不能形成每日新增持仓信号；按原油生产商或炼厂的Brent/WTI敞口可构造股票截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "将供给叙事落到公司层面季度产量、指引与投产项目；矿端偏紧在公司的产量指引层面得到验证。公司季度产量、指引是否达标、新项目投产时点反映铜供给兑现度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持将铜供给叙事落到矿企季度产量、指引和项目进度，用于验证矿端松紧。但季度产量和年度指引是低频披露，不能形成每日新增观测；可按铜矿公司产量、指引和项目差异构造截面，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "14家铜企2026年指引中值相对2025年实际产量同比增速多为负（如BHP、SCCO、Capstone、Lundin、Rio Tinto、FCX等），验证矿端偏紧。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文以14家头部铜企2026年指引中值同比增速多为负来验证矿端偏紧，属于年度指引层面的供给收缩信号。年度指引是低频数据，不能形成每日新增观测；可按铜矿公司指引差异构造截面，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "储采比越小，资源越紧缺；从储采比角度对比不同元素的长期基本面。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持储采比越小、资源越紧缺的长期供给约束逻辑。但USGS储量和开采量为年度静态口径，不能形成每日新增观测；且储采比是元素或全球商品级指标，不能直接形成个股同日截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "从可替代性角度对比不同元素长期基本面；可替代性弱或不可替代性强意味着需求刚性或替代困难。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持可替代性弱意味着需求刚性或替代困难、长期基本面更强的逻辑。但可替代性评分是静态元素标签，不能形成每日新增观测；也不是个股层面观测，无法直接形成同日股票截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "提供中美储量对比、储采比等长线基本面因素；中国铜储量占比约4.2%、美国约4.8%，中国矿铜自给率约30%，高度依赖进口。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持资源分布和自给率影响长期供给安全的逻辑，例如中国铜储量占比低、矿铜自给率低、进口依赖高。但储量和自给率为年度或静态口径，不能形成每日新增观测；且属于国家或商品级指标，不能直接形成个股同日截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0016",
+      "mechanism": "追踪不同元素的价格和新闻，提供高频景气度；价格快照、行业快讯、储量、上市公司（A+H美股）与产业链映射。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文将元素周期表看板定位为价格、新闻和产业链的高频跟踪，并明确“不单独构成方向”。仅有价格快照和新闻，没有投资判断、传导机制和预期收益含义；元素级看板也不能直接形成个股截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0018",
+      "mechanism": "牛市情境中，高便利收益定价期限曲线，价差为正；熊市情境中，持仓成本定价期限曲线，价差为负。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文只是描述牛市情境下高便利收益定价曲线、价差为正，熊市情境下持仓成本定价、价差为负，并用价差正负判断市场情境。这是状态描述，没有给出可检验的预期收益方向或传导强度；曲线价差是商品级共同值，不能直接形成股票截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "长期维度上，完全竞争市场中，价格最终会向边际成本靠拢。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持长期完全竞争市场中价格最终向边际成本靠拢的长期均值回归逻辑。但边际成本是低频或静态估计，不能形成每日新增观测；且边际成本是商品级锚，不能直接形成个股同日截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0020",
+      "mechanism": "自动分类Backwardation或Contango并识别日度结构切换；期限结构转变的品种往往蕴含机会。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文仅说明自动分类Backwardation/Contango并监控日度结构切换，笼统称“期限结构转变的品种往往蕴含机会”。没有说明结构切换的方向、预期收益或传导强度；这是监控工具而非完整投资逻辑，且未给出个股层面规则。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0017",
+      "mechanism": "财报披露倒计时和最新公告可提示信息事件；公告中的产量、指引、项目进展影响供给预期。",
+      "reason": "原文机制依赖财报或公告中产量、指引、项目进展相对市场预期的惊喜，但候选未给出可统一计算的市场预期基准，公告内容多为非结构化文本；仅用披露日期、倒计时或事件哑变量无法表达超预期或低预期，也无法形成同日可排序的个股截面信号。若只保留事件日期会丢失核心机制，故不量化。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0017",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持财报披露和公告事件释放铜矿产量、指引和项目进展信息，从而修正供给预期。公告和财报日期是每日新增事件，事件内容可形成铜矿公司之间的同日截面差异；不是把季度产量当作日频连续变量。",
+          "generalization": {
+            "core_mechanism": "铜矿公司财报或公告披露产量、指引和项目进展→修正铜供给预期→影响铜价和矿企盈利预期。",
+            "generalized_logic": "迁移到任何有公告和财报披露的铜矿公司：按事件日公告内容相对市场预期的产量、指引或项目进展做截面比较；事件本身是信号，不能删除。",
+            "removed_constraints": [
+              "解除仅限42家重点企业的限制，任何有同口径公告披露的铜矿公司均可纳入。",
+              "解除仅限特定财报窗口的限制，事件日可按公告发布时间确定。"
+            ],
+            "retained_constraints": [
+              "必须保留财报或公告事件这一驱动条件。",
+              "必须保留产量、指引和项目进展的内容口径。",
+              "公告稀疏、披露时滞和口径差异是必要条件。"
+            ],
+            "proxies": [
+              "公告中的产量/指引相对预期作为事件惊喜代理；捕捉供给预期修正向铜价和矿企盈利的传导，失效于公告内容不可结构化、口径不可比或市场已提前定价。"
+            ],
+            "daily_driver": "每日新增的财报披露、公告和项目进展事件。",
+            "cross_section": "各铜矿公司在同一日披露的产量、指引和项目进展不同，形成截面差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "CommodityBackwardationExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在给定Wind能力范围内实现保留核心机制的个股因子。原文机制要求以商品期货多月份合约价格构建近远月价差、曲线斜率或Backwardation/Contango结构，再映射到个股商品敞口；但wind_capabilities中没有任何商品期货合约日行情或期限曲线字段，无法取得观察日近月与远月价格。AShareSalesSegment仅提供主营业务构成，缺少可将个股业务匹配到具体商品期货品种的品种标识，也缺少与报告期严格对应的实际公告日期字段，无法按观察日可得版本对齐商品收入与成本。若改用A股商品相关行业指数、商品ETF或商品股价格作为替代，则只能度量商品价格方向或股票动量，无法观测近远月价差和期限结构，破坏原文核心经济机制及generalization中“必须有多月份合约价格以形成近远月价差和曲线形态”的必要条件，属于更换机制而非物理实现替代，因此拒绝。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将Backwardation/Contango定义为近端现货供需松紧的温度计，并指出结构变化可用于观察供需边际；每日各月合约收盘价可计算近远月价差和曲线形态。迁移到股票时，用商品敞口把商品级信号映射为个股同日差异，而非复刻原公式。",
+          "generalization": {
+            "core_mechanism": "近端供给偏紧或库存低→现货升水、近月相对远月走强→Backwardation；近端供给宽松或库存高→现货贴水、近月相对远月走弱→Contango；曲线形态是供需边际的领先观测。",
+            "generalized_logic": "将商品期货期限结构信号迁移到有相应商品敞口的上市资源品或加工品股票：高正敞口公司受Backwardation所指示的紧供给利好，高负敞口公司受影响相反；按每日有效数据计算。",
+            "removed_constraints": [
+              "解除仅限国内五大交易所64品种的限制，任何有足够流动性和多期限合约的商品市场均可计算。",
+              "解除仅限商品期货为对象的限制，允许迁移到商品生产商或消费者股票。"
+            ],
+            "retained_constraints": [
+              "必须有多月份合约价格以形成近远月价差和曲线形态。",
+              "必须保留近端供需松紧这一经济机制，不能用无关行情拼接。",
+              "映射到股票时必须有可定义的商品敞口，敞口符号和稳定性是必要条件。"
+            ],
+            "proxies": [
+              "商品营收占比、产量占比、成本占比或商品价格beta作为个股敞口代理；捕捉商品价格冲击向个股利润的传导，失效于套保充分、业务多元化或敞口快速变化的公司。"
+            ],
+            "daily_driver": "每日各月合约收盘价计算出的近远月价差、曲线斜率和结构分类变化。",
+            "cross_section": "不同股票对同一商品曲线的敞口不同，生产者正敞口、消费者负敞口、敞口比例不同，形成同日截面差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CommodityBackwardationExposure",
+            "entity": "具备匹配商品近远月合约价格、商品相关主营业务收入与成本及总营收数据的A股股票",
+            "family": "商品期限结构",
+            "logic": "原文将Backwardation/Contango定义为近端现货供需温度计：近月相对远月走强（Backwardation）表示近端供给偏紧或库存偏低，近月相对远月走弱（Contango）表示近端供给宽松或库存充裕。对每只股票，用最近可得主营业务构成中商品相关收入减商品相关成本占总营收的比例度量商品净敞口；生产者或净卖方敞口为正，消费者或净买方敞口为负。商品近远月价差越高，正敞口公司盈利越受益，负敞口公司越受损，因此同日不同股票因匹配商品品种和净敞口不同产生截面差异。",
+            "formula": "(COMMODITY_NEAR_PRICE / COMMODITY_FAR_PRICE - 1) * (COMMODITY_SEGMENT_REVENUE - COMMODITY_SEGMENT_COST) / TOTAL_REVENUE",
+            "operators": {},
+            "inputs": {
+              "COMMODITY_NEAR_PRICE": "每只股票按最近一期可得主营业务构成中商品相关收入或成本占比最大的商品品种匹配的该品种近月合约日收盘价，元/吨或对应单位，日频，观察日收盘后可得；无匹配或无有效近月合约时该股当日信号缺失。",
+              "COMMODITY_FAR_PRICE": "与COMMODITY_NEAR_PRICE同一匹配商品期限曲线中流动性最好的远月合约日收盘价，单位同近月价格，日频，观察日收盘后可得；缺失则信号缺失。",
+              "COMMODITY_SEGMENT_REVENUE": "最近一期已公告财报中与匹配商品直接相关的主营业务收入，元，低频，按公告日实际可得版本对齐，公告前使用上一可得版本；缺失则信号缺失。",
+              "COMMODITY_SEGMENT_COST": "同一报告期同一匹配商品相关主营业务成本，元，低频，按公告日实际可得版本对齐；缺失则信号缺失。",
+              "TOTAL_REVENUE": "同一报告期营业总收入或主营业务收入总额，元，低频，按公告日实际可得版本对齐；缺失或非正时信号缺失。"
+            },
+            "daily_update_variables": [
+              "COMMODITY_NEAR_PRICE",
+              "COMMODITY_FAR_PRICE"
+            ],
+            "daily_change_mechanism": "每日新收盘的近月与远月合约价格改变近远月价差，从而改变经个股商品净敞口缩放后的信号；财务字段按公告日更新，未更新时沿用上一可得版本。",
+            "low_frequency_dependency": true,
+            "period": "A股交易日日频观察；商品价格取观察日收盘；主营业务构成采用观察日之前最近已公告报告期；价差无额外平滑。2020-01-01前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "以当日近月价格/远月价格减1度量Backwardation程度，再乘以个股商品净敞口；同日横截面比较具备有效数据的股票。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出个股商品净敞口的统一算法；这里用商品相关主营业务收入减成本除以总营收，作为利润对商品价格的净敞口代理，正值为生产者或净卖方，负值为消费者或净买方。",
+              "商品品种按最近一期可得主营业务构成中商品相关收入或成本占比最大者匹配，匹配在报告期内固定，公告更新后调整；无法匹配或匹配品种无有效近远月合约时该股当日缺失。",
+              "商品近月和远月合约选取该品种成交最活跃的近月和远月合约；换月造成的价格跳变未额外调整，是数据限制。",
+              "主营业务收入、成本和总营收按公告日实际可得版本对齐，不使用全样本最新修订值回填；缺失或总营收非正时信号缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "3cd7eca44d14d950f4e1a2fc0813c04fb8e2b63902b938c86fd63fad920539c3"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "COMMODITY_NEAR_PRICE：wind_catalog 未提供商品期货近月合约日收盘价字段，无法按定义取得观察日近月价格。",
+              "COMMODITY_FAR_PRICE：wind_catalog 未提供同一商品期限曲线中远月合约日收盘价字段，无法计算近远月价差。",
+              "商品品种匹配：缺少可将个股主营业务构成匹配到具体商品期货品种的商品标识或映射字段，无法确定每只股票对应的商品期限曲线。",
+              "COMMODITY_SEGMENT_REVENUE/COMMODITY_SEGMENT_COST：AShareSalesSegment 虽有 s_segment_sales、s_segment_cost、s_segment_item、report_period，但缺少公告日或实际可得日期字段，无法按定义以公告日实际可得版本对齐。",
+              "TOTAL_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期，但核心日频商品近远月价格及品种匹配字段缺失，因子整体无法计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：COMMODITY_NEAR_PRICE：wind_catalog 未提供商品期货近月合约日收盘价字段，无法按定义取得观察日近月价格。；COMMODITY_FAR_PRICE：wind_catalog 未提供同一商品期限曲线中远月合约日收盘价字段，无法计算近远月价差。；商品品种匹配：缺少可将个股主营业务构成匹配到具体商品期货品种的商品标识或映射字段，无法确定每只股票对应的商品期限曲线。；COMMODITY_SEGMENT_REVENUE/COMMODITY_SEGMENT_COST：AShareSalesSegment 虽有 s_segment_sales、s_segment_cost、s_segment_item、report_period，但缺少公告日或实际可得日期字段，无法按定义以公告日实际可得版本对齐。；TOTAL_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期，但核心日频商品近远月价格及品种匹配字段缺失，因子整体无法计算。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在给定Wind能力范围内实现保留核心机制的个股因子。原文机制要求以商品期货多月份合约价格构建近远月价差、曲线斜率或Backwardation/Contango结构，再映射到个股商品敞口；但wind_capabilities中没有任何商品期货合约日行情或期限曲线字段，无法取得观察日近月与远月价格。AShareSalesSegment仅提供主营业务构成，缺少可将个股业务匹配到具体商品期货品种的品种标识，也缺少与报告期严格对应的实际公告日期字段，无法按观察日可得版本对齐商品收入与成本。若改用A股商品相关行业指数、商品ETF或商品股价格作为替代，则只能度量商品价格方向或股票动量，无法观测近远月价差和期限结构，破坏原文核心经济机制及generalization中“必须有多月份合约价格以形成近远月价差和曲线形态”的必要条件，属于更换机制而非物理实现替代，因此拒绝。"
+        }
+      ]
+    },
+    {
+      "name": "CommodityCurveShiftPricePosition",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的投资机制是：在商品价格处于低位时，期限结构由 Contango 转为 Flat 或 Backwardation，代表近端供给转紧、库存去化、便利收益回升，对具有该商品敞口的股票构成底部信号。该机制要求三个必要条件同时可观测：(1) 同一商品近月与远月合约的日收盘价，用来计算近远月价差及其日度变化和结构切换；(2) 该商品自身的日度价格序列，用来判断价格位置；(3) 把每只股票的主营业务匹配到具体商品品种的映射标识。上一轮已逐项核对 Wind A 股字典：AShareEODPrices、AShareEODDerivativeIndicator 只覆盖 A 股股票的行情与估值，AShareSalesSegment 只提供主营业务收入、成本构成，都不含商品期货近月、远月、主力连续合约价格，也不含商品品种代码与 A 股实体的对应关系。本轮尝试不同物理实现路径后仍然不成立：A 股日行情与资金流字段描述的是股票自身的价格和成交，不是商品近端紧张程度，用上游资源股与下游用户股的日收益差去反推近远月价差，等于把收益当外生信号去预测收益，既没有原文的便利收益传导证据，也违背‘不得用无关变量机械替代机制变量’的要求；用季度报表里的公司存货变化替代交易所库存和近远月曲线，只有低频信息，观察日内不产生新的机制相关观测，日频信号会退化为按报告期更新的常数。因此按现有 A 股可用数据无法构造有日频驱动、又能体现原文经济机制的因子，不采用更换窗口、改名或虚构数据的方式补足。；该候选是 candidate_0002 的镜像机制：在商品价格处于高位时，期限结构由 Backwardation 转为 Flat 或 Contango，代表近端紧张缓解、便利收益下行，对高正商品敞口的生产者构成顶部风险信号，对负敞口消费者方向相反。它同样必须依赖商品近远月合约日收盘价来计算结构切换与价差变化，并依赖商品自身价格序列判断高位，缺一不可。Wind A 股字典中没有商品期货期限曲线字段、没有商品价格序列字段，也没有商品品种与 A 股实体的映射字段；A 股侧唯一日频的个股价格、成交、资金流无法度量商品曲线的近远月关系。如果只保留报表中的商品相关主营收入、成本占比作为敞口，用季度报表的存货变化近似‘库存累积确认’，信号只在披露日变动，其余交易日是同值，等同于只靠低频信息更新，不满足必须有真实日频观测参与触发的要求；如果改用资源股相对消费股的日收益强弱做代理，则是把股票收益重新包装成商品结构信号，属于自造机制且存在循环性。基于以上原因，按现有数据无法给出可实现、又不改变原文经济机制的日频截面定义，因此拒绝。；该候选是 candidate_0002 与 candidate_0003 的确认层合并逻辑：期限结构切换和价格位置构成基础信号，还需要商品交易所库存或注册仓单的日度变化做确认，库存去化放大紧供给信号，库存累积放大紧张缓解信号，缺失时保留基础结构信号。它比前两条候选多出一个硬性数据要求，即该商品交易所库存或仓单的日度水平序列；Wind A 股字典中没有任何商品交易所库存或仓单表，也没有商品维度标识可以挂接这样的序列，因此确认项根本无法计算。前一条候选的日频驱动数据本来也不可得，这条候选就更不可能落地。若用上市公司季度资产负债表中的存货替代交易所库存，把公司存货变化当成商品近端供需的确认，一是对象错位，公司存货是单个企业的经营结果，并不反映交易所层面的可交割库存；二是频率不足，只在报告期披露时变动，无法形成日频触发。若去掉库存确认层，只保留结构切换和价格位置，则等于退化成 candidate_0002 与 candidate_0003，并丢失原文强调的必要条件，属于改变机制以凑结果。因此如实拒绝，不构造代理变量。",
+      "candidate_ids": [
+        "candidate_0002",
+        "candidate_0003",
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确Contango→Flat/Backwardation表示便利收益回升、近端供给转紧或库存去化，在价格低位出现时是熊市底部结构渐变的早期信号，并建议配合库存/仓单确认。结构切换和价格位置均可日频计算，可映射到商品敞口股票。",
+          "generalization": {
+            "core_mechanism": "Contango→Flat/Backwardation（结构转强）反映便利收益回升、近端供给转紧或库存去化；在价格低位出现时是底部渐变的早期信号。",
+            "generalized_logic": "对有商品敞口的股票，按每日结构切换和商品价格位置构造事件信号；低位转强对高正敞口生产者偏多，对高负敞口消费者偏空；库存/仓单作确认。",
+            "removed_constraints": [
+              "解除仅限苹果、沪锡等案例品种的限制，任何有流动期限曲线的商品均可计算。",
+              "解除国内交易所和64品种的样本限制，允许迁移到商品生产商或消费者股票。"
+            ],
+            "retained_constraints": [
+              "必须保留结构切换方向和价格低位条件。",
+              "库存或仓单确认是提高可靠性的必要条件，不能只用单一结构信号。",
+              "映射到股票时必须定义商品敞口和方向。"
+            ],
+            "proxies": [
+              "商品营收/产量敞口、库存或仓单敏感度作为个股代理；捕捉紧供给向企业盈利的传导，失效于套保、长协定价或业务多元化。"
+            ],
+            "daily_driver": "每日期限结构分类切换和商品价格位置分位。",
+            "cross_section": "不同股票的商品敞口、库存敏感度和成本转嫁能力不同，形成同日截面差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确Backwardation→Flat/Contango表示便利收益下降、近端紧张缓解，在价格高位出现时是顶部价差坍缩或多杀多的早期信号。结构切换和价格位置可日频计算，可映射到商品敞口股票。",
+          "generalization": {
+            "core_mechanism": "Backwardation→Flat/Contango（结构转弱）反映便利收益下降、近端紧张缓解；在价格高位出现时是顶部价差坍缩或多杀多的早期风险信号。",
+            "generalized_logic": "对有商品敞口的股票，按每日结构转弱和商品价格高位构造风险信号；高位转弱对高正敞口生产者偏空，对高负敞口消费者偏多；库存累积或仓单上升作确认。",
+            "removed_constraints": [
+              "解除仅限沪锡、焦炭等案例品种的限制，任何有流动期限曲线的商品均可计算。",
+              "解除国内交易所和64品种的样本限制，允许迁移到商品生产商或消费者股票。"
+            ],
+            "retained_constraints": [
+              "必须保留结构转弱方向和价格高位条件。",
+              "库存或仓单确认是提高可靠性的必要条件。",
+              "映射到股票时必须定义商品敞口和方向。"
+            ],
+            "proxies": [
+              "商品营收/产量敞口、库存或仓单敏感度作为个股代理；捕捉紧张缓解向企业盈利的传导，失效于套保、长协定价或业务多元化。"
+            ],
+            "daily_driver": "每日期限结构分类切换和商品价格位置分位。",
+            "cross_section": "不同股票的商品敞口、库存敏感度和成本转嫁能力不同，形成同日截面差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文强调结构信号需结合价格位置与库存、仓单等基本面确认，单一结构信号不构成交易依据；这形成结构切换、价格位置和库存/仓单确认的组合逻辑。结构切换和价格位置可日频计算，库存/仓单可作低频确认，能映射到商品敞口股票。",
+          "generalization": {
+            "core_mechanism": "结构转强叠加库存去化或仓单下降→近端紧张确认→信号可靠性提高；结构转弱叠加库存累积或仓单上升→近端宽松确认；价格位置决定信号处于底部还是顶部情境。",
+            "generalized_logic": "对商品敞口股票，用每日结构切换和价格位置形成基础信号，再用库存或仓单变化确认；正敞口生产者按紧供给方向，负敞口消费者反向；库存/仓单缺失时只保留结构加价格位置。",
+            "removed_constraints": [
+              "解除仅限特定案例品种的限制，任何有期限曲线、库存和仓单数据的商品均可计算。",
+              "解除国内交易所样本限制，允许迁移到商品生产商或消费者股票。"
+            ],
+            "retained_constraints": [
+              "必须保留结构切换、价格位置和库存/仓单确认的组合关系。",
+              "库存/仓单是确认条件，不是可任意替换的无关指标。",
+              "映射到股票时必须定义商品敞口和方向。"
+            ],
+            "proxies": [
+              "商品营收/产量敞口、库存敏感度、仓单敏感度作为个股代理；捕捉紧供给确认向企业盈利的传导，失效于套保、长协定价或业务多元化。"
+            ],
+            "daily_driver": "每日结构切换和价格位置；库存/仓单按可得频率更新作确认。",
+            "cross_section": "不同股票的商品敞口、库存敏感度和成本转嫁能力不同，形成同日截面差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CommodityCurveShiftPricePosition",
+            "entity": "具备匹配商品近远月合约价格、商品价格历史、商品库存及商品相关主营业务收入与成本和总营收数据的A股股票",
+            "family": "商品期限结构切换",
+            "logic": "原文指出期限结构由Contango转向Flat/Backwardation表示便利收益回升、近端供给转紧或库存去化，在价格低位是熊市底部结构渐变的早期信号；反向由Backwardation转向Flat/Contango表示近端紧张缓解，在价格高位是顶部价差坍缩的早期风险信号；并强调需结合价格位置和库存/仓单确认。对每只股票，按匹配商品计算近远月价差的一日变化Δ；仅当Δ>0且商品价格处于自身252日低位时计入正向紧供给信号，仅当Δ<0且价格处于高位时计入负向信号；再用库存变化分位确认：Δ>0且库存去化放大正向信号，Δ<0且库存累积放大负向信号。个股商品净敞口决定同一商品结构变化对其盈利的方向和幅度，形成同日截面差异。",
+            "formula": "(COMMODITY_SEGMENT_REVENUE - COMMODITY_SEGMENT_COST) / TOTAL_REVENUE * (MAX(DELTA(COMMODITY_NEAR_PRICE / COMMODITY_FAR_PRICE - 1, 1), 0) * MAX(0.5 - PCT_RANK(COMMODITY_PRICE, 252), 0) + MIN(DELTA(COMMODITY_NEAR_PRICE / COMMODITY_FAR_PRICE - 1, 1), 0) * MAX(PCT_RANK(COMMODITY_PRICE, 252) - 0.5, 0)) * (1 + COALESCE((0.5 - PCT_RANK(DELTA(COMMODITY_INVENTORY, 1), 252)) * SIGN(DELTA(COMMODITY_NEAR_PRICE / COMMODITY_FAR_PRICE - 1, 1)), 0))",
+            "operators": {
+              "COALESCE": "COALESCE(x, 0)在x非缺失时返回x，x缺失时返回0；仅用于库存确认项缺失时令确认倍数为1。",
+              "DELTA": "DELTA(x, n) = x_t - x_{t-n}，按股票或商品时间序列计算；本公式n=1，前值缺失则结果缺失。",
+              "MAX": "逐元素取最大值；公式中与常数0比较，缺失传播。",
+              "MIN": "逐元素取最小值；缺失传播。",
+              "PCT_RANK": "PCT_RANK(x, 252) 返回当前x在含当日过去252个交易日自身序列中的百分位，范围[0,1]；min_periods=120，并列取平均百分位；历史不足120个观测则缺失。",
+              "SIGN": "x>0返回1，x<0返回-1，x=0返回0；缺失传播。"
+            },
+            "inputs": {
+              "COMMODITY_NEAR_PRICE": "每只股票按最近一期可得主营业务构成中商品相关收入或成本占比最大的商品品种匹配的该品种近月合约日收盘价，元/吨或对应单位，日频，观察日收盘后可得；无匹配或无有效近月合约时该股当日信号缺失。",
+              "COMMODITY_FAR_PRICE": "与COMMODITY_NEAR_PRICE同一匹配商品期限曲线中流动性最好的远月合约日收盘价，单位同近月价格，日频，观察日收盘后可得；缺失则信号缺失。",
+              "COMMODITY_PRICE": "与匹配商品对应的主力连续合约或近月合约日收盘价，元/吨或对应单位，日频，观察日收盘后可得；用于计算价格位置分位；缺失则信号缺失。",
+              "COMMODITY_INVENTORY": "匹配商品交易所注册仓单或库存日度水平，吨或对应单位，日频，交易所每日收盘后发布；用于计算库存变化分位；缺失时通过COALESCE将确认项设为1。",
+              "COMMODITY_SEGMENT_REVENUE": "最近一期已公告财报中与匹配商品直接相关的主营业务收入，元，低频，按公告日实际可得版本对齐；缺失则信号缺失。",
+              "COMMODITY_SEGMENT_COST": "同一报告期同一匹配商品相关主营业务成本，元，低频，按公告日实际可得版本对齐；缺失则信号缺失。",
+              "TOTAL_REVENUE": "同一报告期营业总收入或主营业务收入总额，元，低频，按公告日实际可得版本对齐；缺失或非正时信号缺失。"
+            },
+            "daily_update_variables": [
+              "COMMODITY_NEAR_PRICE",
+              "COMMODITY_FAR_PRICE",
+              "COMMODITY_PRICE",
+              "COMMODITY_INVENTORY"
+            ],
+            "daily_change_mechanism": "每日新收盘的近远月价格改变近远月价差及其一日变化Δ，商品价格更新改变价格位置分位，库存日度水平更新改变库存变化分位和确认项；这些日频观测共同驱动信号变化。",
+            "low_frequency_dependency": true,
+            "period": "A股交易日日频观察；Δ用当日与上一交易日近远月价差；价格位置用含当日过去252个交易日；库存变化分位用含当日过去252个交易日；min_periods=120；财报字段按公告日对齐。2020-01-01前原始记录不读取。",
+            "comparison": "以商品近远月价差一日变化经价格位置条件（低位正向、高位负向）和库存变化分位确认后，乘以个股商品净敞口；同日横截面比较具备有效数据的股票。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Δ>0仅在与价格低位（分位<0.5）组合时贡献正向信号，Δ<0仅在与价格高位（分位>0.5）组合时贡献负向信号；这是对原文“低位转强、高位转弱”的研究约定。",
+              "价格位置用匹配商品价格自身252日百分位，0.5为中枢；未使用行业或市场基准，因为原文强调品种自身价格低位或高位。",
+              "库存变化用日度库存水平的一日变化计算252日百分位；库存缺失时通过COALESCE将确认项设为1，仅保留结构变化加价格位置，符合候选允许的缺省处理。",
+              "商品品种匹配、近远月合约选择、财务字段对齐和缺失处理同CommodityBackwardationExposure；主营业务净敞口为商品相关收入减成本除以总营收。",
+              "仓单未单独使用，库存作为原文“库存/仓单”确认条件的可观测代理；本定义要求库存字段，若仅有仓单而无库存则该股当日确认项按缺失处理。"
+            ],
+            "candidate_ids": [
+              "candidate_0002",
+              "candidate_0003",
+              "candidate_0006"
+            ],
+            "definition_sha256": "d8117ff1a5f29accd4af5d91e242864f66220a4c4ab1fbbb8f47c57afe5c4d16"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "COMMODITY_NEAR_PRICE/COMMODITY_FAR_PRICE：wind_catalog 未提供商品期货近月及远月合约日收盘价字段，无法计算近远月价差及其一日变化。",
+              "COMMODITY_PRICE：wind_catalog 未提供商品主力连续合约或近月合约日收盘价字段，无法计算商品价格252日百分位。",
+              "COMMODITY_INVENTORY：wind_catalog 未提供商品交易所注册仓单或库存日度水平字段，无法计算库存变化252日百分位及确认项。",
+              "商品品种匹配：缺少将个股主营业务构成匹配到具体商品期货品种的商品标识或映射字段，无法确定每只股票对应的商品价格和库存序列。",
+              "COMMODITY_SEGMENT_REVENUE/COMMODITY_SEGMENT_COST：AShareSalesSegment 虽有主营业务收入和成本字段，但缺少公告日或实际可得日期，无法按定义对齐最近一期已公告财报版本。",
+              "TOTAL_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期，但商品近远月价格、商品价格和库存等日频驱动变量缺失，因子整体无法计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：COMMODITY_NEAR_PRICE/COMMODITY_FAR_PRICE：wind_catalog 未提供商品期货近月及远月合约日收盘价字段，无法计算近远月价差及其一日变化。；COMMODITY_PRICE：wind_catalog 未提供商品主力连续合约或近月合约日收盘价字段，无法计算商品价格252日百分位。；COMMODITY_INVENTORY：wind_catalog 未提供商品交易所注册仓单或库存日度水平字段，无法计算库存变化252日百分位及确认项。；商品品种匹配：缺少将个股主营业务构成匹配到具体商品期货品种的商品标识或映射字段，无法确定每只股票对应的商品价格和库存序列。；COMMODITY_SEGMENT_REVENUE/COMMODITY_SEGMENT_COST：AShareSalesSegment 虽有主营业务收入和成本字段，但缺少公告日或实际可得日期，无法按定义对齐最近一期已公告财报版本。；TOTAL_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期，但商品近远月价格、商品价格和库存等日频驱动变量缺失，因子整体无法计算。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的投资机制是：在商品价格处于低位时，期限结构由 Contango 转为 Flat 或 Backwardation，代表近端供给转紧、库存去化、便利收益回升，对具有该商品敞口的股票构成底部信号。该机制要求三个必要条件同时可观测：(1) 同一商品近月与远月合约的日收盘价，用来计算近远月价差及其日度变化和结构切换；(2) 该商品自身的日度价格序列，用来判断价格位置；(3) 把每只股票的主营业务匹配到具体商品品种的映射标识。上一轮已逐项核对 Wind A 股字典：AShareEODPrices、AShareEODDerivativeIndicator 只覆盖 A 股股票的行情与估值，AShareSalesSegment 只提供主营业务收入、成本构成，都不含商品期货近月、远月、主力连续合约价格，也不含商品品种代码与 A 股实体的对应关系。本轮尝试不同物理实现路径后仍然不成立：A 股日行情与资金流字段描述的是股票自身的价格和成交，不是商品近端紧张程度，用上游资源股与下游用户股的日收益差去反推近远月价差，等于把收益当外生信号去预测收益，既没有原文的便利收益传导证据，也违背‘不得用无关变量机械替代机制变量’的要求；用季度报表里的公司存货变化替代交易所库存和近远月曲线，只有低频信息，观察日内不产生新的机制相关观测，日频信号会退化为按报告期更新的常数。因此按现有 A 股可用数据无法构造有日频驱动、又能体现原文经济机制的因子，不采用更换窗口、改名或虚构数据的方式补足。；该候选是 candidate_0002 的镜像机制：在商品价格处于高位时，期限结构由 Backwardation 转为 Flat 或 Contango，代表近端紧张缓解、便利收益下行，对高正商品敞口的生产者构成顶部风险信号，对负敞口消费者方向相反。它同样必须依赖商品近远月合约日收盘价来计算结构切换与价差变化，并依赖商品自身价格序列判断高位，缺一不可。Wind A 股字典中没有商品期货期限曲线字段、没有商品价格序列字段，也没有商品品种与 A 股实体的映射字段；A 股侧唯一日频的个股价格、成交、资金流无法度量商品曲线的近远月关系。如果只保留报表中的商品相关主营收入、成本占比作为敞口，用季度报表的存货变化近似‘库存累积确认’，信号只在披露日变动，其余交易日是同值，等同于只靠低频信息更新，不满足必须有真实日频观测参与触发的要求；如果改用资源股相对消费股的日收益强弱做代理，则是把股票收益重新包装成商品结构信号，属于自造机制且存在循环性。基于以上原因，按现有数据无法给出可实现、又不改变原文经济机制的日频截面定义，因此拒绝。；该候选是 candidate_0002 与 candidate_0003 的确认层合并逻辑：期限结构切换和价格位置构成基础信号，还需要商品交易所库存或注册仓单的日度变化做确认，库存去化放大紧供给信号，库存累积放大紧张缓解信号，缺失时保留基础结构信号。它比前两条候选多出一个硬性数据要求，即该商品交易所库存或仓单的日度水平序列；Wind A 股字典中没有任何商品交易所库存或仓单表，也没有商品维度标识可以挂接这样的序列，因此确认项根本无法计算。前一条候选的日频驱动数据本来也不可得，这条候选就更不可能落地。若用上市公司季度资产负债表中的存货替代交易所库存，把公司存货变化当成商品近端供需的确认，一是对象错位，公司存货是单个企业的经营结果，并不反映交易所层面的可交割库存；二是频率不足，只在报告期披露时变动，无法形成日频触发。若去掉库存确认层，只保留结构切换和价格位置，则等于退化成 candidate_0002 与 candidate_0003，并丢失原文强调的必要条件，属于改变机制以凑结果。因此如实拒绝，不构造代理变量。"
+        }
+      ]
+    },
+    {
+      "name": "CopperPhysicalTightnessExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: Plan 2 adjustment: 上一方案因 Wind 字典缺少铜精矿 TC、SMM 现货升贴水、全球/美国铜库存、LME 现金/3M 价差及美国铜关税状态等日频铜市场字段而失败。复核可用数据后，仍无任何可得的日频铜物理紧张度观测：AShareEODPrices、AShareMoneyflow、AShareMarginTrade 等仅为 A 股股票交易数据，不能代表铜精矿加工费、现货升贴水、交易所库存、LME 挤仓价差或美国关税状态；AShareSalesSegment 可提供铜业务收入/成本但缺少公告日且为低频，AShareIncome 仅提供总营收。若仅用铜业务收入/成本/总营收构造敞口，信号将退化为低频静态暴露，新增日频观测无法改变信号值，不符合日频要求；若改用 A 股铜板块收益或资金流作为日频代理，则会把原文的铜物理紧张度机制替换为股票市场情绪/动量机制，属于改造原文机制。故无合理替代方案，如实拒绝。",
+      "candidate_ids": [
+        "candidate_0015"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0015",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持铜精矿TC低位显示原料紧张、伦铜挤仓风险和美国铜关税未落地影响区域库存与价差，并给出SMM现货升贴水和库存变化。TC、LME价差、现货升贴水和库存可按日或高频更新；可映射到铜矿商、冶炼商等不同敞口股票。",
+          "generalization": {
+            "core_mechanism": "铜精矿TC低位→冶炼利润压缩或精矿紧张→精铜供给受限；LME挤仓和关税不确定性→区域库存与价差变化；现货升贴水和库存反映近端松紧。",
+            "generalized_logic": "将铜精矿TC、LME/COMEX/沪铜价差、现货升贴水、库存和关税状态映射到铜产业链股票：矿商与冶炼商、进口依赖与本地供应敞口不同，受益方向不同；按每日有效数据计算。",
+            "removed_constraints": [
+              "解除仅限当前新闻日期和具体报价案例的限制，可对任何有TC、库存、现货升贴水和期货价差的铜市场计算。",
+              "解除仅限铜期货的限制，允许迁移到铜矿商、冶炼商和铜加工股。"
+            ],
+            "retained_constraints": [
+              "必须保留铜精矿TC、现货升贴水、库存和区域价差等铜专属口径。",
+              "关税和挤仓是事件或状态条件，不能删除。",
+              "映射到股票时必须区分矿商、冶炼商和加工商的敞口方向。"
+            ],
+            "proxies": [
+              "铜营收占比、自产矿比例、冶炼加工费敞口、进口依赖度和库存敏感度作为个股代理；捕捉原料紧张和区域价差向盈利的传导，失效于套保、长协、库存缓冲或关税落地改变贸易流。"
+            ],
+            "daily_driver": "每日铜精矿TC、现货升贴水、LME/COMEX/沪铜价差、库存变化和关税状态更新。",
+            "cross_section": "不同铜产业链公司的自产矿比例、冶炼敞口、进口依赖和库存敏感度不同，形成同日截面差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CopperPhysicalTightnessExposure",
+            "entity": "具备铜精矿TC、铜现货升贴水、铜库存、LME铜现金/3M价差、美国铜库存及关税状态、铜相关主营业务收入与成本和总营收数据的A股股票",
+            "family": "铜物理紧张度",
+            "logic": "原文判断铜精矿TC处近5年低位显示原料紧张，SMM现货升贴水反映近端松紧，伦铜挤仓风险和关税未落地影响区域库存与价差。对每只股票，用匹配的铜市场日度变量构造铜物理紧张度：现货升贴水越高、TC越低、全球库存越低、LME现金/3M价差越高（挤仓风险）、美国库存越高且关税未落地时越偏松；再乘以个股铜业务净敞口（铜相关收入减成本除以总营收）。矿商、冶炼商和加工商的净敞口不同，同一铜紧张度对其盈利方向和幅度不同，形成同日截面差异。",
+            "formula": "(ZSCORE(COPPER_SPOT_PREMIUM, 252) - ZSCORE(COPPER_CONCENTRATE_TC, 252) - ZSCORE(COPPER_GLOBAL_INVENTORY, 252) + ZSCORE(COPPER_LME_CASH_3M_SPREAD, 252) - ZSCORE(COPPER_US_INVENTORY, 252) * (1 - COPPER_US_TARIFF_STATUS)) * (COPPER_SEGMENT_REVENUE - COPPER_SEGMENT_COST) / TOTAL_REVENUE",
+            "operators": {
+              "ZSCORE": "ZSCORE(x, 252) = (x_t - mean(x,252)) / std(x,252)，按股票或铜市场时间序列计算；窗口含当日过去252个交易日，min_periods=120，标准差ddof=0；历史不足120或标准差为0时缺失。"
+            },
+            "inputs": {
+              "COPPER_SPOT_PREMIUM": "SMM 1#电解铜现货升贴水，元/吨，日频，观察日现货市场收盘后可得；缺失则信号缺失。",
+              "COPPER_CONCENTRATE_TC": "铜精矿现货加工费TC，美元/吨或元/吨，日频或周频指数按观察日最近可得值对齐，发布后可得；缺失则信号缺失。",
+              "COPPER_GLOBAL_INVENTORY": "全球主要交易所铜库存合计或LME、COMEX、SHFE铜库存合计，吨，日频，交易所收盘后发布；缺失则信号缺失。",
+              "COPPER_LME_CASH_3M_SPREAD": "LME铜现货对3个月价差，美元/吨，日频，观察日收盘后可得；正值表示现货升水或挤仓风险；缺失则信号缺失。",
+              "COPPER_US_INVENTORY": "美国铜库存，如COMEX铜库存，吨，日频，交易所收盘后发布；缺失则信号缺失。",
+              "COPPER_US_TARIFF_STATUS": "美国铜关税状态，0=未落地或未实施，1=已落地或已实施，日频状态，按政策公告时间对齐；状态未知时信号缺失。",
+              "COPPER_SEGMENT_REVENUE": "最近一期已公告财报中铜相关主营业务收入，元，低频，按公告日实际可得版本对齐；缺失则信号缺失。",
+              "COPPER_SEGMENT_COST": "同一报告期铜相关主营业务成本，元，低频，按公告日实际可得版本对齐；缺失则信号缺失。",
+              "TOTAL_REVENUE": "同一报告期营业总收入或主营业务收入总额，元，低频，按公告日实际可得版本对齐；缺失或非正时信号缺失。"
+            },
+            "daily_update_variables": [
+              "COPPER_SPOT_PREMIUM",
+              "COPPER_CONCENTRATE_TC",
+              "COPPER_GLOBAL_INVENTORY",
+              "COPPER_LME_CASH_3M_SPREAD",
+              "COPPER_US_INVENTORY",
+              "COPPER_US_TARIFF_STATUS"
+            ],
+            "daily_change_mechanism": "每日更新的TC、现货升贴水、全球库存、LME现金/3M价差和美国库存改变紧张度分项；关税状态按公告日更新；紧张度乘以个股铜业务净敞口形成当日信号。",
+            "low_frequency_dependency": true,
+            "period": "A股交易日日频观察；TC按最近可得日频或周频值；库存和价差取观察日收盘；ZSCORE窗口252个交易日，min_periods=120；财务字段按公告日对齐。2020-01-01前原始记录不读取。",
+            "comparison": "以现货升贴水、TC、全球库存、LME现金/3M价差和美国库存经252日Z分数合成的铜物理紧张度，乘以个股铜业务净敞口；同日横截面比较具备有效数据的股票。",
+            "expected_direction": 0,
+            "assumptions": [
+              "原文未给出铜物理紧张度的统一合成公式；这里用现货升贴水、TC、全球库存、LME现金/3M价差和美国库存的252日Z分数等权合成，作为近端松紧和挤仓风险的代理。",
+              "TC低表示原料紧张，因此取负Z；库存低表示紧张，因此取负Z；现货升贴水高和LME现金/3M价差高表示紧张，取正Z；美国库存高且关税未落地时视为区域宽松，取负Z并乘以(1-关税状态)。",
+              "美国铜关税状态为0/1政策状态，按公告时间对齐；状态未知时信号缺失，不假设未落地。",
+              "个股铜业务净敞口用铜相关主营业务收入减成本除以总营收，是利润敏感度的简化代理；矿商、冶炼商和加工商的真实敞口可能因套保、长协、库存和进口依赖而偏离。",
+              "铜相关收入、成本和总营收按公告日实际可得版本对齐，不使用最新修订值回填；总营收非正或财务缺失时信号缺失。",
+              "公式不包含公司专属案例数值；所有A股股票按各自匹配的铜业务数据和同一铜市场日度变量计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0015"
+            ],
+            "definition_sha256": "434f85eec0a154f07e13c1928a1195033eda8d54328871b60398f17f4f998a59"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "COPPER_SPOT_PREMIUM：wind_catalog 未提供 SMM 1#电解铜现货升贴水字段，无法取得日频现货升贴水。",
+              "COPPER_CONCENTRATE_TC：wind_catalog 未提供铜精矿现货加工费 TC 字段，无法取得日频或周频 TC 指数。",
+              "COPPER_GLOBAL_INVENTORY：wind_catalog 未提供全球主要交易所铜库存合计或 LME、COMEX、SHFE 铜库存合计字段，无法取得日频库存。",
+              "COPPER_LME_CASH_3M_SPREAD：wind_catalog 未提供 LME 铜现货对3个月价差字段，无法取得挤仓风险代理。",
+              "COPPER_US_INVENTORY：wind_catalog 未提供美国铜库存或 COMEX 铜库存字段，无法取得区域库存。",
+              "COPPER_US_TARIFF_STATUS：wind_catalog 未提供美国铜关税状态、政策公告及生效状态字段，无法按公告时间对齐0/1政策状态。",
+              "COPPER_SEGMENT_REVENUE/COPPER_SEGMENT_COST：AShareSalesSegment 虽有主营业务收入和成本字段，并可通过 s_segment_item 识别项目，但缺少公告日或实际可得日期，无法按定义以公告日实际可得版本对齐。",
+              "TOTAL_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期，但铜现货升贴水、TC、库存、LME价差、美国库存和关税状态等日频驱动变量缺失，因子整体无法计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：COPPER_SPOT_PREMIUM：wind_catalog 未提供 SMM 1#电解铜现货升贴水字段，无法取得日频现货升贴水。；COPPER_CONCENTRATE_TC：wind_catalog 未提供铜精矿现货加工费 TC 字段，无法取得日频或周频 TC 指数。；COPPER_GLOBAL_INVENTORY：wind_catalog 未提供全球主要交易所铜库存合计或 LME、COMEX、SHFE 铜库存合计字段，无法取得日频库存。；COPPER_LME_CASH_3M_SPREAD：wind_catalog 未提供 LME 铜现货对3个月价差字段，无法取得挤仓风险代理。；COPPER_US_INVENTORY：wind_catalog 未提供美国铜库存或 COMEX 铜库存字段，无法取得区域库存。；COPPER_US_TARIFF_STATUS：wind_catalog 未提供美国铜关税状态、政策公告及生效状态字段，无法按公告时间对齐0/1政策状态。；COPPER_SEGMENT_REVENUE/COPPER_SEGMENT_COST：AShareSalesSegment 虽有主营业务收入和成本字段，并可通过 s_segment_item 识别项目，但缺少公告日或实际可得日期，无法按定义以公告日实际可得版本对齐。；TOTAL_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期，但铜现货升贴水、TC、库存、LME价差、美国库存和关税状态等日频驱动变量缺失，因子整体无法计算。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: Plan 2 adjustment: 上一方案因 Wind 字典缺少铜精矿 TC、SMM 现货升贴水、全球/美国铜库存、LME 现金/3M 价差及美国铜关税状态等日频铜市场字段而失败。复核可用数据后，仍无任何可得的日频铜物理紧张度观测：AShareEODPrices、AShareMoneyflow、AShareMarginTrade 等仅为 A 股股票交易数据，不能代表铜精矿加工费、现货升贴水、交易所库存、LME 挤仓价差或美国关税状态；AShareSalesSegment 可提供铜业务收入/成本但缺少公告日且为低频，AShareIncome 仅提供总营收。若仅用铜业务收入/成本/总营收构造敞口，信号将退化为低频静态暴露，新增日频观测无法改变信号值，不符合日频要求；若改用 A 股铜板块收益或资金流作为日频代理，则会把原文的铜物理紧张度机制替换为股票市场情绪/动量机制，属于改造原文机制。故无合理替代方案，如实拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "16748eceaa2e815ca1f86a1e99fbb55f92ddbdce54a926837a05ea2620bdbe8a",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T093351_102075Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "16748eceaa2e815ca1f86a1e99fbb55f92ddbdce54a926837a05ea2620bdbe8a",
+    "source_line_count": 1228,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "13_95287_9037726275922223251.md",
+  "source_index": 60
+}

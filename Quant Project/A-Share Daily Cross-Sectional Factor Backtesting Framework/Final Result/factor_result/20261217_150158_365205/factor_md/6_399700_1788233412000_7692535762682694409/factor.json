@@ -1,0 +1,340 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797668373.7639978,
+    "tokens": "输入 93,138  输出 192,730  合计 285,868"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "深圳国际股息率",
+      "mechanism": "公司近三年分红比例均为50%，按当前股价测算2026/27年股息率约8.7%/13.9%，股息率具备吸引力。",
+      "causal_chain": "稳定50%分红比例→低股价下高股息率→吸引收益型资金并提供估值支撑→预期总回报提升。",
+      "observable_variables": [
+        "分红比例",
+        "每股股利",
+        "股息率",
+        "股价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s31"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确稳定50%分红比例→低股价下高股息率→吸引收益型资金并支撑估值→总回报提升，具备投资判断与传导机制；股息率可由每日股价与已披露/预测每股股利计算，形成日频变化；不同公司的股息率、分红比例和派息稳定性可同日比较。",
+      "generalization": {
+        "core_mechanism": "稳定且可持续的分红政策在低估值时形成较高股息率，吸引收益型资金并支撑估值，从而提升风险调整后总回报。",
+        "generalized_logic": "对具备可披露分红政策和每股股利数据的股票，按每日价格计算股息率，并比较其分红比例、派息稳定性与股息率高低；高且可持续的股息率预期带来超额收益。",
+        "removed_constraints": [
+          "解除对深圳国际单一公司、港股市场和特定预测年份的限制，允许在具备分红披露的股票中按统一口径计算。",
+          "解除仅使用2026/27年预测股利的限制，可用最近12个月已派股利或一致预期股利构造。",
+          "解除案例公司股价和币种限制，按各市场本币价格计算。"
+        ],
+        "retained_constraints": [
+          "必须保留分红比例/派息政策、每股股利、股价和股息率这一业务口径。",
+          "必须考虑派息可持续性，避免仅因一次性高分红或股价下跌造成高股息率陷阱。",
+          "需使用除息调整后的价格和实际/预期股利，保证总回报口径一致。"
+        ],
+        "proxies": [
+          "最近12个月股息率：以过去12个月每股股利除以当前股价，捕捉收益型资金偏好；局限是历史股利未必代表未来。",
+          "预测股息率：以一致预期每股股利除以当前股价，捕捉前瞻分红吸引力；局限是预测可能滞后或下调。",
+          "分红比例与派息稳定性：以派息率、连续分红年数或股利波动衡量可持续性；局限是不同行业资本开支周期不同。"
+        ],
+        "daily_driver": "每日股价变化带来的股息率变化，以及每日可更新的一致预期股利/分红公告。",
+        "cross_section": "各股票在股息率、分红比例、派息稳定性和估值上的差异，形成同日可比的收益型因子暴露。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司推进02、04地块开发建设以及03地块确权入账，有望实现销售回款和利润弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持土地开发建设→销售回款→利润弹性→盈利与估值的投资传导，但02/04地块合同、03地块确权入账及销售回款均为项目节点、公告或定期披露，无法形成每日新增观测；且信号依赖该公司具体地块和确权进度，其他股票难以获得同口径每日数据，不能形成同日可比截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "水官高速收费到期导致深高速收费公路收入及净利润下降，进而拖累深圳国际应占深高速盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持水官高速收费到期→收费公路收入/净利润下降→深高速股东应占盈利下降→深圳国际应占盈利承压的投资传导；但到期日、路产收入和净利润为事件/定期披露，按到期日倒计时属于机械衰减，不能形成每日新增观测。该机制可迁移为各收费公路公司不同路产到期敞口的截面比较，但日频信号不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "新投运物流项目仍处培育阶段，叠加市场下行导致部分物流港项目公允价值变动损失，收入增长但股东应占亏损。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持新投运物流项目处于培育期、叠加公允价值变动损失导致短期股东应占亏损，待出租率提升和项目成熟后改善的投资传导；但新投运面积、成熟物业出租率、公允价值变动和分部盈利均为季度/半年度或公告数据，无法形成每日新增观测。可用各物流地产公司新项目敞口和出租率构造截面差异，但日频信号不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "持有50%权益的联营公司根据项目实施进度测算并计提土地增值税，导致集团应占联营公司亏损。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持项目进度推进→计提土地增值税→联营公司亏损→集团应占联营亏损→当期归母净利润承压的会计传导；但项目实施进度和土地增值税计提为事件/定期披露，无法形成每日新增观测，且高度依赖该公司联营公司具体项目与税基，其他股票难以获得同口径数据形成同日可比截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "行业竞争加剧压低毛利，导致港口及相关服务收入大增但股东应占盈利下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持港口及相关服务收入增长但行业竞争加剧→毛利率下降→股东应占盈利下降的增收不增利机制；但港口收入、毛利率和竞争程度为定期/行业数据，无法形成每日新增观测。可用各港口公司毛利率、收入增速和竞争敞口构造截面差异，但日频信号不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "现价对应2026/27年5.8/3.6x P/E，目标价对应8.3/5.2x P/E，维持跑赢行业评级，存在44.5%上行空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文核心是当前P/E、目标P/E、目标价和评级，属于分析师目标价与估值修复假设，未独立论证低P/E为何必然带来超额收益，不能仅凭评级/目标价构成合格投资逻辑；P/E可由每日股价与EPS计算且可截面比较，但机制不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "应占联营公司利润预测下调37.0%，导致2026年净利润预测下调21.5%。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文主要是应占联营公司利润预测下修37.0%、2026年净利润预测下修21.5%及目标价调整的预测表，属于盈利预测/目标价更新，未独立解释经济传导；预测修正为事件/低频更新，不能形成每日新增观测。盈利预测修正可构造截面比较，但不足以单独成为合格投资逻辑因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "投资物业和其他财务资产公允价值变动损失合计3.74亿港元，导致1H26归母净利润大幅下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持投资物业和其他财务资产公允价值变动损失→当期归母净利润减少→业绩低于预期和利润波动的投资传导；但公允价值变动为定期披露，无法形成每日新增观测。可用各公司投资物业/金融资产公允价值变动敞口构造截面差异，但日频信号不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文将物流仓储市场竞争加剧列为风险，竞争加剧可能压制物流园出租率和租金，进而影响物流园收入与利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持物流仓储市场竞争加剧→物流园出租率/租金承压→物流园收入及利润不及预期→拖累盈利和估值的风险传导；但竞争程度、出租率和租金为行业/定期数据，无法形成每日新增观测。可用各物流地产公司出租率、租金和竞争敞口构造截面差异，但日频信号不足。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "SustainableDividendYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "SustainableDividendYield",
+            "entity": "A-share stocks with positive trailing 12-month cash dividend per share, positive prior 12-month cash dividend per share, and a valid daily close price as of the observation date.",
+            "family": "Dividend yield and shareholder return",
+            "logic": "A stable dividend policy combined with a low current share price creates a high sustainable dividend yield, which can attract income-oriented funds and support valuation, thereby improving expected total return. Cross-sectional differences come from each stock's own trailing dividend level, dividend stability, and daily close price. Stocks with high dividend yield and stable dividend history receive higher scores, while stocks with volatile or collapsing dividends are penalized.",
+            "formula": "(DPS_TTM / CLOSE_PRICE) * (DPS_PRIOR_TTM / (DPS_PRIOR_TTM + ABS(DPS_TTM - DPS_PRIOR_TTM)))",
+            "operators": {
+              "ABS": "Element-wise absolute value applied per stock per observation date; no grouping, window, min_periods, ddof, lag, or ranking."
+            },
+            "inputs": {
+              "CLOSE_PRICE": "Each stock's daily unadjusted close price in local currency on the observation date; daily frequency; used as the current market price denominator.",
+              "DPS_TTM": "Each stock's cash dividend per share summed over the trailing 12 months by ex-date, using only dividend records announced on or before the observation date; low-frequency snapshot updated when new dividend records become available.",
+              "DPS_PRIOR_TTM": "Each stock's cash dividend per share summed over the preceding 12-month window by ex-date, using only dividend records announced on or before the observation date; low-frequency snapshot updated when new dividend records become available."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's new CLOSE_PRICE changes the dividend-yield component for every stock with valid dividend history. DPS_TTM and DPS_PRIOR_TTM change only when new dividend records become available, but the daily price observation changes the score and cross-sectional ranking on each trading day.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. CLOSE_PRICE is the current trading day close. DPS_TTM uses a trailing 12-month ex-date window as known by the observation date. DPS_PRIOR_TTM uses the preceding 12-month ex-date window as known by the observation date. No intraday data are used.",
+            "comparison": "Cross-sectional comparison of the score on each trading day. Higher score means higher sustainable dividend yield after penalizing unstable dividend history. No market or industry benchmark is required; the score is an absolute per-stock yield-and-stability measure.",
+            "expected_direction": 1,
+            "assumptions": [
+              "DPS_TTM and DPS_PRIOR_TTM are built from cash dividends per share, not total dividend amounts; stock dividends and stock splits are excluded.",
+              "Only dividend records announced on or before the observation date are used to avoid lookahead bias.",
+              "If DPS_PRIOR_TTM is zero, negative, or missing, the score is missing because the stability multiplier is undefined.",
+              "The stability multiplier is a proxy for the report's stable payout policy; it penalizes large year-over-year changes in cash dividend per share.",
+              "CLOSE_PRICE is in local currency and is not converted across markets.",
+              "No fixed stock list, industry filter, or index membership condition is used; all stocks with valid data are eligible on each observation date.",
+              "Low-frequency dividend data update only on dividend announcements, while daily price changes provide the required daily signal variation."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Daily unadjusted close price per stock in local currency for the current trading day observation.",
+                  "Use the stock's own close price; no fixed stock list, industry filter, or index membership condition."
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Cash dividend per share, ex-date, announcement date, and dividend type.",
+                  "Compute DPS_TTM as cash dividends per share with ex-date in the trailing 12 months as known by the observation date.",
+                  "Compute DPS_PRIOR_TTM as cash dividends per share with ex-date in the preceding 12-month window as known by the observation date.",
+                  "Exclude stock dividends and stock splits from per-share cash dividend amounts."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "371de06cf6f45e5fc3b22b81edf25c491efc0bd2e3376e9585d25337fcb38bb8"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "ann_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "report_period",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ex_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "A stable dividend policy combined with a low current share price creates a high sustainable dividend yield, which can attract income-oriented funds and support valuation, thereby improving expected total return. Cross-sectional differences come from each stock's own trailing dividend level, dividend stability, and daily close price. Stocks with high dividend yield and stable dividend history receive higher scores, while stocks with volatile or collapsing dividends are penalized.",
+      "formula": "(DPS_TTM / CLOSE_PRICE) * (DPS_PRIOR_TTM / (DPS_PRIOR_TTM + ABS(DPS_TTM - DPS_PRIOR_TTM)))",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "Each trading day's new CLOSE_PRICE changes the dividend-yield component for every stock with valid dividend history. DPS_TTM and DPS_PRIOR_TTM change only when new dividend records become available, but the daily price observation changes the score and cross-sectional ranking on each trading day.",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确稳定50%分红比例→低股价下高股息率→吸引收益型资金并支撑估值→总回报提升，具备投资判断与传导机制；股息率可由每日股价与已披露/预测每股股利计算，形成日频变化；不同公司的股息率、分红比例和派息稳定性可同日比较。",
+          "generalization": {
+            "core_mechanism": "稳定且可持续的分红政策在低估值时形成较高股息率，吸引收益型资金并支撑估值，从而提升风险调整后总回报。",
+            "generalized_logic": "对具备可披露分红政策和每股股利数据的股票，按每日价格计算股息率，并比较其分红比例、派息稳定性与股息率高低；高且可持续的股息率预期带来超额收益。",
+            "removed_constraints": [
+              "解除对深圳国际单一公司、港股市场和特定预测年份的限制，允许在具备分红披露的股票中按统一口径计算。",
+              "解除仅使用2026/27年预测股利的限制，可用最近12个月已派股利或一致预期股利构造。",
+              "解除案例公司股价和币种限制，按各市场本币价格计算。"
+            ],
+            "retained_constraints": [
+              "必须保留分红比例/派息政策、每股股利、股价和股息率这一业务口径。",
+              "必须考虑派息可持续性，避免仅因一次性高分红或股价下跌造成高股息率陷阱。",
+              "需使用除息调整后的价格和实际/预期股利，保证总回报口径一致。"
+            ],
+            "proxies": [
+              "最近12个月股息率：以过去12个月每股股利除以当前股价，捕捉收益型资金偏好；局限是历史股利未必代表未来。",
+              "预测股息率：以一致预期每股股利除以当前股价，捕捉前瞻分红吸引力；局限是预测可能滞后或下调。",
+              "分红比例与派息稳定性：以派息率、连续分红年数或股利波动衡量可持续性；局限是不同行业资本开支周期不同。"
+            ],
+            "daily_driver": "每日股价变化带来的股息率变化，以及每日可更新的一致预期股利/分红公告。",
+            "cross_section": "各股票在股息率、分红比例、派息稳定性和估值上的差异，形成同日可比的收益型因子暴露。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码在最终输出中额外限制 date >= 2020-01-01，因子定义未要求该起始日期，会丢弃 2020 年前的有效交易日和股票；应移除该日期截断，仅按 A 股交易日和有效数据输出。；分红记录仅做完全重复行去重，未按 s_div_progress/is_changed 或同一分红事件选择最终实施记录，可能对同一除息日的多次进度记录重复累加，导致 DPS_TTM/DPS_PRIOR_TTM 偏高；应明确并使用最终实施口径去重，或若映射无依据则报 MAPPING。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码在最终输出中额外限制 date >= 2020-01-01，因子定义未要求该起始日期，会丢弃 2020 年前的有效交易日和股票；应移除该日期截断，仅按 A 股交易日和有效数据输出。\", \"分红记录仅做完全重复行去重，未按 s_div_progress/is_changed 或同一分红事件选择最终实施记录，可能对同一除息日的多次进度记录重复累加，导致 DPS_TTM/DPS_PRIOR_TTM 偏高；应明确并使用最终实施口径去重，或若映射无依据则报 MAPPING。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "最终输出未按因子定义的有效股票范围过滤，仍保留无正 DPS_TTM、无正 DPS_PRIOR_TTM 或收盘价无效的股票并输出 NaN；应只保留每日满足正 DPS_TTM、正 DPS_PRIOR_TTM 且收盘价有效的计算对象。；代码硬编码从 2020-01-01 开始裁剪交易日和最终输出，因子定义未限定该起始日，会误删更早的有效观测；应使用输入日历和行情中实际可用的交易日范围，除非数据口径明确指定起始日。；分红事件预筛选使用 start_ttm < max_panel_date 和 start_prior < max_panel_date，导致起始日等于最后一个观测日的分红事件被丢弃；起始日比较应改为 <=，结束日仍保持对 min_panel_date 的排他判断。；未使用 AShareDividend 的 s_div_progress 和 is_changed 处理分红进度与历史修订，可能重复计入同一笔分红或纳入未实施/已取消记录；应按 Wind 口径筛选最终有效现金分红记录并去重。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "将 s_info_windcode 转为字符串后未排除 \"nan\" 等缺失标识，导致缺失代码被当作有效 instrument 参与计算；应在转换前用原始字段 notna 过滤，或转换后排除 \"nan\"、\"None\" 等字符串。；代码猜测 s_div_progress 的数值编码（如 3=实施、4=取消）和 is_changed 的文本真值，并据此过滤/去重，可能误删有效现金分红记录；应仅使用有明确映射的字段，或保留所有有效现金分红记录，不基于猜测的枚举值过滤。；使用 report_period 作为事件键去重可能将同一除息日但不同分红事件合并，导致 DPS_TTM/DPS_PRIOR_TTM 少计；应仅对明确为同一事件修订的记录做版本替换，或按 ex-date 汇总所有有效现金分红记录。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "600803310cd8785dea83839593b7d1082f3cc96e5b6d17e2c8ba2448aad11a9b",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T082418_853456Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "600803310cd8785dea83839593b7d1082f3cc96e5b6d17e2c8ba2448aad11a9b",
+    "source_line_count": 515,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "6_399700_1788233412000_7692535762682694409.md",
+  "source_index": 362
+}

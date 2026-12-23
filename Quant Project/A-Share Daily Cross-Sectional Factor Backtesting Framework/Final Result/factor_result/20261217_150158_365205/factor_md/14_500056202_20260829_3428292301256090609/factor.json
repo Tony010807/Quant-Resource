@@ -1,0 +1,1265 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 20,
+    "reviewed": 6,
+    "sql": 4,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 14,
+    "started": 1797501263.5984204,
+    "tokens": "输入 419,187  输出 565,737  合计 984,924"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "交通银行代理类业务与净手续费收入",
+      "mechanism": "26H1净手续费收入同比+0.07%，增速较Q1回升3.1pct，由负转正，主要受益于公司抓住资本市场机遇积极拓展代理类业务，代销基金、代理信托等增长较好，代理类收入同比增长27.7%；代理业务占手续费收入14.4%，同比+3.11pct。",
+      "causal_chain": "投资判断：中收增速回正受益于代理类业务。传导：资本市场活跃→代销基金/代理信托增长→代理类收入高增→净手续费收入增速回升→非息收入改善。预期含义：代理业务占比高、资本市场弹性大的银行，中收修复更快。",
+      "observable_variables": [
+        "净手续费收入同比增速",
+        "代理业务收入同比增速",
+        "代理业务占手续费收入比重",
+        "代销基金收入",
+        "代理信托收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s152"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确资本市场活跃→代销基金/代理信托等代理业务增长→代理类收入高增→净手续费收入修复。日度市场成交额、基金发行与申赎、权益市场活跃度可作为每日新增信息；各银行代理业务占手续费收入比重提供个股敞口，形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "资本市场活跃度提升带动代销基金、代理信托等代理类业务收入，进而改善银行净手续费收入和非息收入。",
+        "generalized_logic": "适用于披露代理/财富管理业务收入或手续费结构的上市银行；以日度资本市场活跃度和各银行代理业务收入占比构造敞口，比较市场活跃度变化对非息收入的敏感度。",
+        "removed_constraints": [
+          "交通银行单一案例",
+          "报告中的具体代理收入增速和占比",
+          "报告中的买入评级与目标价"
+        ],
+        "retained_constraints": [
+          "银行需披露代理、财富管理或手续费收入结构",
+          "代理业务收入与资本市场活跃度存在经济联系",
+          "手续费收入口径需可比"
+        ],
+        "proxies": [
+          "日度股票成交额、基金发行与申赎、市场换手率作为资本市场活跃度代理；代理业务占手续费收入比重作为个股敞口。代理无法捕捉费率下降、产品结构变化和监管扰动。",
+          "若代理业务以非资本市场产品为主，或市场活跃未转化为代销规模，则代理失效"
+        ],
+        "daily_driver": "每日市场成交额、基金发行与申赎、权益市场活跃度等新增信息",
+        "cross_section": "各银行代理业务收入占比、财富管理业务结构和手续费收入对资本市场活跃度的敏感度差异"
+      }
+    },
+    {
+      "entity": "交通银行金市收益与子公司股权估值",
+      "mechanism": "26H1投资收益+公允价值变动收益合计同比增长17.8%，主要是子公司股权类估值上升，为业绩提供有力支撑；投资收益/营收8.6%，公允价值变动/营收2.1%。",
+      "causal_chain": "投资判断：金市收益是业绩的补充来源。传导：子公司股权估值上升→投资收益/公允价值变动收益增加→其他非息收入增长→营收增速提升。预期含义：持有优质子公司股权、金市投资能力强的银行，非息收入弹性更大。",
+      "observable_variables": [
+        "投资收益同比增速",
+        "公允价值变动损益",
+        "投资收益+公允价值变动收益同比增速",
+        "其他非息收入同比增速",
+        "子公司股权估值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s152"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文机制为子公司股权类估值上升→投资收益/公允价值变动增加→其他非息收入增长→营收改善。对持有上市子公司或可日频估值股权资产的银行，日度股价或可比股权指数可作新增观测，持股与会计分类形成横截面敞口；未上市且无日频估值来源的银行自然缺失。",
+      "generalization": {
+        "core_mechanism": "银行持有股权资产的估值变化通过投资收益和公允价值变动进入当期非息收入，影响营收弹性。",
+        "generalized_logic": "适用于可识别持有上市子公司、上市股权或可日频估值股权资产的银行；用日度股权价格变化与持仓敞口、会计计量方式构造条件敏感度。",
+        "removed_constraints": [
+          "交通银行单一案例",
+          "具体子公司名称和报告期数值",
+          "报告中的买入评级与目标价"
+        ],
+        "retained_constraints": [
+          "银行需披露或可识别股权持仓和会计分类",
+          "股权估值变化需通过投资收益或公允价值变动影响损益",
+          "需存在可日频估值的股权价格来源"
+        ],
+        "proxies": [
+          "上市子公司股价、可比公司股权指数、银行FVTPL/FVOCI权益敞口。局限是未上市股权无日频估值、会计计量可能不计入当期损益、持仓披露存在滞后。",
+          "若股权资产采用成本法或不频繁重估，或持仓极低，则代理失效"
+        ],
+        "daily_driver": "上市子公司或可比股权资产的每日价格变化",
+        "cross_section": "各银行对上市子公司或权益资产的持股比例、会计分类和投资收入占比差异"
+      }
+    },
+    {
+      "entity": "交通银行分红比例与股息率",
+      "mechanism": "26H1中期分红金额占归属于母公司普通股股东净利润的比例为32.14%，同比提升1pct；股息支付率32.27%，对应2026E股息收益率5.06%。",
+      "causal_chain": "投资判断：分红比例提升增强股东回报。传导：分红比例提升→DPS/股息率上升→估值吸引力增强。预期含义：分红比例稳定或提升、股息率高的银行，在低利率环境下更受配置资金青睐。",
+      "observable_variables": [
+        "中期分红比例",
+        "股息支付率",
+        "DPS",
+        "股息收益率",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s189"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备分红提升→股东回报增强→股息率/配置吸引力上升→估值改善的投资逻辑。日度股价变化可更新股息率，分红公告和最新DPS低频辅助；各银行分红率、DPS和股息率形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "稳定或提升的分红政策和较高股息率在低利率环境下增强配置吸引力，推动估值修复。",
+        "generalized_logic": "适用于有稳定分红披露的上市银行或金融股；以最新公告DPS和日度股价构造股息率，并结合分红率、盈利和资本充足度筛选可持续分红。",
+        "removed_constraints": [
+          "交通银行单一案例",
+          "32.14%等具体分红比例",
+          "5.06%等目标股息收益率",
+          "报告中的买入评级与目标价"
+        ],
+        "retained_constraints": [
+          "需有可确认的DPS或分红公告",
+          "日度股价需可交易",
+          "分红需具备盈利和资本充足度支撑，避免不可持续分红"
+        ],
+        "proxies": [
+          "以最新公告DPS和日度股价构造股息率；分红率、历史分红稳定性和资本充足率作为可持续性代理。局限是DPS更新低频、价格下跌可能反映风险而非吸引力、监管资本约束会限制分红。",
+          "若分红政策临时变化或DPS长期未更新，则代理失效"
+        ],
+        "daily_driver": "每日股价变化及分红公告更新",
+        "cross_section": "各银行股息率、分红率、盈利能力和资本充足度差异"
+      }
+    },
+    {
+      "entity": "交通银行PB估值与合理价值",
+      "mechanism": "综合考虑公司历史PB（LF）估值中枢和基本面情况，给予最新财报每股净资产0.65倍PB，对应合理价值8.59元/股；当前股价对应2026E PB 0.52x、PE 6.38x。",
+      "causal_chain": "投资判断：低PB+基本面改善→估值修复。传导：历史PB中枢+基本面（ROE、资产质量、分红）→合意PB→合理价值；当前PB低于合意PB→股价有上行空间。预期含义：PB低于历史中枢、ROE企稳、分红提升的银行，估值修复空间更大。",
+      "observable_variables": [
+        "PB(LF)",
+        "每股净资产(BVPS)",
+        "ROE",
+        "不良贷款率",
+        "分红比例",
+        "合理价值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s189"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确低PB叠加基本面改善→估值修复，并给出历史PB中枢与基本面结合的投资判断。日度股价和最新每股净资产可更新PB，各银行PB、ROE、资产质量和分红差异形成横截面；目标价和具体0.65倍PB可解除。",
+      "generalization": {
+        "core_mechanism": "市净率相对历史或同业偏低且基本面改善时，估值存在修复空间。",
+        "generalized_logic": "适用于有日度股价和定期净资产披露的上市银行；以日度PB、PB历史分位、同业相对PB及ROE、不良率、分红等基本面构造横截面估值修复信号。",
+        "removed_constraints": [
+          "交通银行单一案例",
+          "0.65倍PB目标",
+          "8.59元等合理价值",
+          "报告中的买入评级"
+        ],
+        "retained_constraints": [
+          "需有日度股价和最新每股净资产",
+          "需有ROE、资产质量、分红等基本面数据",
+          "低PB需结合基本面使用，避免价值陷阱"
+        ],
+        "proxies": [
+          "日度PB、PB历史分位、同业相对PB、PB与ROE匹配后的残差。局限是净资产低频、账面价值质量差异、低PB可能反映不良风险。",
+          "若净资产严重失真或行业估值中枢整体下移，则代理失效"
+        ],
+        "daily_driver": "每日股价变化及定期净资产更新",
+        "cross_section": "各银行PB、ROE、不良率、分红率和资产质量差异"
+      }
+    },
+    {
+      "entity": "居民加杠杆意愿与零售信贷需求",
+      "mechanism": "个贷较年初减少800亿元，其中房贷、信用卡分别减少399亿元、460亿元，预计主要由于居民加杠杆意愿仍偏弱，且公司主动压降风险相对较高的零售资产；风险提示居民消费复苏不及预期、零售风险暴露超预期。",
+      "causal_chain": "投资判断：居民加杠杆意愿和消费复苏影响零售信贷需求和资产质量。传导：居民消费复苏不及预期→零售贷款需求下降/零售不良率上升→个贷收缩→规模增速下降和信用成本上升。预期含义：零售贷款占比高、消费敏感度高的银行，受居民资产负债表影响更大。",
+      "observable_variables": [
+        "居民消费同比增速",
+        "居民中长期贷款增速",
+        "个人贷款同比增速",
+        "个人住房贷款增速",
+        "信用卡应收账款增速",
+        "零售不良率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s42"
+        }
+      ],
+      "candidate_id": "candidate_0014",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文把居民杠杆和消费复苏与零售信贷需求、零售不良风险联系起来。日度或高频住房成交、消费活跃度可作为居民需求的共同冲击；各银行零售贷款、按揭和信用卡占比提供敞口，形成同日横截面差异。高频消费数据覆盖有限，但住房成交等真实日频/高频来源可支持构造。",
+      "generalization": {
+        "core_mechanism": "居民杠杆和消费需求变化影响零售贷款投放、按揭需求和零售资产质量，进而影响银行规模与信用成本。",
+        "generalized_logic": "适用于零售贷款占比较高的上市银行；以日度或高频住房成交、消费活跃度作为共同冲击，以各银行零售贷款、按揭、信用卡和消费贷占比构造敞口，比较居民需求变化下的业绩和风险敏感度。",
+        "removed_constraints": [
+          "交通银行单一案例",
+          "个贷减少800亿元、房贷减少399亿元、信用卡减少460亿元等具体数值",
+          "报告中的风险提示措辞"
+        ],
+        "retained_constraints": [
+          "银行需披露零售贷款结构或按揭/信用卡/消费贷占比",
+          "零售信贷需求和资产质量与居民资产负债表存在经济联系",
+          "需有日频或高频居民需求代理"
+        ],
+        "proxies": [
+          "日度30城商品房成交、高频消费/出行/银行卡交易代理；零售贷款占比、按揭占比、信用卡占比作为敞口。局限是高频消费数据覆盖有限，住房成交主要捕捉按揭需求，不能完全代表零售不良。",
+          "若零售贷款以经营贷为主或高频需求不能转化为银行信贷，则代理失效"
+        ],
+        "daily_driver": "每日或高频住房成交、消费活跃度等居民需求信息",
+        "cross_section": "各银行零售贷款占比、按揭/信用卡/消费贷结构及零售资产质量差异"
+      }
+    },
+    {
+      "entity": "交通银行投资类资产配置",
+      "mechanism": "26H1末投资类资产较年初增长4.3%，其中FVTPL较年初增加1,060亿元、增速17.4%，AC增加800亿元、增速4.3%，FVOCI仅增加96亿元、增速7.2%；投资类资产收益率2.85%，同比-25bp。",
+      "causal_chain": "投资判断：投资类资产配置影响其他非息收入和资本。传导：FVTPL配置增加→公允价值变动计入当期损益→其他非息收入波动加大；AC配置增加→利息收入稳定。预期含义：FVTPL占比高的银行，金市收益弹性大但波动也大。",
+      "observable_variables": [
+        "FVTPL占比/增速",
+        "AC占比/增速",
+        "FVOCI占比/增速",
+        "投资类资产收益率",
+        "其他非息收入同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s148"
+        },
+        {
+          "source_id": "report_s140"
+        },
+        {
+          "source_id": "report_s152"
+        }
+      ],
+      "candidate_id": "candidate_0020",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "FVTPL资产占比高→公允价值变动计入当期损益→其他非息收入对市场波动更敏感，机制成立。日度债券和权益市场收益是直接新增信息；各银行FVTPL占比、久期和权益敞口形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "投资资产会计分类影响公允价值变动进入当期损益的程度，FVTPL占比高的银行非息收入对市场波动更敏感。",
+        "generalized_logic": "适用于披露投资资产会计分类的上市银行；以日度债券和权益市场收益作为共同冲击，以FVTPL资产占比、久期和权益敞口构造条件敏感度。",
+        "removed_constraints": [
+          "交通银行单一案例",
+          "具体FVTPL增量、AC和FVOCI增量",
+          "报告期具体收益率数值"
+        ],
+        "retained_constraints": [
+          "银行需披露FVTPL/AC/FVOCI结构或投资资产会计分类",
+          "FVTPL资产需按公允价值计量并影响当期损益",
+          "需有日度债券或权益市场收益代理"
+        ],
+        "proxies": [
+          "日度债券指数、权益指数、基金指数收益；FVTPL资产占比、投资资产久期和权益敞口。局限是会计分类和对冲会削弱传导，债券久期未知，市场收益不能完全代表估值变动。",
+          "若银行大量对冲或FVTPL以短久期低波动资产为主，则敏感度代理失效"
+        ],
+        "daily_driver": "每日债券和权益市场收益",
+        "cross_section": "各银行FVTPL资产占比、投资资产久期和权益敞口差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "26H1净息差1.23%，环比26Q1持平，同比回升2bp；资产端生息资产收益率2.74%（较年初-18bp），负债端计息负债成本率1.61%（较年初-23bp），存款成本率1.49%（较年初-25bp），负债成本降幅高于资产收益降幅，对息差形成有力支撑；量价齐升下利息净收入同比+8.6%，增速较Q1+1.4pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备清晰投资传导：存款成本下降→计息负债成本率下行→净息差企稳/回升→利息净收入及营收利润增速改善。但净息差、生息资产收益率、计息负债成本率、存款成本率均依赖季度/半年度财报披露，日度市场利率无法直接刻画各银行负债重定价和存款成本，属于低频旧值或插值，不能形成真实日频新增观测；横截面可按财报比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "长期限定期类存款重定价效益持续释放，26H1存款成本率1.49%，较年初下降25bp，降幅高于生息资产收益率（-18bp）；计息负债成本率1.61%，较年初-23bp。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：长期限定存到期重定价→存款成本率下降→计息负债成本率下降→净息差改善。定期存款占比和重定价期限结构可按银行横截面比较，但这些变量来自季度/半年度披露，存款重定价期限结构更非日频可得；日度货币市场利率不能替代银行定期存款重定价，故无合格日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "26H1对公贷款较年初增加4,112亿元，制造业、批零业分别提供42%、22%的信贷增量；个贷较年初减少800亿元，其中房贷、信用卡分别减少399亿元、460亿元，预计主要由于居民加杠杆意愿偏弱，且公司主动压降风险相对较高的零售资产。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "对公/零售贷款增量、制造业和批零业贷款增速、个贷及信用卡增速均为季度披露，能形成银行间横截面差异，但缺少日频银行级信贷投放结构来源；日度行业数据无法直接替代该机制，不能构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "26H1末存款同比增长8.1%，增速较Q1上升1.7pct，Q2单季存款同比多增1,578亿元，存款结算化、大行化趋势持续；存款/计息负债69.31%，较年初+1.81pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "存款增速、单季存款多增、存款/计息负债、公司/个人存款和活期占比均可按银行比较，但均来自季度报告；日度存款流或银行级结算化/大行化数据不可得，日度货币市场利率不是该机制的直接观测，故日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "26H1末不良率1.30%环比Q1持平，拨备覆盖率203.8%环比回升1.0pct；关注率1.77%、逾期率1.55%，较年初分别上升12bp、9bp；测算不良净生成率0.72%，同比回升23bp；结构上对公不良率较年初下降14bp，但零售不良率较年初上升44bp，关注后续风险暴露。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "零售不良率上升→关注率/逾期率上升→不良净生成率和信用成本上升→利润和估值承压，机制清晰。但不良率、零售不良率、关注率、逾期率、拨备覆盖率均为季度披露；日度消费、房价或信用卡数据不能直接刻画银行零售不良，不能形成真实日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "26H1所得税率9.38%，同比上升8.4pct，主要受不可抵扣的资产核销损失增加、政府债等免税收益占比回落的影响；业绩拆分中有效税率对归母净利润增速的贡献为-9.7%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "有效税率上升→净利润增速低于利润总额增速的传导成立，且可按银行横截面比较税负稳定性。但所得税率、免税收入占比、核销损失等来自季度/年度财报，属于低频会计分解；无日频来源，不能作为每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "26H1成本收入比27.47%，环比下降0.11pct；业务及管理费/营收27.5%；业绩拆分中成本收入比贡献3.8%，成本管控对拨备前利润形成支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "成本收入比下降→拨备前利润增速提升的机制成立，且可按银行比较成本管控能力。但成本收入比、业务及管理费、营收和PPOP增速均为季度披露；无日频银行成本数据，不能构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "26H1拨备覆盖率203.8%，环比回升1.0pct；拨贷比2.68%；业绩拆分中拨备计提对归母净利润增速贡献3.4%，但减值损失/营收24.9%，环比上升4.45pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拨备计提增加短期拖累利润但提升风险抵补，拨备覆盖率、拨贷比、信用减值损失可按银行横截面比较。但这些变量均为季度/年度披露，无日频拨备计提来源；日度信用利差或股价不能直接替代该机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "图7并列展示风险加权资产增速、ROE（年化）及ROE（年化）×（1-上年分红率）；2026H1末风险加权资产增速5.5%，ROE 8.1%，内生资本增长率5.83%，核心一级资本充足率11.25%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "ROE与留存收益能否覆盖风险加权资产扩张→资本充足率趋势→分红和扩张空间，机制成立且可横截面比较。但ROE、分红率、RWA增速、核心一级资本充足率均为季度/年度数据；无日频来源，日度股价不能刻画资本内生增长。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0015",
+      "mechanism": "按照当前AH溢价比例，由A股合理价值8.59元/股推导H股合理价值9.09港币/股，均维持买入评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "AH溢价换算合理价值属于估值换算关系，依赖分析师目标价和溢价稳定假设；原文未论证AH溢价变化或收敛能产生可检验收益，更多是目标价计算而非投资传导机制。日度AH价格和横截面虽可计算，但机制不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "26Q2单季度净息差1.23%，环比+1bp；单季度计息负债成本率1.56%，环比-6bp；生息资产收益率2.70%，环比-4bp，负债成本改善快于资产收益下行；26Q2单季净利息收入同比+10.0%，环比+2.81pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "单季净息差环比回升→单季利息净收入增速提升的机制成立，且可按银行季报横截面比较。但单季净息差、单季生息资产收益率和计息负债成本率均由季报测算，日度无银行级单季NIM来源，日度利率不能替代，故日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "26H1业绩拆分显示净息差对营收增速的贡献由2026Q1的+1.6%升至+3.8%，生息资产规模贡献4.8%，拨备计提贡献3.4%，有效税率贡献-9.7%；净息差由拖累转为正贡献是业绩增长提速的关键。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "业绩拆分显示净息差贡献由负转正、拨备和税率共同影响利润，可形成业绩质量判断。但该拆分来自季度财报，属于会计归因；无日频新增观测，不能作为每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "26H1不良核销转出率44.94%，同比上升12.06pct；不良净生成率0.72%，同比回升23bp；不良贷款余额123,510百万元，较年初增加。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "不良净生成率上升→核销转出增加→拨备消耗和信用成本上升的机制成立，且可按银行横截面比较。但不良净生成率、核销转出率、不良余额均为季度披露或测算，无日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "26H1逾期90天以上/不良86.75%，逾期/不良118.92%，(重组+逾期)/不良181.00%，均较年初上升，显示不良认定和潜在风险压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "逾期/不良、重组加逾期/不良上升→潜在不良认定压力→未来信用成本上升，机制成立且可横截面比较。但这些比率和余额来自季度财报，无日频观测来源。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0014",
+      "mechanism": "个贷较年初减少800亿元，其中房贷、信用卡分别减少399亿元、460亿元，预计主要由于居民加杠杆意愿仍偏弱，且公司主动压降风险相对较高的零售资产；风险提示居民消费复苏不及预期、零售风险暴露超预期。",
+      "reason": "居民零售信贷需求需要日频或高频住房成交、消费活跃度与各银行零售贷款、按揭、信用卡敞口匹配；Wind能力清单未提供可验证的日频居民需求序列，仅用低频零售贷款占比无法形成每日变化的条件信号，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0014",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文把居民杠杆和消费复苏与零售信贷需求、零售不良风险联系起来。日度或高频住房成交、消费活跃度可作为居民需求的共同冲击；各银行零售贷款、按揭和信用卡占比提供敞口，形成同日横截面差异。高频消费数据覆盖有限，但住房成交等真实日频/高频来源可支持构造。",
+          "generalization": {
+            "core_mechanism": "居民杠杆和消费需求变化影响零售贷款投放、按揭需求和零售资产质量，进而影响银行规模与信用成本。",
+            "generalized_logic": "适用于零售贷款占比较高的上市银行；以日度或高频住房成交、消费活跃度作为共同冲击，以各银行零售贷款、按揭、信用卡和消费贷占比构造敞口，比较居民需求变化下的业绩和风险敏感度。",
+            "removed_constraints": [
+              "交通银行单一案例",
+              "个贷减少800亿元、房贷减少399亿元、信用卡减少460亿元等具体数值",
+              "报告中的风险提示措辞"
+            ],
+            "retained_constraints": [
+              "银行需披露零售贷款结构或按揭/信用卡/消费贷占比",
+              "零售信贷需求和资产质量与居民资产负债表存在经济联系",
+              "需有日频或高频居民需求代理"
+            ],
+            "proxies": [
+              "日度30城商品房成交、高频消费/出行/银行卡交易代理；零售贷款占比、按揭占比、信用卡占比作为敞口。局限是高频消费数据覆盖有限，住房成交主要捕捉按揭需求，不能完全代表零售不良。",
+              "若零售贷款以经营贷为主或高频需求不能转化为银行信贷，则代理失效"
+            ],
+            "daily_driver": "每日或高频住房成交、消费活跃度等居民需求信息",
+            "cross_section": "各银行零售贷款占比、按揭/信用卡/消费贷结构及零售资产质量差异"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "DividendYieldShareholderReturn",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DividendYieldShareholderReturn",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "ShareholderReturn",
+            "logic": "原文判断稳定或提升的分红政策在低利率环境下增强股东回报和配置吸引力。传导为现金分红→股息率上升→估值吸引力增强。个股差异来自各银行每股分红和每日股价；股息率越高，股东回报吸引力越强。",
+            "formula": "DPS_TTM / CLOSE_PRICE",
+            "operators": {},
+            "inputs": {
+              "DPS_TTM": "每只股票最近12个月已公告现金分红每股合计，单位元/股，低频，按除权除息公告日对齐；过去12个月无现金分红则缺失。",
+              "CLOSE_PRICE": "每只股票观察日未复权日收盘价，单位元/股，日频，观察日收盘后可得。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化改变股息率；DPS_TTM按除权除息公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；DPS_TTM为最近12个月已公告现金分红每股合计；收盘价为观察日价格；2020-01-01前不读取，缺失则缺失。",
+            "comparison": "最近12个月每股现金分红除以观察日收盘价，衡量股息收益率；横截面比较各银行股东回报吸引力。",
+            "expected_direction": 1,
+            "assumptions": [
+              "DPS_TTM按除权除息日对齐，若过去12个月无现金分红则缺失。",
+              "收盘价使用未复权日收盘价以匹配每股分红口径。",
+              "高股息率可能反映风险或分红不可持续，未额外建模。",
+              "不设固定股票池，所有具备所需数据的股票按同一规则计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "5a7f4caca1d3aa13d49e43f6f08ce4107c198036ed7b3b25979fcfee8b738299"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "dvd_ann_dt",
+                  "ex_dt",
+                  "s_div_progress",
+                  "is_changed",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "dvd_ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断稳定或提升的分红政策在低利率环境下增强股东回报和配置吸引力。传导为现金分红→股息率上升→估值吸引力增强。个股差异来自各银行每股分红和每日股价；股息率越高，股东回报吸引力越强。",
+      "formula": "DPS_TTM / CLOSE_PRICE",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化改变股息率；DPS_TTM按除权除息公告日更新。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备分红提升→股东回报增强→股息率/配置吸引力上升→估值改善的投资逻辑。日度股价变化可更新股息率，分红公告和最新DPS低频辅助；各银行分红率、DPS和股息率形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "稳定或提升的分红政策和较高股息率在低利率环境下增强配置吸引力，推动估值修复。",
+            "generalized_logic": "适用于有稳定分红披露的上市银行或金融股；以最新公告DPS和日度股价构造股息率，并结合分红率、盈利和资本充足度筛选可持续分红。",
+            "removed_constraints": [
+              "交通银行单一案例",
+              "32.14%等具体分红比例",
+              "5.06%等目标股息收益率",
+              "报告中的买入评级与目标价"
+            ],
+            "retained_constraints": [
+              "需有可确认的DPS或分红公告",
+              "日度股价需可交易",
+              "分红需具备盈利和资本充足度支撑，避免不可持续分红"
+            ],
+            "proxies": [
+              "以最新公告DPS和日度股价构造股息率；分红率、历史分红稳定性和资本充足率作为可持续性代理。局限是DPS更新低频、价格下跌可能反映风险而非吸引力、监管资本约束会限制分红。",
+              "若分红政策临时变化或DPS长期未更新，则代理失效"
+            ],
+            "daily_driver": "每日股价变化及分红公告更新",
+            "cross_section": "各银行股息率、分红率、盈利能力和资本充足度差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"窗口完整性判定 `window_start >= 2020-01-01` 会把所有早于 2021-01-01（即 2020 全年）的观察日 DPS_TTM 及因子置为缺失，因子在 2020 整年没有任何日频输出；按定义\\\"2020-01-01 前不读取、日频输出、按每日有效数据确定计算对象、窗口不足仅'允许'缺失\\\"，应对 2020-01-01 起可读数据按截至观察日的近 12 个月（截断）已公告现金分红合计计算，使输出自 2020-01-01 开始，而不是整年缺失。；分红按 (instrument, report_period) 去重并保留按 dvd_ann_dt 排序的最后一条、再挂到最新 dvd_ann_dt 上，会把同一报告期只保留最新修订值，导致在原始公告日与修订公告日之间丢失按当时已公告的原值（低估 DPS_TTM），也可能把同一报告期内确实存在的多笔现金分红错误合并；应按\\\"公告可得时间\\\"为每个分红事件维护其在观察日已公布的最新每股现金分红，避免点对点错位与错误合并。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"窗口完整性判定 `window_start >= 2020-01-01` 会把所有早于 2021-01-01（即 2020 全年）的观察日 DPS_TTM 及因子置为缺失，因子在 2020 整年没有任何日频输出；按定义\\\"2020-01-01 前不读取、日频输出、按每日有效数据确定计算对象、窗口不足仅'允许'缺失\\\"，应对 2020-01-01 起可读数据按截至观察日的近 12 个月（截断）已公告现金分红合计计算，使输出自 2020-01-01 开始，而不是整年缺失。\", \"分红按 (instrument, report_period) 去重并保留按 dvd_ann_dt 排序的最后一条、再挂到最新 dvd_ann_dt 上，会把同一报告期只保留最新修订值，导致在原始公告日与修订公告日之间丢失按当时已公告的原值（低估 DPS_TTM），也可能把同一报告期内确实存在的多笔现金分红错误合并；应按\\\"公告可得时间\\\"为每个分红事件维护其在观察日已公布的最新每股现金分红，避免点对点错位与错误合并。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "当前用交易日历与全量证券做笛卡尔积生成日频面板，会为未上市、停牌、无有效收盘价或无 DPS_TTM 的股票-日期生成大量 NaN 因子记录，违背“按每日有效数据确定计算对象”；应以实际有有效未复权收盘价的 EOD 记录为日频主表，仅对同时具备有效收盘价和 DPS_TTM 的股票-日期输出因子，缺失不要用全量面板补行。；分红事件只限制了 event_date <= end_date，没有按“2020-01-01 前不读取”限制起始日期，2020 年初会使用 2019 及更早的公告分红计算 DPS_TTM；应将分红事件日期也从 2020-01-01 起筛选，窗口不足时保留缺失。；分红表未按报告期/分红事件去重并采用最新有效公告，也未处理 s_div_progress 与 is_changed；直接按公告日累计现金分红会把同一分红的多次公告或修订重复计入，或纳入未实施/取消的分红，导致 DPS_TTM 偏大。应先按证券和报告期/分红事件确定最终有效现金分红，再按公告日滚动汇总。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "实现中在构造分红事件时额外要求 ex_dt 非空，但因子定义只要求按 dvd_ann_dt 对齐的已公告现金分红，未要求除权除息日存在；这会误删已公告但 ex_dt 缺失的有效分红，导致 DPS_TTM 和最终股息率缺失。应移除对 ex_dt 的强制过滤，仅按 dvd_ann_dt 与现金分红有效性筛选。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "PBRValuationRepair",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PBRValuationRepair",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "BankValuation",
+            "logic": "原文判断市净率相对历史中枢偏低且基本面改善时，估值存在修复空间。传导为当前PB低于自身历史中枢→估值修复空间；ROE较高、不良率较低则基本面支撑更强。个股差异来自各银行每日PB相对自身252日历史中位数的位置，以及ROE与不良率之比。",
+            "formula": "(ROLLING_MEDIAN(PB_LF, 252) / PB_LF) * (ROE_TTM / NPL_RATIO)",
+            "operators": {
+              "ROLLING_MEDIAN": "对PB_LF不分组取观察日前252个交易日中位数；window=252，min_periods=252；缺失则结果缺失；不设滞后。"
+            },
+            "inputs": {
+              "PB_LF": "每只股票日度市净率PB(LF)，单位倍，日频，观察日收盘后可得。",
+              "ROE_TTM": "每只股票最新报告期滚动12个月净资产收益率，单位百分数，低频，按公告日对齐；未披露则缺失。",
+              "NPL_RATIO": "每只股票最新报告期不良贷款率，单位百分数，低频，按公告日对齐；未披露或为零则缺失。"
+            },
+            "daily_update_variables": [
+              "PB_LF"
+            ],
+            "daily_change_mechanism": "每日PB_LF变化改变当前PB相对自身252日历史中枢的位置；ROE和不良率按公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB历史分位窗口252个交易日；ROE_TTM和不良率取观察日可得最新报告期；2020-01-01前不读取，窗口不足缺失。",
+            "comparison": "当前PB相对自身252日历史中位数的低估程度，乘以ROE与不良率之比；横截面比较各银行估值修复空间。",
+            "expected_direction": 1,
+            "assumptions": [
+              "PB_LF为日度市净率，来自Wind日行情估值；ROE_TTM和不良率为最新报告期且按公告日对齐。",
+              "若NPL_RATIO为0或缺失则结果缺失；252日历史不足则缺失。",
+              "低PB可能反映资产质量风险，已用不良率缩放但未完全消除。",
+              "不设固定股票池，所有具备所需数据的股票按同一规则计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "87f4a7e9429a49d71c902885805dc36cf21e411ee89c3291d535788c5efba65a"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_roe_ttm"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBankIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "npl_ratio"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断市净率相对历史中枢偏低且基本面改善时，估值存在修复空间。传导为当前PB低于自身历史中枢→估值修复空间；ROE较高、不良率较低则基本面支撑更强。个股差异来自各银行每日PB相对自身252日历史中位数的位置，以及ROE与不良率之比。",
+      "formula": "(ROLLING_MEDIAN(PB_LF, 252) / PB_LF) * (ROE_TTM / NPL_RATIO)",
+      "daily_update_variables": [
+        "PB_LF"
+      ],
+      "daily_change_mechanism": "每日PB_LF变化改变当前PB相对自身252日历史中枢的位置；ROE和不良率按公告日更新。",
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确低PB叠加基本面改善→估值修复，并给出历史PB中枢与基本面结合的投资判断。日度股价和最新每股净资产可更新PB，各银行PB、ROE、资产质量和分红差异形成横截面；目标价和具体0.65倍PB可解除。",
+          "generalization": {
+            "core_mechanism": "市净率相对历史或同业偏低且基本面改善时，估值存在修复空间。",
+            "generalized_logic": "适用于有日度股价和定期净资产披露的上市银行；以日度PB、PB历史分位、同业相对PB及ROE、不良率、分红等基本面构造横截面估值修复信号。",
+            "removed_constraints": [
+              "交通银行单一案例",
+              "0.65倍PB目标",
+              "8.59元等合理价值",
+              "报告中的买入评级"
+            ],
+            "retained_constraints": [
+              "需有日度股价和最新每股净资产",
+              "需有ROE、资产质量、分红等基本面数据",
+              "低PB需结合基本面使用，避免价值陷阱"
+            ],
+            "proxies": [
+              "日度PB、PB历史分位、同业相对PB、PB与ROE匹配后的残差。局限是净资产低频、账面价值质量差异、低PB可能反映不良风险。",
+              "若净资产严重失真或行业估值中枢整体下移，则代理失效"
+            ],
+            "daily_driver": "每日股价变化及定期净资产更新",
+            "cross_section": "各银行PB、ROE、不良率、分红率和资产质量差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"ROE_TTM 的公告可得时点应对齐 AShareIncome 的 ann_dt（数据口径明确指定 AShareIncome 的 date_filter_column 为 ann_dt），但代码优先使用 actual_ann_dt、仅在缺失时回退到 ann_dt，改变了可得时点，会造成与既定口径不一致（actual_ann_dt 早于 ann_dt 时还可能引入前视），建议按 ann_dt 作为 ROE_TTM 的对齐公告日。；当同一证券、同一公告日存在多个 statement_type 时，代码用 keep=\\\"last\\\"（按 statement_type 升序保留最大值）任意取一条完成去重，属于无数据依据的口径选择，可能取到母公司报表而非合并报表，导致 ROE_TTM / NPL_RATIO 取值口径偏差；建议按合并口径（或明确一致的 statement_type 规则）筛选，而不是按编码大小任意保留。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"ROE_TTM 的公告可得时点应对齐 AShareIncome 的 ann_dt（数据口径明确指定 AShareIncome 的 date_filter_column 为 ann_dt），但代码优先使用 actual_ann_dt、仅在缺失时回退到 ann_dt，改变了可得时点，会造成与既定口径不一致（actual_ann_dt 早于 ann_dt 时还可能引入前视），建议按 ann_dt 作为 ROE_TTM 的对齐公告日。\", \"当同一证券、同一公告日存在多个 statement_type 时，代码用 keep=\\\"last\\\"（按 statement_type 升序保留最大值）任意取一条完成去重，属于无数据依据的口径选择，可能取到母公司报表而非合并报表，导致 ROE_TTM / NPL_RATIO 取值口径偏差；建议按合并口径（或明确一致的 statement_type 规则）筛选，而不是按编码大小任意保留。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "因子在最终计算前加入了 roe_statement_type 与 npl_statement_type 必须相等的 same_statement_type 过滤，这是定义外的额外条件；定义只要求 ROE_TTM 与 NPL_RATIO 各自取观察日可得最新值，并未要求两者报表口径一致。该条件会把口径标签不同但数据有效的股票错误置为缺失，应删除该口径一致判断，仅在各自数值缺失时缺失。；252 日滚动中位数是在补齐全部交易日、缺失以 NaN 占位的面板上计算的，min_periods=252 因此额外要求窗口内非缺失值达到 252，相较\"按个股自身交易日的 252 日窗口\"会在停牌或有数据缺口的股票上产生更多缺失位置。应基于每只股票自身按日期排序的 PB_LF 序列直接计算滚动中位数，再对齐到输出日期。；ROE 的公告可得日依赖 AShareIncome，并以 (instrument, report_period, statement_type) 强制等值内连接获取，若 AShareIncome 与 AShareTTMAndMRQ 的 statement_type 编码不完全一致，会导致 ROE 整列或部分记录被误删/错配。应在确认两表口径编码的对应关系后使用可靠关联键对齐公告日，避免误删有效 ROE。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "ROLLING_MEDIAN 未按交易日序列计算：当前先删除 PB_LF 缺失记录再按有效观测数做 252 个观测滚动，会跳过停牌/缺失日，在最近 252 个交易日内存在缺失时仍可能给出中位数，违反 window=252、min_periods=252 且缺失即缺失的要求。应按每只股票的 A 股交易日历对齐 PB_LF 后再做 252 日滚动中位数，窗口内任一缺失应保持 NaN。；ROE_TTM 与 NPL_RATIO 均未按 statement_type 与公告日表对齐，而是跨 statement_type 求均值；NPL 的零值先置缺失后也可能被同组非零记录均值掩盖。这会把不同报表口径或修订混合，并可能用错误公告日或非缺失不良率计算因子。应为 ROE_TTM 和 NPL_RATIO 选择同一报表口径的唯一记录并关联对应公告日，不得跨口径求均值；若报表口径映射确实缺失，需按 MAPPING 处理。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "FairValueMarketReturnSensitivity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FairValueMarketReturnSensitivity",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "BankFairValueExposure",
+            "logic": "原文判断子公司股权/权益资产估值上升及FVTPL配置增加会通过投资收益和公允价值变动改善非息收入。传导为市场权益和债券价格变化→FVTPL资产公允价值变动→当期损益和其他非息收入变化。个股差异来自各银行FVTPL资产占比和会计分类；FVTPL占比越高，对市场收益越敏感。",
+            "formula": "FVTPL_SHARE * (ROLLING_SUM(EQUITY_INDEX_RETURN, 20) + ROLLING_SUM(BOND_INDEX_RETURN, 20))",
+            "operators": {
+              "ROLLING_SUM": "对每只股票不分组，分别对EQUITY_INDEX_RETURN和BOND_INDEX_RETURN取观察日前20个交易日累计和；window=20，min_periods=20；缺失则结果缺失；不设滞后。"
+            },
+            "inputs": {
+              "FVTPL_SHARE": "每只股票自身最新报告期FVTPL金融资产占投资类资产或总资产比重，单位小数，低频，按公告日对齐；未披露则缺失。",
+              "EQUITY_INDEX_RETURN": "A股权益市场基准指数日收益率，单位小数，日频，观察日收盘后可得。",
+              "BOND_INDEX_RETURN": "债券市场基准指数日收益率，单位小数，日频，观察日收盘后可得。"
+            },
+            "daily_update_variables": [
+              "EQUITY_INDEX_RETURN",
+              "BOND_INDEX_RETURN"
+            ],
+            "daily_change_mechanism": "每日权益和债券指数收益进入20日累计和，改变FVTPL敏感度信号；FVTPL占比按公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；20个交易日市场收益窗口；FVTPL占比取观察日可得最新报告期；2020-01-01前不读取，窗口不足缺失。",
+            "comparison": "FVTPL资产占比乘以20日权益与债券市场累计收益，衡量单位市场收益下的当期损益敏感度；横截面比较各银行FVTPL占比。",
+            "expected_direction": 1,
+            "assumptions": [
+              "FVTPL占比来自最新财报，按公告日对齐；未披露则缺失。",
+              "权益和债券指数收益为日频市场共同冲击，20日累计和需要足够历史，否则缺失。",
+              "会计分类、对冲和资产久期差异会削弱敏感度，未额外建模。",
+              "子公司股权若未计入FVTPL，则本代理不能完全捕捉其估值变化。",
+              "不设固定股票池，所有具备所需数据的股票按同一规则计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0006",
+              "candidate_0020"
+            ],
+            "definition_sha256": "955862c7d0d32b82e28ca466f90b7a03221679f9cf59cec5f3fa33456eca6ea5"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 EQUITY_INDEX_RETURN 和 BOND_INDEX_RETURN 所需的 A股权益市场基准指数日收益率与债券市场基准指数日收益率字段；wind_catalog 中仅有 A 股个股行情/收益率等个股字段，无市场指数或债券指数日收益字段，无法按定义构造 20 日累计市场收益；FVTPL_SHARE 虽可由 AShareBalanceSheet.tradable_fin_assets/tot_assets 等构建，但市场收益变量缺失使因子不可计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 EQUITY_INDEX_RETURN 和 BOND_INDEX_RETURN 所需的 A股权益市场基准指数日收益率与债券市场基准指数日收益率字段；wind_catalog 中仅有 A 股个股行情/收益率等个股字段，无市场指数或债券指数日收益字段，无法按定义构造 20 日累计市场收益；FVTPL_SHARE 虽可由 AShareBalanceSheet.tradable_fin_assets/tot_assets 等构建，但市场收益变量缺失使因子不可计算。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FairValueMarketReturnSensitivity",
+            "entity": "具备观察日可得最新报告期FVTPL_ASSETS、TOTAL_ASSETS，且观察日及前20个交易日可计算A股等权市场日收益的股票",
+            "family": "BankFairValueExposure",
+            "logic": "原文判断银行持有的股权/投资类资产估值变化会通过投资收益和公允价值变动进入当期非息收入，FVTPL占比越高，非息收入对市场波动的敏感度越大。传导为市场权益价格变化→FVTPL或可重估股权资产公允价值变动→投资收益/公允价值变动损益变化→其他非息收入和营收弹性变化。个股差异来自各股FVTPL资产占总资产比例；同一市场日收益冲击下，FVTPL占比高的股票获得更大的已实现公允价值敏感度。",
+            "formula": "(FVTPL_ASSETS / TOTAL_ASSETS) * ROLLING_SUM(CROSS_MEAN(DAILY_RETURN), 20)",
+            "operators": {
+              "CROSS_MEAN": "在每个A股交易日，对所有当日DAILY_RETURN非缺失的A股股票取等权算术平均；不分组；min_count=20，若有效股票数少于20则当日市场收益缺失；缺失值剔除；不滞后；输出为全市场共同日收益序列。",
+              "ROLLING_SUM": "对CROSS_MEAN(DAILY_RETURN)按时间序列取观察日及前19个交易日的累计和；window=20，min_periods=20；缺失则结果缺失；不分组；不滞后；用于衡量近20个交易日市场权益收益冲击。"
+            },
+            "inputs": {
+              "FVTPL_ASSETS": "每只股票自身最新已公告报告期的交易性金融资产/以公允价值计量且其变动计入当期损益的金融资产余额，单位元，低频（季度/半年/年度），按实际公告日对齐，观察日只使用当日已可得版本；未披露则缺失。",
+              "TOTAL_ASSETS": "每只股票同一报告期的总资产余额，单位元，低频（季度/半年/年度），按实际公告日对齐，观察日只使用当日已可得版本；未披露则缺失。",
+              "DAILY_RETURN": "每只A股股票的日收益率，单位小数，日频，来源需求为AShareYield或AShareEODPrices的日涨跌幅，观察日收盘后可得；缺失不参与截面均值。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的DAILY_RETURN进入CROSS_MEAN形成当日市场收益，并进入20日ROLLING_SUM；新交易日加入、最早一日移出，使信号每日更新。FVTPL_ASSETS/TOTAL_ASSETS仅在公告日更新，若观察日无新公告则沿用当日可得最新版本。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场收益窗口20个交易日；FVTPL占比取观察日实际可得最新报告期；2020-01-01前不读取；窗口不足或报告缺失则缺失。",
+            "comparison": "以FVTPL资产占总资产比例作为个股公允价值敞口，乘以全A股等权20日累计日收益，比较各股近20日市场权益冲击下的已实现公允价值敏感度；市场收益为构造的共同基准，个股差异来自FVTPL资产占比。",
+            "expected_direction": 0,
+            "assumptions": [
+              "FVTPL_ASSETS以资产负债表中的交易性金融资产/以公允价值计量且其变动计入当期损益的金融资产作为物理实现；若银行将其他公允价值资产列入不同科目，则该敞口可能不完整。",
+              "上一轮缺少权益指数和债券指数日收益字段；本定义改用AShareYield/AShareEODPrices逐股日收益构造全A股等权市场日收益，解决市场收益字段映射缺口，但只覆盖权益市场共同冲击，未包含债券指数收益。",
+              "candidate_0006的子公司股权估值仅在相关股权资产按公允价值计量并与全市场权益收益相关时才被本代理捕捉；未上市、成本法或权益法核算且不按公允价值重估的子公司股权可能不进入FVTPL损益。",
+              "candidate_0020的债券公允价值敏感度未单独建模；FVTPL资产中债券久期、对冲和资产结构差异会削弱权益市场收益代理的解释力。",
+              "FVTPL_ASSETS与TOTAL_ASSETS取自同一报告期，并按实际公告日对齐，避免使用未来修正值；未披露或公告日不可得时保留缺失。",
+              "不设固定股票池；所有具备所需数据的股票按同一规则逐日计算，允许覆盖数量和名单随日期变化。"
+            ],
+            "candidate_ids": [
+              "candidate_0006",
+              "candidate_0020"
+            ],
+            "adjustment": "将原公式中无法映射的权益指数和债券指数日收益替换为可由AShareYield/AShareEODPrices逐股日收益构造的全A股等权市场日收益；保留FVTPL资产占比作为个股敞口，去掉无字段支持的债券指数项。该调整解决上一轮缺少市场指数/债券指数字段的缺口；代价是只覆盖权益市场公允价值敏感度，未上市子公司和债券久期效应以假设说明。",
+            "definition_sha256": "1333c288c93c17443ab72dad9535922b47d210fd019c49acf3cbf2a8b0903971"
+          },
+          "adjustment": "将原公式中无法映射的权益指数和债券指数日收益替换为可由AShareYield/AShareEODPrices逐股日收益构造的全A股等权市场日收益；保留FVTPL资产占比作为个股敞口，去掉无字段支持的债券指数项。该调整解决上一轮缺少市场指数/债券指数字段的缺口；代价是只覆盖权益市场公允价值敏感度，未上市子公司和债券久期效应以假设说明。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "tradable_fin_assets",
+                  "tot_assets"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断银行持有的股权/投资类资产估值变化会通过投资收益和公允价值变动进入当期非息收入，FVTPL占比越高，非息收入对市场波动的敏感度越大。传导为市场权益价格变化→FVTPL或可重估股权资产公允价值变动→投资收益/公允价值变动损益变化→其他非息收入和营收弹性变化。个股差异来自各股FVTPL资产占总资产比例；同一市场日收益冲击下，FVTPL占比高的股票获得更大的已实现公允价值敏感度。",
+      "formula": "(FVTPL_ASSETS / TOTAL_ASSETS) * ROLLING_SUM(CROSS_MEAN(DAILY_RETURN), 20)",
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的DAILY_RETURN进入CROSS_MEAN形成当日市场收益，并进入20日ROLLING_SUM；新交易日加入、最早一日移出，使信号每日更新。FVTPL_ASSETS/TOTAL_ASSETS仅在公告日更新，若观察日无新公告则沿用当日可得最新版本。",
+      "candidate_ids": [
+        "candidate_0006",
+        "candidate_0020"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文机制为子公司股权类估值上升→投资收益/公允价值变动增加→其他非息收入增长→营收改善。对持有上市子公司或可日频估值股权资产的银行，日度股价或可比股权指数可作新增观测，持股与会计分类形成横截面敞口；未上市且无日频估值来源的银行自然缺失。",
+          "generalization": {
+            "core_mechanism": "银行持有股权资产的估值变化通过投资收益和公允价值变动进入当期非息收入，影响营收弹性。",
+            "generalized_logic": "适用于可识别持有上市子公司、上市股权或可日频估值股权资产的银行；用日度股权价格变化与持仓敞口、会计计量方式构造条件敏感度。",
+            "removed_constraints": [
+              "交通银行单一案例",
+              "具体子公司名称和报告期数值",
+              "报告中的买入评级与目标价"
+            ],
+            "retained_constraints": [
+              "银行需披露或可识别股权持仓和会计分类",
+              "股权估值变化需通过投资收益或公允价值变动影响损益",
+              "需存在可日频估值的股权价格来源"
+            ],
+            "proxies": [
+              "上市子公司股价、可比公司股权指数、银行FVTPL/FVOCI权益敞口。局限是未上市股权无日频估值、会计计量可能不计入当期损益、持仓披露存在滞后。",
+              "若股权资产采用成本法或不频繁重估，或持仓极低，则代理失效"
+            ],
+            "daily_driver": "上市子公司或可比股权资产的每日价格变化",
+            "cross_section": "各银行对上市子公司或权益资产的持股比例、会计分类和投资收入占比差异"
+          }
+        },
+        {
+          "candidate_id": "candidate_0020",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "FVTPL资产占比高→公允价值变动计入当期损益→其他非息收入对市场波动更敏感，机制成立。日度债券和权益市场收益是直接新增信息；各银行FVTPL占比、久期和权益敞口形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "投资资产会计分类影响公允价值变动进入当期损益的程度，FVTPL占比高的银行非息收入对市场波动更敏感。",
+            "generalized_logic": "适用于披露投资资产会计分类的上市银行；以日度债券和权益市场收益作为共同冲击，以FVTPL资产占比、久期和权益敞口构造条件敏感度。",
+            "removed_constraints": [
+              "交通银行单一案例",
+              "具体FVTPL增量、AC和FVOCI增量",
+              "报告期具体收益率数值"
+            ],
+            "retained_constraints": [
+              "银行需披露FVTPL/AC/FVOCI结构或投资资产会计分类",
+              "FVTPL资产需按公允价值计量并影响当期损益",
+              "需有日度债券或权益市场收益代理"
+            ],
+            "proxies": [
+              "日度债券指数、权益指数、基金指数收益；FVTPL资产占比、投资资产久期和权益敞口。局限是会计分类和对冲会削弱传导，债券久期未知，市场收益不能完全代表估值变动。",
+              "若银行大量对冲或FVTPL以短久期低波动资产为主，则敏感度代理失效"
+            ],
+            "daily_driver": "每日债券和权益市场收益",
+            "cross_section": "各银行FVTPL资产占比、投资资产久期和权益敞口差异"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: statement_type 未提供到报表口径（合并报表）的映射，代码用全表有效比例记录数众数启发式挑选唯一 statement_type，属于猜测编码含义；同一股票同一报告期若同时存在合并报表与母公司报表，一旦众数选中母公司口径或该口径无法覆盖某些报告期，会改变 FVTPL/总资产比例或丢失有效观测。应按明确的合并报表口径对每只股票每个报告期选取，而非全表众数。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "资产负债表未按 statement_type 统一报表口径，却在同一证券、报告期、公告日出现多个不同比例时将 ratio 置缺失，会误删合并/母公司等多口径下本可计算的有效记录；应固定同一报表类型并按 actual_ann_dt 做 as-of，若报表类型编码缺少映射依据需单独报告 [MAPPING]。；日频输出股票范围由 AShareEODPrices 当日出现的记录决定，会漏掉观察日已可得 FVTPL/TOTAL 且市场窗口完整、但当日无行情记录（如停牌）的股票；应按资产负债表 as-of 得到的股票与交易日历确定输出对象，行情表仅用于计算全市场日收益。"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "name": "CapitalMarketAgencyFeeExposure",
+      "entity": "披露同一报告期净手续费及佣金收入与营业收入、且具备足够市场成交额历史的股票",
+      "family": "BankFeeIncomeCapitalMarketSensitivity",
+      "logic": "原文判断资本市场活跃度提升会带动代销基金、代理信托等代理类业务增长，代理类收入高增进而改善净手续费收入和非息收入。由于代理业务收入子项在可得字段中无法直接取得，改用净手续费及佣金收入占营业收入比重作为费用型业务敞口的宽口径代理，并乘以A股市场成交额相对自身252日均值的近期活跃度。个股差异来自各公司费用型业务收入占比：占比越高，资本市场活跃度变化对手续费收入的边际影响越大。该口径保留“共同市场冲击×个股业务敞口”的核心结构，但不能区分代理、理财、托管、银行卡等手续费构成。",
+      "formula": "NET_FEE_COMMISSION_INCOME / OPERATING_REVENUE * (ROLLING_MEAN(MARKET_TURNOVER, 20) / ROLLING_MEAN(MARKET_TURNOVER, 252))",
+      "operators": {
+        "ROLLING_MEAN": "对MARKET_TURNOVER不分组计算观察日前N个A股交易日均值；分别取window=20和window=252，min_periods分别等于20和252，ddof不适用，不设滞后；任一窗口历史不足则对应均值缺失，进而因子缺失；市场成交额为全市场公共日频基准，个股计算时取同一市场序列。"
+      },
+      "inputs": {
+        "NET_FEE_COMMISSION_INCOME": "每只股票最新已公告报告期的累计净手续费及佣金收入，单位与营业收入一致（元），低频，按公告日可得版本对齐；同一报告期营业收入需同步可得；未披露或报告期不一致则缺失。",
+        "OPERATING_REVENUE": "每只股票与净手续费及佣金收入同一报告期的累计营业收入，单位元，低频，按公告日可得版本对齐；为零、负值或缺失时该股当日因子缺失。",
+        "MARKET_TURNOVER": "A股全市场日成交额，单位元，日频，观察日收盘后可得；由A股日行情成交额按交易日汇总，作为资本市场活跃度的公共基准；缺失交易日不插补，窗口内缺失导致滚动均值缺失。"
+      },
+      "daily_update_variables": [
+        "MARKET_TURNOVER"
+      ],
+      "daily_change_mechanism": "每个交易日新增的市场成交额进入20日和252日滚动均值，改变近期市场活跃度相对乘数；净手续费及佣金收入与营业收入占比仅在公告日按最新可得报告期更新，低频占比固定时日频市场成交额仍会逐日改变因子值。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；市场成交额使用20个和252个A股交易日滚动均值；净手续费及佣金收入与营业收入取观察日已公告的最新同报告期累计值；2020-01-01之前不读取，窗口或报告期不足时保留缺失。",
+      "comparison": "观察日横截面比较各股票的费用型业务强度乘以市场成交活跃度：费用型业务强度为净手续费及佣金收入/营业收入，市场活跃度为20日市场成交额均值/252日市场成交额均值；基准为自身252日市场成交额均值，20日窗口衡量近期活跃度。",
+      "expected_direction": 1,
+      "assumptions": [
+        "代理业务收入子项在可用Wind字段中不可得，故以净手续费及佣金收入占营业收入比重作为费用型业务敞口代理；该代理无法区分代理、理财、托管、银行卡等手续费构成，若代理业务占比与净手续费占比背离，则敞口度量存在误差。",
+        "净手续费及佣金收入与营业收入必须取同一报告期、同一公告可得版本，避免累计口径错配；若上游只能提供不同报告期数据，则该股当日缺失。",
+        "市场成交额为A股全市场日成交额，由日行情成交额按交易日汇总；不设固定股票池，所有具备所需数据的股票按同一规则计算。",
+        "20日和252日滚动均值要求完整窗口历史，任一窗口不足则因子缺失，不做插值或回填。",
+        "该因子衡量手续费型业务对资本市场活跃度的敏感度，不等同于纯代理业务收入弹性；原文中的代理业务增长是机制证据，不是公司专属参数。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17",
+          "line_start": 42,
+          "line_end": 42,
+          "quote": "资产端，26H1 生息资产收益率 2.74%，较年初下降 18bp；负债端，长期限定期类存款重定价效益持续释放，计息负债成本率 1.61%，较年初下降 23bp，其中存款成本率 1.49%，较年初下降 25bp，负债成本降幅高于资产收益降幅，对息差形成有力支撑。量价齐升下，26H1 利息净收入同比增长8.6%，增速较 26Q1 进一步提升 1.4pct。（2）规模稳步扩张，存款同比多增。资产端，26H1 末生息资产、贷款同比分别增长 5.1%、5.5%，增速较 26Q1 分别变动-1.6pct、-0.4pct。结构上，对公贷款提供主要增量，26H1 对公贷款较年初增加 4,112 亿元，制造业、批零业分别提供了 42%、22%的信贷增量；而个贷较年初减少 800 亿元，其中房贷、信用卡分别减少 399 亿元、460 亿元，预计主要由于居民加杠杆意愿仍偏弱，且公司主动压降风险相对较高的零售资产。负债端，26H1 末存款同N¯P^S`R8[¢b7ßNßOUg:gbN*N”N_NNßOU_b_ßrH0YR60Rv{0l}T_u( 比增长 8.1%，增速较 26Q1 上升 1.7pct，Q2 单季存款同比多增 1,578 亿元，存款结算化、大行化趋势持续。（3）中收增速回正。26H1 净手续费收入同比增长 0.07%，增速较 26Q1 回升 3.1pct，中收增速由负转正主要受益于公司抓住资本市场机遇积极拓展代理类业务，代销基金、代理信托等增长较好，代理类收入同比增长 27.7%。（4）金市收益稳增。26H1 投资收益+公允价值变动收益合计同比增长 17.8%，主要是子公司股权类估值上升，为业绩提供有力支撑。（5）分红比例同比进一步提升。26H1 中期分红金额占归属于母公司普通股股东净利润的比例为 32.14%，同比去年提升了 1pct。 "
+        },
+        {
+          "source_id": "report_s152",
+          "line_start": 932,
+          "line_end": 959,
+          "quote": "| 累计占比(/营收)| 2024Q1-3| 2024A| 2025Q1| 2025H1| 2025Q1-3| 2025A| 2026Q1| 2026H1| 环比变化 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 净手续费及佣金收入| 15.0%| 14.2%| 17.5%| 15.3%| 14.7%| 14.4%| 16.1%| 14.4%| -1.76pct |\n| 投资收益| 10.5%| 10.4%| 8.7%| 9.0%| 8.4%| 9.2%| 2.7%| 8.6%| 5.81pct |\n| 公允价值变动损益| 1.6%| 0.9%| -1.1%| 0.7%| 1.8%| 0.3%| 5.5%| 2.1%| -3.34pct |\n| 汇兑净损益| -2.4%| -2.0%| 0.5%| 0.2%| -0.4%| -0.3%| -0.2%| -0.4%| -0.14pct |\n| 其他业务收入| 10.8%| 11.1%| 10.2%| 10.9%| 11.0%| 11.1%| 10.2%| 10.2%| 0.00pct |\n| 其他综合收益| 3.0%| 4.4%| -5.5%| 0.1%| -1.7%| -2.1%| -6.7%| -4.6%| 2.09pct |\n| 单季度占比(/营收)| 2024Q3| 2024Q4| 2025Q1| 2025Q2| 2025Q3| 2025Q4| 2026Q1| 2026Q2| 环比变化 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 净手续费及佣金收入| 13.1%| 11.9%| 17.5%| 13.2%| 13.5%| 13.4%| 16.1%| 12.7%| -3.45pct |\n| 投资收益| 10.3%| 10.4%| 8.7%| 9.3%| 7.2%| 11.7%| 2.7%| 14.1%| 11.37pct |\n| 公允价值变动损益| 1.5%| -0.9%| -1.1%| 2.5%| 4.0%| -4.2%| 5.5%| -1.1%| -6.54pct |\n| 汇兑净损益| -3.2%| -0.8%| 0.5%| -0.2%| -1.4%| -0.2%| -0.2%| -0.5%| -0.28pct |\n| 其他业务收入| 11.6%| 11.9%| 10.2%| 11.5%| 11.2%| 11.3%| 10.2%| 10.2%| 0.00pct |\n| 其他综合收益| 0.5%| 8.5%| -5.5%| 5.8%| -5.3%| -3.4%| -6.7%| | 4.10pct |\n| 手续费结构(/净收入)| 2022A| 2023H1| 2023A| 2024H1| 2024A| 2025H1| 2025A| 2026H1| 同比变化 |\n| 手续费及佣金收入| 110.0%| 108.6%| 109.6%| 109.2%| 110.8%| 109.6%| 111.9%| 112.0%| 2.39pct |\n| 代理业务| 11.1%| 14.3%| 12.3%| 10.1%| 9.5%| 11.3%| 10.1%| 14.4%| 3.11pct |\n| 理财业务| 22.6%| 16.6%| 18.2%| 19.6%| 21.0%| 20.1%| 23.8%| 19.8%| -0.39pct |\n| 托管业务| 16.7%| 19.9%| 18.6%| 22.3%| 20.8%| 22.0%| 20.4%| 22.9%| 0.85pct |\n| 支付结算业务| 3.0%| 3.1%| 3.2%| 4.3%| 4.1%| 3.6%| 3.5%| 3.8%| 0.15pct |\n| 咨询顾问业务| 6.9%| 6.8%| 5.9%| 6.2%| 6.3%| 5.4%| 5.4%| 5.0%| -0.37pct |\n| 担保承诺业务| 6.4%| 6.8%| 7.4%| 8.1%| 8.7%| 8.4%| 8.2%| 8.3%| -0.13pct |\n| 银行卡业务| 42.7%| 40.7%| 43.6%| 38.2%| 40.2%| 38.6%| 40.1%| 37.6%| -0.93pct |\n| 其他| 0.5%| 0.4%| 0.5%| 0.4%| 0.4%| 0.2%| 0.4%| 0.3%| 0.10pct |\n| 手续费及佣金支出| -10.5%| -8.6%| -9.6%| -9.2%| -10.8%| -9.6%| -11.9%| -12.0%| -2.39pct |\n> 数据来源：iFinD、广发证券发展研究中心 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "adjustment": "Plan 1 used AGENCY_FEE_SHARE (agency business revenue / net fee income), but the available Wind fields do not provide an agency fee sub-line. Plan 2 keeps the same capital-market-activity-to-fee-income mechanism and replaces only the unavailable exposure with NET_FEE_COMMISSION_INCOME / OPERATING_REVENUE, a broad fee-business intensity observable from AShareIncome. The daily market turnover multiplier is retained. This is an explicit proxy: it cannot isolate agency business from other fee income, so the factor should be interpreted as fee-income sensitivity to capital-market activity, with agency business as one component. No company-specific values or fixed bank list are used.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确资本市场活跃→代销基金/代理信托等代理业务增长→代理类收入高增→净手续费收入修复。日度市场成交额、基金发行与申赎、权益市场活跃度可作为每日新增信息；各银行代理业务占手续费收入比重提供个股敞口，形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "资本市场活跃度提升带动代销基金、代理信托等代理类业务收入，进而改善银行净手续费收入和非息收入。",
+            "generalized_logic": "适用于披露代理/财富管理业务收入或手续费结构的上市银行；以日度资本市场活跃度和各银行代理业务收入占比构造敞口，比较市场活跃度变化对非息收入的敏感度。",
+            "removed_constraints": [
+              "交通银行单一案例",
+              "报告中的具体代理收入增速和占比",
+              "报告中的买入评级与目标价"
+            ],
+            "retained_constraints": [
+              "银行需披露代理、财富管理或手续费收入结构",
+              "代理业务收入与资本市场活跃度存在经济联系",
+              "手续费收入口径需可比"
+            ],
+            "proxies": [
+              "日度股票成交额、基金发行与申赎、市场换手率作为资本市场活跃度代理；代理业务占手续费收入比重作为个股敞口。代理无法捕捉费率下降、产品结构变化和监管扰动。",
+              "若代理业务以非资本市场产品为主，或市场活跃未转化为代销规模，则代理失效"
+            ],
+            "daily_driver": "每日市场成交额、基金发行与申赎、权益市场活跃度等新增信息",
+            "cross_section": "各银行代理业务收入占比、财富管理业务结构和手续费收入对资本市场活跃度的敏感度差异"
+          }
+        }
+      ],
+      "definition_sha256": "29d3915b4b4835028f3ac5f5a3048cb1e4273d66e9a754352507db86b7c56a4f",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CapitalMarketAgencyFeeExposure",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "BankNonInterestIncome",
+            "logic": "原文判断资本市场活跃度提升会带动代销基金、代理信托等代理类业务收入，进而改善银行净手续费收入和非息收入。传导为市场成交活跃度上升→代理类业务收入增长→净手续费收入修复。个股差异来自各银行代理业务收入占净手续费收入比重；占比越高，对资本市场活跃度越敏感。",
+            "formula": "AGENCY_FEE_SHARE * (ROLLING_MEAN(MARKET_TURNOVER, 20) / ROLLING_MEAN(MARKET_TURNOVER, 252))",
+            "operators": {
+              "ROLLING_MEAN": "对MARKET_TURNOVER不分组取观察日前20和252个交易日均值；window分别20和252，min_periods等于窗口；缺失则结果缺失；不设滞后。"
+            },
+            "inputs": {
+              "AGENCY_FEE_SHARE": "每只股票自身最新报告期代理业务收入占净手续费及佣金收入比重，单位小数，低频，按公告日对齐；未披露则缺失。",
+              "MARKET_TURNOVER": "A股全市场日成交额，单位元，日频，观察日收盘后可得；用于构造资本市场活跃度共同冲击。"
+            },
+            "daily_update_variables": [
+              "MARKET_TURNOVER"
+            ],
+            "daily_change_mechanism": "每日市场成交额进入20日和252日均值，改变相对活跃度；代理业务占比按公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；20日与252日市场成交额均值；代理业务占比取观察日可得最新报告期；2020-01-01前不读取，窗口不足缺失。",
+            "comparison": "代理业务收入占净手续费收入比重乘以市场成交额20日/252日相对活跃度；横截面比较各银行代理业务敞口。",
+            "expected_direction": 1,
+            "assumptions": [
+              "代理业务收入占比来自最新财报，按公告日对齐；未披露则缺失。",
+              "市场成交额为A股全市场日成交额，作为资本市场活跃度共同冲击。",
+              "20日与252日均值需要足够历史，否则缺失。",
+              "代理业务可能包含非资本市场产品，且费率与产品结构变化未完全捕捉。",
+              "不设固定股票池，所有具备所需数据的股票按同一规则计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "9a141abab5f8800b9251a8ebc260ca290fad677b75ff98f2b29aae65867ec2a1"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 AGENCY_FEE_SHARE 所需的每只股票代理业务收入字段：AShareIncome 仅有净手续费及佣金收入等科目，AShareBankIndicator 无代理业务收入明细，无法按定义计算代理业务收入占净手续费及佣金收入比重；MARKET_TURNOVER 虽可由 AShareEODPrices.s_dq_amount 按交易日汇总，但因个股敞口变量缺失，因子不可计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 AGENCY_FEE_SHARE 所需的每只股票代理业务收入字段：AShareIncome 仅有净手续费及佣金收入等科目，AShareBankIndicator 无代理业务收入明细，无法按定义计算代理业务收入占净手续费及佣金收入比重；MARKET_TURNOVER 虽可由 AShareEODPrices.s_dq_amount 按交易日汇总，但因个股敞口变量缺失，因子不可计算。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CapitalMarketAgencyFeeExposure",
+            "entity": "披露同一报告期净手续费及佣金收入与营业收入、且具备足够市场成交额历史的股票",
+            "family": "BankFeeIncomeCapitalMarketSensitivity",
+            "logic": "原文判断资本市场活跃度提升会带动代销基金、代理信托等代理类业务增长，代理类收入高增进而改善净手续费收入和非息收入。由于代理业务收入子项在可得字段中无法直接取得，改用净手续费及佣金收入占营业收入比重作为费用型业务敞口的宽口径代理，并乘以A股市场成交额相对自身252日均值的近期活跃度。个股差异来自各公司费用型业务收入占比：占比越高，资本市场活跃度变化对手续费收入的边际影响越大。该口径保留“共同市场冲击×个股业务敞口”的核心结构，但不能区分代理、理财、托管、银行卡等手续费构成。",
+            "formula": "NET_FEE_COMMISSION_INCOME / OPERATING_REVENUE * (ROLLING_MEAN(MARKET_TURNOVER, 20) / ROLLING_MEAN(MARKET_TURNOVER, 252))",
+            "operators": {
+              "ROLLING_MEAN": "对MARKET_TURNOVER不分组计算观察日前N个A股交易日均值；分别取window=20和window=252，min_periods分别等于20和252，ddof不适用，不设滞后；任一窗口历史不足则对应均值缺失，进而因子缺失；市场成交额为全市场公共日频基准，个股计算时取同一市场序列。"
+            },
+            "inputs": {
+              "NET_FEE_COMMISSION_INCOME": "每只股票最新已公告报告期的累计净手续费及佣金收入，单位与营业收入一致（元），低频，按公告日可得版本对齐；同一报告期营业收入需同步可得；未披露或报告期不一致则缺失。",
+              "OPERATING_REVENUE": "每只股票与净手续费及佣金收入同一报告期的累计营业收入，单位元，低频，按公告日可得版本对齐；为零、负值或缺失时该股当日因子缺失。",
+              "MARKET_TURNOVER": "A股全市场日成交额，单位元，日频，观察日收盘后可得；由A股日行情成交额按交易日汇总，作为资本市场活跃度的公共基准；缺失交易日不插补，窗口内缺失导致滚动均值缺失。"
+            },
+            "daily_update_variables": [
+              "MARKET_TURNOVER"
+            ],
+            "daily_change_mechanism": "每个交易日新增的市场成交额进入20日和252日滚动均值，改变近期市场活跃度相对乘数；净手续费及佣金收入与营业收入占比仅在公告日按最新可得报告期更新，低频占比固定时日频市场成交额仍会逐日改变因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场成交额使用20个和252个A股交易日滚动均值；净手续费及佣金收入与营业收入取观察日已公告的最新同报告期累计值；2020-01-01之前不读取，窗口或报告期不足时保留缺失。",
+            "comparison": "观察日横截面比较各股票的费用型业务强度乘以市场成交活跃度：费用型业务强度为净手续费及佣金收入/营业收入，市场活跃度为20日市场成交额均值/252日市场成交额均值；基准为自身252日市场成交额均值，20日窗口衡量近期活跃度。",
+            "expected_direction": 1,
+            "assumptions": [
+              "代理业务收入子项在可用Wind字段中不可得，故以净手续费及佣金收入占营业收入比重作为费用型业务敞口代理；该代理无法区分代理、理财、托管、银行卡等手续费构成，若代理业务占比与净手续费占比背离，则敞口度量存在误差。",
+              "净手续费及佣金收入与营业收入必须取同一报告期、同一公告可得版本，避免累计口径错配；若上游只能提供不同报告期数据，则该股当日缺失。",
+              "市场成交额为A股全市场日成交额，由日行情成交额按交易日汇总；不设固定股票池，所有具备所需数据的股票按同一规则计算。",
+              "20日和252日滚动均值要求完整窗口历史，任一窗口不足则因子缺失，不做插值或回填。",
+              "该因子衡量手续费型业务对资本市场活跃度的敏感度，不等同于纯代理业务收入弹性；原文中的代理业务增长是机制证据，不是公司专属参数。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "Plan 1 used AGENCY_FEE_SHARE (agency business revenue / net fee income), but the available Wind fields do not provide an agency fee sub-line. Plan 2 keeps the same capital-market-activity-to-fee-income mechanism and replaces only the unavailable exposure with NET_FEE_COMMISSION_INCOME / OPERATING_REVENUE, a broad fee-business intensity observable from AShareIncome. The daily market turnover multiplier is retained. This is an explicit proxy: it cannot isolate agency business from other fee income, so the factor should be interpreted as fee-income sensitivity to capital-market activity, with agency business as one component. No company-specific values or fixed bank list are used.",
+            "definition_sha256": "29d3915b4b4835028f3ac5f5a3048cb1e4273d66e9a754352507db86b7c56a4f"
+          },
+          "adjustment": "Plan 1 used AGENCY_FEE_SHARE (agency business revenue / net fee income), but the available Wind fields do not provide an agency fee sub-line. Plan 2 keeps the same capital-market-activity-to-fee-income mechanism and replaces only the unavailable exposure with NET_FEE_COMMISSION_INCOME / OPERATING_REVENUE, a broad fee-business intensity observable from AShareIncome. The daily market turnover multiplier is retained. This is an explicit proxy: it cannot isolate agency business from other fee income, so the factor should be interpreted as fee-income sensitivity to capital-market activity, with agency business as one component. No company-specific values or fixed bank list are used.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "net_handling_chrg_comm_inc",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_CapitalMarketAgencyFeeExposure(df):\n    \"\"\"\n    计算 CapitalMarketAgencyFeeExposure 因子。\n\n    因子公式：\n        NET_FEE_COMMISSION_INCOME / OPERATING_REVENUE\n        * (ROLLING_MEAN(MARKET_TURNOVER, 20) / ROLLING_MEAN(MARKET_TURNOVER, 252))\n\n    口径说明：\n    - MARKET_TURNOVER 为 A 股全市场日成交额，由 AShareEODPrices.s_dq_amount 按交易日汇总。\n    - 市场成交额 20 日与 252 日滚动均值均要求完整窗口，窗口内缺失不插补。\n    - 财务数据使用 Wind 利润表合并报表累计口径（statement_type=408001000）。\n    - 财务数据按 ann_dt 作为公告可得日对齐，不使用 actual_ann_dt 回退，避免未来信息。\n    - 每个观察日取已公告的最新报告期，并在该报告期内取截至观察日的最新版本。\n    - 仅输出 2020-01-01 起的 A 股交易日；窗口或报告期不足时保留 NaN。\n    \"\"\"\n    required_columns = {\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"actual_ann_dt\",\n            \"statement_type\",\n            \"opdate\",\n            \"net_handling_chrg_comm_inc\",\n            \"oper_rev\",\n        ],\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_amount\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    # 检查输入表与字段是否齐备\n    for table_name, columns in required_columns.items():\n        if table_name not in df:\n            raise KeyError(f\"缺少输入表: {table_name}\")\n        missing_cols = [col for col in columns if col not in df[table_name].columns]\n        if missing_cols:\n            raise KeyError(f\"表 {table_name} 缺少字段: {missing_cols}\")\n\n    def _to_datetime_safe(series):\n        \"\"\"将 YYYYMMDD、日期字符串或数值日期安全转换为 datetime。\"\"\"\n        s = series.astype(\"string\").str.strip()\n        s = s.str.replace(r\"\\.0$\", \"\", regex=True)\n\n        # 先按常见的 YYYYMMDD 格式解析\n        dt = pd.to_datetime(s, format=\"%Y%m%d\", errors=\"coerce\")\n\n        # 对非 YYYYMMDD 格式再尝试通用解析\n        mask = dt.isna() & s.notna() & (s != \"\")\n        if mask.any():\n            dt2 = pd.to_datetime(s.where(mask), errors=\"coerce\")\n            dt = dt.mask(mask, dt2)\n        return dt\n\n    def _to_code_safe(series):\n        \"\"\"将枚举代码列统一为去空格、去浮点尾缀的字符串。\"\"\"\n        s = series.astype(\"string\").str.strip()\n        s = s.str.replace(r\"\\.0$\", \"\", regex=True)\n        return s\n\n    def _finite_to_nan(series):\n        \"\"\"将正负无穷转为 NaN，保留原有 NaN。\"\"\"\n        s = pd.to_numeric(series, errors=\"coerce\").astype(\"float64\")\n        s = s.where(s != float(\"inf\"), float(\"nan\"))\n        s = s.where(s != float(\"-inf\"), float(\"nan\"))\n        return s\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 交易日历：仅保留 2020-01-01 起的 A 股交易日\n    calendar = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    calendar[\"date\"] = _to_datetime_safe(calendar[\"trade_days\"])\n    calendar = (\n        calendar.dropna(subset=[\"date\"])\n        .drop_duplicates(subset=[\"date\"])\n        .sort_values(\"date\")\n        .reset_index(drop=True)\n    )\n    obs_days = (\n        calendar.loc[calendar[\"date\"] >= pd.Timestamp(\"2020-01-01\"), [\"date\"]]\n        .drop_duplicates()\n        .sort_values(\"date\")\n        .reset_index(drop=True)\n    )\n    if obs_days.empty:\n        return empty_result\n\n    max_obs_date = obs_days[\"date\"].max()\n\n    # A 股日行情：确定证券范围并汇总全市场日成交额\n    eod = df[\"AShareEODPrices\"].copy()\n    eod[\"instrument\"] = eod[\"s_info_windcode\"].astype(\"string\").str.strip()\n    eod[\"date\"] = _to_datetime_safe(eod[\"trade_dt\"])\n    eod[\"amount\"] = pd.to_numeric(eod[\"s_dq_amount\"], errors=\"coerce\")\n    eod = eod.dropna(subset=[\"instrument\", \"date\"])\n    eod = eod.loc[eod[\"date\"].isin(obs_days[\"date\"])].copy()\n    if eod.empty:\n        return empty_result\n\n    # 同一证券同一交易日只保留一条日行情记录，避免重复汇总\n    eod = (\n        eod.groupby([\"instrument\", \"date\"], as_index=False)[\"amount\"]\n        .sum(min_count=1)\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    # 全市场日成交额：按交易日汇总，缺失交易日不插补\n    market = (\n        eod.groupby(\"date\", as_index=False)[\"amount\"]\n        .sum(min_count=1)\n        .rename(columns={\"amount\": \"MARKET_TURNOVER\"})\n    )\n    market = obs_days.merge(market, on=\"date\", how=\"left\")\n    market = market.sort_values(\"date\").reset_index(drop=True)\n\n    # 20 日与 252 日滚动均值，要求完整窗口\n    market[\"m20\"] = market[\"MARKET_TURNOVER\"].rolling(window=20, min_periods=20).mean()\n    market[\"m252\"] = market[\"MARKET_TURNOVER\"].rolling(window=252, min_periods=252).mean()\n    market[\"market_active\"] = market[\"m20\"] / market[\"m252\"]\n    market.loc[market[\"m252\"] == 0, \"market_active\"] = float(\"nan\")\n    market[\"market_active\"] = _finite_to_nan(market[\"market_active\"])\n\n    # 证券范围：以 2020 年后实际有 A 股日行情的证券为准，并在其首末出现日之间补齐交易日\n    inst_span = eod.groupby(\"instrument\", as_index=False)[\"date\"].agg(\n        first_date=\"min\", last_date=\"max\"\n    )\n    panel = inst_span.merge(obs_days, how=\"cross\")\n    panel = panel.loc[\n        (panel[\"date\"] >= panel[\"first_date\"]) & (panel[\"date\"] <= panel[\"last_date\"]),\n        [\"date\", \"instrument\"],\n    ]\n    panel = (\n        panel.drop_duplicates(subset=[\"date\", \"instrument\"])\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    if panel.empty:\n        return empty_result\n\n    # 财务数据：只保留合并报表累计口径（Wind 利润表 statement_type=408001000）\n    fin = df[\"AShareIncome\"].copy()\n    fin[\"instrument\"] = fin[\"s_info_windcode\"].astype(\"string\").str.strip()\n    fin[\"report_period\"] = _to_datetime_safe(fin[\"report_period\"])\n    fin[\"ann_dt\"] = _to_datetime_safe(fin[\"ann_dt\"])\n    fin[\"avail_date\"] = fin[\"ann_dt\"]\n    fin[\"_statement_type\"] = _to_code_safe(fin[\"statement_type\"])\n    fin[\"net_fee\"] = pd.to_numeric(fin[\"net_handling_chrg_comm_inc\"], errors=\"coerce\")\n    fin[\"oper_rev\"] = pd.to_numeric(fin[\"oper_rev\"], errors=\"coerce\")\n    fin[\"opdate_dt\"] = _to_datetime_safe(fin[\"opdate\"])\n\n    fin = fin.loc[fin[\"_statement_type\"] == \"408001000\"].copy()\n    fin = fin.dropna(subset=[\"instrument\", \"report_period\", \"avail_date\"])\n    fin = fin.loc[fin[\"avail_date\"] >= pd.Timestamp(\"2020-01-01\")].copy()\n    fin = fin.loc[fin[\"avail_date\"] <= max_obs_date].copy()\n\n    if fin.empty:\n        period_first = pd.DataFrame(\n            columns=[\"instrument\", \"avail_date\", \"latest_report_period\"]\n        )\n        fin_ver = pd.DataFrame(\n            columns=[\n                \"instrument\",\n                \"latest_report_period\",\n                \"avail_date\",\n                \"net_fee\",\n                \"oper_rev\",\n            ]\n        )\n    else:\n        # 同一证券、同一报告期、同一公告日若存在不同数值，版本无法唯一确定，按缺失处理\n        fin[\"_pair\"] = fin[\"net_fee\"].astype(str) + \"|\" + fin[\"oper_rev\"].astype(str)\n        pair_nunique = fin.groupby(\n            [\"instrument\", \"report_period\", \"avail_date\"], dropna=False\n        )[\"_pair\"].transform(\"nunique\")\n        ambiguous = pair_nunique > 1\n        fin.loc[ambiguous, [\"net_fee\", \"oper_rev\"]] = float(\"nan\")\n\n        # 同一证券、同一报告期、同一公告日保留一条记录；按确定性字段排序，避免依赖查询顺序\n        fin = fin.sort_values(\n            [\"instrument\", \"report_period\", \"avail_date\", \"opdate_dt\"],\n            kind=\"stable\",\n            na_position=\"first\",\n        )\n        fin = fin.drop_duplicates(\n            subset=[\"instrument\", \"report_period\", \"avail_date\"], keep=\"last\"\n        ).copy()\n\n        # 每个报告期首次可得日，并计算截至每个首次可得日已公告的最新报告期\n        period_first = fin.groupby(\n            [\"instrument\", \"report_period\"], as_index=False\n        )[\"avail_date\"].min()\n        period_first = period_first.sort_values(\n            [\"instrument\", \"avail_date\", \"report_period\"], kind=\"stable\"\n        )\n        period_first[\"latest_report_period\"] = period_first.groupby(\"instrument\")[\n            \"report_period\"\n        ].cummax()\n        period_first = period_first.groupby(\n            [\"instrument\", \"avail_date\"], as_index=False\n        )[\"latest_report_period\"].max()\n        period_first = period_first.sort_values(\n            [\"avail_date\", \"instrument\"], kind=\"stable\"\n        ).reset_index(drop=True)\n\n        # 财务版本表：用于按最新报告期和公告可得日取最新版本\n        fin_ver = fin[\n            [\"instrument\", \"report_period\", \"avail_date\", \"net_fee\", \"oper_rev\"]\n        ].rename(columns={\"report_period\": \"latest_report_period\"})\n        fin_ver = fin_ver.sort_values(\n            [\"avail_date\", \"instrument\", \"latest_report_period\"], kind=\"stable\"\n        ).reset_index(drop=True)\n\n    # 第一步：对每个证券-交易日，确定截至该日已公告的最新报告期\n    panel = panel.sort_values([\"date\", \"instrument\"], kind=\"stable\").reset_index(drop=True)\n    if period_first.empty:\n        panel[\"latest_report_period\"] = pd.NaT\n    else:\n        panel = pd.merge_asof(\n            panel.sort_values([\"date\", \"instrument\"], kind=\"stable\"),\n            period_first.sort_values(\"avail_date\", kind=\"stable\"),\n            left_on=\"date\",\n            right_on=\"avail_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n            allow_exact_matches=True,\n        )\n        panel = panel.drop(columns=[\"avail_date\"], errors=\"ignore\")\n\n    # 第二步：在最新报告期内，取截至观察日已公告的最新财务版本\n    panel_with = panel.loc[panel[\"latest_report_period\"].notna()].copy()\n    panel_without = panel.loc[panel[\"latest_report_period\"].isna()].copy()\n\n    if panel_with.empty or fin_ver.empty:\n        panel_with[\"net_fee\"] = float(\"nan\")\n        panel_with[\"oper_rev\"] = float(\"nan\")\n        merged_with = panel_with\n    else:\n        merged_with = pd.merge_asof(\n            panel_with.sort_values(\n                [\"date\", \"instrument\", \"latest_report_period\"], kind=\"stable\"\n            ),\n            fin_ver.sort_values(\"avail_date\", kind=\"stable\"),\n            left_on=\"date\",\n            right_on=\"avail_date\",\n            by=[\"instrument\", \"latest_report_period\"],\n            direction=\"backward\",\n            allow_exact_matches=True,\n        )\n        merged_with = merged_with.drop(columns=[\"avail_date\"], errors=\"ignore\")\n\n    panel_without[\"net_fee\"] = float(\"nan\")\n    panel_without[\"oper_rev\"] = float(\"nan\")\n\n    all_panel = pd.concat(\n        [merged_with, panel_without], ignore_index=True, sort=False\n    )\n\n    # 财务比率：营业收入缺失、为零或负值时因子缺失\n    all_panel[\"net_fee\"] = pd.to_numeric(all_panel[\"net_fee\"], errors=\"coerce\")\n    all_panel[\"oper_rev\"] = pd.to_numeric(all_panel[\"oper_rev\"], errors=\"coerce\")\n    all_panel[\"factor_ratio\"] = all_panel[\"net_fee\"] / all_panel[\"oper_rev\"]\n    all_panel.loc[\n        all_panel[\"oper_rev\"].isna() | (all_panel[\"oper_rev\"] <= 0), \"factor_ratio\"\n    ] = float(\"nan\")\n    all_panel[\"factor_ratio\"] = _finite_to_nan(all_panel[\"factor_ratio\"])\n\n    # 乘以市场活跃度公共基准\n    all_panel = all_panel.merge(\n        market[[\"date\", \"market_active\"]], on=\"date\", how=\"left\"\n    )\n    all_panel[\"factor\"] = all_panel[\"factor_ratio\"] * all_panel[\"market_active\"]\n    all_panel[\"factor\"] = _finite_to_nan(all_panel[\"factor\"])\n\n    result = (\n        all_panel[[\"date\", \"instrument\", \"factor\"]]\n        .drop_duplicates(subset=[\"date\", \"instrument\"])\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "actual_ann_dt",
+              "statement_type",
+              "opdate",
+              "net_handling_chrg_comm_inc",
+              "oper_rev"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.opdate AS \"opdate\",\n    w.net_handling_chrg_comm_inc AS \"net_handling_chrg_comm_inc\",\n    w.oper_rev AS \"oper_rev\"\nFROM AShareIncome w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "财务版本处理中“同一股票同一报告期出现多个 statement_type 即把净手续费与营业收入整体置为缺失”的条件会误删有效记录：Wind 利润表每个报告期通常同时存在合并/母公司/单季等多条报表类型，该条件会把几乎所有财务数据置空导致因子全缺失；应按公式要求的“累计”报表口径确定唯一同报告期记录后再计算，而不是整体置缺失。；公告可得日优先取 actual_ann_dt、缺失再回退 ann_dt，混用两个日期且回退到 ann_dt 可能早于实际披露日，存在未来数据风险，也会使低频占比在错误日期提前切换；应统一按约定公告日（date_filter_column 指定的 ann_dt）对齐，并确保可得日不晚于真实披露、不引入未来信息。"
+          },
+          {
+            "attempt": 2,
+            "stage": "static",
+            "step": "静态校验",
+            "error": "第 228 行 merge_asof 右表需要按 'avail_date' 全局升序。请在参数中显式使用 .sort_values('avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+          }
+        ]
+      },
+      "source_report": "14_500056202_20260829_3428292301256090609.md",
+      "code_file": "CapitalMarketAgencyFeeExposure.py",
+      "sql_file": "CapitalMarketAgencyFeeExposure.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "95ee0924aae8a6a22d316d31a69ce26406787dda3d15a71ba8698cc555f8c154",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T095957_521033Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "95ee0924aae8a6a22d316d31a69ce26406787dda3d15a71ba8698cc555f8c154",
+    "source_line_count": 1523,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 11,
+    "Semantic_Review": 10
+  },
+  "generation_completed": true,
+  "source_report": "14_500056202_20260829_3428292301256090609.md",
+  "source_index": 74
+}

@@ -1,0 +1,720 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 6,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 10,
+    "started": 1797568771.7754116,
+    "tokens": "输入 88,508  输出 199,436  合计 287,944"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "华东医药创新药研发管线",
+      "mechanism": "研发管线梯次推进与注册审批落地形成持续增长储备：推进96项创新药管线项目，创新药研发中心成立6年累计12款创新产品获批上市，另有10余款处于注册审评阶段。",
+      "causal_chain": "临床前/临床/注册审评推进→产品获批上市→新增商业化品种→未来收入与利润增长→支撑长期发展预期。",
+      "observable_variables": [
+        "创新药管线项目数量",
+        "累计获批创新产品数量",
+        "处于注册审评阶段产品数量",
+        "III期临床项目数量",
+        "上市申请/IND申报进展",
+        "创新药研发中心成立年限"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s17"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确管线推进→获批上市→未来收入与利润增长，属于投资逻辑；日频可用CDE/NMPA/公司公告的临床登记、审评、申报和获批事件更新；截面可按各公司管线阶段、事件强度和获批概率形成同日差异。",
+      "generalization": {
+        "core_mechanism": "研发管线按临床和注册阶段推进并最终获批上市，形成未来商业化收入储备，提升长期增长预期。",
+        "generalized_logic": "适用于具备可追踪研发管线的医药企业；将案例公司的管线数量和具体品种替换为各公司按同一口径统计的管线阶段、注册审评和获批事件。",
+        "removed_constraints": [
+          "华东医药单一公司限制",
+          "96项管线、12款获批等案例常数",
+          "具体内分泌、肿瘤、自免品种限制",
+          "6年研发中心历史限制"
+        ],
+        "retained_constraints": [
+          "必须有可验证的临床、注册或获批事件",
+          "事件需处于可比监管口径",
+          "管线阶段与商业化路径需可映射"
+        ],
+        "proxies": [
+          "按临床前/I/II/III/注册/获批阶段加权的管线事件评分；捕捉未来获批概率，局限是阶段权重主观且不保证成功",
+          "每日新增临床登记、IND/NDA/BLA、获批公告事件计数；捕捉催化剂，局限是事件稀疏且可能被提前预期"
+        ],
+        "daily_driver": "每日新增的临床登记、试验进展、注册受理/审评、获批等公告事件。",
+        "cross_section": "各公司管线阶段分布、当期新增事件数量和获批概率不同。"
+      }
+    },
+    {
+      "entity": "乌司奴单抗（自免领域）",
+      "mechanism": "新适应症获批叠加医院覆盖扩大驱动单品快速放量：乌司奴单抗克罗恩病适应症于2026年5月获批，上半年销售额超3亿元、同比翻倍，覆盖超2000家处方医院。",
+      "causal_chain": "克罗恩病新适应症获批→处方医院覆盖扩大→患者可及性提升→乌司奴单抗销售额翻倍→自免板块收入增长→公司业绩增量。",
+      "observable_variables": [
+        "乌司奴单抗销售额",
+        "乌司奴单抗销售额同比增速",
+        "覆盖处方医院数量",
+        "获批适应症数量",
+        "适应症获批时间"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确新适应症获批→医院覆盖扩大→患者可及性提升→单品销售翻倍，属于可检验的投资链条；日频可用适应症获批、医院准入/挂网和覆盖更新事件刻画；截面可比较不同药品或公司的适应症获批时点、覆盖扩张速度和销售增速。",
+      "generalization": {
+        "core_mechanism": "新适应症获批扩大可治疗人群，医院覆盖提升可及性，驱动单品销售放量。",
+        "generalized_logic": "适用于任何有明确新适应症获批和处方/医院覆盖数据的药品；将乌司奴单抗替换为其他药品或公司同口径的适应症、覆盖和销售事件。",
+        "removed_constraints": [
+          "乌司奴单抗及克罗恩病具体品种限制",
+          "华东医药公司限制",
+          "2000家处方医院案例数限制",
+          "2026年5月案例时点限制"
+        ],
+        "retained_constraints": [
+          "必须有新适应症获批或标签扩展事件",
+          "必须存在医院或处方覆盖扩张作为销售转化条件",
+          "销售放量需可观测或可代理"
+        ],
+        "proxies": [
+          "NMPA适应症批准或标签扩展公告日；捕捉可治疗人群扩大，局限是获批不等于放量",
+          "医院准入、挂网、处方覆盖更新；捕捉可及性，局限是数据可能低频",
+          "月度或季度样本医院销售、药店销售；辅助验证放量，非日频"
+        ],
+        "daily_driver": "每日新增的适应症获批、医院准入/挂网、处方覆盖和销售公告事件。",
+        "cross_section": "不同药品或公司的适应症获批时点、医院覆盖扩张速度和销售增速不同。"
+      }
+    },
+    {
+      "entity": "华东医药内分泌/GLP-1减重管线",
+      "mechanism": "GLP-1及减重领域多品种处于审评/临床关键阶段，形成未来放量储备：司美格鲁肽注射液糖尿病、体重管理适应症均在审评中；三靶点激动剂DR10624获突破性疗法认定并启动III期临床；德谷门冬双胰岛素已递交上市申请；siRNA减重药物HDM1014预计2026年Q4申报临床。",
+      "causal_chain": "临床推进/注册审评→产品获批上市→GLP-1及减重市场销售放量→内分泌板块收入增长→公司长期增长空间打开。",
+      "observable_variables": [
+        "司美格鲁肽注射液审评状态",
+        "DR10624临床阶段",
+        "DR10624突破性疗法认定",
+        "德谷门冬双胰岛素上市申请状态",
+        "HDM1014 IND申报时间",
+        "GLP-1/减重管线项目数量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文列出GLP-1及减重管线多个审评、临床和申报节点，并指向未来获批放量，属于长期增长逻辑；日频可用审评状态变化、突破性认定、IND/NDA递交和临床进展事件；截面可比较各公司GLP-1/减重管线阶段和事件强度。",
+      "generalization": {
+        "core_mechanism": "GLP-1/减重管线在审评和临床关键节点推进，未来获批后进入放量市场，形成内分泌板块增长储备。",
+        "generalized_logic": "适用于拥有GLP-1、减重及代谢管线且临床/注册事件可追踪的医药公司；不限定华东医药和具体品种。",
+        "removed_constraints": [
+          "华东医药公司限制",
+          "司美格鲁肽、DR10624、德谷门冬双胰岛素、HDM1014具体名称限制",
+          "2026Q4等案例时间限制"
+        ],
+        "retained_constraints": [
+          "管线需属于GLP-1、减重或代谢治疗领域",
+          "必须有审评、临床或申报事件",
+          "获批后需有商业化路径"
+        ],
+        "proxies": [
+          "CDE/NMPA审评状态、突破性疗法、IND/NDA事件；捕捉获批概率，局限是早期阶段失败率高",
+          "按阶段加权管线评分；捕捉未来放量储备，局限是权重主观"
+        ],
+        "daily_driver": "每日新增的审评状态变化、突破性认定、IND/NDA递交和临床进展公告。",
+        "cross_section": "各公司GLP-1/减重管线阶段、品种数量和事件时点不同。"
+      }
+    },
+    {
+      "entity": "华东医药肿瘤ADC管线",
+      "mechanism": "肿瘤ADC及抗体融合蛋白临床推进形成远期增长期权：EGFR/HER3双抗ADC、BCMA鹅膏蕈碱ADC均完成中国I期首例入组，多款靶向ADC药物及三靶点抗体融合蛋白持续推进临床。",
+      "causal_chain": "I期临床入组完成→临床数据读出/后续注册→肿瘤产品获批商业化→新增收入来源→提升长期成长预期。",
+      "observable_variables": [
+        "EGFR/HER3双抗ADC临床阶段",
+        "BCMA鹅膏蕈碱ADC临床阶段",
+        "中国I期首例入组完成情况",
+        "靶向ADC管线数量",
+        "三靶点抗体融合蛋白临床进展"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将肿瘤ADC及抗体融合蛋白临床推进列为管线进展，传导到未来注册、获批和收入期权，属于长期成长逻辑；日频可用临床试验登记、首例入组、数据读出和IND/NDA事件；截面可按肿瘤管线阶段和事件强度比较。",
+      "generalization": {
+        "core_mechanism": "肿瘤ADC/抗体融合蛋白临床推进，增加未来获批和商业化期权，提升长期成长预期。",
+        "generalized_logic": "适用于拥有肿瘤ADC/抗体管线且临床事件可追踪的医药公司；将具体靶点和I期入组替换为同口径临床阶段事件。",
+        "removed_constraints": [
+          "华东医药公司限制",
+          "EGFR/HER3、BCMA等具体靶点限制",
+          "中国I期首例入组案例限制"
+        ],
+        "retained_constraints": [
+          "管线属于肿瘤ADC/抗体等创新药",
+          "必须有临床阶段推进事件",
+          "需保留从临床到注册再到商业化的路径"
+        ],
+        "proxies": [
+          "临床试验登记、首例入组、数据读出、IND/NDA事件；捕捉管线催化，局限是早期成功概率低",
+          "按临床阶段加权的肿瘤管线评分；捕捉期权价值，局限是未反映疗效数据"
+        ],
+        "daily_driver": "每日新增的临床试验登记、入组完成、数据读出和注册申报事件。",
+        "cross_section": "各公司肿瘤管线阶段、靶点数量和临床事件强度不同。"
+      }
+    },
+    {
+      "entity": "华东医药医美板块",
+      "mechanism": "医美板块短期承压但新品、认证与海外拓展积蓄复苏动能：2026H1医美板块收入6.51亿元（-41.43%），主因国内终端消费复苏偏缓、监管收紧及海外地缘/汇率扰动；后续国内Glacial®spa酷雪超额完成半年度目标、再生填充竞争格局良好，海外Sinclair拓展东南亚/中东，Kytogen® Defend于2026年8月取得欧盟MDR CE认证，预计2026-2028年收入增速分别为-30.0%、5.0%、10.0%，毛利率70%。",
+      "causal_chain": "国内新品销售目标达成/再生填充放量+海外区域拓展+CE认证丰富产品矩阵→医美板块收入增速由负转正→板块盈利改善→整体业绩拖累减弱。",
+      "observable_variables": [
+        "医美板块营业收入",
+        "医美板块收入同比增速",
+        "医美板块毛利率",
+        "Glacial®spa半年度目标完成率",
+        "Kytogen® Defend欧盟MDR CE认证状态",
+        "Sinclair海外区域收入/拓展进度",
+        "再生填充产品竞争格局"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s41"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文逻辑为医美新品获批/认证、海外区域拓展和终端销售目标达成→板块收入由承压转向复苏；日频可用产品注册认证、上市和海外渠道拓展事件刻画新品管线催化；截面可比较各医美公司新品认证数量、海外注册进度和收入复苏节奏。",
+      "generalization": {
+        "core_mechanism": "医美新品获批/认证、海外区域拓展和终端销售目标达成，推动板块收入从承压转向复苏。",
+        "generalized_logic": "适用于医美产品公司；将具体产品Glacial、Kytogen、Sinclair替换为各公司同口径的新品注册认证、海外注册和终端销售事件。",
+        "removed_constraints": [
+          "华东医药公司限制",
+          "Glacial®spa、Kytogen® Defend、Sinclair具体品牌限制",
+          "2026H1收入6.51亿元和-41.43%案例数限制",
+          "2026-2028预测增速限制"
+        ],
+        "retained_constraints": [
+          "必须属于医美、再生填充或注射产品业务",
+          "必须有新品注册、认证或上市事件",
+          "需保留终端消费和海外拓展对销售转化的条件"
+        ],
+        "proxies": [
+          "NMPA/CE/FDA注册认证和产品上市公告；捕捉新品管线，局限是认证不等于销售",
+          "终端销售目标完成率、医院/诊所覆盖、线上销售数据；捕捉动销，局限是多为低频或非公开",
+          "海外区域注册和渠道拓展公告；捕捉海外增量，局限是地缘和汇率扰动"
+        ],
+        "daily_driver": "每日新增的产品注册/认证、上市、海外渠道拓展和终端动销公告。",
+        "cross_section": "各医美公司新品认证数量、海外注册进度、终端覆盖和收入复苏节奏不同。"
+      }
+    },
+    {
+      "entity": "华东医药分红与股东回报",
+      "mechanism": "连续中期分红与较高股息率/支付率彰显股东回报能力：公司连续实施中期分红，2025A-2028E股息率分别为3.36%、3.27%、3.45%、3.86%，股利支付率分别为47.77%、44.02%、41.55%、42.19%。",
+      "causal_chain": "盈利稳定→持续中期分红→股息率与股利支付率维持较高水平→股东现金回报提升→支撑估值与总回报。",
+      "observable_variables": [
+        "每股股利",
+        "股息率",
+        "股利支付率",
+        "中期分红实施情况",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s43"
+        },
+        {
+          "source_id": "report_s45"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文逻辑为稳定盈利→持续中期分红→较高股息率和股利支付率→股东现金回报并支撑估值/总回报；日频可用每日股价与最新公告分红计算股息率，分红公告和财报更新分红与支付率；截面可比较各公司股息率、支付率和分红连续性。",
+      "generalization": {
+        "core_mechanism": "稳定盈利支撑持续分红，较高股息率和股利支付率提升股东现金回报并支撑估值或总回报。",
+        "generalized_logic": "适用于有稳定盈利和现金分红政策的上市公司；将华东医药的预测股息率替换为各公司最新公告分红与每日价格计算的股息率、支付率和分红连续性。",
+        "removed_constraints": [
+          "华东医药公司限制",
+          "2025A-2028E预测股息率和支付率限制",
+          "中期分红案例限制",
+          "具体3.36%等数值限制"
+        ],
+        "retained_constraints": [
+          "必须有已公告或可验证的现金分红",
+          "需有盈利和自由现金流支撑",
+          "股息率需用当日价格与最新分红计算"
+        ],
+        "proxies": [
+          "滚动12个月股息率=最新12个月每股现金分红/当日股价；捕捉股东回报，局限是高股息可能来自股价下跌或不可持续",
+          "股利支付率=现金分红/归母净利润；捕捉分红意愿，局限是受一次性利润影响",
+          "连续分红年数或中期分红实施；捕捉分红稳定性，局限是历史不保证未来"
+        ],
+        "daily_driver": "每日股价变化更新股息率；分红公告、除权除息和财报更新分红与支付率。",
+        "cross_section": "各公司股息率、支付率、分红连续性和盈利稳定性不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "创新药持续放量并成为医药工业核心增长动力：报告期内创新药收入16.84亿元，同比增长52%，占医药工业营收21.14%；多款前期获批创新产品进入规模化放量阶段，新增商业化产品贡献增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持创新药放量→医药工业板块增长→公司业绩增长的投资逻辑，且可按各公司创新药收入占比、增速和板块营收进行截面比较；但创新药销售收入、占比和板块营收均为半年/季度披露，持续放量没有真实日频来源。新药获批或准入事件只能部分代理新增品种，无法刻画已上市产品的持续放量；若沿用最近报告期增速则属于旧值，故日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "医药商业板块在行业承压下保持稳健增长，提供业绩底盘：2026H1医药商业收入141.82亿元（+1.68%），净利润2.33亿元（+3.02%）；预计2026-2028年收入增速5.0%、4.0%、3.0%，毛利率7.0%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "医药商业稳健增长→现金流和利润贡献→支撑整体业绩与估值的逻辑成立，且可复用于其他医药流通公司；但板块收入、净利润、毛利率均为定期披露，原文未给出可日频更新的直接观测，日度药品流通量或终端数据不在原文且非公开，故日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "工业微生物业务高增长并实现四大业务单元全面逆势扩张：2026H1板块合计销售收入4.37亿元（+18.64%），各业务单元均实现逆势增长，成为增量突围方向。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "工业微生物四大业务扩张→板块销售收入高增长→多元化增量的逻辑成立，截面可比较各公司微生物业务增速；但板块销售收入和业务单元增速仅为定期披露，原文未给出可日频跟踪的产品价格或订单来源，不能用旧增速或无关商品行情代替，故日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "近20款创新产品上市、10余款处于注册审评阶段，形成ADC、GLP-1、自免等多元化产品矩阵，高效商业转化能力与丰富在研管线共同支撑创新发展新格局。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "多元化产品矩阵降低单一产品依赖→持续收入增量的逻辑成立，截面可按已上市/在审产品数和治疗领域比较；但矩阵多样性是缓慢变化的存量特征，产品数和审评阶段更新不构成每日新增观测，单次获批事件也不能直接度量多元化，故日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "已上市创新产品市场拓展与独家/先发优势贡献增量：CAR-T疗法泽沃基奥仑赛注射液（赛恺泽®）自上市以来市场拓展态势强劲；索米妥昔单抗注射液（爱拉赫®，ELAHERE®）为全球首个且目前唯一获批用于铂耐药卵巢癌治疗的FRα靶向ADC药物，于2025年11月正式商业化销售。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "已上市产品市场拓展和独家/先发优势→销售增量的逻辑成立，截面可比较同类独家或首仿产品；但上市时间和独家地位是静态或一次性事件，上市后市场拓展依赖销售和医院覆盖等低频数据，原文未给出真实日频来源，故日频信号不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "研发管线梯次推进与注册审批落地形成持续增长储备：推进96项创新药管线项目，创新药研发中心成立6年累计12款创新产品获批上市，另有10余款处于注册审评阶段。",
+      "reason": "研发管线阶段、累计获批数量和注册审评数量不是Wind统一结构化日频字段；公告或重大事件表只能提供稀疏事件文本，需依赖NLP和主观阶段权重才能构造管线评分。若改用事件计数，日变化主要来自事件进入或滚出窗口，缺乏与管线推进机制直接相关的真实日频观测，无法满足日频和截面可比较要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确管线推进→获批上市→未来收入与利润增长，属于投资逻辑；日频可用CDE/NMPA/公司公告的临床登记、审评、申报和获批事件更新；截面可按各公司管线阶段、事件强度和获批概率形成同日差异。",
+          "generalization": {
+            "core_mechanism": "研发管线按临床和注册阶段推进并最终获批上市，形成未来商业化收入储备，提升长期增长预期。",
+            "generalized_logic": "适用于具备可追踪研发管线的医药企业；将案例公司的管线数量和具体品种替换为各公司按同一口径统计的管线阶段、注册审评和获批事件。",
+            "removed_constraints": [
+              "华东医药单一公司限制",
+              "96项管线、12款获批等案例常数",
+              "具体内分泌、肿瘤、自免品种限制",
+              "6年研发中心历史限制"
+            ],
+            "retained_constraints": [
+              "必须有可验证的临床、注册或获批事件",
+              "事件需处于可比监管口径",
+              "管线阶段与商业化路径需可映射"
+            ],
+            "proxies": [
+              "按临床前/I/II/III/注册/获批阶段加权的管线事件评分；捕捉未来获批概率，局限是阶段权重主观且不保证成功",
+              "每日新增临床登记、IND/NDA/BLA、获批公告事件计数；捕捉催化剂，局限是事件稀疏且可能被提前预期"
+            ],
+            "daily_driver": "每日新增的临床登记、试验进展、注册受理/审评、获批等公告事件。",
+            "cross_section": "各公司管线阶段分布、当期新增事件数量和获批概率不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "新适应症获批叠加医院覆盖扩大驱动单品快速放量：乌司奴单抗克罗恩病适应症于2026年5月获批，上半年销售额超3亿元、同比翻倍，覆盖超2000家处方医院。",
+      "reason": "新适应症获批、医院准入覆盖和单品销售额均为低频或非结构化数据；销售收入不是日频字段，医院覆盖数据不在给定表索引中可靠可得。仅用获批公告事件无法形成每日更新的可比较信号，且获批不等于放量，无法在不虚构数据的情况下量化销售转化链条。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确新适应症获批→医院覆盖扩大→患者可及性提升→单品销售翻倍，属于可检验的投资链条；日频可用适应症获批、医院准入/挂网和覆盖更新事件刻画；截面可比较不同药品或公司的适应症获批时点、覆盖扩张速度和销售增速。",
+          "generalization": {
+            "core_mechanism": "新适应症获批扩大可治疗人群，医院覆盖提升可及性，驱动单品销售放量。",
+            "generalized_logic": "适用于任何有明确新适应症获批和处方/医院覆盖数据的药品；将乌司奴单抗替换为其他药品或公司同口径的适应症、覆盖和销售事件。",
+            "removed_constraints": [
+              "乌司奴单抗及克罗恩病具体品种限制",
+              "华东医药公司限制",
+              "2000家处方医院案例数限制",
+              "2026年5月案例时点限制"
+            ],
+            "retained_constraints": [
+              "必须有新适应症获批或标签扩展事件",
+              "必须存在医院或处方覆盖扩张作为销售转化条件",
+              "销售放量需可观测或可代理"
+            ],
+            "proxies": [
+              "NMPA适应症批准或标签扩展公告日；捕捉可治疗人群扩大，局限是获批不等于放量",
+              "医院准入、挂网、处方覆盖更新；捕捉可及性，局限是数据可能低频",
+              "月度或季度样本医院销售、药店销售；辅助验证放量，非日频"
+            ],
+            "daily_driver": "每日新增的适应症获批、医院准入/挂网、处方覆盖和销售公告事件。",
+            "cross_section": "不同药品或公司的适应症获批时点、医院覆盖扩张速度和销售增速不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "GLP-1及减重领域多品种处于审评/临床关键阶段，形成未来放量储备：司美格鲁肽注射液糖尿病、体重管理适应症均在审评中；三靶点激动剂DR10624获突破性疗法认定并启动III期临床；德谷门冬双胰岛素已递交上市申请；siRNA减重药物HDM1014预计2026年Q4申报临床。",
+      "reason": "GLP-1和减重管线的审评状态、突破性疗法认定、IND/NDA递交等均为稀疏事件，缺少统一日频管线阶段字段；按阶段加权需要主观权重和文本分类。事件计数无法提供与机制直接相关的日频观测，且早期临床失败概率不可观测，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文列出GLP-1及减重管线多个审评、临床和申报节点，并指向未来获批放量，属于长期增长逻辑；日频可用审评状态变化、突破性认定、IND/NDA递交和临床进展事件；截面可比较各公司GLP-1/减重管线阶段和事件强度。",
+          "generalization": {
+            "core_mechanism": "GLP-1/减重管线在审评和临床关键节点推进，未来获批后进入放量市场，形成内分泌板块增长储备。",
+            "generalized_logic": "适用于拥有GLP-1、减重及代谢管线且临床/注册事件可追踪的医药公司；不限定华东医药和具体品种。",
+            "removed_constraints": [
+              "华东医药公司限制",
+              "司美格鲁肽、DR10624、德谷门冬双胰岛素、HDM1014具体名称限制",
+              "2026Q4等案例时间限制"
+            ],
+            "retained_constraints": [
+              "管线需属于GLP-1、减重或代谢治疗领域",
+              "必须有审评、临床或申报事件",
+              "获批后需有商业化路径"
+            ],
+            "proxies": [
+              "CDE/NMPA审评状态、突破性疗法、IND/NDA事件；捕捉获批概率，局限是早期阶段失败率高",
+              "按阶段加权管线评分；捕捉未来放量储备，局限是权重主观"
+            ],
+            "daily_driver": "每日新增的审评状态变化、突破性认定、IND/NDA递交和临床进展公告。",
+            "cross_section": "各公司GLP-1/减重管线阶段、品种数量和事件时点不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "肿瘤ADC及抗体融合蛋白临床推进形成远期增长期权：EGFR/HER3双抗ADC、BCMA鹅膏蕈碱ADC均完成中国I期首例入组，多款靶向ADC药物及三靶点抗体融合蛋白持续推进临床。",
+      "reason": "肿瘤ADC管线临床登记、首例入组、数据读出和注册申报事件稀疏且多为公告文本；没有统一日频临床阶段字段，无法客观构造跨公司可比的日频信号。事件窗口计数会造成机械衰减和大量零值，不能真实反映每日新增机制观测。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将肿瘤ADC及抗体融合蛋白临床推进列为管线进展，传导到未来注册、获批和收入期权，属于长期成长逻辑；日频可用临床试验登记、首例入组、数据读出和IND/NDA事件；截面可按肿瘤管线阶段和事件强度比较。",
+          "generalization": {
+            "core_mechanism": "肿瘤ADC/抗体融合蛋白临床推进，增加未来获批和商业化期权，提升长期成长预期。",
+            "generalized_logic": "适用于拥有肿瘤ADC/抗体管线且临床事件可追踪的医药公司；将具体靶点和I期入组替换为同口径临床阶段事件。",
+            "removed_constraints": [
+              "华东医药公司限制",
+              "EGFR/HER3、BCMA等具体靶点限制",
+              "中国I期首例入组案例限制"
+            ],
+            "retained_constraints": [
+              "管线属于肿瘤ADC/抗体等创新药",
+              "必须有临床阶段推进事件",
+              "需保留从临床到注册再到商业化的路径"
+            ],
+            "proxies": [
+              "临床试验登记、首例入组、数据读出、IND/NDA事件；捕捉管线催化，局限是早期成功概率低",
+              "按临床阶段加权的肿瘤管线评分；捕捉期权价值，局限是未反映疗效数据"
+            ],
+            "daily_driver": "每日新增的临床试验登记、入组完成、数据读出和注册申报事件。",
+            "cross_section": "各公司肿瘤管线阶段、靶点数量和临床事件强度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "医美板块短期承压但新品、认证与海外拓展积蓄复苏动能：2026H1医美板块收入6.51亿元（-41.43%），主因国内终端消费复苏偏缓、监管收紧及海外地缘/汇率扰动；后续国内Glacial®spa酷雪超额完成半年度目标、再生填充竞争格局良好，海外Sinclair拓展东南亚/中东，Kytogen® Defend于2026年8月取得欧盟MDR CE认证，预计2026-2028年收入增速分别为-30.0%、5.0%、10.0%，毛利率70%。",
+      "reason": "医美新品注册认证、海外渠道拓展和终端销售目标完成率均为低频事件或非公开经营数据；Wind索引缺少统一的日频终端动销和医院/诊所覆盖字段。仅用认证公告事件无法形成每日更新且与销售复苏机制直接相关的截面信号，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文逻辑为医美新品获批/认证、海外区域拓展和终端销售目标达成→板块收入由承压转向复苏；日频可用产品注册认证、上市和海外渠道拓展事件刻画新品管线催化；截面可比较各医美公司新品认证数量、海外注册进度和收入复苏节奏。",
+          "generalization": {
+            "core_mechanism": "医美新品获批/认证、海外区域拓展和终端销售目标达成，推动板块收入从承压转向复苏。",
+            "generalized_logic": "适用于医美产品公司；将具体产品Glacial、Kytogen、Sinclair替换为各公司同口径的新品注册认证、海外注册和终端销售事件。",
+            "removed_constraints": [
+              "华东医药公司限制",
+              "Glacial®spa、Kytogen® Defend、Sinclair具体品牌限制",
+              "2026H1收入6.51亿元和-41.43%案例数限制",
+              "2026-2028预测增速限制"
+            ],
+            "retained_constraints": [
+              "必须属于医美、再生填充或注射产品业务",
+              "必须有新品注册、认证或上市事件",
+              "需保留终端消费和海外拓展对销售转化的条件"
+            ],
+            "proxies": [
+              "NMPA/CE/FDA注册认证和产品上市公告；捕捉新品管线，局限是认证不等于销售",
+              "终端销售目标完成率、医院/诊所覆盖、线上销售数据；捕捉动销，局限是多为低频或非公开",
+              "海外区域注册和渠道拓展公告；捕捉海外增量，局限是地缘和汇率扰动"
+            ],
+            "daily_driver": "每日新增的产品注册/认证、上市、海外渠道拓展和终端动销公告。",
+            "cross_section": "各医美公司新品认证数量、海外注册进度、终端覆盖和收入复苏节奏不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "TrailingCashDividendYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TrailingCashDividendYield",
+            "entity": "具备有效收盘价和现金分红记录的A股股票",
+            "family": "股东回报",
+            "logic": "原文判断稳定盈利和持续现金分红能够提高股东现金回报并支撑估值或总回报。传导机制是公司以现金方式将盈利返还股东，单位股价对应的现金分红越高，股东持有期现金回报越高。个股差异来自每只股票自身过去12个月已实施的每股现金分红和观察日收盘价：分红越高或股价越低，滚动股息率越高；全日市场共同价格水平不构成唯一信号。",
+            "formula": "rolling_sum(CASH_DIVIDEND_PER_SHARE, 252) / CLOSE_PRICE",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，窗口为观察日及之前252个交易日，min_periods=1；对每日对齐的现金分红每股派息求和，仅纳入观察日之前已实际公告或除权的现金分红；无分红事件日记0，不插值、不填充；同一股票同一天多个现金分红方案合并后计入。窗口不足时使用可得历史，不虚构缺失历史。"
+            },
+            "inputs": {
+              "CASH_DIVIDEND_PER_SHARE": "每只股票按观察日展开的日频现金分红事件值：当日有已公告或已实施的每股现金分红（税前）则填该金额，单位元/股；无事件日记0；来源为分红公告和除权除息记录，按信息可得时点对齐，避免使用未来公告。",
+              "CLOSE_PRICE": "每只股票观察日收盘价，单位元/股，日频；使用不复权当日收盘价；停牌或缺失时保留缺失，不用最近价格填充。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE",
+              "CASH_DIVIDEND_PER_SHARE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化直接改变股息率分母；新增已公告或已实施的现金分红进入252日窗口，旧分红滚出窗口时也会改变分子；每日仅使用当日及之前可得的现金分红信息。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；现金分红按观察日及之前252个交易日滚动求和，收盘价取同一观察日；2020-01-01之前原始记录不读取，窗口不足时保留可得部分。",
+            "comparison": "个股滚动12个月现金股息率，等于过去252个交易日已实施每股现金分红之和除以观察日收盘价；同一观察日对具备有效收盘价和分红记录的股票横向比较，值越高表示单位股价对应的历史现金回报越高，不设行业基准。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以252个交易日近似滚动12个月；窗口不足时用可得历史，min_periods=1，不补造历史分红。",
+              "仅使用已公告或已实施的现金分红，不使用盈利预测中的未来股息率或未来股利支付率。",
+              "无现金分红事件日记0，因此不支付现金分红的股票会得到低股息率而非缺失。",
+              "每股现金分红采用税前金额；若历史股本变化导致每股口径不可比，应由上游按当前股本口径调整或将该股标记缺失。",
+              "收盘价缺失或为零时因子缺失，不做填充；停牌日不借用最近收盘价。",
+              "原文的股利支付率和分红连续性作为分红可持续性的辅助证据，未进入主公式，以保持日频价格变化对信号的实际驱动。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每股现金分红（税前）、除权除息日、公告日期、方案进度；按观察日实际可得版本对齐，只使用已公告或已实施的现金分红，避免未来信息；同一股票同一除权除息日多次方案需合并现金分红金额。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股交易日收盘价，单位元/股；取观察日当日收盘价，不复权以匹配每股现金分红口径；停牌或缺失时不填充。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "0f7dd3ec5142f7f7d8b6f3926150b6cd30804337e8d7f206de18fed9b608a0bd"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "cash_dvd_per_sh_pre_tax",
+                  "ex_dt",
+                  "ann_dt",
+                  "s_div_prelandate",
+                  "s_div_progress",
+                  "report_period",
+                  "is_changed",
+                  "s_div_change"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断稳定盈利和持续现金分红能够提高股东现金回报并支撑估值或总回报。传导机制是公司以现金方式将盈利返还股东，单位股价对应的现金分红越高，股东持有期现金回报越高。个股差异来自每只股票自身过去12个月已实施的每股现金分红和观察日收盘价：分红越高或股价越低，滚动股息率越高；全日市场共同价格水平不构成唯一信号。",
+      "formula": "rolling_sum(CASH_DIVIDEND_PER_SHARE, 252) / CLOSE_PRICE",
+      "daily_update_variables": [
+        "CLOSE_PRICE",
+        "CASH_DIVIDEND_PER_SHARE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化直接改变股息率分母；新增已公告或已实施的现金分红进入252日窗口，旧分红滚出窗口时也会改变分子；每日仅使用当日及之前可得的现金分红信息。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文逻辑为稳定盈利→持续中期分红→较高股息率和股利支付率→股东现金回报并支撑估值/总回报；日频可用每日股价与最新公告分红计算股息率，分红公告和财报更新分红与支付率；截面可比较各公司股息率、支付率和分红连续性。",
+          "generalization": {
+            "core_mechanism": "稳定盈利支撑持续分红，较高股息率和股利支付率提升股东现金回报并支撑估值或总回报。",
+            "generalized_logic": "适用于有稳定盈利和现金分红政策的上市公司；将华东医药的预测股息率替换为各公司最新公告分红与每日价格计算的股息率、支付率和分红连续性。",
+            "removed_constraints": [
+              "华东医药公司限制",
+              "2025A-2028E预测股息率和支付率限制",
+              "中期分红案例限制",
+              "具体3.36%等数值限制"
+            ],
+            "retained_constraints": [
+              "必须有已公告或可验证的现金分红",
+              "需有盈利和自由现金流支撑",
+              "股息率需用当日价格与最新分红计算"
+            ],
+            "proxies": [
+              "滚动12个月股息率=最新12个月每股现金分红/当日股价；捕捉股东回报，局限是高股息可能来自股价下跌或不可持续",
+              "股利支付率=现金分红/归母净利润；捕捉分红意愿，局限是受一次性利润影响",
+              "连续分红年数或中期分红实施；捕捉分红稳定性，局限是历史不保证未来"
+            ],
+            "daily_driver": "每日股价变化更新股息率；分红公告、除权除息和财报更新分红与支付率。",
+            "cross_section": "各公司股息率、支付率、分红连续性和盈利稳定性不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"使用 instrument+report_period 作为唯一方案键并忽略 is_changed、s_div_change，会把同一报告期的不同现金分红方案误判为修订而互相覆盖，导致滚动和少计；应利用变更标识区分历史修订与独立分红方案，独立方案需分别计入并汇总。；现金分红金额为 0 的记录未被剔除，仍用于确定方案首次可得日和 252 日活跃窗口；若同一报告期后续修订出正现金分红，会从错误的初始公告日开始计时，导致窗口偏短。应仅用正现金分红记录建立方案窗口，0 金额不构成现金分红事件。；当 ann_dt 早于 2020-01-01 时，avail_idx 被截为 0 并按 2020-01-01 起满 252 个交易日保留，未按实际信息可得日计算滚出时点，可能高估 2020 年内的股息率；应排除信息可得日早于起始日的记录，或允许负索引并按真实日期确定滚出时点。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"使用 instrument+report_period 作为唯一方案键并忽略 is_changed、s_div_change，会把同一报告期的不同现金分红方案误判为修订而互相覆盖，导致滚动和少计；应利用变更标识区分历史修订与独立分红方案，独立方案需分别计入并汇总。\", \"现金分红金额为 0 的记录未被剔除，仍用于确定方案首次可得日和 252 日活跃窗口；若同一报告期后续修订出正现金分红，会从错误的初始公告日开始计时，导致窗口偏短。应仅用正现金分红记录建立方案窗口，0 金额不构成现金分红事件。\", \"当 ann_dt 早于 2020-01-01 时，avail_idx 被截为 0 并按 2020-01-01 起满 252 个交易日保留，未按实际信息可得日计算滚出时点，可能高估 2020 年内的股息率；应排除信息可得日早于起始日的记录，或允许负索引并按真实日期确定滚出时点。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "实现未使用 AShareDividend 中的 s_div_progress、is_changed、s_div_change、report_period 等字段筛选“已公告或已实施”的有效现金分红并处理同一方案的历史修订，直接将所有非零 cash_dvd_per_sh_pre_tax 按可得日求和，可能把取消、未实施或重复修订的分红计入分子，导致滚动股息率虚高；应按 Wind 映射保留有效且最新修订的分红记录，若映射依据不足需报 [MAPPING]。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分红历史修订处理错误：实现用“证券+报告期+预案公告日”作为方案键并只保留最新版本，把最新版本的公告日作为唯一进入日期；这会在旧版本首次公告至修订公告之间漏计已公告分红，若修订时预案日变化还会把新旧版本当成不同方案而重复计入，最新版本取消/为0时也会丢失此前已公告金额。应按每个公告版本各自的信息可得日生效，在修订日更新/覆盖同一方案，并使用稳定方案标识避免重复。；`valid_latest` 要求 `s_div_progress` 非空或 `ex_dt` 非空，会误删只有有效 `ann_dt` 的已公告现金分红；定义只要求已公告或已实施，不应把进度字段作为必要条件。应仅以有效公告日/除权日和现金分红金额判断是否纳入。；股票面板只从每只股票首次 EOD 日期建到末次 EOD 日期，若股票在 2020-01-01 后已上市但先停牌或无行情，停牌期间交易日未进入该股 252 日窗口，分红会被映射到复牌日并延后滚出，窗口长度与滚出时点错误；应按交易日历为每只有效股票建立从 start_date 或可确认上市日起的连续交易日轴，缺失收盘价日保留日期但因子缺失。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "7f4d462d8fad4fa6d379ed34107c05cb89a4d082340a021c0facd368bf789c2d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T044348_048973Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "7f4d462d8fad4fa6d379ed34107c05cb89a4d082340a021c0facd368bf789c2d",
+    "source_line_count": 352,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "22_166948_7294414255763392130.md",
+  "source_index": 152
+}

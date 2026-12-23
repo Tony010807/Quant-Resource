@@ -1,0 +1,319 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797498860.7574868,
+    "tokens": "输入 80,763  输出 47,906  合计 128,669"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "伯特利汇率风险",
+      "mechanism": "汇率波动可能通过财务费用或海外业务盈利影响公司业绩。",
+      "causal_chain": "汇率波动 → 财务费用或海外子公司盈利波动 → 归母净利润波动。",
+      "observable_variables": [
+        "汇率",
+        "财务费用",
+        "海外收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s6"
+        }
+      ],
+      "candidate_id": "candidate_0014",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确海外收入占比提升，且汇率波动通过海外收入折算/财务费用影响利润，机制清晰；每日汇率变动可作为日频冲击，海外收入占比形成截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率波动通过海外收入折算、外币财务费用和海外子公司盈利影响归母净利润。",
+        "generalized_logic": "适用于有海外收入或外币敞口的公司；每日汇率变动作为外生冲击，个股海外收入占比和外币资产负债净敞口决定其敏感度，形成同日截面差异。",
+        "removed_constraints": [
+          "解除对伯特利单一公司的限制，允许推广至其他有海外收入的公司",
+          "解除对汽车行业的限制，允许跨行业使用",
+          "允许使用人民币兑美元/欧元等日度汇率变动作为代理"
+        ],
+        "retained_constraints": [
+          "必须存在可观测的海外收入或外币敞口",
+          "必须使用每日新增汇率变动而非汇率水平",
+          "不能把汇率风险仅作为静态风险提示而不构造敞口"
+        ],
+        "proxies": [
+          "人民币兑美元/欧元等日度汇率变动；海外收入占比；外币净敞口；汇兑损益历史波动率。代理捕捉海外业务折算与汇兑损益敏感度，当公司套保充分或海外收入以外币结算比例低时失效。"
+        ],
+        "daily_driver": "每日汇率变动（如人民币兑美元、欧元即期/远期汇率变化）",
+        "cross_section": "各股海外收入占比、外币资产负债净敞口和套保比例差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "智能电控销量增长驱动主业稳健经营，叠加毛利率改善与费用率稳定，推动单季营收和归母净利润加速增长，业绩兑现支撑“买入”评级。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制为季度销量、收入、毛利率、费用率和净利润增长，属于低频财报数据，无法用每日新增观测直接刻画；财务指标可跨股票比较，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "毛利率同比改善而销管研费用率持平或下降，形成利润增速高于收入增速的盈利弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率与费用率改善驱动利润弹性，但均为季度财务指标，无日频来源；可跨股票计算但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "新增定点项目和新增量产项目数量增长，且智能电控占比高，形成未来订单储备和产品结构升级，预示后续收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "新增定点/量产项目为事件驱动、披露频率低，无法形成每日新增观测；项目计数可推广至其他汽车零部件公司但非日频。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "线控制动产品谱系完善、平台验证与B样发布推进，以及EMB实现量产，推动线控制动进入全面收获期，提升产品竞争力和单车配套价值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品验证与量产里程碑为事件驱动，非日频；可推广至其他有产品管线的公司但无每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "通过空悬、线控转向等布局与线控制动优势协同，实现制动+转向+悬架三轴协同，打造全栈智能底盘解决方案，带动单车价值量与客户粘性抬升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "底盘一体化战略进度为长期事件，非日频；可推广但无每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "墨西哥工厂产能爬坡、摩洛哥工厂投建和东南亚工厂筹备，推动海外收入占比持续提升，并增强本地化交付能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外工厂进度和海外收入占比为低频/事件数据，无日频信号；可跨股票比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "全球化工厂布局通过本地化生产缓解贸易风险，并强化就近交付能力，降低关税或贸易摩擦对盈利的冲击。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "贸易风险缓解和本地化生产为低频条件，无日频信号；可跨股票比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "作为国内首家量产One-Box线控制动的自主厂商，全谱系布局和自研自产+垂直整合带来成本与交付优势，提升定点与量产转化率，增强订单获取和盈利韧性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "技术壁垒和定点转化率为公司披露/低频数据，无日频信号；可推广至其他公司但非日频。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "通过合资设立伯健传动布局丝杠、伯特利驱动布局电机，投资墨甲机器人与产业基金，聚焦行星滚柱丝杠、无框力矩电机、关节模组，依托车规级精密制造与运动控制同源技术，构建机器人核心部件能力，培育长期增长新引擎。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机器人业务投资和研发进度为事件驱动，无日频信号；可推广至其他转型公司但非日频。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "1H26归母净利润已完成原全年预测的43%，收入完成40%，且2026E归母净利润预测维持15.0亿元，显示短期业绩确定性较高。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "盈利预测完成度和业绩确定性为季度/分析师预测数据，无日频信号；可跨股票比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "行业需求承压导致分析师下调2027E-2028E归母净利润预测，远期盈利增长预期下修。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业需求为月度数据，盈利预测调整为低频，无日频信号；可跨股票比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "下游客户放量不及预期或线控制动渗透率爬坡不及预期，将导致智能电控产品销量和收入增长低于预期，压制业绩。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "下游客户产量/销量为月度数据，渗透率为低频，无日频信号；可跨股票比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原材料成本上涨和行业竞争加剧可能压制毛利率和盈利。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅以风险提示列出原材料成本上涨，未提供公司原材料敞口、成本传导或投资判断的具体论证，不足以形成可检验因子。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "FX_OverseasRevenue_RiskExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的核心机制需要可观测的日频汇率冲击与个股海外收入敞口共同作用。wind_capabilities 未提供可按 A 股交易日读取的 USD/CNY 或其他主要币种即期汇率日频字段，无法构造每日汇率变动作为真实日频驱动；AShareSalesSegment 缺少公告日期和可靠的海外收入标识，AShareIncome 与 AShareFinancialExpense 只能提供低频财务或汇兑损益数据，不能替代日频汇率冲击并形成合规的日频截面信号。若改用个股日收益或市场收益波动作为日频变量，则会把汇率风险机制替换为一般价格波动机制，违反“不得改造原文机制以凑频率”。因此该因子在当前数据条件下无法实现，予以拒绝。",
+      "candidate_ids": [
+        "candidate_0014"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0014",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确海外收入占比提升，且汇率波动通过海外收入折算/财务费用影响利润，机制清晰；每日汇率变动可作为日频冲击，海外收入占比形成截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率波动通过海外收入折算、外币财务费用和海外子公司盈利影响归母净利润。",
+            "generalized_logic": "适用于有海外收入或外币敞口的公司；每日汇率变动作为外生冲击，个股海外收入占比和外币资产负债净敞口决定其敏感度，形成同日截面差异。",
+            "removed_constraints": [
+              "解除对伯特利单一公司的限制，允许推广至其他有海外收入的公司",
+              "解除对汽车行业的限制，允许跨行业使用",
+              "允许使用人民币兑美元/欧元等日度汇率变动作为代理"
+            ],
+            "retained_constraints": [
+              "必须存在可观测的海外收入或外币敞口",
+              "必须使用每日新增汇率变动而非汇率水平",
+              "不能把汇率风险仅作为静态风险提示而不构造敞口"
+            ],
+            "proxies": [
+              "人民币兑美元/欧元等日度汇率变动；海外收入占比；外币净敞口；汇兑损益历史波动率。代理捕捉海外业务折算与汇兑损益敏感度，当公司套保充分或海外收入以外币结算比例低时失效。"
+            ],
+            "daily_driver": "每日汇率变动（如人民币兑美元、欧元即期/远期汇率变化）",
+            "cross_section": "各股海外收入占比、外币资产负债净敞口和套保比例差异"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FX_OverseasRevenue_RiskExposure",
+            "entity": "具备公式所需有效数据的A股股票：观察日可得且为正的海外业务收入与营业收入、且USD/CNY即期汇率及前一交易日汇率有效。",
+            "family": "ExchangeRateRiskExposure",
+            "logic": "原文指出公司全球化推进、海外收入占比预计提升，同时将汇率波动列为风险。汇率变动会通过海外收入折算、外币财务费用及海外子公司盈利影响归母净利润；海外收入占比越高，同一汇率冲击下盈利不确定性越大。因而以每日汇率变动幅度乘以个股海外收入占比度量汇率风险暴露，暴露越高预期风险调整后收益越低。个股差异来自各股海外收入占比，而非共同汇率冲击本身。",
+            "formula": "ABS(FX_RET(USDCNY_SPOT_RATE,1)) * OVERSEAS_REVENUE / TOTAL_OPERATING_REVENUE",
+            "operators": {
+              "ABS": "对输入值取绝对值；缺失值保持缺失。",
+              "FX_RET": "对公共日频USDCNY_SPOT_RATE计算一交易日简单收益率：rate_t/rate_{t-1}-1；t-1为前一A股交易日；不分组；任一日期缺失则返回缺失。"
+            },
+            "inputs": {
+              "USDCNY_SPOT_RATE": "人民币兑美元即期汇率，单位：人民币/美元，日频收盘价，观察日及前一交易日可得；缺失则该日因子缺失。",
+              "OVERSEAS_REVENUE": "公司按公告日可得的最近一期海外业务收入，单位与营业收入一致，低频财务/分部披露数据；仅使用观察日已公告版本，未披露或公告日晚于观察日则缺失。",
+              "TOTAL_OPERATING_REVENUE": "公司按同一公告日可得的最近一期营业收入，单位与海外业务收入一致，低频财务数据；仅使用观察日已公告版本，未披露、为零或公告日晚于观察日则缺失。"
+            },
+            "daily_update_variables": [
+              "USDCNY_SPOT_RATE"
+            ],
+            "daily_change_mechanism": "每日USDCNY即期汇率更新后，FX_RET和ABS产生当日汇率冲击幅度；该日频幅度乘以按公告日对齐的最新海外收入占比，使同日各股因子值随汇率变化并可通过海外收入占比形成横截面差异。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率使用1个A股交易日收益率；海外收入与营业收入使用观察日已公告的最新报告期快照，不做前视回填；2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "同日横截面比较各股因子值：ABS(FX_RET)*海外收入占比；值越高表示对当日汇率冲击的盈利不确定性暴露越大，按高暴露在前排序；不使用行业基准，个股差异由自身海外收入占比提供。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文仅将汇率波动列为风险，未给出明确的收益方向；本研究约定以绝对汇率变动乘以海外收入占比度量风险暴露，暴露越高预期风险调整后收益越低。",
+              "以USD/CNY即期汇率作为人民币汇率冲击代理；若公司主要暴露于欧元等其他币种、存在自然对冲或套保充分，该代理会低估或误分类其实际敞口。",
+              "海外收入占比来自主营业务或分部披露，统计口径可能与合并营业收入不完全一致；按公告日对齐，未披露或不可比时保留缺失。",
+              "外币净负债、套保比例和汇兑损益历史数据未稳定纳入，因此该因子主要捕捉海外收入折算渠道，不完整捕捉财务费用渠道。",
+              "营业收入需为正且与海外收入同口径对齐；为零、负值或无法对齐时不计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0014"
+            ],
+            "definition_sha256": "5c29bdc4477dd92f865d767c5894e5ccd3ffcdf0949cccd89e1a03c8079be711"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "USDCNY_SPOT_RATE：wind_catalog 中未提供人民币兑美元即期汇率日频收盘价字段，也没有可按业务日期读取的 USD/CNY 汇率表，无法计算 FX_RET 和 ABS(FX_RET)。",
+              "OVERSEAS_REVENUE：AShareSalesSegment 仅提供主营业务项目、项目类别、主营业务收入和报告期，缺少公告日期及明确的海外业务收入标识；无法按“观察日已公告的最新一期海外业务收入”选择数据，也不能可靠区分海外收入。",
+              "TOTAL_OPERATING_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期、报表类型等，但海外收入及 USD/CNY 日频汇率驱动变量缺失，公式整体无法实现，因此不输出部分映射。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：USDCNY_SPOT_RATE：wind_catalog 中未提供人民币兑美元即期汇率日频收盘价字段，也没有可按业务日期读取的 USD/CNY 汇率表，无法计算 FX_RET 和 ABS(FX_RET)。；OVERSEAS_REVENUE：AShareSalesSegment 仅提供主营业务项目、项目类别、主营业务收入和报告期，缺少公告日期及明确的海外业务收入标识；无法按“观察日已公告的最新一期海外业务收入”选择数据，也不能可靠区分海外收入。；TOTAL_OPERATING_REVENUE：AShareIncome 可提供营业总收入及公告日、报告期、报表类型等，但海外收入及 USD/CNY 日频汇率驱动变量缺失，公式整体无法实现，因此不输出部分映射。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的核心机制需要可观测的日频汇率冲击与个股海外收入敞口共同作用。wind_capabilities 未提供可按 A 股交易日读取的 USD/CNY 或其他主要币种即期汇率日频字段，无法构造每日汇率变动作为真实日频驱动；AShareSalesSegment 缺少公告日期和可靠的海外收入标识，AShareIncome 与 AShareFinancialExpense 只能提供低频财务或汇兑损益数据，不能替代日频汇率冲击并形成合规的日频截面信号。若改用个股日收益或市场收益波动作为日频变量，则会把汇率风险机制替换为一般价格波动机制，违反“不得改造原文机制以凑频率”。因此该因子在当前数据条件下无法实现，予以拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "b37ed76705f9c3df47f87ee5a27b988512d81f277ab4eaaa744259829ba429f5",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T091849_711558Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "b37ed76705f9c3df47f87ee5a27b988512d81f277ab4eaaa744259829ba429f5",
+    "source_line_count": 274,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "13_95269_826793582102368406.md",
+  "source_index": 54
+}

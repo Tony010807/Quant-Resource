@@ -1,0 +1,566 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 6,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 4,
+    "started": 1797578497.8398433,
+    "tokens": "输入 125,131  输出 218,066  合计 343,197"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "怡合达下游需求与分板块收入增长",
+      "mechanism": "下游终端锂电行业周期复苏、半导体等行业景气上行带动公司收入增长；不同下游板块景气差异导致新能源、3C+手机、汽车收入增速分化。",
+      "causal_chain": "原文判断下游需求景气使上半年收入快速增长，并给出新能源板块收入同比+48.35%、3C+手机板块收入同比+15.10%、汽车收入同比-3.96%的分板块增速；投资含义是跟踪锂电周期、半导体景气和分板块收入增速，可判断公司收入增长动能与业绩弹性；若下游需求复苏不及预期或固定资产投资不及预期，则收入增长可能承压。",
+      "observable_variables": [
+        "下游终端锂电行业周期",
+        "半导体行业景气",
+        "公司营业收入及同比增速",
+        "26Q2营业收入及同比增速",
+        "新能源板块收入及同比增速",
+        "3C+手机板块收入及同比增速",
+        "汽车板块收入及同比增速",
+        "下游需求复苏情况",
+        "固定资产投资"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出下游景气→分板块收入增长→公司收入/业绩弹性的传导，属于可投资判断；可将案例公司替换为任何披露下游收入敞口的股票，并用日频下游行业需求代理构造每日信号；同日不同股票因收入敞口不同形成可比差异。",
+      "generalization": {
+        "core_mechanism": "下游终端行业需求复苏/景气上行通过公司分板块收入敞口传导至公司收入增长和业绩弹性；不同下游板块景气分化导致收入增速分化。",
+        "generalized_logic": "对任何披露分下游或分产品收入的上市企业，计算其收入在下游行业上的敞口权重；当某下游行业出现日频需求改善或景气上行代理时，高敞口公司应获得更强的收入增长预期和相对收益。",
+        "removed_constraints": [
+          "解除对怡合达单一公司的限定，案例公司仅作为机制证据",
+          "解除对锂电、3C+手机、汽车三个具体板块的固定限定，可替换为其他有披露和日频代理的下游行业",
+          "解除报告期26H1的时间限定，信号可按每日更新的行业代理滚动计算",
+          "解除对A股市场的限定，可在其他有披露和日频行业代理的市场复用同一收入敞口逻辑"
+        ],
+        "retained_constraints": [
+          "必须存在下游需求向公司收入传导的经济关系",
+          "必须具备分下游或分产品收入敞口数据或可验证的映射",
+          "必须存在与下游需求直接相关的日频代理；无日频代理的行业仅可缺失"
+        ],
+        "proxies": [
+          "下游行业指数/ETF日收益：捕捉市场对该行业景气变化的日频预期，失效于行业指数被宏观风险主导或与公司真实需求脱节时",
+          "锂、铜、钢等关键商品期货日价格：捕捉成本或需求景气，失效于公司采购合同锁价或成本传导不畅时",
+          "半导体、消费电子、汽车等行业的日频指数或高频订单/出货代理：捕捉终端需求，失效于行业指数与公司细分环节不匹配时"
+        ],
+        "daily_driver": "每日新增的下游行业景气代理变化（行业指数收益、商品期货价格、可获得的日频订单或出货指标），按个股收入敞口加权形成每日信号。",
+        "cross_section": "各股票在下游行业上的收入敞口权重不同，同一日下游行业冲击对不同股票的收入预期影响不同，从而形成同日可比差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "分板块毛利率差异及变动影响综合毛利率；新能源毛利率下降、3C+手机毛利率基本稳定、汽车毛利率提升，使综合毛利率基本稳定。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "分板块毛利率与收入结构影响综合毛利率，具备盈利结构传导；但分板块毛利率和收入权重均为定期报告低频数据，原文未给出可日频更新的分部毛利率来源，日频行业行情不能直接观测分部毛利率，故不能构造直接相关的每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "员工薪酬、推广费用增加及股权激励费用支出推升四项费用率，导致净利率下滑，形成费用端对盈利的短期拖累。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "费用率上升压缩净利率的传导清晰，但四项费用、员工薪酬、推广费用和股权激励均为定期报告低频科目，缺乏直接日频来源；用股价或行业行情替代会偏离费用机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "通过优化FB非标零部件供给形态、提升非标零部件加工流程标准化能力，并以FX业务解决小微客户一站式采购难题，打造FA+FB+FX一站式采购平台，持续提升品牌竞争力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的FA+FB+FX平台、非标供给形态和品牌竞争力属于公司特定定性能力，虽指向收入增长但缺少标准化可观测变量；没有直接日频来源，且难以把同一计算规则复用到其他股票形成同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司通过电商平台等线上渠道增加客户覆盖数量，并凭借中国优势行业出海机遇深入开拓全球市场，全球客户覆盖加速渗透推动业绩稳健增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "线上渠道客户覆盖和全球市场拓展可指向收入增长，但客户覆盖数量、全球拓展进度和出海进展均为公司特定低频经营指标，缺乏直接日频来源；无法用统一规则复用到其他股票形成同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "盈利预测增长推动EPS提升、对应PE逐年下降，原文据此维持推荐评级，形成盈利增长消化估值的投资逻辑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文主要是盈利预测、EPS、PE和维持推荐评级，属于预测数字与评级，不是独立的经济传导机制；盈利增长使远期PE下降更多是估值恒等式，原文没有论证低估值或盈利增长预期差如何产生超额收益。预测和评级也不是日频新增观测。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "DownstreamRevenueExposureDemandImpulse",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "DownstreamRevenueExposureDemandImpulse",
+            "entity": "具备观察日可得的分部/主营业务收入、同一报告期营业收入总额及至少一个可匹配下游行业日收益率数据的A股股票",
+            "family": "下游需求敞口",
+            "logic": "原文判断下游终端行业景气复苏或上行会通过公司分板块收入敞口传导至公司收入增长和业绩弹性。将该机制推广到披露分部/主营业务收入的企业：若某一下游行业出现日频需求改善或景气上行的市场代理，则收入更多暴露于该行业的公司应获得更强的收入增长预期和相对收益。个股差异来自各公司已披露分部收入占营业收入的权重及其分部所匹配下游行业不同；同一日同一行业冲击对不同股票的收入预期影响不同。日频行业收益仅作为下游需求变化的可观测代理，不替代公司实际收入披露。",
+            "formula": "sum(SEGMENT_REVENUE * SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN) / TOTAL_REVENUE",
+            "operators": {
+              "SUM": "在每个股票-观察日截面上，对最新已披露报告期所有已匹配下游行业且该行业当日收益率可得的SEGMENT_REVENUE记录求和；min_periods=1；未匹配行业、行业收益率缺失或分部收入缺失的记录剔除；若求和为空或TOTAL_REVENUE<=0，则结果缺失；不分组排名，不做时间滞后或时间衰减"
+            },
+            "inputs": {
+              "SEGMENT_REVENUE": "每只股票每个已披露主营业务/产品分部在观察日可得的最新报告期营业收入金额，货币单位，低频；按分部逐条记录，必须与TOTAL_REVENUE同一报告期、同一币种和单位；无披露或无法匹配下游行业的分部不进入sum",
+              "SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN": "该分部通过分部名称与Wind行业名称/别名匹配得到下游行业后，按观察日该行业A股等权组合的复权日收益率计算，小数，日频；当日无有效成分或价格缺失时该分部记录缺失",
+              "TOTAL_REVENUE": "同一股票同一报告期的营业收入总额，货币单位，低频；必须与SEGMENT_REVENUE同一报告期、同一币种和单位；缺失或非正时因子缺失"
+            },
+            "daily_update_variables": [
+              "SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的各下游行业日收益率进入分子，与已披露分部收入权重相乘并汇总；因此分部收入权重固定期间内，行业日收益的变化仍会每日改变信号值，并触发不同敞口股票的截面排序变化",
+            "low_frequency_dependency": true,
+            "period": "日频输出；分部收入与营业收入总额取观察日实际可得的最新报告期快照；下游行业日收益率为观察日当日收益率；2020-01-01之前原始记录不读取；上市不足、无匹配分部或数据窗口不足时保留缺失",
+            "comparison": "按观察日计算每只股票匹配分部收入加权的下游行业日收益率；数值越高表示其收入敞口对当日下游需求改善代理越敏感；在具备数据的股票之间横向比较，不设固定阈值",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出分部名称到下游行业的标准映射，本研究约定使用公司披露的分部/产品名称与Wind行业名称及别名进行规范化文本匹配；无法唯一匹配的分部剔除，若全部剔除则该股票因子缺失",
+              "原文未给出日频下游需求数据，本研究以匹配行业的A股等权组合日收益率作为市场对下游需求和景气变化的日频代理；该代理反映市场预期而非实际订单或出货，可能受行业共同风险主导",
+              "分部收入与营业收入总额按观察日实际已披露的最新报告期对齐，不使用未来修正值回填；同一股票不同分部必须使用同一报告期口径",
+              "行业组合成分按观察日有效行业归属确定，停牌或价格缺失股票不参与当日组合；行业分类调整、退市和上市不足会造成覆盖变化或缺失",
+              "因子为收入敞口加权的行业日收益，未做波动率标准化或市场收益剔除；横截面比较的是相对敞口敏感度，不保证与未来收益的单调关系"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "证券代码、报告期、主营业务/产品分部名称、分部营业收入金额",
+                  "取观察日已实际披露的最新报告期记录，不使用未来修正数据；分部收入与营业收入总额保持同一报告期和同一币种单位"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "证券代码、报告期、实际披露日期，用于判断分部收入及营业收入总额在观察日是否已可得"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "证券代码、交易日、复权收盘价或收盘价，用于计算各下游行业等权组合的日收益率",
+                  "停牌、退市或当日价格缺失的股票不参与该行业当日组合"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "requirements": [
+                  "证券代码、Wind行业名称/代码、归属起始日与结束日，用于按观察日确定行业组合成分及分部名称匹配",
+                  "行业归属随日期变化，按观察日实际归属匹配"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "1eb8c8bc0d69ff162b7da4ee1e998fc4cab25d318de20e3417ca7ce44551f881"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少 TOTAL_REVENUE（同一报告期营业收入总额）字段：候选表 AShareSalesSegment 仅提供分部主营业务收入 s_segment_sales，未提供公司营业收入总额，无法按公式计算分母；因此无法完成必要字段映射。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 TOTAL_REVENUE（同一报告期营业收入总额）字段：候选表 AShareSalesSegment 仅提供分部主营业务收入 s_segment_sales，未提供公司营业收入总额，无法按公式计算分母；因此无法完成必要字段映射。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "证券代码、报告期、主营业务/产品分部名称、分部营业收入金额",
+                "取观察日已实际披露的最新报告期记录，不使用未来修正数据；分部收入与营业收入总额保持同一报告期和同一币种单位"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "证券代码、报告期、营业收入总额（合并报表口径）、币种及单位，用于提供与分部收入同一报告期的 TOTAL_REVENUE",
+                "取观察日已实际披露的最新报告期，不使用未来修正值；报表类型和口径需与分部收入对齐"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "证券代码、报告期、实际披露日期，用于判断分部收入及营业收入总额在观察日是否已可得"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "证券代码、交易日、复权收盘价或收盘价，用于计算各下游行业等权组合的日收益率",
+                "停牌、退市或当日价格缺失的股票不参与该行业当日组合"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClassView",
+              "requirements": [
+                "证券代码、Wind行业名称/代码、归属起始日与结束日，用于按观察日确定行业组合成分及分部名称匹配",
+                "行业归属随日期变化，按观察日实际归属匹配"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "tot_oper_rev",
+                  "oper_rev",
+                  "crncy_code",
+                  "actual_ann_dt"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "ann_dt"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "industriesname",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DownstreamRevenueExposureDemandImpulse",
+            "entity": "具备观察日可得的分部/主营业务收入、同一报告期营业收入总额及至少一个可匹配下游行业日收益率数据的A股股票",
+            "family": "下游需求敞口",
+            "logic": "原文判断下游终端行业景气复苏或上行会通过公司分板块收入敞口传导至公司收入增长和业绩弹性。将该机制推广到披露分部/主营业务收入的企业：若某一下游行业出现日频需求改善或景气上行的市场代理，则收入更多暴露于该行业的公司应获得更强的收入增长预期和相对收益。个股差异来自各公司已披露分部收入占营业收入的权重及其分部所匹配下游行业不同；同一日同一行业冲击对不同股票的收入预期影响不同。日频行业收益仅作为下游需求变化的可观测代理，不替代公司实际收入披露。",
+            "formula": "SUM(SEGMENT_REVENUE * SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN) / TOTAL_REVENUE",
+            "operators": {
+              "SUM": "在每个股票-观察日截面上，对最新已披露报告期中所有已匹配下游行业且该行业当日收益率可得的SEGMENT_REVENUE记录求和；min_periods=1；每个分部记录只贡献一次；未匹配行业、行业收益率缺失或分部收入缺失的记录剔除；同一分部同时匹配多个行业且无法唯一确定时剔除；若求和为空或TOTAL_REVENUE<=0，则结果缺失；不分组排名，不做时间滞后或时间衰减"
+            },
+            "inputs": {
+              "SEGMENT_REVENUE": "每只股票每个已披露主营业务/产品分部在观察日实际可得的最新报告期的营业收入金额，货币单位，低频；按分部逐条记录，必须与TOTAL_REVENUE同一报告期、同一币种和单位；无披露或无法匹配下游行业的分部不进入SUM",
+              "SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN": "每个分部通过分部名称与行业名称/别名唯一匹配得到下游行业后，按观察日该行业A股等权组合的复权日收益率计算，小数，日频；由个股日行情和观察日行业归属计算的上游准备快照；当日无有效成分或价格缺失时该分部记录缺失",
+              "TOTAL_REVENUE": "同一股票同一报告期的营业收入总额，货币单位，低频；必须与SEGMENT_REVENUE同一报告期、同一报表类型、同一币种和单位；按观察日已披露版本对齐；缺失或非正时因子缺失"
+            },
+            "daily_update_variables": [
+              "SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的各下游行业日收益率进入分子，与已披露分部收入权重相乘并汇总；因此分部收入权重固定期间内，行业日收益的变化仍会每日改变信号值，并触发不同敞口股票的截面排序变化",
+            "low_frequency_dependency": true,
+            "period": "日频输出；分部收入与营业收入总额取观察日实际可得的最新报告期快照；下游行业日收益率为观察日当日收益率；2020-01-01之前原始记录不读取；上市不足、无匹配分部或数据窗口不足时保留缺失",
+            "comparison": "按观察日计算每只股票匹配分部收入加权的下游行业日收益率；数值越高表示其收入敞口对当日下游需求改善代理越敏感；在具备数据的股票之间横向比较，不设固定阈值",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出分部名称到下游行业的标准映射，本研究约定使用公司披露的分部/产品名称与Wind行业名称及别名进行规范化唯一文本匹配；无法唯一匹配的分部剔除，若全部剔除则该股票因子缺失",
+              "原文未给出日频下游需求数据，本研究以匹配行业的A股等权组合日收益率作为市场对下游需求和景气变化的日频代理；该代理反映市场预期而非实际订单或出货，可能受行业共同风险主导",
+              "分部收入与营业收入总额按观察日实际已披露的最新报告期对齐，不使用未来修正值回填；同一股票不同分部必须使用同一报告期口径",
+              "行业组合成分按观察日有效行业归属确定，停牌或价格缺失股票不参与当日组合；行业分类调整、退市和上市不足会造成覆盖变化或缺失",
+              "因子为收入敞口加权的行业日收益，未做波动率标准化或市场收益剔除；横截面比较的是相对敞口敏感度，不保证与未来收益的单调关系",
+              "报告期与公告日作为上游对齐条件用于筛选观察日可得的最新披露，不进入最终数值表达"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "证券代码、报告期、主营业务/产品分部名称、分部收入金额、币种",
+                  "取观察日已实际披露的最新报告期记录，不使用未来修正数据；分部收入与营业收入总额保持同一报告期和同一币种单位",
+                  "无法匹配下游行业的分部不参与求和；若全部分部均无法参与，则该股票因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "证券代码、报告期、报表类型、营业收入总额、币种、实际公告日期",
+                  "取与分部收入同一报告期、同一报表口径的营业收入总额，作为分母",
+                  "按观察日实际可得的已披露版本对齐，不使用未来修正值；缺失或非正时因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "证券代码、报告期、实际披露日期",
+                  "用于判断分部收入与营业收入总额在观察日是否已经可得"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "证券代码、交易日、复权收盘价或收盘价、交易状态",
+                  "用于计算各下游行业A股等权组合的日收益率；停牌、退市或当日价格缺失的股票不参与该行业当日组合"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "证券代码、Wind行业代码、归属进入日期、归属退出日期",
+                  "用于按观察日确定各行业组合的有效成分；不依赖行业View表"
+                ]
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "requirements": [
+                  "行业代码、行业名称、行业别名、有效性",
+                  "用于将公司披露的分部/产品名称规范化匹配到下游行业；无法唯一匹配的分部剔除"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "方案2重构：保留原名称、candidate_0001和经济机制，保留AShareSalesSegment提供分部收入、AShareIncome提供同报告期营业收入总额、AShareIssuingDatePredict判断披露可得性、AShareEODPrices计算行业日收益；针对上一方案Oracle预检ORA-00942的表/视图不存在问题，移除对AShareIndustriesClassView的依赖，改用基础行业表AShareIndustriesClass确定观察日行业归属，并新增AShareIndustriesCode提供行业名称/别名用于分部名称匹配。公式与比较口径不变，仍按分部收入权重汇总匹配下游行业日收益并除以营业收入总额。",
+            "definition_sha256": "cf01fca8d8fbbe01a524ca50901b3c6b685d8626e8272e7fb390d07ea488b258"
+          },
+          "adjustment": "方案2重构：保留原名称、candidate_0001和经济机制，保留AShareSalesSegment提供分部收入、AShareIncome提供同报告期营业收入总额、AShareIssuingDatePredict判断披露可得性、AShareEODPrices计算行业日收益；针对上一方案Oracle预检ORA-00942的表/视图不存在问题，移除对AShareIndustriesClassView的依赖，改用基础行业表AShareIndustriesClass确定观察日行业归属，并新增AShareIndustriesCode提供行业名称/别名用于分部名称匹配。公式与比较口径不变，仍按分部收入权重汇总匹配下游行业日收益并除以营业收入总额。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "tot_oper_rev",
+                  "oper_rev",
+                  "crncy_code",
+                  "actual_ann_dt"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "industriesalias",
+                  "used"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断下游终端行业景气复苏或上行会通过公司分板块收入敞口传导至公司收入增长和业绩弹性。将该机制推广到披露分部/主营业务收入的企业：若某一下游行业出现日频需求改善或景气上行的市场代理，则收入更多暴露于该行业的公司应获得更强的收入增长预期和相对收益。个股差异来自各公司已披露分部收入占营业收入的权重及其分部所匹配下游行业不同；同一日同一行业冲击对不同股票的收入预期影响不同。日频行业收益仅作为下游需求变化的可观测代理，不替代公司实际收入披露。",
+      "formula": "SUM(SEGMENT_REVENUE * SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN) / TOTAL_REVENUE",
+      "daily_update_variables": [
+        "SEGMENT_DOWNSTREAM_INDUSTRY_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的各下游行业日收益率进入分子，与已披露分部收入权重相乘并汇总；因此分部收入权重固定期间内，行业日收益的变化仍会每日改变信号值，并触发不同敞口股票的截面排序变化",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出下游景气→分板块收入增长→公司收入/业绩弹性的传导，属于可投资判断；可将案例公司替换为任何披露下游收入敞口的股票，并用日频下游行业需求代理构造每日信号；同日不同股票因收入敞口不同形成可比差异。",
+          "generalization": {
+            "core_mechanism": "下游终端行业需求复苏/景气上行通过公司分板块收入敞口传导至公司收入增长和业绩弹性；不同下游板块景气分化导致收入增速分化。",
+            "generalized_logic": "对任何披露分下游或分产品收入的上市企业，计算其收入在下游行业上的敞口权重；当某下游行业出现日频需求改善或景气上行代理时，高敞口公司应获得更强的收入增长预期和相对收益。",
+            "removed_constraints": [
+              "解除对怡合达单一公司的限定，案例公司仅作为机制证据",
+              "解除对锂电、3C+手机、汽车三个具体板块的固定限定，可替换为其他有披露和日频代理的下游行业",
+              "解除报告期26H1的时间限定，信号可按每日更新的行业代理滚动计算",
+              "解除对A股市场的限定，可在其他有披露和日频行业代理的市场复用同一收入敞口逻辑"
+            ],
+            "retained_constraints": [
+              "必须存在下游需求向公司收入传导的经济关系",
+              "必须具备分下游或分产品收入敞口数据或可验证的映射",
+              "必须存在与下游需求直接相关的日频代理；无日频代理的行业仅可缺失"
+            ],
+            "proxies": [
+              "下游行业指数/ETF日收益：捕捉市场对该行业景气变化的日频预期，失效于行业指数被宏观风险主导或与公司真实需求脱节时",
+              "锂、铜、钢等关键商品期货日价格：捕捉成本或需求景气，失效于公司采购合同锁价或成本传导不畅时",
+              "半导体、消费电子、汽车等行业的日频指数或高频订单/出货代理：捕捉终端需求，失效于行业指数与公司细分环节不匹配时"
+            ],
+            "daily_driver": "每日新增的下游行业景气代理变化（行业指数收益、商品期货价格、可获得的日频订单或出货指标），按个股收入敞口加权形成每日信号。",
+            "cross_section": "各股票在下游行业上的收入敞口权重不同，同一日下游行业冲击对不同股票的收入预期影响不同，从而形成同日可比差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"分母 TOTAL_REVENUE 没有限定 statement_type。同一 (证券, report_period, crncy_code) 可能在 AShareIncome 中同时有多条合并报表、母公司报表、单季报表版本，代码按 inc_avail_date 排序后取“最后一条”，实际按字符串排序会落到母公司或单季口径（金额量级与累计分部收入不一致），造成分母系统性偏差，违反“TOTAL_REVENUE 必须与 SEGMENT_REVENUE 同一报告期、同一报表类型、同一币种和单位”。应先将营业收入表的“首次可得日判断”和“版本 as-of 选择”统一限定在同一报表类型（合并口径）上，再与分部收入对齐。；个股日收益率是在剔除非正常交易记录之后才做 shift 得到前收盘价的，停牌后复牌当日的“前收盘价”是停牌前最后一个交易日，多日累计涨跌幅被当作复牌当日的日收益率计入行业等权组合，与“观察日复权日收益率”口径不符；同时用 2020-01-01 起截断后的行情计算，首个观察日的前收盘缺失。应基于完整复权价序列计算收益，并要求前收盘价来自日历上的相邻交易日，否则该股票当日不进入行业组合。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"分母 TOTAL_REVENUE 没有限定 statement_type。同一 (证券, report_period, crncy_code) 可能在 AShareIncome 中同时有多条合并报表、母公司报表、单季报表版本，代码按 inc_avail_date 排序后取“最后一条”，实际按字符串排序会落到母公司或单季口径（金额量级与累计分部收入不一致），造成分母系统性偏差，违反“TOTAL_REVENUE 必须与 SEGMENT_REVENUE 同一报告期、同一报表类型、同一币种和单位”。应先将营业收入表的“首次可得日判断”和“版本 as-of 选择”统一限定在同一报表类型（合并口径）上，再与分部收入对齐。\", \"个股日收益率是在剔除非正常交易记录之后才做 shift 得到前收盘价的，停牌后复牌当日的“前收盘价”是停牌前最后一个交易日，多日累计涨跌幅被当作复牌当日的日收益率计入行业等权组合，与“观察日复权日收益率”口径不符；同时用 2020-01-01 起截断后的行情计算，首个观察日的前收盘缺失。应基于完整复权价序列计算收益，并要求前收盘价来自日历上的相邻交易日，否则该股票当日不进入行业组合。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "'[' was never closed (<unknown>, line 317)"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "最新报告期选择有误：merge_asof 按 avail_date（公告日）取观察日之前最近的一条候选，而非在所有“公告日≤观察日”的候选中取 report_period 最大者。当较晚公告对应较早报告期（如年报披露晚于一季报）时，会把已可得的新报告期（如一季报）回退成旧报告期（年报），导致取到错误对齐。应改为先按公告日过滤再取最大 report_period 对齐。；已读取 s_dq_tradestatus 却未参与任何条件判断，停牌/不可交易个股仍会被计入行业等权日收益，与“停牌或价格缺失股票不参与当日组合”不符，会稀释行业收益。应在构造行业组合成分时按当日交易状态剔除不可交易个股。；分部收入与营业收入的版本按最早公告版本固定取值（inc_head 取最早 actual_ann_dt、分部按最早公告日），未按观察日已披露版本做 as-of 对齐；公告日早于观察日的修订版本不会被采用，存在时点口径偏差。应按每个观察日选取公告日≤观察日的最新版本对齐。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "9f5d917390d53e05f27f3f8846be111fef0c3d14689d5ab23c36ced0be3aacc2",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T072512_970295Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "9f5d917390d53e05f27f3f8846be111fef0c3d14689d5ab23c36ced0be3aacc2",
+    "source_line_count": 298,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 3,
+    "Python_Generation": 3,
+    "Semantic_Review": 2,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "25_17945473839665152_7517800564692189839.md",
+  "source_index": 226
+}

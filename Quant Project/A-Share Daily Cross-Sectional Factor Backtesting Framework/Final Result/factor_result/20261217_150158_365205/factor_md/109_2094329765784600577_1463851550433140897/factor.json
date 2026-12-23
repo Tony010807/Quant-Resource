@@ -1,0 +1,282 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797491167.2189267,
+    "tokens": "输入 79,238  输出 37,816  合计 117,054"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "英派斯财务费用及汇兑损益",
+      "mechanism": "海外收入占比高，汇率变动产生汇兑损失，推高财务费用和期间费用率，压制净利率。",
+      "causal_chain": "原文判断汇兑扰动推高财务费用 → 汇率波动通过汇兑损失增加财务费用，提高期间费用率并压低净利率 → 可跟踪财务费用及同比、汇兑损失、财务费用率、期间费用率、净利率、境外收入占比、汇率变动 → 预期汇率不利变动阶段性压制利润，汇率稳定或对冲可缓解。",
+      "observable_variables": [
+        "财务费用",
+        "财务费用同比增速",
+        "汇兑损失",
+        "财务费用率",
+        "期间费用率",
+        "净利率",
+        "境外收入占比",
+        "人民币汇率变动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：海外收入和外币敞口使汇率不利变动通过汇兑损失推高财务费用、压低净利率；日频汇率变动可作为每日新增观测，各公司境外收入/外币敞口不同形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "海外收入或外币敞口在汇率不利变动时产生汇兑损失，推高财务费用和期间费用率，进而压制净利率与盈利预期。",
+        "generalized_logic": "对任何有外币收入、外币资产/负债或跨境结算敞口的公司，本币升值/外币贬值可通过汇兑损益影响财务费用和净利润；可用公司外币敞口与日频汇率变动构造盈利压力信号。",
+        "removed_constraints": [
+          "解除健身器材行业限制：汇兑损益机制适用于任何有外币敞口的公司。",
+          "解除英派斯单一案例限制：可用各公司境外收入占比、外币货币性项目等披露构造个股敞口。",
+          "解除2026H1和人民币特定窗口限制：可迁移到其他报告期和主要结算货币，只要汇率与敞口口径匹配。"
+        ],
+        "retained_constraints": [
+          "必须存在外币收入、外币资产/负债或跨境结算敞口，否则无传导路径。",
+          "必须能获得公司外币敞口或至少境外收入占比作为敞口代理。",
+          "需使用与敞口币种和方向匹配的日频汇率变动；会计折算、套保和自然对冲会影响实际损益。",
+          "汇兑损益通过财务费用影响净利润的会计路径需保留。"
+        ],
+        "proxies": [
+          "境外收入占比×人民币兑美元或一篮子贸易加权汇率日收益率：捕捉海外收入折算/交易敞口；局限是境外收入不等于外币净敞口，套保、自然对冲和本地化生产会削弱敏感性。",
+          "外币货币性资产减外币货币性负债的净敞口×汇率变动：更贴近汇兑损益，但披露频率低、币种拆分不全。",
+          "财务费用率/汇兑损失的历史敏感性作为敞口代理：可用低频财报估计，再与日频汇率相乘；局限是敏感性不稳定。"
+        ],
+        "daily_driver": "每日汇率变动（如人民币兑美元或一篮子货币）与公司外币敞口的交互项；汇率不利变动日，高敞口公司盈利压力信号增强。",
+        "cross_section": "各公司境外收入占比、外币资产/负债净额、结算币种、套保比例和海外成本结构的差异，导致同一汇率变动对财务费用和净利率的冲击不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "商用产品收入增速高于其他品类，营收占比提升，核心主业稳健增长，收入结构向商用集中。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持商用产品占比提升支撑核心营收稳定的投资传导，但商用/其他/户外/家用收入及同比、占比为半年报/年报分部披露，无法形成每日新增观测；只能沿用低频值或插值，故has_daily_signal=false。产品分部口径可复用于其他有分部披露的公司，故is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "境外收入增长快于境内，海外双线战略推进使海外业务底盘稳固，区域收入结构向境外倾斜。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持境外收入增长对冲境内下滑、海外业务底盘稳固的投资传导；但境外/境内收入及占比为定期报告地区分部披露，无法形成每日新增观测，故has_daily_signal=false。地区收入口径可复用于其他有境内外披露的公司，故is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "海外重点客户收入占比提升、前五大客户合作深化，并拓展全球优质客户、切入国际一线品牌供应链，客户结构优化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持重点客户深化和客户结构优化支撑海外收入的逻辑，同时提示集中度风险；但前五大客户占比、海外重点客户占比、新增客户和供应链切入多为年报或事件披露，非每日新增观测，故has_daily_signal=false。客户集中度等可按公司披露复用于其他公司，故is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "自主品牌产品全球化推进，自主产品销售收入增长、占海外销售收入比重接近一半，海外商用与家用场景渗透率提升，品牌影响力和市场份额扩大。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "自主品牌收入及占海外收入比重支持品牌化提升增长质量的逻辑；但自主品牌销售、海外场景渗透率等为低频或定性披露，无每日新增观测，故has_daily_signal=false。该口径可按公司自主品牌/境外收入披露复用于其他公司，故is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "AI技术驱动下商业健身房和机关单位提出场馆数字化、无人化运营需求，“硬件+智能管理系统”方案需求扩大，社区智能健身房、无人值守健身房、智慧化职工之家等新场景成为行业新方向。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业智慧场馆需求扩张利好软硬件一体化方案提供商的逻辑成立；但需求、场景数量、AI/VR渗透率等为行业低频或调查数据，缺乏每日新增观测，故has_daily_signal=false。可将行业共同冲击转化为各公司智慧场馆方案收入/订单敞口，故is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司打造“器械硬件+AI大模型科学健康平台+云运维后台”一体化解决方案，AI平台迭代通过多模态数据采集和算法建模提供全周期健康管理，推动健身服务智能化、个性化，夯实核心竞争力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "AI平台和一体化方案提升产品差异化与运营效率的机制可构成投资逻辑；但平台迭代、功能、订单/收入为低频或定性信息，无每日新增观测，故has_daily_signal=false。可按公司是否具备AI智慧场馆方案及收入敞口形成截面差异，故is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "新老客户新产品开发投产、高附加值新产品稳定出货、商用新品占比提升，产品结构向高毛利、高附加值方向升级，毛利率有望修复抬升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "高附加值新品和商用新品占比提升改善产品结构、修复毛利率的传导成立；但毛利率、新品占比、出货和转化数量为定期报告/经营数据，非每日新增观测，故has_daily_signal=false。产品结构和毛利率口径可按公司披露复用于其他公司，故is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "公司携手李未可聚焦娱乐健身垂类场景，进军AI眼镜赛道，开辟第二成长曲线，新品贡献可期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "携手李未可及AI眼镜/娱乐健身新品开辟第二成长曲线的投资逻辑成立；但合作进展、新品销售和收入贡献为低频/事件信息，单次合作公告不能代表每日新增基本面观测，故has_daily_signal=false。可按其他公司类似合作/新品事件形成截面比较，故is_cross_sectional=true。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "FXExposureEarningsPressure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的核心机制要求“个股境外收入敞口 × 日频汇率变动”共同形成每日盈利压力信号。上一方案已确认 Wind 字典无美元兑人民币即期汇率或其他日频汇率序列，当前可用表仅覆盖 A 股日行情、估值、资金流、财务费用与境外收入等，无法提供与汇兑损益机制直接匹配的日频汇率观测。若改用个股日收益率、资金流或技术指标作为日频驱动，将改变原文的汇率敞口机制；若仅使用境外收入占比和财务费用/汇兑损失等低频财务数据，则信号只在定期报告披露时更新，不满足日频观测实际参与计算的要求。因此该候选无法在不虚构数据、不更换经济机制的前提下量化，予以拒绝。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：海外收入和外币敞口使汇率不利变动通过汇兑损失推高财务费用、压低净利率；日频汇率变动可作为每日新增观测，各公司境外收入/外币敞口不同形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "海外收入或外币敞口在汇率不利变动时产生汇兑损失，推高财务费用和期间费用率，进而压制净利率与盈利预期。",
+            "generalized_logic": "对任何有外币收入、外币资产/负债或跨境结算敞口的公司，本币升值/外币贬值可通过汇兑损益影响财务费用和净利润；可用公司外币敞口与日频汇率变动构造盈利压力信号。",
+            "removed_constraints": [
+              "解除健身器材行业限制：汇兑损益机制适用于任何有外币敞口的公司。",
+              "解除英派斯单一案例限制：可用各公司境外收入占比、外币货币性项目等披露构造个股敞口。",
+              "解除2026H1和人民币特定窗口限制：可迁移到其他报告期和主要结算货币，只要汇率与敞口口径匹配。"
+            ],
+            "retained_constraints": [
+              "必须存在外币收入、外币资产/负债或跨境结算敞口，否则无传导路径。",
+              "必须能获得公司外币敞口或至少境外收入占比作为敞口代理。",
+              "需使用与敞口币种和方向匹配的日频汇率变动；会计折算、套保和自然对冲会影响实际损益。",
+              "汇兑损益通过财务费用影响净利润的会计路径需保留。"
+            ],
+            "proxies": [
+              "境外收入占比×人民币兑美元或一篮子贸易加权汇率日收益率：捕捉海外收入折算/交易敞口；局限是境外收入不等于外币净敞口，套保、自然对冲和本地化生产会削弱敏感性。",
+              "外币货币性资产减外币货币性负债的净敞口×汇率变动：更贴近汇兑损益，但披露频率低、币种拆分不全。",
+              "财务费用率/汇兑损失的历史敏感性作为敞口代理：可用低频财报估计，再与日频汇率相乘；局限是敏感性不稳定。"
+            ],
+            "daily_driver": "每日汇率变动（如人民币兑美元或一篮子货币）与公司外币敞口的交互项；汇率不利变动日，高敞口公司盈利压力信号增强。",
+            "cross_section": "各公司境外收入占比、外币资产/负债净额、结算币种、套保比例和海外成本结构的差异，导致同一汇率变动对财务费用和净利率的冲击不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FXExposureEarningsPressure",
+            "entity": "具备有效境外业务收入、营业总收入和日频汇率数据的股票",
+            "family": "汇率敞口与盈利压力",
+            "logic": "原文判断：英派斯海外收入占比高，人民币汇率变动产生汇兑损失，推高财务费用和期间费用率，压制净利率。传导机制：人民币升值时，境外收入折算值下降，外币应收项目产生汇兑损失，财务费用上升，净利率承压。可观测变量：个股境外业务收入占总收入的比例（外币敞口代理）与日频美元兑人民币汇率变动。预期投资含义：人民币升值日，境外收入占比越高的股票，盈利压力越大，未来相对收益越低。个股差异来源：各公司境外收入占比不同，同一日汇率变动对其财务费用的冲击不同；汇率变动为公共冲击，敞口为个股变量。",
+            "formula": "(OVERSEAS_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE) * (-1) * pct_change(USDCNY_CLOSE, 1)",
+            "operators": {
+              "PCT_CHANGE": "对USDCNY_CLOSE按A股交易日排序，计算当前值/前一交易日值-1，窗口1，min_periods=2，不分组，缺失则当日信号缺失。"
+            },
+            "inputs": {
+              "OVERSEAS_SEGMENT_REVENUE": "每只股票最新已披露定期报告中按地区划分的境外/国外业务收入合计，单位元，低频（年报/半年报），按公告日可得时点对齐；同一报告期取境外地区合计；缺失则该股当日无信号。",
+              "TOTAL_OPERATING_REVENUE": "每只股票同一报告期的营业总收入，单位元，低频，按公告日可得时点对齐；用于计算境外收入占比；缺失或非正则该股当日无信号。",
+              "USDCNY_CLOSE": "美元兑人民币即期汇率收盘价（CNY/USD），日频，公共宏观序列，取A股交易日收盘可得值；来源为CFETS/Wind EDB等；缺失则该日全市场信号缺失。"
+            },
+            "daily_update_variables": [
+              "USDCNY_CLOSE"
+            ],
+            "daily_change_mechanism": "每个A股交易日更新USDCNY_CLOSE，pct_change产生新的日收益率；人民币升值（USDCNY下跌）时，-1乘以负收益率得到正压力，境外收入占比越高的股票信号值越大。境外收入占比在两次定期报告之间不变，但日频汇率变化使信号逐日改变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率取观察日及前一交易日收盘价；境外收入占比取观察日已公告的最新年报或半年报地区收入，报告期不早于2020年；无前值或未披露则当日信号缺失。",
+            "comparison": "同一交易日横截面比较；信号值越高表示人民币升值带来的境外收入折算与汇兑损失压力越大；0为无境外收入或汇率不变时的基准，不做行业中性化。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文只讨论英派斯个案，未给出全市场境外收入占比与汇兑损失的定量关系；本因子以境外收入占比作为外币敞口的代理，假设境外收入占比越高，人民币升值对该股财务费用和净利率的负面冲击越大。",
+              "假设美元兑人民币汇率变动可代表样本公司境外业务的主要汇率风险；若公司结算币种以欧元、日元等为主，或存在套保、自然对冲、本地化生产，敏感性会被削弱或方向改变。",
+              "假设境外收入占比在两次定期报告之间保持不变，并按公告日而非报告期末对齐，以避免前视偏差。",
+              "营业总收入为分母，若为零或负值则信号缺失；境外地区收入未披露或无法拆分则缺失，不填充。",
+              "未使用实际汇兑损失、财务费用率或净利率作为公式输入，因为它们频率低且是事后结果；本因子只刻画事前的汇率冲击压力，实际利润影响还取决于成本币种、套保会计和税盾等。",
+              "汇率日收益率使用简单收益率；如遇非交易日或数据缺失，该日信号缺失，不插值。",
+              "该信号为压力方向，预期与未来收益负相关；未做行业中性化，行业间境外收入占比差异会带来行业暴露。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "65288f3c5bb1a75ae274beeaad18bcb25df017127dbf43d8f23cc20d967aa403"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "USDCNY_CLOSE：wind_catalog 中未提供美元兑人民币即期汇率收盘价的日频序列字段或对应汇率表，无法按 A 股交易日计算 pct_change(USDCNY_CLOSE, 1)；该变量是公式必需的日频驱动，按规则 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：USDCNY_CLOSE：wind_catalog 中未提供美元兑人民币即期汇率收盘价的日频序列字段或对应汇率表，无法按 A 股交易日计算 pct_change(USDCNY_CLOSE, 1)；该变量是公式必需的日频驱动，按规则 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的核心机制要求“个股境外收入敞口 × 日频汇率变动”共同形成每日盈利压力信号。上一方案已确认 Wind 字典无美元兑人民币即期汇率或其他日频汇率序列，当前可用表仅覆盖 A 股日行情、估值、资金流、财务费用与境外收入等，无法提供与汇兑损益机制直接匹配的日频汇率观测。若改用个股日收益率、资金流或技术指标作为日频驱动，将改变原文的汇率敞口机制；若仅使用境外收入占比和财务费用/汇兑损失等低频财务数据，则信号只在定期报告披露时更新，不满足日频观测实际参与计算的要求。因此该候选无法在不虚构数据、不更换经济机制的前提下量化，予以拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "ee43c4e116e07c014f5b9896c043af9f737bef3a415fdddd0b5790560d1d426f",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T070927_500455Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "ee43c4e116e07c014f5b9896c043af9f737bef3a415fdddd0b5790560d1d426f",
+    "source_line_count": 345,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "109_2094329765784600577_1463851550433140897.md",
+  "source_index": 11
+}

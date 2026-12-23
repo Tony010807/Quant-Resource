@@ -1,0 +1,600 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 32,
+    "reviewed": 3,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 31,
+    "started": 1797658640.8056011,
+    "tokens": "输入 72,145  输出 49,424  合计 121,569"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "白酒个股经营周期（选股框架）",
+      "mechanism": "选股回归企业走出调整的经营周期，重点观察终端动销、渠道库存、报表基数三项指标共振：动销决定改善质量，库存决定复苏斜率，基数决定业绩转正时点；仅靠低基数转正而动销、库存未同步改善只是数字层面的阶段性修复。",
+      "causal_chain": "终端动销改善→产品真正从渠道进入消费端→回款、库存和价盘改善质量提升；渠道库存充分出清→企业恢复发货、稳定渠道利润和改善价格体系的基础更好→复苏斜率更陡；报表基数明显下降→低基数下表观增速改善→业绩转正时点提前；三者共振→收入利润改善更具持续性→个股走出调整。",
+      "observable_variables": [
+        "终端动销（渠道调研/终端销售）",
+        "渠道库存（月数/同比变化）",
+        "报表收入基数",
+        "报表利润基数",
+        "现金回款同比",
+        "批价/价盘"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s147"
+        },
+        {
+          "source_id": "report_s148"
+        },
+        {
+          "source_id": "report_s163"
+        },
+        {
+          "source_id": "report_s167"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出明确选股框架：终端动销、渠道库存和报表基数共振决定复苏质量和时点，仅低基数转正不可持续。批价/价盘可提供日频代理，个股在批价、库存和基数上存在可比较差异。",
+      "generalization": {
+        "core_mechanism": "终端动销改善、渠道库存出清和报表基数下降形成共振，收入利润改善才有持续性；仅低基数转正只是阶段性修复。",
+        "generalized_logic": "适用于有产品批价或渠道跟踪数据、并有财报数据的消费品公司；以日频产品价格和渠道价格稳定性代理动销与渠道健康，季度库存、收入利润基数作为低频辅助，不限定白酒公司名单。",
+        "removed_constraints": [
+          "解除具体推荐公司名单",
+          "解除仅白酒行业覆盖，可迁移至具备渠道库存和产品价格数据的消费品行业",
+          "允许缺失无日频价格或库存数据的股票"
+        ],
+        "retained_constraints": [
+          "必须保留动销、库存、基数三者共振的必要条件",
+          "仅低基数导致的表观转正不视为有效信号",
+          "产品价格口径和渠道库存口径需与公司业务一致"
+        ],
+        "proxies": [
+          "日频产品批价或终端价变化及相对同业强弱：捕捉渠道需求、价格体系和库存压力；当批价受厂商控价、样本稀疏或产品结构变化时失效",
+          "渠道库存调研或经销商库存月数：低频辅助判断出清程度",
+          "季度收入利润基数：辅助判断表观增速拐点"
+        ],
+        "daily_driver": "每日产品批价或终端价新增变化及其相对同业强弱",
+        "cross_section": "各公司产品批价走势、渠道库存水平、收入利润基数和回款质量差异"
+      }
+    },
+    {
+      "entity": "白酒价格体系",
+      "mechanism": "随着库存消化、渠道压力减轻，价格有望触底回升；价格回升改善渠道利润和信心，进而促进回款和动销。",
+      "causal_chain": "库存去化→供需关系改善→价格触底回升→渠道利润修复→回款/动销改善→报表修复。",
+      "observable_variables": [
+        "批价",
+        "终端价",
+        "渠道库存",
+        "渠道利润",
+        "动销"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s147"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "库存去化改善供需并推动价格触底，价格回升修复渠道利润和信心，再传导至回款、动销和报表，有完整投资传导。批价和终端价存在真实日频来源，且各公司主力产品价格和库存差异可形成截面。",
+      "generalization": {
+        "core_mechanism": "库存去化使供需关系改善，批价或终端价触底回升，渠道利润和信心修复，进而促进回款和动销，最终带来报表修复。",
+        "generalized_logic": "适用于有连续日频批发价或终端价、并具备渠道库存和回款数据的品牌消费品公司；用日频价格趋势和相对价格稳定性捕捉供需拐点与渠道利润，库存和回款低频辅助，不限定白酒。",
+        "removed_constraints": [
+          "解除仅白酒价格体系限制，可迁移至有批价数据的品牌消费品",
+          "解除具体公司案例限制",
+          "允许缺失无日频价格数据的股票"
+        ],
+        "retained_constraints": [
+          "必须保留价格、库存、渠道利润和回款的传导",
+          "价格需对应可比产品口径",
+          "库存和渠道信心验证不可省略"
+        ],
+        "proxies": [
+          "日频批价或终端价：直接反映供需和渠道利润；失效于厂商行政控价、促销导致名义价失真或样本不连续",
+          "渠道库存和回款：低频验证价格回升质量"
+        ],
+        "daily_driver": "每日批价和终端价变化、批价相对库存周期的位置",
+        "cross_section": "各公司主力产品批价走势、库存水平和渠道利润差异"
+      }
+    },
+    {
+      "entity": "高端白酒",
+      "mechanism": "高端酒仅茅台相对稳健，五粮液/老窖进入更深库存消化；高端酒比较优势仍在，但除茅台外尚未出现收入、回款和渠道蓄水同步改善。",
+      "causal_chain": "高端品牌力→需求韧性→收入利润相对稳定；但渠道库存和回款未同步改善→比较优势不等于全面复苏。",
+      "observable_variables": [
+        "高端酒收入/利润同比",
+        "现金回款同比",
+        "合同负债",
+        "渠道库存",
+        "批价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s73"
+        },
+        {
+          "source_id": "report_s53"
+        }
+      ],
+      "candidate_id": "candidate_0016",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "高端品牌力带来需求韧性，但需回款、库存和渠道蓄水同步改善，比较优势不等于全面复苏。高端产品批价存在日频来源，可用于代理品牌韧性和渠道健康；高端公司间可同日比较。",
+      "generalization": {
+        "core_mechanism": "高端品牌力带来需求韧性，收入和利润相对稳定；但若回款、库存和渠道蓄水未同步改善，比较优势不等于全面复苏。",
+        "generalized_logic": "适用于高端或强品牌消费品公司；用日频高端产品批价和相对价格稳定性代理品牌韧性和渠道健康，季度收入利润、回款、合同负债辅助；不限定具体高端酒公司。",
+        "removed_constraints": [
+          "解除只覆盖高端白酒案例公司的限制",
+          "可迁移至有日频批价和品牌分层数据的消费品",
+          "允许缺失部分公司数据"
+        ],
+        "retained_constraints": [
+          "必须保留高端品牌或价格带分层",
+          "必须同时验证回款和渠道库存，不能只看收入利润",
+          "产品价格口径需可比"
+        ],
+        "proxies": [
+          "日频高端产品批价及相对同业强弱：捕捉品牌需求和渠道压力；失效于控价、样本少或产品升级导致价格不可比",
+          "季度回款、合同负债和渠道库存：低频验证比较优势是否转化为全面复苏"
+        ],
+        "daily_driver": "每日高端产品批价变化和相对同业价格强弱",
+        "cross_section": "高端与次高端、区域品牌公司之间的批价韧性、回款和库存差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "行业深度调整已持续四个季度，26Q3起基数压力明显缓解；控货、去库存和渠道资金压力释放使报表降幅有望逐步收窄，若需求端改善，2027年报表端有望进入正增长区间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "有行业底部修复的投资判断，但原逻辑以板块季度收入、利润、回款和库存总量为核心，只能低频更新；且原文为行业共同值，不能形成同日个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "渠道去杠杆继续深化，酒企主动放松打款和任务要求、减少对渠道的金融杠杆支持；合同负债和应收票据下降、现金回款走弱，短期报表承压但渠道健康度提升；后续回款降幅能否收窄是判断报表修复质量的关键。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道去杠杆和回款质量有投资判断，但合同负债、应收票据、现金回款均为季度披露，经销商打款意愿无直接日频来源；公司层面可构造截面，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "主动去库存企业增加终端促销、渠道维护和动销投入，相关费用当期确认却未必同步转化为收入，毛销差阶段性下降更多；毛利率可能因低毛利产品发货下降而被动改善，但真实盈利能力仍承压，应同时观察毛销差、净利率和净利润绝对额。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "主动去库存导致费用当期确认、毛销差和净利率承压，有盈利质量判断；但毛利率、费用率、净利率和净利润均为季度财务数据，无日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "高端酒品牌壁垒和需求韧性相对强，次高端和区域名酒收入利润承压更大；区域酒内部率先分化，强势区域酒企率先企稳；投资上高端和强势区域酒具有比较优势，弱次高端和弱势区域酒仍需探底。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "价格带间相对韧性和盈利分化有投资判断，但核心变量是季度收入、利润和净利率，原文未提供可日频更新的价格带需求或盈利观测；截面可区分价格带，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "调整越早、渠道库存出清越充分、报表基数下降越明显的公司，后续恢复发货、稳定渠道利润和改善价格体系的基础更好，业绩转正时点更早；但需终端动销和库存同步改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "调整早、库存出清和报表基数下降影响复苏时点，有选股含义；但调整时点、渠道库存、报表基数、单季收入和回款均为低频或事件性信息，缺少直接日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "会计差错更正、一次性补税、亏损基数等会使表观利润增速失真；应同时观察净利润绝对额、毛销差和净利率，而非单纯比较同比增速。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "主要是财务口径校正，原文说明表观利润增速可能失真，但未给出“表观增速失真到预期收益”的独立投资判断；会计差错、一次性补税和亏损基数均为季度事件，无日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "收入下滑叠加费用刚性，次高端与区域酒利润降幅明显大于收入；费用率上升压缩净利率；后续收入恢复时费用摊薄带来利润弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收入下滑叠加费用刚性导致利润降幅大于收入，后续收入恢复带来费用摊薄和利润弹性，有经营杠杆逻辑；但所需收入、费用率、净利率和利润均为季度财务数据，无日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "26H1/26Q2现金回款降幅显著大于收入降幅，回款弱于收入；酒企不再以强制打款维持报表增长，而是主动给渠道释放资金压力；后续回款降幅能否收窄是判断报表修复质量的关键。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "现金回款降幅大于收入、回款修复质量决定报表修复质量，有投资判断；但现金回款、合同负债、应收票据和收入均为季度财务数据，无直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "合同负债同比/环比下降既反映渠道信心偏弱，也反映酒企减少强制打款、为经销商释放资金压力；部分公司仍保有合同负债蓄水（五粮液、汾酒、今世缘、金徽），需结合i茅台代售模式理解茅台合同负债下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "合同负债可作为渠道信心和未来收入蓄水的观察变量，有投资判断；但合同负债为季度资产负债表项目，打款政策也非日频，无法形成每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "应收票据及应收款项融资同比上升主要受五粮液承兑兑现节奏影响，环比明显下降，多数酒企同比下降；酒企降低渠道资金杠杆使用，回归真实市场出货，渠道健康度提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "应收票据及应收款项融资变化可反映渠道资金杠杆和真实出货，有渠道健康判断；但该变量为季度资产负债表项目，兑现节奏也非日频，缺少每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "大幅控货过程中低价格产品发货下降更多，产品结构被动提升，单Q2毛利率反而同比改善；但毛利率改善不代表经营压力解除，需结合毛销差和净利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "控货导致低毛利产品收缩、毛利率被动改善，同时促销费用使毛销差承压，有盈利质量判断；但毛利率、费用率、产品结构和毛销差均为季度数据，无日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "若需求端有改善信号，2027年行业报表端有望进入正增长区间；但当前真实动销尚未全面恢复，基本面仍处左侧。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "需求改善到报表转正的传导成立，但所需终端需求和行业收入为低频或行业共同变量，原文未给出个股日频需求敞口；无法形成同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "2026年多数酒企不再制定明确量化增长目标，经营重心由完成规模任务转向渠道健康、动销改善和去库存；不宜按过去刚性增长目标评价酒企经营，应定义为深度调整和渠道出清之年。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "放弃刚性增长目标、转向渠道健康有经营质量判断；但目标公告和经营重心为年度或事件性信息，收入、合同负债和回款为季度数据，缺少每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "茅台市场化改革取消分销、普飞批发发货回归常态，渠道进一步向i茅台集中；i茅台收入高增，茅台酒销量增长但吨价下降，现金回款保持韧性；品牌壁垒和现金流韧性突出，具备穿越周期属性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "市场化改革、渠道向直销集中、现金回款韧性和品牌壁垒有投资判断；但核心变量i茅台收入、直销占比、销量吨价和回款均为季度披露，i茅台平台也具有公司专属性。日频批价只能代理品牌价格，不能完整刻画渠道结构变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "五粮液加大费用和货折力度促进动销，核心产品量增价减、其他酒收缩；利润高增主要来自会计差错更正后的低基数，剔除财务收益和政府补助后经营利润接近盈亏平衡；现金回款大幅下降，经营现金流转负，表观利润改善不代表经营压力解除。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "加大费用和货折促动销、表观利润受低基数影响、现金回款弱和经营现金流转负，有盈利质量判断；但会计更正、费用率、现金流和调整后经营利润均为季度数据，无直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "公司主动解决渠道库存包袱，控货挺价去库存，中高档酒销量收缩、毛利率下降与费用率上升共同拖累盈利；现金回款大幅下降；出清信号积极，但短期仍需等待动销、回款和盈利能力企稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "主动控货去库存、短期盈利承压、后续等待动销回款企稳，有投资判断；但中高档酒销量、毛利率、费用率、回款和库存均为季度或调研数据，日频批价只能间接辅助，无法完整刻画库存出清和盈利修复。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0020",
+      "mechanism": "公司不再强制执行销售目标，更注重渠道健康，玻汾、老白汾和省内市场加速出清；短期利润承压，但调整路径清晰，充分出清后2027年有望恢复增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "放弃刚性目标、控货去库存、短期利润承压、充分出清后恢复增长，有投资判断；但产品区域收入、回款、合同负债和库存均为低频数据，无直接日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "公司主动调整发货，渠道库存同比下降约50%，但收入收缩和阶段性计提使H1转亏；库存优化不等于报表修复，仍需等待动销和收入恢复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道库存下降但收入收缩和计提导致亏损，说明库存优化不等于报表修复，有投资判断；但渠道库存、收入、利润和计提均为季度或调研数据，无直接日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0022",
+      "mechanism": "中高档酒和传统批发代理渠道继续承压，电商渠道增长但不足以对冲；产品结构下移叠加促销投入使利润转亏，传统渠道仍待修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "中高档酒和批发渠道承压、结构下移叠加促销导致亏损，有经营质量判断；但分产品收入、渠道收入、毛利率、费用率和利润均为季度数据，无日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0023",
+      "mechanism": "收入降幅继续收窄，酒鬼系列和华中市场形成支撑，但规模偏低仍制约盈利；公司推进SKU精简和库存去化，毛利率低位企稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收入降幅收窄、系列和区域市场支撑、低规模制约盈利，有经营判断；但收入、利润、回款、毛利率和SKU数据均为季度或事件性信息，无直接日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0024",
+      "mechanism": "洞藏升级和省外市场支撑Q2超预期，洞9、洞16表现较好，洞6基本盘稳固；收入利润增长且现金回款降幅较小，经营韧性领先。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "洞藏升级和省外市场支撑收入利润增长、现金回款韧性领先，有投资判断；但省外收入、洞藏收入、季度利润和回款均为低频数据，无直接日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0025",
+      "mechanism": "Q2低基数下恢复增长，淡雅及苏中、盐城市场拉动报表改善；费用收紧使毛销差和净利率相对平稳，但改善持续性仍需旺季验证。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "低基数下恢复增长、费用收紧使毛销差和净利率平稳，有经营判断；但收入、利润、产品区域收入、回款和费用率均为季度数据，无日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0026",
+      "mechanism": "Q2加速渠道出清，年份原浆量价齐降，盈利降幅进一步扩大；华北市场压力更大，公司继续以去库存、稳价格为主。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "加速渠道出清、产品量价齐降、盈利降幅扩大、继续去库存稳价格，有经营判断；但销量吨价、区域收入、回款、合同负债和毛利率均为季度数据，日频批价只能间接辅助，不能完整刻画去库存和盈利。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0027",
+      "mechanism": "Q2仍处深度调整，白酒销量收缩和省内市场承压使利润接近盈亏平衡；销量收缩和省内渠道调整构成主要拖累。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销量收缩和省内市场承压使利润接近盈亏平衡，有经营判断；但销量、区域收入、季度利润和回款均为低频数据，无直接日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0028",
+      "mechanism": "收入和利润尚未企稳，费用刚性使利润降幅持续高于收入；公司推进省内县乡下沉、长三角重点市场建设及电商布局，但相关举措尚未转化为报表改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收入利润未企稳、费用刚性使利润降幅高于收入，渠道下沉和区域扩张尚未转化为报表改善，有经营判断；但收入利润、费用率、区域收入和回款均为季度数据，无日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0029",
+      "mechanism": "Q2经营承压调整去库，公司通过控量、费用优化、优化经销商结构和对部分产品控量来稳定价格和终端盈利，并拓展线上渠道。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "控量、优化经销商结构、稳定价格和终端盈利，有经营判断；但收入利润、回款、经销商结构、线上收入和合同负债均为季度或事件性信息，无直接日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0030",
+      "mechanism": "Q2收入超预期，表观利润大幅下降主要受一次性补税影响；加回补税后测算Q2归母净利润约0.85亿元、同比约+32%，300元以上产品和省外市场增长较快。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收入超预期但表观利润受一次性补税影响，加回后利润增长，有区分一次性扰动和真实经营的投资判断；但补税、利润、产品区域收入和回款均为季度数据，无日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0031",
+      "mechanism": "终端动销下降和部分市场高库存拖累，Q2收入大幅下滑并转亏；小老窖和南疆市场仍受库存、价盘及渠道利润压力影响，短期需等待终端需求和库存修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "终端动销下降和部分市场高库存导致收入下滑转亏，需等待需求和库存修复，有经营判断；但终端动销、库存、区域收入、回款和价盘均为低频或调研数据，缺少直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0032",
+      "mechanism": "区域酒内部率先分化，迎驾贡酒和今世缘单Q2收入利润正增长，受洞藏升级、省外市场、淡雅/苏中/盐城市场拉动；古井贡酒、洋河股份、口子窖、老白干酒等仍在深度调整；金徽酒收入增长但表观利润受一次性补税扰动。投资比较由收入规模转向核心市场动销、费用效率和现金回款质量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "区域酒内部因核心市场、产品结构、费用效率和回款质量而分化，有选股判断；但公司收入利润、区域收入、产品结构、费用率和回款均为季度数据，无直接日频观测。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "选股回归企业走出调整的经营周期，重点观察终端动销、渠道库存、报表基数三项指标共振：动销决定改善质量，库存决定复苏斜率，基数决定业绩转正时点；仅靠低基数转正而动销、库存未同步改善只是数字层面的阶段性修复。",
+      "reason": "该机制要求终端动销、渠道库存和产品批价/终端价形成日频共振，并需回款质量和报表基数验证。Wind A 股表索引仅提供股票行情、资金流、财务与公告等数据，没有产品批价、终端销售、经销商库存月数等真实日频经营观测。财报收入利润、合同负债和现金流为季度低频，若仅用其构造信号则不满足日频更新要求；用股价、成交或资金流替代会改变原文的渠道与动销机制，属于无依据代理。故无法构造符合日频和截面要求的因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出明确选股框架：终端动销、渠道库存和报表基数共振决定复苏质量和时点，仅低基数转正不可持续。批价/价盘可提供日频代理，个股在批价、库存和基数上存在可比较差异。",
+          "generalization": {
+            "core_mechanism": "终端动销改善、渠道库存出清和报表基数下降形成共振，收入利润改善才有持续性；仅低基数转正只是阶段性修复。",
+            "generalized_logic": "适用于有产品批价或渠道跟踪数据、并有财报数据的消费品公司；以日频产品价格和渠道价格稳定性代理动销与渠道健康，季度库存、收入利润基数作为低频辅助，不限定白酒公司名单。",
+            "removed_constraints": [
+              "解除具体推荐公司名单",
+              "解除仅白酒行业覆盖，可迁移至具备渠道库存和产品价格数据的消费品行业",
+              "允许缺失无日频价格或库存数据的股票"
+            ],
+            "retained_constraints": [
+              "必须保留动销、库存、基数三者共振的必要条件",
+              "仅低基数导致的表观转正不视为有效信号",
+              "产品价格口径和渠道库存口径需与公司业务一致"
+            ],
+            "proxies": [
+              "日频产品批价或终端价变化及相对同业强弱：捕捉渠道需求、价格体系和库存压力；当批价受厂商控价、样本稀疏或产品结构变化时失效",
+              "渠道库存调研或经销商库存月数：低频辅助判断出清程度",
+              "季度收入利润基数：辅助判断表观增速拐点"
+            ],
+            "daily_driver": "每日产品批价或终端价新增变化及其相对同业强弱",
+            "cross_section": "各公司产品批价走势、渠道库存水平、收入利润基数和回款质量差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "随着库存消化、渠道压力减轻，价格有望触底回升；价格回升改善渠道利润和信心，进而促进回款和动销。",
+      "reason": "该机制核心是库存去化后产品批价或终端价触底回升，并通过渠道利润和信心传导至回款、动销和报表。所需产品价格序列、渠道库存和渠道利润在给定 Wind 表索引中没有可用的日频字段；股票价格不是产品价格，不能替代产品供需和渠道利润观测。仅用季度财务数据无法产生日频信号，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "库存去化改善供需并推动价格触底，价格回升修复渠道利润和信心，再传导至回款、动销和报表，有完整投资传导。批价和终端价存在真实日频来源，且各公司主力产品价格和库存差异可形成截面。",
+          "generalization": {
+            "core_mechanism": "库存去化使供需关系改善，批价或终端价触底回升，渠道利润和信心修复，进而促进回款和动销，最终带来报表修复。",
+            "generalized_logic": "适用于有连续日频批发价或终端价、并具备渠道库存和回款数据的品牌消费品公司；用日频价格趋势和相对价格稳定性捕捉供需拐点与渠道利润，库存和回款低频辅助，不限定白酒。",
+            "removed_constraints": [
+              "解除仅白酒价格体系限制，可迁移至有批价数据的品牌消费品",
+              "解除具体公司案例限制",
+              "允许缺失无日频价格数据的股票"
+            ],
+            "retained_constraints": [
+              "必须保留价格、库存、渠道利润和回款的传导",
+              "价格需对应可比产品口径",
+              "库存和渠道信心验证不可省略"
+            ],
+            "proxies": [
+              "日频批价或终端价：直接反映供需和渠道利润；失效于厂商行政控价、促销导致名义价失真或样本不连续",
+              "渠道库存和回款：低频验证价格回升质量"
+            ],
+            "daily_driver": "每日批价和终端价变化、批价相对库存周期的位置",
+            "cross_section": "各公司主力产品批价走势、库存水平和渠道利润差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0016",
+      "mechanism": "高端酒仅茅台相对稳健，五粮液/老窖进入更深库存消化；高端酒比较优势仍在，但除茅台外尚未出现收入、回款和渠道蓄水同步改善。",
+      "reason": "该机制要求以高端产品批价韧性及相对同业强弱代理品牌力和渠道健康，并用回款、合同负债、渠道库存验证比较优势是否转化为全面复苏。Wind 表索引未提供高端产品批价、品牌价格带分层或渠道库存的日频数据；财务和公告数据为低频，且仅靠低频收入利润无法日频更新。用个股行情或资金流替代会变成市场交易信号，偏离原文经营机制，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0016",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "高端品牌力带来需求韧性，但需回款、库存和渠道蓄水同步改善，比较优势不等于全面复苏。高端产品批价存在日频来源，可用于代理品牌韧性和渠道健康；高端公司间可同日比较。",
+          "generalization": {
+            "core_mechanism": "高端品牌力带来需求韧性，收入和利润相对稳定；但若回款、库存和渠道蓄水未同步改善，比较优势不等于全面复苏。",
+            "generalized_logic": "适用于高端或强品牌消费品公司；用日频高端产品批价和相对价格稳定性代理品牌韧性和渠道健康，季度收入利润、回款、合同负债辅助；不限定具体高端酒公司。",
+            "removed_constraints": [
+              "解除只覆盖高端白酒案例公司的限制",
+              "可迁移至有日频批价和品牌分层数据的消费品",
+              "允许缺失部分公司数据"
+            ],
+            "retained_constraints": [
+              "必须保留高端品牌或价格带分层",
+              "必须同时验证回款和渠道库存，不能只看收入利润",
+              "产品价格口径需可比"
+            ],
+            "proxies": [
+              "日频高端产品批价及相对同业强弱：捕捉品牌需求和渠道压力；失效于控价、样本少或产品升级导致价格不可比",
+              "季度回款、合同负债和渠道库存：低频验证比较优势是否转化为全面复苏"
+            ],
+            "daily_driver": "每日高端产品批价变化和相对同业价格强弱",
+            "cross_section": "高端与次高端、区域品牌公司之间的批价韧性、回款和库存差异"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "4789c07080650a4d3af1bb45f4dfa88e158573039fd22435d8bac886e08132a5",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T054313_932404Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4789c07080650a4d3af1bb45f4dfa88e158573039fd22435d8bac886e08132a5",
+    "source_line_count": 752,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "4_546fd75199134350a83fc0dc283de0d7_5513820049433940161.md",
+  "source_index": 283
+}

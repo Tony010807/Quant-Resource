@@ -1,0 +1,553 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797508633.4945836,
+    "tokens": "输入 196,306  输出 222,510  合计 418,816"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "大中小型企业PMI与BCI的分化",
+      "mechanism": "8月原材料价格反弹，大型企业PMI环比上行1.1个点，中型企业PMI回落0.3个点，BCI趋势更靠近中型企业；原文理解PMI与BCI信号分歧可能和大中小型企业样本分化有关，上游价格对大企业是提振、对中型企业是成本。",
+      "causal_chain": "原材料价格上行→大型企业景气受益、中型企业成本压力上升→企业规模间PMI与BCI分化→预期投资含义是关注上游资源品涨价对大型企业的盈利提振，以及成本挤压对中型企业景气的压制。",
+      "observable_variables": [
+        "大型企业PMI",
+        "中型企业PMI",
+        "小型企业PMI",
+        "BCI",
+        "原材料购进价格指数",
+        "出厂价格指数",
+        "IPE布油价格",
+        "LME铜价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s37"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确原材料价格反弹在大中型企业间产生收入/成本再分配：上游价格对大企业景气偏提振，对中型企业构成成本压力。该机制可保留为商品价格冲击下的企业净敞口差异；布油、LME铜等商品价格有日度观测，个股可按商品相关收入占比与原材料成本占比形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格上行→资源品收入敞口企业受益、原材料成本敞口企业受压→不同企业景气和盈利预期分化。",
+        "generalized_logic": "将原文大/中型企业PMI分化理解为商品价格冲击下企业收入端与成本端敞口差异，而非固定企业规模标签；对任意股票按商品相关收入敞口和原材料成本敞口构造净敞口，日度商品价格变化提供冲击观测。",
+        "removed_constraints": [
+          "解除仅限中国8月PMI样本：机制可推广到任意商品价格冲击窗口。",
+          "解除大型/中型企业分类：用可观测的商品收入敞口与成本敞口替代企业规模标签，保留价格再分配机制。",
+          "解除PMI月度频率作为唯一观测：日度商品价格可作为冲击观测，月度PMI/BCI用于验证。"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的原材料价格变化作为外生或可观测冲击。",
+          "企业景气和盈利必须对投入成本或产出价格敏感。",
+          "需要可度量的商品收入敞口或原材料成本敞口；无敞口或数据缺失的股票不纳入。"
+        ],
+        "proxies": [
+          "日度布油、LME铜或商品指数收益作为原材料价格冲击代理；捕捉成本与收入价格变化，失效于价格被长协锁定、套保充分或传导时滞较长时。",
+          "财报或行业披露的商品相关收入占比、营业成本中原材料占比作为敞口代理；失效于敞口快速变化、披露滞后或企业业务结构频繁调整时。"
+        ],
+        "daily_driver": "日度原油、铜等商品价格变化及商品指数收益。",
+        "cross_section": "各股票商品收入敞口与原材料成本敞口不同，导致同日商品价格冲击下预期盈利和景气变化不同。"
+      }
+    },
+    {
+      "entity": "建筑业景气与广义财政传导",
+      "mechanism": "8月建筑业PMI环比下行0.1个点至46.9，统计局解释部分地区受暴雨台风等极端天气影响、施工进度放缓；建筑业新订单环比上行2.3个点、投入品价格指数明显上行，显示广义财政集中落地有影响，但尚不足以提升整体建筑业景气度。",
+      "causal_chain": "极端天气→施工进度放缓→建筑业PMI承压；广义财政落地→新订单和投入品价格上行→后续施工与建筑链需求存在修复观察线索→预期投资含义是短期关注天气扰动消退后的建筑链修复，但整体建筑业景气仍弱。",
+      "observable_variables": [
+        "建筑业PMI",
+        "建筑业新订单指数",
+        "建筑业投入品价格指数",
+        "暴雨台风等极端天气",
+        "广义财政"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s27"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s37"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确极端天气造成部分地区施工进度放缓，同时建筑业新订单和投入品价格上行显示广义财政落地有影响但尚不足以提升整体景气。天气是可日度观测的事件，个股可按区域施工收入或项目暴露形成同日截面差异；广义财政订单可作为低频验证。",
+      "generalization": {
+        "core_mechanism": "极端天气→部分地区施工进度放缓→建筑业景气承压；广义财政落地→新订单和投入品价格上行→后续建筑链需求存在修复线索。",
+        "generalized_logic": "将原文全国建筑业PMI拆解为天气扰动与财政订单两条机制：对任意建筑链股票，按项目区域或收入区域暴露度量天气冲击，日度天气异常提供交易信号，财政订单作为低频验证。",
+        "removed_constraints": [
+          "解除仅限中国8月：可推广到其他有区域天气扰动和财政/基建订单数据的市场。",
+          "解除仅限建筑业PMI总量：用个股区域施工敞口替代全国共同值。"
+        ],
+        "retained_constraints": [
+          "必须保留极端天气对施工活动的短期扰动。",
+          "必须保留广义财政/新订单对建筑链需求的支撑线索。",
+          "需要可度量的区域施工暴露；无区域敞口或数据缺失的股票不纳入。"
+        ],
+        "proxies": [
+          "日度暴雨、台风、降雨异常等天气数据作为施工扰动代理；捕捉短期施工受阻与修复，失效于企业项目分散、施工不受天气约束或天气影响被财政订单完全对冲时。",
+          "个股区域收入占比、项目分布或施工合同区域分布作为暴露代理；失效于项目区域披露滞后或业务结构快速变化时。"
+        ],
+        "daily_driver": "日度极端天气异常及其消退，辅以建筑业新订单和投入品价格的月度验证。",
+        "cross_section": "各建筑链股票的项目区域和收入区域暴露不同，导致同日天气冲击下施工进度和预期盈利变化不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "8月PMI与BCI总量变化不大、结构分化，基本面尚待方向上的新信号，这可能是目前股票、利率均呈区间波动特征的背景之一。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文确有市场层面判断：总量景气缺乏方向性新信号，股票和利率缺少单边定价基础，因此更可能区间波动。但驱动来自月度PMI/BCI的方向变化；用日度股价波动或区间位置替代会变成技术指标，不是原文宏观机制。且结论作用于股票整体和利率，不产生个股同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0003",
+      "mechanism": "8月原材料购进价格、出厂价格环比分别上行3.4、2.6个点，两个指标前期连续4个月环比下行后明显反弹，原文据此推测8月PPI环比也大概率有所好转。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文只是用PMI原材料购进价格和出厂价格分项推测PPI环比，属于宏观指标预测；没有明确给出从PPI到股票收益或行业配置的投资判断和传导。PMI价格分项和PPI均为月度数据，日度商品价格虽可辅助预测PPI，但不能保留原文PMI调查→PPI的映射，也不产生个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "8月装备制造业景气环比持平、高技术行业自6月高位继续放缓；基础原材料行业可能受上游大宗品涨价提振；消费品行业7月受台风暴雨等天气影响大幅下行，8月环比上行1.2个点属于正常修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文显示行业PMI分化及其驱动：大宗品涨价提振基础原材料，高技术行业放缓，消费品受天气扰动后修复，可支持行业相对景气判断。但行业PMI为月度数据；日度商品价格和天气只能覆盖基础原材料和消费品的一部分，无法刻画高技术放缓等整体分化。且原文给出的是行业共同PMI，按行业映射到股票只能得到行业共同值，缺少可复用的个股层面敞口规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "8月新出口订单指数重回50以上，显示今年较好的出口环境仍没有太大变化；两个库存指标均有所下行，显示企业在库存管理上仍明显偏审慎；生产经营活动预期指数自6月后第二个月走低。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文通过新出口订单、生产、库存和生产经营活动预期描述外需韧性与企业库存审慎，可引申为外需相关需求有支撑但库存周期扩张受限。但核心观测均为月度PMI分项；日度航运价格或港口吞吐只能部分代理出口订单，无法同时刻画库存行为和生产经营活动预期。且原文给出的是总量PMI，未提供可复用的个股出口敞口或库存敞口规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "BCI显示营收预期上行、利润预期下行，原文估计和8月原材料价格上行带来的挤压效应有关；中间品价格前瞻指数上行至年内高点，消费品价格前瞻走低，意味着企业对PPI条线的预期高于CPI条线；库存、投资和招工前瞻指标下行，企业融资环境指数走低，原文估计8月新增信贷社融规模仍会在低位徘徊。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文通过BCI销售前瞻、利润前瞻、中间品与消费品价格前瞻、库存投资招工前瞻和企业融资环境，描述原材料价格上行带来的利润挤压、PPI与CPI预期分化以及信用扩张偏弱。该机制有投资含义，但核心观测是月度BCI调查和企业融资环境；日度商品价格只能代理成本挤压，无法刻画利润预期、价格前瞻、库存投资招工和融资环境。且原文为总量调查，未提供个股敞口规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "8月制造业PMI为49.8、环比上行0.6个点，好于过去10年8月环比均值上行0.1个点；但PMI是环比指标，今年8月好转幅度较大可能和7月基数偏低有关，7-8月绝对景气度均值49.5，与2023年以来同期及2019年同期水平大致相当。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文只是解释8月制造业PMI单月反弹受7月低基数和季节性影响，7-8月均值显示绝对景气仍偏弱；这是对月度PMI数据的技术性解读，没有给出从PMI基数到股票收益或行业配置的投资判断和传导。PMI为月度数据，且为总量指标，无法形成日度个股截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "生产指标7月一度收缩明显，原文认为可能和极端天气因素对数据的扰动有关，8月则恢复正常。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文认为7月生产指标一度收缩可能与极端天气扰动有关，8月恢复正常，这支持把7月生产走弱部分视为临时性噪声。但原文只给出总量生产指数和天气解释，没有给出行业、区域或企业层面的敞口规则；日度天气虽可观测，但无法从原文确定受影响股票集合，难以形成可复用的个股截面差异。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "CommodityPriceNetExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CommodityPriceNetExposure",
+            "entity": "Stocks with valid commodity-related revenue, total revenue, raw material cost, total operating cost, and daily oil/copper prices",
+            "family": "Commodity exposure",
+            "logic": "The report argues that a raw material price rebound benefits large firms but raises costs for medium firms. Generalized, firms with high commodity-related revenue share benefit from commodity price increases, while firms with high raw material cost share suffer. Net exposure is commodity-related revenue share minus raw material cost share. Daily oil and copper price returns provide the commodity price shock. Cross-sectional differences in net exposure generate different expected earnings sensitivity: higher net exposure times positive commodity return predicts higher relative return.",
+            "formula": "((COMMODITY_RELATED_REVENUE / TOTAL_REVENUE) - (RAW_MATERIAL_COST / TOTAL_OPERATING_COST)) * MEAN(PCT_CHANGE(OIL_PRICE, 20), PCT_CHANGE(COPPER_PRICE, 20))",
+            "operators": {
+              "MEAN": "Arithmetic average of the two commodity returns for each stock-day; no grouping; missing if either return is missing.",
+              "PCT_CHANGE": "For each commodity price series, compute (price_t / price_{t-20} - 1) using the latest available close on or before each A-share trading day; window=20 trading days; min_periods=21; no grouping; missing if insufficient history."
+            },
+            "inputs": {
+              "COMMODITY_RELATED_REVENUE": "Amount of operating revenue from commodity-related business segments (energy, metals, agricultural commodities, etc.) disclosed in the latest annual/semi-annual report announced on or before the observation date; reporting currency; low frequency; missing if no segment disclosure.",
+              "TOTAL_REVENUE": "Total operating revenue from the same report; reporting currency; low frequency; missing if not disclosed.",
+              "RAW_MATERIAL_COST": "Raw material cost amount from the cost breakdown in the same report; reporting currency; low frequency; missing if not disclosed.",
+              "TOTAL_OPERATING_COST": "Total operating cost from the same report; reporting currency; low frequency; missing if not disclosed.",
+              "OIL_PRICE": "Daily Brent crude oil price, USD/barrel, close, latest available on or before the A-share observation date; daily frequency.",
+              "COPPER_PRICE": "Daily LME copper price, USD/ton, close, latest available on or before the A-share observation date; daily frequency."
+            },
+            "daily_update_variables": [
+              "OIL_PRICE",
+              "COPPER_PRICE"
+            ],
+            "daily_change_mechanism": "Daily oil and copper prices update the 20-day commodity return, which multiplies the stock's net commodity exposure; the signal changes with commodity price moves even if exposures are unchanged.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; 20-trading-day commodity price return; financial exposures from the latest report announced on or before the observation date; no look-ahead.",
+            "comparison": "Cross-sectional comparison of net commodity exposure times 20-day commodity price return; higher value indicates more positive expected earnings sensitivity to commodity price increases.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Commodity-related revenue and raw material cost are extracted from the latest disclosed segment and cost notes; stocks without such disclosure are missing.",
+              "Oil and copper price returns proxy for the raw material price shock; other commodities are not included.",
+              "Net exposure is assumed stable over the 20-day return window; hedging, long-term contracts, and pass-through lags are not modeled.",
+              "Financial data are aligned by announcement date; no look-ahead.",
+              "Commodity prices are in USD; no FX adjustment is applied because the return is common across stocks and exposures are dimensionless.",
+              "Denominators must be positive; otherwise the stock-day is missing.",
+              "Missing data are not filled."
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "3eb79314cf8e19bb0ec0247f68d0f743a1910145316f3594f8edd5779fed03c9"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "OIL_PRICE：wind_catalog 中未找到日频布伦特原油价格或收盘价字段，无法计算20个交易日原油价格收益。",
+              "COPPER_PRICE：wind_catalog 中未找到日频LME铜价格或收盘价字段，无法计算20个交易日铜价收益。",
+              "RAW_MATERIAL_COST：wind_catalog 中未找到营业成本按成本要素拆分的原材料成本金额字段；AShareIncome 仅提供营业成本/营业总成本等合计数，AShareSalesSegment 仅提供主营业务成本按项目，无法重建原材料成本。",
+              "COMMODITY_RELATED_REVENUE：AShareSalesSegment 虽提供主营业务收入按项目，但缺少商品相关业务分类标识及与总营收同报告期口径的公告日字段，无法按定义识别商品相关业务收入。",
+              "因上述必要输入缺失，无法构建 CommodityPriceNetExposure 公式。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：OIL_PRICE：wind_catalog 中未找到日频布伦特原油价格或收盘价字段，无法计算20个交易日原油价格收益。；COPPER_PRICE：wind_catalog 中未找到日频LME铜价格或收盘价字段，无法计算20个交易日铜价收益。；RAW_MATERIAL_COST：wind_catalog 中未找到营业成本按成本要素拆分的原材料成本金额字段；AShareIncome 仅提供营业成本/营业总成本等合计数，AShareSalesSegment 仅提供主营业务成本按项目，无法重建原材料成本。；COMMODITY_RELATED_REVENUE：AShareSalesSegment 虽提供主营业务收入按项目，但缺少商品相关业务分类标识及与总营收同报告期口径的公告日字段，无法按定义识别商品相关业务收入。；因上述必要输入缺失，无法构建 CommodityPriceNetExposure 公式。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CommodityPriceNetExposure",
+            "entity": "Non-financial A-share stocks with a valid primary Wind industry classification, positive total operating revenue and non-missing operating cost in a consolidated financial report announced strictly before the observation date, valid daily close and preclose, and at least five commodity-producing industry peers with valid daily returns for the basket-return calculation.",
+            "family": "Commodity exposure",
+            "logic": "The report argues that a raw-material price rebound benefits firms with commodity-related revenue exposure while raising costs for firms with input-cost exposure. Generalizing away from the original large/medium-firm PMI labels, each stock's net commodity-price exposure is proxied by its commodity-producing industry membership minus its operating-cost-to-revenue ratio. A daily commodity shock is proxied by the equal-weight daily return of commodity-producing A-share peers, excluding the current stock. Stocks with higher net exposure should have more favorable expected earnings sensitivity to a positive commodity-price proxy move, while high-cost, low-commodity-revenue stocks should be more negatively affected. Cross-sectional differences arise from each stock's own industry-based commodity revenue exposure and its own operating cost ratio, and from the leave-one-out commodity peer basket when the stock itself is a commodity producer.",
+            "formula": "(COMMODITY_EXPOSURE(WIND_INDUSTRY_NAME) - LATEST_FIN_RATIO(OPER_COST, TOT_OPER_REV, FIN_ANN_DT, FIN_REPORT_PERIOD)) * COMMODITY_BASKET_RETURN(S_DQ_CLOSE, S_DQ_PRECLOSE, WIND_INDUSTRY_NAME)",
+            "operators": {
+              "COMMODITY_BASKET_RETURN": "For each observation date and current stock, compute each stock's daily return as S_DQ_CLOSE / S_DQ_PRECLOSE - 1 using valid same-day close and preclose. Identify commodity-producing stocks via COMMODITY_EXPOSURE(WIND_INDUSTRY_NAME)=1. Exclude the current stock from the peer set. Return the equal-weight arithmetic mean of valid commodity-peer daily returns; require at least 5 valid peers, otherwise missing. No additional grouping beyond observation date and commodity flag; no filling.",
+              "COMMODITY_EXPOSURE": "For each stock-day, use the latest effective primary Wind industry name on the observation date. Return 1 if the industry name indicates upstream commodity production (coal, oil/gas, non-ferrous metals, ferrous metals, or mining); return 0 for other non-financial industries; return missing for financial industries (bank, non-bank financial, diversified financial) and for missing industry classification. No grouping; string matching is by industry-name keywords, not by stock code.",
+              "LATEST_FIN_RATIO": "For each stock and observation date, among consolidated AShareIncome rows with FIN_ANN_DT strictly before the observation date, OPER_COST and TOT_OPER_REV both non-missing, and TOT_OPER_REV > 0, select the row with maximum FIN_ANN_DT; break ties by maximum FIN_REPORT_PERIOD; return OPER_COST / TOT_OPER_REV from that row. Missing if no qualifying row. No look-ahead; no filling."
+            },
+            "inputs": {
+              "WIND_INDUSTRY_NAME": "Latest effective primary Wind industry name for each stock on the observation date from AShareIndustriesClass; string; daily snapshot; missing if no effective classification.",
+              "OPER_COST": "Operating cost amount from the latest consolidated AShareIncome report announced strictly before the observation date; reporting currency; low frequency; missing if not disclosed.",
+              "TOT_OPER_REV": "Total operating revenue amount from the same latest consolidated AShareIncome report; reporting currency; low frequency; missing if not disclosed or non-positive.",
+              "FIN_ANN_DT": "Announcement date of the AShareIncome report; date; low frequency; used to align financial information availability; only reports with FIN_ANN_DT strictly before the observation date are used.",
+              "FIN_REPORT_PERIOD": "Report-period end date of the AShareIncome report; date; low frequency; used as a tie-breaker among reports with the same announcement date.",
+              "S_DQ_CLOSE": "Daily close price per share from AShareEODPrices; local trading currency; daily frequency; observation-date close; missing if not traded or no valid record.",
+              "S_DQ_PRECLOSE": "Previous close price per share from AShareEODPrices, adjusted for ex-rights as provided by the vendor; local trading currency; daily frequency; used with S_DQ_CLOSE to compute daily return; missing if zero or unavailable."
+            },
+            "daily_update_variables": [
+              "S_DQ_CLOSE",
+              "S_DQ_PRECLOSE"
+            ],
+            "daily_change_mechanism": "Each trading day's S_DQ_CLOSE and S_DQ_PRECLOSE update every stock's daily return; the equal-weight commodity-peer basket return is recomputed daily, changing the multiplicative commodity shock even when slow-moving industry and financial exposures are unchanged.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; daily stock returns use observation-day close/preclose; commodity basket return uses same-day returns of commodity-producing peers; financial ratio uses the latest consolidated report announced strictly before the observation date; no look-ahead; pre-2020 records are not read and insufficient windows remain missing.",
+            "comparison": "Cross-sectional comparison of signed net commodity exposure times the daily commodity-peer basket return; higher values indicate more favorable expected earnings sensitivity to the day's commodity-price proxy. On positive basket-return days, high commodity-revenue-exposure and low-cost-ratio stocks rank higher; on negative basket-return days, high-cost-ratio and low-revenue-exposure stocks rank higher.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Direct daily oil and copper price series and raw-material cost breakdown fields are not available in the mapped Wind tables; the daily equal-weight return of commodity-producing A-share industry peers is used as a tradable daily proxy for the commodity-price shock. This proxy also reflects equity-market and firm-specific factors and is a research convention, not a direct commodity price.",
+              "Commodity-related revenue exposure is proxied by primary Wind industry membership in upstream commodity-producing industries (coal, oil/gas, non-ferrous metals, ferrous metals, mining). This is coarser than segment-level commodity revenue and may misclassify diversified firms.",
+              "Input-cost exposure is proxied by operating cost divided by total operating revenue from AShareIncome. This includes all operating costs, not only raw materials, and is a broad proxy for cost sensitivity.",
+              "Financial firms are excluded because operating cost and revenue ratios are not comparable to industrial input-cost exposure. The exclusion is implemented through COMMODITY_EXPOSURE returning missing for financial industries.",
+              "Financial values are taken from consolidated statements; upstream must provide consolidated AShareIncome rows. Reports announced on the observation date are excluded to avoid same-day look-ahead; ties are resolved by the latest report period.",
+              "The commodity peer basket excludes the current stock and requires at least five valid peers; otherwise the stock-day is missing. This avoids mechanical self-inclusion for commodity producers.",
+              "No FX adjustment, hedging, long-term contract, or pass-through-lag modeling is applied. Missing data are not filled, so coverage varies by date and stock."
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "adjustment": "Direct daily oil/copper prices and raw-material cost breakdown are not mapped in the available Wind tables. The reconstruction keeps the net commodity-price exposure mechanism but changes the physical implementation: commodity revenue exposure is proxied by membership in upstream commodity-producing Wind industries; input-cost exposure is proxied by operating cost / total operating revenue from AShareIncome; the daily commodity shock is proxied by the equal-weight daily return of commodity-producing A-share peers, excluding the current stock. This resolves the previous unmapped fields while preserving daily cross-sectional variation and announcement-date alignment.",
+            "definition_sha256": "f05e5bdb809eaa2e80fcd2c9cc2ef52b4aad4489095455f38fca59c69e70b1ff"
+          },
+          "adjustment": "Direct daily oil/copper prices and raw-material cost breakdown are not mapped in the available Wind tables. The reconstruction keeps the net commodity-price exposure mechanism but changes the physical implementation: commodity revenue exposure is proxied by membership in upstream commodity-producing Wind industries; input-cost exposure is proxied by operating cost / total operating revenue from AShareIncome; the daily commodity shock is proxied by the equal-weight daily return of commodity-producing A-share peers, excluding the current stock. This resolves the previous unmapped fields while preserving daily cross-sectional variation and announcement-date alignment.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_preclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "less_oper_cost",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": "entry_dt"
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "The report argues that a raw-material price rebound benefits firms with commodity-related revenue exposure while raising costs for firms with input-cost exposure. Generalizing away from the original large/medium-firm PMI labels, each stock's net commodity-price exposure is proxied by its commodity-producing industry membership minus its operating-cost-to-revenue ratio. A daily commodity shock is proxied by the equal-weight daily return of commodity-producing A-share peers, excluding the current stock. Stocks with higher net exposure should have more favorable expected earnings sensitivity to a positive commodity-price proxy move, while high-cost, low-commodity-revenue stocks should be more negatively affected. Cross-sectional differences arise from each stock's own industry-based commodity revenue exposure and its own operating cost ratio, and from the leave-one-out commodity peer basket when the stock itself is a commodity producer.",
+      "formula": "(COMMODITY_EXPOSURE(WIND_INDUSTRY_NAME) - LATEST_FIN_RATIO(OPER_COST, TOT_OPER_REV, FIN_ANN_DT, FIN_REPORT_PERIOD)) * COMMODITY_BASKET_RETURN(S_DQ_CLOSE, S_DQ_PRECLOSE, WIND_INDUSTRY_NAME)",
+      "daily_update_variables": [
+        "S_DQ_CLOSE",
+        "S_DQ_PRECLOSE"
+      ],
+      "daily_change_mechanism": "Each trading day's S_DQ_CLOSE and S_DQ_PRECLOSE update every stock's daily return; the equal-weight commodity-peer basket return is recomputed daily, changing the multiplicative commodity shock even when slow-moving industry and financial exposures are unchanged.",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确原材料价格反弹在大中型企业间产生收入/成本再分配：上游价格对大企业景气偏提振，对中型企业构成成本压力。该机制可保留为商品价格冲击下的企业净敞口差异；布油、LME铜等商品价格有日度观测，个股可按商品相关收入占比与原材料成本占比形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格上行→资源品收入敞口企业受益、原材料成本敞口企业受压→不同企业景气和盈利预期分化。",
+            "generalized_logic": "将原文大/中型企业PMI分化理解为商品价格冲击下企业收入端与成本端敞口差异，而非固定企业规模标签；对任意股票按商品相关收入敞口和原材料成本敞口构造净敞口，日度商品价格变化提供冲击观测。",
+            "removed_constraints": [
+              "解除仅限中国8月PMI样本：机制可推广到任意商品价格冲击窗口。",
+              "解除大型/中型企业分类：用可观测的商品收入敞口与成本敞口替代企业规模标签，保留价格再分配机制。",
+              "解除PMI月度频率作为唯一观测：日度商品价格可作为冲击观测，月度PMI/BCI用于验证。"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的原材料价格变化作为外生或可观测冲击。",
+              "企业景气和盈利必须对投入成本或产出价格敏感。",
+              "需要可度量的商品收入敞口或原材料成本敞口；无敞口或数据缺失的股票不纳入。"
+            ],
+            "proxies": [
+              "日度布油、LME铜或商品指数收益作为原材料价格冲击代理；捕捉成本与收入价格变化，失效于价格被长协锁定、套保充分或传导时滞较长时。",
+              "财报或行业披露的商品相关收入占比、营业成本中原材料占比作为敞口代理；失效于敞口快速变化、披露滞后或企业业务结构频繁调整时。"
+            ],
+            "daily_driver": "日度原油、铜等商品价格变化及商品指数收益。",
+            "cross_section": "各股票商品收入敞口与原材料成本敞口不同，导致同日商品价格冲击下预期盈利和景气变化不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"当前实现未将当日有效收盘价和前收盘价作为因子有效条件；对于 close/preclose 缺失或 preclose 为 0 的股票，虽然 ret 为缺失，但只要行业敞口、财务比率和商品同业篮子有效，仍会计算出非缺失 factor，违背实体要求。应在最终 factor 上仅保留 valid_ret 为真的股票日，或将无效收益行的 factor 置为缺失。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"当前实现未将当日有效收盘价和前收盘价作为因子有效条件；对于 close/preclose 缺失或 preclose 为 0 的股票，虽然 ret 为缺失，但只要行业敞口、财务比率和商品同业篮子有效，仍会计算出非缺失 factor，违背实体要求。应在最终 factor 上仅保留 valid_ret 为真的股票日，或将无效收益行的 factor 置为缺失。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "行业分类未限定 levelnum=1，且用 any 聚合同一 entry_dt 的多条行业记录，可能把子行业或混合行业误判为商品/金融；应只取观察日最新有效的一级行业名称，再按关键词返回 1/0/缺失。；将缺失的 s_info_windcode 直接 astype(str) 会生成字符串 \"nan\" 并作为伪证券参与合并和输出；应在类型转换前剔除缺失证券代码，确保最终 instrument 来自有效 s_info_windcode。；合并报表识别中 \"consolidated\" 文本分支未排除 \"single\"/单季，可能把单季合并报表误当作累计合并报表；应统一排除单季记录，仅保留累计合并报表。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "行业代码表先过滤 levelnum==1 再与 AShareIndustriesClass 关联，但股票记录的主行业代码通常是具体行业（煤炭、石油天然气、有色金属、钢铁、采矿等），并非一级行业，导致关联后行业名称大量缺失，COMMODITY_EXPOSURE 和因子全为缺失。应取消 levelnum==1 过滤，直接使用最新有效主行业代码对应的行业名称进行关键词判断。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "WeatherDisruptionConstructionExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: Previous plan required regional daily severe-weather indicators and regional construction revenue. A possible alternative exposure mapping is company registered province from AShareDescription plus construction revenue share from AShareSalesSegment/Income, but the available Wind capabilities provide no daily province-level extreme-weather, precipitation, or warning field. Without that daily observation, the weather-disruption shock cannot be observed and the signal would degenerate into a generic construction-sector beta if daily sector returns or volatility were used as substitutes. That would not preserve the original economic mechanism; therefore no implementable daily cross-sectional WeatherDisruptionConstructionExposure factor is available.",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确极端天气造成部分地区施工进度放缓，同时建筑业新订单和投入品价格上行显示广义财政落地有影响但尚不足以提升整体景气。天气是可日度观测的事件，个股可按区域施工收入或项目暴露形成同日截面差异；广义财政订单可作为低频验证。",
+          "generalization": {
+            "core_mechanism": "极端天气→部分地区施工进度放缓→建筑业景气承压；广义财政落地→新订单和投入品价格上行→后续建筑链需求存在修复线索。",
+            "generalized_logic": "将原文全国建筑业PMI拆解为天气扰动与财政订单两条机制：对任意建筑链股票，按项目区域或收入区域暴露度量天气冲击，日度天气异常提供交易信号，财政订单作为低频验证。",
+            "removed_constraints": [
+              "解除仅限中国8月：可推广到其他有区域天气扰动和财政/基建订单数据的市场。",
+              "解除仅限建筑业PMI总量：用个股区域施工敞口替代全国共同值。"
+            ],
+            "retained_constraints": [
+              "必须保留极端天气对施工活动的短期扰动。",
+              "必须保留广义财政/新订单对建筑链需求的支撑线索。",
+              "需要可度量的区域施工暴露；无区域敞口或数据缺失的股票不纳入。"
+            ],
+            "proxies": [
+              "日度暴雨、台风、降雨异常等天气数据作为施工扰动代理；捕捉短期施工受阻与修复，失效于企业项目分散、施工不受天气约束或天气影响被财政订单完全对冲时。",
+              "个股区域收入占比、项目分布或施工合同区域分布作为暴露代理；失效于项目区域披露滞后或业务结构快速变化时。"
+            ],
+            "daily_driver": "日度极端天气异常及其消退，辅以建筑业新订单和投入品价格的月度验证。",
+            "cross_section": "各建筑链股票的项目区域和收入区域暴露不同，导致同日天气冲击下施工进度和预期盈利变化不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "WeatherDisruptionConstructionExposure",
+            "entity": "Stocks with valid regional construction revenue, total construction revenue, and daily regional extreme weather indicators",
+            "family": "Weather disruption",
+            "logic": "The report argues that extreme weather slowed construction progress, while fiscal orders supported new orders but not enough to lift overall construction PMI. Generalized, construction firms with more revenue in regions under severe weather have greater near-term delay exposure. Daily weather warnings identify affected regions; regional revenue shares give stock-specific exposure. Higher exposure predicts lower near-term relative return; when weather clears, exposure falls.",
+            "formula": "SUM_OVER_REGIONS(REGIONAL_CONSTRUCTION_REVENUE * REGIONAL_EXTREME_WEATHER_INDICATOR) / TOTAL_CONSTRUCTION_REVENUE",
+            "operators": {
+              "SUM_OVER_REGIONS": "For each stock and observation date, sum the product of the stock's regional construction revenue and the region's daily extreme weather indicator over all regions with both data available; regions with missing weather indicator are excluded unless the weather source explicitly reports no warning (then 0); if no region remains, output missing; no time window."
+            },
+            "inputs": {
+              "REGIONAL_CONSTRUCTION_REVENUE": "Construction revenue amount by province/region for the stock, from the latest geographic segment disclosure announced on or before the observation date; reporting currency; low frequency; stock-region panel; missing if no geographic breakdown.",
+              "TOTAL_CONSTRUCTION_REVENUE": "Total construction revenue for the stock from the same report; reporting currency; low frequency; missing if not disclosed.",
+              "REGIONAL_EXTREME_WEATHER_INDICATOR": "Daily binary indicator by province/region, 1 if the region has an active severe weather warning (rainstorm, typhoon, etc.) that affects outdoor construction on that day, 0 otherwise; from public meteorological authority; daily frequency; region-day panel."
+            },
+            "daily_update_variables": [
+              "REGIONAL_EXTREME_WEATHER_INDICATOR"
+            ],
+            "daily_change_mechanism": "Each trading day's regional extreme weather indicator changes the set of affected regions and thus the stock-specific share of construction revenue under severe weather; the signal changes when weather warnings are issued or lifted.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; same-day regional weather indicator; regional construction revenue shares from the latest report announced on or before the observation date; no look-ahead.",
+            "comparison": "Cross-sectional comparison of the share of construction revenue in regions under extreme weather; higher value indicates greater near-term construction delay exposure.",
+            "expected_direction": -1,
+            "assumptions": [
+              "Regional construction revenue is from the latest geographic segment disclosure; stocks without geographic breakdown are missing.",
+              "Extreme weather indicator is binary and based on public severe weather warnings; it proxies for construction disruption but does not measure actual site-level downtime.",
+              "The daily signal captures the weather disruption component only; fiscal order support is not included because firm-level daily mapping is unavailable.",
+              "Regional mapping uses province-level; if a firm reports broader regions, mapping is approximate.",
+              "Weather indicator is same-day and revenue shares are from prior announcements; no look-ahead.",
+              "Denominator must be positive; otherwise the stock-day is missing.",
+              "Missing data are not filled."
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "600767069b5f437958bc5662d8a9d123fb4e825d5ad9980989a4e8571d972ea4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "REGIONAL_EXTREME_WEATHER_INDICATOR：wind_catalog 中未找到按省份/地区的日频极端天气或气象预警指标字段，无法识别每日受影响的施工区域。",
+              "REGIONAL_CONSTRUCTION_REVENUE：AShareSalesSegment 仅提供主营业务收入按项目，未提供省份/地区代码或建筑业务标识，无法将区域建筑收入与日频天气指标按地区关联。",
+              "TOTAL_CONSTRUCTION_REVENUE：wind_catalog 中未找到按建筑业务口径的总收入字段；AShareIncome 仅有营业总收入/营业收入，无法确认建筑业务总收入。",
+              "因上述必要输入缺失，无法构建 WeatherDisruptionConstructionExposure 公式。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：REGIONAL_EXTREME_WEATHER_INDICATOR：wind_catalog 中未找到按省份/地区的日频极端天气或气象预警指标字段，无法识别每日受影响的施工区域。；REGIONAL_CONSTRUCTION_REVENUE：AShareSalesSegment 仅提供主营业务收入按项目，未提供省份/地区代码或建筑业务标识，无法将区域建筑收入与日频天气指标按地区关联。；TOTAL_CONSTRUCTION_REVENUE：wind_catalog 中未找到按建筑业务口径的总收入字段；AShareIncome 仅有营业总收入/营业收入，无法确认建筑业务总收入。；因上述必要输入缺失，无法构建 WeatherDisruptionConstructionExposure 公式。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: Previous plan required regional daily severe-weather indicators and regional construction revenue. A possible alternative exposure mapping is company registered province from AShareDescription plus construction revenue share from AShareSalesSegment/Income, but the available Wind capabilities provide no daily province-level extreme-weather, precipitation, or warning field. Without that daily observation, the weather-disruption shock cannot be observed and the signal would degenerate into a generic construction-sector beta if daily sector returns or volatility were used as substitutes. That would not preserve the original economic mechanism; therefore no implementable daily cross-sectional WeatherDisruptionConstructionExposure factor is available."
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "0b1c7abe98acf47172d26eb7f7ecb95ded36698c6d8a9059bf243b25a21c94b8",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T120130_499837Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "0b1c7abe98acf47172d26eb7f7ecb95ded36698c6d8a9059bf243b25a21c94b8",
+    "source_line_count": 236,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "14_500056301_20260831_8601902722950329414.md",
+  "source_index": 107
+}

@@ -1,0 +1,304 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797507574.0416095,
+    "tokens": "输入 125,933  输出 266,484  合计 392,417"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "学大教育盈利预期修正与估值",
+      "mechanism": "Q2业绩超预期推动全年盈利预测上调，盈利增长与目标估值倍数提供上行空间",
+      "causal_chain": "原文判断26Q2业绩超预期并看好中长期成长逻辑；26Q2营收、归母净利润、扣非归母净利润同比分别+15.2%、+34.6%、+42.4%，基于此上调26-28年归母净利润至3.1、3.9、4.7亿元，对应PE 13.7、11.0、9.1x，给予26年20xPE、合理价值51.59元，当前价格35.22元。业绩超预期推动盈利预测上修，盈利增长与目标估值倍数提供上行空间；预期盈利预测上调幅度和单季利润增速可作为盈利修正类跟踪变量。",
+      "observable_variables": [
+        "单季营业收入同比",
+        "单季归母净利润同比",
+        "单季扣非归母净利润同比",
+        "全年归母净利润预测及调整幅度",
+        "目标PE",
+        "当前价格与合理价值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s17"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出26Q2业绩超预期并基于此上调全年盈利预测，形成“业绩超预期→分析师盈利预测上修→估值/价格调整”的投资传导链，具备投资逻辑。日频上可用分析师一致预期净利润/EPS的每日修正幅度与修正广度刻画，事件本身保留为盈利惊喜；目标PE、合理价值和当前价格属于案例估值判断，应解除。该规则可复用于有分析师覆盖和盈利预测数据的股票，按盈利惊喜与预测修正幅度形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "业绩超预期触发分析师上调未来盈利预测，盈利预测上修进一步带来价格正向调整。",
+        "generalized_logic": "对具备分析师覆盖和盈利预测数据的股票，正向盈利惊喜及随后一致预期上修幅度更大的公司，预期获得更高的后续超额收益；不限定教育行业或学大教育本身。",
+        "removed_constraints": [
+          "解除学大教育单一公司限制：原文公司是机制证据，其他有分析师覆盖和盈利预测的股票可同口径计算。",
+          "解除教育培训行业限制：盈利惊喜与预测修正机制不依赖行业。",
+          "解除26年20xPE、合理价值51.59元、当前价格35.22元等案例估值参数：这些是报告特定判断，不是通用机制的必要条件。",
+          "解除2026-2028年具体盈利预测数值：保留预测修正方向与幅度，不保留具体常数。"
+        ],
+        "retained_constraints": [
+          "必须存在业绩发布或盈利惊喜事件，事件本身驱动预测修正，不能删除。",
+          "必须具备分析师一致盈利预测或可比的预测修正数据，否则无法观测机制。",
+          "预测修正应与公司未来盈利相关，不能仅用无关行情或机械衰减替代。"
+        ],
+        "proxies": [
+          "分析师一致预期净利润或EPS的每日修正幅度与修正广度，直接捕捉盈利预测上修。",
+          "实际业绩相对一致预期的盈利惊喜，捕捉预测修正的触发事件；局限是依赖分析师覆盖、预期数据质量和事件窗口。",
+          "业绩公告后的分析师评级/目标价调整可作为辅助代理，但目标价本身主观性强，不宜单独作为核心变量。"
+        ],
+        "daily_driver": "每日新增的分析师一致盈利预测修正、修正广度以及业绩公告后的预测上修事件。",
+        "cross_section": "各股在盈利惊喜方向与幅度、分析师预测上修幅度、覆盖分析师数量及修正广度上的差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "全日制招生人数和在校生规模增长驱动核心教育培训服务收入增长",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确将全日制招生人数和在校生规模增长与教育培训服务收入增长相连，具备投资判断与传导机制。但招生人数、在校生规模属于半年度/季度披露的低频经营数据，缺乏与机制直接相关的每日新增观测；搜索热度、校区开业等代理不在原文证据内且可靠性不足，不能作为日频信号。该规则可复用于其他披露同类招生/在校生数据的教育公司，形成截面比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "收入增长带来的规模效应和销售、管理费用率下降共同提升毛利率与归母净利率",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持收入增长摊薄固定成本、费用率下降提升毛利率和净利率的规模效应与运营效率机制，属于可检验的盈利传导逻辑。但毛利率、销售/管理费用率、归母净利率均为定期财务披露指标，无法用每日新增观测直接刻画；只能沿用旧值或等待季报/半年报更新。该规则可复用于有财务报表的公司进行截面比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "销售商品、提供劳务收到的现金增速领先反映旺季需求和竞争力，预示后续收入与全年业绩",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提出销售商品、提供劳务收到的现金增速领先反映旺季需求和竞争力，并预示后续收入与全年业绩，具备现金流领先收入的传导机制。但单季收款及收款增速与营收增速差来自季度财务披露，没有直接对应的每日新增观测；用股价或无关高频数据拼接不能代表该机制。该规则可复用于披露收款数据的公司，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "合同负债增长形成未来收入储备，奠定全年收入增长基础",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将合同负债增长解释为已收款未确认培训服务形成的未来收入储备，并认为其奠定全年增长基础，具备预收型业务收入领先机制。但合同负债余额及同比增速为定期报表数据，缺乏与机制直接相关的每日新增观测；只能等待季报/半年报更新。该规则可复用于有合同负债披露的预收型公司，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "使用权资产与租赁负债边际正增表明教学场地和产能扩张，支撑长期增长持续性",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文认为使用权资产与租赁负债边际正增验证教学场地和产能扩张，并支撑更长期收入增长，具备产能扩张领先增长的传导机制。但使用权资产、租赁负债及环比变化来自定期资产负债表披露，没有直接对应的每日新增观测；租赁公告或校区开业信息并非原文证据且难以稳定日频化。该规则可复用于披露租赁产能数据的公司，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "普高录取比例持续提升带来高中阶段培训需求高景气，公司作为优质供给受益",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提出普高录取比例提升带来高中阶段培训需求高景气，公司作为优质供给受益，具备行业需求到公司招生的传导机制。但普高录取比例属于年度/区域统计变量，不是每日新增观测；政策新闻等代理无法稳定、直接刻画该机制。该逻辑可通过公司高中培训业务敞口形成截面差异，但日频条件不成立。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "PostEarningsConsensusRevision",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PostEarningsConsensusRevision",
+            "entity": "具备当前FY1分析师一致净利润预测、最近一期业绩公告、公告前同报告期一致净利润预测，且分母非零的A股股票",
+            "family": "盈利惊喜与分析师预测修正",
+            "logic": "原文判断公司Q2业绩超预期后上调全年盈利预测，并据此看好后续价格表现，形成“业绩超预期→分析师上调未来盈利预测→价格正向调整”的传导链。推广到横截面：当公司最新披露利润超过公告前市场一致预期，且公告后FY1一致净利润预测相对公告前锚点出现上修时，说明基本面信息正被分析师纳入未来盈利预测，预期后续收益更强。个股差异来自每只股票自身的盈利惊喜幅度和公告后一致预期上修幅度，而非行业、公司或案例估值参数。",
+            "formula": "((ACTUAL_NET_PROFIT_LATEST - CONSENSUS_NET_PROFIT_SAME_PERIOD_PRE_ANNOUNCEMENT) / abs(CONSENSUS_NET_PROFIT_SAME_PERIOD_PRE_ANNOUNCEMENT)) * ((CONSENSUS_NET_PROFIT_FY1 - CONSENSUS_NET_PROFIT_FY1_AT_LAST_EARNINGS_ANNOUNCEMENT) / abs(CONSENSUS_NET_PROFIT_FY1_AT_LAST_EARNINGS_ANNOUNCEMENT))",
+            "operators": {
+              "ABS": "取绝对值；参数缺失时结果缺失，分母为零时该股票当日信号缺失"
+            },
+            "inputs": {
+              "ACTUAL_NET_PROFIT_LATEST": "每只股票最新已披露报告期的归母净利润实际值，人民币元，低频财务数据；仅在对应业绩公告时间戳之后按观察日实际可得版本使用，缺失则该股票当日不计算",
+              "CONSENSUS_NET_PROFIT_SAME_PERIOD_PRE_ANNOUNCEMENT": "每只股票在该次业绩公告前最后一个可得时点，针对同一报告期的分析师一致归母净利润预测，人民币元，低频快照；不得使用公告后修正值回填，缺失则不计算",
+              "CONSENSUS_NET_PROFIT_FY1": "每只股票观察日收盘时可见的当前财年分析师一致归母净利润预测，人民币元，日频快照；按公告与研报发布时点对齐，缺失则当日不计算",
+              "CONSENSUS_NET_PROFIT_FY1_AT_LAST_EARNINGS_ANNOUNCEMENT": "每只股票最近一次业绩公告前最后一个可得时点的当前财年分析师一致归母净利润预测，人民币元，低频事件锚点快照；必须在公告前可得，缺失则不计算"
+            },
+            "daily_update_variables": [
+              "CONSENSUS_NET_PROFIT_FY1"
+            ],
+            "daily_change_mechanism": "每个A股交易日读取当日可见的FY1一致净利润预测，并与最近业绩公告前锚点比较形成公告后预测修正项；即使盈利惊喜固定，新的日频一致预测更新也会改变预测修正项和最终信号值。若一致预测无更新、缺失或分母为零，则信号保持不变或缺失。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；业绩实际值与公告前一致预期为低频事件锚点，FY1一致预测为当日日频快照；不使用2020-01-01之前原始记录，窗口或事件锚点不足时保留缺失。",
+            "comparison": "按同日横截面比较该乘积值，数值越高表示盈利惊喜越正向且业绩公告后FY1一致净利润预测上修幅度越大；不做固定阈值或行业内排名。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文的业绩超预期与上调全年盈利预测是机制证据，不保留学大教育、教育行业、26年20xPE、合理价值51.59元或当前价格35.22元等案例参数。",
+              "盈利惊喜以最新披露归母净利润实际值相对公告前同报告期一致预期衡量，假设二者口径一致且公告前一致预期未受公告后信息污染。",
+              "公告后预测修正以观察日FY1一致净利润预测相对最近业绩公告前FY1一致净利润预测衡量，假设FY1对应同一预测年度且供应商已按实际可得时点维护快照。",
+              "若任一输入缺失、公告前锚点缺失、或任一分母为零，则当日该股票信号缺失，不用案例值、行业中位数或全样本最新值替代。",
+              "分析师一致预测的汇总口径由上游供应商确定，本因子只要求同一股票同一观察日使用同一口径的可得快照。",
+              "盈利惊喜与预测修正的乘积用于刻画方向一致性，正向惊喜配合上修得到更高信号，负向惊喜或下修会降低或反转信号；该可分离乘法形式是研究约定，原文未明确给出。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "d66b472b4dbf94465ffc6a6c27d41eb4b441f39da16f2d60352e9b915a9f0784"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "net_profit_avg",
+                  "consen_data_cycle_typ",
+                  "s_est_yeartype"
+                ],
+                "date_filter_column": "est_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断公司Q2业绩超预期后上调全年盈利预测，并据此看好后续价格表现，形成“业绩超预期→分析师上调未来盈利预测→价格正向调整”的传导链。推广到横截面：当公司最新披露利润超过公告前市场一致预期，且公告后FY1一致净利润预测相对公告前锚点出现上修时，说明基本面信息正被分析师纳入未来盈利预测，预期后续收益更强。个股差异来自每只股票自身的盈利惊喜幅度和公告后一致预期上修幅度，而非行业、公司或案例估值参数。",
+      "formula": "((ACTUAL_NET_PROFIT_LATEST - CONSENSUS_NET_PROFIT_SAME_PERIOD_PRE_ANNOUNCEMENT) / abs(CONSENSUS_NET_PROFIT_SAME_PERIOD_PRE_ANNOUNCEMENT)) * ((CONSENSUS_NET_PROFIT_FY1 - CONSENSUS_NET_PROFIT_FY1_AT_LAST_EARNINGS_ANNOUNCEMENT) / abs(CONSENSUS_NET_PROFIT_FY1_AT_LAST_EARNINGS_ANNOUNCEMENT))",
+      "daily_update_variables": [
+        "CONSENSUS_NET_PROFIT_FY1"
+      ],
+      "daily_change_mechanism": "每个A股交易日读取当日可见的FY1一致净利润预测，并与最近业绩公告前锚点比较形成公告后预测修正项；即使盈利惊喜固定，新的日频一致预测更新也会改变预测修正项和最终信号值。若一致预测无更新、缺失或分母为零，则信号保持不变或缺失。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出26Q2业绩超预期并基于此上调全年盈利预测，形成“业绩超预期→分析师盈利预测上修→估值/价格调整”的投资传导链，具备投资逻辑。日频上可用分析师一致预期净利润/EPS的每日修正幅度与修正广度刻画，事件本身保留为盈利惊喜；目标PE、合理价值和当前价格属于案例估值判断，应解除。该规则可复用于有分析师覆盖和盈利预测数据的股票，按盈利惊喜与预测修正幅度形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "业绩超预期触发分析师上调未来盈利预测，盈利预测上修进一步带来价格正向调整。",
+            "generalized_logic": "对具备分析师覆盖和盈利预测数据的股票，正向盈利惊喜及随后一致预期上修幅度更大的公司，预期获得更高的后续超额收益；不限定教育行业或学大教育本身。",
+            "removed_constraints": [
+              "解除学大教育单一公司限制：原文公司是机制证据，其他有分析师覆盖和盈利预测的股票可同口径计算。",
+              "解除教育培训行业限制：盈利惊喜与预测修正机制不依赖行业。",
+              "解除26年20xPE、合理价值51.59元、当前价格35.22元等案例估值参数：这些是报告特定判断，不是通用机制的必要条件。",
+              "解除2026-2028年具体盈利预测数值：保留预测修正方向与幅度，不保留具体常数。"
+            ],
+            "retained_constraints": [
+              "必须存在业绩发布或盈利惊喜事件，事件本身驱动预测修正，不能删除。",
+              "必须具备分析师一致盈利预测或可比的预测修正数据，否则无法观测机制。",
+              "预测修正应与公司未来盈利相关，不能仅用无关行情或机械衰减替代。"
+            ],
+            "proxies": [
+              "分析师一致预期净利润或EPS的每日修正幅度与修正广度，直接捕捉盈利预测上修。",
+              "实际业绩相对一致预期的盈利惊喜，捕捉预测修正的触发事件；局限是依赖分析师覆盖、预期数据质量和事件窗口。",
+              "业绩公告后的分析师评级/目标价调整可作为辅助代理，但目标价本身主观性强，不宜单独作为核心变量。"
+            ],
+            "daily_driver": "每日新增的分析师一致盈利预测修正、修正广度以及业绩公告后的预测上修事件。",
+            "cross_section": "各股在盈利惊喜方向与幅度、分析师预测上修幅度、覆盖分析师数量及修正广度上的差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少 statement_type 到合并报表的映射，代码按 statement_type 排序取最后会随机选到母公司或调整报表，导致归母净利润实际值口径错误；应明确使用合并报表口径或报告无法实现。；缺少 consen_data_cycle_typ/s_est_yeartype 到一致预测口径的映射，代码按枚举排序取最后会在不同快照日混用不同汇总口径，导致 surprise 和 revision 不可比；应明确固定口径或报告无法实现。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "未按 period 要求剔除 2020-01-01 之前的原始记录：代码只过滤了交易日，income 和 consensus 仍使用 2019 年及更早的公告/预测作为事件锚点，导致 2020 年初因子使用了范围外数据。应在构建事件和一致预期快照前按 actual_ann_dt、est_dt 过滤到 2020-01-01 起，锚点不足则保留缺失。；未使用 s_est_yeartype、consen_data_cycle_typ 限定 FY1 全年一致预测：当前仅按 est_report_dt 年份匹配，会把同年的季度/中报预测、不同预测周期或其他年份类型混入 CONSENSUS_NET_PROFIT_FY1 及其公告前锚点，导致预测修正项口径错误。应按 Wind 字段定义筛选 FY1 全年预测并保持同一汇总口径后再做 as-of 对齐。；业绩公告事件使用 allow_exact_matches=True，公告日当天即视为可用；若公告在收盘后发布，会在观察日收盘因子中引入未来数据。应改为公告日之后才生效（或按实际可得时间戳顺延至下一交易日），并保持公告前一致预期锚点严格早于公告。；实际净利润事件按 actual_ann_dt 取最近公告，且 statement_type 只参与排序未用于筛选：后续对旧报告期的更正/重述可能覆盖更新报告期，或取到非目标报表口径，偏离“最新已披露报告期”的归母净利润。应按观察日选择已披露的最新 report_period，再取该报告期在当日可见的最新版本，并按 Wind 定义限定正确报表类型。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "642da473ab8857a9bca97cdb123ad75d3a24a84bacf10edc74959d6cf40ef4a0",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T114837_942169Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "642da473ab8857a9bca97cdb123ad75d3a24a84bacf10edc74959d6cf40ef4a0",
+    "source_line_count": 340,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 2,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "14_500056277_20260831_3907375552500109964.md",
+  "source_index": 105
+}

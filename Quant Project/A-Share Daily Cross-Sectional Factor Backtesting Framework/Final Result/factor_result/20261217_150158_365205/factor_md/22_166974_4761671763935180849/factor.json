@@ -1,0 +1,613 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 4,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797570001.966761,
+    "tokens": "输入 82,046  输出 176,584  合计 258,630"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "珠江啤酒毛利率",
+      "mechanism": "产品结构升级和原材料占营业成本比重下降支撑毛利率改善；Q2毛利率同比承压，需结合费用优化判断盈利能力。",
+      "causal_chain": "原文判断结构升级持续、盈利能力提升；传导路径为26H1毛利率52.4%同比+0.6pp，原材料占营业成本比重同比-0.3pp至71.4%，但26Q2毛利率54.2%同比-1.9pp；预期结构升级和成本红利对毛利率形成支撑，季度间存在波动。",
+      "observable_variables": [
+        "毛利率",
+        "原材料占营业成本比重",
+        "高档产品收入占啤酒收入比重",
+        "吨价",
+        "营业成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文把产品结构升级和原材料成本占比下降作为毛利率改善来源，具备投资传导。日频上可用原材料和包材价格变动作为成本侧新增观测，并用公司成本占比构造敞口；各公司成本结构、套保和提价能力不同，可形成同日截面差异。产品结构侧仍需低频披露辅助。",
+      "generalization": {
+        "core_mechanism": "产品结构升级与原材料成本占比下降共同支撑毛利率；季度毛利率会受结构、成本、费用和基数影响而波动。",
+        "generalized_logic": "可迁移至披露成本结构、存在原材料或包材价格暴露的食品饮料等公司：每日原材料和包材价格变动形成成本冲击，个股因成本占比、产品结构、套保和提价能力不同而呈现不同毛利率敏感度；产品结构用低频数据辅助。",
+        "removed_constraints": [
+          "解除仅限珠江啤酒的个案限制，保留毛利率机制并允许同口径迁移到其他有成本拆分的消费品公司。",
+          "解除26H1和26Q2具体报告期及具体毛利率数值限制，改为滚动可用披露。",
+          "不要求原文直接给出日频变量，允许用有经济依据的投入品价格代理。"
+        ],
+        "retained_constraints": [
+          "必须保留原材料或包材成本暴露这一必要条件，否则日频价格冲击与毛利率传导不成立。",
+          "产品结构升级口径需与公司高端或高毛利产品划分一致，不能用普通销量替代。",
+          "日频代理只覆盖成本侧，结构侧仍需低频披露辅助，并需说明套保、提价和库存滞后会削弱传导。"
+        ],
+        "proxies": [
+          "每日大麦、麦芽、铝材、玻璃、瓦楞纸等价格或期货价格，作为原材料和包材成本冲击代理；捕捉成本端毛利率压力。失效情形：公司套保充分、提价顺畅、产品结构变化主导或成本占比披露严重滞后。",
+          "公司披露的原材料和包材成本占比作为个股敞口，需定期更新。"
+        ],
+        "daily_driver": "每日原材料和包材价格的新增变动，以及其与个股成本敞口的匹配。",
+        "cross_section": "各公司原材料和包材成本占比、产品结构、套保比例、提价能力和库存周期不同，导致同日成本冲击对毛利率预期的影响不同。"
+      }
+    },
+    {
+      "entity": "珠江啤酒新产品与高端产品矩阵",
+      "mechanism": "推出茉莉花茶啤、珠江干啤等新产品，丰富高端产品矩阵，支持高档啤酒持续放量。",
+      "causal_chain": "原文判断高端啤酒持续放量；传导路径为新产品增加高端SKU和消费场景覆盖，丰富高端产品矩阵；预期高档销量和收入增长。",
+      "observable_variables": [
+        "茉莉花茶啤/珠江干啤等新产品",
+        "新上市产品数量",
+        "高档啤酒销量同比增速",
+        "高档产品收入同比增速",
+        "高档产品收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "推出高端新产品丰富产品矩阵，可提升高端SKU覆盖和消费场景触达，进而支持高档销量和收入增长。新品发布、上市备案、电商上架和渠道铺货事件可按日观测并形成事件强度；各公司高端新品数量、价格带和渠道覆盖不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "推出高端新产品丰富产品矩阵，提升高端SKU覆盖和消费场景触达，进而支持高档啤酒销量和收入增长。",
+        "generalized_logic": "可迁移至具有高端化战略的食品饮料和啤酒公司：每日可观测的新品发布、上市备案、电商上架和渠道铺货事件形成产品创新强度，个股因高端新品数量、价格带和渠道覆盖不同而具备截面差异；需保留高端价格带和真实上市事件。",
+        "removed_constraints": [
+          "解除仅限珠江啤酒及茉莉花茶啤、珠江干啤具体SKU的限制。",
+          "解除26H1报告期限制，改为滚动事件窗口。",
+          "不要求原文列出日频变量，允许用公告和电商上新等事件代理。"
+        ],
+        "retained_constraints": [
+          "必须是高端或次高端价格带的新品，普通新品不能计入高端化机制。",
+          "事件需可验证为真实上市或发布，不能仅用传闻或未上架产品。",
+          "需保留产品创新到高端销量和收入的传导，不能用新品数量直接替代盈利。"
+        ],
+        "proxies": [
+          "公司公告、新闻稿、电商平台上新、备案和渠道铺货事件计数；捕捉高端产品供给扩张。失效情形：新品发布后动销失败、铺货不足、事件披露遗漏或价格带划分不清。"
+        ],
+        "daily_driver": "每日新增的高端新品发布、上市或上架事件。",
+        "cross_section": "各公司每日新增高端SKU数量、价格带定位、渠道覆盖和品牌力不同。"
+      }
+    },
+    {
+      "entity": "珠江啤酒现饮场景风险",
+      "mechanism": "现饮场景恢复不及预期会削弱啤酒消费需求，对公司销量和收入形成下行风险。",
+      "causal_chain": "原文风险提示现饮场景恢复不及预期；传导路径为现饮场景消费恢复偏慢导致啤酒需求承压；预期对销量和收入形成负面冲击。",
+      "observable_variables": [
+        "现饮场景恢复程度",
+        "现饮渠道啤酒消费",
+        "公司啤酒销量同比增速",
+        "营业收入同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "现饮场景恢复不及预期会削弱现饮渠道啤酒消费，进而使销量和收入承压，属于可检验的负面投资逻辑。每日线下餐饮、酒吧客流或城市出行强度可作为现饮场景代理；各公司现饮收入占比和区域布局不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "现饮场景恢复不及预期会削弱现饮渠道啤酒消费，进而使公司销量和收入承压。",
+        "generalized_logic": "可迁移至现饮渠道收入占比较高的啤酒和饮料公司：每日线下餐饮、酒吧、夜间消费客流或城市出行强度作为现饮场景代理，个股因现饮收入占比和区域布局不同而呈现不同需求敏感度。",
+        "removed_constraints": [
+          "解除仅限珠江啤酒的个案限制。",
+          "解除风险提示原文表述和季度销量数据限制，允许用日频线下客流代理。",
+          "不要求原文直接给出日频变量。"
+        ],
+        "retained_constraints": [
+          "必须保留现饮场景这一状态变量，不能用一般社零或非现饮数据替代。",
+          "需要公司现饮渠道收入占比或可估计敞口，否则只能得到行业共同值。",
+          "日频代理需反映线下消费客流，且需说明外卖、零售替代和天气节假日干扰。"
+        ],
+        "proxies": [
+          "每日餐饮和酒吧客流、夜间消费活跃度、城市出行强度、预订排队数据等；捕捉现饮场景恢复程度。失效情形：外卖和零售渠道替代、天气异常、节假日错位、数据覆盖偏差。"
+        ],
+        "daily_driver": "每日线下餐饮和酒吧客流或城市出行强度的新增变化。",
+        "cross_section": "各公司现饮渠道收入占比、区域布局和产品组合不同，对同日线下客流冲击的敏感度不同。"
+      }
+    },
+    {
+      "entity": "珠江啤酒高端化竞争风险",
+      "mechanism": "高端化竞争加剧可能压制吨价或推高销售费用，削弱结构升级带来的盈利改善。",
+      "causal_chain": "原文风险提示高端化竞争加剧；传导路径为高端化竞争导致吨价或费用率承压；预期毛利率和净利率面临下行风险。",
+      "observable_variables": [
+        "高端化竞争强度",
+        "吨价同比",
+        "销售费用率",
+        "毛利率",
+        "归母净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "高端化竞争加剧会通过高端产品价格折扣、促销强度或销售费用上升压制吨价和利润率，属于可检验的负面投资逻辑。每日电商高端SKU价格、折扣率和促销活动强度可作为竞争强度代理；各公司高端收入占比和品牌定位不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "高端化竞争加剧会通过高端产品价格折扣、促销强度或销售费用上升，压制吨价、毛利率和净利率。",
+        "generalized_logic": "可迁移至高端产品收入占比较高的啤酒和饮料公司：每日电商高端SKU价格、折扣率和促销活动强度作为竞争强度代理，个股因高端收入占比、品牌定位和渠道结构不同而呈现不同盈利敏感度。",
+        "removed_constraints": [
+          "解除仅限珠江啤酒的个案限制。",
+          "解除风险提示原文和季度财务数据限制，允许用日频价格促销代理。",
+          "不要求原文直接列出日频变量。"
+        ],
+        "retained_constraints": [
+          "必须聚焦高端价格带，普通产品价格战不能直接替代高端化竞争。",
+          "需保留竞争强度到吨价、费用和利润的传导，不能只用股价或销量替代。",
+          "需要公司高端收入占比或可估计敞口，否则只能得到行业共同值。"
+        ],
+        "proxies": [
+          "每日电商平台高端啤酒SKU价格、折扣率、促销活动数和价差；捕捉高端价格竞争强度。失效情形：线上销售占比低、平台补贴主导、价格粘性强、产品结构差异大。"
+        ],
+        "daily_driver": "每日高端SKU价格、折扣和促销强度的新增变化。",
+        "cross_section": "各公司高端收入占比、品牌溢价、渠道结构和费用投放策略不同，对同日高端竞争冲击的敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "高档啤酒持续放量、高档收入占比提升，带动吨价上行，形成量价齐升并支撑营业收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确高档销量和收入占比提升带动吨价与收入，具备投资传导。但高档销量、收入占比和吨价均为半年/季度披露，缺乏公司整体口径的真实日频新增观测；用电商高端SKU销售代理覆盖过窄且易失真。按分部披露可在啤酒等公司间构造截面差异，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司啤酒销量增速高于全国规上企业啤酒产量增速，体现需求韧性和份额获取能力，支撑收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "公司销量增速相对行业产量增速可解释份额获取和收入韧性，具备投资逻辑。但公司销量为季度/半年度披露，行业产量为月度数据，缺乏与机制直接相关的真实日频新增观测；截面可用各公司销量增速与共同行业增速比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "26Q2销量同比增速较26Q1提升，Q2实现量价齐升，销量增长提速对营收形成支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "Q2销量增速较Q1加速对营收形成支撑，属于短期经营动量逻辑。但销量和营收增速均为季度披露，无法用每日新增观测刻画；截面可在披露季度销量的公司间比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "销售费用率下降提升费投效率，在Q2毛利率承压时推动归母净利率提升；管理费用率H1同比上升、Q2小幅下降，是次要因素。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销售费用率下降和管理费用率变化影响归母净利率，具备费用效率传导。但费用率、销售费用和管理费用均为季度披露，缺乏真实日频公司费用数据；截面可在披露费用率的公司间比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "广东啤酒市场高端化程度高、人口流入带来消费红利，公司在华南具备消费者基础，为产品结构升级提供空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "广东高端化程度和人口流入可支撑区域高端啤酒需求，具备区域需求传导。但区域高端化程度和人口流入为慢变量，缺乏公司层面真实日频新增观测；截面可用区域收入暴露构造差异，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "“3+N”品牌战略推进97纯生向普通纯生、纯生对零度的替代升级，纯生系列占比提升带动产品结构高端化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "97纯生向普通纯生、纯生对零度替代升级可提升纯生系列占比并带动结构高端化，具备产品升级逻辑。但纯生系列占比和替代进度为定期披露或渠道调研数据，缺乏公司整体口径的真实日频观测；截面可按高端产品占比比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "罐化率稳步提升是高端化升级的组成部分，与纯生系列占比提升共同改善产品结构。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "罐化率提升被原文列为高端化升级组成部分，存在结构改善传导，但直接盈利机制较弱。罐化率为结构性经营指标，通常按定期报告或调研披露，缺乏真实日频新增观测；截面可按披露罐化率的公司比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "非现饮渠道动能充足，叠加纯生和罐化率提升，支持整体高端化升级。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "非现饮渠道动能充足可支撑高端产品触达和结构升级，具备渠道传导。但“非现饮渠道动能”口径模糊，日频电商销售仅覆盖其中一小部分，不能代表公司整体非现饮销售；截面可按渠道收入占比比较，但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "公司在巩固省内8元以上价格带市场地位的同时，攫取竞品丢失的次高价格带份额，驱动销量和收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "巩固8元以上价格带并攫取次高价格带份额可驱动销量和收入增长，具备份额逻辑。但价格带市场份额通常来自零售扫描或渠道调研的月度/季度数据，缺乏真实日频全渠道份额观测；截面可按区域和价格带份额比较，但日频条件不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "产品结构升级和原材料占营业成本比重下降支撑毛利率改善；Q2毛利率同比承压，需结合费用优化判断盈利能力。",
+      "reason": "原文机制需要日频原材料/包材价格冲击与个股成本占比相乘。Wind A股表索引无大麦、麦芽、铝材、玻璃、瓦楞纸等商品或期货日频价格；仅有低频财务成本和日行情。用上游公司股票收益替代投入品价格会把权益表现误当成本价格，且缺少个股原材料/包材成本占比，无法保持原机制并形成可靠截面。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文把产品结构升级和原材料成本占比下降作为毛利率改善来源，具备投资传导。日频上可用原材料和包材价格变动作为成本侧新增观测，并用公司成本占比构造敞口；各公司成本结构、套保和提价能力不同，可形成同日截面差异。产品结构侧仍需低频披露辅助。",
+          "generalization": {
+            "core_mechanism": "产品结构升级与原材料成本占比下降共同支撑毛利率；季度毛利率会受结构、成本、费用和基数影响而波动。",
+            "generalized_logic": "可迁移至披露成本结构、存在原材料或包材价格暴露的食品饮料等公司：每日原材料和包材价格变动形成成本冲击，个股因成本占比、产品结构、套保和提价能力不同而呈现不同毛利率敏感度；产品结构用低频数据辅助。",
+            "removed_constraints": [
+              "解除仅限珠江啤酒的个案限制，保留毛利率机制并允许同口径迁移到其他有成本拆分的消费品公司。",
+              "解除26H1和26Q2具体报告期及具体毛利率数值限制，改为滚动可用披露。",
+              "不要求原文直接给出日频变量，允许用有经济依据的投入品价格代理。"
+            ],
+            "retained_constraints": [
+              "必须保留原材料或包材成本暴露这一必要条件，否则日频价格冲击与毛利率传导不成立。",
+              "产品结构升级口径需与公司高端或高毛利产品划分一致，不能用普通销量替代。",
+              "日频代理只覆盖成本侧，结构侧仍需低频披露辅助，并需说明套保、提价和库存滞后会削弱传导。"
+            ],
+            "proxies": [
+              "每日大麦、麦芽、铝材、玻璃、瓦楞纸等价格或期货价格，作为原材料和包材成本冲击代理；捕捉成本端毛利率压力。失效情形：公司套保充分、提价顺畅、产品结构变化主导或成本占比披露严重滞后。",
+              "公司披露的原材料和包材成本占比作为个股敞口，需定期更新。"
+            ],
+            "daily_driver": "每日原材料和包材价格的新增变动，以及其与个股成本敞口的匹配。",
+            "cross_section": "各公司原材料和包材成本占比、产品结构、套保比例、提价能力和库存周期不同，导致同日成本冲击对毛利率预期的影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0012",
+      "mechanism": "现饮场景恢复不及预期会削弱啤酒消费需求，对公司销量和收入形成下行风险。",
+      "reason": "需要日频现饮场景客流和公司现饮收入占比。索引无餐饮/酒吧客流、夜间消费或城市出行日频数据；标准财务分项表不保证披露现饮渠道收入占比。用餐饮行业股票收益替代客流既非现饮需求观测，也缺少个股渠道敞口，无法构造合法日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "现饮场景恢复不及预期会削弱现饮渠道啤酒消费，进而使销量和收入承压，属于可检验的负面投资逻辑。每日线下餐饮、酒吧客流或城市出行强度可作为现饮场景代理；各公司现饮收入占比和区域布局不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "现饮场景恢复不及预期会削弱现饮渠道啤酒消费，进而使公司销量和收入承压。",
+            "generalized_logic": "可迁移至现饮渠道收入占比较高的啤酒和饮料公司：每日线下餐饮、酒吧、夜间消费客流或城市出行强度作为现饮场景代理，个股因现饮收入占比和区域布局不同而呈现不同需求敏感度。",
+            "removed_constraints": [
+              "解除仅限珠江啤酒的个案限制。",
+              "解除风险提示原文表述和季度销量数据限制，允许用日频线下客流代理。",
+              "不要求原文直接给出日频变量。"
+            ],
+            "retained_constraints": [
+              "必须保留现饮场景这一状态变量，不能用一般社零或非现饮数据替代。",
+              "需要公司现饮渠道收入占比或可估计敞口，否则只能得到行业共同值。",
+              "日频代理需反映线下消费客流，且需说明外卖、零售替代和天气节假日干扰。"
+            ],
+            "proxies": [
+              "每日餐饮和酒吧客流、夜间消费活跃度、城市出行强度、预订排队数据等；捕捉现饮场景恢复程度。失效情形：外卖和零售渠道替代、天气异常、节假日错位、数据覆盖偏差。"
+            ],
+            "daily_driver": "每日线下餐饮和酒吧客流或城市出行强度的新增变化。",
+            "cross_section": "各公司现饮渠道收入占比、区域布局和产品组合不同，对同日线下客流冲击的敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "高端化竞争加剧可能压制吨价或推高销售费用，削弱结构升级带来的盈利改善。",
+      "reason": "需要日频高端SKU价格、折扣和促销强度，并需公司高端收入占比。索引无电商SKU价格、折扣或促销日频数据；财务费用率和毛利率为低频且不能反映同一天高端价格竞争；用同业股价、换手率或波动率替代价格促销会改变机制。无法量化。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "高端化竞争加剧会通过高端产品价格折扣、促销强度或销售费用上升压制吨价和利润率，属于可检验的负面投资逻辑。每日电商高端SKU价格、折扣率和促销活动强度可作为竞争强度代理；各公司高端收入占比和品牌定位不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "高端化竞争加剧会通过高端产品价格折扣、促销强度或销售费用上升，压制吨价、毛利率和净利率。",
+            "generalized_logic": "可迁移至高端产品收入占比较高的啤酒和饮料公司：每日电商高端SKU价格、折扣率和促销活动强度作为竞争强度代理，个股因高端收入占比、品牌定位和渠道结构不同而呈现不同盈利敏感度。",
+            "removed_constraints": [
+              "解除仅限珠江啤酒的个案限制。",
+              "解除风险提示原文和季度财务数据限制，允许用日频价格促销代理。",
+              "不要求原文直接列出日频变量。"
+            ],
+            "retained_constraints": [
+              "必须聚焦高端价格带，普通产品价格战不能直接替代高端化竞争。",
+              "需保留竞争强度到吨价、费用和利润的传导，不能只用股价或销量替代。",
+              "需要公司高端收入占比或可估计敞口，否则只能得到行业共同值。"
+            ],
+            "proxies": [
+              "每日电商平台高端啤酒SKU价格、折扣率、促销活动数和价差；捕捉高端价格竞争强度。失效情形：线上销售占比低、平台补贴主导、价格粘性强、产品结构差异大。"
+            ],
+            "daily_driver": "每日高端SKU价格、折扣和促销强度的新增变化。",
+            "cross_section": "各公司高端收入占比、品牌溢价、渠道结构和费用投放策略不同，对同日高端竞争冲击的敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "PremiumProductLaunchIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PremiumProductLaunchIntensity",
+            "entity": "具备可识别高档/高端产品收入拆分且公告标题按日可得的A股股票",
+            "family": "ProductInnovationPremiumization",
+            "logic": "原文判断高档啤酒持续放量，推出茉莉花茶啤、珠江干啤等新产品丰富高端产品矩阵，支持高档销量和收入增长。投资含义是：高端产品线扩张越强，未来高档销量和收入增长的概率越高。量化上用最新可得主营业务分项中含高档/高端/精酿的收入占比衡量公司高端化暴露，用过去90日公告中同时含高端词与上市动作词的事件数衡量高端新品供给强度。个股差异来自每家公司自身高端收入占比和公告事件数；同一交易日按统一窗口计算。乘积越高，表示公司高端矩阵扩张与其高端业务体量匹配度越高，预期高端放量对收入的边际贡献越大。",
+            "formula": "HIGH_END_REVENUE_SHARE(SEGMENT_NAME, SEGMENT_REVENUE, SEGMENT_ANNOUNCEMENT_DATE) * COUNT_HIGH_END_LAUNCH(TITLE, ANNOUNCE_DATE, 90)",
+            "operators": {
+              "COUNT_HIGH_END_LAUNCH": "按股票分组；窗口为观察日向前90个日历日（含观察日），仅计 ANNOUNCE_DATE<=观察日且交易时点前已披露的公告；若 TITLE 同时匹配高端词正则 (高档|高端|精酿) 与动作词正则 (新品|上市|发布|推出|铺货|焕新) 则计1；按 TITLE+ANNOUNCE_DATE 去重；窗口内求和，无记录且公告覆盖存在返回0，覆盖缺失返回空；不排名、不插值。",
+              "HIGH_END_REVENUE_SHARE": "按股票分组；在观察日仅使用 SEGMENT_ANNOUNCEMENT_DATE<=观察日的最新报告期版本；匹配分项名称正则 (高档|高端|精酿) 的收入求和除以该报告期全部分项收入求和；分母<=0或无匹配分项返回空；min_periods=1 个有效报告期；不排名、不填充、不使用未来披露版本。"
+            },
+            "inputs": {
+              "SEGMENT_NAME": "主营业务分项名称，字符串，低频（报告期），来自公司主营业务构成披露；用于识别高档/高端/精酿分项；按公告日可得版本对齐观察日。",
+              "SEGMENT_REVENUE": "对应分项营业收入，金额（元），低频；与分项名称同一报告期；缺失不填充。",
+              "SEGMENT_ANNOUNCEMENT_DATE": "该报告期分项数据的公告/披露日期，日期，低频；用于确保观察日不使用未来披露版本；同报告期有更正时取观察日前最新可得版本。",
+              "TITLE": "公司公告标题，字符串，日频/事件频；按实际公告披露日期进入日度计算；用于识别高端新品发布、上市、推出、铺货等事件。",
+              "ANNOUNCE_DATE": "公告实际披露日期，日期，日频；用于窗口计数和观察日可得性判断；交易时点前未披露的公告当日不可用。"
+            },
+            "daily_update_variables": [
+              "TITLE",
+              "ANNOUNCE_DATE"
+            ],
+            "daily_change_mechanism": "每个交易日纳入截至该日已披露的新公告标题；过去90日内标题同时含高端词和上市动作词的公告计数会因新增事件或事件过期而变化，乘以上市公司自身最新可得高档收入占比，形成当日信号；若公告覆盖缺失则保留空值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；公告事件窗口为观察日前90个日历日（含观察日已披露公告）；产品结构使用观察日可得的最新报告期，按公告日期不晚于观察日对齐；2020-01-01前记录不读取；窗口不足、无分项或无公告覆盖保留缺失。",
+            "comparison": "同一观察日横截面比较：每只股票自身最新可得高端产品收入占比乘以其自身过去90日高端新品公告数；值越高表示高端产品矩阵扩张强度越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出新品公告关键词和90日事件窗口，本文采用研究约定：90日约等于一个季度，与季度高端销售披露节奏大致匹配。",
+              "公告标题中同时出现高端词和上市动作词被假定为高端新品真实发布/上市/铺货的可观测代理；无法验证终端动销、价格带和渠道覆盖，误分类会带来噪声。",
+              "高档产品收入占比用主营业务分项名称含高档/高端/精酿识别；不同公司分项命名差异会造成缺失或误分；无匹配分项时该股当日为空，不补零。",
+              "报告期数据按公告日期滚动取观察日可得的最新版本，不使用未来修订；低频占比在两次披露间保持不变，但日度公告计数的变化仍会改变因子值。",
+              "公告表无记录时按零事件处理，但若上游公告覆盖缺失则置空；不插值、不用日历填充。",
+              "该因子只覆盖有相应产品分项和公告披露的股票，覆盖面随日期和公司变化，不代表全市场。",
+              "公告事件数不能区分新品重要性、成功概率、竞争反应和已被价格反映的程度；高端收入占比高的公司也可能已经反映部分高端化预期。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按证券代码、报告期和公告日期返回主营业务分项名称、分项营业收入及全部分项营业收入合计；需支持识别分项名称含高档/高端/精酿的高端收入；按观察日取公告日不晚于观察日的最新可得版本；无匹配分项或分母为零时置空，不填充。"
+                ]
+              },
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "按证券代码和公告披露日期返回公告标题、公告栏目/类型；用于统计观察日前90个日历日内标题同时含高端词和上市动作词的高端新品发布/上市/推出公告数；公告日期须为实际披露日，观察日交易时点前未披露的不计入；公告覆盖缺失置空，不插值。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "d77046da4ddd17a345ba14692b59fd712efdc9903063b551644feb7d2d20dd41"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少分项公告/披露日期字段（SEGMENT_ANNOUNCEMENT_DATE），仅有 opdate 更新日期，不能替代公告日；无法按观察日取公告日不晚于观察日的最新可得报告期版本，因子无法实现。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少分项公告/披露日期字段（SEGMENT_ANNOUNCEMENT_DATE），仅有 opdate 更新日期，不能替代公告日；无法按观察日取公告日不晚于观察日的最新可得报告期版本，因子无法实现。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按证券代码和报告期返回主营业务分项名称、对应分项营业收入及该报告期全部分项营业收入合计；用于识别分项名称含高档/高端/精酿的高端收入并计算占比；分母小于等于0或无匹配分项时置空，不填充；不得以 opdate 替代公告日，公告日期需由补充表按报告期匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "按证券代码和报告期返回定期报告实际披露日期及更正披露日期；用于与 AShareSalesSegment 的报告期分项数据对齐，生成不晚于观察日的最新可得披露版本；观察日交易时点前未披露的版本不得使用；若字段名称或口径不完全匹配，保留该表供核实。"
+              ]
+            },
+            {
+              "table": "AShareAnnInf",
+              "requirements": [
+                "按证券代码和公告披露日期返回公告标题、公告栏目/类型；用于统计观察日前90个日历日内标题同时匹配高端词正则(高档|高端|精酿)与动作词正则(新品|上市|发布|推出|铺货|焕新)的公告事件数；公告日期须为实际披露日，观察日交易时点前未披露的不计入；按标题+公告日期去重；公告覆盖缺失置空，不插值。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_fcode"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断高档啤酒持续放量，推出茉莉花茶啤、珠江干啤等新产品丰富高端产品矩阵，支持高档销量和收入增长。投资含义是：高端产品线扩张越强，未来高档销量和收入增长的概率越高。量化上用最新可得主营业务分项中含高档/高端/精酿的收入占比衡量公司高端化暴露，用过去90日公告中同时含高端词与上市动作词的事件数衡量高端新品供给强度。个股差异来自每家公司自身高端收入占比和公告事件数；同一交易日按统一窗口计算。乘积越高，表示公司高端矩阵扩张与其高端业务体量匹配度越高，预期高端放量对收入的边际贡献越大。",
+      "formula": "HIGH_END_REVENUE_SHARE(SEGMENT_NAME, SEGMENT_REVENUE, SEGMENT_ANNOUNCEMENT_DATE) * COUNT_HIGH_END_LAUNCH(TITLE, ANNOUNCE_DATE, 90)",
+      "daily_update_variables": [
+        "TITLE",
+        "ANNOUNCE_DATE"
+      ],
+      "daily_change_mechanism": "每个交易日纳入截至该日已披露的新公告标题；过去90日内标题同时含高端词和上市动作词的公告计数会因新增事件或事件过期而变化，乘以上市公司自身最新可得高档收入占比，形成当日信号；若公告覆盖缺失则保留空值。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "推出高端新产品丰富产品矩阵，可提升高端SKU覆盖和消费场景触达，进而支持高档销量和收入增长。新品发布、上市备案、电商上架和渠道铺货事件可按日观测并形成事件强度；各公司高端新品数量、价格带和渠道覆盖不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "推出高端新产品丰富产品矩阵，提升高端SKU覆盖和消费场景触达，进而支持高档啤酒销量和收入增长。",
+            "generalized_logic": "可迁移至具有高端化战略的食品饮料和啤酒公司：每日可观测的新品发布、上市备案、电商上架和渠道铺货事件形成产品创新强度，个股因高端新品数量、价格带和渠道覆盖不同而具备截面差异；需保留高端价格带和真实上市事件。",
+            "removed_constraints": [
+              "解除仅限珠江啤酒及茉莉花茶啤、珠江干啤具体SKU的限制。",
+              "解除26H1报告期限制，改为滚动事件窗口。",
+              "不要求原文列出日频变量，允许用公告和电商上新等事件代理。"
+            ],
+            "retained_constraints": [
+              "必须是高端或次高端价格带的新品，普通新品不能计入高端化机制。",
+              "事件需可验证为真实上市或发布，不能仅用传闻或未上架产品。",
+              "需保留产品创新到高端销量和收入的传导，不能用新品数量直接替代盈利。"
+            ],
+            "proxies": [
+              "公司公告、新闻稿、电商平台上新、备案和渠道铺货事件计数；捕捉高端产品供给扩张。失效情形：新品发布后动销失败、铺货不足、事件披露遗漏或价格带划分不清。"
+            ],
+            "daily_driver": "每日新增的高端新品发布、上市或上架事件。",
+            "cross_section": "各公司每日新增高端SKU数量、价格带定位、渠道覆盖和品牌力不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"更正版本可得日处理错误：当前实现把 s_stm_correct_issuingdate 直接覆盖为报告期的唯一可得日。这会导致两处错误：(1) 在实际公告日至更正日之间，该报告期不可见，错误回退到上一报告期；(2) 更正日可能晚于新报告期的首次可得日，使按 first_avail_date 用 merge_asof 选报告期时错误选中更旧的报告期（例如 2020 年报的更正日会晚于 2021Q1 首次可得日，导致从更正日起一直选中 2020 年报）。应先用实际公告日确定报告期的首次可得性，并按报告期先后选“最新报告期”，再在同一报告期内按观察日取可用最新版本（把更正作为更晚版本），使更正时间不改变报告期选择。；公告覆盖缺失定义可能有偏差：当前以每只股票的首次公告日期 min_ann_date 作为覆盖起点，导致该股票在首次公告前的时间段被判为“覆盖缺失”并置空，而非返回 0。请确认“公告覆盖缺失”的判定应以公告表对该股票/区间是否存在覆盖（或上市可得性）为准，而非“是否已有公告”；否则大量已覆盖但当期无公告的股票会被错误置空。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"更正版本可得日处理错误：当前实现把 s_stm_correct_issuingdate 直接覆盖为报告期的唯一可得日。这会导致两处错误：(1) 在实际公告日至更正日之间，该报告期不可见，错误回退到上一报告期；(2) 更正日可能晚于新报告期的首次可得日，使按 first_avail_date 用 merge_asof 选报告期时错误选中更旧的报告期（例如 2020 年报的更正日会晚于 2021Q1 首次可得日，导致从更正日起一直选中 2020 年报）。应先用实际公告日确定报告期的首次可得性，并按报告期先后选“最新报告期”，再在同一报告期内按观察日取可用最新版本（把更正作为更晚版本），使更正时间不改变报告期选择。\", \"公告覆盖缺失定义可能有偏差：当前以每只股票的首次公告日期 min_ann_date 作为覆盖起点，导致该股票在首次公告前的时间段被判为“覆盖缺失”并置空，而非返回 0。请确认“公告覆盖缺失”的判定应以公告表对该股票/区间是否存在覆盖（或上市可得性）为准，而非“是否已有公告”；否则大量已覆盖但当期无公告的股票会被错误置空。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "SEGMENT_ANNOUNCEMENT_DATE 对齐未使用更正信息：代码仅取 s_stm_actual_issuingdate 的股票-报告期最小值，忽略 s_stm_correct_issuingdate 和 s_stm_correct_num，可能导致更正后的分项收入按首次披露日提前使用，产生未来数据；应按更正字段确定每个报告期版本的有效可得日，且仅用观察日已可得版本。；最新报告期选取错误：当前按 avail_date 做 backward asof，等于取最晚公告的分项，而不是取公告日不晚于观察日的最新 report_period；旧报告期更正晚于新报告期时会覆盖新报告期。应先筛选公告日不晚于观察日的报告期版本，再按 report_period 取最新，同一报告期取最新更正版本。；未按 2020-01-01 过滤低频表：AShareSalesSegment 的 report_period 和 AShareIssuingDatePredict 的 s_stm_actual_issuingdate 均未限制到 2020-01-01 及以后，可能读取 2020 前报告期或披露日记录；应按各表 date_filter_column 先行过滤。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "899156de4f66e19bbcb4f351f4e337df82a0fdf20bcde4ab082d0eb121db19d3",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T050513_369778Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "899156de4f66e19bbcb4f351f4e337df82a0fdf20bcde4ab082d0eb121db19d3",
+    "source_line_count": 305,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 2,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "22_166974_4761671763935180849.md",
+  "source_index": 158
+}

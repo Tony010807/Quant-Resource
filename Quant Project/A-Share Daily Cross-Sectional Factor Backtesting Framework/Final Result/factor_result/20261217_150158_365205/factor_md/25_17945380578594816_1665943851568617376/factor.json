@@ -1,0 +1,1007 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 6,
+    "reviewed": 5,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 1,
+    "started": 1797578041.9517744,
+    "tokens": "输入 162,639  输出 368,155  合计 530,794"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "赤峰黄金（黄金矿业公司）",
+      "mechanism": "金价上涨通过提升自产金销售单价、扩大单位毛利和毛利率，推动公司盈利能力增强；即使单位成本上行，只要金价涨幅足以覆盖成本涨幅，自产金盈利仍会扩张。",
+      "causal_chain": "原文判断金价上涨是报告期业绩增长的主要推动力：伦敦和国内黄金均价上涨→公司自产金销售单价同比提升→自产金毛利率同比提升→归母净利润增长。预期投资含义：金价上行阶段，自产金占比高、售价对金价敏感的公司盈利弹性更大；若金价下跌或涨幅不及成本涨幅，盈利承压。",
+      "observable_variables": [
+        "伦敦现货黄金均价",
+        "国内黄金现货均价",
+        "自产金销售单价",
+        "自产金单位销售成本",
+        "自产金毛利率",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s3"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备清晰的投资传导链：金价上涨提升自产金销售单价与单位毛利，进而改善盈利能力；即使成本上行，只要金价涨幅覆盖成本涨幅，盈利仍扩张。该机制不依赖赤峰黄金这一案例主体，可推广至有自产金收入敞口的黄金矿业公司。每日金价变化提供与机制直接相关的日频新信息，个股的自产金收入占比、产量、成本与税费结构形成同日可比差异。",
+      "generalization": {
+        "core_mechanism": "金价上涨→自产金销售单价提升→单位毛利和毛利率改善→归母净利润增长；金价下跌或涨幅不足以覆盖成本涨幅时盈利承压。",
+        "generalized_logic": "适用于有自产金产量和销售披露的黄金矿业公司，或具有可识别黄金业务敞口的上市公司。以个股黄金业务收入占比、产量和成本结构刻画其对金价的盈利弹性，而不限定于赤峰黄金。",
+        "removed_constraints": [
+          "解除赤峰黄金单一公司限制，替换为所有具备自产金产量、销量、售价和成本披露的黄金矿业公司。",
+          "解除报告期和特定矿山限制，按每日金价变化与个股黄金敞口构造信号。"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的黄金业务收入或自产金销售敞口，否则机制不适用。",
+          "必须区分自产金与外购金、贸易金等低毛利业务，避免把非自产金收入误当作金价弹性来源。",
+          "单位成本、税费和套期保值会改变金价向利润的传导强度，需作为调节变量保留。"
+        ],
+        "proxies": [
+          "以伦敦现货黄金或国内黄金现货价格作为每日金价观测；局限是公司实际销售价格可能因结算时点、合同和套保偏离现货。",
+          "以自产金收入/总市值、自产金毛利/总毛利或自产金产量×金价/市值作为个股金价敞口代理；局限是低频披露更新，且未完全反映成本上涨和税费。",
+          "以自产金单位成本、单位毛利、资源税及权益金税率作为成本与税费传导代理；局限是这些数据多为定期披露。"
+        ],
+        "daily_driver": "每日伦敦现货黄金价格和国内黄金现货价格的新增变化，以及每日可获得的公司套保、销售结算或成本指引更新。",
+        "cross_section": "各股自产金收入占比、产量规模、单位成本、税费率和套保比例不同，导致同一金价冲击下的盈利弹性和股价敏感度不同。"
+      }
+    },
+    {
+      "entity": "赤峰黄金（矿山生产与成本）",
+      "mechanism": "矿山技改、大规模检修导致出矿或矿石处理量下降，自产金产量和销量减少；产量下降使固定成本分摊增加，推升单位销售成本，压制盈利。",
+      "causal_chain": "原文判断部分矿山技改和大规模检修影响黄金产量：吉隆矿业提升系统改造、五龙矿业盲竖井改造、老挝塞班金铜矿选厂检修及高温氧化釜停机→出矿受限或矿石处理量下降→自产金产量、销量同比下降→固定成本分摊增加→单位成本上升→盈利受损。预期投资含义：矿山检修或技改密集期、产量不及预期时，固定成本占比高的黄金企业单位成本上行、利润承压。",
+      "observable_variables": [
+        "自产金产量",
+        "自产金销量",
+        "矿山技改或检修事件",
+        "矿石处理量",
+        "固定成本分摊",
+        "自产金单位销售成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文机制为矿山技改、大规模检修导致出矿或矿石处理量下降，自产金产量和销量减少，固定成本分摊增加，单位销售成本上升并压制盈利。该机制可推广至有矿山级停产、检修、技改公告的矿业公司。事件公告日是每日新增信息，个股矿山暴露、固定成本占比和单矿集中度形成截面差异。",
+      "generalization": {
+        "core_mechanism": "矿山技改、检修或停产事件→出矿量或矿石处理量下降→自产金产量和销量下降→固定成本分摊增加→单位销售成本上升→盈利承压。",
+        "generalized_logic": "适用于披露矿山检修、技改、停产或复产事件的矿业公司。保留事件本身，因为事件是驱动产量和成本冲击的来源；不限定于赤峰黄金的具体矿山，而按个股受扰动矿山的产量占比和固定成本结构评估影响。",
+        "removed_constraints": [
+          "解除吉隆矿业、五龙矿业、老挝塞班金铜矿等具体矿山限制，替换为任何有矿山级停产、检修、技改公告的上市公司。",
+          "解除单一报告期限制，按事件发生和进展日期构造信号。"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的矿山检修、技改、停产或复产事件，否则不能仅凭产量季度变化推断。",
+          "必须保留固定成本占比和矿山集中度这一必要条件，因为产量下降只有在固定成本无法同步下降时才推升单位成本。",
+          "必须区分计划内正常检修与超预期停产，前者的负面冲击可能已被市场预期。"
+        ],
+        "proxies": [
+          "以公司公告、交易所披露和监管文件中关于检修、技改、停产、复产的事件作为日频事件代理；局限是文本披露不标准化，部分事件可能未单独公告。",
+          "以矿山产量占比、单矿集中度、固定成本占比和矿石处理量变化作为事件严重程度代理；局限是这些数据多为月度或季度披露。",
+          "以单位销售成本环比和产量环比作为事后验证变量；局限是更新频率低，不能单独作为日频信号。"
+        ],
+        "daily_driver": "每日新增的矿山检修、技改、停产、复产公告及交易所披露，以及事件严重程度和预计影响时间的更新。",
+        "cross_section": "各股受扰动矿山的产量占比、固定成本占比、单矿集中度和可替代产能不同，导致同一停产或检修事件对单位成本和利润的冲击不同。"
+      }
+    },
+    {
+      "entity": "赤峰黄金（税费与金价联动）",
+      "mechanism": "金价上涨带动主营业务收入增加，资源税、权益金及可持续发展税等从价税费同比增加，推高单位销售成本，从而部分抵消金价上涨带来的毛利率改善。",
+      "causal_chain": "原文指出自产金单位成本上行原因之一是税费提高：金价上涨→主营收入增加→资源税、权益金、可持续发展税增加→单位销售成本上升→金价上涨的盈利弹性被削弱。预期投资含义：从价税费占比高或税负随价格上升的公司，金价上行时净利润弹性低于售价弹性；金价下跌时税费可能同步下降，形成一定成本缓冲。",
+      "observable_variables": [
+        "金价",
+        "主营业务收入",
+        "资源税",
+        "权益金",
+        "可持续发展税",
+        "自产金单位销售成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文机制为金价上涨带动主营业务收入增加，资源税、权益金和可持续发展税等从价税费同比增加，推高单位销售成本，从而部分抵消金价上涨的毛利率改善。该机制可推广至有价格联动税费或权益金的资源类公司。每日金价变化可与个股税费敞口交互形成日频信号，不同公司的税率、税种和收入敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "金价上涨→资源类业务收入增加→从价税费和权益金增加→单位销售成本上升→金价上涨带来的毛利率和净利润弹性被削弱。",
+        "generalized_logic": "适用于有资源税、权益金、可持续发展税或其他价格联动税费的矿业和资源类公司。保留价格联动税费这一必要条件，不限定于赤峰黄金或黄金行业；可按个股有效税率和税费收入弹性构造对金价冲击的不同暴露。",
+        "removed_constraints": [
+          "解除赤峰黄金单一公司限制，替换为所有披露资源税、权益金或价格联动税费的上市公司。",
+          "解除黄金单一品种限制，但迁移到其他资源品时需有对应价格和税费口径。"
+        ],
+        "retained_constraints": [
+          "必须存在与产品价格或收入挂钩的税费、权益金或特许权使用费，否则该抵消机制不成立。",
+          "必须保留金价或资源品价格作为收入驱动变量。",
+          "税费率、计税基础和征收环节必须可识别，避免把固定税费误当作价格联动税费。"
+        ],
+        "proxies": [
+          "以资源税、权益金、可持续发展税等税费支出/营业收入作为有效从价税费率代理；局限是税费科目披露口径不一致。",
+          "以矿山所在国家或地区的法定税率和计税规则作为外生税费暴露代理；局限是实际税负可能受抵扣、减免和价格阶梯影响。",
+          "以每日金价变化×个股有效税费率作为利润弹性调节项；局限是税费确认和结算存在时滞。"
+        ],
+        "daily_driver": "每日金价变化与个股价格联动税费敞口的交互，以及每日可获得的资源税、权益金或税费政策更新。",
+        "cross_section": "各股有效从价税费率、所在 jurisdiction、矿种收入结构和计税基础不同，导致金价上涨时税费对毛利的抵消程度不同。"
+      }
+    },
+    {
+      "entity": "赤峰黄金（加纳资源税）",
+      "mechanism": "加纳2026年4月资源税由5%调整为5%-12%阶梯税率，提高公司当地自产金税负和单位销售成本，压制盈利。",
+      "causal_chain": "原文指出加纳税率调整进一步拉高单位成本：加纳资源税由5%改为5%-12%阶梯税率→当地税费增加→自产金单位销售成本上升→毛利率和净利润承压。预期投资含义：在加纳有金矿产量或收入敞口的黄金公司，税率上调会直接压缩单位毛利；税率变化事件可作为成本冲击的可观测信号。",
+      "observable_variables": [
+        "加纳资源税税率",
+        "加纳黄金产量或收入占比",
+        "资源税税额",
+        "自产金单位销售成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文机制为加纳资源税由5%调整为5%-12%阶梯税率，提高当地自产金税负和单位销售成本，压制毛利率和净利润。该机制可推广为 jurisdiction 资源税或权益金调整事件对在该国有产量或收入敞口的矿业公司的冲击。税率调整公告是每日新增事件信息，个股的国家产量占比和有效税率形成截面差异。",
+      "generalization": {
+        "core_mechanism": "资源国上调资源税、权益金或阶梯税率→当地矿业项目税费增加→单位销售成本上升→毛利率和净利润承压。",
+        "generalized_logic": "适用于在特定资源国拥有金矿或其他矿产资源产量、且该国发生资源税或权益金调整的上市公司。保留税率调整事件本身，不把它简化为行业共同税率；按个股在该国的产量或收入占比评估冲击。",
+        "removed_constraints": [
+          "解除加纳2026年4月这一具体事件限制，替换为任何资源国资源税、权益金或阶梯税率调整事件。",
+          "解除赤峰黄金单一公司限制，替换为所有在该国有产量或收入敞口的资源类上市公司。"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的资源税或权益金税率调整事件，事件本身是收益驱动来源。",
+          "必须保留个股在该国的产量、收入或资产敞口，否则无法形成截面差异。",
+          "必须区分税率调整的生效时间、过渡条款和计税基础，避免把未生效政策计入即期影响。"
+        ],
+        "proxies": [
+          "以公司分国家产量、收入或资产披露作为国家敞口代理；局限是部分公司不披露分国家数据。",
+          "以有效税率、资源税税额/营业收入或法定税率变化幅度作为税负冲击代理；局限是实际税负受抵扣和价格阶梯影响。",
+          "以政策公告日、法规生效日和公司披露日作为事件时间代理；局限是事件可能提前被预期。"
+        ],
+        "daily_driver": "每日新增的资源国税收法规、资源税或权益金调整公告，以及公司关于受影响国家产量和税负影响的披露。",
+        "cross_section": "各股在加纳或其他资源国的产量占比、收入占比、矿种结构和有效税率不同，导致同一税率上调事件的利润冲击不同。"
+      }
+    },
+    {
+      "entity": "赤峰黄金（控制权变更与战略股东）",
+      "mechanism": "紫金矿业通过A股协议转让加H股定向增发取得控制权，间接成为最大股东，并在资源整合、经营管理、跨境融资等方面提供战略支持，改善公司长期成长和经营效率预期。",
+      "causal_chain": "原文判断紫金矿业战略性入主有望为公司发展注入新动能：签署控制权变更协议→紫金矿业间接成为最大股东→资源整合、经营管理、跨境融资支持→公司发展动能增强。预期投资含义：战略股东入主事件可能提升公司资源获取、管理效率和融资能力，带来长期成长预期改善；事件完成进度和战略支持落地程度是可跟踪变量。",
+      "observable_variables": [
+        "控制权变更交易进度",
+        "紫金矿业间接持股比例或最大股东地位",
+        "A股协议转让与H股定向增发事件",
+        "资源整合、经营管理、跨境融资支持事项"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文机制为控制权变更协议签署后，紫金矿业通过A股协议转让加H股定向增发间接成为最大股东，并在资源整合、经营管理、跨境融资等方面提供战略支持，改善公司长期成长和经营效率预期。该机制可推广为产业战略投资者入主或控制权变更事件，事件进展公告提供每日新增信息，个股的受让方类型、交易阶段和业务协同形成截面差异。",
+      "generalization": {
+        "core_mechanism": "产业战略投资者通过协议转让、定向增发或其他方式取得控制权或重要股权→资源整合、经营管理、融资和业务协同预期改善→公司长期成长和经营效率预期提升。",
+        "generalized_logic": "适用于发生控制权变更、产业战略投资者入主或重要股权转让的上市公司。保留控制权变更和战略投资者身份事件，不限定于赤峰黄金或紫金矿业；按受让方是否为产业同行、交易完成进度、持股比例和业务协同程度构造截面信号。",
+        "removed_constraints": [
+          "解除赤峰黄金单一案例限制，替换为所有发生控制权变更或产业战略投资者入主的上市公司。",
+          "解除紫金矿业这一特定受让方限制，替换为可识别的产业战略投资者或具有业务协同的受让方。"
+        ],
+        "retained_constraints": [
+          "必须存在控制权变更、重要股权转让或战略投资者入主事件，事件本身是预期改善的来源。",
+          "必须能够识别受让方类型和交易阶段，因为战略投资者与财务投资者的支持能力和协同效应不同。",
+          "必须保留交易完成的不确定性，未完成审批和交割前不能把战略支持视为已实现事实。"
+        ],
+        "proxies": [
+          "以控制权变更公告、协议签署、监管审批、股东大会和交割公告作为日频事件进展代理；局限是事件稀疏且可能提前泄露。",
+          "以受让方是否为产业同行、双方业务重叠度、受让方历史整合记录作为战略支持质量代理；局限是协同效应难以事前量化。",
+          "以持股比例、董事会席位、管理层变更和融资安排作为战略支持落地代理；局限是这些信息多为低频披露。"
+        ],
+        "daily_driver": "每日新增的控制权变更协议、监管审批、股东大会、交割和股权变动公告，以及战略投资者支持事项的披露。",
+        "cross_section": "各股是否发生控制权变更、受让方类型、交易完成概率、持股比例、业务协同程度和原有经营效率不同，导致同一战略入主事件的预期改善程度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "Q2矿山检修等扰动减弱，自产金产量和销量环比恢复，单位销售成本环比下降，形成经营边际改善，标题判断“Q2产量与成本好转，期待业绩进一步释放”。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文机制为Q2矿山检修扰动减弱后，自产金产量和销量环比恢复，单位销售成本环比下降，经营边际改善并期待后续业绩释放，具备投资判断和传导机制。但该机制主要依赖季度/半年度产量、销量、单位成本和归母净利润环比数据，更新频率不足；若用季报数据在报告日后沿用至下一报告期，属于沿用旧值，无法形成与机制直接相关的每日新增观测，因此日频信号不通过。截面维度上，可按具备季度生产与成本披露的矿业公司比较产量恢复和成本下降幅度，但仅在低频披露日更新。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "矿山技改、大规模检修导致出矿或矿石处理量下降，自产金产量和销量减少；产量下降使固定成本分摊增加，推升单位销售成本，压制盈利。",
+      "reason": "该机制要求矿山级产量损失、受影响矿山产量占比和固定成本分摊来量化截面严重程度。Wind A股表索引提供公司级财务和事件公告，但没有标准化的矿山级产量、单矿固定成本占比或结构化的事件严重程度/持续时间字段；仅用公司级二元事件会丢失机制核心，且依赖非结构化文本解析会引入任意性，无法构造统一、可复核的日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文机制为矿山技改、大规模检修导致出矿或矿石处理量下降，自产金产量和销量减少，固定成本分摊增加，单位销售成本上升并压制盈利。该机制可推广至有矿山级停产、检修、技改公告的矿业公司。事件公告日是每日新增信息，个股矿山暴露、固定成本占比和单矿集中度形成截面差异。",
+          "generalization": {
+            "core_mechanism": "矿山技改、检修或停产事件→出矿量或矿石处理量下降→自产金产量和销量下降→固定成本分摊增加→单位销售成本上升→盈利承压。",
+            "generalized_logic": "适用于披露矿山检修、技改、停产或复产事件的矿业公司。保留事件本身，因为事件是驱动产量和成本冲击的来源；不限定于赤峰黄金的具体矿山，而按个股受扰动矿山的产量占比和固定成本结构评估影响。",
+            "removed_constraints": [
+              "解除吉隆矿业、五龙矿业、老挝塞班金铜矿等具体矿山限制，替换为任何有矿山级停产、检修、技改公告的上市公司。",
+              "解除单一报告期限制，按事件发生和进展日期构造信号。"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的矿山检修、技改、停产或复产事件，否则不能仅凭产量季度变化推断。",
+              "必须保留固定成本占比和矿山集中度这一必要条件，因为产量下降只有在固定成本无法同步下降时才推升单位成本。",
+              "必须区分计划内正常检修与超预期停产，前者的负面冲击可能已被市场预期。"
+            ],
+            "proxies": [
+              "以公司公告、交易所披露和监管文件中关于检修、技改、停产、复产的事件作为日频事件代理；局限是文本披露不标准化，部分事件可能未单独公告。",
+              "以矿山产量占比、单矿集中度、固定成本占比和矿石处理量变化作为事件严重程度代理；局限是这些数据多为月度或季度披露。",
+              "以单位销售成本环比和产量环比作为事后验证变量；局限是更新频率低，不能单独作为日频信号。"
+            ],
+            "daily_driver": "每日新增的矿山检修、技改、停产、复产公告及交易所披露，以及事件严重程度和预计影响时间的更新。",
+            "cross_section": "各股受扰动矿山的产量占比、固定成本占比、单矿集中度和可替代产能不同，导致同一停产或检修事件对单位成本和利润的冲击不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "加纳2026年4月资源税由5%调整为5%-12%阶梯税率，提高公司当地自产金税负和单位销售成本，压制盈利。",
+      "reason": "该机制要求系统性的资源国资源税或权益金调整事件，以及公司分国家产量或收入敞口。Wind A股表索引没有结构化的全球资源税事件表或分国家分部收入表；加纳税率调整是单一案例，无法在不依赖非结构化公告解析的情况下推广为统一日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文机制为加纳资源税由5%调整为5%-12%阶梯税率，提高当地自产金税负和单位销售成本，压制毛利率和净利润。该机制可推广为 jurisdiction 资源税或权益金调整事件对在该国有产量或收入敞口的矿业公司的冲击。税率调整公告是每日新增事件信息，个股的国家产量占比和有效税率形成截面差异。",
+          "generalization": {
+            "core_mechanism": "资源国上调资源税、权益金或阶梯税率→当地矿业项目税费增加→单位销售成本上升→毛利率和净利润承压。",
+            "generalized_logic": "适用于在特定资源国拥有金矿或其他矿产资源产量、且该国发生资源税或权益金调整的上市公司。保留税率调整事件本身，不把它简化为行业共同税率；按个股在该国的产量或收入占比评估冲击。",
+            "removed_constraints": [
+              "解除加纳2026年4月这一具体事件限制，替换为任何资源国资源税、权益金或阶梯税率调整事件。",
+              "解除赤峰黄金单一公司限制，替换为所有在该国有产量或收入敞口的资源类上市公司。"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的资源税或权益金税率调整事件，事件本身是收益驱动来源。",
+              "必须保留个股在该国的产量、收入或资产敞口，否则无法形成截面差异。",
+              "必须区分税率调整的生效时间、过渡条款和计税基础，避免把未生效政策计入即期影响。"
+            ],
+            "proxies": [
+              "以公司分国家产量、收入或资产披露作为国家敞口代理；局限是部分公司不披露分国家数据。",
+              "以有效税率、资源税税额/营业收入或法定税率变化幅度作为税负冲击代理；局限是实际税负受抵扣和价格阶梯影响。",
+              "以政策公告日、法规生效日和公司披露日作为事件时间代理；局限是事件可能提前被预期。"
+            ],
+            "daily_driver": "每日新增的资源国税收法规、资源税或权益金调整公告，以及公司关于受影响国家产量和税负影响的披露。",
+            "cross_section": "各股在加纳或其他资源国的产量占比、收入占比、矿种结构和有效税率不同，导致同一税率上调事件的利润冲击不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "review_format",
+      "name": "GoldPriceExposureNetOfTax",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "GoldPriceExposureNetOfTax",
+            "entity": "具备黄金业务收入、营业收入、营业税金及附加和日频收益率数据的A股股票；无正黄金业务收入的股票暴露记为0，缺失数据保留缺失",
+            "family": "CommodityExposure",
+            "logic": "原文判断金价上涨通过提升自产金销售单价、扩大单位毛利和毛利率推动盈利增长；同时资源税、权益金及可持续发展税等价格联动税费会随收入增加而上升，部分抵消毛利率改善。因此个股对金价的净盈利弹性取决于黄金业务收入占比和税费负担。每日黄金矿业股票组的收益中位数作为金价冲击的市场隐含日频代理：当该冲击为正时，黄金业务收入占比更高、税费负担更低的公司应有更高的正向盈利敏感度；当冲击为负时反向。个股差异来自各自黄金业务收入占比、税费负担和是否具备黄金业务。",
+            "formula": "(GOLD_SEGMENT_REVENUE / TOTAL_REVENUE) * (1 - TAXES_AND_SURCHARGES / TOTAL_REVENUE) * PAST_GROUP_MEDIAN_EXCL_SELF(DAILY_RET, 5, GOLD_SEGMENT_REVENUE)",
+            "operators": {
+              "PAST_GROUP_MEDIAN_EXCL_SELF": "对每个观察日t和股票i，取所有满足GOLD_SEGMENT_REVENUE>0且t-4至t日DAILY_RET均非缺失的股票j组成黄金业务暴露股票组；对每个j计算R_j=prod_{k=t-4}^{t}(1+DAILY_RET_j,k)-1；返回该组R_j的中位数并排除当前股票i；要求至少3只剔除自身后的同组股票，否则返回NaN；仅使用t日及以前数据，不使用未来信息；DAILY_RET为小数日收益率，窗口为5个A股交易日"
+            },
+            "inputs": {
+              "GOLD_SEGMENT_REVENUE": "每只股票最新已公告的黄金业务或自产金分部收入，货币单位，低频报告期数据；按公告时间戳对齐到观察日；用于计算黄金业务收入占比和定义黄金业务暴露股票组；无黄金业务或缺失时为空",
+              "TOTAL_REVENUE": "每只股票同一最新可得报告期的营业收入，货币单位，低频报告期数据；按公告时间戳对齐到观察日；缺失时为空",
+              "TAXES_AND_SURCHARGES": "每只股票同一最新可得报告期的营业税金及附加，货币单位，低频报告期数据；按公告时间戳对齐到观察日；作为资源税、权益金等价格联动税费负担的代理；缺失时为空",
+              "DAILY_RET": "每只A股股票的日频小数收益率，由复权收盘价计算，按交易日提供；用于计算黄金业务暴露股票组的5日累计收益中位数；停牌或缺失日不纳入窗口"
+            },
+            "daily_update_variables": [
+              "DAILY_RET"
+            ],
+            "daily_change_mechanism": "每个交易日新增的DAILY_RET进入5日滚动窗口，改变黄金业务暴露股票组的累计收益中位数，从而改变每只股票的日频金价冲击代理值；个股黄金业务收入占比和税费负担为低频调节项，按公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，A股交易日为观察日；金价冲击代理使用过去5个交易日滚动窗口；分部收入和税费数据使用观察日实际可得的最新公告版本，不向前填充超过最新披露；2020-01-01前记录不读取，窗口或同组股票不足时保留缺失。",
+            "comparison": "截面有符号暴露：黄金业务收入占比×(1-营业税金及附加/营业收入)×过去5日黄金矿业股票组收益中位数；数值越高表示金价上行时税后盈利正向敏感度越高，数值越低或为负表示敏感度越低或反向。",
+            "expected_direction": 1,
+            "assumptions": [
+              "黄金矿业股票组的5日收益中位数作为金价冲击的市场隐含日频代理，并非现货金价本身，可能混入公司特有新闻和市场噪声；采用该代理是因为Wind A股表索引未提供直接日频黄金现货价格表。",
+              "黄金业务分部收入占营业收入的比例作为自产金敞口代理；若分部披露混入贸易金、外购金或其他非自产金业务，则敞口存在测量误差。",
+              "营业税金及附加/营业收入作为资源税、权益金和可持续发展税等价格联动税费负担的代理；标准Wind表中未必单独披露资源税或权益金明细，实际税负可能因 jurisdiction、计税基础和减免而偏离。",
+              "5个交易日窗口和至少3只同组股票为研究约定，用于平滑个股日频噪声并保留日频变化；不同窗口会产生不同信号。",
+              "无正黄金业务收入的股票暴露记为0；分部收入、营业收入、税费或日收益缺失时保留NaN，不做插值或回填。",
+              "营业税金及附加假定小于营业收入；极端异常值视为数据错误并在上游置为缺失。",
+              "所有低频数据按公告日实际可得版本对齐，不使用未来修订值；2020-01-01前原始记录不读取，历史窗口不足时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A股股票日频交易日期、证券代码、复权收盘价或日收益率",
+                  "用于计算每只股票过去5个交易日累计收益，并构造黄金业务暴露股票组的日中位数冲击"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务或产品分部披露的黄金业务收入、报告期和公告日期",
+                  "优先使用自产金收入；若不可得，使用黄金业务分部收入，并保留是否混入贸易金或外购金的标注"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "利润表中营业收入、营业税金及附加、报告期和公告日期",
+                  "按观察日实际可得的最新版本对齐，用于计算税费负担比例"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0003"
+            ],
+            "definition_sha256": "1352664ceeb960daf1c48b0c71ce238ca860cce89fcede852df3776a81b1d0e1"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "GOLD_SEGMENT_REVENUE 的可得时点无法表达：AShareSalesSegment 仅有 report_period（报告期）与 opdate（更新日期/入库时间），缺少分部收入的公告日期或实际可得日期字段，无法按观察日实际可得的最新公告版本对齐黄金业务分部收入，也无法保证截面分组与税费对齐不使用未来信息；按定义需公告日对齐，故核心暴露变量无法按口径重建。",
+                "AShareIncome 可提供 TOTAL_REVENUE（oper_rev）、TAXES_AND_SURCHARGES（less_taxes_surcharges_ops）及 ann_dt/actual_ann_dt/report_period/statement_type，AShareEODPrices 可提供 DAILY_RET 所需的 s_dq_adjclose 与 trade_dt，但因 GOLD_SEGMENT_REVENUE 缺少可对齐的可得时点（且分部表无报表类型/版本字段区分修订），整个因子无法按定义完整构建，按规则返回空映射。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：GOLD_SEGMENT_REVENUE 的可得时点无法表达：AShareSalesSegment 仅有 report_period（报告期）与 opdate（更新日期/入库时间），缺少分部收入的公告日期或实际可得日期字段，无法按观察日实际可得的最新公告版本对齐黄金业务分部收入，也无法保证截面分组与税费对齐不使用未来信息；按定义需公告日对齐，故核心暴露变量无法按口径重建。；AShareIncome 可提供 TOTAL_REVENUE（oper_rev）、TAXES_AND_SURCHARGES（less_taxes_surcharges_ops）及 ann_dt/actual_ann_dt/report_period/statement_type，AShareEODPrices 可提供 DAILY_RET 所需的 s_dq_adjclose 与 trade_dt，但因 GOLD_SEGMENT_REVENUE 缺少可对齐的可得时点（且分部表无报表类型/版本字段区分修订），整个因子无法按定义完整构建，按规则返回空映射。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "A股股票日频交易日期、证券代码、复权收盘价或日收益率",
+                "用于计算每只股票过去5个交易日累计收益，并构造黄金业务暴露股票组的日中位数冲击；停牌或缺失日不纳入窗口"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按主营业务或产品分部披露的黄金业务/自产金收入、报告期、分部项目名称和金额",
+                "优先使用自产金收入；若不可得，使用黄金业务分部收入，并保留是否混入贸易金或外购金的标注",
+                "用于计算黄金业务收入占比和定义GOLD_SEGMENT_REVENUE>0的黄金业务暴露股票组"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "利润表中营业收入、营业税金及附加、报告期、公告日期/实际公告日期和报表类型",
+                "按观察日实际可得的最新版本对齐，用于计算TOTAL_REVENUE和TAXES_AND_SURCHARGES及税费负担比例"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "按报告期提供定期报告预计披露日期、实际披露日期和更正披露日期",
+                "用于将AShareSalesSegment的分部收入按报告期匹配到实际可得日期，按观察日实际可得的最新公告版本对齐，避免使用未来信息"
+              ]
+            },
+            {
+              "table": "AShareAnnInf",
+              "requirements": [
+                "按证券代码、公告标题或栏目定位包含黄金业务或自产金分部收入的公告及其公告日期",
+                "用于补充或核实分部收入的公告时间戳，确保GOLD_SEGMENT_REVENUE按观察日实际可得版本对齐"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate",
+                  "oper_rev",
+                  "less_taxes_surcharges_ops"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num",
+                  "s_stm_predict_issuingdate",
+                  "opdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断金价上涨通过提升自产金销售单价、扩大单位毛利和毛利率推动盈利增长；同时资源税、权益金及可持续发展税等价格联动税费会随收入增加而上升，部分抵消毛利率改善。因此个股对金价的净盈利弹性取决于黄金业务收入占比和税费负担。每日黄金矿业股票组的收益中位数作为金价冲击的市场隐含日频代理：当该冲击为正时，黄金业务收入占比更高、税费负担更低的公司应有更高的正向盈利敏感度；当冲击为负时反向。个股差异来自各自黄金业务收入占比、税费负担和是否具备黄金业务。",
+      "formula": "(GOLD_SEGMENT_REVENUE / TOTAL_REVENUE) * (1 - TAXES_AND_SURCHARGES / TOTAL_REVENUE) * PAST_GROUP_MEDIAN_EXCL_SELF(DAILY_RET, 5, GOLD_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "DAILY_RET"
+      ],
+      "daily_change_mechanism": "每个交易日新增的DAILY_RET进入5日滚动窗口，改变黄金业务暴露股票组的累计收益中位数，从而改变每只股票的日频金价冲击代理值；个股黄金业务收入占比和税费负担为低频调节项，按公告日更新。",
+      "candidate_ids": [
+        "candidate_0001",
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备清晰的投资传导链：金价上涨提升自产金销售单价与单位毛利，进而改善盈利能力；即使成本上行，只要金价涨幅覆盖成本涨幅，盈利仍扩张。该机制不依赖赤峰黄金这一案例主体，可推广至有自产金收入敞口的黄金矿业公司。每日金价变化提供与机制直接相关的日频新信息，个股的自产金收入占比、产量、成本与税费结构形成同日可比差异。",
+          "generalization": {
+            "core_mechanism": "金价上涨→自产金销售单价提升→单位毛利和毛利率改善→归母净利润增长；金价下跌或涨幅不足以覆盖成本涨幅时盈利承压。",
+            "generalized_logic": "适用于有自产金产量和销售披露的黄金矿业公司，或具有可识别黄金业务敞口的上市公司。以个股黄金业务收入占比、产量和成本结构刻画其对金价的盈利弹性，而不限定于赤峰黄金。",
+            "removed_constraints": [
+              "解除赤峰黄金单一公司限制，替换为所有具备自产金产量、销量、售价和成本披露的黄金矿业公司。",
+              "解除报告期和特定矿山限制，按每日金价变化与个股黄金敞口构造信号。"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的黄金业务收入或自产金销售敞口，否则机制不适用。",
+              "必须区分自产金与外购金、贸易金等低毛利业务，避免把非自产金收入误当作金价弹性来源。",
+              "单位成本、税费和套期保值会改变金价向利润的传导强度，需作为调节变量保留。"
+            ],
+            "proxies": [
+              "以伦敦现货黄金或国内黄金现货价格作为每日金价观测；局限是公司实际销售价格可能因结算时点、合同和套保偏离现货。",
+              "以自产金收入/总市值、自产金毛利/总毛利或自产金产量×金价/市值作为个股金价敞口代理；局限是低频披露更新，且未完全反映成本上涨和税费。",
+              "以自产金单位成本、单位毛利、资源税及权益金税率作为成本与税费传导代理；局限是这些数据多为定期披露。"
+            ],
+            "daily_driver": "每日伦敦现货黄金价格和国内黄金现货价格的新增变化，以及每日可获得的公司套保、销售结算或成本指引更新。",
+            "cross_section": "各股自产金收入占比、产量规模、单位成本、税费率和套保比例不同，导致同一金价冲击下的盈利弹性和股价敏感度不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文机制为金价上涨带动主营业务收入增加，资源税、权益金和可持续发展税等从价税费同比增加，推高单位销售成本，从而部分抵消金价上涨的毛利率改善。该机制可推广至有价格联动税费或权益金的资源类公司。每日金价变化可与个股税费敞口交互形成日频信号，不同公司的税率、税种和收入敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "金价上涨→资源类业务收入增加→从价税费和权益金增加→单位销售成本上升→金价上涨带来的毛利率和净利润弹性被削弱。",
+            "generalized_logic": "适用于有资源税、权益金、可持续发展税或其他价格联动税费的矿业和资源类公司。保留价格联动税费这一必要条件，不限定于赤峰黄金或黄金行业；可按个股有效税率和税费收入弹性构造对金价冲击的不同暴露。",
+            "removed_constraints": [
+              "解除赤峰黄金单一公司限制，替换为所有披露资源税、权益金或价格联动税费的上市公司。",
+              "解除黄金单一品种限制，但迁移到其他资源品时需有对应价格和税费口径。"
+            ],
+            "retained_constraints": [
+              "必须存在与产品价格或收入挂钩的税费、权益金或特许权使用费，否则该抵消机制不成立。",
+              "必须保留金价或资源品价格作为收入驱动变量。",
+              "税费率、计税基础和征收环节必须可识别，避免把固定税费误当作价格联动税费。"
+            ],
+            "proxies": [
+              "以资源税、权益金、可持续发展税等税费支出/营业收入作为有效从价税费率代理；局限是税费科目披露口径不一致。",
+              "以矿山所在国家或地区的法定税率和计税规则作为外生税费暴露代理；局限是实际税负可能受抵扣、减免和价格阶梯影响。",
+              "以每日金价变化×个股有效税费率作为利润弹性调节项；局限是税费确认和结算存在时滞。"
+            ],
+            "daily_driver": "每日金价变化与个股价格联动税费敞口的交互，以及每日可获得的资源税、权益金或税费政策更新。",
+            "cross_section": "各股有效从价税费率、所在 jurisdiction、矿种收入结构和计税基础不同，导致金价上涨时税费对毛利的抵消程度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: RD-Agent 审核回复格式无法识别，未放行",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "营业税金列重命名错配：AShareIncome 聚合产生的是 taxes 列，而 rename 映射的是 less_taxes_surcharges_ops，导致 TAXES_AND_SURCHARGES 从未被创建，随后访问该列会 KeyError，因子无法产出。应将实际的 taxes 列正确重命名为 TAXES_AND_SURCHARGES。；GOLD_SEGMENT_REVENUE 被强行按利润表 report_period 匹配，匹配不到就把黄金收入置 0。分部数据多为半年/年度而利润表为季度，这会把真实黄金公司误判为“无黄金业务”，既删除其黄金收入又将其移出黄金股票组，扭曲收入占比和组中位数。应按分部自身公告时间(opdate)对齐取最新已公告的分部收入；仅“无黄金业务”才置 0，分部未披露而公司仍有黄金业务时应保留缺失，不要置 0。；AShareIncome 未按 statement_type 过滤，合并报表与母公司报表（常同日公告）会被当成同一(股票,报告期,公告日)下的冲突版本而被置为 NA，导致营业收入/营业税金大面积缺失、因子基本为 NaN；或在公告日不同时按公告日选中非合并口径。应限定单一（合并报表）报表类型后再聚合，避免把不同类型口径的数值当作冲突删除或混用。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "IndustrialStrategicControlTransfer",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "IndustrialStrategicControlTransfer",
+            "entity": "发生控制权变更、重要股权转让或产业战略投资者入主事件的A股股票；无事件或数据缺失的股票事件状态记为0",
+            "family": "CorporateEvent",
+            "logic": "原文判断产业战略投资者通过协议转让和定向增发取得控制权或重要股权后，可在资源整合、经营管理和跨境融资等方面提供支持，从而改善公司长期成长和经营效率预期。该机制不限于案例公司：凡发生控制权变更或重要股权转让，且受让方为产业同行或具有业务协同的产业投资者，预期改善更强；财务投资者或无法识别产业协同的受让方支持力度较弱。个股差异来自事件是否处于活跃状态、受让方是否产业相关以及转让持股比例。",
+            "formula": "STRATEGIC_EVENT_ACTIVE * INDUSTRIAL_ACQUIRER_FLAG * TRANSFER_STAKE_RATIO",
+            "operators": {},
+            "inputs": {
+              "STRATEGIC_EVENT_ACTIVE": "每只股票的日频事件状态快照：截至观察日，控制权变更或重要股权转让事件已公告且尚未完成、终止或撤销时为1，否则为0；依据公告日、生效日和交易进度按实际可得时点对齐，不使用未来信息",
+              "INDUSTRIAL_ACQUIRER_FLAG": "每只股票的受让方产业相关性标志：受让方为产业公司且与目标公司属于同一或相关Wind行业时为1，否则为0；依据最新可得行业分类和交易双方信息判断，无法识别时为0",
+              "TRANSFER_STAKE_RATIO": "每只股票最新已公告的控制权变更或战略股权转让股数/总股本，小数；随交易进度更新，无事件或缺失时为0"
+            },
+            "daily_update_variables": [
+              "STRATEGIC_EVENT_ACTIVE",
+              "TRANSFER_STAKE_RATIO"
+            ],
+            "daily_change_mechanism": "每个交易日检查新增公告、审批、股东大会、交割、终止或股权变动披露；事件活跃状态和转让比例随事件进展更新，从而改变当日因子值；无新事件进展时因子可连续多日保持不变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，A股交易日为观察日；事件状态使用观察日实际可得的最新公告和交易进度，不设固定回看窗口；2020-01-01前记录不读取；事件完成、终止或撤销后活跃状态置0，缺失事件数据按无事件处理。",
+            "comparison": "截面事件强度：事件活跃状态×产业受让方标志×转让持股比例；数值越高表示控制权向产业战略投资者转移的事件越活跃、转让比例越大且产业协同越可识别；无事件股票为0。",
+            "expected_direction": 1,
+            "assumptions": [
+              "控制权向产业战略投资者转移平均而言改善长期成长和经营效率预期，这是原文判断；因子不验证交易完成后的实际整合效果。",
+              "产业相关性和转让持股比例作为战略支持质量的代理；资源整合、管理输出和跨境融资支持本身不可直接量化，存在测量误差。",
+              "事件可能提前被市场预期，且审批和交割存在不确定性；活跃状态保留至完成、终止或撤销，未完成前不能视为战略支持已实现。",
+              "受让方为非上市公司或行业分类不可得时，产业相关性标志记为0；这会低估部分实际产业协同事件。",
+              "事件类信号稀疏，许多股票多数交易日为0；截面差异主要来自发生事件的股票。",
+              "所有公告和交易进度按实际披露时点对齐，不使用未来信息；2020-01-01前原始记录不读取。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEquityTransfer",
+                "requirements": [
+                  "股权转让或控制权变更事件的转让方、受让方、转让股数或比例、交易进度、公告日期和生效日期",
+                  "用于构造每日事件活跃状态和转让比例"
+                ]
+              },
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "重大事件类型、事件内容、发生日期和披露日期",
+                  "用于识别控制权变更、重要股权转让或产业战略投资者入主事件"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "上市公司Wind行业分类、行业代码和归属区间",
+                  "用于判断受让方与目标公司是否属于同一或相关行业；受让方为非上市公司或行业不可识别时工业关联标志记为0"
+                ]
+              },
+              {
+                "table": "AShareCompanyHoldShares",
+                "requirements": [
+                  "控股参股关系、持股比例、表决权和持股变动日期",
+                  "用于识别受让方战略投资者属性及交易后持股地位"
+                ]
+              },
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "公告标题、证券标识、公告日期和公告栏目",
+                  "用于补充控制权变更、审批、股东大会、交割或终止等事件进展的披露时点"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "53e41454c4533bb3db12aad456bf8781309812c67be0fde9d5ae2c02a5d8154d"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEquityTransfer",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "first_dt",
+                  "progress",
+                  "trade_result",
+                  "is_transferred",
+                  "transferee",
+                  "transferor",
+                  "transfeefishareholding",
+                  "transferproporation",
+                  "transferredshares",
+                  "approveddate",
+                  "trade_dt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_content"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareCompanyHoldShares",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "enddate",
+                  "s_capitaloperation_companyname",
+                  "s_capitaloperation_pct",
+                  "voting_rights",
+                  "relations_code",
+                  "is_consolidate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_fcode",
+                  "n_info_ftxt"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00904: \"W\".\"TRADE_RESULT\": invalid identifier"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "IndustrialStrategicControlTransfer",
+            "entity": "具备公式所需有效数据的A股股票",
+            "family": "CorporateEvent",
+            "logic": "原文判断产业战略投资者通过协议转让及定向增发取得控制权或重要股权后，可在资源整合、经营管理、跨境融资等方面提供战略支持，从而改善公司长期成长和经营效率预期。该机制不限于案例公司：凡发生控制权变更或重要股权转让，且受让方为产业同行或具有业务协同的产业投资者，预期改善更强；财务投资者或无法识别产业协同的受让方支持力度较弱。个股差异来自事件是否处于活跃状态、受让方是否产业相关以及转让持股比例；同一交易日对所有具备数据的股票使用统一公式逐股计算。",
+            "formula": "STRATEGIC_EVENT_ACTIVE * INDUSTRIAL_ACQUIRER_FLAG * TRANSFER_STAKE_RATIO",
+            "operators": {},
+            "inputs": {
+              "STRATEGIC_EVENT_ACTIVE": "每只股票的日频事件状态快照：截至观察日，控制权变更或重要股权转让事件已公告且尚未完成、终止或撤销时为1，否则为0；依据公告日、生效日和交易进度按实际可得时点对齐，不使用未来信息；事件数据缺失且无已公告活跃事件时按0处理",
+              "INDUSTRIAL_ACQUIRER_FLAG": "每只股票的受让方产业相关性标志：受让方为产业公司且与目标公司属于同一或相关Wind行业时为1，否则为0；依据观察日实际可得的最新行业分类和交易双方信息判断，无法识别时为0，无事件时为0",
+              "TRANSFER_STAKE_RATIO": "每只股票与STRATEGIC_EVENT_ACTIVE同一活跃事件对应的最新已公告控制权变更或战略股权转让股数/该公告时点可得总股本，小数；随事件进展和股本变动更新；无事件或未披露转让股数时为0，活跃事件所需总股本缺失时该股该日缺失"
+            },
+            "daily_update_variables": [
+              "STRATEGIC_EVENT_ACTIVE",
+              "INDUSTRIAL_ACQUIRER_FLAG",
+              "TRANSFER_STAKE_RATIO"
+            ],
+            "daily_change_mechanism": "每个交易日检查截至当日实际可得的新增控制权变更、协议签署、监管审批、股东大会、交割、终止或撤销公告，以及股本和行业分类更新；事件活跃状态、受让方产业相关性标志和转让持股比例随这些观测更新，从而改变当日因子值；无新事件进展时离散事件信号可连续多日保持不变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，A股交易日为观察日；事件状态使用观察日实际可得的最新公告和交易进度，不设固定回看窗口；2020-01-01前记录不读取；事件完成、终止或撤销后活跃状态置0，缺失事件数据按无事件处理。",
+            "comparison": "截面事件强度：事件活跃状态×产业受让方标志×转让持股比例；数值越高表示控制权向可识别的产业战略投资者转移的事件越活跃、转让比例越大；无事件股票为0。",
+            "expected_direction": 1,
+            "assumptions": [
+              "控制权向产业战略投资者转移平均而言改善长期成长和经营效率预期，这是原文判断；因子不验证交易完成后的实际整合效果。",
+              "产业相关性和转让持股比例作为战略支持质量的代理；资源整合、管理输出和跨境融资支持本身不可直接量化，存在测量误差。",
+              "事件可能提前被市场预期，且审批和交割存在不确定性；活跃状态保留至完成、终止或撤销，未完成前不能视为战略支持已实现。",
+              "受让方为非上市公司或行业分类不可得时，产业相关性标志记为0；这会低估部分实际产业协同事件。",
+              "事件类信号稀疏，许多股票多数交易日为0；截面差异主要来自发生事件的股票。",
+              "所有公告和交易进度按实际披露时点对齐，不使用未来信息；2020-01-01前原始记录不读取。",
+              "上轮 Oracle 预检失败源于 AShareEquityTransfer.TRADE_RESULT 在目标库中不存在；本轮移除该字段依赖，事件完成/终止/撤销状态改为由 AShareEquityTransfer 可得日期与进度字段，并结合 AShareMajorEvent 与 AShareAnnInf 的公告内容判断；转让比例分母由 AShareCapitalization 的可得总股本提供。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEquityTransfer",
+                "requirements": [
+                  "控制权变更或重要股权转让事件的转让方、受让方、公告日期、协议签署/审批/生效/完成/终止等可用进度与日期字段，以及转让股数或比例",
+                  "用于构造事件活跃状态和转让股数快照；原映射中不可用的 trade_result 字段不再依赖"
+                ]
+              },
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "重大事件类型、事件内容、发生日期、披露日期",
+                  "用于识别控制权变更、产业战略投资者入主、终止或撤销等事件"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "目标公司及可识别受让方/关联方的 Wind 行业代码、归属区间和当前标志",
+                  "用于判断受让方与目标公司是否属于同一或相关行业；受让方行业不可识别时产业受让方标志记为0"
+                ]
+              },
+              {
+                "table": "AShareCompanyHoldShares",
+                "requirements": [
+                  "控股参股关系、持股比例、表决权、公告日期",
+                  "用于辅助识别受让方战略投资者属性及交易后持股地位"
+                ]
+              },
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "公告标题、证券标识、公告日期、公告栏目及文本",
+                  "用于补充控制权变更、审批、股东大会、交割、终止或撤销等事件进展的披露时点"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "总股本、股本变动日期或生效日期",
+                  "用于提供观察日实际可得的总股本，作为转让股数占比的分母"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "保留因子名称 IndustrialStrategicControlTransfer、candidate_0005 及原经济机制不变。针对上轮 ORA-00904: \"W\".\"TRADE_RESULT\": invalid identifier，删除对 AShareEquityTransfer.TRADE_RESULT 的依赖；事件活跃状态改由 AShareEquityTransfer 的公告/进度/日期字段与 AShareMajorEvent、AShareAnnInf 公告内容共同判定，完成、终止或撤销以可得披露为准。转让持股比例的分母新增 AShareCapitalization 总股本支持，避免仅依赖不可得的交易结果字段。公式和逐股计算口径不变。",
+            "definition_sha256": "d23076e178034de774db81c4c8c7d423580194ab5d1c302383a5bb9e4321bd50"
+          },
+          "adjustment": "保留因子名称 IndustrialStrategicControlTransfer、candidate_0005 及原经济机制不变。针对上轮 ORA-00904: \"W\".\"TRADE_RESULT\": invalid identifier，删除对 AShareEquityTransfer.TRADE_RESULT 的依赖；事件活跃状态改由 AShareEquityTransfer 的公告/进度/日期字段与 AShareMajorEvent、AShareAnnInf 公告内容共同判定，完成、终止或撤销以可得披露为准。转让持股比例的分母新增 AShareCapitalization 总股本支持，避免仅依赖不可得的交易结果字段。公式和逐股计算口径不变。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEquityTransfer",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "first_dt",
+                  "progress",
+                  "is_transferred",
+                  "transferee",
+                  "transferor",
+                  "transfeefishareholding",
+                  "transferproporation",
+                  "transferredshares",
+                  "approveddate",
+                  "trade_dt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_content"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareCompanyHoldShares",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "enddate",
+                  "s_capitaloperation_companyname",
+                  "s_capitaloperation_pct",
+                  "voting_rights",
+                  "relations_code",
+                  "is_consolidate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_fcode",
+                  "n_info_ftxt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "change_dt",
+                  "tot_shr",
+                  "cur_sign",
+                  "is_valid"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断产业战略投资者通过协议转让及定向增发取得控制权或重要股权后，可在资源整合、经营管理、跨境融资等方面提供战略支持，从而改善公司长期成长和经营效率预期。该机制不限于案例公司：凡发生控制权变更或重要股权转让，且受让方为产业同行或具有业务协同的产业投资者，预期改善更强；财务投资者或无法识别产业协同的受让方支持力度较弱。个股差异来自事件是否处于活跃状态、受让方是否产业相关以及转让持股比例；同一交易日对所有具备数据的股票使用统一公式逐股计算。",
+      "formula": "STRATEGIC_EVENT_ACTIVE * INDUSTRIAL_ACQUIRER_FLAG * TRANSFER_STAKE_RATIO",
+      "daily_update_variables": [
+        "STRATEGIC_EVENT_ACTIVE",
+        "INDUSTRIAL_ACQUIRER_FLAG",
+        "TRANSFER_STAKE_RATIO"
+      ],
+      "daily_change_mechanism": "每个交易日检查截至当日实际可得的新增控制权变更、协议签署、监管审批、股东大会、交割、终止或撤销公告，以及股本和行业分类更新；事件活跃状态、受让方产业相关性标志和转让持股比例随这些观测更新，从而改变当日因子值；无新事件进展时离散事件信号可连续多日保持不变。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文机制为控制权变更协议签署后，紫金矿业通过A股协议转让加H股定向增发间接成为最大股东，并在资源整合、经营管理、跨境融资等方面提供战略支持，改善公司长期成长和经营效率预期。该机制可推广为产业战略投资者入主或控制权变更事件，事件进展公告提供每日新增信息，个股的受让方类型、交易阶段和业务协同形成截面差异。",
+          "generalization": {
+            "core_mechanism": "产业战略投资者通过协议转让、定向增发或其他方式取得控制权或重要股权→资源整合、经营管理、融资和业务协同预期改善→公司长期成长和经营效率预期提升。",
+            "generalized_logic": "适用于发生控制权变更、产业战略投资者入主或重要股权转让的上市公司。保留控制权变更和战略投资者身份事件，不限定于赤峰黄金或紫金矿业；按受让方是否为产业同行、交易完成进度、持股比例和业务协同程度构造截面信号。",
+            "removed_constraints": [
+              "解除赤峰黄金单一案例限制，替换为所有发生控制权变更或产业战略投资者入主的上市公司。",
+              "解除紫金矿业这一特定受让方限制，替换为可识别的产业战略投资者或具有业务协同的受让方。"
+            ],
+            "retained_constraints": [
+              "必须存在控制权变更、重要股权转让或战略投资者入主事件，事件本身是预期改善的来源。",
+              "必须能够识别受让方类型和交易阶段，因为战略投资者与财务投资者的支持能力和协同效应不同。",
+              "必须保留交易完成的不确定性，未完成审批和交割前不能把战略支持视为已实现事实。"
+            ],
+            "proxies": [
+              "以控制权变更公告、协议签署、监管审批、股东大会和交割公告作为日频事件进展代理；局限是事件稀疏且可能提前泄露。",
+              "以受让方是否为产业同行、双方业务重叠度、受让方历史整合记录作为战略支持质量代理；局限是协同效应难以事前量化。",
+              "以持股比例、董事会席位、管理层变更和融资安排作为战略支持落地代理；局限是这些信息多为低频披露。"
+            ],
+            "daily_driver": "每日新增的控制权变更协议、监管审批、股东大会、交割和股权变动公告，以及战略投资者支持事项的披露。",
+            "cross_section": "各股是否发生控制权变更、受让方类型、交易完成概率、持股比例、业务协同程度和原有经营效率不同，导致同一战略入主事件的预期改善程度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: INDUSTRIAL_ACQUIRER_FLAG 依赖受让方名称到其自身 Wind 代码/行业的映射，但当前用 AShareCompanyHoldShares 的 s_capitaloperation_companyname 到 s_info_windcode 关联并非可靠的受让方主体映射，可能把受让方错配到其持股/被投资主体；需使用可靠的受让方主体-代码/行业映射，否则该标志无法按定义计算。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "产业相关性判断仅使用行业代码完全相等（target_ind == transferee_ind），但定义要求\"同一或相关Wind行业\"。相关行业（如相同一级/二级行业但不同细分代码）未被识别，改变了必要条件。应补充相关行业映射或至少按行业层级判断。；终止/完成状态通过将公告表（AShareAnnInf）和重大事项表（AShareMajorEvent）的终止标志按股票+公告日合并到股权转让表，再取最早日期作为事件终止日。这种按日期合并的方式会把同日发生的无关终止公告误判为该事件的终止，导致事件被提前置0。应结合受让方名称或事件标识进行更精确的匹配。；AShareEquityTransfer 中的 is_transferred（是否已转让）和 trade_dt（交易日期）是直接的完成指示字段，但代码未用于判断事件完成/终止。这会导致已完成的转让事件仍保持活跃状态。应在终止/完成判断中纳入这些字段。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "42e81083a66045306bea71a7718623a8c404b23ef6ff286adfa7deb2c9da94cc",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T071822_608476Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "42e81083a66045306bea71a7718623a8c404b23ef6ff286adfa7deb2c9da94cc",
+    "source_line_count": 243,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 3,
+    "Python_Generation": 4,
+    "Semantic_Review": 4,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "25_17945380578594816_1665943851568617376.md",
+  "source_index": 223
+}

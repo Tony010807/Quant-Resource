@@ -1,0 +1,412 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797664554.767919,
+    "tokens": "输入 98,672  输出 171,016  合计 269,688"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "定制家居行业及欧派家居",
+      "mechanism": "地产景气度下行超预期和市场竞争加剧会压制家居需求与盈利，原文据此下调公司盈利预测；地产景气和竞争程度是盈利下修风险的核心观测变量。",
+      "causal_chain": "投资判断关注行业风险→地产景气度下行超预期→家居需求承压；市场竞争加剧→价格和费用压力上升→公司收入、毛利率及盈利预测承压。预期：地产景气指标走弱或竞争加剧时，盈利下修风险上升；反之经营改善。",
+      "observable_variables": [
+        "地产景气度（销售/竣工/投资等）",
+        "市场竞争程度",
+        "公司收入增速",
+        "毛利率",
+        "盈利预测调整幅度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s24"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "地产景气下行→家居需求承压；竞争加剧→价格/费用压力→收入、毛利率和盈利预测承压，传导清晰；可用日频商品房成交/二手房成交等地产景气代理作为每日新增观测，低频竣工/投资数据辅助；可按各家居公司对新房销售/旧改/海外等地产链的营收敞口构造个股敏感度，与日频地产景气交互形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "地产景气下行与竞争加剧→家居需求、价格和费用承压→公司收入、毛利率及盈利预测下修；地产景气修复则反向改善。",
+        "generalized_logic": "将欧派案例中的行业风险传导推广至定制家居/家居用品股票池：以日频地产销售景气作为共同冲击，以各公司地产链收入敞口作为个股差异，构造盈利下修风险信号。",
+        "removed_constraints": [
+          "解除仅限欧派家居的案例限制，推广至具备地产链收入敞口的家居公司。",
+          "解除仅限定制家居行业的限制，可覆盖家居用品中受地产周期影响的子行业。"
+        ],
+        "retained_constraints": [
+          "保留地产景气→家居需求→盈利承压的核心传导。",
+          "保留竞争加剧对价格和费用压力的影响，需用低频财务数据辅助。",
+          "保留事件驱动属性：地产景气下行本身是风险信号，不得删除。"
+        ],
+        "proxies": [
+          "日频30大中城市商品房成交面积/二手房成交套数作为地产景气代理；捕捉新房销售对家居需求的领先影响，失效于政策刺激导致成交与交付脱节或二手房主导的存量房装修需求。",
+          "各公司地产链收入敞口（新房精装/工程渠道占比）作为个股敏感度代理；捕捉共同冲击下的截面差异，失效于公司渠道结构快速变化或披露不足。",
+          "低频竣工面积、地产投资、公司季度收入/毛利率作为辅助验证。"
+        ],
+        "daily_driver": "每日商品房成交面积/套数等地产销售景气指标的新增变化。",
+        "cross_section": "各家居公司对新房销售、工程渠道、旧改和海外等地产链的营收敞口不同，导致对同一日频地产景气冲击的敏感度差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文指出各品类及渠道收入均承压，但衣柜及木门毛利率提升、直营/经销/大宗毛利率下降，品类与渠道的收入及毛利率分化共同影响整体盈利韧性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将品类/渠道收入与毛利率分化同整体盈利韧性联系，具备投资判断→传导→观测→预期含义；但品类/渠道收入及毛利率为半年/季度披露，缺乏与机制直接相关的每日新增观测，用股价或行业数据替代会改变机制；可推广至其他披露分品类/分渠道数据的家居公司，按各自高毛利品类/渠道占比与毛利率变化构造同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "毛利率同比下降叠加期间费用率显著上升，压缩归母净利率；费用率是收入下行阶段利润弹性的核心观测变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率与期间费用率变化压缩净利率的传导清晰，费用率是收入下行阶段利润弹性的核心观测；但费用率与净利率为定期财务披露，无直接日频新增观测，日频股价不能刻画费用率变化；费用率、毛利率、净利率为通用财务指标，可复用于其他具备财报数据的股票。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0003",
+      "mechanism": "公司坚定推进大家居战略，持续升级全案大家居3.0并迭代零售及整装大家居模式，原文预计相关举措有望贡献增长动能。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "仅描述大家居战略升级和模式迭代的定性进展，未给出可检验的财务传导或可观测变量，属于战略计划而非投资机制；升级/迭代进度无日频来源且非量化指标；战略进度为公司专属定性事项，无法形成其他股票同口径可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司自研AI出图和AI工具覆盖终端门店，原文将AI赋能视为2H26增长动能之一；AI工具渗透提升终端设计/经营效率。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "AI出图量和门店覆盖是公司专属运营指标，原文仅称“有望贡献增长动能”，未建立可检验的盈利传导；AI出图累计量和覆盖门店数为低频/事件披露，无日频新增观测；自研AI出图口径为公司专属，其他公司不可比，无法形成通用截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "旧改业务采用“1个区域运营中心+N个社区卫星店”的轻资产加盟模式，以较低资本投入拓展社区触点，原文预计旧改有望贡献增长动能。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "轻资产加盟扩张→社区流量/订单→收入增长的传导清晰，门店数量可作为领先指标；但区域运营中心和社区卫星店数量为低频披露，无日频新增观测；可推广至其他采用社区店/加盟扩张的家居或零售公司，按门店扩张速度构造截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "海外业务在手订单增速高于收入增速，原文将其视为海外业务良好增长的表现；在手订单是后续海外收入的领先指标。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外在手订单增速高于收入增速→未来交付/收入确认→增长动能延续，订单是领先指标；但在手订单为定期披露，无日频新增观测，日频运价/出口数据不能直接刻画公司海外订单；可推广至其他披露海外在手订单的公司，按订单增速与收入增速差构造截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "行业下行和竞争加剧导致2026/2027年盈利预测下调，市场风险偏好下行导致目标P/E下调，二者共同压低目标价；当前股价与目标价之间的空间构成预期回报的估值锚。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "盈利预测与目标P/E下调→目标价下调→当前股价与目标价空间构成预期回报，具备投资判断与传导；但目标价和盈利预测为分析师低频更新，日频仅股价变化，用股价/目标价空间会退化为价格反转且依赖旧值；目标价上调空间、盈利预测修正可复用于其他有分析师覆盖的股票，形成同日截面差异。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "RealEstateCycleRevenueExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RealEstateCycleRevenueExposure",
+            "entity": "A-share stocks with valid daily return, effective industry classification, and latest disclosed real-estate-chain segment revenue and total operating revenue",
+            "family": "RealEstateCycleExposure",
+            "logic": "The original report argues that a real estate downturn and intensifying competition pressure home-furnishing demand, prices, margins, and earnings forecasts. For a daily cross-sectional implementation, the common shock is the 20-trading-day return of the Wind real estate industry, a market-implied proxy for real estate cycle conditions. Individual differences come from each company's latest disclosed real-estate-chain revenue share, such as engineering, bulk, or精装 business revenue divided by total operating revenue. A company with a higher share has greater sensitivity to the same real estate shock: when the real estate sector return is positive, its expected return is higher; when negative, its expected return is lower. The factor is the product of the two. Competition intensity is not separately quantified because no daily observable is available; the factor isolates the real estate cycle component.",
+            "formula": "(REAL_ESTATE_CHAIN_REVENUE / TOTAL_REVENUE) * REAL_ESTATE_SECTOR_RETURN(STOCK_RETURN, INDUSTRY_CODE, 20)",
+            "operators": {
+              "REAL_ESTATE_SECTOR_RETURN": "For each observation date t, compute the equal-weighted average 20-trading-day cumulative return of all A-share stocks whose latest effective Wind industry classification at t is real estate (real estate development/operation). Window=20 trading days, min_periods=15, no lookahead; if fewer than 15 return observations are available for the sector, return missing. The same sector return is applied to every stock on date t; ties are not relevant because this is an average, not a rank."
+            },
+            "inputs": {
+              "REAL_ESTATE_CHAIN_REVENUE": "Latest disclosed revenue, in currency units, of the company's real-estate-chain segment such as engineering, bulk, or精装 business as of the observation date; from AShareSalesSegment; report period and announcement date used to avoid lookahead; missing if no such segment is disclosed.",
+              "TOTAL_REVENUE": "Latest disclosed total operating revenue, in currency units, for the same report period as REAL_ESTATE_CHAIN_REVENUE; from AShareIncome; aligned to announcement date; missing if unavailable.",
+              "STOCK_RETURN": "Daily adjusted stock return, in decimal, for each A-share on the observation date; from AShareEODPrices; used to compute the equal-weighted real estate sector return; missing if no trading data.",
+              "INDUSTRY_CODE": "Latest effective Wind industry classification code/name for each stock on the observation date; from AShareIndustriesClass; used to identify the real estate industry benchmark; missing if no effective classification."
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN",
+              "INDUSTRY_CODE"
+            ],
+            "daily_change_mechanism": "Each trading day, new daily stock returns update the 20-trading-day real estate sector return. The latest announced real-estate-chain revenue share is held at its available low-frequency value. The factor changes daily through the real estate sector return and, when applicable, through industry classification updates.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; 20-trading-day rolling cumulative return for the real estate sector; financial exposure from the latest disclosed segment and total revenue as of the observation date; no lookahead; min_periods=15 for the return window.",
+            "comparison": "Cross-sectional signed exposure: factor = real-estate-chain revenue share × 20-day real estate sector return. Higher values indicate more positive expected return when the real estate sector has risen; lower or negative values indicate greater downside sensitivity when it has fallen.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Physical 30-city commodity housing sales and second-hand transaction data are not in the Wind table index; the equal-weighted daily return of Wind real estate industry stocks is used as a market-implied real estate cycle proxy. This is a new research proxy, not an original report fact.",
+              "Real-estate-chain revenue exposure is defined as the latest disclosed revenue from real estate-related segments such as engineering, bulk, or精装 business divided by total operating revenue; if segment disclosure lacks such a breakdown, exposure is missing and no imputation is performed.",
+              "Segment revenue and total operating revenue are aligned to the announcement date actually available at the observation date; if either is unavailable, the factor is missing.",
+              "Industry classification uses the latest effective Wind industry at the observation date; the real estate industry is used only as a benchmark, not as a stock pool restriction.",
+              "The 20-trading-day window is a monthly horizon convention; min_periods=15 is required, otherwise the sector return is missing.",
+              "The real estate sector return is equal-weighted; no cap-weighting or other weighting is applied.",
+              "Competition intensity is not separately quantified because no daily observable is available; the factor isolates the real estate cycle component of the original mechanism.",
+              "Stocks with missing return, industry classification, segment revenue, or total revenue are excluded from the factor on that date."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Daily adjusted close or pct change, trade date, and stock code for all A-share stocks; used to compute daily stock returns and the equal-weighted real estate sector 20-trading-day return; missing if no trading data."
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Stock code, Wind industry code/name, and effective start/end dates; used to assign each stock to the real estate industry benchmark at each observation date using the latest effective classification; missing if no effective classification."
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "Stock code, report period, announcement date, segment/project name, and segment revenue; used to identify the latest disclosed real-estate-chain segment revenue such as engineering, bulk, or精装 business; missing if no such segment or no disclosure."
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "Stock code, report period, announcement date, and total operating revenue; used as the denominator for real-estate-chain revenue share, aligned to the same report period and announcement date as segment revenue; missing if unavailable."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "2bf3ae3ce86acfe484c6bf0d5d93f628ba74e44b8d8ebf25576b7d7b396c1843"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少公告日期或实际可得日期字段；无法确定地产链分部收入在观察日是否已披露并避免前视，因此 REAL_ESTATE_CHAIN_REVENUE 的可得时点无法表达"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期或实际可得日期字段；无法确定地产链分部收入在观察日是否已披露并避免前视，因此 REAL_ESTATE_CHAIN_REVENUE 的可得时点无法表达"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "股票代码、交易日期、复权收盘价或涨跌幅；用于计算个股日收益及等权地产行业20个交易日累计收益，缺失交易数据时该股票当日因子缺失。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "股票代码、Wind行业代码/名称、生效起始日和结束日；用于在观察日按最新有效分类识别房地产行业基准，无有效分类时该股票当日因子缺失。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "股票代码、报告期、分部/项目名称、分部收入；用于识别最新披露的工程、大宗、精装等地产链分部收入；需与定期报告实际披露日期表按股票代码和报告期关联以确定观察日是否可得，无相关分部或未披露时缺失。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "股票代码、报告期、营业总收入；作为地产链收入占比的分母，需与分部收入使用同一报告期，并通过定期报告实际披露日期表确定观察日可得性，缺失时因子缺失。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "股票代码、报告期、实际/预计/更正披露日期；用于将分部收入和营业总收入按报告期映射到实际可得日期，避免使用观察日尚未披露的数据，无法确定披露日期时保留供核实。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_predict_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "ann_dt"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "The original report argues that a real estate downturn and intensifying competition pressure home-furnishing demand, prices, margins, and earnings forecasts. For a daily cross-sectional implementation, the common shock is the 20-trading-day return of the Wind real estate industry, a market-implied proxy for real estate cycle conditions. Individual differences come from each company's latest disclosed real-estate-chain revenue share, such as engineering, bulk, or精装 business revenue divided by total operating revenue. A company with a higher share has greater sensitivity to the same real estate shock: when the real estate sector return is positive, its expected return is higher; when negative, its expected return is lower. The factor is the product of the two. Competition intensity is not separately quantified because no daily observable is available; the factor isolates the real estate cycle component.",
+      "formula": "(REAL_ESTATE_CHAIN_REVENUE / TOTAL_REVENUE) * REAL_ESTATE_SECTOR_RETURN(STOCK_RETURN, INDUSTRY_CODE, 20)",
+      "daily_update_variables": [
+        "STOCK_RETURN",
+        "INDUSTRY_CODE"
+      ],
+      "daily_change_mechanism": "Each trading day, new daily stock returns update the 20-trading-day real estate sector return. The latest announced real-estate-chain revenue share is held at its available low-frequency value. The factor changes daily through the real estate sector return and, when applicable, through industry classification updates.",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "地产景气下行→家居需求承压；竞争加剧→价格/费用压力→收入、毛利率和盈利预测承压，传导清晰；可用日频商品房成交/二手房成交等地产景气代理作为每日新增观测，低频竣工/投资数据辅助；可按各家居公司对新房销售/旧改/海外等地产链的营收敞口构造个股敏感度，与日频地产景气交互形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "地产景气下行与竞争加剧→家居需求、价格和费用承压→公司收入、毛利率及盈利预测下修；地产景气修复则反向改善。",
+            "generalized_logic": "将欧派案例中的行业风险传导推广至定制家居/家居用品股票池：以日频地产销售景气作为共同冲击，以各公司地产链收入敞口作为个股差异，构造盈利下修风险信号。",
+            "removed_constraints": [
+              "解除仅限欧派家居的案例限制，推广至具备地产链收入敞口的家居公司。",
+              "解除仅限定制家居行业的限制，可覆盖家居用品中受地产周期影响的子行业。"
+            ],
+            "retained_constraints": [
+              "保留地产景气→家居需求→盈利承压的核心传导。",
+              "保留竞争加剧对价格和费用压力的影响，需用低频财务数据辅助。",
+              "保留事件驱动属性：地产景气下行本身是风险信号，不得删除。"
+            ],
+            "proxies": [
+              "日频30大中城市商品房成交面积/二手房成交套数作为地产景气代理；捕捉新房销售对家居需求的领先影响，失效于政策刺激导致成交与交付脱节或二手房主导的存量房装修需求。",
+              "各公司地产链收入敞口（新房精装/工程渠道占比）作为个股敏感度代理；捕捉共同冲击下的截面差异，失效于公司渠道结构快速变化或披露不足。",
+              "低频竣工面积、地产投资、公司季度收入/毛利率作为辅助验证。"
+            ],
+            "daily_driver": "每日商品房成交面积/套数等地产销售景气指标的新增变化。",
+            "cross_section": "各家居公司对新房销售、工程渠道、旧改和海外等地产链的营收敞口不同，导致对同一日频地产景气冲击的敏感度差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 房地产行业仅硬编码 `882110`，未提供 Wind 行业代码/名称映射依据；若实际代码或名称不同，行业基准会为空。应基于 Wind 行业分类字段明确映射房地产（房地产开发/经营）并处理代码类型。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 77 行 merge_asof 右表需要按 'entry_dt' 全局升序。请在参数中显式使用 .sort_values('entry_dt', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "房地产行业 20 日收益实现错误：当前先按日对房地产股票等权平均日收益，再对日收益序列做 20 日复利；定义要求对每个观察日 t，取 t 日最新行业分类为房地产的股票，分别计算各自 20 日累计收益，再等权平均。应改为先算个股 20 日累计收益再截面平均，且股票集合按 t 日分类固定，不能逐日变动。；用 wind_ind_code 字符串匹配“房地产/real estate”来识别房地产行业属于猜测编码含义；若该字段为数字代码或枚举，会全部误判，导致行业收益缺失。应使用明确的 Wind 房地产行业代码/名称映射或表内行业名称字段，不得从代码文本猜测。；输出被硬编码限制为 2020-01-01 起，因子定义未要求该日期截断，会无故丢弃更早的 A 股交易日。应输出所有满足数据条件的交易日，或按明确给定的评价区间过滤。；总营业收入未按 statement_type 选择合并报表口径；同一股票、报告期、公告日存在多口径 tot_oper_rev 时，当前 nunique>1 会直接置缺失，误删本可计算的股票。应使用明确的合并报表类型过滤或表内指定的总营收口径。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "9978eb9b8ef0337e72f5ebfb5de9ab7560fe29a35d178118e4a3cdac13033af5",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T072138_807143Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "9978eb9b8ef0337e72f5ebfb5de9ab7560fe29a35d178118e4a3cdac13033af5",
+    "source_line_count": 527,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 2,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399583_1788167796000_8887396815173214832.md",
+  "source_index": 334
+}

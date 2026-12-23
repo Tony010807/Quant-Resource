@@ -1,0 +1,846 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 4,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797575840.03627,
+    "tokens": "输入 156,326  输出 270,315  合计 426,641"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "通用模拟芯片下游需求与订单",
+      "mechanism": "消费电子传统旺季叠加工业、算力硬件需求维持景气，通用模拟芯片订单有望延续向好，带动营收增长。",
+      "causal_chain": "下游消费电子/工业/算力硬件需求复苏→通用模拟芯片订单增加→营收增长→业绩释放。",
+      "observable_variables": [
+        "消费电子需求",
+        "工业需求",
+        "算力硬件需求",
+        "通用模拟芯片订单",
+        "经销渠道订单",
+        "营业收入同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s9"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确下游消费电子、工业、算力硬件需求复苏→通用模拟芯片订单增加→营收增长。可用下游对应板块每日收益或价格变化作为需求预期代理，并以公司分下游收入占比构造敞口，形成同日可比的需求暴露因子。截面差异来自各公司下游收入结构不同。",
+      "generalization": {
+        "core_mechanism": "下游消费电子/工业/算力硬件需求复苏→通用模拟芯片订单增加→营收增长→业绩释放。",
+        "generalized_logic": "适用于有下游收入暴露的模拟/混合信号芯片及半导体公司；用各公司分下游收入占比作为敞口权重，乘以对应下游板块每日需求代理，形成需求景气敞口因子。",
+        "removed_constraints": [
+          "解除仅限圣邦股份的限制，允许其他具备分下游收入披露的半导体公司。",
+          "不限定具体指数成分或单一股票池，target_universe按每日有效数据确定。"
+        ],
+        "retained_constraints": [
+          "必须保留下游需求→订单/收入增长的传导。",
+          "需要公司分下游收入或业务暴露数据，且需求代理需与公司下游结构对应。"
+        ],
+        "proxies": [
+          "每日消费电子、工业自动化、算力硬件板块收益/价格作为需求预期代理；低频PMI、行业销量可辅助校准。局限：市场收益可能偏离真实订单，公司个体订单份额和库存周期会干扰。"
+        ],
+        "daily_driver": "下游需求代理的每日新增收益/价格变化，以及公司敞口加权后的每日需求冲击。",
+        "cross_section": "各公司分下游收入占比不同，对同一日下游需求冲击的暴露不同。"
+      }
+    },
+    {
+      "entity": "AI光模块与AI硬件用高性能模拟芯片",
+      "mechanism": "AI光模块、AI硬件需求扩张，面向光模块和AI硬件的高性能ADC、电源管理芯片逐步上量，形成增量收入。",
+      "causal_chain": "AI光模块/AI硬件需求增长→高性能ADC和电源管理芯片客户导入与放量→增量营收/利润→打开成长空间。",
+      "observable_variables": [
+        "AI光模块需求/出货",
+        "AI硬件客户订单",
+        "高性能ADC收入",
+        "电源管理芯片收入",
+        "AI相关客户覆盖数"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确AI光模块/AI硬件需求扩张→高性能ADC和电源管理芯片客户导入与放量→增量营收/利润。可用AI服务器、光模块、算力硬件产业链每日收益作为需求预期代理，并以公司AI相关收入占比或产品导入阶段构造敞口。截面差异来自各公司AI暴露和导入进度不同。",
+      "generalization": {
+        "core_mechanism": "AI光模块/AI硬件需求扩张→高性能ADC和电源管理芯片客户导入与放量→增量营收/利润。",
+        "generalized_logic": "适用于向AI硬件/光模块提供模拟或混合信号芯片的公司；用公司AI相关收入占比作为敞口，乘以AI硬件/光模块产业链每日需求代理，形成AI需求敞口因子。",
+        "removed_constraints": [
+          "解除仅限圣邦股份的限制，允许其他具备AI相关产品/收入披露的半导体公司。",
+          "不限定具体指数成分，target_universe按每日有效数据确定。"
+        ],
+        "retained_constraints": [
+          "必须保留AI硬件需求→高性能模拟芯片放量→收入增量的传导。",
+          "需要公司AI相关业务暴露或产品导入信息，且代理需与AI硬件需求相关。"
+        ],
+        "proxies": [
+          "每日AI服务器、光模块、算力硬件产业链指数或龙头股价收益作为需求预期代理；公司公告的客户导入/放量进度作为低频辅助。局限：市场情绪可能脱离实际出货，产品验证周期和客户集中度会导致失效。"
+        ],
+        "daily_driver": "AI硬件/光模块产业链每日收益变化及公司AI敞口加权冲击。",
+        "cross_section": "各公司AI相关收入占比、产品导入阶段和客户结构不同，对同一AI需求冲击的暴露不同。"
+      }
+    },
+    {
+      "entity": "车规级电源与信号链芯片",
+      "mechanism": "车规级电源、信号链芯片持续推进车企认证，部分型号进入小批量供货，AEC-Q100认证推进打开车载市场空间，构成第二增长曲线。",
+      "causal_chain": "车企认证/AEC-Q100认证推进→车规产品导入和小批量供货→车载收入放量→第二增长曲线。",
+      "observable_variables": [
+        "AEC-Q100认证进度",
+        "车企认证数量/进度",
+        "车规产品料号数",
+        "小批量供货型号数",
+        "车规收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确车企认证/AEC-Q100认证推进→车规产品导入和小批量供货→车载收入放量。认证、定点、小批量供货公告可作为每日新增事件观测，事件本身是未来车规收入的前瞻信号；同日不同公司的认证进展可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "车企认证/AEC-Q100认证推进→车规产品导入和小批量供货→车载收入放量。",
+        "generalized_logic": "适用于车规级芯片/汽车电子供应商；将认证、定点、小批量供货公告作为事件信号，比较同日有新增认证/定点进展与无进展公司的差异，认证事件是未来车规收入的前瞻指标。",
+        "removed_constraints": [
+          "解除仅限圣邦股份的限制，允许其他具备车规芯片认证和公告的汽车电子/半导体公司。",
+          "不限定具体指数成分，target_universe按每日有效数据确定。"
+        ],
+        "retained_constraints": [
+          "必须保留认证→导入/供货→收入放量的传导。",
+          "需要真实、可识别的认证/定点/小批量供货事件公告，不能删除事件本身。"
+        ],
+        "proxies": [
+          "公司公告的AEC-Q100认证、车企定点、小批量供货事件；行业认证数据库可作为低频辅助。局限：公告稀疏、认证不等于量产收入，客户导入进度和车型销量会影响兑现。"
+        ],
+        "daily_driver": "每日新增的认证/定点/小批量供货公告事件，形成0/1事件指标及事件强度。",
+        "cross_section": "同日不同公司认证/定点进展不同，形成事件状态和进度差异。"
+      }
+    },
+    {
+      "entity": "平台型模拟芯片SKU与渠道覆盖",
+      "mechanism": "公司7200余款SKU充分覆盖多场景需求，经销渠道订单饱满，并完善海内外渠道布局，有助于充分受益下游多行业需求扩张。",
+      "causal_chain": "多场景需求扩张→完备SKU和渠道覆盖提升客户份额/订单获取→收入增长。",
+      "observable_variables": [
+        "SKU数量",
+        "经销渠道订单",
+        "客户覆盖数",
+        "海内外渠道数",
+        "营业收入增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确多场景需求扩张是驱动，完备SKU和渠道覆盖是获取订单的调节变量：需求扩张→SKU/渠道覆盖提升客户份额/订单获取→收入增长。可用每日下游多行业需求代理作为日频信号，以公司SKU广度、经销渠道和海内外布局作为截面暴露；各公司对同一需求扩张的订单获取能力不同。",
+      "generalization": {
+        "core_mechanism": "多场景需求扩张→具备完备SKU和渠道覆盖的公司提升客户份额/订单获取→收入增长。",
+        "generalized_logic": "适用于模拟/混合信号芯片等SKU多、渠道广的半导体公司；用每日下游多行业需求代理作为日频驱动，用公司SKU广度、经销商覆盖和海内外渠道数作为截面暴露，构造“需求扩张×渠道覆盖”因子。",
+        "removed_constraints": [
+          "解除仅限圣邦股份和其7200余款SKU具体数值的限制，允许其他具备SKU/渠道披露的半导体公司。",
+          "不限定具体指数成分，target_universe按每日有效数据确定。"
+        ],
+        "retained_constraints": [
+          "必须保留需求扩张→订单获取→收入增长的传导。",
+          "需要可比的SKU/渠道覆盖暴露数据，且需求代理需覆盖公司所服务的多场景。"
+        ],
+        "proxies": [
+          "每日消费电子、工业、算力硬件等下游板块收益作为需求扩张代理；SKU数量、经销渠道数、海内外渠道布局作为低频暴露。局限：SKU多不等于订单转化高，渠道库存和行业竞争会削弱关系。"
+        ],
+        "daily_driver": "下游多场景需求代理的每日新增收益/价格变化，以及公司渠道覆盖加权后的需求冲击。",
+        "cross_section": "各公司SKU广度、经销渠道覆盖和海内外布局不同，对同一需求扩张的订单获取能力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "信号链、电源管理两大模拟芯片产品线同步放量，高端料号占比持续提升，产品结构优化带动综合毛利率上行，进而提升盈利弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持高端料号占比提升→产品结构优化→毛利率上行→盈利弹性的传导，但高端料号占比、分产品线收入与毛利率均为季度/年度披露，缺乏与机制直接相关的每日新增观测。若用下游高景气板块日收益替代，会把“产品结构/毛利率”指标替换为“需求暴露”，改变原文机制。截面可按公司高端产品收入占比比较，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "AI光模块、工业控制领域实现大规模客户覆盖，车规级产品持续导入，泛工业高附加值业务占比提升，改善收入结构和盈利质量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持AI光模块/工业控制/车规级产品客户覆盖扩大→泛工业高附加值业务占比提升→收入结构和盈利质量改善，但客户覆盖数、分业务收入占比为低频披露，无每日新增观测直接刻画结构变化。用下游板块日收益替代会改变“业务结构/盈利质量”指标。截面可按高附加值收入占比比较，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "国内模拟芯片进口替代空间广阔，公司依托完备SKU储备、持续迭代的产品能力与优质客户资源，推进高端模拟芯片国产替代，受益下游多行业需求扩张。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持进口替代空间→高端产品份额提升→中长期收入增长，但国产替代率、进口依赖度为月度/年度低频数据，政策新闻事件稀疏，缺乏每日新增观测直接刻画替代进程。截面可按公司高端产品收入占比比较，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司维持高研发费率，持续扩充高端人才队伍，推进信号链/电源管理产品矩阵以及车规、AI新品迭代，长期打开成长天花板。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持研发投入/人才扩张→产品矩阵迭代→高端/车规/AI产品收入占比提升→长期营收增长，但研发费用、人才数量、料号数为季度/年度披露，专利或新品公告稀疏且不能稳定代表研发投入的每日新增观测。截面可按研发强度比较，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "上游晶圆代工成本波动或对毛利率形成扰动，进而影响盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提示晶圆代工成本波动→营业成本压力→毛利率下行→盈利承压，传导方向可理解；但代工成本为合同/季度价格，缺乏每日公开报价，硅片或能源日价不是直接代工成本，不能形成可靠日频信号。截面可按代工成本暴露比较，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "模拟芯片行业竞争仍存/加剧，新品放量节奏受下游客户导入进度影响，可能使增量收入延后或盈利承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提示行业竞争加剧或客户导入慢于预期→新品放量节奏放缓→增量收入/利润不及预期，属风险传导；但竞争强度、客户导入进度无每日新增观测，竞品降价公告稀疏且不能稳定构成日频信号。截面可按产品重叠度比较，但日频信号不成立。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "车规级电源、信号链芯片持续推进车企认证，部分型号进入小批量供货，AEC-Q100认证推进打开车载市场空间，构成第二增长曲线。",
+      "reason": "The mechanism requires identifying AEC-Q100 certification, automaker qualification, design wins, or small-batch supply events. The available Wind tables do not provide a standardized structured field for certification status or design-win events; extracting them would require unstructured announcement-text interpretation. A daily event dummy would also be sparse and not reliably comparable across firms without a standardized denominator for certification progress.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确车企认证/AEC-Q100认证推进→车规产品导入和小批量供货→车载收入放量。认证、定点、小批量供货公告可作为每日新增事件观测，事件本身是未来车规收入的前瞻信号；同日不同公司的认证进展可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "车企认证/AEC-Q100认证推进→车规产品导入和小批量供货→车载收入放量。",
+            "generalized_logic": "适用于车规级芯片/汽车电子供应商；将认证、定点、小批量供货公告作为事件信号，比较同日有新增认证/定点进展与无进展公司的差异，认证事件是未来车规收入的前瞻指标。",
+            "removed_constraints": [
+              "解除仅限圣邦股份的限制，允许其他具备车规芯片认证和公告的汽车电子/半导体公司。",
+              "不限定具体指数成分，target_universe按每日有效数据确定。"
+            ],
+            "retained_constraints": [
+              "必须保留认证→导入/供货→收入放量的传导。",
+              "需要真实、可识别的认证/定点/小批量供货事件公告，不能删除事件本身。"
+            ],
+            "proxies": [
+              "公司公告的AEC-Q100认证、车企定点、小批量供货事件；行业认证数据库可作为低频辅助。局限：公告稀疏、认证不等于量产收入，客户导入进度和车型销量会影响兑现。"
+            ],
+            "daily_driver": "每日新增的认证/定点/小批量供货公告事件，形成0/1事件指标及事件强度。",
+            "cross_section": "同日不同公司认证/定点进展不同，形成事件状态和进度差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "公司7200余款SKU充分覆盖多场景需求，经销渠道订单饱满，并完善海内外渠道布局，有助于充分受益下游多行业需求扩张。",
+      "reason": "The candidate's distinct mechanism is that SKU breadth and dealer/channel coverage moderate the conversion of downstream demand into orders. The available tables do not provide structured, comparable per-company SKU counts, dealer channel coverage, or overseas channel counts. Using segment count or business-description text would be a different and unreliable proxy for SKU/channel breadth. Without the coverage moderator, the remaining downstream-demand exposure duplicates candidate_0002.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确多场景需求扩张是驱动，完备SKU和渠道覆盖是获取订单的调节变量：需求扩张→SKU/渠道覆盖提升客户份额/订单获取→收入增长。可用每日下游多行业需求代理作为日频信号，以公司SKU广度、经销渠道和海内外布局作为截面暴露；各公司对同一需求扩张的订单获取能力不同。",
+          "generalization": {
+            "core_mechanism": "多场景需求扩张→具备完备SKU和渠道覆盖的公司提升客户份额/订单获取→收入增长。",
+            "generalized_logic": "适用于模拟/混合信号芯片等SKU多、渠道广的半导体公司；用每日下游多行业需求代理作为日频驱动，用公司SKU广度、经销商覆盖和海内外渠道数作为截面暴露，构造“需求扩张×渠道覆盖”因子。",
+            "removed_constraints": [
+              "解除仅限圣邦股份和其7200余款SKU具体数值的限制，允许其他具备SKU/渠道披露的半导体公司。",
+              "不限定具体指数成分，target_universe按每日有效数据确定。"
+            ],
+            "retained_constraints": [
+              "必须保留需求扩张→订单获取→收入增长的传导。",
+              "需要可比的SKU/渠道覆盖暴露数据，且需求代理需覆盖公司所服务的多场景。"
+            ],
+            "proxies": [
+              "每日消费电子、工业、算力硬件等下游板块收益作为需求扩张代理；SKU数量、经销渠道数、海内外渠道布局作为低频暴露。局限：SKU多不等于订单转化高，渠道库存和行业竞争会削弱关系。"
+            ],
+            "daily_driver": "下游多场景需求代理的每日新增收益/价格变化，以及公司渠道覆盖加权后的需求冲击。",
+            "cross_section": "各公司SKU广度、经销渠道覆盖和海内外布局不同，对同一需求扩张的订单获取能力不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "AIHardwareDemandRevenueExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AIHardwareDemandRevenueExposure",
+            "entity": "Stocks with valid total operating revenue and AI-hardware/optical-module-linked segment revenue or zero AI exposure under a valid segment table, and with daily AI benchmark returns available.",
+            "family": "AI hardware exposure",
+            "logic": "The report argues that expanding AI optical-module and AI-hardware demand drives customer adoption and volume ramp of high-performance ADCs and power-management chips, creating incremental revenue. For a cross-sectional factor, each stock's disclosed AI-linked product/segment revenue divided by total revenue measures its exposure to AI hardware demand. The daily AI-hardware/optical-module concept basket return proxies for daily AI demand expectations. Companies with higher AI-linked revenue exposure receive a larger factor response to the same AI demand shock, while companies with zero disclosed AI revenue receive zero. Cross-sectional differences come from each company's own AI-related revenue mix.",
+            "formula": "(AI_RELATED_SEGMENT_REV / TOTAL_REV) * BENCH_RET_AI_HARDWARE",
+            "operators": {},
+            "inputs": {
+              "AI_RELATED_SEGMENT_REV": "Latest disclosed segment revenue mapped to AI hardware or optical-module-linked products, in currency units, low frequency, aligned by announcement date available as of the observation date; zero if a valid segment table exists but no AI-related segment is disclosed; null if no valid segment table.",
+              "TOTAL_REV": "Total operating revenue for the same report period as segment revenue, in currency units, low frequency, aligned by announcement date available as of the observation date; must be positive; null if missing or non-positive.",
+              "BENCH_RET_AI_HARDWARE": "Daily close-to-close return of an equal-weighted A-share basket in AI hardware/optical-module/compute-hardware concept boards, decimal, daily, computed from AShareEODPrices and AShareConseption membership effective on that trading date; no lookahead."
+            },
+            "daily_update_variables": [
+              "BENCH_RET_AI_HARDWARE"
+            ],
+            "daily_change_mechanism": "Each trading day's new AI hardware/optical-module basket return enters the formula and multiplies the stock's own AI-related revenue share, so new daily AI demand observations change the factor value and its cross-sectional ranking.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. AI-related segment revenue and total revenue use the latest report available as of the observation date; benchmark returns use the same trading day's close-to-close return. No intraday data and no pre-2020 records are used.",
+            "comparison": "AI revenue exposure multiplied by the daily AI hardware/optical-module basket return. The firm-specific exposure is AI-related segment revenue divided by total operating revenue; the benchmark is the equal-weighted AI hardware/optical-module concept basket return. Higher values indicate more positive AI demand shock to the firm's revenue base.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The report's AI optical module and AI hardware demand channels are represented by available Wind AI hardware/optical-module/compute concept baskets; exact basket mapping is a research convention.",
+              "AI-related product revenue is identified by an upstream segment-name mapping; undisclosed AI-related revenue is treated as zero only when a valid segment table exists.",
+              "Companies may not disclose AI revenue separately, so coverage is limited to firms with valid segment tables and mapped AI-linked segments.",
+              "Concept basket returns may reflect market sentiment rather than actual AI shipments; customer qualification cycles and customer concentration can weaken the link."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "latest disclosed segment revenue by product/business line with report period and announcement date",
+                  "map disclosed segments to AI hardware and optical-module-linked products",
+                  "no AI-mapped segment revenue set to zero only when a valid segment table exists; no valid segment table gives null"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "total operating revenue for the same report period as segment revenue",
+                  "aligned by announcement date available as of each observation date",
+                  "positive denominator; missing or non-positive total revenue gives null"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "daily close or adjusted price by A-share stock used to compute close-to-close daily stock returns",
+                  "trade-date aligned; no intraday or minute-bar data"
+                ]
+              },
+              {
+                "table": "AShareConseption",
+                "requirements": [
+                  "Wind concept board membership and effective/change dates for AI hardware, optical module, and compute hardware demand baskets",
+                  "daily constituent set used to form equal-weighted benchmark returns without lookahead"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "1a0533643f8dc07942e172178aad9fbac53fa0bfb55c9037e3b649bb2c3a7ca8"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少公告日期/实际可得日期字段，无法按公告日对齐 AI 相关分部收入并保证无前视；因此 AI_RELATED_SEGMENT_REV 无法映射。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期/实际可得日期字段，无法按公告日对齐 AI 相关分部收入并保证无前视；因此 AI_RELATED_SEGMENT_REV 无法映射。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "latest disclosed segment revenue by product/business line, including report period key and segment revenue in currency units, to map AI hardware/optical-module-linked segments",
+                "no AI-mapped segment revenue is zero only when a valid segment table exists; no valid segment table gives null",
+                "report period key must be usable with disclosure-date data to align by availability date without lookahead"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "actual, estimated, and corrected periodic report disclosure dates by security and report period, used to align segment revenue and total operating revenue to the observation date without lookahead"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "total operating revenue for the same report period as segment revenue, in currency units, with report period and announcement/availability date",
+                "aligned by announcement date available as of each observation date",
+                "positive denominator; missing or non-positive total revenue gives null"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "daily close or adjusted price by A-share stock used to compute close-to-close daily stock returns",
+                "trade-date aligned; no intraday or minute-bar data"
+              ]
+            },
+            {
+              "table": "AShareConseption",
+              "requirements": [
+                "Wind concept board name/code, constituent membership, and effective/change dates for AI hardware, optical module, and compute hardware demand baskets",
+                "daily constituent set used to form equal-weighted benchmark returns without lookahead"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_predict_issuingdate",
+                  "ann_dt"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareConseption",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_sec_code",
+                  "wind_sec_name",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "The report argues that expanding AI optical-module and AI-hardware demand drives customer adoption and volume ramp of high-performance ADCs and power-management chips, creating incremental revenue. For a cross-sectional factor, each stock's disclosed AI-linked product/segment revenue divided by total revenue measures its exposure to AI hardware demand. The daily AI-hardware/optical-module concept basket return proxies for daily AI demand expectations. Companies with higher AI-linked revenue exposure receive a larger factor response to the same AI demand shock, while companies with zero disclosed AI revenue receive zero. Cross-sectional differences come from each company's own AI-related revenue mix.",
+      "formula": "(AI_RELATED_SEGMENT_REV / TOTAL_REV) * BENCH_RET_AI_HARDWARE",
+      "daily_update_variables": [
+        "BENCH_RET_AI_HARDWARE"
+      ],
+      "daily_change_mechanism": "Each trading day's new AI hardware/optical-module basket return enters the formula and multiplies the stock's own AI-related revenue share, so new daily AI demand observations change the factor value and its cross-sectional ranking.",
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确AI光模块/AI硬件需求扩张→高性能ADC和电源管理芯片客户导入与放量→增量营收/利润。可用AI服务器、光模块、算力硬件产业链每日收益作为需求预期代理，并以公司AI相关收入占比或产品导入阶段构造敞口。截面差异来自各公司AI暴露和导入进度不同。",
+          "generalization": {
+            "core_mechanism": "AI光模块/AI硬件需求扩张→高性能ADC和电源管理芯片客户导入与放量→增量营收/利润。",
+            "generalized_logic": "适用于向AI硬件/光模块提供模拟或混合信号芯片的公司；用公司AI相关收入占比作为敞口，乘以AI硬件/光模块产业链每日需求代理，形成AI需求敞口因子。",
+            "removed_constraints": [
+              "解除仅限圣邦股份的限制，允许其他具备AI相关产品/收入披露的半导体公司。",
+              "不限定具体指数成分，target_universe按每日有效数据确定。"
+            ],
+            "retained_constraints": [
+              "必须保留AI硬件需求→高性能模拟芯片放量→收入增量的传导。",
+              "需要公司AI相关业务暴露或产品导入信息，且代理需与AI硬件需求相关。"
+            ],
+            "proxies": [
+              "每日AI服务器、光模块、算力硬件产业链指数或龙头股价收益作为需求预期代理；公司公告的客户导入/放量进度作为低频辅助。局限：市场情绪可能脱离实际出货，产品验证周期和客户集中度会导致失效。"
+            ],
+            "daily_driver": "AI硬件/光模块产业链每日收益变化及公司AI敞口加权冲击。",
+            "cross_section": "各公司AI相关收入占比、产品导入阶段和客户结构不同，对同一AI需求冲击的暴露不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"AI 相关分部和基准概念的匹配使用大小写不敏感的“AI”子串以及无 AI 限定的“服务器”“硬件”，会命中 Retail/Container/Main 等无关词或普通服务器/硬件板块，改变 AI 敞口和基准代理；应改为明确的 AI/人工智能/光模块/算力/AI服务器 等限定匹配，避免泛化关键词。；分部收入聚合在没有产品维度 AI 行时直接汇总所有 AI 行，若同时存在地区、行业等维度会重复计算 AI 收入；应先按 s_segment_itemcode/维度选择唯一一致的分部维度，再在该维度内汇总。；AShareIncome 版本选择只用 inc_avail 做可得日过滤，opdate 只用于同日并列取舍；若 opdate 表示修订/入库日期，会在观察日之前选入尚未发布的修订值。应将 opdate 等实际可得日期纳入 as-of 条件，只保留所有可得日期不晚于观察日的版本。；基准收益计算先剔除缺失价格再按股票 pct_change，且只剔除当日停牌，缺口或复牌后的多日收益会被记到下一个可用交易日；应按交易日历对齐并要求相邻交易日价格/状态均有效，避免把跨停牌区间收益计入日度等权基准。；分部 as-of 选择在多个报告期同一 seg_avail 时未按 report_period 取最新，merge_asof 可能选中任意或较旧报告期；应在每个证券-可得日保留最新 report_period 后再做向后对齐。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"AI 相关分部和基准概念的匹配使用大小写不敏感的“AI”子串以及无 AI 限定的“服务器”“硬件”，会命中 Retail/Container/Main 等无关词或普通服务器/硬件板块，改变 AI 敞口和基准代理；应改为明确的 AI/人工智能/光模块/算力/AI服务器 等限定匹配，避免泛化关键词。\", \"分部收入聚合在没有产品维度 AI 行时直接汇总所有 AI 行，若同时存在地区、行业等维度会重复计算 AI 收入；应先按 s_segment_itemcode/维度选择唯一一致的分部维度，再在该维度内汇总。\", \"AShareIncome 版本选择只用 inc_avail 做可得日过滤，opdate 只用于同日并列取舍；若 opdate 表示修订/入库日期，会在观察日之前选入尚未发布的修订值。应将 opdate 等实际可得日期纳入 as-of 条件，只保留所有可得日期不晚于观察日的版本。\", \"基准收益计算先剔除缺失价格再按股票 pct_change，且只剔除当日停牌，缺口或复牌后的多日收益会被记到下一个可用交易日；应按交易日历对齐并要求相邻交易日价格/状态均有效，避免把跨停牌区间收益计入日度等权基准。\", \"分部 as-of 选择在多个报告期同一 seg_avail 时未按 report_period 取最新，merge_asof 可能选中任意或较旧报告期；应在每个证券-可得日保留最新 report_period 后再做向后对齐。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 未按 statement_type（报表口径）筛选，且对同一报告期同一可得日的多条记录仅按 opdate 排序取最后（opdate 缺失时会被排到最后而优先保留），可能混入母公司/非合并口径或错误修订值，导致 TOTAL_REV 失真、进而影响敞口比值；应先限定单一合并报表口径并稳健取数。；计算等权基准时未用 s_dq_tradestatus 剔除停牌/无效行情，停牌股会以 0 收益计入等权均值，系统性稀释 BENCH_RET_AI_HARDWARE，且日频面板也纳入停牌股；应在个股收益计算、基准聚合及每日计算对象确定时按交易状态过滤。；分部收入对命中关键字的全部 s_segment_item 跨维度直接求和，若同一报告期同时披露产品、地区等多维分部会造成 AI 收入重复累加、高估 AI_RELATED_SEGMENT_REV；应限定到单一分部口径后再汇总。；最终 instrument 由全量 AShareEODPrices 决定，把大量无有效分部表/总营收的股票以 factor 恒为 NaN 的形式纳入；定义要求计算对象为具备有效分部表（AI 敞口含 0）与有效总营收的股票，应以该口径确定输出范围，而非全部行情股票。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分部收入可得日使用了预测披露日和预测记录公告日并取组内最小值，可能在预测日早于实际公告日时提前使用分部数据，产生未来信息；应只使用实际/更正披露日作为可得日，无法确认实际披露时按缺失处理，不能以预测日期代替。；总营业收入按报告期仅保留最早公告版本，后续重述/修订被忽略，观察日无法使用截至当日已可得的最新修订值；应按公告日做 as-of 选择，在观察日取截至该日已发布的最新版本，而不是固定使用首次公告值。；币种筛选用“元”子串会把“美元”“港元”“日元”等非人民币记录误保留，导致分部收入与总营收单位不一致；应只匹配明确的人民币币种代码/名称或先按汇率换算，其他币种按不可比/缺失处理。；合并基准收益后未过滤基准收益缺失的记录，仍输出因子为缺失值的行，不符合 entity 中“daily AI benchmark returns available”的条件；应仅保留当日 AI 基准收益有效的股票/日期。；输出股票池被额外限定为当日正常交易，导致停牌但财务暴露和基准收益仍有效的股票被剔除；因子公式不依赖个股当日行情，应按财务暴露和基准可得性确定输出对象，不要用交易状态缩小股票池。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "DownstreamDemandRevenueExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DownstreamDemandRevenueExposure",
+            "entity": "Stocks with valid total operating revenue and segment revenue data mapped to at least one downstream demand category, and with daily benchmark returns available.",
+            "family": "Downstream demand exposure",
+            "logic": "The report argues that recovering downstream demand in consumer electronics, industrial control, and compute hardware supports analog-chip orders and revenue. For a cross-sectional factor, each stock's disclosed segment revenue share in each downstream demand category measures its revenue sensitivity to that demand. Daily equal-weighted downstream basket returns proxy for daily demand expectations. Stocks with larger revenue exposure to a downstream category receive a larger factor contribution from that category's daily demand return. Cross-sectional differences come from each company's own downstream revenue mix, not from a common market signal.",
+            "formula": "(SEGMENT_REV_CONSUMER / TOTAL_REV) * BENCH_RET_CONSUMER + (SEGMENT_REV_INDUSTRIAL / TOTAL_REV) * BENCH_RET_INDUSTRIAL + (SEGMENT_REV_COMPUTE / TOTAL_REV) * BENCH_RET_COMPUTE",
+            "operators": {},
+            "inputs": {
+              "SEGMENT_REV_CONSUMER": "Latest disclosed segment revenue mapped to consumer electronics downstream demand, in currency units, low frequency, aligned by announcement date available as of the observation date; zero if a valid segment table exists but no such segment is disclosed; null if no valid segment table.",
+              "SEGMENT_REV_INDUSTRIAL": "Latest disclosed segment revenue mapped to industrial automation downstream demand, in currency units, low frequency, aligned by announcement date available as of the observation date; zero if a valid segment table exists but no such segment is disclosed; null if no valid segment table.",
+              "SEGMENT_REV_COMPUTE": "Latest disclosed segment revenue mapped to compute hardware downstream demand, in currency units, low frequency, aligned by announcement date available as of the observation date; zero if a valid segment table exists but no such segment is disclosed; null if no valid segment table.",
+              "TOTAL_REV": "Total operating revenue for the same report period as segment revenue, in currency units, low frequency, aligned by announcement date available as of the observation date; must be positive; null if missing or non-positive.",
+              "BENCH_RET_CONSUMER": "Daily close-to-close return of an equal-weighted A-share basket in the consumer electronics downstream demand category, decimal, daily, computed from AShareEODPrices and AShareIndustriesClass membership effective on that trading date; no lookahead.",
+              "BENCH_RET_INDUSTRIAL": "Daily close-to-close return of an equal-weighted A-share basket in the industrial automation downstream demand category, decimal, daily, computed from AShareEODPrices and AShareIndustriesClass membership effective on that trading date; no lookahead.",
+              "BENCH_RET_COMPUTE": "Daily close-to-close return of an equal-weighted A-share basket in the compute hardware downstream demand category, decimal, daily, computed from AShareEODPrices and AShareIndustriesClass membership effective on that trading date; no lookahead."
+            },
+            "daily_update_variables": [
+              "BENCH_RET_CONSUMER",
+              "BENCH_RET_INDUSTRIAL",
+              "BENCH_RET_COMPUTE"
+            ],
+            "daily_change_mechanism": "Each trading day's new downstream basket returns enter the formula directly and multiply the stock's own revenue shares, so new daily demand observations change the factor value and its cross-sectional ranking.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. Segment revenue and total revenue use the latest report available as of the observation date; benchmark returns use the same trading day's close-to-close return. No intraday data and no pre-2020 records are used.",
+            "comparison": "Exposure-weighted downstream demand basket return. The benchmark for each downstream category is its equal-weighted A-share basket return, and the firm-specific weight is disclosed segment revenue divided by total operating revenue. Higher values indicate more positive demand shock to the firm's revenue base.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Report's consumer electronics, industrial control, and compute hardware demand channels are represented by available Wind industry/theme baskets; exact basket mapping is a research convention.",
+              "Disclosed segment names are mapped to the three demand categories by an upstream classification rule; unmapped or undisclosed category revenue is treated as zero only when a valid segment table exists.",
+              "Segment revenue may not sum to total operating revenue because of eliminations or other segments; total operating revenue is used as the common scale denominator.",
+              "Daily market demand proxies may diverge from actual orders, inventory cycles, and company-specific order share; they are expected-demand proxies, not reported order data."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "latest disclosed segment revenue by product/business line with report period and announcement date",
+                  "map disclosed segments to consumer electronics, industrial automation, and compute hardware downstream demand categories",
+                  "missing category revenue set to zero only when a valid segment table exists; no valid segment table gives null"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "total operating revenue for the same report period as segment revenue",
+                  "aligned by announcement date available as of each observation date",
+                  "positive denominator; missing or non-positive total revenue gives null"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "daily close or adjusted price by A-share stock used to compute close-to-close daily stock returns",
+                  "trade-date aligned; no intraday or minute-bar data"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind industry membership and effective date ranges used to define consumer electronics, industrial automation, and compute hardware downstream baskets",
+                  "constituent membership as of each trading date without lookahead"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "901fdb59c160d037aea28c4a96bd67944f22449d19ff469b089ea6190b375c83"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少公告日期/实际可得日期字段，无法按公告日对齐消费电子、工业自动化、算力硬件分部收入并保证无前视；因此 SEGMENT_REV_CONSUMER、SEGMENT_REV_INDUSTRIAL、SEGMENT_REV_COMPUTE 无法映射。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期/实际可得日期字段，无法按公告日对齐消费电子、工业自动化、算力硬件分部收入并保证无前视；因此 SEGMENT_REV_CONSUMER、SEGMENT_REV_INDUSTRIAL、SEGMENT_REV_COMPUTE 无法映射。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "latest disclosed segment revenue by product/business line, including report period key and segment revenue in currency units, to map segments to consumer electronics, industrial automation, and compute hardware downstream demand categories",
+                "missing category revenue set to zero only when a valid segment table exists; no valid segment table gives null",
+                "report period key must be usable with disclosure-date data to align by availability date without lookahead"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "actual, estimated, and corrected periodic report disclosure dates by security and report period, used to align segment revenue and total operating revenue to the observation date without lookahead"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "total operating revenue for the same report period as segment revenue, in currency units, with report period and announcement/availability date",
+                "aligned by announcement date available as of each observation date",
+                "positive denominator; missing or non-positive total revenue gives null"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "daily close or adjusted price by A-share stock used to compute close-to-close daily stock returns",
+                "trade-date aligned; no intraday or minute-bar data"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "Wind industry code, membership, and effective date ranges used to define consumer electronics, industrial automation, and compute hardware downstream baskets",
+                "constituent membership as of each trading date without lookahead"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_predict_issuingdate",
+                  "ann_dt"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "The report argues that recovering downstream demand in consumer electronics, industrial control, and compute hardware supports analog-chip orders and revenue. For a cross-sectional factor, each stock's disclosed segment revenue share in each downstream demand category measures its revenue sensitivity to that demand. Daily equal-weighted downstream basket returns proxy for daily demand expectations. Stocks with larger revenue exposure to a downstream category receive a larger factor contribution from that category's daily demand return. Cross-sectional differences come from each company's own downstream revenue mix, not from a common market signal.",
+      "formula": "(SEGMENT_REV_CONSUMER / TOTAL_REV) * BENCH_RET_CONSUMER + (SEGMENT_REV_INDUSTRIAL / TOTAL_REV) * BENCH_RET_INDUSTRIAL + (SEGMENT_REV_COMPUTE / TOTAL_REV) * BENCH_RET_COMPUTE",
+      "daily_update_variables": [
+        "BENCH_RET_CONSUMER",
+        "BENCH_RET_INDUSTRIAL",
+        "BENCH_RET_COMPUTE"
+      ],
+      "daily_change_mechanism": "Each trading day's new downstream basket returns enter the formula directly and multiply the stock's own revenue shares, so new daily demand observations change the factor value and its cross-sectional ranking.",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确下游消费电子、工业、算力硬件需求复苏→通用模拟芯片订单增加→营收增长。可用下游对应板块每日收益或价格变化作为需求预期代理，并以公司分下游收入占比构造敞口，形成同日可比的需求暴露因子。截面差异来自各公司下游收入结构不同。",
+          "generalization": {
+            "core_mechanism": "下游消费电子/工业/算力硬件需求复苏→通用模拟芯片订单增加→营收增长→业绩释放。",
+            "generalized_logic": "适用于有下游收入暴露的模拟/混合信号芯片及半导体公司；用各公司分下游收入占比作为敞口权重，乘以对应下游板块每日需求代理，形成需求景气敞口因子。",
+            "removed_constraints": [
+              "解除仅限圣邦股份的限制，允许其他具备分下游收入披露的半导体公司。",
+              "不限定具体指数成分或单一股票池，target_universe按每日有效数据确定。"
+            ],
+            "retained_constraints": [
+              "必须保留下游需求→订单/收入增长的传导。",
+              "需要公司分下游收入或业务暴露数据，且需求代理需与公司下游结构对应。"
+            ],
+            "proxies": [
+              "每日消费电子、工业自动化、算力硬件板块收益/价格作为需求预期代理；低频PMI、行业销量可辅助校准。局限：市场收益可能偏离真实订单，公司个体订单份额和库存周期会干扰。"
+            ],
+            "daily_driver": "下游需求代理的每日新增收益/价格变化，以及公司敞口加权后的每日需求冲击。",
+            "cross_section": "各公司分下游收入占比不同，对同一日下游需求冲击的暴露不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"分业务收入汇总未处理 crncy_code，直接对不同币种的分业务收入求和，导致 SEGMENT_REV_* 单位不一致；应仅保留与 TOTAL_REV 同币种（如 CNY）的记录或按汇率换算。；分业务收入公告可得日使用 s_stm_predict_issuingdate 作为回退，预测披露日不是实际可得日，可能引入未来数据；应仅使用实际/更正公告日或 ann_dt，缺失时视为不可用。；总收入筛选在 opdate 存在 1 时强制保留 opdate=1，该条件无定义依据且可能误删有效报表；应移除该过滤或按明确字段含义处理。；行业代码到消费电子/工业自动化/算力硬件的映射使用硬编码前缀，未提供与 Wind 行业分类或定义一致的映射依据，可能将错误行业纳入基准；应使用明确的行业/主题映射表或定义指定的代码。；分业务收入关键词映射过于宽泛（如“工业”“通信”“硬件”），可能将非目标下游业务误归入三类需求，导致敞口权重错误；应使用更精确的映射规则或上游分类表。\", \"evaluation\": {\"static_warnings\": [\"L220 PD010 `.pivot_table` is preferred to `.pivot` or `.unstack`; provides same functionality\", \"L365 PD010 `.pivot_table` is preferred to `.pivot` or `.unstack`; provides same functionality\"], \"attempts\": 3, \"review\": {\"errors\": [\"分业务收入汇总未处理 crncy_code，直接对不同币种的分业务收入求和，导致 SEGMENT_REV_* 单位不一致；应仅保留与 TOTAL_REV 同币种（如 CNY）的记录或按汇率换算。\", \"分业务收入公告可得日使用 s_stm_predict_issuingdate 作为回退，预测披露日不是实际可得日，可能引入未来数据；应仅使用实际/更正公告日或 ann_dt，缺失时视为不可用。\", \"总收入筛选在 opdate 存在 1 时强制保留 opdate=1，该条件无定义依据且可能误删有效报表；应移除该过滤或按明确字段含义处理。\", \"行业代码到消费电子/工业自动化/算力硬件的映射使用硬编码前缀，未提供与 Wind 行业分类或定义一致的映射依据，可能将错误行业纳入基准；应使用明确的行业/主题映射表或定义指定的代码。\", \"分业务收入关键词映射过于宽泛（如“工业”“通信”“硬件”），可能将非目标下游业务误归入三类需求，导致敞口权重错误；应使用更精确的映射规则或上游分类表。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码未实现分业务收入映射，SEGMENT_REV_CONSUMER/INDUSTRIAL/COMPUTE 被无条件赋为 pd.NA，未按 s_segment_item/s_segment_itemcode 的业务名称关键词匹配三类下游需求并汇总 s_segment_sales；应根据有效分业务表按统一规则归类求和，无对应分部时按定义置 0，无有效分业务表时才置空。当前做法使整个公式无有效输入，属实现缺失而非字段缺失。；代码完全未计算 BENCH_RET_CONSUMER/INDUSTRIAL/COMPUTE，均被置为 pd.NA，AShareEODPrices 与 AShareIndustriesClass 未被实际使用。应按行业成员在交易日有效（entry_dt/remove_dt/cur_sign）筛选各下游篮子，用 s_dq_adjclose 计算个股 close-to-close 收益并等权平均，确保无未来数据；且需处理 s_dq_tradestatus 与首日无前收盘的情况。；由于 SEGMENT_REV_* 与 BENCH_RET_* 全为空，factor 全为 NaN，最终被 dropna 清空，函数实际返回空表，因子未被交付。应实现上述两类输入并保留具备所需数据的股票，避免无条件剔除全部记录。；总收入选取未按 statement_type/opdate 约束，AShareIncome 同一 report_period 可能有多条报表记录，合并后会产生重复行并使 merge_asof 取到非预期版本，破坏 TOTAL_REV 口径与截面计算；应在统一口径下筛选唯一报表版本后再按公告可得日对齐。；分业务报表可得日仅保留 s_stm_actual_issuingdate 非空的记录并 inner join，可能误删有预测/更正披露日期但实际披露日缺失的报告期；应按声明的公告可得时间口径处理回退逻辑，避免因辅助表字段缺失而丢失本可用的分部数据。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 544 行 merge_asof 右表需要按 'combined_avail' 全局升序。请在参数中显式使用 .sort_values('combined_avail', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "523085b62da21c3db0a7ce8db18b33956a3bfad1b8bc9f19d02997ac78816a9d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T064200_644377Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "523085b62da21c3db0a7ce8db18b33956a3bfad1b8bc9f19d02997ac78816a9d",
+    "source_line_count": 290,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 6,
+    "Semantic_Review": 5,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "25_17944318774349824_1246198426233807952.md",
+  "source_index": 211
+}

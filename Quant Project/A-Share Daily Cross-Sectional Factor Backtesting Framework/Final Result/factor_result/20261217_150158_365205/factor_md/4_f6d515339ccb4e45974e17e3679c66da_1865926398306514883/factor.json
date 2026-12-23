@@ -1,0 +1,574 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 15,
+    "reviewed": 2,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797660482.1239378,
+    "tokens": "输入 85,203  输出 178,015  合计 263,218"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "九号公司滑板车业务",
+      "mechanism": "26H1滑板车收入25亿元同比+15%，毛利率34%同比+3.3pct，原文认为受益上半年油价上涨、公司C端产品快速增长等。",
+      "causal_chain": "油价上涨→替代出行或滑板车需求受益；C端产品增长→产品结构改善→收入与毛利率提升；预期投资含义是油价与C端放量形成利润贡献。",
+      "observable_variables": [
+        "滑板车收入及同比",
+        "滑板车毛利率及同比",
+        "油价",
+        "C端产品收入或销量占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出油价上涨→替代出行或滑板车需求受益、C端产品增长→收入与毛利率改善的链条，构成投资逻辑；油价/汽油价格有日频来源，且可用个股微出行收入占比或C端占比形成同日截面差异，故三项均通过。需注意油价也会影响成本，应在机制中控制。",
+      "generalization": {
+        "core_mechanism": "油价上涨提高短途燃油出行成本，提升电动滑板车等微出行替代需求；C端产品放量或结构改善进一步带动收入和毛利率。",
+        "generalized_logic": "不限定九号公司，适用于有电动滑板车、微出行或短途代步工具收入且能披露分业务收入的上市公司；用个股微出行收入占比作为油价冲击敞口，比较油价上涨时高敞口与低敞口股票的预期盈利和收益差异。保留油价→替代需求→销量/毛利→盈利的链条，不把油价仅当成成本项。",
+        "removed_constraints": [
+          "解除九号公司主体限制，允许其他微出行或短途代步工具公司进入股票池。",
+          "解除26H1案例窗口限制，允许在日频油价变化下滚动观察。",
+          "解除单一滑板车品类的限制，允许有经济依据的微出行产品口径。"
+        ],
+        "retained_constraints": [
+          "公司必须具备可辨认的微出行或滑板车业务收入或销量，否则油价替代需求无法映射到个股。",
+          "油价与短途出行替代需求之间需保持原文论证方向，不能用油价作为纯成本变量替代。",
+          "C端需求占比或产品结构应可观测，以区分替代需求受益和成本冲击。",
+          "需控制油价同时影响宏观需求、消费收入和公司成本的干扰。"
+        ],
+        "proxies": [
+          "日度Brent/WTI原油价格或国内汽油零售价变化，用于刻画每日油价冲击。",
+          "个股微出行收入占比、滑板车销量占比或C端收入占比，用于刻画油价冲击敞口。",
+          "局限：油价上涨若由供给冲击或衰退导致，替代效应可能被收入效应抵消；公司套保、成本传导和低频披露会使敞口估计滞后。"
+        ],
+        "daily_driver": "每日原油或汽油价格变动及与微出行需求相关的公开信息，形成对高微出行敞口股票的日度冲击。",
+        "cross_section": "各股微出行收入占比、C端占比、区域油价敏感度和成本传导能力不同，导致同日油价变动下预期盈利和收益反应不同。"
+      }
+    },
+    {
+      "entity": "九号公司汇率敞口与利润率",
+      "mechanism": "26H1汇兑损失3.7亿元，25H1为收益2.6亿元，拖累毛利率同比-1.8pct至28.6%、净利率同比-3.1pct至7.6%；但26Q2利润仍创历史新高。",
+      "causal_chain": "汇率不利→汇兑损失→毛利率和净利率承压；若汇率企稳或反转→汇兑损失收窄或收益回归→利润弹性释放；预期投资含义是汇率是利润波动的重要外生变量。",
+      "observable_variables": [
+        "汇兑损益",
+        "人民币兑美元等汇率",
+        "毛利率及同比",
+        "净利率及同比",
+        "单季归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s15"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出汇率不利→汇兑损失→毛利率/净利率承压，汇率企稳或反转→损失收窄或收益回归→利润弹性的链条；日度汇率可观测，个股净外币敞口或海外收入占比不同可形成截面差异，故三项均通过。需注意套保和经营性汇率传导。",
+      "generalization": {
+        "core_mechanism": "汇率不利变动产生汇兑损失，压低毛利率和净利率；汇率企稳或反转时汇兑损失收窄或收益回归，净利润弹性释放。",
+        "generalized_logic": "不限定九号公司和人民币兑美元单一货币，适用于有净外币敞口、海外收入或外币负债且披露汇兑损益的上市公司；用个股汇率敞口与日度汇率变动构造截面因子，比较汇率变动对利润影响不同的股票。保留汇率→汇兑损益→利润率→净利润的传导。",
+        "removed_constraints": [
+          "解除九号公司主体限制，允许其他有外币敞口的公司进入股票池。",
+          "解除26H1案例窗口限制，允许按日频汇率变化滚动计算冲击。",
+          "解除人民币兑美元单一货币限制，允许按公司实际敞口使用多币种或汇率篮子。"
+        ],
+        "retained_constraints": [
+          "公司必须具有可估计的净外币敞口、海外收入占比或历史汇兑损益披露，否则无法映射汇率冲击。",
+          "汇率变动需能显著影响利润表，不能仅作为无关宏观变量拼接。",
+          "需区分经营性汇率传导与金融性汇兑损失，避免混淆机制。",
+          "需考虑公司套期保值、自然对冲和外币资产负债结构差异。"
+        ],
+        "proxies": [
+          "日度人民币兑美元、一篮子汇率或公司主要结算货币汇率变化。",
+          "海外收入占比、外币负债净额、历史汇兑损益/收入、出口占比，作为个股敞口代理。",
+          "局限：公司套保和自然对冲会削弱敞口；折算敞口与交易敞口不同；敞口数据多为定期披露，存在滞后。"
+        ],
+        "daily_driver": "每日汇率变动、外汇政策或中间价变化，形成对高净外币敞口股票的日度利润预期冲击。",
+        "cross_section": "各股净外币敞口、海外收入占比、外币债务和套保比例不同，同一汇率变动对利润和预期收益的影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "行业月度内销同比降幅收窄、环比增长，且去年8月新国标施行带来的高基数或扰动消退后，行业预计在9月进入企稳修复阶段。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持行业销量降幅收窄→需求企稳→两轮车企业收入与盈利预期改善的投资传导，故为投资逻辑；但核心观测是奥维云网月度行业内销及同比/环比，属于月度行业共同值，缺少可逐日新增且与机制直接相关的观测，也不能仅凭行业总量形成同日个股差异，故日频和截面均不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司26H1中国区销量同比+19%，增幅领先行业，销量增幅高于收入增幅；行业修复叠加公司份额提升，推动两轮车业务三季度提速反转。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持行业修复叠加公司份额提升→公司销量/收入提速→业绩反转；公司销量、收入、相对行业增速是个股观测，可在有分业务或月度销量披露的两轮车公司间复用，故截面构造有方向；但公司销量和收入为半年/季度披露，无直接日频来源，不能用旧值或行情拼接代替，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "26H1两轮车毛利率同比-6.5pct至17.2%，因产品结构调整、电自占比下降、补贴降价导致销量增幅大于收入增幅；下半年主动提价、电自新品上市，毛利率有望环比改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率承压与提价/新品修复链条可支持利润拐点判断；分业务毛利率、ASP、电自占比可在披露同类数据的消费品公司间比较，截面有方向；但毛利率、ASP、提价和新品节奏为季度或事件数据，无直接日频新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "26H1新开门店约1500家至11500家，门店拓展持续助力份额提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "门店扩张→渠道覆盖/触达提升→销量和份额提升→收入增长的链条成立；门店数和新开店数可在披露渠道数据的零售或消费品公司间比较，截面有方向；但门店数为半年或事件披露，缺少日频新增来源，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文判断两轮车业务以智能化形成降维打击、以全球化打开新空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "智能化和全球化能描述长期成长，但原文未给出可统一观测的传导强度和阈值；智能化配置、海外收入占比等虽可代理，但属于宽泛定性叙事，难以形成同日个股可比规则，且无日频新增观测，故日频和截面不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "割草机器人收入快速增长，主力市场在欧洲，欧洲需求是第二成长曲线的主要来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "欧洲割草机器人需求→公司割草机收入→第二成长曲线的链条成立；欧洲收入或销量占比可在有区域披露的公司间比较，截面有方向；但公司收入为季度或半年数据，欧洲需求无直接日频来源，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "X4高端旗舰机型已通过北美认证，受美国FCC政策影响有限，打开北美销售空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "北美认证/FCC政策影响有限→市场准入→新增收入，事件驱动逻辑成立；但认证与政策是离散事件，原文仅给单公司一次性状态，难以形成逐日新增且同日可比的个股截面，故日频和截面不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "海外工厂正全力推进产能爬坡，有效应对欧盟反倾销调查潜在落地风险，保障割草机器人业务持续高增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外产能爬坡→本地化供应→缓释欧盟反倾销风险→维持增长，风险缓释逻辑成立；欧盟调查/税率和产能进度为事件或低频数据，缺少日频连续观测；但不同公司对欧盟贸易壁垒和海外产能敞口不同，截面有方向，故仅日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "26H1全地形车收入7.1亿元同比+32%，主要受益欧洲、拉美等区域贡献，毛利率27.1%同比+1.2pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "欧洲/拉美区域贡献→全地形车收入高增→规模或结构改善毛利率，逻辑成立；全地形车收入、区域贡献和毛利率可在有分业务披露的公司间比较，截面有方向；但均为定期报告数据，无直接日频观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "26H1所得税率10.7%，25H1为27.3%，主要因研发费用加计扣除、非两轮业务相对电动两轮车享受更高税率优惠政策。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "研发加计扣除或业务税收优惠→实际税率下降→净利润提升，逻辑成立；实际税率、研发强度可在有披露的公司间比较，截面有方向；但税率和优惠为季度/年度或政策事件数据，无直接日频新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "技术与渠道复用驱动多品类持续扩张；割草机器人、全地形车、滑板车等新业务收入超预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "技术与渠道复用→多品类扩张→新业务收入增长，方向成立；但平台化能力缺乏统一定量口径，产品品类数或新品收入不足以形成同日个股可比规则，且无日频来源，故日频和截面不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "割草机器人、全地形车、滑板车业务收入超预期，推动26Q2利润创历史新高；尽管汇率拖累，单季利润仍创新高。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "新业务收入超预期→Q2利润创新高→盈利上修，业绩超预期逻辑成立；季度业绩超预期可在同报告期公司间比较，截面有方向；但业绩和超预期幅度为季度事件数据，非逐日新增，不能以旧值延续代替日频信号，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0015",
+      "mechanism": "考虑汇率影响及新业务释放，预计2026-2028年收入279/350/442亿元、业绩18/25/33亿元，对应PE 17/12/9倍，维持强烈推荐。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是盈利预测、PE和评级结论，缺少独立于预测数字的传导机制；预测、估值数字和推荐评级本身不构成可检验投资逻辑，且无日频来源，故三项均不通过。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "CurrencyOverseasRevenueExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CurrencyOverseasRevenueExposure",
+            "entity": "具备截至观察日已公告的同报告期境外或海外营业收入、同一报告期营业总收入，并有按A股交易日对齐的日频汇率数据的股票；不限定公司或行业。",
+            "family": "CurrencyTranslationExposure",
+            "logic": "原文判断汇率不利变动会产生汇兑损失并压低毛利率和净利率；汇率企稳或反转时，汇兑损失收窄或收益回归，净利润弹性释放。将该机制推广为汇率冲击与个股海外收入敞口的交互：以外币相对人民币升值（人民币贬值）为正向汇率冲击时，海外收入占比较高的公司预期受益于收入折算和竞争力改善；汇率反向变动时高敞口公司承压。个股差异来自各公司自身披露的海外收入占营业总收入比例。该代理刻画经营性外币收入敞口，同时作为无法逐日取得净外币资产/负债明细时的可观测替代；套保、外币负债和自然对冲会造成测量误差，无地区收入披露的公司保留缺失。",
+            "formula": "pct_change(USD_CNY_CLOSE, 1) * OVERSEAS_REVENUE_LATEST / TOTAL_REVENUE_LATEST",
+            "operators": {
+              "PCT_CHANGE": "pct_change(series, n)：对输入序列按A股交易日升序计算 X_t / X_{t-n} - 1；n=1；min_periods=2；公共汇率序列全市场共用，不按股票分组；缺失返回NaN；不填充、不前视。"
+            },
+            "inputs": {
+              "USD_CNY_CLOSE": "公共基准：USD/CNY即期汇率日度收盘水平，或按公司主要结算货币加权的汇率篮子，按A股交易日对齐；来自上游日频汇率行情，正变化表示外币相对人民币升值/人民币贬值；仅用于计算一日变化；缺失则因子缺失。",
+              "OVERSEAS_REVENUE_LATEST": "个股：截至观察日已公告的最新同报告期境外、海外或外销营业收入，人民币，累计口径；公告日之后才使用；无地区拆分或未披露则缺失，不填补。",
+              "TOTAL_REVENUE_LATEST": "个股：与海外收入同一报告期的营业总收入，人民币，累计口径；按公告日可得版本对齐；缺失则因子缺失，不填补。"
+            },
+            "daily_update_variables": [
+              "USD_CNY_CLOSE"
+            ],
+            "daily_change_mechanism": "每日新增的汇率收盘观测改变外币相对人民币的一日变化，从而改变所有股票的汇率冲击项；个股海外收入占比决定同一汇率变化下的截面暴露，因此因子值每日随汇率变化且在不同股票间不同。财报数据仅在公告后更新，新公告会改变个股暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每日使用当日对齐的公共汇率一日变化，乘以截至观察日已公告的最新同报告期海外收入占比；财务数据按公告日滞后对齐；2020-01-01之前的原始记录不读取，窗口或披露不足时保留缺失。",
+            "comparison": "同一观察日截面按外币相对人民币的一日变化与个股海外收入占营业总收入比例的乘积排序；高值表示外币升值/人民币贬值时更高的正向盈利敏感度，预期相对收益更高；汇率反向变动时高敞口股票排序反向。不设行业、指数成分或固定股票池限制。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只给出26H1汇兑损失拖累利润率的证据，日频汇率一日变化与海外收入占比的交互是本研究约定，不是原文事实。",
+              "以海外收入占营业总收入比例代理净外币敞口；该代理忽略套期保值、外币负债净额、自然对冲和币种构成差异，可能使个股实际敏感度符号或幅度偏离。",
+              "定义USD_CNY_CLOSE上涨为外币相对人民币升值/人民币贬值；若公司实际净外币敞口为负债项或主要结算货币方向不同，暴露符号可能相反，属于测量误差。",
+              "汇率变动可能同时影响宏观需求、定价和成本，因子只捕捉在给定汇率变化下的条件暴露，不代表汇率单变量独立收益。",
+              "公共汇率数据为上游外部日频数据，不在Wind A股表索引；candidate_tables仅列出个股财务输入所需的Wind表。",
+              "所有数据按观察时点已可得版本对齐，不使用未来公告或全样本最新修正值回填。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按地区或境外/海外/外销分部披露的营业收入，取截至观察日已公告的最新同报告期累计口径数据，记录报告期、币种和公告日期；无地区拆分或未披露时保留缺失，不填补"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与海外收入同一报告期的营业总收入，累计口径，记录报告期、币种和公告日期；按观察日已公告版本对齐；缺失时保留缺失，不填补"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "f36f50459de2dbbaedee902c9562d9575860bd07faa8980cd1781366bc442819"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code",
+                  "object_id",
+                  "opdate",
+                  "opmode"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "crncy_code",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "object_id",
+                  "opdate",
+                  "opmode"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断汇率不利变动会产生汇兑损失并压低毛利率和净利率；汇率企稳或反转时，汇兑损失收窄或收益回归，净利润弹性释放。将该机制推广为汇率冲击与个股海外收入敞口的交互：以外币相对人民币升值（人民币贬值）为正向汇率冲击时，海外收入占比较高的公司预期受益于收入折算和竞争力改善；汇率反向变动时高敞口公司承压。个股差异来自各公司自身披露的海外收入占营业总收入比例。该代理刻画经营性外币收入敞口，同时作为无法逐日取得净外币资产/负债明细时的可观测替代；套保、外币负债和自然对冲会造成测量误差，无地区收入披露的公司保留缺失。",
+      "formula": "pct_change(USD_CNY_CLOSE, 1) * OVERSEAS_REVENUE_LATEST / TOTAL_REVENUE_LATEST",
+      "daily_update_variables": [
+        "USD_CNY_CLOSE"
+      ],
+      "daily_change_mechanism": "每日新增的汇率收盘观测改变外币相对人民币的一日变化，从而改变所有股票的汇率冲击项；个股海外收入占比决定同一汇率变化下的截面暴露，因此因子值每日随汇率变化且在不同股票间不同。财报数据仅在公告后更新，新公告会改变个股暴露。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出汇率不利→汇兑损失→毛利率/净利率承压，汇率企稳或反转→损失收窄或收益回归→利润弹性的链条；日度汇率可观测，个股净外币敞口或海外收入占比不同可形成截面差异，故三项均通过。需注意套保和经营性汇率传导。",
+          "generalization": {
+            "core_mechanism": "汇率不利变动产生汇兑损失，压低毛利率和净利率；汇率企稳或反转时汇兑损失收窄或收益回归，净利润弹性释放。",
+            "generalized_logic": "不限定九号公司和人民币兑美元单一货币，适用于有净外币敞口、海外收入或外币负债且披露汇兑损益的上市公司；用个股汇率敞口与日度汇率变动构造截面因子，比较汇率变动对利润影响不同的股票。保留汇率→汇兑损益→利润率→净利润的传导。",
+            "removed_constraints": [
+              "解除九号公司主体限制，允许其他有外币敞口的公司进入股票池。",
+              "解除26H1案例窗口限制，允许按日频汇率变化滚动计算冲击。",
+              "解除人民币兑美元单一货币限制，允许按公司实际敞口使用多币种或汇率篮子。"
+            ],
+            "retained_constraints": [
+              "公司必须具有可估计的净外币敞口、海外收入占比或历史汇兑损益披露，否则无法映射汇率冲击。",
+              "汇率变动需能显著影响利润表，不能仅作为无关宏观变量拼接。",
+              "需区分经营性汇率传导与金融性汇兑损失，避免混淆机制。",
+              "需考虑公司套期保值、自然对冲和外币资产负债结构差异。"
+            ],
+            "proxies": [
+              "日度人民币兑美元、一篮子汇率或公司主要结算货币汇率变化。",
+              "海外收入占比、外币负债净额、历史汇兑损益/收入、出口占比，作为个股敞口代理。",
+              "局限：公司套保和自然对冲会削弱敞口；折算敞口与交易敞口不同；敞口数据多为定期披露，存在滞后。"
+            ],
+            "daily_driver": "每日汇率变动、外汇政策或中间价变化，形成对高净外币敞口股票的日度利润预期冲击。",
+            "cross_section": "各股净外币敞口、海外收入占比、外币债务和套保比例不同，同一汇率变动对利润和预期收益的影响不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"未按 period 约定对财务原始表做 2020-01-01 前的日期截断：AShareSalesSegment 的 report_period 和 AShareIncome 的 ann_dt 均未过滤，实际读取并使用了 2020 年前的财报记录。结果在 2020 年初新报告披露前，本应缺失的因子被旧报告取值填充，与“2020-01-01 之前原始记录不读取”的口径不一致。应按各表 date_filter_column 先剔除 2020 年前记录，缺失保留。；海外分部收入先按 (instrument, report_period, avail_date/opdate) 分组求和，再用 merge_asof 取最新版本；若同一报告期内不同境外分部 opdate 不同，后到的分组只包含部分分部，as-of 匹配会丢掉其它分部，低估海外收入占比。应对同一报告期全部境外/海外/外销分部汇总成期间总额，并以各分部完整可得日（取最新）作为该期间可用日后再做 as-of 对齐。；对 AShareIncome 与 AShareSalesSegment 的 crncy_code 强制匹配 CNY/RMB/人民币/156，会把 crncy_code 为空（常隐含本币）或以外币原币列示的记录整体删除，可能误删大量有效营业总收入/海外收入记录，导致因子大面积为空。应按实际字段口径处理空币种，不应仅因币种为空就直接剔除记录。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"未按 period 约定对财务原始表做 2020-01-01 前的日期截断：AShareSalesSegment 的 report_period 和 AShareIncome 的 ann_dt 均未过滤，实际读取并使用了 2020 年前的财报记录。结果在 2020 年初新报告披露前，本应缺失的因子被旧报告取值填充，与“2020-01-01 之前原始记录不读取”的口径不一致。应按各表 date_filter_column 先剔除 2020 年前记录，缺失保留。\", \"海外分部收入先按 (instrument, report_period, avail_date/opdate) 分组求和，再用 merge_asof 取最新版本；若同一报告期内不同境外分部 opdate 不同，后到的分组只包含部分分部，as-of 匹配会丢掉其它分部，低估海外收入占比。应对同一报告期全部境外/海外/外销分部汇总成期间总额，并以各分部完整可得日（取最新）作为该期间可用日后再做 as-of 对齐。\", \"对 AShareIncome 与 AShareSalesSegment 的 crncy_code 强制匹配 CNY/RMB/人民币/156，会把 crncy_code 为空（常隐含本币）或以外币原币列示的记录整体删除，可能误删大量有效营业总收入/海外收入记录，导致因子大面积为空。应按实际字段口径处理空币种，不应仅因币种为空就直接剔除记录。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 156 行 merge_asof 左表需要按 'date' 全局升序。请在参数中显式使用 .sort_values('date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "最终因子被直接置为全 NaN，公式中的 pct_change(USD_CNY_CLOSE, 1) 完全未实现，日频汇率驱动既没有参与计算也没有参与条件判断，输出不存在任何可排序的截面差异。应从 df 中取到按 A 股交易日对齐的汇率日序列，按交易日升序计算 X_t/X_{t-1}-1（min_periods=2、不填充不前视），再乘以个股海外收入占比得到因子；只有在 df 中确实不存在该日频汇率数据时才应报 [MAPPING]，而不是静默返回全缺失。；营业总收入未按 statement_type 与 crncy_code 筛选口径，改用“同一证券/报告期/可得日存在多个数值即整体置 NaN”的规则，会把本可用的合并报表营业总收入误删，造成相应股票整段缺失。应按合并报表口径与人民币口径选取营业总收入，同一报告期只保留截至观察日最新可得版本。；海外收入仅凭 s_segment_item 文本包含“境外/海外/外销”筛选后直接求和，未核对 crncy_code（定义要求人民币累计口径）和分部划分类型，可能把外币计价分部或非地区口径分部计入，导致海外收入占比错误；应按定义限定口径，无法确定口径的记录保留缺失而非强行求和。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "OilPriceMicroMobilityExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "OilPriceMicroMobilityExposure",
+            "entity": "具备截至观察日已公告的同报告期微出行或滑板车分部收入、同一报告期营业总收入，并有按A股交易日对齐的日频公共油价数据的股票；不限定公司或行业。",
+            "family": "MacroSubstitutionExposure",
+            "logic": "原文判断油价上涨会提高短途燃油出行成本，提升电动滑板车等微出行替代需求，进而改善相关业务收入和毛利率；C端产品增长和结构改善可放大这一效应。将该机制推广为油价冲击与个股微出行业务敞口的交互：每日油价上涨时，微出行收入占比较高的公司预期受益更大；油价下跌时则相反。个股差异来自各公司自身披露的微出行或滑板车收入占营业总收入比例。由于Wind索引没有一致的C端销量或C端收入字段，公式不把C端占比作为必要条件，仅以可观测的分部收入占比度量核心油价替代需求敞口；无分部披露的公司保留缺失而不强行覆盖。",
+            "formula": "pct_change(OIL_CLOSE, 1) * MICRO_MOBILITY_REVENUE_LATEST / TOTAL_REVENUE_LATEST",
+            "operators": {
+              "PCT_CHANGE": "pct_change(series, n)：对输入序列按A股交易日升序计算 X_t / X_{t-n} - 1；n=1；min_periods=2；公共油价序列全市场共用，不按股票分组；缺失返回NaN；不填充、不前视。"
+            },
+            "inputs": {
+              "OIL_CLOSE": "公共基准：Brent原油或国内汽油代表价格的日度收盘水平，单位按上游统一为元/桶或元/吨，按A股交易日对齐；来自上游日频宏观/商品行情，仅用于计算一日变化；缺失则因子缺失。",
+              "MICRO_MOBILITY_REVENUE_LATEST": "个股：截至观察日已公告的最新同报告期电动滑板车或微出行相关分业务营业收入，人民币，累计口径；公告日之后才使用；无该分部或未披露则缺失，不填补。",
+              "TOTAL_REVENUE_LATEST": "个股：与所取微出行分部收入同一报告期的营业总收入，人民币，累计口径；按公告日可得版本对齐；缺失则因子缺失，不填补。"
+            },
+            "daily_update_variables": [
+              "OIL_CLOSE"
+            ],
+            "daily_change_mechanism": "每日新增的公共油价收盘观测改变一日油价变化，从而改变所有股票的油价冲击项；个股微出行收入占比决定同一油价变化下的截面暴露，因此因子值每日随油价变化且在不同股票间不同。财报数据仅在公告后更新，新公告会改变个股暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每日使用当日对齐的公共油价一日变化，乘以截至观察日已公告的最新同报告期微出行收入占比；财务数据按公告日滞后对齐；2020-01-01之前的原始记录不读取，窗口或披露不足时保留缺失。",
+            "comparison": "同一观察日截面按油价一日变化与个股微出行收入占营业总收入比例的乘积排序；高值表示对油价上涨的替代需求盈利敏感度更高，预期相对收益更高；油价下跌时高敞口股票排序反向。不设行业、指数成分或固定股票池限制。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只给出26H1油价上涨与滑板车收入、毛利率改善的证据，日频油价一日变化作为短途燃油出行成本的代理属于本研究约定，不是原文事实。",
+              "以最新已公告的同报告期微出行或滑板车收入占营业总收入比例作为油价冲击敞口；不同公司分部口径可能包含非纯滑板车产品，存在测量误差。",
+              "假设在观察窗口内油价上涨带来的替代需求效应压过公司能源/原材料成本上升和消费者收入效应；若油价由衰退性供给冲击驱动，需求效应可能抵消或反转。",
+              "原文同时提到C端产品增长，但Wind索引缺少统一、可比的C端收入或销量字段，因此公式不以C端占比为必要条件；无微出行分部收入的股票不进入有效覆盖。",
+              "公共油价数据为上游外部日频数据，不在Wind A股表索引；candidate_tables仅列出个股财务输入所需的Wind表。",
+              "所有数据按观察时点已可得版本对齐，不使用未来公告或全样本最新修正值回填。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按产品/业务分部披露的电动滑板车或微出行相关营业收入，取截至观察日已公告的最新同报告期累计口径数据，记录报告期、币种和公告日期；无对应分部或未披露时保留缺失，不填补"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业总收入，累计口径，记录报告期、币种和公告日期；按观察日已公告版本对齐；缺失时保留缺失，不填补"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "de5a3b5f2b61cb0cfb55c505ad0db28446e51f2bf7d3e57dbd1e4f604f89647c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code",
+                  "object_id",
+                  "opdate",
+                  "opmode"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "crncy_code",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "object_id",
+                  "opdate",
+                  "opmode"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断油价上涨会提高短途燃油出行成本，提升电动滑板车等微出行替代需求，进而改善相关业务收入和毛利率；C端产品增长和结构改善可放大这一效应。将该机制推广为油价冲击与个股微出行业务敞口的交互：每日油价上涨时，微出行收入占比较高的公司预期受益更大；油价下跌时则相反。个股差异来自各公司自身披露的微出行或滑板车收入占营业总收入比例。由于Wind索引没有一致的C端销量或C端收入字段，公式不把C端占比作为必要条件，仅以可观测的分部收入占比度量核心油价替代需求敞口；无分部披露的公司保留缺失而不强行覆盖。",
+      "formula": "pct_change(OIL_CLOSE, 1) * MICRO_MOBILITY_REVENUE_LATEST / TOTAL_REVENUE_LATEST",
+      "daily_update_variables": [
+        "OIL_CLOSE"
+      ],
+      "daily_change_mechanism": "每日新增的公共油价收盘观测改变一日油价变化，从而改变所有股票的油价冲击项；个股微出行收入占比决定同一油价变化下的截面暴露，因此因子值每日随油价变化且在不同股票间不同。财报数据仅在公告后更新，新公告会改变个股暴露。",
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出油价上涨→替代出行或滑板车需求受益、C端产品增长→收入与毛利率改善的链条，构成投资逻辑；油价/汽油价格有日频来源，且可用个股微出行收入占比或C端占比形成同日截面差异，故三项均通过。需注意油价也会影响成本，应在机制中控制。",
+          "generalization": {
+            "core_mechanism": "油价上涨提高短途燃油出行成本，提升电动滑板车等微出行替代需求；C端产品放量或结构改善进一步带动收入和毛利率。",
+            "generalized_logic": "不限定九号公司，适用于有电动滑板车、微出行或短途代步工具收入且能披露分业务收入的上市公司；用个股微出行收入占比作为油价冲击敞口，比较油价上涨时高敞口与低敞口股票的预期盈利和收益差异。保留油价→替代需求→销量/毛利→盈利的链条，不把油价仅当成成本项。",
+            "removed_constraints": [
+              "解除九号公司主体限制，允许其他微出行或短途代步工具公司进入股票池。",
+              "解除26H1案例窗口限制，允许在日频油价变化下滚动观察。",
+              "解除单一滑板车品类的限制，允许有经济依据的微出行产品口径。"
+            ],
+            "retained_constraints": [
+              "公司必须具备可辨认的微出行或滑板车业务收入或销量，否则油价替代需求无法映射到个股。",
+              "油价与短途出行替代需求之间需保持原文论证方向，不能用油价作为纯成本变量替代。",
+              "C端需求占比或产品结构应可观测，以区分替代需求受益和成本冲击。",
+              "需控制油价同时影响宏观需求、消费收入和公司成本的干扰。"
+            ],
+            "proxies": [
+              "日度Brent/WTI原油价格或国内汽油零售价变化，用于刻画每日油价冲击。",
+              "个股微出行收入占比、滑板车销量占比或C端收入占比，用于刻画油价冲击敞口。",
+              "局限：油价上涨若由供给冲击或衰退导致，替代效应可能被收入效应抵消；公司套保、成本传导和低频披露会使敞口估计滞后。"
+            ],
+            "daily_driver": "每日原油或汽油价格变动及与微出行需求相关的公开信息，形成对高微出行敞口股票的日度冲击。",
+            "cross_section": "各股微出行收入占比、C端占比、区域油价敏感度和成本传导能力不同，导致同日油价变动下预期盈利和收益反应不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: OIL_CLOSE 是公式和 daily_update_variables 的必要日频输入，当前实现未从 df/上游读取该字段，而是把 oil_ret 硬编码为全缺失，导致最终因子恒为 NaN，日频驱动没有参与实际计算；应接入公共油价日频表并按 A 股交易日升序计算 pct_change(1)（min_periods=2、不填充/不前视）后再乘 exposure，若该必要原始字段确实未提供则应报 [MAPPING] 而不是输出全缺失。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "08ede8db18135566b858eeabeda792ea9b3970b80df7611c8a8b9cc6f27fb3af",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T061111_454463Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "08ede8db18135566b858eeabeda792ea9b3970b80df7611c8a8b9cc6f27fb3af",
+    "source_line_count": 271,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 4,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "4_f6d515339ccb4e45974e17e3679c66da_1865926398306514883.md",
+  "source_index": 301
+}

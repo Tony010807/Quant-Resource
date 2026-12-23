@@ -1,0 +1,223 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 10,
+    "started": 1797579447.0319724,
+    "tokens": "输入 35,766  输出 73,532  合计 109,298"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "永新光学-汇率波动与盈利质量",
+      "mechanism": "公司海外收入占比较高，汇率波动产生汇兑损益并影响财务费用和净利率；2026H1汇兑损益3264万元、财务费用同比增加0.31亿元，导致归母净利润同比下降，剔除汇率波动后盈利实现双位数以上增长。",
+      "causal_chain": "汇率变动→汇兑损益和财务费用变化→报告净利率和归母净利润波动→市场需区分汇率扰动与经营性盈利；汇率不利时报告利润被压低，汇率有利时增厚。",
+      "observable_variables": [
+        "汇兑损益",
+        "财务费用",
+        "海外收入占比",
+        "汇率变动",
+        "剔除汇率影响后的利润增速",
+        "归母净利润同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s3"
+        },
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s13"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确汇率波动通过汇兑损益和财务费用影响归母净利润，且海外收入占比提供截面敞口；日频汇率变动是直接相关的新增观测，可构造‘汇率变动×海外收入敞口’的盈利扰动或预期差信号。",
+      "generalization": {
+        "core_mechanism": "汇率变动通过汇兑损益、财务费用和海外收入折算影响报告净利润，使高海外收入敞口公司的报告盈利对汇率更敏感。",
+        "generalized_logic": "可推广至具有海外收入敞口的上市公司，用日频汇率变动与海外收入占比交互，刻画汇率对报告盈利的扰动，并区分经营性盈利与汇率影响。",
+        "removed_constraints": [
+          "解除永新光学单一公司限制",
+          "解除特定报告期汇兑损益金额限制，保留汇率敞口机制"
+        ],
+        "retained_constraints": [
+          "公司必须有可观测的海外收入或外币敞口",
+          "汇率变动需能通过汇兑损益、财务费用或收入折算影响利润",
+          "需区分套保和自然对冲，避免把无敞口公司纳入"
+        ],
+        "proxies": [
+          "海外收入占比、外币负债或资产、历史汇兑损益、财务费用中的汇兑部分可作为敞口代理；局限是套保、折算与交易敞口差异、敞口数据低频"
+        ],
+        "daily_driver": "日频汇率变动是每日新增观测，与海外收入敞口交互形成信号。",
+        "cross_section": "不同公司海外收入占比、外币资产负债和套保程度不同，对同一日汇率变动的盈利敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "物理AI（自动驾驶、智能机器人、工业自动化）加速发展，提升感知层核心光学硬件需求；公司“3+2”业务组合与物理AI高度同频，各业务迎来历史性机遇。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持‘物理AI渗透和资本开支上升→光学感知硬件需求增加→公司光学元组件及多业务收入增长’的传导，属于需求驱动投资逻辑；但核心观测为季度业务收入、订单和下游客户出货，缺乏与机制直接相关的日频新增观测，日频只能借助主题新闻或股价代理，不满足日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司深度绑定禾赛、图达通等全球头部激光雷达企业，激光雷达是自动驾驶与机器人核心传感器；2026H1激光雷达业务营收同比翻倍以上增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持头部激光雷达客户出货或定点→公司激光雷达光学元件订单→收入增长的传导；但客户出货、订单和定点为季度或事件披露，缺乏系统日频来源，日频拼接客户股价或行业指数不直接反映订单机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "条码机器视觉是工业自动化感知入口；公司持续深化与Zebra、Honeywell等全球龙头合作，复杂模组批量交付。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持工业自动化或物流需求→Zebra、Honeywell等客户复杂模组采购→条码机器视觉收入增长；但客户需求、批量交付和订单为季度或事件披露，无系统日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "半导体光学是AI算力制造基石；光刻设备核心子系统订单充足，新客户新项目拓展有序推进。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持AI算力或半导体资本开支→光刻设备核心子系统需求→公司半导体光学订单和收入增长；但半导体资本开支、在手订单和新项目为季度或事件披露，缺乏日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "光学显微镜是集成图像分析的智能科学仪器，医疗光学是精准医疗的视觉基础；宁波厂区投产并将研发资源持续聚焦高端显微镜、医疗及半导体光学。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持精准医疗或科学仪器需求→高端显微镜与医疗光学研发和产能释放→相关收入增长；但研发、产能利用率和业务收入为季度或事件披露，无日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "宁波7.8万平方米高标准研发智造厂区投产，产能逐步释放，高端显微镜、医疗及半导体光学等核心赛道研发资源持续聚焦。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持新厂区投产→产能和研发资源释放→高端显微镜、医疗、半导体光学交付能力提升→收入增长；但投产进度、产能利用率和分部收入为事件或季度披露，缺乏系统日频来源，日频公告事件不足以稳定刻画机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "越南生产基地正式开工建设，预计年内建成并投入运营，旨在完善全球化产能布局，更好服务国际客户；公司海外收入占比45.66%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持越南基地建设投产→海外产能和交付能力提升→服务国际客户并获取海外订单→海外收入增长；但建设进度、海外订单和收入为事件或季度披露，无系统日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "销售增长导致部分应收账款未到收款账期、支付供应商货款增加及发放奖金，经营性现金流净额同比下降；应收账款同比增加0.72亿元，报告提示应收账款回收不及预期风险。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持销售增长或账期延长→应收账款增加、经营现金流下降→回款不及预期时坏账或减值风险上升；但应收账款、现金流和周转率为季度财务数据，缺乏日频回款或坏账观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "报告将光学元件下游需求不及预期列为风险；公司收入增长依赖光学元组件销售，若下游需求走弱，将影响订单和收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持下游需求低于预期→光学元件订单或出货下降→光学元组件收入增速放缓→营收盈利承压；但下游需求和订单出货为季度或行业数据，无系统日频来源。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司海外收入占比较高，汇率波动产生汇兑损益并影响财务费用和净利率；2026H1汇兑损益3264万元、财务费用同比增加0.31亿元，导致归母净利润同比下降，剔除汇率波动后盈利实现双位数以上增长。",
+      "reason": "该机制需要日频汇率变动与个股海外收入敞口交互，但本次提供的 Wind 表索引中没有可直接获取人民币汇率或交叉汇率的日频数据表，无法构造每日新增且与原文汇率传导机制直接相关的观测。海外收入占比、汇兑损益和财务费用均属低频财务信息，只能在披露时更新，不能驱动日频截面信号；用个股日收益率或其他行情变量替代汇率变动会改变原文机制。因此该候选无法同时满足日频观测与截面差异要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确汇率波动通过汇兑损益和财务费用影响归母净利润，且海外收入占比提供截面敞口；日频汇率变动是直接相关的新增观测，可构造‘汇率变动×海外收入敞口’的盈利扰动或预期差信号。",
+          "generalization": {
+            "core_mechanism": "汇率变动通过汇兑损益、财务费用和海外收入折算影响报告净利润，使高海外收入敞口公司的报告盈利对汇率更敏感。",
+            "generalized_logic": "可推广至具有海外收入敞口的上市公司，用日频汇率变动与海外收入占比交互，刻画汇率对报告盈利的扰动，并区分经营性盈利与汇率影响。",
+            "removed_constraints": [
+              "解除永新光学单一公司限制",
+              "解除特定报告期汇兑损益金额限制，保留汇率敞口机制"
+            ],
+            "retained_constraints": [
+              "公司必须有可观测的海外收入或外币敞口",
+              "汇率变动需能通过汇兑损益、财务费用或收入折算影响利润",
+              "需区分套保和自然对冲，避免把无敞口公司纳入"
+            ],
+            "proxies": [
+              "海外收入占比、外币负债或资产、历史汇兑损益、财务费用中的汇兑部分可作为敞口代理；局限是套保、折算与交易敞口差异、敞口数据低频"
+            ],
+            "daily_driver": "日频汇率变动是每日新增观测，与海外收入敞口交互形成信号。",
+            "cross_section": "不同公司海外收入占比、外币资产负债和套保程度不同，对同一日汇率变动的盈利敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "244f5b852f99b1a8b88ad5749c45637c2e79db51dababd5bb116cc725f09c2f5",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T074613_376909Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "244f5b852f99b1a8b88ad5749c45637c2e79db51dababd5bb116cc725f09c2f5",
+    "source_line_count": 271,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "25_17946740232491008_9199733003386890274.md",
+  "source_index": 231
+}

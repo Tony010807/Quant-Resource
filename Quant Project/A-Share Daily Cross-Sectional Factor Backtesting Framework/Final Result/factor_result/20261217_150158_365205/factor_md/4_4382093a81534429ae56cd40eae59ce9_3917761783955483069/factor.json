@@ -1,0 +1,387 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 18,
+    "reviewed": 2,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 16,
+    "started": 1797585227.3004632,
+    "tokens": "输入 50,295  输出 18,998  合计 69,293"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "铂力特海外销售网络与外汇业务敞口",
+      "mechanism": "原文指出公司同步在欧洲、亚太、非洲建立销售网络，输出装备-材料-服务全流程解决方案推动海外收入增长；同时国际化推进使外汇业务同比增加，本期汇兑损失同比增加，即海外扩张同时带来收入增量与汇兑损益波动，二者方向相反。",
+      "causal_chain": "投资判断为全球化战略性布局推动海外收入增长→海外销售网络铺设带来出口收入与外币敞口上升→收入增长的同时汇兑损失与财务费用增加，短期侵蚀利润→海外收入占比、汇兑损益与财务费用是观测变量；本币升值阶段海外扩张对利润的净贡献被压缩。",
+      "observable_variables": [
+        "海外销售收入及占比",
+        "欧洲/亚太/非洲销售网络建设进度",
+        "汇兑损益",
+        "财务费用及同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确国际化推进增加外汇业务与汇兑损失，形成海外收入增长与汇率侵蚀利润的双向机制；日频汇率变动可直接作为新增观测，个股海外收入或外币敞口提供截面差异。",
+      "generalization": {
+        "core_mechanism": "海外收入扩张带来外币敞口，本币升值或外币贬值通过汇兑损失和财务费用侵蚀利润，反之则增厚利润。",
+        "generalized_logic": "适用于具有海外收入或外币资产负债敞口的公司；以海外收入占比或外币净敞口作为暴露度，与日频汇率变动交互，构造汇率暴露因子。",
+        "removed_constraints": [
+          "解除铂力特单一公司限制，机制可复用于其他有海外收入的公司",
+          "解除3D打印行业限制，汇率敞口不依赖行业",
+          "解除欧洲、亚太、非洲具体区域限制，可用公司整体海外收入或主要外币敞口替代"
+        ],
+        "retained_constraints": [
+          "必须具备可识别的海外收入或外币资产负债敞口",
+          "汇率变动需能通过汇兑损益或财务费用影响利润",
+          "需考虑对冲工具和自然对冲对敞口的削弱"
+        ],
+        "proxies": [
+          "海外收入占比×人民币有效汇率变动，捕捉利润对汇率波动的敏感度；局限是披露频率低且对冲未知",
+          "外币净负债或外币资产净额×汇率变动，捕捉资产负债表折算敞口；局限是币种结构披露不足"
+        ],
+        "daily_driver": "每日人民币汇率或有效汇率变动。",
+        "cross_section": "各公司海外收入占比和外币敞口不同，导致对同日汇率变动的敏感度差异。"
+      }
+    },
+    {
+      "entity": "铂力特借款规模与利息费用",
+      "mechanism": "原文指出公司积极推进产业化建设发展，相关银行借款同比增加导致利息费用同比增加，财务费用同比+580.6%；预测表显示短期借款由2025年967百万元升至2028E的3728百万元、资产负债率由42.5%升至59.9%，即产能建设依赖债务融资，杠杆上升通过利息费用压制净利润并提高财务风险。",
+      "causal_chain": "投资判断为产业化建设推进带来借款与利息费用上升→短期借款与长期借款规模扩张，资产负债率与净负债比率抬升→利息费用侵蚀利润、流动比率与速动比率下降→借款规模、财务费用/利息费用、资产负债率、流动比率是观测变量；融资成本上行或授信收紧会放大盈利与流动性压力。",
+      "observable_variables": [
+        "短期借款",
+        "长期借款",
+        "利息费用/财务费用",
+        "资产负债率",
+        "净负债比率",
+        "流动比率",
+        "速动比率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s52"
+        },
+        {
+          "source_id": "report_s54"
+        },
+        {
+          "source_id": "report_s18"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确银行借款增加导致利息费用上升，杠杆通过利息费用压制利润并提高财务风险；日频利率变动可作为新增观测，个股有息负债或短期债务占比提供截面差异。",
+      "generalization": {
+        "core_mechanism": "债务融资扩张提高利息费用和财务风险，杠杆越高，利率上行对利润和流动性的压制越大。",
+        "generalized_logic": "适用于有有息负债的公司；以有息负债率或短期债务占比作为利率敏感度，与日频利率变动交互，构造利率风险暴露因子。",
+        "removed_constraints": [
+          "解除铂力特单一公司限制，机制可复用于其他有息负债公司",
+          "解除产能建设特定事件限制，关注一般性债务融资与利息费用关系",
+          "解除3D打印行业限制，利率敞口不依赖行业"
+        ],
+        "retained_constraints": [
+          "必须具备有息负债和利息费用",
+          "需区分浮动利率与固定利率债务，固定利率占比高会削弱日频利率传导",
+          "需考虑利息资本化和债务期限结构"
+        ],
+        "proxies": [
+          "有息负债/总资产×短端利率变动，捕捉利息费用敏感度；局限是债务期限和重定价结构未知",
+          "短期借款/总资产×SHIBOR或LPR变动，捕捉短期融资成本冲击；局限是授信利差和固定利率部分未覆盖"
+        ],
+        "daily_driver": "每日短端利率、贷款市场报价利率或货币市场利率变动。",
+        "cross_section": "各公司杠杆水平和债务结构不同，导致对同日利率变动的敏感度差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文指出航空航天领域是公司收入增长的主要动能：2026年上半年航空航天收入4.29亿元、同比+43.03%，明显高于工业领域-9.76%、科研院所+9.14%，因此航空航天订单景气度决定公司整体收入增速，并决定公司成长溢价的定价基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持航空航天需求驱动收入增长与成长溢价的投资逻辑，但核心观测变量为半年报分行业收入、收入增速和毛利率，属于低频披露；没有与机制直接相关的日频新增观测，无法构造每日信号。跨截面可按航空航天收入占比推广，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文指出公司持续开拓3D打印新的下游应用场景，导入3D打印设备进入下游代工厂及终端客户，设备业务预计高速增长；2026年上半年设备、配件及技术服务收入2.51亿元、同比+35.20%，增速高于定制化产品与原材料，即设备销售是收入弹性和客户渗透的前瞻变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "设备销售先行渗透并带动后续材料与服务的机制成立，但设备收入、增速和毛利率均为定期报告披露，缺乏日频来源；不能以旧值或插值构造每日信号。跨截面可比较设备收入占比，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文指出定制化产品巩固航空航天市场并开辟下游新领域，预计实现快速增长，但2026年因产能持续转固、折旧与人工增加，毛利率下降，后续随营收规模提升及折旧累计预计回升，因此该业务的收入增速与毛利率走势共同决定利润弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "定制化产品收入增长与折旧压制毛利率、后续修复的利润弹性逻辑成立，但收入、毛利率、固定资产和折旧均为低频财务数据；没有直接日频观测。跨截面可比较毛利率趋势，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文指出金属增材制造产业创新能力建设项目（三期）C区2026年正式投入使用、四期E区已投入使用、F区主体结构基本完成，项目建成后将大幅提升金属增材定制化产品产能与航空航天、工业领域批量化生产能力，即产能释放节奏是未来收入增长的前置条件，同时转固带来折旧压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产能投产提升交付能力、转固折旧先期压制毛利率的机制成立，但厂区进度、在建工程、固定资产和折旧属于低频事件或定期披露；无法形成每日新增信号。跨截面可比较资本开支与转固节奏，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文指出公司拟建设高品质钛合金、高温合金粉末产线，投资后产能提升至3000吨/年，以满足增材制造产业快速增长的市场需求，并预计原材料业务2026-2028年营收增速25.3%/25.3%/20.0%、毛利率44.1%，即粉末自供产能是原材料收入增长与毛利率稳定的支撑变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "粉末产能扩张支撑原材料收入与毛利率的机制成立，但产能、建设进度、原材料收入和毛利率均为低频数据；没有直接日频观测。跨截面可比较原材料收入占比，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文指出公司在巩固航空航天市场基础上切入3C消费电子并实现折叠屏结构件量产突破（客户包括荣耀、OPPO），布局人形机器人结构件（如荣耀“闪电”机器人髋关节），并形成纯铜冷板等热管理解决方案，即新领域订单落地是突破原有航空航天单一依赖、打开增量空间的机制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "3C、人形机器人、热管理等新领域量产突破可打开增量空间，但客户导入、量产进展和新领域收入贡献属于事件或定期披露，缺乏日频来源；不能以新闻拼接构造稳定每日信号。跨截面可比较新领域收入占比，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文指出公司团队创新设计推力室身部内部复杂流道结构提升发动机冷却效率，并已助力蓝箭航天、东方空间、九州云箭、星际荣耀、星众空间、天回航天等多个商业航天客户完成发射、飞行任务，即商业航天发射频次与客户覆盖扩大将带动相关增材制造结构件需求。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "商业航天客户发射与飞行任务增加带动结构件需求的机制成立，但客户数量、发射任务和商业航天收入为低频事件数据；没有直接日频观测。跨截面可比较商业航天敞口，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文指出受营业收入增长及下游主要客户资金结算特点影响，相关应收账款对应的坏账损失同比增加，即收入增长伴随应收账款扩张与信用减值上升，收入质量与现金回收节奏决定利润的实际留存。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收入增长伴随应收账款扩张、坏账损失增加并侵蚀利润的机制成立，但应收账款、坏账损失和周转率均为定期披露；没有直接日频观测。跨截面可比较应收账款增速与营收增速差，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文指出利润下滑原因之一是研发投入和销售投入增加，在进一步巩固核心竞争力的同时实现收入规模同比增加；2026年上半年研发费用1.36亿元、同比+8.74%，销售费用0.55亿元、同比+16.22%，三项费用率16.88%、同比+1.29pct，即费用前置投入换取的收入增长存在时滞，短期压制净利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "研发与销售投入前置、收入后置并短期压制净利率的机制成立，但研发费用、销售费用和费用率均为定期报告数据；没有直接日频观测。跨截面可比较费用率与收入增速错位，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原文指出2026年上半年公司毛利率39.04%、同比-3.14pct，净利率6.64%、同比-4.8pct；分业务中定制化产品毛利率同比-4.08pct、原材料毛利率同比-7.16pct、设备毛利率同比-0.52pct，分下游中航空航天毛利率同比-5.56pct、医疗毛利率同比-7.03pct，即毛利率下滑来自折旧与人工成本上升，而不同业务毛利率降幅差异决定产品结构变化对整体毛利率的净影响。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "折旧与人工成本上升压制毛利率、业务结构变化影响整体盈利的机制成立，但分业务毛利率和收入结构为低频披露；没有直接日频观测。跨截面可比较毛利率趋势，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原文预计公司2026/2027/2028年归母净利润2.53/4.13/5.58亿元，同比增长24%/64%/35%，对应PE估值112/68/50倍，维持“强烈推荐”评级，即在高PE起点下，未来两年净利润高增是估值快速消化的主要路径，盈利预测兑现程度决定估值合理性。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "候选主要是盈利预测数字、PE估值和评级，未给出独立于估值算术的传导机制；预测数据非日频，不能形成稳定每日信号。不能仅凭高PE与未来利润增速构造因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0014",
+      "mechanism": "原文以历史PE Band与PB Band展示股价相对估值倍数的波动区间（PE分位线175x/145x/115x/85x/60x，PB分位线7.8x/6.8x/5.8x/4.8x/3.8x），并显示Mar/26附近估值倍数急剧拉升后高位剧烈震荡，即当前估值在自身历史区间中的相对位置可用于判断估值透支与回落风险。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅展示历史PE/PB Band及波动，未论证均值回复或投资含义；候选自行添加的估值区间均值回复假设缺乏原文支持。不能把历史估值带位置直接作为因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "原文财务预测显示ROE由2024年2.2%、2025年4.2%提升至2026E的5.0%、2027E的7.7%、2028E的9.7%，ROIC由2.4%升至8.0%，即产能投放与收入规模扩张推动资本回报率上行，是判断高估值能否被基本面支撑的核心变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产能投放与收入放量推动ROE、ROIC改善并支撑估值的机制成立，但ROE、ROIC、资产周转率和净利率均为定期财务数据；没有直接日频观测。跨截面可比较资本回报率，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "原文预测表显示存货由2024年827百万元升至2025年1342百万元、2026E的1806百万元、2028E的3425百万元，同时营运资金变动由正转负（2025年-180百万元、2026E-436百万元、2027E-775百万元），经营活动现金流由2024年346百万元降至2026E的173百万元，即规模扩张伴随存货与营运资金占用上升，现金流质量弱于利润增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "规模扩张伴随存货和营运资金占用上升、经营现金流弱于利润的机制成立，但存货、营运资金变动和经营现金流为定期披露；没有直接日频观测。跨截面可比较现金流与利润匹配度，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "原文披露Q2单季度实现营收4.44亿元（同比+0.95%、环比+36.27%）、归母净利润0.34亿元（同比-62.35%、环比+104.84%），即季度收入环比明显加速而同比几乎持平，利润同比大幅下滑但环比改善，季度间节奏差异是判断收入加速与利润拐点的观测点。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "单季收入环比加速与利润环比修复的节奏可反映交付和盈利拐点，但单季营收、归母净利润及环比增速均为季度数据；没有直接日频观测。跨截面可比较季度环比改善，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "原文风险提示为产品交付进度低于预期、产能释放低于预期、下游拓展不及预期，即上述三条正向驱动链条各自存在反向情形：交付延迟直接影响收入确认，产能释放延迟使折旧先行而收入滞后，下游拓展不及预期则新领域增量无法兑现。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "交付进度、产能释放和新领域拓展低于预期会同时打击收入与毛利率的风险机制成立，但项目进度、投产状态和客户导入属于低频事件或定期披露；没有直接日频观测。跨截面可比较项目风险敞口，但日频不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文指出公司同步在欧洲、亚太、非洲建立销售网络，输出装备-材料-服务全流程解决方案推动海外收入增长；同时国际化推进使外汇业务同比增加，本期汇兑损失同比增加，即海外扩张同时带来收入增量与汇兑损益波动，二者方向相反。",
+      "reason": "该机制的经济链条成立：原文 report_s4 明确指出国际化推进使外汇业务同比增加、汇兑损失同比增加，report_s32 指出欧洲/亚太/非洲销售网络推动海外收入增长。但要把它做成日频截面因子，必须同时具备两项数据：(1)各股海外收入/外币敞口，(2)每日汇率变动这一共同冲击。本次提供的 Wind A 股表索引共 98 张表，全部为 A 股个股行情、资金、财务、股东、发行类数据，没有任何汇率、外币折算或汇兑损益日频表；AShareFinancialExpense 仅有财务费用/汇兑损益明细且为定期报告口径，AShareSalesSegment 是否按地区拆分海外收入也无法从索引用途中证实（索引说明只写‘按主营业务项目拆分’）。若仅用报告期海外收入占比乘以报告期汇兑损益，信号只在披露日更新、其余时间沿用旧值，不满足‘真实日频观测须实际参与信号计算或触发判断’的要求；若强行用个股日行情代替汇率冲击，则等于把原文的汇率敞口机制改造成价格动量/困境机制，属于为凑频率改造机制，不予采用。因此不构造因子，如实拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确国际化推进增加外汇业务与汇兑损失，形成海外收入增长与汇率侵蚀利润的双向机制；日频汇率变动可直接作为新增观测，个股海外收入或外币敞口提供截面差异。",
+          "generalization": {
+            "core_mechanism": "海外收入扩张带来外币敞口，本币升值或外币贬值通过汇兑损失和财务费用侵蚀利润，反之则增厚利润。",
+            "generalized_logic": "适用于具有海外收入或外币资产负债敞口的公司；以海外收入占比或外币净敞口作为暴露度，与日频汇率变动交互，构造汇率暴露因子。",
+            "removed_constraints": [
+              "解除铂力特单一公司限制，机制可复用于其他有海外收入的公司",
+              "解除3D打印行业限制，汇率敞口不依赖行业",
+              "解除欧洲、亚太、非洲具体区域限制，可用公司整体海外收入或主要外币敞口替代"
+            ],
+            "retained_constraints": [
+              "必须具备可识别的海外收入或外币资产负债敞口",
+              "汇率变动需能通过汇兑损益或财务费用影响利润",
+              "需考虑对冲工具和自然对冲对敞口的削弱"
+            ],
+            "proxies": [
+              "海外收入占比×人民币有效汇率变动，捕捉利润对汇率波动的敏感度；局限是披露频率低且对冲未知",
+              "外币净负债或外币资产净额×汇率变动，捕捉资产负债表折算敞口；局限是币种结构披露不足"
+            ],
+            "daily_driver": "每日人民币汇率或有效汇率变动。",
+            "cross_section": "各公司海外收入占比和外币敞口不同，导致对同日汇率变动的敏感度差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文指出公司积极推进产业化建设发展，相关银行借款同比增加导致利息费用同比增加，财务费用同比+580.6%；预测表显示短期借款由2025年967百万元升至2028E的3728百万元、资产负债率由42.5%升至59.9%，即产能建设依赖债务融资，杠杆上升通过利息费用压制净利润并提高财务风险。",
+      "reason": "原文证据（report_s4、report_s10、report_s52、report_s54）确实支持‘银行借款增加—利息费用上升—资产负债率与净负债比率抬升、流动比率下降’的传导，且短期借款由 967 百万元升至 2028E 3728 百万元。但该机制的日频冲击变量是利率（LPR/SHIBOR/货币市场利率），而本次 Wind A 股表索引中不含任何利率、SHIBOR、LPR 或债券收益率序列；AShareMarginShortFeeRate 是券商两融费率，与公司银行借款重定价无关，不能替代。个股侧的有息负债、短期借款、利息费用、资产负债率全部来自资产负债表/利润表，只在定期报告披露日更新，按披露日对齐后其余交易日信号恒定，不满足日频更新要求；同时浮动/固定利率结构、利息资本化与债务期限结构均不可得，即使有日频利率也无法可靠换算成利息费用敏感度。用日行情波动或市值代替利率冲击会改变原文机制，属于无依据替换。因此不构造因子，如实拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确银行借款增加导致利息费用上升，杠杆通过利息费用压制利润并提高财务风险；日频利率变动可作为新增观测，个股有息负债或短期债务占比提供截面差异。",
+          "generalization": {
+            "core_mechanism": "债务融资扩张提高利息费用和财务风险，杠杆越高，利率上行对利润和流动性的压制越大。",
+            "generalized_logic": "适用于有有息负债的公司；以有息负债率或短期债务占比作为利率敏感度，与日频利率变动交互，构造利率风险暴露因子。",
+            "removed_constraints": [
+              "解除铂力特单一公司限制，机制可复用于其他有息负债公司",
+              "解除产能建设特定事件限制，关注一般性债务融资与利息费用关系",
+              "解除3D打印行业限制，利率敞口不依赖行业"
+            ],
+            "retained_constraints": [
+              "必须具备有息负债和利息费用",
+              "需区分浮动利率与固定利率债务，固定利率占比高会削弱日频利率传导",
+              "需考虑利息资本化和债务期限结构"
+            ],
+            "proxies": [
+              "有息负债/总资产×短端利率变动，捕捉利息费用敏感度；局限是债务期限和重定价结构未知",
+              "短期借款/总资产×SHIBOR或LPR变动，捕捉短期融资成本冲击；局限是授信利差和固定利率部分未覆盖"
+            ],
+            "daily_driver": "每日短端利率、贷款市场报价利率或货币市场利率变动。",
+            "cross_section": "各公司杠杆水平和债务结构不同，导致对同日利率变动的敏感度差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "892d2ea147426bcd587637ffbef804ca51467cb88692d68ad855add12e8d4103",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T091603_940907Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "892d2ea147426bcd587637ffbef804ca51467cb88692d68ad855add12e8d4103",
+    "source_line_count": 329,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "4_4382093a81534429ae56cd40eae59ce9_3917761783955483069.md",
+  "source_index": 281
+}

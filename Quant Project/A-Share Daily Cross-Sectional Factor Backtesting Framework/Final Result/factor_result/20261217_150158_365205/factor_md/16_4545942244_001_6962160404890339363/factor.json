@@ -1,0 +1,1419 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 9,
+    "sql": 3,
+    "first": 1,
+    "retried": 1,
+    "daily_rejected": 5,
+    "started": 1797567910.3207963,
+    "tokens": "输入 201,598  输出 498,055  合计 699,653"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "京能清洁能源（579 HK）",
+      "mechanism": "公司具备低PB、高股息特征，且承诺2025/26/27年现金分红比例不低于当年可供分配利润的42%/44%/46%，分红承诺提升股息可见度并助力长期价值重估。",
+      "causal_chain": "投资判断：公司是低估值、高股息的稀缺绿电标的，维持“买入”；传导路径：低PB与高股息形成估值吸引力，分红承诺提高未来派息确定性，推动长期价值重估；预期投资含义：若分红兑现且估值修复，股东回报来自股息收益与PB修复。",
+      "observable_variables": [
+        "PB",
+        "PE",
+        "股息率",
+        "现金分红比例承诺",
+        "归母净利润",
+        "可供分配利润",
+        "目标PB倍数",
+        "可比公司PB均值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s38"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s58"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出低PB、高股息与分红承诺提升股息可见度、推动价值重估的投资逻辑。PB、股息率可随每日股价更新，分红承诺公告也可作为事件更新；不同股票的PB、股息率、分红承诺和盈利质量可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "低估值与高股息形成估值吸引力，可信的分红承诺提高未来派息确定性，进而推动长期价值重估。",
+        "generalized_logic": "可推广至具有可计算PB、股息率和分红政策/承诺的上市分红型公司，不限于京能清洁能源或绿电行业。用最新财务数据与每日股价构造估值和股息率信号。",
+        "removed_constraints": [
+          "解除对京能清洁能源单一公司的限制，因为机制来自估值与分红的一般关系。",
+          "解除港股、绿电行业和特定报告期的限制，PB、股息率和分红承诺可用于其他具备数据的股票。"
+        ],
+        "retained_constraints": [
+          "必须存在可观测的低PB、高股息或分红承诺，否则机制不成立。",
+          "分红承诺需具备可信度和可执行性；若承诺不可信或公司持续亏损，则信号失效。"
+        ],
+        "proxies": [
+          "每日PB、每日股息率、分红承诺公告及分红比例。局限是承诺可能非强制、盈利下滑可能削弱兑现能力。"
+        ],
+        "daily_driver": "每日股价变化更新PB和股息率；分红承诺、年报和中报等公告更新分红可见度。",
+        "cross_section": "各股票的PB、股息率、分红承诺比例、盈利质量和派息可持续性不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的自由现金流与分红能力",
+      "mechanism": "可再生能源补贴回收增加、投资性现金净流出下降等因素使自由现金流大幅转正，增强公司分红能力并支撑高股息价值。",
+      "causal_chain": "投资判断：1H26自由现金流同比大幅转正，2026E股息率或达7.9%；传导路径：补贴回收与投资现金流出改善带来自由现金流提升，自由现金流改善增强派息能力，高股息吸引力上升；预期投资含义：自由现金流和股息率改善支撑估值重估与“买入”判断。",
+      "observable_variables": [
+        "自由现金流",
+        "经营活动现金流",
+        "投资活动现金流",
+        "投资性现金净流出",
+        "CAPEX",
+        "可再生能源补贴回收金额",
+        "股息率",
+        "自由现金流收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s66"
+        },
+        {
+          "source_id": "report_s67"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持自由现金流改善增强分红能力并支撑高股息的传导链。可用最新自由现金流、分红和每日市值构造自由现金流收益率、股息率等日频估值信号；不同股票的自由现金流收益率和派息能力可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "自由现金流改善提升派息能力，高股息和强现金流吸引估值重估。",
+        "generalized_logic": "适用于具有现金流和分红数据的上市派息公司。将案例中的补贴回收和投资现金流出改善视为现金流改善来源之一，核心保留自由现金流对分红能力和估值的支撑。",
+        "removed_constraints": [
+          "解除对京能清洁能源及可再生能源补贴回收案例的限制，因为核心是自由现金流与分红能力。",
+          "解除特定报告期和单一公司现金流金额限制，允许用其他公司的同口径现金流数据。"
+        ],
+        "retained_constraints": [
+          "自由现金流必须来自真实经营和投资现金流，不能仅用会计利润替代。",
+          "分红能力需与自由现金流、资本开支和负债约束一致；若自由现金流靠一次性资产处置或应付款拖欠，则失效。"
+        ],
+        "proxies": [
+          "自由现金流收益率、股息率、经营现金流收益率、资本开支/收入。局限是现金流具有周期性和会计口径差异。"
+        ],
+        "daily_driver": "每日市值变化更新自由现金流收益率和股息率；财报、分红公告和现金流公告更新分子。",
+        "cross_section": "各股票的自由现金流收益率、股息率、资本开支强度和分红政策不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的风电/光伏绿电业务",
+      "mechanism": "风光资源减弱导致利用小时下降，叠加市场化电价下行，量价双降使风电/光伏收入与经营溢利承压；利用小时和电价低于预期还会触发盈利预测下调。",
+      "causal_chain": "投资判断：1H26风电/光伏收入与经营溢利同比下降，盈利预测下调主因利用小时及电价低于预期；传导路径：风光资源减弱与市场化电价下行导致利用小时和电价下降，进而压缩绿电收入与经营溢利；预期投资含义：利用小时或电价回升前，绿电盈利承压，是盈利预测和估值的主要风险来源。",
+      "observable_variables": [
+        "风电利用小时",
+        "光伏利用小时",
+        "风电电价",
+        "光伏电价",
+        "风电收入",
+        "光伏收入",
+        "风电经营溢利",
+        "光伏经营溢利",
+        "市场化电价",
+        "风光资源"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s41"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文清楚说明风光资源减弱和市场化电价下行通过利用小时与电价压缩绿电收入和经营溢利。天气、风速、光照和电力现货价格具有日频来源，可按个股资产区域和电源结构构造日频敞口；不同公司的资源区域、装机结构和合约覆盖不同。",
+      "generalization": {
+        "core_mechanism": "风光资源和市场化电价变化影响利用小时与电价，进而驱动绿电收入和经营溢利。",
+        "generalized_logic": "推广至具有风电或光伏资产的电力运营商。用资产地理位置映射日频天气和电价，形成个股日频经营驱动信号，不限于京能清洁能源。",
+        "removed_constraints": [
+          "解除对京能清洁能源和1H26具体数据的限制，因为机制是资源与电价对绿电盈利的影响。",
+          "解除单一公司利用小时和电价数值限制，允许用其他公司资产区域和电价环境替代。"
+        ],
+        "retained_constraints": [
+          "必须能识别公司的风电/光伏资产区域或至少电源结构，否则天气和电价暴露无法映射。",
+          "市场化电价和合约覆盖是必要条件；若电价完全锁定或消纳受限，日频电价信号会减弱。"
+        ],
+        "proxies": [
+          "日频风速、光照、降水/云量、电力现货价格、利用小时估计。局限是合约电价、弃风弃光和跨区消纳会削弱现货价格传导。"
+        ],
+        "daily_driver": "每日天气观测/预报和电力现货价格变化。",
+        "cross_section": "各公司的风光资产区域、装机占比、合约覆盖和消纳条件不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的陆上风电业务",
+      "mechanism": "陆上风电项目增值税即征即退50%政策取消，对风电业务经营溢利带来不利影响。",
+      "causal_chain": "投资判断：1H26风电经营溢利下降除量价因素外还受增值税政策取消影响；传导路径：税收优惠取消提高风电项目税负或成本，压低风电经营溢利；预期投资含义：税收政策变化是风电盈利的独立负面驱动，需跟踪政策状态。",
+      "observable_variables": [
+        "陆上风电增值税即征即退50%政策状态",
+        "风电经营溢利",
+        "风电收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明陆上风电增值税即征即退政策取消会压低风电经营溢利，属于税收政策对盈利的独立负面驱动。政策公告和生效日期是真实可观测事件，可按个股陆上风电收入或利润敞口构造事件日信号和截面暴露。",
+      "generalization": {
+        "core_mechanism": "陆上风电税收优惠取消提高税负或成本，压低风电经营溢利。",
+        "generalized_logic": "推广至受税收政策变化影响的陆上风电运营商。保留政策事件本身，用公告日、生效日和个股陆上风电敞口构造事件驱动信号。",
+        "removed_constraints": [
+          "解除对京能清洁能源单一公司的限制，因为税收政策冲击可按行业敞口推广。",
+          "解除1H26具体影响金额限制，允许用政策公告和公司敞口替代。"
+        ],
+        "retained_constraints": [
+          "必须保留税收政策变化事件，不能删除事件仅用财务比率替代。",
+          "个股需有可度量的陆上风电收入或利润敞口；若政策被提前充分预期或存在补偿条款，效果会减弱。"
+        ],
+        "proxies": [
+          "政策事件虚拟变量、公告日收益、陆上风电收入占比、税费变化。局限是政策预期、过渡期和税收抵扣会削弱影响。"
+        ],
+        "daily_driver": "税收政策公告、生效和调整日期，以及事件日个股收益和敞口变化。",
+        "cross_section": "各公司陆上风电收入占比、税负水平和政策受影响程度不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的水电分部",
+      "mechanism": "来水量增加带动水电收入增长，并使水电经营溢利扭亏为盈。",
+      "causal_chain": "投资判断：1H26水电收入同比增长，经营溢利由负转正；传导路径：来水量增加提升水电发电和收入，进而改善水电经营溢利；预期投资含义：来水改善是水电盈利的独立正向驱动。",
+      "observable_variables": [
+        "来水量",
+        "水电收入",
+        "水电经营溢利"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确来水量增加带动水电收入增长并使经营溢利扭亏。降水、径流和水文气象数据具有日频来源，可按水电站流域和装机形成个股日频敞口；不同公司的流域来水和库容条件不同。",
+      "generalization": {
+        "core_mechanism": "来水量增加提升水电发电和收入，进而改善水电经营溢利。",
+        "generalized_logic": "推广至具有水电资产的公司。用流域降水、径流或水库来水指标构造日频驱动信号，不限于京能清洁能源。",
+        "removed_constraints": [
+          "解除对京能清洁能源和1H26具体收入利润的限制，因为机制是来水对水电盈利的影响。",
+          "解除单一公司来水量数字限制，允许用其他流域的日频水文数据替代。"
+        ],
+        "retained_constraints": [
+          "必须能识别公司的水电流域或资产位置，否则来水数据无法映射。",
+          "水库调节能力、调度和输电约束是必要条件；若来水被库容平滑或外调，日频信号会减弱。"
+        ],
+        "proxies": [
+          "日频降水、径流、水库水位和来水指数。局限是库容调节、调度规则和干旱周期会影响发电量传导。"
+        ],
+        "daily_driver": "每日降水、径流和水文气象观测变化。",
+        "cross_section": "各公司的流域位置、水电装机、库容和调度条件不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的“风光气水”电源组合",
+      "mechanism": "多元互补的电源结构可有效对冲单一板块波动，使经营发展更具韧性。",
+      "causal_chain": "投资判断：公司“风光气水”多元互补；传导路径：不同电源受风光资源、电价、来水、气耗和检修等不同因素驱动，收益波动相互抵消，提升整体经营韧性；预期投资含义：电源多元化可能降低单一板块冲击，支撑长期价值稳定性。",
+      "observable_variables": [
+        "风电收入",
+        "风电经营溢利",
+        "光伏收入",
+        "光伏经营溢利",
+        "气电收入",
+        "气电经营溢利",
+        "水电收入",
+        "水电经营溢利",
+        "各分部收入占比",
+        "各分部经营溢利占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s21"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持多元电源结构对冲单一板块波动、提升经营韧性的机制。可将各公司电源结构权重与日频风光资源、来水、气价和电价等板块驱动结合，构造加权冲击波动或分散度信号；不同公司的电源组合和区域敞口不同。",
+      "generalization": {
+        "core_mechanism": "多元且驱动因素不完全相关的电源组合可对冲单一板块波动，提升整体经营稳定性。",
+        "generalized_logic": "推广至多电源发电公司。用分部收入、利润或装机权重结合日频板块驱动，构造分散化收益或波动信号。",
+        "removed_constraints": [
+          "解除对京能清洁能源“风光气水”特定组合的限制，保留多电源分散化机制。",
+          "解除单一公司分部数据限制，允许用其他公司的电源结构和分部权重替代。"
+        ],
+        "retained_constraints": [
+          "必须能获得或估计各电源分部权重，否则无法计算分散化程度。",
+          "各板块驱动不能完全同源；若电价、燃料成本和政策冲击高度共同化，分散化效果会减弱。"
+        ],
+        "proxies": [
+          "分部收入/利润/装机权重、日频天气和能源价格、加权板块冲击的滚动波动率或相关性。局限是分部披露低频、对冲和管制会削弱驱动相关性。"
+        ],
+        "daily_driver": "每日风光资源、来水、气价和电价变化，按各公司电源权重加权。",
+        "cross_section": "各公司的电源结构、区域分布和板块相关性不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的绿电进京及环京项目",
+      "mechanism": "承德可再生能源基地纳入规划、张家口绿电进京项目取得前期工作文件、门头沟抽水蓄能项目装机增容获初步意见，以及京内集中式和分布式光伏推进，支撑长期项目储备和装机增长。",
+      "causal_chain": "投资判断：绿电进京项目有序推进；传导路径：项目纳入规划、取得前期工作文件和初步意见提升后续核准与建设概率，未来装机与发电量增长支撑长期盈利；预期投资含义：项目落地进度是长期成长的关键可观测变量。",
+      "observable_variables": [
+        "承德可再生能源基地规划纳入状态",
+        "张家口绿电进京项目区县同意前期工作文件",
+        "门头沟抽水蓄能项目装机增容初步意见",
+        "京内集中式光伏项目",
+        "分布式光伏项目",
+        "环京可再生能源资源开发进度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将项目纳入规划、取得前期文件和装机增容意见视为长期项目储备和装机增长的支撑。项目核准、规划和前期文件公告具有事件日期，可按公告日和项目规模构造事件驱动信号；不同公司的项目储备和推进阶段不同。",
+      "generalization": {
+        "core_mechanism": "项目纳入规划、取得前期文件或核准提升后续建设概率，未来装机和发电量增长支撑长期盈利。",
+        "generalized_logic": "推广至具有可披露项目管线的电力运营商。保留项目事件本身，用公告日、项目容量和推进阶段构造事件驱动信号。",
+        "removed_constraints": [
+          "解除对京能清洁能源具体项目和地区的限制，因为机制是项目管线推进对长期成长的影响。",
+          "解除单一报告期限制，允许用其他公司的项目核准和前期公告替代。"
+        ],
+        "retained_constraints": [
+          "必须保留项目审批/规划事件，不能仅用静态装机或估值替代。",
+          "项目需可量化且具备经济意义；若审批后长期不开工、缺乏电网或融资支持，则信号失效。"
+        ],
+        "proxies": [
+          "项目核准/规划公告事件、计划装机/市值、项目阶段评分。局限是审批不等于投产，存在延期和资金约束。"
+        ],
+        "daily_driver": "每日新披露的项目核准、规划纳入、前期文件和开工公告。",
+        "cross_section": "各公司的项目储备容量、推进阶段、区域和获批概率不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的债务与融资结构",
+      "mechanism": "优化债务期限结构、平均融资成本下降、净债务负债率稳中有降，降低财务成本和财务风险，增强利润与分红可持续性。",
+      "causal_chain": "投资判断：1H26平均融资成本降至2.22%，净债务负债率54.06%稳中有降；传导路径：融资成本下降与负债率下降减少财务费用、改善现金流和财务弹性，支撑高股息；预期投资含义：融资成本和净负债率是盈利与分红可持续性的观测变量。",
+      "observable_variables": [
+        "平均融资成本",
+        "净债务负债率",
+        "债务期限结构",
+        "财务成本净额",
+        "净负债比率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s66"
+        },
+        {
+          "source_id": "report_s67"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持融资成本下降和净负债率下降降低财务成本与风险、增强分红可持续性的机制。日频基准利率、信用利差和债务到期结构可构造个股再融资成本暴露；不同公司的杠杆、浮息债务和期限结构不同。",
+      "generalization": {
+        "core_mechanism": "融资成本下降和杠杆改善减少财务费用与财务风险，支撑利润和分红可持续性。",
+        "generalized_logic": "推广至杠杆较高、债务结构可识别的公司。用日频利率和信用利差变化与个股债务敞口交互，形成再融资成本信号。",
+        "removed_constraints": [
+          "解除对京能清洁能源单一平均融资成本的限制，保留融资成本和杠杆机制。",
+          "解除特定报告期限制，允许用日频利率、信用利差和公司债务结构替代。"
+        ],
+        "retained_constraints": [
+          "必须能获得杠杆、浮息债务占比或期限结构，否则利率冲击无法映射到个股。",
+          "若债务完全固定利率、已充分对冲或监管允许成本转嫁，日频利率信号会失效。"
+        ],
+        "proxies": [
+          "日频国债收益率、信用利差、浮息债务占比、净负债率和利息保障倍数。局限是固定利率和套保会削弱传导。"
+        ],
+        "daily_driver": "每日基准利率和信用利差变化，以及债务再融资公告。",
+        "cross_section": "各公司的杠杆率、浮息债务比例、期限结构和利息覆盖不同。"
+      }
+    },
+    {
+      "entity": "京能清洁能源的相对估值与流动性",
+      "mechanism": "公司流动性较可比公司相对更低，估值时应给予流动性折价，导致目标PB低于可比公司均值，流动性折价压制估值修复幅度。",
+      "causal_chain": "投资判断：公司仍是低估值、高股息标的，但流动性较可比公司更低；传导路径：平均日成交额较低形成流动性折价，目标PB低于可比公司PB均值，进而约束目标价和估值修复空间；预期投资含义：流动性改善可能收窄折价，流动性不足则限制估值重估。",
+      "observable_variables": [
+        "6个月平均日成交额",
+        "收盘价",
+        "市值",
+        "可比公司2026E PB均值",
+        "公司2026E PB",
+        "目标PB倍数"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s58"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确流动性较低导致估值折价并约束目标PB和估值修复空间。日频成交额、换手率和价格可计算滚动流动性指标；不同股票的流动性和估值折价可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "流动性较低要求估值折价，流动性改善可收窄折价并打开估值修复空间。",
+        "generalized_logic": "推广至上市股票，用滚动成交额、换手率和价差等流动性指标与估值水平构造截面信号。",
+        "removed_constraints": [
+          "解除对京能清洁能源单一目标PB和港股流动性的限制，保留流动性折价机制。",
+          "解除特定6个月窗口限制，允许用其他滚动窗口和流动性指标替代。"
+        ],
+        "retained_constraints": [
+          "必须使用真实交易流动性数据，不能仅用市值替代。",
+          "需控制自由流通市值、指数纳入和市场状态；若流动性变化由一次性事件驱动，信号可能反转。"
+        ],
+        "proxies": [
+          "滚动平均日成交额、换手率、Amihud非流动性和买卖价差。局限是自由流通比例、指数调整和交易机制会干扰流动性度量。"
+        ],
+        "daily_driver": "每日成交额、成交量、换手率和价格变化。",
+        "cross_section": "各股票的成交活跃度、自由流通市值和估值折价不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "机组检修时长增加及综合供电气耗上升导致燃气发电及供热分部经营溢利下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持检修时长和综合供电气耗上升压低气电经营溢利的传导机制，但这些是低频运营指标，缺乏标准化日频公开来源。若改用日频气价或电价，会改变原文中检修和气耗的机制，因此日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "收回可再生能源补贴增加现金流入，推动自由现金流大幅转正并增强分红能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持补贴回收改善现金流并增强分红能力的机制，但补贴回收金额和进度主要在定期报告中披露，缺乏标准化日频来源。若改用应收补贴/市值等低频估值比率，会弱化“补贴回收进度”这一核心机制，因此日频信号不成立。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "风光资源减弱导致利用小时下降，叠加市场化电价下行，量价双降使风电/光伏收入与经营溢利承压；利用小时和电价低于预期还会触发盈利预测下调。",
+      "reason": "需要按每家公司风电/光伏资产所在区域映射日频风速、光照和市场化电价，并进一步换算利用小时与收入。Wind A股表索引只提供行情、财务和公司资料，没有资产地理位置、天气观测或电力现货价格表；无法用个股自身可观测数据构造同规则日频截面信号，换成其他股票也无法完成计算。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文清楚说明风光资源减弱和市场化电价下行通过利用小时与电价压缩绿电收入和经营溢利。天气、风速、光照和电力现货价格具有日频来源，可按个股资产区域和电源结构构造日频敞口；不同公司的资源区域、装机结构和合约覆盖不同。",
+          "generalization": {
+            "core_mechanism": "风光资源和市场化电价变化影响利用小时与电价，进而驱动绿电收入和经营溢利。",
+            "generalized_logic": "推广至具有风电或光伏资产的电力运营商。用资产地理位置映射日频天气和电价，形成个股日频经营驱动信号，不限于京能清洁能源。",
+            "removed_constraints": [
+              "解除对京能清洁能源和1H26具体数据的限制，因为机制是资源与电价对绿电盈利的影响。",
+              "解除单一公司利用小时和电价数值限制，允许用其他公司资产区域和电价环境替代。"
+            ],
+            "retained_constraints": [
+              "必须能识别公司的风电/光伏资产区域或至少电源结构，否则天气和电价暴露无法映射。",
+              "市场化电价和合约覆盖是必要条件；若电价完全锁定或消纳受限，日频电价信号会减弱。"
+            ],
+            "proxies": [
+              "日频风速、光照、降水/云量、电力现货价格、利用小时估计。局限是合约电价、弃风弃光和跨区消纳会削弱现货价格传导。"
+            ],
+            "daily_driver": "每日天气观测/预报和电力现货价格变化。",
+            "cross_section": "各公司的风光资产区域、装机占比、合约覆盖和消纳条件不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "陆上风电项目增值税即征即退50%政策取消，对风电业务经营溢利带来不利影响。",
+      "reason": "陆上风电增值税即征即退政策取消是低频政策事件，缺少结构化政策状态、生效日期和个股陆上风电利润敞口数据；仅能构造事件虚拟变量，无法形成由真实日频观测持续改变的计算信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明陆上风电增值税即征即退政策取消会压低风电经营溢利，属于税收政策对盈利的独立负面驱动。政策公告和生效日期是真实可观测事件，可按个股陆上风电收入或利润敞口构造事件日信号和截面暴露。",
+          "generalization": {
+            "core_mechanism": "陆上风电税收优惠取消提高税负或成本，压低风电经营溢利。",
+            "generalized_logic": "推广至受税收政策变化影响的陆上风电运营商。保留政策事件本身，用公告日、生效日和个股陆上风电敞口构造事件驱动信号。",
+            "removed_constraints": [
+              "解除对京能清洁能源单一公司的限制，因为税收政策冲击可按行业敞口推广。",
+              "解除1H26具体影响金额限制，允许用政策公告和公司敞口替代。"
+            ],
+            "retained_constraints": [
+              "必须保留税收政策变化事件，不能删除事件仅用财务比率替代。",
+              "个股需有可度量的陆上风电收入或利润敞口；若政策被提前充分预期或存在补偿条款，效果会减弱。"
+            ],
+            "proxies": [
+              "政策事件虚拟变量、公告日收益、陆上风电收入占比、税费变化。局限是政策预期、过渡期和税收抵扣会削弱影响。"
+            ],
+            "daily_driver": "税收政策公告、生效和调整日期，以及事件日个股收益和敞口变化。",
+            "cross_section": "各公司陆上风电收入占比、税负水平和政策受影响程度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "来水量增加带动水电收入增长，并使水电经营溢利扭亏为盈。",
+      "reason": "需要流域级日频降水、径流、水库来水或水位数据，并与每家公司水电站资产位置匹配。Wind A股表索引没有水文气象或资产流域位置表，无法按个股敞口计算来水对水电盈利的日频信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确来水量增加带动水电收入增长并使经营溢利扭亏。降水、径流和水文气象数据具有日频来源，可按水电站流域和装机形成个股日频敞口；不同公司的流域来水和库容条件不同。",
+          "generalization": {
+            "core_mechanism": "来水量增加提升水电发电和收入，进而改善水电经营溢利。",
+            "generalized_logic": "推广至具有水电资产的公司。用流域降水、径流或水库来水指标构造日频驱动信号，不限于京能清洁能源。",
+            "removed_constraints": [
+              "解除对京能清洁能源和1H26具体收入利润的限制，因为机制是来水对水电盈利的影响。",
+              "解除单一公司来水量数字限制，允许用其他流域的日频水文数据替代。"
+            ],
+            "retained_constraints": [
+              "必须能识别公司的水电流域或资产位置，否则来水数据无法映射。",
+              "水库调节能力、调度和输电约束是必要条件；若来水被库容平滑或外调，日频信号会减弱。"
+            ],
+            "proxies": [
+              "日频降水、径流、水库水位和来水指数。局限是库容调节、调度规则和干旱周期会影响发电量传导。"
+            ],
+            "daily_driver": "每日降水、径流和水文气象观测变化。",
+            "cross_section": "各公司的流域位置、水电装机、库容和调度条件不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "多元互补的电源结构可有效对冲单一板块波动，使经营发展更具韧性。",
+      "reason": "机制要求按电源类型取得风电、光伏、气电、水电等分部权重，并叠加各自日频资源、燃料和电价驱动。Wind分部表只能提供低频主营业务构成，且电源类型分类不标准化；缺少可核实的日频分部驱动，若改用股票收益波动会改变原文经营分散化机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持多元电源结构对冲单一板块波动、提升经营韧性的机制。可将各公司电源结构权重与日频风光资源、来水、气价和电价等板块驱动结合，构造加权冲击波动或分散度信号；不同公司的电源组合和区域敞口不同。",
+          "generalization": {
+            "core_mechanism": "多元且驱动因素不完全相关的电源组合可对冲单一板块波动，提升整体经营稳定性。",
+            "generalized_logic": "推广至多电源发电公司。用分部收入、利润或装机权重结合日频板块驱动，构造分散化收益或波动信号。",
+            "removed_constraints": [
+              "解除对京能清洁能源“风光气水”特定组合的限制，保留多电源分散化机制。",
+              "解除单一公司分部数据限制，允许用其他公司的电源结构和分部权重替代。"
+            ],
+            "retained_constraints": [
+              "必须能获得或估计各电源分部权重，否则无法计算分散化程度。",
+              "各板块驱动不能完全同源；若电价、燃料成本和政策冲击高度共同化，分散化效果会减弱。"
+            ],
+            "proxies": [
+              "分部收入/利润/装机权重、日频天气和能源价格、加权板块冲击的滚动波动率或相关性。局限是分部披露低频、对冲和管制会削弱驱动相关性。"
+            ],
+            "daily_driver": "每日风光资源、来水、气价和电价变化，按各公司电源权重加权。",
+            "cross_section": "各公司的电源结构、区域分布和板块相关性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "承德可再生能源基地纳入规划、张家口绿电进京项目取得前期工作文件、门头沟抽水蓄能项目装机增容获初步意见，以及京内集中式和分布式光伏推进，支撑长期项目储备和装机增长。",
+      "reason": "项目纳入规划、前期工作文件、装机增容意见和开工公告属于低频事件，缺少结构化的项目核准日期、项目容量、推进阶段和公司项目管线表；无法用Wind A股表构造统一、可逐股计算的日频项目进度信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将项目纳入规划、取得前期文件和装机增容意见视为长期项目储备和装机增长的支撑。项目核准、规划和前期文件公告具有事件日期，可按公告日和项目规模构造事件驱动信号；不同公司的项目储备和推进阶段不同。",
+          "generalization": {
+            "core_mechanism": "项目纳入规划、取得前期文件或核准提升后续建设概率，未来装机和发电量增长支撑长期盈利。",
+            "generalized_logic": "推广至具有可披露项目管线的电力运营商。保留项目事件本身，用公告日、项目容量和推进阶段构造事件驱动信号。",
+            "removed_constraints": [
+              "解除对京能清洁能源具体项目和地区的限制，因为机制是项目管线推进对长期成长的影响。",
+              "解除单一报告期限制，允许用其他公司的项目核准和前期公告替代。"
+            ],
+            "retained_constraints": [
+              "必须保留项目审批/规划事件，不能仅用静态装机或估值替代。",
+              "项目需可量化且具备经济意义；若审批后长期不开工、缺乏电网或融资支持，则信号失效。"
+            ],
+            "proxies": [
+              "项目核准/规划公告事件、计划装机/市值、项目阶段评分。局限是审批不等于投产，存在延期和资金约束。"
+            ],
+            "daily_driver": "每日新披露的项目核准、规划纳入、前期文件和开工公告。",
+            "cross_section": "各公司的项目储备容量、推进阶段、区域和获批概率不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "优化债务期限结构、平均融资成本下降、净债务负债率稳中有降，降低财务成本和财务风险，增强利润与分红可持续性。",
+      "reason": "需要日频基准利率、信用利差与个股浮息债务占比、债务期限结构交互。Wind A股表索引没有日频利率和信用利差表，财务表仅提供低频债务余额和融资成本；仅用财报平均融资成本无法满足日频变化要求，机械乘以股价或市值会偏离原文融资成本机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持融资成本下降和净负债率下降降低财务成本与风险、增强分红可持续性的机制。日频基准利率、信用利差和债务到期结构可构造个股再融资成本暴露；不同公司的杠杆、浮息债务和期限结构不同。",
+          "generalization": {
+            "core_mechanism": "融资成本下降和杠杆改善减少财务费用与财务风险，支撑利润和分红可持续性。",
+            "generalized_logic": "推广至杠杆较高、债务结构可识别的公司。用日频利率和信用利差变化与个股债务敞口交互，形成再融资成本信号。",
+            "removed_constraints": [
+              "解除对京能清洁能源单一平均融资成本的限制，保留融资成本和杠杆机制。",
+              "解除特定报告期限制，允许用日频利率、信用利差和公司债务结构替代。"
+            ],
+            "retained_constraints": [
+              "必须能获得杠杆、浮息债务占比或期限结构，否则利率冲击无法映射到个股。",
+              "若债务完全固定利率、已充分对冲或监管允许成本转嫁，日频利率信号会失效。"
+            ],
+            "proxies": [
+              "日频国债收益率、信用利差、浮息债务占比、净负债率和利息保障倍数。局限是固定利率和套保会削弱传导。"
+            ],
+            "daily_driver": "每日基准利率和信用利差变化，以及债务再融资公告。",
+            "cross_section": "各公司的杠杆率、浮息债务比例、期限结构和利息覆盖不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "FreeCashFlowDividendCapacity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FreeCashFlowDividendCapacity",
+            "entity": "具备TTM经营现金流、TTM资本开支、正总市值、已公告现金分红和日收盘价的股票",
+            "family": "现金流与分红可持续性",
+            "logic": "自由现金流等于经营现金流减资本开支，自由现金流收益率越高说明经营和投资活动产生的可分配现金越充足；股息率越高说明当前价格下股东现金回报越强。二者结合刻画自由现金流改善对分红能力和高股息价值的支撑。个股差异来自各自自由现金流、市值、分红和股价。",
+            "formula": "CS_RANK((OPERATING_CASH_FLOW_TTM - CAPITAL_EXPENDITURE_TTM) / MARKET_CAP) + CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE)",
+            "operators": {
+              "CS_RANK": "按同一交易日全市场非缺失样本横截面升序百分位排名，并列取平均，输出0到1；每只股票只用自身输入值参与排名，不使用未来数据。"
+            },
+            "inputs": {
+              "OPERATING_CASH_FLOW_TTM": "每只股票观察日可得的最新TTM经营活动现金流量净额，单位元，按定期报告公告日对齐。",
+              "CAPITAL_EXPENDITURE_TTM": "每只股票观察日可得的最新TTM购建固定资产、无形资产和其他长期资产支付的现金，单位元，按现金流出正值填报，按定期报告公告日对齐。",
+              "MARKET_CAP": "每只股票观察日总市值，单位元，日频行情估值数据，用于计算自由现金流收益率。",
+              "CASH_DIVIDEND_PER_SHARE_TTM": "每只股票自身的最近12个月已公告每股现金分红，单位元/股，低频公告数据，按公告日不晚于观察日的最新可得版本对齐；无分红公告按0处理。",
+              "CLOSE_PRICE": "每只股票观察日收盘价，单位元/股，日频行情数据，用于计算股息率。"
+            },
+            "daily_update_variables": [
+              "MARKET_CAP",
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每日总市值和收盘价变化会改变自由现金流收益率与股息率，并改变横截面排名；经营现金流、资本开支和每股分红仅在定期报告或分红公告更新时改变分子，日度价格观测持续参与计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；经营现金流、资本开支采用观察日可得的最新TTM快照；市值和收盘价为观察日值；2020-01-01前记录不读取，窗口或报告不足保持缺失。",
+            "comparison": "同日横截面比较自由现金流收益率排名与股息率排名之和；自由现金流收益率越高、股息率越高，得分越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "自由现金流按经营现金流TTM减资本开支TTM计算，资本开支输入定义为现金流出正值，避免符号重复。",
+              "A股缺少原文港股公司的可再生能源补贴回收明细，因此不单独建模补贴回收，仅保留自由现金流改善对分红能力的通用机制。",
+              "TTM财务字段按公告日对齐，不能使用后续修正值回填；市值和收盘价为观察日实际交易数据。",
+              "自由现金流可能受一次性营运资本变化影响，本因子不做去季节性调整；无法取得完整经营现金流或资本开支时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareCashFlow",
+                "requirements": [
+                  "经营活动现金流量净额TTM、购建固定资产无形资产和其他长期资产支付的现金TTM；现金流出以正值填报，按公告日取观察日可得版本"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股日总市值，交易日频率，用于自由现金流收益率分母"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价，交易日频率，用于计算股息率"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每股现金分红TTM、公告日，按观察日可得版本对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "1903d1015de88c8bd9de3749b83861502bcb60ee4ccf42d4016bba49093c4275"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "net_cash_flows_oper_act",
+                  "cash_pay_acq_const_fiolta"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "自由现金流等于经营现金流减资本开支，自由现金流收益率越高说明经营和投资活动产生的可分配现金越充足；股息率越高说明当前价格下股东现金回报越强。二者结合刻画自由现金流改善对分红能力和高股息价值的支撑。个股差异来自各自自由现金流、市值、分红和股价。",
+      "formula": "CS_RANK((OPERATING_CASH_FLOW_TTM - CAPITAL_EXPENDITURE_TTM) / MARKET_CAP) + CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE)",
+      "daily_update_variables": [
+        "MARKET_CAP",
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每日总市值和收盘价变化会改变自由现金流收益率与股息率，并改变横截面排名；经营现金流、资本开支和每股分红仅在定期报告或分红公告更新时改变分子，日度价格观测持续参与计算。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持自由现金流改善增强分红能力并支撑高股息的传导链。可用最新自由现金流、分红和每日市值构造自由现金流收益率、股息率等日频估值信号；不同股票的自由现金流收益率和派息能力可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "自由现金流改善提升派息能力，高股息和强现金流吸引估值重估。",
+            "generalized_logic": "适用于具有现金流和分红数据的上市派息公司。将案例中的补贴回收和投资现金流出改善视为现金流改善来源之一，核心保留自由现金流对分红能力和估值的支撑。",
+            "removed_constraints": [
+              "解除对京能清洁能源及可再生能源补贴回收案例的限制，因为核心是自由现金流与分红能力。",
+              "解除特定报告期和单一公司现金流金额限制，允许用其他公司的同口径现金流数据。"
+            ],
+            "retained_constraints": [
+              "自由现金流必须来自真实经营和投资现金流，不能仅用会计利润替代。",
+              "分红能力需与自由现金流、资本开支和负债约束一致；若自由现金流靠一次性资产处置或应付款拖欠，则失效。"
+            ],
+            "proxies": [
+              "自由现金流收益率、股息率、经营现金流收益率、资本开支/收入。局限是现金流具有周期性和会计口径差异。"
+            ],
+            "daily_driver": "每日市值变化更新自由现金流收益率和股息率；财报、分红公告和现金流公告更新分子。",
+            "cross_section": "各股票的自由现金流收益率、股息率、资本开支强度和分红政策不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareCashFlow 的 statement_type 硬编码 408001000 未在提供的数据口径中确认，存在误筛合并/母公司报表或直接报错的风险；应依据明确枚举映射处理。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "现金流 TTM 在计算前按 instrument+statement_type+report_period 只保留最新 actual_ann_dt 版本，导致观察日早于后续修订时无法使用当时已公告的旧版本，且基准期一旦被修订会使整个 TTM 推迟到修订日才可用；应保留各报告版本并按 actual_ann_dt 逐日取当时可得版本计算 TTM。；分红 TTM 未使用 s_div_progress 过滤公告状态，并把同一 report_period 的后续公告一律视为替换，可能将取消/未实施分红计入，或误删同一报告期的其他现金分红成分；应按数据字典筛选有效现金分红，并区分修订与新增分红。；statement_type 未固定报表口径，最终去重会逐期任意选取字典序第一的报表类型，可能跨期混用不同现金流量表口径；应明确并固定使用同一现金流量表类型，若数据字典无法确定则报 MAPPING。；在 s_info_windcode 转为字符串后才 dropna，缺失代码会变成 'nan' 字符串而保留，可能产生虚假 instrument 并参与横截面排名；应先剔除缺失代码再转字符串。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分红 TTM 用 report_period 的全局最大公告日只保留最终版本，未按观察日滚动维护每个分红事件的最新可得版本；导致修订前应使用早期已公告金额时被置 0，且同一报告期不同公告日的独立分红成分会被丢弃。应按公告日事件化，逐日更新每个分红事件的最新版本，修订时先减旧版本再加新版本，并保留多个独立成分。；用 s_div_progress 包含“实施”及排除关键词的启发式筛选，无明确 Wind 编码依据；状态为编码或存在取消/未实施记录时会漏计已公告分红或纳入无效分红。应按明确的进度映射筛选有效现金分红，不能猜测编码。；statement_type 按全市场记录数最多者选择唯一口径，缺乏依据，可能选到非合并报表或单季报表，导致 OCF/资本开支 TTM 口径错误。应固定合并现金流量表口径并正确处理同一报告期的报表类型。"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "name": "LiquidityTurnoverDiscount",
+      "entity": "具备至少60个有效交易日成交额和当日自由流通市值的股票",
+      "family": "流动性与估值折价",
+      "logic": "原文认为流动性较低会要求估值折价并压制估值修复。用过去126个交易日平均日成交额除以当前自由流通市值，得到规模调整后的交易流动性；该值越高表示交易越充分、流动性折价越小。个股差异来自各自成交活跃度和自由流通市值。",
+      "formula": "MEAN(DAILY_TRADING_AMOUNT, 126) / FREE_FLOAT_MARKET_CAP",
+      "operators": {
+        "MEAN": "对每只股票按观察日向前取最近126个交易日日频值的简单算术平均，min_periods=60；不足60个有效值则缺失；不跨股票分组，不使用未来交易日。"
+      },
+      "inputs": {
+        "DAILY_TRADING_AMOUNT": "每只股票观察日成交金额，单位元，日频行情数据，用于计算滚动平均成交额。",
+        "FREE_FLOAT_MARKET_CAP": "每只股票观察日自由流通市值，单位元，日频行情估值数据，用作规模调整分母。"
+      },
+      "daily_update_variables": [
+        "DAILY_TRADING_AMOUNT",
+        "FREE_FLOAT_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每日新增成交金额进入126日滚动平均，同时当日自由流通市值变化会改变分母，因此每日新增行情观测都会改变流动性信号值。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；成交额窗口为最近126个交易日，min_periods=60；分母为观察日自由流通市值；2020-01-01前记录不读取，窗口不足保持缺失。",
+      "comparison": "同日横截面比较滚动平均成交额/自由流通市值；数值越高表示交易流动性越充分、流动性折价约束越小。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文使用6个月平均日成交额评估流动性；为降低市值规模对成交额的自然影响，本因子除以自由流通市值，形成规模调整后的成交额流动性指标。",
+        "自由流通市值缺失或为0时因子缺失；成交额有效天数少于60日时缺失，不用短窗口或插值补足。",
+        "未做行业、指数成分或自由流通比例之外的额外中性化；高换手也可能包含投机交易，属于该流动性代理的已知局限。",
+        "方向按原文流动性折价逻辑设定：流动性越高、折价越小，对估值修复约束越弱；未额外假设流动性风险溢价方向。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "个股日成交金额，交易日频率，用于126个交易日滚动平均"
+          ]
+        },
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "个股日自由流通市值，交易日频率，用于规模调整的流动性分母"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26",
+          "line_start": 51,
+          "line_end": 56,
+          "quote": "| 收盘价  (港币  截至 8 月 31 日)| 1.65 |\n| --- | --- |\n| 市值  (港币百万)| 13,603 |\n| 6 个月平均日成交额  (港币百万)| 15.61 |\n| 52 周价格范围  (港币)| 1.64-2.61 |\n## 气电经营溢利小幅下滑，水电经营溢利扭亏为盈   "
+        },
+        {
+          "source_id": "report_s39",
+          "line_start": 112,
+          "line_end": 112,
+          "quote": "我们下调公司 2026-28 年归母净利至 24.49/27.55/30.75 亿元（较前值-21%/-13%/-5%），对应 2026 年 EPS/BPS 为 0.30/4.42 元，下调主因 1H26风光利用小时及电价低于预期。可比公司 Wind 一致预期 2026 年 PB  均值为 0.57x（前值 0.73x），我们仍然认为公司属于低估值、高股息的稀缺绿电标的，分红承诺的出台或助力长期价值重估，考虑公司流动性较可比公司（均为港股通标的）相对更低，给予公司 2026 年 0.47x  PB，对应目标价2.40 港元（前值 3.19 港元，对应 0.63x 2026E PB），维持“买入”评级。 "
+        },
+        {
+          "source_id": "report_s58",
+          "line_start": 195,
+          "line_end": 203,
+          "quote": "| | | 股价(元/股)| 市值(十亿元)| PE| PE| | PB| PB| ROE|  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 公司名称| 股票代码| 2026/8/31| 2026/8/31| 26E| 27E| | 26E| 27E| 26E|  |\n| 龙源电力| 0916HK| 5.44| 45.4| 9.24| 8.36| 0.50| | 0.48| 5.74|  |\n| 华润电力| 0836HK| 18.76| 97.1| 8.23| 7.65| 0.78| | 0.74| 9.83| 10.00 |\n| 信义能源| 3868HK| 0.79| 6.7| 8.17| 7.62| 0.43| | 0.41| 5.26|  |\n| 平均值| | | | 8.55| 7.88| 0.57| | 0.55| 6.94|  |\n| 京能清洁能源| 0579HK| | | 4.81| 4.27| | | 0.31| |  |\n注：可比公司盈利预测来自 Wind 一致预期 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确流动性较低导致估值折价并约束目标PB和估值修复空间。日频成交额、换手率和价格可计算滚动流动性指标；不同股票的流动性和估值折价可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "流动性较低要求估值折价，流动性改善可收窄折价并打开估值修复空间。",
+            "generalized_logic": "推广至上市股票，用滚动成交额、换手率和价差等流动性指标与估值水平构造截面信号。",
+            "removed_constraints": [
+              "解除对京能清洁能源单一目标PB和港股流动性的限制，保留流动性折价机制。",
+              "解除特定6个月窗口限制，允许用其他滚动窗口和流动性指标替代。"
+            ],
+            "retained_constraints": [
+              "必须使用真实交易流动性数据，不能仅用市值替代。",
+              "需控制自由流通市值、指数纳入和市场状态；若流动性变化由一次性事件驱动，信号可能反转。"
+            ],
+            "proxies": [
+              "滚动平均日成交额、换手率、Amihud非流动性和买卖价差。局限是自由流通比例、指数调整和交易机制会干扰流动性度量。"
+            ],
+            "daily_driver": "每日成交额、成交量、换手率和价格变化。",
+            "cross_section": "各股票的成交活跃度、自由流通市值和估值折价不同。"
+          }
+        }
+      ],
+      "definition_sha256": "c477c2f7b761f4d937e82ac995b7ae49d40ad4141037fc12ed0b025be3d4ac90",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LiquidityTurnoverDiscount",
+            "entity": "具备至少60个有效交易日成交额和当日自由流通市值的股票",
+            "family": "流动性与估值折价",
+            "logic": "原文认为流动性较低会要求估值折价并压制估值修复。用过去126个交易日平均日成交额除以当前自由流通市值，得到规模调整后的交易流动性；该值越高表示交易越充分、流动性折价越小。个股差异来自各自成交活跃度和自由流通市值。",
+            "formula": "MEAN(DAILY_TRADING_AMOUNT, 126) / FREE_FLOAT_MARKET_CAP",
+            "operators": {
+              "MEAN": "对每只股票按观察日向前取最近126个交易日日频值的简单算术平均，min_periods=60；不足60个有效值则缺失；不跨股票分组，不使用未来交易日。"
+            },
+            "inputs": {
+              "DAILY_TRADING_AMOUNT": "每只股票观察日成交金额，单位元，日频行情数据，用于计算滚动平均成交额。",
+              "FREE_FLOAT_MARKET_CAP": "每只股票观察日自由流通市值，单位元，日频行情估值数据，用作规模调整分母。"
+            },
+            "daily_update_variables": [
+              "DAILY_TRADING_AMOUNT",
+              "FREE_FLOAT_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新增成交金额进入126日滚动平均，同时当日自由流通市值变化会改变分母，因此每日新增行情观测都会改变流动性信号值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；成交额窗口为最近126个交易日，min_periods=60；分母为观察日自由流通市值；2020-01-01前记录不读取，窗口不足保持缺失。",
+            "comparison": "同日横截面比较滚动平均成交额/自由流通市值；数值越高表示交易流动性越充分、流动性折价约束越小。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文使用6个月平均日成交额评估流动性；为降低市值规模对成交额的自然影响，本因子除以自由流通市值，形成规模调整后的成交额流动性指标。",
+              "自由流通市值缺失或为0时因子缺失；成交额有效天数少于60日时缺失，不用短窗口或插值补足。",
+              "未做行业、指数成分或自由流通比例之外的额外中性化；高换手也可能包含投机交易，属于该流动性代理的已知局限。",
+              "方向按原文流动性折价逻辑设定：流动性越高、折价越小，对估值修复约束越弱；未额外假设流动性风险溢价方向。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日成交金额，交易日频率，用于126个交易日滚动平均"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股日自由流通市值，交易日频率，用于规模调整的流动性分母"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "c477c2f7b761f4d937e82ac995b7ae49d40ad4141037fc12ed0b025be3d4ac90"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "free_shares_today",
+                  "s_dq_close_today"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_LiquidityTurnoverDiscount(df):\n    \"\"\"\n    计算 LiquidityTurnoverDiscount 因子。\n\n    因子定义：\n        MEAN(DAILY_TRADING_AMOUNT, 126) / FREE_FLOAT_MARKET_CAP\n\n    其中：\n        DAILY_TRADING_AMOUNT = AShareEODPrices.s_dq_amount\n        FREE_FLOAT_MARKET_CAP =\n            AShareEODDerivativeIndicator.free_shares_today\n            * AShareEODDerivativeIndicator.s_dq_close_today\n\n    计算规则：\n        1. 按 AShareCalendar.trade_days 构建 A 股交易日序列，只输出 2020-01-01 起的交易日。\n        2. 每只股票在可观察区间内保留连续交易日，停牌或缺失行情日保留为 NaN。\n        3. 成交额使用最近 126 个交易日滚动简单平均，min_periods=60；不跨股票、不使用未来数据。\n        4. 分母为观察日自由流通市值；缺失、非正数或无穷大时因子为 NaN。\n        5. 不进行额外排名、标准化、行业中性化或插值。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_amount\",\n        ],\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"free_shares_today\",\n            \"s_dq_close_today\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    # 检查输入表与字段是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少工作表: {table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"工作表 {table} 缺少列: {missing_cols}\")\n\n    def _to_datetime(series):\n        \"\"\"将 Wind 日期字段稳健转换为 pandas datetime64[ns] 并归一化到日。\"\"\"\n        s = pd.Series(series).copy()\n        if pd.api.types.is_datetime64_any_dtype(s):\n            return pd.to_datetime(s, errors=\"coerce\").dt.normalize()\n\n        ss = s.astype(\"string\").str.strip()\n        # 兼容 20200102、20200102.0 等常见格式\n        ss = ss.str.replace(r\"\\.0$\", \"\", regex=True)\n\n        dt = pd.to_datetime(ss, format=\"%Y%m%d\", errors=\"coerce\")\n        mask = dt.isna() & ss.notna()\n        if mask.any():\n            dt2 = pd.to_datetime(ss[mask], errors=\"coerce\")\n            dt.loc[mask] = dt2\n        return pd.to_datetime(dt, errors=\"coerce\").dt.normalize()\n\n    empty_result = pd.DataFrame(\n        {\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"instrument\": pd.Series(dtype=\"object\"),\n            \"factor\": pd.Series(dtype=\"float64\"),\n        }\n    )\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 交易日历\n    calendar_raw = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    calendar_raw[\"date\"] = _to_datetime(calendar_raw[\"trade_days\"])\n    calendar = (\n        calendar_raw.dropna(subset=[\"date\"])\n        .drop_duplicates(subset=[\"date\"])\n        .loc[lambda x: x[\"date\"] >= start_date, [\"date\"]]\n        .sort_values(\"date\")\n        .reset_index(drop=True)\n    )\n    if calendar.empty:\n        return empty_result\n\n    calendar_dates = calendar[\"date\"]\n\n    # 日行情：成交金额\n    price_raw = df[\"AShareEODPrices\"][\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_amount\"]\n    ].copy()\n    price_raw[\"date\"] = _to_datetime(price_raw[\"trade_dt\"])\n    price_raw[\"instrument\"] = (\n        price_raw[\"s_info_windcode\"].astype(\"string\").str.strip()\n    )\n    price_raw[\"DAILY_TRADING_AMOUNT\"] = pd.to_numeric(\n        price_raw[\"s_dq_amount\"], errors=\"coerce\"\n    )\n    price_raw = price_raw.dropna(subset=[\"date\", \"instrument\"])\n    price_raw = price_raw[\n        (price_raw[\"date\"] >= start_date)\n        & (price_raw[\"instrument\"] != \"\")\n        & (price_raw[\"date\"].isin(calendar_dates))\n    ]\n\n    # 日估值：自由流通市值 = 自由流通股本 * 当日收盘价\n    deriv_raw = df[\"AShareEODDerivativeIndicator\"][\n        [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"free_shares_today\",\n            \"s_dq_close_today\",\n        ]\n    ].copy()\n    deriv_raw[\"date\"] = _to_datetime(deriv_raw[\"trade_dt\"])\n    deriv_raw[\"instrument\"] = (\n        deriv_raw[\"s_info_windcode\"].astype(\"string\").str.strip()\n    )\n    deriv_raw[\"free_shares_today\"] = pd.to_numeric(\n        deriv_raw[\"free_shares_today\"], errors=\"coerce\"\n    )\n    deriv_raw[\"s_dq_close_today\"] = pd.to_numeric(\n        deriv_raw[\"s_dq_close_today\"], errors=\"coerce\"\n    )\n    deriv_raw[\"FREE_FLOAT_MARKET_CAP\"] = (\n        deriv_raw[\"free_shares_today\"] * deriv_raw[\"s_dq_close_today\"]\n    )\n    deriv_raw = deriv_raw.dropna(subset=[\"date\", \"instrument\"])\n    deriv_raw = deriv_raw[\n        (deriv_raw[\"date\"] >= start_date)\n        & (deriv_raw[\"instrument\"] != \"\")\n        & (deriv_raw[\"date\"].isin(calendar_dates))\n    ]\n\n    if price_raw.empty and deriv_raw.empty:\n        return empty_result\n\n    # 确定实际数据覆盖的最后一个交易日\n    data_dates = pd.concat(\n        [price_raw[\"date\"], deriv_raw[\"date\"]], ignore_index=True\n    ).dropna()\n    data_dates = data_dates[data_dates.isin(calendar_dates)]\n    if data_dates.empty:\n        return empty_result\n\n    global_end = data_dates.max()\n    output_days = calendar.loc[\n        calendar[\"date\"] <= global_end, [\"date\"]\n    ].copy()\n    if output_days.empty:\n        return empty_result\n\n    price_raw = price_raw[price_raw[\"date\"] <= global_end]\n    deriv_raw = deriv_raw[deriv_raw[\"date\"] <= global_end]\n\n    # 日行情表正常情况下每个证券每日一条；若存在重复，按日均值归并以保证最终日频唯一。\n    price_daily = (\n        price_raw.groupby([\"date\", \"instrument\"], as_index=False)\n        .agg(DAILY_TRADING_AMOUNT=(\"DAILY_TRADING_AMOUNT\", \"mean\"))\n    )\n    deriv_daily = (\n        deriv_raw.groupby([\"date\", \"instrument\"], as_index=False)\n        .agg(FREE_FLOAT_MARKET_CAP=(\"FREE_FLOAT_MARKET_CAP\", \"mean\"))\n    )\n\n    # 每只股票可观察区间由其在行情或估值表中的首末出现日期确定；\n    # 区间内所有交易日保留，停牌或缺失数据日以 NaN 参与滚动窗口长度。\n    all_obs = pd.concat(\n        [\n            price_daily[[\"date\", \"instrument\"]],\n            deriv_daily[[\"date\", \"instrument\"]],\n        ],\n        ignore_index=True,\n    )\n    all_obs = all_obs.dropna(subset=[\"date\", \"instrument\"]).drop_duplicates()\n    if all_obs.empty:\n        return empty_result\n\n    ranges = all_obs.groupby(\"instrument\", as_index=False).agg(\n        first_date=(\"date\", \"min\"),\n        last_date=(\"date\", \"max\"),\n    )\n\n    # 构建股票 × 交易日面板，并限定在各自首末观察日之间\n    ranges = ranges.copy()\n    ranges[\"_key\"] = 1\n    days = output_days.copy()\n    days[\"_key\"] = 1\n\n    grid = ranges.merge(days, on=\"_key\", how=\"inner\")\n    grid = grid[\n        (grid[\"date\"] >= grid[\"first_date\"])\n        & (grid[\"date\"] <= grid[\"last_date\"])\n    ]\n    grid = grid.drop(columns=[\"first_date\", \"last_date\", \"_key\"])\n    if grid.empty:\n        return empty_result\n\n    grid = grid.merge(price_daily, on=[\"date\", \"instrument\"], how=\"left\")\n    grid = grid.merge(deriv_daily, on=[\"date\", \"instrument\"], how=\"left\")\n    grid = grid.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n\n    # 最近 126 个交易日成交额滚动平均，至少 60 个有效值\n    rolled_mean = (\n        grid.groupby(\"instrument\", sort=False)[\"DAILY_TRADING_AMOUNT\"]\n        .rolling(window=126, min_periods=60)\n        .mean()\n        .reset_index(level=0, drop=True)\n    )\n    grid[\"AVG_AMOUNT_126\"] = rolled_mean\n\n    denom = grid[\"FREE_FLOAT_MARKET_CAP\"]\n    valid_denom = denom.where((denom > 0) & (denom != float(\"inf\")))\n    grid[\"factor\"] = grid[\"AVG_AMOUNT_126\"] / valid_denom\n\n    # 非有限值转为 NaN\n    grid[\"factor\"] = grid[\"factor\"].replace(\n        [float(\"inf\"), -float(\"inf\")], float(\"nan\")\n    )\n    grid[\"factor\"] = pd.to_numeric(grid[\"factor\"], errors=\"coerce\")\n\n    result = grid[[\"date\", \"instrument\", \"factor\"]].copy()\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    result[\"factor\"] = result[\"factor\"].astype(\"float64\")\n    result[\"instrument\"] = result[\"instrument\"].astype(str)\n\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "free_shares_today",
+              "s_dq_close_today"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.free_shares_today AS \"free_shares_today\",\n    w.s_dq_close_today AS \"s_dq_close_today\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "16_4545942244_001_6962160404890339363.md",
+      "code_file": "LiquidityTurnoverDiscount.py",
+      "sql_file": "LiquidityTurnoverDiscount.sql"
+    },
+    {
+      "name": "LowPBHighDividendPayout",
+      "entity": "具备正PB、正TTM归母净利润、已公告现金分红且日行情可得的股票",
+      "family": "估值与股东回报",
+      "logic": "低PB反映估值折价，高股息率反映股东现金回报，较高的现金分红比例可作为分红政策可信度的可观测代理。三者同时较高时，估值吸引力与分红可见度共同提升，预期更易出现长期价值重估。个股差异来自各自PB、股息率和分红比例，日度股价与PB变化会改变截面排序。",
+      "formula": "CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE) + CS_RANK(-PB_LF) + CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM * TOTAL_SHARES / NET_PROFIT_TTM)",
+      "operators": {
+        "CS_RANK": "按同一交易日全市场非缺失样本横截面升序百分位排名，并列取平均，输出0到1；每只股票只用自身输入值参与排名，不使用未来数据。"
+      },
+      "inputs": {
+        "CASH_DIVIDEND_PER_SHARE_TTM": "每只股票自身的最近12个月已公告每股现金分红，单位元/股，低频公告数据，按公告日不晚于观察日的最新可得版本对齐；无分红公告按0处理。",
+        "CLOSE_PRICE": "每只股票观察日收盘价，单位元/股，日频行情数据，用于计算股息率。",
+        "PB_LF": "每只股票观察日最新财报口径PB，单位倍，日频估值数据；仅对PB为正的样本计算。",
+        "TOTAL_SHARES": "每只股票观察日可得的最新总股本，单位股，按股本变动公告日对齐，用于计算现金分红总额。",
+        "NET_PROFIT_TTM": "每只股票观察日可得的最新TTM归母净利润，单位元，按定期报告公告日对齐；仅对正净利润样本计算分红比例。"
+      },
+      "daily_update_variables": [
+        "CLOSE_PRICE",
+        "PB_LF"
+      ],
+      "daily_change_mechanism": "每日收盘价和PB更新会直接改变股息率与低PB排序；现金分红、总股本和TTM净利润仅在公告或定期报告更新时改变对应项，但日度价格观测仍持续参与信号计算。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；PB和收盘价为观察日值；现金分红、总股本和TTM净利润采用公告日不晚于观察日的最新可得快照；2020-01-01前记录不读取，缺失或亏损样本保留缺失。",
+      "comparison": "同日横截面比较综合得分，股息率越高、PB越低、现金分红/净利润越高得分越高；得分越高表示低估值与分红回报的组合越强。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文为港股公司的低PB、高股息及前瞻分红承诺；A股缺少统一的前瞻分红承诺字段，因此以已公告现金分红和实际分红比例作为分红可信度的可观测代理，不等同于原文的前瞻承诺。",
+        "若观察日前无现金分红公告，按现金分红为0处理；若TTM归母净利润非正，则分红比例无经济意义，该股票当日因子值缺失。",
+        "PB和收盘价来自日行情与估值表，财务与分红字段必须按公告日对齐，禁止用全样本最新修正值回填。",
+        "CS_RANK仅作横截面可比化处理，不改变低PB、高股息和分红比例的方向；并列值取平均排名。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareDividend",
+          "requirements": [
+            "每股现金分红金额、分红公告日、分红比例或可用于计算分红比例的披露数据；按公告日不晚于观察日的最新可得版本对齐"
+          ]
+        },
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "个股日收盘价，交易日频率，用于将每股分红转换为股息率"
+          ]
+        },
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "个股日PB（最新财报口径），交易日频率，按观察日更新"
+          ]
+        },
+        {
+          "table": "AShareCapitalization",
+          "requirements": [
+            "总股本，按股本变动公告日对齐，用于由每股分红计算现金分红总额"
+          ]
+        },
+        {
+          "table": "AShareTTMAndMRQ",
+          "requirements": [
+            "归母净利润TTM，按报告期和公告日取观察日可得版本，用于计算现金分红/净利润"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "京能清洁能源发布 2026 年中期业绩：实现收入 101.72 亿元（yoy-6.67%），归母净利 13.51 亿元（yoy-31.86%），低于我们此前预期（16.45-18.18 亿），业绩同比下滑主因风光资源减弱及市场化电价下行。1H26 公司自由现金流同比大幅转正至 18.2 亿，我们测算 2026E  股息率或达 7.9%。公司具备低估值、高股息的显著特征，长期价值有望重估，维持“买入”评级。 "
+        },
+        {
+          "source_id": "report_s35",
+          "line_start": 91,
+          "line_end": 91,
+          "quote": "1H26 公司收回可再生能源补贴 7.4 亿元（同比+5.1 亿元），投资性现金净流出 12.2 亿元（同比-60.1%），自由现金流 18.2 亿元（同比+20.7 亿元），实现大幅转正改善。此外，公司持续优化债务期限结构，1H26 平均融资成本降至 2.22%（同比-18bp），净债务负债率 54.06%稳中有降（2025 年54.42%）。公司承诺 2025/26/27 年现金分红比例不低于当年实现的可供分配利润的 42%/44%/46%，我们测算公司 2026 年股息率或达 7.9%，高股息价值凸显。   "
+        },
+        {
+          "source_id": "report_s38",
+          "line_start": 97,
+          "line_end": 110,
+          "quote": "| 会计年度  (人民币)| 2025| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- |\n| 营业收入  (百万)| | 20,877  20,001  20,436  20,923| |  |\n| +/-%| 1.53| (4.20)| 2.17| 2.39 |\n| 归属母公司净利润| 2,948| 2,449| 2,755| 3,075 |\n| (百万)| | | |  |\n| +/-%| | (9.17)  (16.91)| 12.48| 11.63 |\n| EPS (最新摊薄)| 0.36| 0.30| 0.33| 0.37 |\n| ROE (%)| 8.66| 6.86| 7.39| 7.88 |\n| PE (倍)| 3.99| 4.80| 4.27| 3.83 |\n| PB (倍)| 0.34| 0.32| 0.31| 0.29 |\n| EV EBITDA (倍)| 7.51| 7.90| 7.13| 5.44 |\n| 股息率  (%)| 12.61| 7.92| 9.31| 10.40 |\n## 盈利预测与估值 "
+        },
+        {
+          "source_id": "report_s39",
+          "line_start": 112,
+          "line_end": 112,
+          "quote": "我们下调公司 2026-28 年归母净利至 24.49/27.55/30.75 亿元（较前值-21%/-13%/-5%），对应 2026 年 EPS/BPS 为 0.30/4.42 元，下调主因 1H26风光利用小时及电价低于预期。可比公司 Wind 一致预期 2026 年 PB  均值为 0.57x（前值 0.73x），我们仍然认为公司属于低估值、高股息的稀缺绿电标的，分红承诺的出台或助力长期价值重估，考虑公司流动性较可比公司（均为港股通标的）相对更低，给予公司 2026 年 0.47x  PB，对应目标价2.40 港元（前值 3.19 港元，对应 0.63x 2026E PB），维持“买入”评级。 "
+        },
+        {
+          "source_id": "report_s58",
+          "line_start": 195,
+          "line_end": 203,
+          "quote": "| | | 股价(元/股)| 市值(十亿元)| PE| PE| | PB| PB| ROE|  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 公司名称| 股票代码| 2026/8/31| 2026/8/31| 26E| 27E| | 26E| 27E| 26E|  |\n| 龙源电力| 0916HK| 5.44| 45.4| 9.24| 8.36| 0.50| | 0.48| 5.74|  |\n| 华润电力| 0836HK| 18.76| 97.1| 8.23| 7.65| 0.78| | 0.74| 9.83| 10.00 |\n| 信义能源| 3868HK| 0.79| 6.7| 8.17| 7.62| 0.43| | 0.41| 5.26|  |\n| 平均值| | | | 8.55| 7.88| 0.57| | 0.55| 6.94|  |\n| 京能清洁能源| 0579HK| | | 4.81| 4.27| | | 0.31| |  |\n注：可比公司盈利预测来自 Wind 一致预期 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出低PB、高股息与分红承诺提升股息可见度、推动价值重估的投资逻辑。PB、股息率可随每日股价更新，分红承诺公告也可作为事件更新；不同股票的PB、股息率、分红承诺和盈利质量可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "低估值与高股息形成估值吸引力，可信的分红承诺提高未来派息确定性，进而推动长期价值重估。",
+            "generalized_logic": "可推广至具有可计算PB、股息率和分红政策/承诺的上市分红型公司，不限于京能清洁能源或绿电行业。用最新财务数据与每日股价构造估值和股息率信号。",
+            "removed_constraints": [
+              "解除对京能清洁能源单一公司的限制，因为机制来自估值与分红的一般关系。",
+              "解除港股、绿电行业和特定报告期的限制，PB、股息率和分红承诺可用于其他具备数据的股票。"
+            ],
+            "retained_constraints": [
+              "必须存在可观测的低PB、高股息或分红承诺，否则机制不成立。",
+              "分红承诺需具备可信度和可执行性；若承诺不可信或公司持续亏损，则信号失效。"
+            ],
+            "proxies": [
+              "每日PB、每日股息率、分红承诺公告及分红比例。局限是承诺可能非强制、盈利下滑可能削弱兑现能力。"
+            ],
+            "daily_driver": "每日股价变化更新PB和股息率；分红承诺、年报和中报等公告更新分红可见度。",
+            "cross_section": "各股票的PB、股息率、分红承诺比例、盈利质量和派息可持续性不同。"
+          }
+        }
+      ],
+      "definition_sha256": "c8149eb079c59d7742c378aa67f2c97f59e3f0dc598b900de32e2f5aed8f0c79",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LowPBHighDividendPayout",
+            "entity": "具备正PB、正TTM归母净利润、已公告现金分红且日行情可得的股票",
+            "family": "估值与股东回报",
+            "logic": "低PB反映估值折价，高股息率反映股东现金回报，较高的现金分红比例可作为分红政策可信度的可观测代理。三者同时较高时，估值吸引力与分红可见度共同提升，预期更易出现长期价值重估。个股差异来自各自PB、股息率和分红比例，日度股价与PB变化会改变截面排序。",
+            "formula": "CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE) + CS_RANK(-PB_LF) + CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM * TOTAL_SHARES / NET_PROFIT_TTM)",
+            "operators": {
+              "CS_RANK": "按同一交易日全市场非缺失样本横截面升序百分位排名，并列取平均，输出0到1；每只股票只用自身输入值参与排名，不使用未来数据。"
+            },
+            "inputs": {
+              "CASH_DIVIDEND_PER_SHARE_TTM": "每只股票自身的最近12个月已公告每股现金分红，单位元/股，低频公告数据，按公告日不晚于观察日的最新可得版本对齐；无分红公告按0处理。",
+              "CLOSE_PRICE": "每只股票观察日收盘价，单位元/股，日频行情数据，用于计算股息率。",
+              "PB_LF": "每只股票观察日最新财报口径PB，单位倍，日频估值数据；仅对PB为正的样本计算。",
+              "TOTAL_SHARES": "每只股票观察日可得的最新总股本，单位股，按股本变动公告日对齐，用于计算现金分红总额。",
+              "NET_PROFIT_TTM": "每只股票观察日可得的最新TTM归母净利润，单位元，按定期报告公告日对齐；仅对正净利润样本计算分红比例。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE",
+              "PB_LF"
+            ],
+            "daily_change_mechanism": "每日收盘价和PB更新会直接改变股息率与低PB排序；现金分红、总股本和TTM净利润仅在公告或定期报告更新时改变对应项，但日度价格观测仍持续参与信号计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB和收盘价为观察日值；现金分红、总股本和TTM净利润采用公告日不晚于观察日的最新可得快照；2020-01-01前记录不读取，缺失或亏损样本保留缺失。",
+            "comparison": "同日横截面比较综合得分，股息率越高、PB越低、现金分红/净利润越高得分越高；得分越高表示低估值与分红回报的组合越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为港股公司的低PB、高股息及前瞻分红承诺；A股缺少统一的前瞻分红承诺字段，因此以已公告现金分红和实际分红比例作为分红可信度的可观测代理，不等同于原文的前瞻承诺。",
+              "若观察日前无现金分红公告，按现金分红为0处理；若TTM归母净利润非正，则分红比例无经济意义，该股票当日因子值缺失。",
+              "PB和收盘价来自日行情与估值表，财务与分红字段必须按公告日对齐，禁止用全样本最新修正值回填。",
+              "CS_RANK仅作横截面可比化处理，不改变低PB、高股息和分红比例的方向；并列值取平均排名。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每股现金分红金额、分红公告日、分红比例或可用于计算分红比例的披露数据；按公告日不晚于观察日的最新可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价，交易日频率，用于将每股分红转换为股息率"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股日PB（最新财报口径），交易日频率，按观察日更新"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "总股本，按股本变动公告日对齐，用于由每股分红计算现金分红总额"
+                ]
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "requirements": [
+                  "归母净利润TTM，按报告期和公告日取观察日可得版本，用于计算现金分红/净利润"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "c8149eb079c59d7742c378aa67f2c97f59e3f0dc598b900de32e2f5aed8f0c79"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new",
+                  "net_profit_parent_comp_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "tot_shr"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_LowPBHighDividendPayout(df):\n    \"\"\"\n    计算低PB、高股息与现金分红比例综合因子 LowPBHighDividendPayout。\n\n    公式：\n        CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE)\n        + CS_RANK(-PB_LF)\n        + CS_RANK(CASH_DIVIDEND_PER_SHARE_TTM * TOTAL_SHARES / NET_PROFIT_TTM)\n\n    说明：\n        1. CASH_DIVIDEND_PER_SHARE_TTM 为观察日前最近12个月已公告的每股现金分红之和。\n           同一证券同一报告期存在多版本公告时，仅使用观察日当时已公告的最新版本；\n           无有效分红公告时按0处理。\n        2. CLOSE_PRICE、PB_LF 使用观察日行情与估值数据。\n        3. TOTAL_SHARES 使用公告日不晚于观察日的最新总股本快照。\n        4. NET_PROFIT_TTM 使用观察日可得的TTM归母净利润，仅对正净利润样本计算分红比例。\n        5. 每个交易日按全市场非缺失样本做升序百分位排名，并列取平均；因子为三项排名之和。\n        6. 仅输出2020-01-01起的A股交易日。为正确对齐观察日快照，允许读取2020年前的分红公告\n           和股本公告，但仅用于观察日当时可得的最新值，不回填未来数据。\n    \"\"\"\n    required_columns = {\n        'AShareDividend': [\n            's_info_windcode', 'ann_dt', 'report_period',\n            'cash_dvd_per_sh_pre_tax', 's_div_progress'\n        ],\n        'AShareEODPrices': ['s_info_windcode', 'trade_dt', 's_dq_close'],\n        'AShareEODDerivativeIndicator': [\n            's_info_windcode', 'trade_dt', 's_val_pb_new',\n            'net_profit_parent_comp_ttm'\n        ],\n        'AShareCapitalization': ['s_info_windcode', 'ann_dt', 'tot_shr'],\n        'AShareCalendar': ['trade_days']\n    }\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列: {missing}\")\n\n    start_date = pd.Timestamp('2020-01-01')\n    empty_result = pd.DataFrame(columns=['date', 'instrument', 'factor'])\n\n    # 交易日历\n    calendar = df['AShareCalendar'].copy()\n    calendar['trade_days'] = pd.to_datetime(\n        calendar['trade_days'], errors='coerce'\n    ).dt.normalize()\n    calendar = calendar.dropna(subset=['trade_days'])\n    calendar = calendar.drop_duplicates(\n        subset=['trade_days']\n    ).sort_values('trade_days')\n\n    # 日行情\n    prices = df['AShareEODPrices'].copy()\n    prices['trade_dt'] = pd.to_datetime(\n        prices['trade_dt'], errors='coerce'\n    ).dt.normalize()\n    prices['s_dq_close'] = pd.to_numeric(prices['s_dq_close'], errors='coerce')\n    prices = prices.dropna(subset=['s_info_windcode', 'trade_dt'])\n    prices = prices.sort_values(\n        ['trade_dt', 's_info_windcode']\n    ).drop_duplicates(\n        subset=['trade_dt', 's_info_windcode'], keep='last'\n    )\n\n    # 日估值与TTM归母净利润\n    deriv = df['AShareEODDerivativeIndicator'].copy()\n    deriv['trade_dt'] = pd.to_datetime(\n        deriv['trade_dt'], errors='coerce'\n    ).dt.normalize()\n    deriv['s_val_pb_new'] = pd.to_numeric(\n        deriv['s_val_pb_new'], errors='coerce'\n    )\n    deriv['net_profit_parent_comp_ttm'] = pd.to_numeric(\n        deriv['net_profit_parent_comp_ttm'], errors='coerce'\n    )\n    deriv = deriv.dropna(subset=['s_info_windcode', 'trade_dt'])\n    deriv = deriv.sort_values(\n        ['trade_dt', 's_info_windcode']\n    ).drop_duplicates(\n        subset=['trade_dt', 's_info_windcode'], keep='last'\n    )\n\n    # 确定日频观察终点，不扩展到未来日期\n    daily_dates = pd.concat(\n        [\n            prices.loc[prices['trade_dt'] >= start_date, ['trade_dt']],\n            deriv.loc[deriv['trade_dt'] >= start_date, ['trade_dt']],\n        ],\n        ignore_index=True,\n    ).dropna()\n\n    if daily_dates.empty:\n        return empty_result\n\n    max_daily_date = daily_dates['trade_dt'].max()\n    if pd.isna(max_daily_date) or max_daily_date < start_date:\n        return empty_result\n\n    cal_series = calendar.loc[\n        (calendar['trade_days'] >= start_date) &\n        (calendar['trade_days'] <= max_daily_date),\n        'trade_days',\n    ].drop_duplicates().sort_values()\n    cal_dates = pd.DatetimeIndex(cal_series.to_numpy())\n\n    if len(cal_dates) == 0:\n        return empty_result\n\n    # 证券范围由观察期内实际出现的A股日行情或日估值记录确定\n    daily_union = pd.concat(\n        [\n            prices.loc[\n                (prices['trade_dt'] >= start_date) &\n                (prices['trade_dt'] <= max_daily_date),\n                ['s_info_windcode', 'trade_dt'],\n            ],\n            deriv.loc[\n                (deriv['trade_dt'] >= start_date) &\n                (deriv['trade_dt'] <= max_daily_date),\n                ['s_info_windcode', 'trade_dt'],\n            ],\n        ],\n        ignore_index=True,\n    )\n    daily_union = daily_union.dropna(\n        subset=['s_info_windcode', 'trade_dt']\n    ).drop_duplicates()\n\n    if daily_union.empty:\n        return empty_result\n\n    bounds = daily_union.groupby(\n        's_info_windcode'\n    )['trade_dt'].agg(['min', 'max']).reset_index()\n    bounds.columns = ['instrument', 'min_date', 'max_date']\n\n    # 在每只证券的首末出现日之间，保留交易日历中的每个交易日\n    cal_df = pd.DataFrame({'date': cal_dates})\n    panel = bounds.merge(cal_df, how='cross')\n    panel = panel[\n        (panel['date'] >= panel['min_date']) &\n        (panel['date'] <= panel['max_date'])\n    ][['date', 'instrument']].copy()\n    panel = panel.drop_duplicates(\n        subset=['date', 'instrument']\n    ).sort_values(\n        ['date', 'instrument']\n    ).reset_index(drop=True)\n\n    prices_ren = prices[['trade_dt', 's_info_windcode', 's_dq_close']].rename(\n        columns={\n            'trade_dt': 'date',\n            's_info_windcode': 'instrument',\n            's_dq_close': 'close',\n        }\n    )\n\n    deriv_ren = deriv[\n        ['trade_dt', 's_info_windcode', 's_val_pb_new',\n         'net_profit_parent_comp_ttm']\n    ].rename(\n        columns={\n            'trade_dt': 'date',\n            's_info_windcode': 'instrument',\n            's_val_pb_new': 'pb',\n            'net_profit_parent_comp_ttm': 'net_profit',\n        }\n    )\n\n    panel = panel.merge(prices_ren, on=['date', 'instrument'], how='left')\n    panel = panel.merge(deriv_ren, on=['date', 'instrument'], how='left')\n\n    # 分红公告：不猜测 s_div_progress 枚举，不据此过滤；仅使用公告日与现金分红字段。\n    # 为计算2020年初的最近12个月分红，保留2019年起公告，但输出仍从2020-01-01开始。\n    dividend = df['AShareDividend'].copy()\n    dividend['ann_dt'] = pd.to_datetime(\n        dividend['ann_dt'], errors='coerce'\n    ).dt.normalize()\n    dividend['cash_dvd_per_sh_pre_tax'] = pd.to_numeric(\n        dividend['cash_dvd_per_sh_pre_tax'], errors='coerce'\n    )\n    dividend = dividend.dropna(\n        subset=['s_info_windcode', 'ann_dt', 'cash_dvd_per_sh_pre_tax']\n    )\n\n    div_cutoff = start_date - pd.DateOffset(months=12)\n    dividend = dividend[dividend['ann_dt'] >= div_cutoff].copy()\n\n    if not dividend.empty:\n        # 同一报告期使用同一键；报告期缺失时生成唯一缺失键，避免不同缺失报告期被错误合并。\n        report_period_dt = pd.to_datetime(\n            dividend['report_period'], errors='coerce'\n        )\n        report_key = report_period_dt.dt.strftime('%Y-%m-%d').astype('string')\n        missing_mask = report_key.isna()\n        if missing_mask.any():\n            report_key = report_key.copy()\n            report_key.loc[missing_mask] = (\n                'MISSING_' + dividend.index[missing_mask].astype(str)\n            )\n        dividend['report_key'] = report_key\n\n        # 同一证券、同一报告期、同一公告日若有多条记录，确定性取现金分红最大者。\n        dividend = dividend.sort_values(\n            ['s_info_windcode', 'report_key', 'ann_dt',\n             'cash_dvd_per_sh_pre_tax']\n        ).drop_duplicates(\n            subset=['s_info_windcode', 'report_key', 'ann_dt'], keep='last'\n        )\n\n        # 同一报告期后公告更新时，旧版本在下一版本公告前一日失效。\n        dividend = dividend.sort_values(\n            ['s_info_windcode', 'report_key', 'ann_dt']\n        )\n        dividend['next_ann_dt'] = dividend.groupby(\n            ['s_info_windcode', 'report_key'], sort=False\n        )['ann_dt'].shift(-1)\n\n        dividend['expire_dt'] = (\n            dividend['ann_dt'] + pd.DateOffset(months=12) - pd.Timedelta(days=1)\n        )\n        next_minus = dividend['next_ann_dt'] - pd.Timedelta(days=1)\n        dividend['end_dt'] = pd.concat(\n            [dividend['expire_dt'], next_minus], axis=1\n        ).min(axis=1)\n        dividend = dividend[\n            dividend['end_dt'] >= dividend['ann_dt']\n        ].copy()\n\n    # 将每笔分红公告映射到交易日索引的有效区间，并滚动求和得到最近12个月已公告分红。\n    if not dividend.empty:\n        start_idx = cal_dates.searchsorted(\n            dividend['ann_dt'].to_numpy(), side='left'\n        )\n        end_idx = cal_dates.searchsorted(\n            dividend['end_dt'].to_numpy(), side='right'\n        ) - 1\n        valid_mask = (\n            (start_idx <= end_idx) &\n            (start_idx < len(cal_dates)) &\n            (end_idx >= 0)\n        )\n    else:\n        valid_mask = pd.Series([], dtype=bool)\n\n    if not dividend.empty and valid_mask.any():\n        d = dividend.loc[valid_mask].copy()\n        s_idx = start_idx[valid_mask]\n        e_idx = end_idx[valid_mask]\n\n        start_events = pd.DataFrame({\n            'instrument': d['s_info_windcode'].to_numpy(),\n            'date_idx': s_idx,\n            'delta': d['cash_dvd_per_sh_pre_tax'].to_numpy(),\n        })\n        end_events = pd.DataFrame({\n            'instrument': d['s_info_windcode'].to_numpy(),\n            'date_idx': e_idx + 1,\n            'delta': -d['cash_dvd_per_sh_pre_tax'].to_numpy(),\n        })\n        events = pd.concat([start_events, end_events], ignore_index=True)\n        events = events[\n            (events['date_idx'] >= 0) &\n            (events['date_idx'] < len(cal_dates))\n        ]\n\n        if not events.empty:\n            events = events.groupby(\n                ['instrument', 'date_idx'], as_index=False\n            )['delta'].sum()\n\n            pivot = events.pivot_table(\n                index='instrument',\n                columns='date_idx',\n                values='delta',\n                aggfunc='sum',\n                fill_value=0,\n            )\n            pivot = pivot.reindex(\n                columns=range(len(cal_dates)), fill_value=0\n            )\n            cum = pivot.cumsum(axis=1)\n\n            div_ttm = cum.reset_index().melt(\n                id_vars='instrument',\n                var_name='date_idx',\n                value_name='cash_div_ttm',\n            )\n            div_ttm['date'] = cal_dates[\n                div_ttm['date_idx'].to_numpy()\n            ]\n            div_ttm = div_ttm[['instrument', 'date', 'cash_div_ttm']]\n\n            panel = panel.merge(\n                div_ttm, on=['instrument', 'date'], how='left'\n            )\n            panel['cash_div_ttm'] = panel['cash_div_ttm'].fillna(0.0)\n        else:\n            panel['cash_div_ttm'] = 0.0\n    else:\n        panel['cash_div_ttm'] = 0.0\n\n    # 总股本：使用公告日不晚于观察日的最新快照。\n    # 不预先过滤2020年前公告，避免总股本长期未变动股票在2020年后丢失最新快照。\n    cap = df['AShareCapitalization'].copy()\n    cap['ann_dt'] = pd.to_datetime(\n        cap['ann_dt'], errors='coerce'\n    ).dt.normalize()\n    cap['tot_shr'] = pd.to_numeric(cap['tot_shr'], errors='coerce')\n    cap = cap.dropna(subset=['s_info_windcode', 'ann_dt', 'tot_shr'])\n\n    cap = cap.sort_values(\n        ['ann_dt', 's_info_windcode', 'tot_shr']\n    ).drop_duplicates(\n        subset=['ann_dt', 's_info_windcode'], keep='last'\n    )\n    cap = cap.rename(columns={'s_info_windcode': 'instrument'})\n    cap = cap[['ann_dt', 'instrument', 'tot_shr']].sort_values(\n        ['ann_dt', 'instrument']\n    )\n\n    panel = panel.sort_values(['date', 'instrument']).reset_index(drop=True)\n    if cap.empty:\n        panel['tot_shr'] = float('nan')\n    else:\n        panel = pd.merge_asof(\n            panel,\n            cap,\n            left_on='date',\n            right_on='ann_dt',\n            by='instrument',\n            direction='backward',\n        )\n        panel = panel.drop(columns=['ann_dt'])\n\n    # 计算原始变量\n    panel['close'] = pd.to_numeric(panel['close'], errors='coerce')\n    panel['pb'] = pd.to_numeric(panel['pb'], errors='coerce')\n    panel['net_profit'] = pd.to_numeric(panel['net_profit'], errors='coerce')\n    panel['tot_shr'] = pd.to_numeric(panel['tot_shr'], errors='coerce')\n    panel['cash_div_ttm'] = pd.to_numeric(\n        panel['cash_div_ttm'], errors='coerce'\n    ).fillna(0.0)\n\n    panel['yield'] = panel['cash_div_ttm'] / panel['close']\n    panel['payout'] = (\n        panel['cash_div_ttm'] * panel['tot_shr'] / panel['net_profit']\n    )\n    panel['neg_pb'] = -panel['pb']\n\n    for col in ['yield', 'payout', 'neg_pb']:\n        panel[col] = panel[col].replace(\n            [float('inf'), float('-inf')], float('nan')\n        )\n\n    # 有效样本条件：正PB、正TTM归母净利润、正收盘价、可用总股本。\n    eligible = (\n        panel['pb'].notna() & (panel['pb'] > 0) &\n        panel['net_profit'].notna() & (panel['net_profit'] > 0) &\n        panel['close'].notna() & (panel['close'] > 0) &\n        panel['tot_shr'].notna() & (panel['tot_shr'] > 0) &\n        panel['yield'].notna() &\n        panel['payout'].notna() &\n        panel['neg_pb'].notna()\n    )\n    panel.loc[~eligible, ['yield', 'payout', 'neg_pb']] = float('nan')\n\n    # 同日全市场横截面升序百分位排名，并列取平均。\n    panel['rank_yield'] = panel.groupby(\n        'date', sort=False\n    )['yield'].rank(pct=True, method='average')\n    panel['rank_pb'] = panel.groupby(\n        'date', sort=False\n    )['neg_pb'].rank(pct=True, method='average')\n    panel['rank_payout'] = panel.groupby(\n        'date', sort=False\n    )['payout'].rank(pct=True, method='average')\n\n    panel['factor'] = (\n        panel['rank_yield'] + panel['rank_pb'] + panel['rank_payout']\n    )\n\n    result = panel[['date', 'instrument', 'factor']].copy()\n    result = result.sort_values(['date', 'instrument']).reset_index(drop=True)\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareDividend",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "report_period",
+              "cash_dvd_per_sh_pre_tax",
+              "s_div_progress"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_close"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_pb_new",
+              "net_profit_parent_comp_ttm"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCapitalization",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "tot_shr"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.report_period AS \"report_period\",\n    w.cash_dvd_per_sh_pre_tax AS \"cash_dvd_per_sh_pre_tax\",\n    w.s_div_progress AS \"s_div_progress\"\nFROM AShareDividend w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_close AS \"s_dq_close\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_pb_new AS \"s_val_pb_new\",\n    w.net_profit_parent_comp_ttm AS \"net_profit_parent_comp_ttm\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.tot_shr AS \"tot_shr\"\nFROM AShareCapitalization w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "未剔除2020-01-01前的分红和股本公告，导致2019年及更早的ann_dt记录仍可能被用于2020年后的观察日，违反“2020-01-01前记录不读取”。修正：在构建分红TTM和股本asof匹配前，将ann_dt早于2020-01-01的记录过滤掉。；分红表report_period缺失处理有误：先astype(str)会把缺失值转成'NaT'/'nan'，后续where无法生成唯一缺失键，导致不同缺失报告期的公告被错误合并或覆盖。修正：在转字符串前用notna判断并生成唯一缺失键，或保留缺失值并单独分组。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "AShareCapitalization 在 merge_asof 前被过滤为 ann_dt >= 2020-01-01，会丢掉每只股票在 2020-01-01 之前的最新总股本快照；对于总股本自 2020 年前以来未发生变动的股票，TOTAL_SHARES 变为缺失，连带 payout 与因子被置缺失，等同于误删有效股票。应按“公告日不晚于观察日的最新可得快照”保留含 2020 年前的最新股本公告，仅把输出日期起点限定在 2020-01-01。；AShareDividend 也被过滤为 ann_dt >= 2020-01-01，导致 2020 年内各观察日的“最近 12 个月已公告分红”漏掉 2019 年公告，CASH_DIVIDEND_PER_SHARE_TTM 被低估（错误地按 0 或偏小处理），从而扭曲 yield 与 payout。应纳入观察日前 12 个月内的全部公告（含 2019 年），仅将输出期起点限定在 2020-01-01。"
+          }
+        ]
+      },
+      "source_report": "16_4545942244_001_6962160404890339363.md",
+      "code_file": "LowPBHighDividendPayout.py",
+      "sql_file": "LowPBHighDividendPayout.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "9422954d5fdc0ba24e0a9dcbf843ed1e3457f003ff44a1a87855cc90877e4be1",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T043110_283671Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "9422954d5fdc0ba24e0a9dcbf843ed1e3457f003ff44a1a87855cc90877e4be1",
+    "source_line_count": 542,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 7,
+    "Semantic_Review": 7
+  },
+  "generation_completed": true,
+  "source_report": "16_4545942244_001_6962160404890339363.md",
+  "source_index": 144
+}

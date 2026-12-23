@@ -1,0 +1,448 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797670862.374687,
+    "tokens": "输入 165,125  输出 419,833  合计 584,958"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "国泰海通东久新经济REIT（扩募资产：南通、重庆项目）",
+      "mechanism": "扩募并表新增产业园资产，直接增厚营业收入、EBITDA和可供分配金额，是基金分配增长的外延来源；但新资产平均租金低于首发组合，会稀释组合平均租金。",
+      "causal_chain": "原文判断扩募是增长来源并上调2026年可供分配金额预测→新项目并表贡献收入与EBITDA→可供分配金额增加→分派能力提升；同时低租金资产占比上升→组合平均租金同比下降。预期：扩募事件及新资产收入贡献是正向分配信号，但需同时观察租金结构稀释。",
+      "observable_variables": [
+        "扩募完成情况/新增项目数量",
+        "新增项目营业收入",
+        "基金层面营业收入",
+        "EBITDA",
+        "可供分配金额",
+        "新资产平均租金",
+        "首发组合平均租金",
+        "组合平均租金同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s41"
+        },
+        {
+          "source_id": "report_s42"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确扩募并表贡献收入、EBITDA和可供分配金额，并据此上调预测，构成投资判断与传导机制；扩募/收购公告和完成公告可作为每日更新的公司事件信号，半年度财务仅作并表效果验证。该机制可迁移至其他发生扩募或收购的REITs/基础设施公司，并按事件与新增资产租金差异形成横截面比较。",
+      "generalization": {
+        "core_mechanism": "外延并购/扩募并表新增资产，直接增厚营业收入、EBITDA和可供分配金额，是分派增长的外延来源；低租金资产并入可能结构性拉低组合平均租金。",
+        "generalized_logic": "适用于有扩募/收购公告、并表贡献和租金披露的REITs或基础设施运营公司。事件公告与交易要素形成每日事件信号，财务并表效果为低频验证；需保留扩募事件和租金稀释这一必要条件。",
+        "removed_constraints": [
+          "解除国泰海通东久新经济REIT及南通、重庆具体项目的限制：机制可迁移至其他发生扩募/收购的REITs或基础设施公司",
+          "解除产业园资产类型的限制：可放宽至具有租金和分派数据的运营型不动产，但需保留租金与分派口径"
+        ],
+        "retained_constraints": [
+          "必须有可识别的扩募/收购事件及并表贡献口径",
+          "必须能观察新增资产租金相对存量组合的差异，以判断结构稀释",
+          "事件本身不可删除，扩募公告/完成是信号核心"
+        ],
+        "proxies": [
+          "扩募/收购公告日、完成日、交易对价和新增资产规模：捕捉外延增长事件；失效于交易未完成或并表贡献被融资成本抵消",
+          "新增资产租金/存量组合租金：捕捉租金结构稀释；失效于租金披露不完整"
+        ],
+        "daily_driver": "每日新增的扩募/收购公告、完成公告及交易要素披露。",
+        "cross_section": "不同REITs/基础设施公司是否发生扩募、扩募规模、新增资产租金相对存量组合的差异。"
+      }
+    },
+    {
+      "entity": "国泰海通东久新经济REIT估值与分派",
+      "mechanism": "价格相对NAV的倍数和股息收益率决定预期总回报；较低P/NAV或较高股息收益率提供更高预期回报和防御性。",
+      "causal_chain": "原文给出当前价3.55元、1.3倍2026年末P/NAV、4.4%的2026年股息收益率，并预计12个月目标总回报6.8%、维持持有→估值倍数与分派收益率共同决定总回报→P/NAV下降或股息收益率上升会提高预期回报。预期：P/NAV和股息收益率是REIT估值与配置吸引力的核心信号。",
+      "observable_variables": [
+        "收盘价",
+        "每单位NAV",
+        "P/NAV",
+        "每单位可供分配金额",
+        "股息收益率",
+        "12个月目标总回报"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s20"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以P/NAV、股息收益率和价格给出12个月目标总回报与持有评级，估值/分派收益率到预期回报的传导成立；每日价格变化会更新P/NAV和股息收益率，形成日频信号；可在有NAV和分派数据的REITs/收益型股票间横截面比较。低频NAV和分派作为分母或辅助，不构成机械衰减。",
+      "generalization": {
+        "core_mechanism": "价格相对NAV的倍数和股息收益率决定REIT的预期总回报与配置吸引力；较低P/NAV或较高股息收益率提供更高预期回报和防御性。",
+        "generalized_logic": "可迁移至有NAV/分派披露的REITs及收益型基础设施股票。用每日价格和最近披露NAV/分派构造日频估值信号，低频基本面作分母；需保留估值与分派机制，不把评级本身当信号。",
+        "removed_constraints": [
+          "解除国泰海通东久新经济REIT单一标的限制：可迁移至其他REITs/收益型股票",
+          "解除持有评级限制：评级本身不作为因子，保留估值与分派机制"
+        ],
+        "retained_constraints": [
+          "必须有每单位NAV或可比的资产净值口径",
+          "必须有每单位可供分配/股息口径",
+          "价格需每日可得"
+        ],
+        "proxies": [
+          "P/NAV：每日价格/最近NAV，捕捉估值折溢价；失效于NAV大幅重估或披露滞后",
+          "股息收益率：最近分派/每日价格，捕捉分派吸引力；失效于分派不可持续或一次性分派"
+        ],
+        "daily_driver": "每日收盘价变化更新P/NAV和股息收益率，以及新的NAV/分派公告。",
+        "cross_section": "各REITs/收益型股票的P/NAV、股息收益率、NAV和分派水平差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "租户退租、租约终止和新租户起租改变项目出租率，出租率是租金收入和可供分配金额的直接驱动；去化进度决定出租率恢复速度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确出租率受退租、租约终止和新租户起租影响，并称租赁空档影响收入、南通去化影响组合出租率，经济机制成立；但出租率、退租面积和去化面积均为半年度/季度披露，无法用每日新增观测直接刻画，只能沿用报告期值，故无日频信号。该计算规则可在多个REITs/项目间按各自出租率形成同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "平均租金同比变化直接影响单位面积租金收入；新并入低租金项目造成组合租金结构性下降，首发项目租金分化反映区域定价能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确组合平均租金同比下降且受扩募资产结构变化影响，租金是收入质量和区域定价能力的观察变量，机制成立；但平均租金为半年度报告期指标，无每日新增观测，不能构造日频信号。分项目租金可在多个REITs/项目间形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "期末剩余租期缩短或租约集中到期提高续租和去化风险，影响未来出租率与收入稳定性；较长剩余租期提供现金流可见性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文披露各项目期末剩余租期，并讨论部分租约终止及提前退租风险，剩余租期可作为租约到期风险的代理，机制有间接支持；但剩余租期为半年度披露，无每日新增观测，不能形成日频信号。各项目/REITs剩余租期可横截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "已签约但未起租面积是未来出租率的确定性支撑；待去化面积及去化时间是不确定性来源，影响组合出租率和收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确昆山新租约9月起租形成出租率支撑、南通待去化影响组合出租率，租赁管道是领先经营信号；但已签约面积、起租时间和去化进度为半年度或偶发事件披露，非每日新增观测，不能构造日频信号。各项目/REITs租赁管道可横截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "首发资产收入/出租率的内生增长与扩募并表的外延增长共同驱动基金增长；区分二者可判断增长可持续性和租金质量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确首发资产内生增长平稳、扩募是增长来源，并给出首发收入同比和基金收入/可供分配同比，增长结构分解有投资判断；但内生/外延分解依赖半年度收入、出租率和租金披露，无每日新增观测，不能日频化。可在多个REITs间按增长来源结构横截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "区域竞争加剧会提高招商去化难度并压制租金，进而拖累出租率、租金收入和可供分配。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确区域竞争加剧和南通去化不及预期是风险，并称南通去化时间影响组合出租率，机制成立；但区域竞争强度、去化进度和出租率为低频或事件信息，无每日新增观测，不能日频化。可按个股对南通/长三角产业园的资产敞口形成共同冲击下的横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "租金收缴率下降意味着租户付款延迟或信用风险上升，现金回收变慢，进而影响经营活动现金流和可供分配金额；高收缴率支撑现金分派。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅在运营指标表中列示租金收缴率，并在财务表中列示经营活动现金流和可供分配金额，未用自然语言论证租金收缴率下降→现金回收变慢→可供分配下降的传导；该机制属于对表格指标的额外推断，不能视为原文支持的投资逻辑。且收缴率为半年度披露，无每日新增观测。计算本身可按个股口径复用，但不足以进入量化。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "扩募并表新增产业园资产，直接增厚营业收入、EBITDA和可供分配金额，是基金分配增长的外延来源；但新资产平均租金低于首发组合，会稀释组合平均租金。",
+      "reason": "Wind A股表索引无REIT基金层面的扩募、租金、可供分配金额字段；AShareMergersAcquisitions等仅覆盖公司并购，无法观察新增资产租金相对存量组合的差异，无法满足保留的租金稀释必要条件；若改用毛利率稀释则改变原文机制。故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确扩募并表贡献收入、EBITDA和可供分配金额，并据此上调预测，构成投资判断与传导机制；扩募/收购公告和完成公告可作为每日更新的公司事件信号，半年度财务仅作并表效果验证。该机制可迁移至其他发生扩募或收购的REITs/基础设施公司，并按事件与新增资产租金差异形成横截面比较。",
+          "generalization": {
+            "core_mechanism": "外延并购/扩募并表新增资产，直接增厚营业收入、EBITDA和可供分配金额，是分派增长的外延来源；低租金资产并入可能结构性拉低组合平均租金。",
+            "generalized_logic": "适用于有扩募/收购公告、并表贡献和租金披露的REITs或基础设施运营公司。事件公告与交易要素形成每日事件信号，财务并表效果为低频验证；需保留扩募事件和租金稀释这一必要条件。",
+            "removed_constraints": [
+              "解除国泰海通东久新经济REIT及南通、重庆具体项目的限制：机制可迁移至其他发生扩募/收购的REITs或基础设施公司",
+              "解除产业园资产类型的限制：可放宽至具有租金和分派数据的运营型不动产，但需保留租金与分派口径"
+            ],
+            "retained_constraints": [
+              "必须有可识别的扩募/收购事件及并表贡献口径",
+              "必须能观察新增资产租金相对存量组合的差异，以判断结构稀释",
+              "事件本身不可删除，扩募公告/完成是信号核心"
+            ],
+            "proxies": [
+              "扩募/收购公告日、完成日、交易对价和新增资产规模：捕捉外延增长事件；失效于交易未完成或并表贡献被融资成本抵消",
+              "新增资产租金/存量组合租金：捕捉租金结构稀释；失效于租金披露不完整"
+            ],
+            "daily_driver": "每日新增的扩募/收购公告、完成公告及交易要素披露。",
+            "cross_section": "不同REITs/基础设施公司是否发生扩募、扩募规模、新增资产租金相对存量组合的差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "IncomeValuationComposite",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "IncomeValuationComposite",
+            "entity": "A股股票，具备正净资产、可取得最近12个月现金分红数据和日行情",
+            "family": "Valuation and Distribution",
+            "logic": "原文以P/NAV和股息收益率判断REIT的预期总回报：较低P/NAV或较高股息收益率意味着更高的预期回报和防御性。将该机制迁移到有净资产和现金分红数据的股票：每只股票用自身日收盘价、最新净资产和过去12个月现金分红计算P/B和股息收益率；P/B越低、股息收益率越高，估值与分派吸引力越强，预期回报越高。个股差异来自各自的价格、净资产和分红水平，而非共同市场信号。",
+            "formula": "rank(CASH_DIVIDEND_PER_SHARE / CLOSE) - rank(CLOSE / (TOTAL_EQUITY / TOTAL_SHARES))",
+            "operators": {
+              "RANK": "Cross-sectional percentile rank computed separately on each A-share trading day among all stocks with non-missing valid inputs for that day; ascending order (smallest value gets 0, largest gets 1); ties assigned average rank; output scaled to [0,1]."
+            },
+            "inputs": {
+              "CLOSE": "Per-stock daily closing price on the observation date, in RMB per share, from AShareEODPrices; daily frequency; available after market close.",
+              "TOTAL_EQUITY": "Per-stock latest available total equity/net assets attributable to shareholders, in RMB, from AShareBalanceSheet; quarterly/low frequency; use the version with announcement date not later than the observation date; missing if not available.",
+              "TOTAL_SHARES": "Per-stock latest available total shares, in shares, from AShareCapitalization; low frequency; use the version effective as of the observation date; missing if not available.",
+              "CASH_DIVIDEND_PER_SHARE": "Per-stock sum of cash dividends per share with ex-date in the trailing 12 months ending on the observation date, in RMB per share, from AShareDividend; low frequency; zero if no cash dividend event in the window; missing if dividend data unavailable."
+            },
+            "daily_update_variables": [
+              "CLOSE"
+            ],
+            "daily_change_mechanism": "Daily close price changes the dividend yield and P/B ratios, which change the cross-sectional ranks and thus the composite score; book value and dividend updates only when new announcements become available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on each A-share trading day; CLOSE is same-day; TOTAL_EQUITY and TOTAL_SHARES are latest available as of the observation date; CASH_DIVIDEND_PER_SHARE is trailing 12 months as of the observation date; no lookahead; data before 2020-01-01 not used; missing inputs yield missing factor.",
+            "comparison": "Cross-sectional percentile rank composite on each trading day: higher score means higher trailing dividend yield and lower P/B relative to other valid stocks; benchmark is the cross-section of valid stocks on the same date.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Book value per share (TOTAL_EQUITY / TOTAL_SHARES) is used as a comparable net asset value proxy for REIT NAV when applying the mechanism to A-share stocks; this is a proxy, not the original REIT NAV.",
+              "Cash dividend per share over trailing 12 months is used as the distribution proxy; no cash dividend event in the window is treated as zero.",
+              "Total equity must be positive; non-positive or missing book value is treated as missing.",
+              "Latest available financial and dividend data are aligned by announcement/effective date to avoid lookahead; if not available, the factor is missing.",
+              "Cross-sectional ranks are computed only among stocks with valid inputs on that date; ties average.",
+              "The factor is a relative score, not a forecast of absolute return; it preserves the original valuation/distribution mechanism but does not replicate the report's target return.",
+              "A-share table coverage may not include REITs; the factor applies to stocks with the required data, not to the original REIT unless data are available.",
+              "No industry or index filter is applied."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Per-stock daily closing price on each A-share trading day, in RMB per share; used as the daily price input for dividend yield and P/B."
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "Latest available total equity/net assets per stock as of the observation date, with announcement date not later than the observation date; used to compute book value per share."
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "Latest available total shares per stock effective as of the observation date; used to compute book value per share."
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Cash dividend per share with ex-date in the trailing 12 months ending on the observation date; sum to trailing 12-month cash dividend per share; no lookahead."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "672a0eaeeaf32f2a18afccb79d737e9cce93bea332284f8b51f5eaa76043c18e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate",
+                  "tot_shrhldr_eqy_excl_min_int"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "change_dt",
+                  "ann_dt",
+                  "is_valid",
+                  "tot_shr"
+                ],
+                "date_filter_column": "change_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文以P/NAV和股息收益率判断REIT的预期总回报：较低P/NAV或较高股息收益率意味着更高的预期回报和防御性。将该机制迁移到有净资产和现金分红数据的股票：每只股票用自身日收盘价、最新净资产和过去12个月现金分红计算P/B和股息收益率；P/B越低、股息收益率越高，估值与分派吸引力越强，预期回报越高。个股差异来自各自的价格、净资产和分红水平，而非共同市场信号。",
+      "formula": "rank(CASH_DIVIDEND_PER_SHARE / CLOSE) - rank(CLOSE / (TOTAL_EQUITY / TOTAL_SHARES))",
+      "daily_update_variables": [
+        "CLOSE"
+      ],
+      "daily_change_mechanism": "Daily close price changes the dividend yield and P/B ratios, which change the cross-sectional ranks and thus the composite score; book value and dividend updates only when new announcements become available.",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以P/NAV、股息收益率和价格给出12个月目标总回报与持有评级，估值/分派收益率到预期回报的传导成立；每日价格变化会更新P/NAV和股息收益率，形成日频信号；可在有NAV和分派数据的REITs/收益型股票间横截面比较。低频NAV和分派作为分母或辅助，不构成机械衰减。",
+          "generalization": {
+            "core_mechanism": "价格相对NAV的倍数和股息收益率决定REIT的预期总回报与配置吸引力；较低P/NAV或较高股息收益率提供更高预期回报和防御性。",
+            "generalized_logic": "可迁移至有NAV/分派披露的REITs及收益型基础设施股票。用每日价格和最近披露NAV/分派构造日频估值信号，低频基本面作分母；需保留估值与分派机制，不把评级本身当信号。",
+            "removed_constraints": [
+              "解除国泰海通东久新经济REIT单一标的限制：可迁移至其他REITs/收益型股票",
+              "解除持有评级限制：评级本身不作为因子，保留估值与分派机制"
+            ],
+            "retained_constraints": [
+              "必须有每单位NAV或可比的资产净值口径",
+              "必须有每单位可供分配/股息口径",
+              "价格需每日可得"
+            ],
+            "proxies": [
+              "P/NAV：每日价格/最近NAV，捕捉估值折溢价；失效于NAV大幅重估或披露滞后",
+              "股息收益率：最近分派/每日价格，捕捉分派吸引力；失效于分派不可持续或一次性分派"
+            ],
+            "daily_driver": "每日收盘价变化更新P/NAV和股息收益率，以及新的NAV/分派公告。",
+            "cross_section": "各REITs/收益型股票的P/NAV、股息收益率、NAV和分派水平差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 股本表忽略了 is_valid 列，可能把无效股本记录纳入计算；同一 change_dt/ann_dt 出现多个 tot_shr 时直接置缺失也可能误删有效记录。需要 is_valid 的有效记录映射/过滤条件来选取正确总股本；若缺少该业务映射，应报 [MAPPING]。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "资产负债表处理中未按 statement_type 筛选合并报表口径，而是通过排序后 keep='last' 任意选择 statement_type，可能取到母公司报表或其他口径的净资产，导致 TOTAL_EQUITY 错误。应明确使用合并报表（如 statement_type 对应合并口径）并过滤，避免任意选择。；股本表 AShareCapitalization 处理中未使用 is_valid 字段过滤有效记录，可能将无效或作废的股本变动纳入计算，导致 TOTAL_SHARES 错误。应按 is_valid 标识过滤有效股本记录后再取最新有效版本。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码对 AShareBalanceSheet.statement_type 硬编码为 408001000、对 AShareCapitalization.is_valid 硬编码为 1 进行过滤，未依据口径中明确的编码映射，属于猜测枚举，可能误删有效股票；应移除这些未经定义的过滤条件，或使用明确提供的映射，若映射缺失且必需则按 MAPPING 处理。；股本数据仅按 change_dt 做 backward 对齐，未要求 ann_dt 不晚于观察日；当股本变更生效日早于公告日时会引入未来公告数据。应在选取最新有效版本时同时按公告可得日期约束，确保观察日只能看到已公告的股本记录。；分红表直接丢弃 cash_dvd_per_sh_pre_tax 缺失的记录，若窗口内某次分红金额缺失，会把该股股息错误地当成 0 或部分和；应保留缺失并在窗口内存在缺失分红金额时使 CASH_DIVIDEND_PER_SHARE 缺失，仅对确认无分红事件的股票置零。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "6b381c1935b209d870da6f2587228274c14d5856493a32d2e9a2d6532bfc3975",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T092053_391907Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "6b381c1935b209d870da6f2587228274c14d5856493a32d2e9a2d6532bfc3975",
+    "source_line_count": 570,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "6_399770_1788230339000_7337077270914410295.md",
+  "source_index": 397
+}

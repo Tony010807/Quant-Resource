@@ -1,0 +1,572 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 2,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 2,
+    "started": 1797664416.0092375,
+    "tokens": "输入 110,617  输出 222,311  合计 332,928"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "莱特光电 OLED 有机材料业务（下游 OLED 面板产能稼动率敏感）",
+      "mechanism": "下游 OLED 面板厂产能稼动率不足会压制公司 OLED 有机材料出货与收入增长，并使单季毛利率承压；原文将 1H26 业绩略低于预期直接归因于下游产能稼动率不足，将稼动率不足列为风险。稼动率回升则对应材料需求与盈利修复。",
+      "causal_chain": "下游面板产能稼动率不足 → OLED 有机材料出货与收入增速放缓（1H26 OLED 有机材料营收仅增 5.4%）、毛利率同比下降 → 归母净利润同比下降 13%，业绩低于预期；因此跟踪下游稼动率与公司材料收入、毛利率的同步变化，可判断业绩预期修正方向。",
+      "observable_variables": [
+        "下游 OLED 面板厂产能稼动率",
+        "OLED 有机材料营业收入及同比增速",
+        "OLED 有机材料毛利率及同比变动",
+        "公司整体毛利率",
+        "单季营业收入环比增速",
+        "单季毛利率环比变动",
+        "归母净利润同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将下游OLED面板产能稼动率不足与公司OLED有机材料收入增速放缓、毛利率承压及净利润下降相连，构成投资判断与传导机制；可用下游面板厂日度股价收益或行业日度景气代理刻画稼动率预期，并以各材料公司OLED收入占比和客户集中度形成截面敞口差异。",
+      "generalization": {
+        "core_mechanism": "下游OLED面板厂产能稼动率不足→OLED有机材料需求/出货增速放缓、价格承压→材料公司收入增速和毛利率下降→盈利预期下修；稼动率回升则反向修复。",
+        "generalized_logic": "将莱特光电个案推广到为OLED面板厂供应有机材料、且收入/毛利对下游稼动率敏感的公司。用下游面板厂日度股价收益或行业日度景气代理市场对稼动率的预期，按各公司OLED材料收入占比、客户集中度和毛利率敏感度构造截面敞口。",
+        "removed_constraints": [
+          "解除仅限莱特光电的案例公司限制，允许其他具备OLED材料业务和客户披露的公司进入股票池。",
+          "解除仅限京东方等特定客户的限制，允许按公司实际客户结构映射下游面板厂。"
+        ],
+        "retained_constraints": [
+          "必须保留下游面板稼动率/需求变化向材料出货、收入增速和毛利率传导的必要条件。",
+          "公司需有可识别的OLED材料业务收入或客户集中度数据以构造敞口。"
+        ],
+        "proxies": [
+          "下游OLED面板厂日度股价收益：捕捉市场对稼动率/需求的预期，失效于股价由非基本面因素驱动时。",
+          "行业日度景气或面板价格指数：捕捉需求价格环境，失效于公司产品结构或客户结构差异过大时。"
+        ],
+        "daily_driver": "下游面板厂日度股价收益或行业日度景气指标的新增变化，用于更新对稼动率预期及材料需求方向的判断。",
+        "cross_section": "各公司OLED材料收入占比、对下游面板客户集中度及毛利率敏感度不同，导致同一日度下游冲击下预期盈利修正幅度不同。"
+      }
+    },
+    {
+      "entity": "莱特光电 OLED 有机材料成本端（原材料价格）",
+      "mechanism": "原材料价格上涨会侵蚀 OLED 有机材料的单位毛利，在收入增长有限时放大利润下滑幅度；原文把原材料价格上涨与下游稼动率不足并列为 1H26 业绩低于预期及毛利同比基本持平的原因。",
+      "causal_chain": "原材料价格上涨 → 单位成本上升 → 毛利率同比下降（1H26 OLED 有机材料毛利率同比降 3.7ppt 至 74.2%） → 收入增长 5.4% 但毛利同比基本持平、净利润下降；因此原材料价格与毛利率的联动可用于判断成本冲击对盈利的传导。",
+      "observable_variables": [
+        "主要原材料价格",
+        "OLED 有机材料毛利率及同比变动",
+        "整体毛利率及同比变动",
+        "营业成本同比增速",
+        "毛利同比变动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s31"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将原材料价格上涨列为毛利率承压和业绩低于预期的原因，形成成本上升→单位毛利下降→盈利下滑的传导；可用日频化工原料价格指数或公司主要原材料现货价格作为成本冲击观测，并按各公司原材料成本占比和毛利率敏感度形成截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格上升→单位生产成本上升→毛利率下降→在收入增长有限时放大净利润下滑。",
+        "generalized_logic": "推广到原材料成本占营业成本较高、产品价格调整滞后或议价能力有限的材料/化工公司；用日频原料价格指数变化乘以公司成本暴露构造预期毛利率压力。",
+        "removed_constraints": [
+          "解除仅限莱特光电及其OLED有机材料业务的限制，允许其他具有类似原材料成本暴露的公司进入股票池。",
+          "解除仅限特定报告期1H26的限制，允许按日频原料价格变化滚动评估。"
+        ],
+        "retained_constraints": [
+          "必须保留原材料价格向单位成本、毛利率和利润传导的必要条件。",
+          "公司需披露或可估算原材料成本占比/毛利率对原料价格的敏感度。"
+        ],
+        "proxies": [
+          "日频化工原料价格指数：捕捉通用原材料成本变化，失效于公司实际原料结构与指数偏离较大时。",
+          "公司主要原材料现货价格：更直接但覆盖有限，失效于缺乏日频报价或采购合同锁价时。"
+        ],
+        "daily_driver": "日频原材料价格指数或主要原料现货价格的新增变化，用于更新成本冲击和毛利率压力预期。",
+        "cross_section": "各公司原材料成本占营业成本比例、采购锁价安排、产品提价能力和毛利率水平不同，导致同一原料价格冲击下盈利敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "公司 Red Prime、Green Host、Red Host 等材料已进入京东方 8.6 代 AMOLED 产线并实现量产供货，原文判断这有望带动公司 OLED 材料收入继续快速增长；新产线投产使公司材料在客户端的供货品种与用量扩展，形成收入增长来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确进入京东方8.6代AMOLED产线并量产供货有望带动OLED材料收入快速增长，构成客户新线爬坡→材料采购量→收入增长的传导；但量产供货和客户验证进展为低频事件/公告数据，缺乏与机制直接相关的日频新增观测，无法构造日频信号。截面可比较各公司已量产供货的材料品种和客户产线数量，但日频维度不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司积极对接海外 OLED 面板厂商，多款终端材料持续测试验证中，原文判断验证通过并进入量产供货后有望为公司开拓海外增量市场，形成收入增量来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确海外客户材料测试验证通过并转量产有望开拓增量市场，构成验证进展→量产供货→海外收入增量的传导；但验证和转量产为低频事件，缺乏日频新增观测，无法构造日频信号。截面可比较各公司海外验证材料款数和客户结构，但日频维度不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司通过控股子公司莱特夸石在西安高新区投资建设 Q 布研发中心及生产基地，计划总投资 10 亿元分 2-3 阶段分期投入，公司预计 2Q27 形成 100 万米/月的电子布产能；该项目在建设期表现为资本开支与在建工程上升，投产后形成新的产品与收入来源。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为Q布产能建设项目描述和计划产能，未给出明确的投资判断或盈利/估值传导机制；项目进度、资本开支和产能为低频公告数据，缺乏日频新增观测，无法形成截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "面板用清洗液业务收入与毛利率同时大幅下滑（1H26 营收同比降 19.6% 至 1,161 万元、毛利率同比降 11.4ppt 至 9.9%），原文将其与 OLED 有机材料并列披露分业务收入与毛利率，说明低毛利业务的收缩或下滑会改变公司业务与毛利结构。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅披露分业务收入与毛利率变化，未形成明确的投资判断或可检验的收益传导；分业务数据为低频披露，缺乏日频新增观测，无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文因下游产能稼动率不足下调 2026/27 年盈利预测 27%/23%，但同时判断行业估值中枢上行，因此目标价仅下调 7% 至 53 元，对应 2027 年 57.2x 市盈率和 32% 上涨空间，维持跑赢行业评级；即目标价与上涨空间由估值中枢变化而非仅由盈利预测变化驱动。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文核心是盈利预测调整、目标价和评级，属于分析师输出和估值判断，不是可检验的投资逻辑因子；目标价/评级调整事件低频，且不能形成基于经济机制的日频截面信号。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "OLEDPanelUtilizationExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "OLEDPanelUtilizationExposure",
+            "entity": "具备最新披露OLED材料业务收入、同一报告期营业总收入为正且能对齐下游面板行业日度收益的股票",
+            "family": "下游需求传导敞口",
+            "logic": "原文判断下游OLED面板厂产能稼动率不足会压制OLED有机材料出货、收入增速和毛利率，进而导致盈利低于预期；稼动率回升则带来材料需求和盈利修复。由于Wind缺少日频面板稼动率，本文用A股下游OLED面板厂商等权日收益的5日累计收益作为市场对稼动率/需求方向预期的代理，并用公司最新披露的OLED材料业务收入占营业总收入比例刻画个股对下游需求冲击的敞口。OLED材料收入占比越高，在面板行业收益为正时盈利预期上修弹性越大，在面板行业收益为负时下修压力越大。个股差异来自各公司自身OLED材料收入占比，而非共同基准本身。",
+            "formula": "OLED_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE * DOWNSTREAM_PANEL_RETURN_5D",
+            "operators": {},
+            "inputs": {
+              "OLED_SEGMENT_REVENUE": "每只股票最新已公告报告期中，按主营业务构成表业务/产品名称识别为OLED有机材料相关分部的营业收入，人民币元，低频财务数据，按公告日期对齐到观察日；无法识别或未披露时缺失。",
+              "TOTAL_OPERATING_REVENUE": "每只股票同一最新已公告报告期的营业总收入，人民币元，低频财务数据，按公告日期对齐到观察日；非正数或缺失时该股票因子缺失。",
+              "DOWNSTREAM_PANEL_RETURN_5D": "公共基准：截至观察日过去5个A股交易日，按观察日有效的Wind行业分类识别A股下游OLED面板厂商并等权计算累计日收益率，小数表示；行业成员按生效日期确定，停牌日不纳入或按缺失处理，基准缺失时因子缺失。"
+            },
+            "daily_update_variables": [
+              "DOWNSTREAM_PANEL_RETURN_5D"
+            ],
+            "daily_change_mechanism": "每个交易日更新下游OLED面板行业等权收益的5日累计值，使同一OLED材料收入占比的股票在不同交易日获得随面板景气预期变化的信号；财务敞口只在公告更新时变化，不插值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；下游面板行业收益窗口为截至观察日的5个A股交易日；OLED材料收入和营业总收入取观察日已公告的最新报告期数据，按公告日对齐，不使用未来信息，不插值，2020-01-01之前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "横截面对比观察日因子值：最新披露OLED材料业务收入占营业总收入比例越高，且下游面板行业5日累计收益越高，因子值越高，表示面板景气改善时盈利预期上修弹性越大；面板行业收益为负时高敞口公司因子值更低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未提供可直接使用的日频OLED面板稼动率数据；本文以A股下游OLED面板厂商等权日收益的5日累计收益作为市场对稼动率与需求方向预期的代理，该代理可能受非基本面交易因素影响。",
+              "OLED材料分部收入需通过主营业务构成中的业务/产品名称识别，识别规则属于数据准备条件而非固定公司或代码清单；名称不明确、未单独披露或分部口径变化时保留缺失。",
+              "分母采用同一报告期营业总收入；若总收入非正或分部收入为负/无法可靠匹配，则该股票当日因子缺失。",
+              "下游OLED面板厂商按观察日有效的Wind行业分类确定并等权加总，等权处理避免市值权重扭曲；行业分类调整日按生效日期切换。",
+              "财务数据按实际公告日期对齐，不使用全样本最新修正值回填；因子对所有具备所需数据的股票按同一公式逐股计算，不额外限定行业或公司名单。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A股日行情：股票代码、交易日、日收益率或可计算日收益率的复权收盘价；用于个股收益和下游面板行业等权基准收益计算，停牌或缺失日保留缺失。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：股票代码、报告期、公告日期、分部/产品名称、分部营业收入；按业务/产品名称识别OLED有机材料相关分部收入，无法识别或未披露时保留缺失。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "利润表：股票代码、报告期、公告日期、营业总收入；用于与OLED材料分部收入同一报告期的总收入分母，按观察日已公告版本对齐。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类：股票代码、行业代码/名称、生效日期和失效日期；用于按观察日有效分类构建下游OLED面板行业等权收益基准，不使用固定成分名单作为筛选条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "6c78dfb3625b995286d2f717120c5b833436e59eca6dd867ead0c21b602ea657"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment缺少公告日期/实际公告日期字段，无法按公告日对齐OLED材料分部收入并避免前视偏差"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment缺少公告日期/实际公告日期字段，无法按公告日对齐OLED材料分部收入并避免前视偏差"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "A股日行情：股票代码、交易日、复权收盘价或可计算日收益率的字段；用于计算个股及下游OLED面板厂商等权日收益，停牌或缺失日保留缺失。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成：股票代码、报告期、分部/产品名称、分部营业收入；按业务/产品名称识别OLED有机材料相关分部收入，无法识别或未披露时保留缺失；该表不含公告日期，需与AShareIssuingDatePredict按股票代码和报告期关联以按公告日对齐。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "利润表：股票代码、报告期、营业总收入；取与OLED材料分部收入同一报告期的营业总收入作为分母，非正数或缺失时该股票因子缺失；需与AShareIssuingDatePredict按股票代码和报告期关联以按公告日对齐。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "Wind行业分类：股票代码、行业代码/名称、生效日期和失效日期；用于按观察日有效分类识别A股下游OLED面板厂商并构建等权收益基准，不使用固定成分名单作为筛选条件。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告披露日期：股票代码、报告期、实际披露日期及更正披露日期；用于将AShareSalesSegment分部收入和AShareIncome营业总收入按观察日已公告的最新报告期对齐，避免前视偏差。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断下游OLED面板厂产能稼动率不足会压制OLED有机材料出货、收入增速和毛利率，进而导致盈利低于预期；稼动率回升则带来材料需求和盈利修复。由于Wind缺少日频面板稼动率，本文用A股下游OLED面板厂商等权日收益的5日累计收益作为市场对稼动率/需求方向预期的代理，并用公司最新披露的OLED材料业务收入占营业总收入比例刻画个股对下游需求冲击的敞口。OLED材料收入占比越高，在面板行业收益为正时盈利预期上修弹性越大，在面板行业收益为负时下修压力越大。个股差异来自各公司自身OLED材料收入占比，而非共同基准本身。",
+      "formula": "OLED_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE * DOWNSTREAM_PANEL_RETURN_5D",
+      "daily_update_variables": [
+        "DOWNSTREAM_PANEL_RETURN_5D"
+      ],
+      "daily_change_mechanism": "每个交易日更新下游OLED面板行业等权收益的5日累计值，使同一OLED材料收入占比的股票在不同交易日获得随面板景气预期变化的信号；财务敞口只在公告更新时变化，不插值。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将下游OLED面板产能稼动率不足与公司OLED有机材料收入增速放缓、毛利率承压及净利润下降相连，构成投资判断与传导机制；可用下游面板厂日度股价收益或行业日度景气代理刻画稼动率预期，并以各材料公司OLED收入占比和客户集中度形成截面敞口差异。",
+          "generalization": {
+            "core_mechanism": "下游OLED面板厂产能稼动率不足→OLED有机材料需求/出货增速放缓、价格承压→材料公司收入增速和毛利率下降→盈利预期下修；稼动率回升则反向修复。",
+            "generalized_logic": "将莱特光电个案推广到为OLED面板厂供应有机材料、且收入/毛利对下游稼动率敏感的公司。用下游面板厂日度股价收益或行业日度景气代理市场对稼动率的预期，按各公司OLED材料收入占比、客户集中度和毛利率敏感度构造截面敞口。",
+            "removed_constraints": [
+              "解除仅限莱特光电的案例公司限制，允许其他具备OLED材料业务和客户披露的公司进入股票池。",
+              "解除仅限京东方等特定客户的限制，允许按公司实际客户结构映射下游面板厂。"
+            ],
+            "retained_constraints": [
+              "必须保留下游面板稼动率/需求变化向材料出货、收入增速和毛利率传导的必要条件。",
+              "公司需有可识别的OLED材料业务收入或客户集中度数据以构造敞口。"
+            ],
+            "proxies": [
+              "下游OLED面板厂日度股价收益：捕捉市场对稼动率/需求的预期，失效于股价由非基本面因素驱动时。",
+              "行业日度景气或面板价格指数：捕捉需求价格环境，失效于公司产品结构或客户结构差异过大时。"
+            ],
+            "daily_driver": "下游面板厂日度股价收益或行业日度景气指标的新增变化，用于更新对稼动率预期及材料需求方向的判断。",
+            "cross_section": "各公司OLED材料收入占比、对下游面板客户集中度及毛利率敏感度不同，导致同一日度下游冲击下预期盈利修正幅度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 下游面板行业识别函数被固定为返回空集合，导致 DOWNSTREAM_PANEL_RETURN_5D 恒为缺失、整个因子全为 NaN，日频驱动字段实际上从未参与计算，因子退化为不可用。需依据 Wind 行业分类（行业名称/说明或定义明确的行业代码映射）识别下游 OLED 面板厂商并正常计算等权 5 日累计收益；若确实缺少行业代码到行业名称的必要映射，应作为字段缺口明确上报，而不能直接产出全缺失的因子结果。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 463 行 merge_asof 右表需要按 'first_avail' 全局升序。请在参数中显式使用 .sort_values('first_avail', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "RawMaterialCostExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RawMaterialCostExposure",
+            "entity": "具备最新披露营业成本与营业收入且能对齐上游原材料行业日度收益的股票",
+            "family": "投入成本敏感度",
+            "logic": "原文将原材料价格上涨列为OLED有机材料毛利率承压和业绩低于预期的原因：原材料价格上升推高单位生产成本，在收入增长有限时放大利润下滑。本文用A股上游原材料/化工行业等权日收益的5日累计收益作为市场对原材料价格方向的代理，并用公司营业成本率（营业成本/营业收入）刻画成本冲击敏感度。营业成本率越高的公司，单位收入中成本占比越大，原料涨价预期下毛利率和盈利下修压力越大；原料价格回落时则相对受益。个股差异来自各公司自身营业成本率，而非共同基准本身。",
+            "formula": "-(OPERATING_COST / OPERATING_REVENUE) * UPSTREAM_MATERIAL_RETURN_5D",
+            "operators": {},
+            "inputs": {
+              "OPERATING_COST": "每只股票最新已公告报告期的营业成本，人民币元，低频财务数据，按公告日期对齐到观察日；缺失或负值按缺失处理。",
+              "OPERATING_REVENUE": "每只股票同一最新已公告报告期的营业收入，人民币元，低频财务数据，按公告日期对齐到观察日；非正数或缺失时该股票因子缺失。",
+              "UPSTREAM_MATERIAL_RETURN_5D": "公共基准：截至观察日过去5个A股交易日，按观察日有效的Wind行业分类识别A股上游原材料/化工行业公司并等权计算累计日收益率，小数表示；行业成员按生效日期确定，停牌日不纳入或按缺失处理，基准缺失时因子缺失。"
+            },
+            "daily_update_variables": [
+              "UPSTREAM_MATERIAL_RETURN_5D"
+            ],
+            "daily_change_mechanism": "每个交易日更新上游原材料/化工行业等权收益的5日累计值，使相同营业成本率的股票在不同交易日获得随原料价格预期变化的信号；财务成本率只在公告更新时变化，不插值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；上游原材料行业收益窗口为截至观察日的5个A股交易日；营业成本和营业收入取观察日已公告的最新报告期数据，按公告日对齐，不使用未来信息，不插值，2020-01-01之前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "横截面对比观察日因子值：营业成本率越高且上游原材料/化工行业5日累计收益越高（原料涨价预期越强），因子值越低，表示毛利率和盈利下修压力越大；原料价格回落时高成本率公司因子值相对更高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind A股表索引未提供可直接使用的日频原材料现货价格或商品价格指数；本文以上游原材料/化工行业等权日收益的5日累计收益作为市场对原料价格方向的代理，该代理可能混入上游自身盈利和风险偏好变化。",
+              "营业成本率是原材料成本暴露的粗略代理；公司实际原材料成本占营业成本比例、采购锁价、套期保值和产品提价能力不可得，可能导致部分公司敏感度误判。",
+              "财务数据按实际公告日期对齐，不使用全样本最新修正值回填；营业成本率只在公告更新时变化，不插值。",
+              "上游原材料/化工行业按观察日有效的Wind行业分类确定并等权加总；行业分类调整日按生效日期切换。",
+              "因子对所有具备所需数据的股票按同一公式逐股计算，不额外限定行业或公司名单；营业成本率接近零或为负、收入非正时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "利润表：股票代码、报告期、公告日期、营业成本、营业收入；用于计算同一报告期的营业成本率，按观察日已公告版本对齐，非正收入或缺失时保留缺失。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A股日行情：股票代码、交易日、日收益率或可计算日收益率的复权收盘价；用于个股收益和上游原材料/化工行业等权基准收益计算，停牌或缺失日保留缺失。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类：股票代码、行业代码/名称、生效日期和失效日期；用于按观察日有效分类构建上游原材料/化工行业等权收益基准，不使用固定成分名单作为筛选条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "c1908645b3ca8047f75953ee41565d960f21392602da800bde7afd343adc2c52"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "less_oper_cost",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文将原材料价格上涨列为OLED有机材料毛利率承压和业绩低于预期的原因：原材料价格上升推高单位生产成本，在收入增长有限时放大利润下滑。本文用A股上游原材料/化工行业等权日收益的5日累计收益作为市场对原材料价格方向的代理，并用公司营业成本率（营业成本/营业收入）刻画成本冲击敏感度。营业成本率越高的公司，单位收入中成本占比越大，原料涨价预期下毛利率和盈利下修压力越大；原料价格回落时则相对受益。个股差异来自各公司自身营业成本率，而非共同基准本身。",
+      "formula": "-(OPERATING_COST / OPERATING_REVENUE) * UPSTREAM_MATERIAL_RETURN_5D",
+      "daily_update_variables": [
+        "UPSTREAM_MATERIAL_RETURN_5D"
+      ],
+      "daily_change_mechanism": "每个交易日更新上游原材料/化工行业等权收益的5日累计值，使相同营业成本率的股票在不同交易日获得随原料价格预期变化的信号；财务成本率只在公告更新时变化，不插值。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将原材料价格上涨列为毛利率承压和业绩低于预期的原因，形成成本上升→单位毛利下降→盈利下滑的传导；可用日频化工原料价格指数或公司主要原材料现货价格作为成本冲击观测，并按各公司原材料成本占比和毛利率敏感度形成截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格上升→单位生产成本上升→毛利率下降→在收入增长有限时放大净利润下滑。",
+            "generalized_logic": "推广到原材料成本占营业成本较高、产品价格调整滞后或议价能力有限的材料/化工公司；用日频原料价格指数变化乘以公司成本暴露构造预期毛利率压力。",
+            "removed_constraints": [
+              "解除仅限莱特光电及其OLED有机材料业务的限制，允许其他具有类似原材料成本暴露的公司进入股票池。",
+              "解除仅限特定报告期1H26的限制，允许按日频原料价格变化滚动评估。"
+            ],
+            "retained_constraints": [
+              "必须保留原材料价格向单位成本、毛利率和利润传导的必要条件。",
+              "公司需披露或可估算原材料成本占比/毛利率对原料价格的敏感度。"
+            ],
+            "proxies": [
+              "日频化工原料价格指数：捕捉通用原材料成本变化，失效于公司实际原料结构与指数偏离较大时。",
+              "公司主要原材料现货价格：更直接但覆盖有限，失效于缺乏日频报价或采购合同锁价时。"
+            ],
+            "daily_driver": "日频原材料价格指数或主要原料现货价格的新增变化，用于更新成本冲击和毛利率压力预期。",
+            "cross_section": "各公司原材料成本占营业成本比例、采购锁价安排、产品提价能力和毛利率水平不同，导致同一原料价格冲击下盈利敏感度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIndustriesClass 仅有 wind_ind_code，缺少上游原材料/化工行业代码映射，当前直接报错且未产出因子；需补充/确认有效行业映射后，按 entry_dt/remove_dt 逐日确定成员，计算等权日收益的5日累计，并代入最终公式。；未明确并应用 statement_type 的报表口径筛选，可能在同一报告期混入不同报表类型；需提供 statement_type 映射并统一营业成本与营业收入口径。；未映射 s_dq_tradestatus 的停牌状态，无法按口径排除停牌日或置为缺失；需提供交易状态映射并据此处理日收益。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "UPSTREAM_MATERIAL_RETURN_5D 被硬编码为 NaN，导致整个因子值全部为 NaN，核心机制完全未实现。AShareIndustriesClass 已提供 wind_ind_code、entry_dt、remove_dt，足以按生效日期识别上游原材料/化工行业成员；应据此映射行业代码并计算等权 5 日累计收益，而非直接置空。若行业代码到上游原材料/化工的业务映射确实无依据，应显式报 [MAPPING]，不能静默返回全 NaN 的因子值。；s_dq_adjclose 与 s_dq_tradestatus 虽在必需列中但从未参与计算。5 日累计收益必须由复权收盘价计算，并按 s_dq_tradestatus 剔除停牌日（或按缺失处理），当前实现完全未使用行情数据，无法得到任何日频驱动值。；行业成员应按 entry_dt/remove_dt 的生效区间逐日确定，而非用 EOD 首末日期构造面板来隐含。基准收益需对每个观察日有效的行业成员等权计算，当前实现缺少这一逻辑，且未体现行业分类调整日按生效日期切换的要求。；因子输出应体现个股自身营业成本率的截面差异（cost_ratio 已计算但被乘以 NaN 后全部丢失）。在补齐基准收益后，需确保 -(OPERATING_COST/OPERATING_REVENUE)*UPSTREAM_MATERIAL_RETURN_5D 对具备所需数据的股票按统一公式逐股计算，产生可排序的截面差异。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "4b1e80004fa695443deb51bf1ed365be87cf61a668e1ab54ff121db996c88985",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T071734_061904Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4b1e80004fa695443deb51bf1ed365be87cf61a668e1ab54ff121db996c88985",
+    "source_line_count": 553,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 4,
+    "Semantic_Review": 3,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399554_1788221625000_2381626662349535216.md",
+  "source_index": 328
+}

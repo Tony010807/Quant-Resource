@@ -1,0 +1,375 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 3,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 10,
+    "started": 1797668651.1002343,
+    "tokens": "输入 47,786  输出 28,509  合计 76,295"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "巨星农牧生猪养殖业务盈利",
+      "mechanism": "低猪价通过压缩生猪售价和毛利率拖累养殖盈利，并触发存货跌价损失及生产性生物资产处置损失，使归母净利润由盈转亏。",
+      "causal_chain": "投资判断：猪价下行是1H26亏损主因；传导：猪价下跌→生猪营收和毛利率下降→计提存货跌价损失1.8亿元和处置生产性生物资产损失1亿元→归母净利润-8.4亿元；预期含义：猪价未企稳前盈利和估值承压。",
+      "observable_variables": [
+        "生猪销售价格",
+        "生猪营收",
+        "毛利率",
+        "归母净利润",
+        "存货跌价损失",
+        "处置生产性生物资产损失"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s42"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将猪价下行与生猪售价、毛利率、存货跌价、生产性生物资产处置损失及归母净利润转亏串联，具备投资判断与传导机制。日频可用生猪现货或期货价格形成新增观测，截面可按生猪收入敞口、完全成本、存货及生物资产减值敏感度区分个股。",
+      "generalization": {
+        "core_mechanism": "生猪价格下跌导致生猪售价和毛利率下降，并提高存货跌价及生产性生物资产处置损失，最终拖累养殖利润和归母净利润；猪价企稳前盈利与估值承压。",
+        "generalized_logic": "适用于以生猪养殖为主要收入来源、披露生猪销量或收入、并存在存货及生产性生物资产的上市公司；不再限定巨星农牧和1H26。",
+        "removed_constraints": [
+          "解除案例公司和单期亏损数据限制，按具备生猪养殖业务的股票集合计算",
+          "解除仅使用1H26具体损失金额的限制，保留价格、利润和减值传导"
+        ],
+        "retained_constraints": [
+          "猪价是核心收入与利润驱动",
+          "生猪养殖收入占比、成本、存货和生物资产是必要的个股敞口",
+          "低价触发减值是机制的一部分，不能只用价格动量替代"
+        ],
+        "proxies": [
+          "日频生猪现货价或生猪期货价格：捕捉售价冲击；在期货流动性不足或现货报价非市场化时失效",
+          "个股生猪收入占比、销量、完全成本、存货和生物资产占比：构造价格冲击敞口；在业务结构突变或披露口径变化时失效"
+        ],
+        "daily_driver": "每日生猪现货价或期货价变动，结合最新披露的销量、收入占比和成本形成个股盈利压力信号。",
+        "cross_section": "各股生猪收入占比、销量规模、完全成本、存货及生产性生物资产减值敏感度不同，因此同一猪价冲击下盈利和估值压力不同。"
+      }
+    },
+    {
+      "entity": "巨星农牧生猪出栏量",
+      "mechanism": "生猪和商品猪出栏量快速增长，但猪价下跌幅度更大，形成量增价减，出栏量仅部分对冲营收下滑。",
+      "causal_chain": "投资判断：出栏保持较快增长；传导：生猪出栏量同比增长47%、商品猪出栏量同比增长20%→销量增加→部分对冲猪价下跌→生猪营收仍同比-6.3%；预期含义：营收弹性取决于量价相对变化，价格仍是主导。",
+      "observable_variables": [
+        "生猪出栏量",
+        "商品猪出栏量",
+        "生猪营收",
+        "生猪销售均价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文把出栏量增长与猪价下跌对营收的对冲关系写清楚，价格仍是主导变量，具备营收弹性机制。日频可用生猪价格作为新增观测，月度或季度出栏量作为低频敞口辅助；截面按出栏增速、销量规模和价格敏感度区分。",
+      "generalization": {
+        "core_mechanism": "出栏量增长带来销量增加，部分对冲猪价下跌；但猪价跌幅更大时营收仍下降，价格主导营收弹性。",
+        "generalized_logic": "适用于披露月度或季度生猪销量或出栏量的生猪养殖公司；用日频猪价冲击与低频出栏增长构造营收弹性。",
+        "removed_constraints": [
+          "解除巨星农牧、1H26以及47%/20%等具体案例数值限制",
+          "解除仅观察单一公司出栏量的限制"
+        ],
+        "retained_constraints": [
+          "必须具备生猪销量或出栏量披露",
+          "猪价仍是营收弹性的主导变量",
+          "出栏增长只作为部分对冲，不能脱离价格单独判断"
+        ],
+        "proxies": [
+          "日频生猪现货价或期货价格：捕捉售价变动；在报价不连续或期货流动性不足时失效",
+          "月度或季度出栏量、商品猪销量和生猪收入占比：构造销量敞口；在披露频率低或口径变化时失效"
+        ],
+        "daily_driver": "每日生猪价格变动，结合最新出栏量增速形成量价相对变化信号。",
+        "cross_section": "各股出栏量增速、商品猪占比、销量规模和区域售价暴露不同，导致相同猪价变化下营收影响不同。"
+      }
+    },
+    {
+      "entity": "巨星农牧养殖成本与种猪效率",
+      "mechanism": "完全成本下降和PSY提升改善单位养殖盈利，是周期底部生存和盈利修复的核心；公司目标4Q26完全成本降至12.0元/千克以内，长期PSY 33、完全成本11元/千克。",
+      "causal_chain": "投资判断：成本存改善空间；传导：淘汰低效种猪、加强生产管理、完善基因育种改良体系→PSY提升、完全成本下降→单位头均利润改善→盈利修复和估值提升；预期含义：成本领先者在猪价低迷期更抗压。",
+      "observable_variables": [
+        "完全成本",
+        "PSY",
+        "种猪效率",
+        "生产性生物资产"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将淘汰低效种猪、生产管理和育种改良带来的PSY提升、完全成本下降与单位养殖盈利改善相连，构成成本领先抗压机制。日频可用生猪价格和饲料原料价格构造单位毛利环境，完全成本和PSY作为低频截面条件；截面按成本与种猪效率区分。",
+      "generalization": {
+        "core_mechanism": "淘汰低效种猪、加强生产管理和育种改良提升PSY并降低完全成本，从而改善单位头均利润，使成本领先者在猪价低迷期更抗压并具备盈利修复空间。",
+        "generalized_logic": "适用于披露完全成本、PSY或种猪效率的生猪养殖公司；用日频猪价和饲料成本构造行业单位毛利变化，以个股成本与效率作为截面条件。",
+        "removed_constraints": [
+          "解除巨星农牧、4Q26成本目标和长期PSY/成本目标的案例限制",
+          "解除精确成本数值和单期效率数据的限制"
+        ],
+        "retained_constraints": [
+          "完全成本和PSY或种猪效率是核心变量",
+          "成本领先者抗压是投资含义",
+          "需要猪价与饲料成本环境作为日频变化来源"
+        ],
+        "proxies": [
+          "日频生猪价格与玉米、豆粕等饲料原料期货价格：构造单位毛利环境；只能部分捕捉饲料成本，不能完整代表管理效率",
+          "公司完全成本、PSY、生产性生物资产和种群结构：构造成本与效率截面；在披露滞后或口径变化时失效"
+        ],
+        "daily_driver": "每日生猪价格和饲料原料价格变动，形成养殖单位毛利环境的新增信息。",
+        "cross_section": "各股完全成本、PSY、饲料转化效率和种群结构不同，导致相同猪价与饲料成本变化下单位盈利压力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司响应产能调控，持续淘汰低效母猪、优化种群及产能结构，生产性生物资产和存货下降，指向未来供给收缩与效率提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文的产能去化与种群优化机制清楚，但核心观测为生产性生物资产、存货、能繁母猪存栏和低效母猪淘汰量，均来自季度或月度低频披露，原文没有给出每日更新这些产能变量的真实日频来源。日频猪价只是结果或预期，不能替代产能去化本身，因此不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "亏损导致净资产下降、资产负债率上升；公司压降短期和长期借款，财务杠杆和偿债能力影响周期底部的扩张与生存能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "资产负债率、归母所有者权益、短期和长期借款、货币资金及经营现金流均来自定期财报，日频没有真实新增来源。日频股价或信用利差不是原文机制中的偿债变量，不能直接刻画亏损侵蚀净资产与融资约束，因此不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "高质量种场与寄养育肥相结合的轻资产模式，审慎控制资本开支与有息负债，降低资本占用和财务风险。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "轻资产模式、资本开支、有息负债、固定资产和ROE属于战略与定期财报变量，更新频率为季度或年度，原文没有提供每日新增观测。日频行情不能直接替代资本纪律和资本占用变化，因此不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "成本改善和亏损收窄推动经营性现金流修复，是报告建议关注的核心变量，影响偿债能力和估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经营活动现金流是季度财报变量，且受营运资本、应收应付和存货变化影响；日频猪价或饲料价格至多间接影响毛利，不能直接刻画现金流拐点，原文也未给出日频现金流来源，因此不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "皮革业务收入下降且毛利率大幅转负，饲料业务收入增长但毛利率较低，业务结构分化影响整体盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "皮革与饲料分业务收入及毛利率来自定期披露，日频没有真实公司级来源。日频原料价格不能等同皮革或饲料业务毛利率，分业务结构变化也无法每日更新，因此不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "猪价回落及成本优化空间导致26/27年净利润预测下调，目标价随盈利预测和市场情绪下调，但当前估值对应27年16倍P/E，目标价对应21倍P/E，仍有31%上行空间，维持跑赢行业。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "核心是分析师目标价、评级和P/E比较，目标价下调与维持跑赢行业评级本身不足以构成通用投资机制；26/27年盈利预测为低频分析师数据，没有每日新增来源，目标价和评级也不是可复用于其他股票的原始截面变量，因此拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "1H26业绩处于业绩预告区间内，符合市场预期，降低业绩意外风险，短期股价对业绩反应有限。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "业绩处于预告区间内、预期差较小的机制可以形成事件研究逻辑，但业绩预告区间和实际归母净利润均为公告事件或定期披露，不是每日新增观测。只能做公告日事件比较，不能形成稳定日频信号，因此不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "2026E亏损后2027E净利润恢复至5亿元，毛利率由-2.1%升至13.2%，ROE由-38.4%升至21.3%，反映成本改善和猪价周期修复带来的盈利拐点。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "2026E亏损后2027E净利润、毛利率和ROE修复属于分析师预测与财报口径的低频变量，原文核心仍是盈利预测和目标价估值。日频猪价或饲料价格只能间接代理周期，不能直接构造该盈利拐点预测，因此不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "猪价及出栏量低于预期、动物疫情、原料价格涨幅超预期均会通过收入下降或成本上升负向影响盈利。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅为下行风险清单，缺少单一可检验的投资判断和明确阈值；猪价与原料价格虽有日频行情，但出栏量低于预期和动物疫情依赖预期或事件，不能构成稳定日频信号。风险敞口虽可按个股区分，但不足以形成该候选的独立投资逻辑，因此拒绝。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "低猪价通过压缩生猪售价和毛利率拖累养殖盈利，并触发存货跌价损失及生产性生物资产处置损失，使归母净利润由盈转亏。",
+      "reason": "原文机制要求以日频生猪现货价或期货价作为新增观测，并结合个股生猪收入占比、存货及生产性生物资产减值敏感度形成截面差异。Wind A股表索引仅提供股票行情、资金流和低频财务数据，没有生猪现货或期货价格表；若用股价或生猪养殖股行业股价代替猪价，会把结果变量当作外生冲击，属于循环论证并改变原文机制，无法满足真实日频观测要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将猪价下行与生猪售价、毛利率、存货跌价、生产性生物资产处置损失及归母净利润转亏串联，具备投资判断与传导机制。日频可用生猪现货或期货价格形成新增观测，截面可按生猪收入敞口、完全成本、存货及生物资产减值敏感度区分个股。",
+          "generalization": {
+            "core_mechanism": "生猪价格下跌导致生猪售价和毛利率下降，并提高存货跌价及生产性生物资产处置损失，最终拖累养殖利润和归母净利润；猪价企稳前盈利与估值承压。",
+            "generalized_logic": "适用于以生猪养殖为主要收入来源、披露生猪销量或收入、并存在存货及生产性生物资产的上市公司；不再限定巨星农牧和1H26。",
+            "removed_constraints": [
+              "解除案例公司和单期亏损数据限制，按具备生猪养殖业务的股票集合计算",
+              "解除仅使用1H26具体损失金额的限制，保留价格、利润和减值传导"
+            ],
+            "retained_constraints": [
+              "猪价是核心收入与利润驱动",
+              "生猪养殖收入占比、成本、存货和生物资产是必要的个股敞口",
+              "低价触发减值是机制的一部分，不能只用价格动量替代"
+            ],
+            "proxies": [
+              "日频生猪现货价或生猪期货价格：捕捉售价冲击；在期货流动性不足或现货报价非市场化时失效",
+              "个股生猪收入占比、销量、完全成本、存货和生物资产占比：构造价格冲击敞口；在业务结构突变或披露口径变化时失效"
+            ],
+            "daily_driver": "每日生猪现货价或期货价变动，结合最新披露的销量、收入占比和成本形成个股盈利压力信号。",
+            "cross_section": "各股生猪收入占比、销量规模、完全成本、存货及生产性生物资产减值敏感度不同，因此同一猪价冲击下盈利和估值压力不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "生猪和商品猪出栏量快速增长，但猪价下跌幅度更大，形成量增价减，出栏量仅部分对冲营收下滑。",
+      "reason": "该机制需要日频猪价与月度或季度出栏量共同形成量价相对变化。Wind A股表索引没有日频生猪价格数据，出栏量或销量属于低频披露；仅用低频出栏量无法逐日更新信号，用股价替代猪价又会改变原文的量价对冲机制，因此不能合规量化。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文把出栏量增长与猪价下跌对营收的对冲关系写清楚，价格仍是主导变量，具备营收弹性机制。日频可用生猪价格作为新增观测，月度或季度出栏量作为低频敞口辅助；截面按出栏增速、销量规模和价格敏感度区分。",
+          "generalization": {
+            "core_mechanism": "出栏量增长带来销量增加，部分对冲猪价下跌；但猪价跌幅更大时营收仍下降，价格主导营收弹性。",
+            "generalized_logic": "适用于披露月度或季度生猪销量或出栏量的生猪养殖公司；用日频猪价冲击与低频出栏增长构造营收弹性。",
+            "removed_constraints": [
+              "解除巨星农牧、1H26以及47%/20%等具体案例数值限制",
+              "解除仅观察单一公司出栏量的限制"
+            ],
+            "retained_constraints": [
+              "必须具备生猪销量或出栏量披露",
+              "猪价仍是营收弹性的主导变量",
+              "出栏增长只作为部分对冲，不能脱离价格单独判断"
+            ],
+            "proxies": [
+              "日频生猪现货价或期货价格：捕捉售价变动；在报价不连续或期货流动性不足时失效",
+              "月度或季度出栏量、商品猪销量和生猪收入占比：构造销量敞口；在披露频率低或口径变化时失效"
+            ],
+            "daily_driver": "每日生猪价格变动，结合最新出栏量增速形成量价相对变化信号。",
+            "cross_section": "各股出栏量增速、商品猪占比、销量规模和区域售价暴露不同，导致相同猪价变化下营收影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "完全成本下降和PSY提升改善单位养殖盈利，是周期底部生存和盈利修复的核心；公司目标4Q26完全成本降至12.0元/千克以内，长期PSY 33、完全成本11元/千克。",
+      "reason": "该机制需要日频生猪价格与玉米、豆粕等饲料原料价格构造单位毛利环境，并以完全成本、PSY等低频截面条件区分个股抗压能力。Wind A股表索引没有生猪及饲料原料的日频商品价格表，完全成本和PSY披露频率低且覆盖不完整；缺少真实日频驱动变量，无法构造符合要求的日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将淘汰低效种猪、生产管理和育种改良带来的PSY提升、完全成本下降与单位养殖盈利改善相连，构成成本领先抗压机制。日频可用生猪价格和饲料原料价格构造单位毛利环境，完全成本和PSY作为低频截面条件；截面按成本与种猪效率区分。",
+          "generalization": {
+            "core_mechanism": "淘汰低效种猪、加强生产管理和育种改良提升PSY并降低完全成本，从而改善单位头均利润，使成本领先者在猪价低迷期更抗压并具备盈利修复空间。",
+            "generalized_logic": "适用于披露完全成本、PSY或种猪效率的生猪养殖公司；用日频猪价和饲料成本构造行业单位毛利变化，以个股成本与效率作为截面条件。",
+            "removed_constraints": [
+              "解除巨星农牧、4Q26成本目标和长期PSY/成本目标的案例限制",
+              "解除精确成本数值和单期效率数据的限制"
+            ],
+            "retained_constraints": [
+              "完全成本和PSY或种猪效率是核心变量",
+              "成本领先者抗压是投资含义",
+              "需要猪价与饲料成本环境作为日频变化来源"
+            ],
+            "proxies": [
+              "日频生猪价格与玉米、豆粕等饲料原料期货价格：构造单位毛利环境；只能部分捕捉饲料成本，不能完整代表管理效率",
+              "公司完全成本、PSY、生产性生物资产和种群结构：构造成本与效率截面；在披露滞后或口径变化时失效"
+            ],
+            "daily_driver": "每日生猪价格和饲料原料价格变动，形成养殖单位毛利环境的新增信息。",
+            "cross_section": "各股完全成本、PSY、饲料转化效率和种群结构不同，导致相同猪价与饲料成本变化下单位盈利压力不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "3c399ecb93c65d2b24e4eb3e82c17b1bfb48f3347245d22719c1dd32cc416dda",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T082800_565470Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "3c399ecb93c65d2b24e4eb3e82c17b1bfb48f3347245d22719c1dd32cc416dda",
+    "source_line_count": 538,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "6_399717_1788232738000_6224063661156260979.md",
+  "source_index": 365
+}

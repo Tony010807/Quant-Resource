@@ -1,0 +1,328 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 11,
+    "started": 1797501001.5690129,
+    "tokens": "输入 86,896  输出 39,336  合计 126,232"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "立高食品（300973.SZ）财务费用与有息负债",
+      "mechanism": "原文指出26Q2财务费用率同比+0.5pct至1.2%，财务费用增加主要系可转债及银行借款利息、汇兑差额增加；有息负债和汇率变动传导至财务费用。",
+      "causal_chain": "报告判断可转债及银行借款利息、汇兑差额推高财务费用；若负债规模或汇率不利变动延续，净利率承压，利息保障倍数下降。预期投资含义是跟踪财务费用率、应付债券/借款余额、汇兑差额及利息保障倍数。",
+      "observable_variables": [
+        "财务费用率及同比",
+        "应付债券/可转债余额",
+        "短期借款/银行借款",
+        "汇兑差额",
+        "利息保障倍数",
+        "归母净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确有息负债利息和汇兑差额推高财务费用并压制净利率、利息保障倍数，具备投资传导。日度利率、信用利差和汇率是真实日频新增信息，可与个股有息负债和外汇敞口结合形成每日财务费用压力；各股浮动利率债务占比、外币净敞口和利息保障倍数不同，可形成同日截面差异，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "有息负债及外币敞口在利率或汇率不利变动时推高财务费用，压低净利率和利息保障倍数。",
+        "generalized_logic": "将该机制推广至有披露有息负债、浮动利率占比和外币敞口的非金融上市公司：每日利率与汇率变化叠加个股敞口，形成同日可比的财务费用压力信号；不限定食品行业和立高食品。",
+        "removed_constraints": [
+          "解除案例公司立高食品及2026Q2单季限制，机制可适用于任何有债务和汇率敞口的非金融企业。",
+          "解除可转债或银行借款的特定融资形式，保留利息和汇兑对财务费用的传导。",
+          "解除食品行业限制，因财务费用机制跨行业通用。"
+        ],
+        "retained_constraints": [
+          "保留非金融企业范围，避免银行等金融机构的利息支出属于主营成本而口径不同。",
+          "必须能取得有息负债、浮动或固定利率结构、外币债务或外币收入敞口及利息保障倍数等必要条件。",
+          "需考虑利息资本化、可转债会计处理和套保，保持财务费用口径可比。"
+        ],
+        "proxies": [
+          "日度基准利率或市场利率变化乘以浮动利率有息负债占比；捕捉利息费用压力，失效于固定利率占比高或已充分套保。",
+          "日度人民币汇率变化乘以外币净敞口；捕捉汇兑损益压力，失效于敞口数据滞后或套保对冲。",
+          "利息保障倍数和短期债务占比作为脆弱性分组；低频数据辅助确定暴露程度。"
+        ],
+        "daily_driver": "每日新增的基准利率、信用利差和汇率变动，以及由此更新的个股财务费用压力。",
+        "cross_section": "各股浮动利率债务占比、外币净敞口、利息保障倍数、债务期限和套保比例不同，导致同日利率或汇率冲击下财务费用和净利率压力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文指出奶油收入同比+15.1%，其中UHT奶油收入近5亿元、同比约+30%，其他烘焙原料同比+45.3%，主要受油脂、肉松等新品类带动；新品放量是产品结构升级和收入增长的重要来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持高增品类收入占比提升可支撑收入预测的投资逻辑，但奶油、UHT奶油、其他烘焙原料收入及新品销量均为半年报/季报披露的B2B分产品数据，缺乏可靠日频销售来源，日频只能沿用旧值或依赖不可得渠道数据，故 has_daily_signal=false。该分产品增长与占比规则可在有分产品披露的食品公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文指出冷冻烘焙食品26H1同比+1.0%，26Q2估算同比约+17%，在Q1高基数下滑后恢复较快增长；高基数后的恢复反映需求或渠道改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将冷冻烘焙Q2恢复视为需求或渠道改善信号，并影响整体收入判断，具备投资传导；但分产品季度收入、同比及高基数影响只能按季度或半年披露，没有与机制直接相关的日频新增观测，故 has_daily_signal=false。季度分产品收入加速规则可在有分产品披露的公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文指出水果制品/酱料收入分别同比-12.8%/-10.6%，是产品结构中的下滑项。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "水果制品和酱料收入下滑可作为整体收入预测的下行拖累变量，原文支持这一负面传导；但分品类收入及占比为定期披露，缺少日频品类销售来源，故 has_daily_signal=false。该品类收入降幅与占比规则可在有分品类披露的食品公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文判断流通渠道延续恢复，26H1收入占比约47%、同比近+6%，26Q2估算收入约6.0亿元、同比约+11%；渠道恢复带动收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "流通渠道恢复通过渠道收入增速和占比支撑整体收入，逻辑成立；但流通渠道收入及占比为半年/季度披露，缺少真实日频渠道销售数据，日频无法直接刻画，故 has_daily_signal=false。渠道收入增速和占比规则可在有渠道拆分的消费公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文指出商超渠道26H1收入占比约33%、同比近+10%，26Q2估算收入约3.6亿元、同比约+42%，受创新单品及地方商超调改带动实现较快增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "商超渠道高增及创新单品、地方商超调改可支撑收入并抵消其他渠道下滑，投资逻辑成立；但商超渠道收入、创新单品表现和调改进展均非日频公开数据，故 has_daily_signal=false。渠道增速与占比规则可在有渠道披露的消费公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文指出餐饮茶饮及新零售渠道26H1收入占比约20%、同比低个位数增长，26Q2估算收入约2.0亿元、同比约-15%，下降主要系公司主动优化部分定制类产品结构。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "餐饮茶饮及新零售渠道收入下降与主动优化定制产品结构相关，可能短期承压、中期改善渠道质量或毛利率，具备条件式投资传导；但渠道收入、定制类产品占比和结构变化为定期披露或公司内部信息，无日频来源，且结构优化对毛利率的方向仍需验证，故 has_daily_signal=false。渠道结构与收入降幅规则可在有渠道拆分的公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文标题和正文指出收入环比提速，26Q2收入同比+12.9%，较Q1明显提速；季度收入增速加速反映需求或渠道恢复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "季度收入同比加速可作为基本面动量并影响收入预测和盈利修复预期，投资逻辑成立；但营业收入同比和环比变化为季度披露，日度价格或成交动量并非原文收入机制，故 has_daily_signal=false。季度收入增速加速规则可在有财报数据的公司间形成截面比较，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文指出26Q2毛利率同比-0.8pct至29.9%，渠道结构变化影响毛利率水平；渠道收入占比变化会传导至综合毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道收入占比变化传导至综合毛利率和净利率，具备盈利预测意义；但渠道结构、毛利率和净利率为半年/季度披露，缺少日频渠道结构与毛利率来源，故 has_daily_signal=false。渠道占比与毛利率关系可在有渠道拆分和毛利披露的公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文指出采购及物流优化部分对冲新产能爬坡压力，但新产能爬坡仍对毛利率形成压力；成本优化与产能释放节奏共同影响毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "新产能爬坡成本与采购物流优化共同影响毛利率，具备成本传导和盈利预测意义；但产能爬坡进度、采购优化和物流优化多为公司内部或定期披露信息，日度商品价格和运价只能部分代理采购成本，不能刻画产能爬坡且会改变原文机制，故 has_daily_signal=false。产能投放与成本暴露可在制造业公司间比较，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文指出26Q2管理费用率同比+0.6pct至6.3%，管理费用增加主要系广州产能搬迁储备、总部基地扩容及信息化、自动化投入；这些投入短期推高费用率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产能搬迁、总部扩容及信息化自动化投入推高管理费用率并压制短期净利率，存在成本传导；但管理费用率、在建工程和资本开支为定期披露，相关投入进度无真实日频观测，故 has_daily_signal=false。管理费用率和资本开支规则可在有财报数据的公司间复用，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原文预计2026-2028年营业收入和归母净利润，2026年归母净利润同比下降、2027年恢复增长，对应PE逐年下降；参考可比公司给予2026年22倍PE，对应合理价值35.53元/股，维持买入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有盈利恢复兑现后估值向目标PE修复的投资判断，但目标PE、合理价值和盈利预测均为分析师静态或低频判断；日度价格只能改变实际PE，不能提供盈利恢复的每日新增信息，且22倍目标PE和35.53元合理价值是公司个案常数，无法形成通用同日截面规则，故 has_daily_signal=false、is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原文风险提示列出行业景气度不及预期、竞争加剧、渠道扩张不及预期、食品安全风险；这些负面情景会压制收入、利润或估值。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅罗列行业景气、竞争、渠道扩张和食品安全等风险，没有给出可量化传导、方向或明确可观测变量，不足以构成投资逻辑因子；这些风险也非统一日频可观测变量，食品安全还是未定义的事件驱动风险，故三项均不成立。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "InterestRateFXExpensePressure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: candidate_0011的核心机制要求日频利率/汇率冲击与个股有息负债、浮动利率债务占比、外币净敞口和利息保障倍数交互。上一方案已确认当前wind_catalog缺少日频SHIBOR/利率序列、USD/CNY汇率、浮动利率债务占比及外币负债减外币资产净敞口字段；AShareFinancialExpense与AShareBalanceSheet仅提供低频报表科目，无法构造每日变化的利率或汇率压力，且外币报表折算差额不能等同于外币净负债敞口。若仅用财务费用率、有息负债和利息保障倍数，信号只在财报发布时更新，不满足日频要求；若改用日线价格、成交或资金流等替代，则会改变原文的利息与汇兑费用传导机制。因此无合理替代方案，拒绝该候选。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确有息负债利息和汇兑差额推高财务费用并压制净利率、利息保障倍数，具备投资传导。日度利率、信用利差和汇率是真实日频新增信息，可与个股有息负债和外汇敞口结合形成每日财务费用压力；各股浮动利率债务占比、外币净敞口和利息保障倍数不同，可形成同日截面差异，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "有息负债及外币敞口在利率或汇率不利变动时推高财务费用，压低净利率和利息保障倍数。",
+            "generalized_logic": "将该机制推广至有披露有息负债、浮动利率占比和外币敞口的非金融上市公司：每日利率与汇率变化叠加个股敞口，形成同日可比的财务费用压力信号；不限定食品行业和立高食品。",
+            "removed_constraints": [
+              "解除案例公司立高食品及2026Q2单季限制，机制可适用于任何有债务和汇率敞口的非金融企业。",
+              "解除可转债或银行借款的特定融资形式，保留利息和汇兑对财务费用的传导。",
+              "解除食品行业限制，因财务费用机制跨行业通用。"
+            ],
+            "retained_constraints": [
+              "保留非金融企业范围，避免银行等金融机构的利息支出属于主营成本而口径不同。",
+              "必须能取得有息负债、浮动或固定利率结构、外币债务或外币收入敞口及利息保障倍数等必要条件。",
+              "需考虑利息资本化、可转债会计处理和套保，保持财务费用口径可比。"
+            ],
+            "proxies": [
+              "日度基准利率或市场利率变化乘以浮动利率有息负债占比；捕捉利息费用压力，失效于固定利率占比高或已充分套保。",
+              "日度人民币汇率变化乘以外币净敞口；捕捉汇兑损益压力，失效于敞口数据滞后或套保对冲。",
+              "利息保障倍数和短期债务占比作为脆弱性分组；低频数据辅助确定暴露程度。"
+            ],
+            "daily_driver": "每日新增的基准利率、信用利差和汇率变动，以及由此更新的个股财务费用压力。",
+            "cross_section": "各股浮动利率债务占比、外币净敞口、利息保障倍数、债务期限和套保比例不同，导致同日利率或汇率冲击下财务费用和净利率压力不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "InterestRateFXExpensePressure",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "Financial Expense Pressure",
+            "logic": "原文指出财务费用增加主要系可转债及银行借款利息、汇兑差额增加，26Q2财务费用率同比+0.5pct至1.2%，并进一步压制归母净利率和利息保障倍数。将该机制推广为：每日利率与汇率的不利变动叠加个股浮动利率有息负债和外币净负债敞口，形成财务费用压力；利息保障倍数越低，同等敞口对净利率和偿债能力的边际压力越大。个股差异来自浮动利率债务规模、外币净负债敞口、总资产和利息保障倍数，因此同一日利率或汇率冲击对不同股票产生不同财务费用压力，预期高压力股票未来收益较低。",
+            "formula": "((Delta20(IR_1Y_SHIBOR)/100) * (ST_BORROW + CUR_LTD + LT_BORROW + BONDS_PAYABLE) * FLOAT_RATE_SHARE + (Delta20(USDCNY)/USDCNY) * FX_NET_LIABILITY) / (TOTAL_ASSETS * (1 + MAX(INTEREST_COVERAGE, 0)))",
+            "operators": {
+              "DELTA20": "20个交易日差分：x_t - x_{t-20}；min_periods=21；不做填充；分别作用于日频IR_1Y_SHIBOR和USDCNY序列。",
+              "MAX": "逐元素最大值：MAX(x,0)在x>0时返回x，否则返回0；用于将INTEREST_COVERAGE下限截断为0。"
+            },
+            "inputs": {
+              "IR_1Y_SHIBOR": "1年期SHIBOR，单位：百分比，日频；观察日及前20个交易日实际可得值，用于代理浮动利率有息负债的基准利率变化。",
+              "USDCNY": "美元兑人民币汇率，单位：人民币/美元，日频；观察日及前20个交易日实际可得值，用于计算汇率变化。",
+              "ST_BORROW": "短期借款，单位：人民币元，来自最新已披露资产负债表；按观察日实际可得版本对齐。",
+              "CUR_LTD": "一年内到期的长期负债，单位：人民币元，来自最新已披露资产负债表；按观察日实际可得版本对齐。",
+              "LT_BORROW": "长期借款，单位：人民币元，来自最新已披露资产负债表；按观察日实际可得版本对齐。",
+              "BONDS_PAYABLE": "应付债券（含可转债），单位：人民币元，来自最新已披露资产负债表；按观察日实际可得版本对齐。",
+              "FLOAT_RATE_SHARE": "有息负债中浮动利率部分占比，单位：小数，来自最新已披露债务结构或附注；缺失不填充。",
+              "FX_NET_LIABILITY": "外币净负债敞口，单位：人民币元，定义为外币负债减外币资产，来自最新已披露报表或附注；正值表示人民币贬值时产生汇兑损失压力。",
+              "TOTAL_ASSETS": "总资产，单位：人民币元，来自最新已披露资产负债表；按观察日实际可得版本对齐。",
+              "INTEREST_COVERAGE": "利息保障倍数，单位：倍，定义为EBIT/利息费用，来自最新已披露财务指标；负值或缺失按公式MAX处理，缺失不填充。"
+            },
+            "daily_update_variables": [
+              "IR_1Y_SHIBOR",
+              "USDCNY"
+            ],
+            "daily_change_mechanism": "每个交易日新增的1年期SHIBOR和USD/CNY观测会更新20日变化量，在个股浮动利率债务、外币净负债敞口、总资产和利息保障倍数固定时改变财务费用压力信号；若利率和汇率无变化，信号可保持不变，不使用日历、填充或噪声制造变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；利率和汇率使用20个交易日变化窗口；财务敞口和利息保障倍数使用观察日之前最新已披露报告，按实际可得时间对齐，不使用未来信息；2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较每日财务费用压力：分子为浮动利率有息负债的利率敏感性与外币净负债的汇率敏感性之和，分母用总资产和利息保障倍数缩放；数值越高表示利率或汇率不利变动对财务费用和净利率的压力越大，预期未来收益越低。",
+            "expected_direction": -1,
+            "assumptions": [
+              "1年期SHIBOR作为浮动利率企业债务成本的日频代理；LPR等低频利率不用于制造日频变化。",
+              "USD/CNY日频汇率作为外币敞口折算变化的代理；FX_NET_LIABILITY按外币负债减外币资产定义，正值表示人民币贬值带来汇兑损失压力。",
+              "FLOAT_RATE_SHARE、外币净负债敞口和利息保障倍数来自最新已披露报告或附注；若无法取得则保留缺失，不进行插值或填充。",
+              "利息保障倍数在分母中经MAX(INTEREST_COVERAGE,0)截断，负值按0处理以限制分母符号；该处理是研究约定，不改变原文的偿债脆弱性方向。",
+              "金融企业利息支出属于主营成本，财务费用口径与非金融企业不可比，按缺失处理；该条件为机制可比性要求，不构成固定股票池。",
+              "可转债计入应付债券，未单独调整会计计量和套保影响；该简化可能引入噪声，但不改变利率和汇率敞口的方向。",
+              "所有输入按观察日实际可得版本对齐，缺失不虚构；2020-01-01之前记录不读取。"
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "3db725e91b0294da031d892b0b4c484e6d9c037f4356d84c72a17b013cfd2f12"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "IR_1Y_SHIBOR：当前 wind_catalog 未提供日频 SHIBOR 或利率序列表及对应字段，无法取得1年期SHIBOR观察值与前20个交易日值。",
+              "USDCNY：当前 wind_catalog 未提供美元兑人民币汇率日频表及对应字段，无法计算汇率变化。",
+              "FLOAT_RATE_SHARE：当前 wind_catalog 未提供有息负债浮动利率占比、债务结构或相关附注字段，无法重建该变量。",
+              "FX_NET_LIABILITY：当前 wind_catalog 未提供外币负债和外币资产敞口字段；AShareBalanceSheet 中外币报表折算差额不能等同于外币负债减外币资产，故无法按定义重建该变量。",
+              "因核心日频驱动变量及敞口构成变量缺失，公式无法完整重建，mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：IR_1Y_SHIBOR：当前 wind_catalog 未提供日频 SHIBOR 或利率序列表及对应字段，无法取得1年期SHIBOR观察值与前20个交易日值。；USDCNY：当前 wind_catalog 未提供美元兑人民币汇率日频表及对应字段，无法计算汇率变化。；FLOAT_RATE_SHARE：当前 wind_catalog 未提供有息负债浮动利率占比、债务结构或相关附注字段，无法重建该变量。；FX_NET_LIABILITY：当前 wind_catalog 未提供外币负债和外币资产敞口字段；AShareBalanceSheet 中外币报表折算差额不能等同于外币负债减外币资产，故无法按定义重建该变量。；因核心日频驱动变量及敞口构成变量缺失，公式无法完整重建，mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: candidate_0011的核心机制要求日频利率/汇率冲击与个股有息负债、浮动利率债务占比、外币净敞口和利息保障倍数交互。上一方案已确认当前wind_catalog缺少日频SHIBOR/利率序列、USD/CNY汇率、浮动利率债务占比及外币负债减外币资产净敞口字段；AShareFinancialExpense与AShareBalanceSheet仅提供低频报表科目，无法构造每日变化的利率或汇率压力，且外币报表折算差额不能等同于外币净负债敞口。若仅用财务费用率、有息负债和利息保障倍数，信号只在财报发布时更新，不满足日频要求；若改用日线价格、成交或资金流等替代，则会改变原文的利息与汇兑费用传导机制。因此无合理替代方案，拒绝该候选。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "447a52ddb0f699a602724ed33d0068db93797c8c765188a2db01e336956353da",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T095339_418273Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "447a52ddb0f699a602724ed33d0068db93797c8c765188a2db01e336956353da",
+    "source_line_count": 327,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "14_500056191_20260830_833030469027158199.md",
+  "source_index": 70
+}

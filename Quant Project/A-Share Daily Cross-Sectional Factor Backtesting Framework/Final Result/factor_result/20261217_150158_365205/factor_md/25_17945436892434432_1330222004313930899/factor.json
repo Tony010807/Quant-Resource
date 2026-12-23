@@ -1,0 +1,376 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797578266.6440322,
+    "tokens": "输入 75,085  输出 67,714  合计 142,799"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "HBM价格与GPU毛利率",
+      "mechanism": "高带宽内存（HBM）价格超预期上涨导致英伟达毛利率承压，Q3毛利率预计下降、Q4触底后下一财年回升；HBM涨价对存储供应链和GPU成本端形成相反影响。",
+      "causal_chain": "HBM价格超预期上涨→GPU物料成本上升→英伟达毛利率承压→HBM/存储供应链价格和盈利受益，而GPU厂商毛利率受挤压。",
+      "observable_variables": [
+        "HBM价格变化",
+        "英伟达Q3毛利率指引",
+        "英伟达Q4毛利率指引",
+        "英伟达下一财年毛利率指引",
+        "HBM供给紧张程度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s132"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确HBM价格超预期上涨挤压GPU毛利率，反向对应存储/HBM供给方的价格与盈利改善，具备投资传导；日频可用存储现货价格或存储价格指数代理HBM供需紧张，并按个股存储收入暴露与GPU/HBM成本暴露构造同日截面差异。代理在HBM合约价与通用存储现货分化时失效，需以合约价和公司披露辅助验证。",
+      "generalization": {
+        "core_mechanism": "HBM/存储价格上行→GPU/加速器厂商物料成本上升、毛利率承压；同时存储芯片、模组、HBM封装等供给方收入与盈利改善。",
+        "generalized_logic": "将英伟达单一案例推广为：对具备存储价格暴露的股票，按日度存储价格变化与其收入或成本暴露方向构造排序或多空信号；不限定英伟达或单一存储厂商，也不限定市场。",
+        "removed_constraints": [
+          "解除对英伟达单一公司和单次财报的限定，机制适用于所有HBM/存储成本或收入暴露可识别的上市公司。",
+          "解除A股或美股市场限制，按每日有效数据确定股票池。",
+          "不要求原文列出日频HBM价格，允许用日度存储现货价格或存储价格指数作为供需紧张代理。"
+        ],
+        "retained_constraints": [
+          "必须保留HBM/存储价格既是GPU成本项又是存储厂收入项这一必要条件。",
+          "必须区分收入端受益的存储/HBM供应链与成本端受压的GPU/加速器厂商。",
+          "代理必须与HBM供需紧张同向；若只是同板块行情或无关商品价格，则不能使用。"
+        ],
+        "proxies": [
+          "日度DRAM/存储现货价格或存储价格指数：捕捉存储供需紧张和HBM定价周期；失效于HBM合约价与通用DRAM现货走势分化，或HBM供给由长协锁价时。",
+          "公司存储/HBM收入占比、HBM封装测试收入占比、GPU/HBM采购成本占比：构造个股暴露；失效于业务结构快速变化或披露滞后。"
+        ],
+        "daily_driver": "每日存储现货价格或存储价格指数的变化，以及公司层面每日新增的HBM/存储订单、扩产、合约价披露等事件。",
+        "cross_section": "各股对存储价格的方向性暴露不同：存储芯片、模组、HBM封装公司为正暴露，GPU/加速器及高HBM成本公司为负暴露；按暴露强度形成同日可比差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "移动互联网流量和DOU较快增长，带动网络承载与光互联扩容需求，报告因此将光通信列为优选方向。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有‘流量/DOU增长→网络承载与光互联扩容→光模块/光纤光缆受益’的传导，属于投资逻辑；但移动互联网流量、DOU、5G用户和千兆宽带用户均为工信部月度行业统计，不能形成每日新增的个股观测，月度发布也不宜插值成日频。截面可用光通信收入占比等个股暴露构造同日差异，故仅日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "AI驱动带宽增长，在1.6T及更高速率下铜缆可靠传输距离急剧缩短，加速数据中心从铜缆向光连接转变，光电路开关、NPO/CPO及scale-across光纤连接成为增长机会。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "‘AI带宽增长→高速率下铜缆可靠距离不足→数据中心转向光连接’是清晰的投资传导；但互联速率、铜缆距离和光连接采用情况属于技术演进和低频产业变量，没有每日新增的个股观测。若改用股价日收益则只是行情拼接，不是原文机制。截面可按光连接收入暴露与铜连接暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "OCS可部署于机架内部并绕开故障GPU/TPU进行流量路由，在大规模计算场景中价值突出；客户参与范围超预期、最大客户订单大幅增加，且此前对OCS市场规模的估算可能明显偏低。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "OCS因低功耗、低损耗和故障绕行获得采用，客户订单与市场空间上修可传导至OCS供应链，具备投资逻辑；但客户参与、最大客户订单和市场规模估算均为低频或事件信息，原文仅依赖Lumentum/Google个案披露，缺少可每日更新且覆盖多股的OCS订单序列。截面可按OCS收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "CPO与NPO被视为近期最大机遇，NPO近期机会预计大于CPO且需求比预期提前；公司计划向这些架构供应高功率激光器和外部光源，部分NPO客户将获完整ELS供应。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "NPO/CPO需求提前→高功率激光器/ELS需求增加→受设备安装、认证和磷化铟衬底约束的供应商受益，传导成立；但需求出现时间、客户认证、设备安装和衬底供给均为低频或事件变量，没有每日新增的个股观测。截面可按NPO/CPO/ELS收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "200G EML平均售价较100G约翻倍，Lumentum与Broadcom为两大供应商且短期竞争有限；EML在800G和1.6T收发器市场占比较高，3.2T硅光子可能面临技术限制，有望同时提升EML出货量和份额。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "高速率光模块升级→EML单颗价值量提升且份额维持高位→EML供应商受益，具备投资逻辑；但200G/100G EML平均售价、EML在800G/1.6T的份额和3.2T硅光进展均为低频或事件信息，缺少每日更新的EML价格或份额序列。截面可按EML收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "数据中心超容和社区抵制可能使运营商建设分散的小型设施，从而增加光纤连接需求；scale-across业务被低估。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "数据中心超容和社区抵制→运营商可能建设分散式小型设施→跨数据中心光纤连接需求增加，构成投资假设；但超容、社区抵制和选址建设是零散新闻事件，原文使用‘可能’，且没有每日新增的个股观测。截面可按光纤光缆/scale-across收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "5G网络建设稳步推进、千兆光纤宽带网络建设有序推进，5G基站、10G PON端口、FTTH/O端口和互联网宽带接入端口持续增长，带动通信设备与光纤光缆需求。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "5G和千兆光网建设→基站、PON端口和光纤接入端口增长→通信设备/光纤光缆需求提升，传导成立；但5G基站、10G PON端口、FTTH/O端口等均为工信部月度行业统计，不能形成每日新增的个股信号。截面可按通信设备/光纤收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "英伟达二季度业绩超预期，数据中心营收环比增长，Q3营收指引和下一财年约50%的营收增长指引显示AI算力需求强劲；供应链限制意味着需求可能高于指引，AI数据中心及相关光互联需求可见度较高。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "英伟达数据中心营收和指引→AI算力资本开支预期→数据中心内部及集群间光互联/AIDC需求，属于投资传导；但英伟达业绩和指引是季度事件，供应链限制为定性信息，没有每日新增的AI资本开支观测。若用NVDA日收益作代理，则变成市场行情拼接而非原文盈利指引机制。截面可按AI数据中心收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "英伟达披露每吉瓦数据中心营收从Hopper到Grace Blackwell再到Vera Rubin呈指数级上升，意味着同样规模的电力和土地带来更高产值，提升AI数据中心及整机柜系统的价值密度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "AI服务器平台迭代→每GW数据中心营收提升→同样电力/土地下数据中心产值和基础设施价值量上升，可引申至AIDC及整机柜系统受益；但每GW营收是平台代际的单位经济数据，低频且非每日更新，没有每日新增的个股观测。截面可按AIDC/整机柜收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "Agentic AI已跨越临界点，智能体推理、计划和多次工具调用所需算力可能是人类的15到100倍，直接拉动Vera CPU需求；英伟达预计其CPU收入在下一财年翻倍以上，服务器CPU市场约200亿美元。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "Agentic AI提升单任务算力消耗→服务器CPU需求增加→Vera等服务器CPU收入增长，传导成立；但智能体采用程度、相对人类算力倍数和CPU收入指引均为季度或定性信息，没有每日新增的观测。截面可按服务器CPU供应链收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "电信业务总量保持增长但电信业务收入同比下降，移动通话、固定电话和短信等传统业务持续收缩，形成量收剪刀差，对运营商收入端形成压力；报告仍将运营商列为优选方向，其投资逻辑需由其他因素支撑并接受数据检验。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文显示电信业务收入同比下降、传统语音/短信持续收缩，虽将运营商列为优选方向，但没有给出正向传导机制；候选也承认推荐逻辑需由其他因素支撑，缺少‘投资判断→传导→预期收益’的完整链条。收入、业务量和用户数据为月度行业总量，且没有个股差异化选择规则，日频与截面均不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "报告看好AIDC方向；中报显示IDC公司业绩分化，润泽科技营收和归母净利润高增，而光环新网营收和归母净利润下滑，表明AIDC景气在不同公司间兑现程度不同。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "AI算力→IDC/AIDC需求→公司项目、上架率和盈利兑现分化→优选高兑现标的，具备投资逻辑；可用IDC公司营收、利润增速等构造截面差异。但中报财务为半年度低频，若只用披露日事件，原文未论证披露后收益漂移，不能形成每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "报告看好光通信和光纤光缆板块；相关公司中报业绩高增，新易盛、亨通光电、中天科技、剑桥科技等营收和归母净利润同比增长，验证光通信及光纤光缆景气。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "AI/数据中心需求→光通信/光纤光缆景气→相关公司营收利润高增→优选高增标的，具备投资逻辑；可用公司营收、利润增速构造截面差异。但中报为半年度低频，非每日新增观测；仅用披露日事件也缺少原文对事件后收益的论证。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "StoragePriceExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: Wind A股表索引中没有可映射的日度DRAM/HBM现货价格或存储价格指数，上一轮失败的核心缺口仍未解决。AShareEODPrices等表仅提供股票日行情；若用存储产业链股票的日收益构造代理，本质上只是同板块行情，违反generalization中“代理必须与HBM供需紧张同向，若只是同板块行情则不能使用”的保留约束。AShareMajorEvent、AShareAnnInf等公告事件表需要文本分类才能识别存储涨价事件，无法形成连续、可复现的日频价格冲击，且依赖未定义的文本算子或模型调用。AShareSalesSegment、AShareIncome等财务分项为低频数据，只能提供个股暴露，不能单独驱动日频信号。因此无法在保持“HBM/存储价格上行→GPU成本承压、存储供应链收入改善”机制及日频截面要求的前提下重构该因子，如实拒绝。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确HBM价格超预期上涨挤压GPU毛利率，反向对应存储/HBM供给方的价格与盈利改善，具备投资传导；日频可用存储现货价格或存储价格指数代理HBM供需紧张，并按个股存储收入暴露与GPU/HBM成本暴露构造同日截面差异。代理在HBM合约价与通用存储现货分化时失效，需以合约价和公司披露辅助验证。",
+          "generalization": {
+            "core_mechanism": "HBM/存储价格上行→GPU/加速器厂商物料成本上升、毛利率承压；同时存储芯片、模组、HBM封装等供给方收入与盈利改善。",
+            "generalized_logic": "将英伟达单一案例推广为：对具备存储价格暴露的股票，按日度存储价格变化与其收入或成本暴露方向构造排序或多空信号；不限定英伟达或单一存储厂商，也不限定市场。",
+            "removed_constraints": [
+              "解除对英伟达单一公司和单次财报的限定，机制适用于所有HBM/存储成本或收入暴露可识别的上市公司。",
+              "解除A股或美股市场限制，按每日有效数据确定股票池。",
+              "不要求原文列出日频HBM价格，允许用日度存储现货价格或存储价格指数作为供需紧张代理。"
+            ],
+            "retained_constraints": [
+              "必须保留HBM/存储价格既是GPU成本项又是存储厂收入项这一必要条件。",
+              "必须区分收入端受益的存储/HBM供应链与成本端受压的GPU/加速器厂商。",
+              "代理必须与HBM供需紧张同向；若只是同板块行情或无关商品价格，则不能使用。"
+            ],
+            "proxies": [
+              "日度DRAM/存储现货价格或存储价格指数：捕捉存储供需紧张和HBM定价周期；失效于HBM合约价与通用DRAM现货走势分化，或HBM供给由长协锁价时。",
+              "公司存储/HBM收入占比、HBM封装测试收入占比、GPU/HBM采购成本占比：构造个股暴露；失效于业务结构快速变化或披露滞后。"
+            ],
+            "daily_driver": "每日存储现货价格或存储价格指数的变化，以及公司层面每日新增的HBM/存储订单、扩产、合约价披露等事件。",
+            "cross_section": "各股对存储价格的方向性暴露不同：存储芯片、模组、HBM封装公司为正暴露，GPU/加速器及高HBM成本公司为负暴露；按暴露强度形成同日可比差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "StoragePriceExposure",
+            "entity": "具备营业总收入、至少一个存储/HBM或GPU/加速器分项营业收入，且外部日度存储价格指数可得的A股股票",
+            "family": "SupplyChainPriceExposure",
+            "logic": "原文判断HBM价格超预期上涨会推高GPU物料成本、压缩加速器厂商毛利率，同时改善存储/HBM供应链的收入与盈利。将该机制推广到A股：每日存储价格变化是共同冲击，个股差异来自其存储/HBM相关收入占比与GPU/加速器相关收入占比之差。存储/HBM收入占比高的公司在存储价格上涨时盈利预期改善；GPU/加速器收入占比高的公司则因HBM采购成本上升而承压。因此用净存储收入暴露乘以当日存储价格变化率构造截面因子，值越高表示该股对存储价格上涨的正向敏感度越强。",
+            "formula": "((STORAGE_HBM_REVENUE - ACCELERATOR_REVENUE) / TOTAL_REVENUE) * (MEMORY_PRICE_INDEX / lag(MEMORY_PRICE_INDEX, 1) - 1)",
+            "operators": {
+              "LAG": "对同一序列取上一交易日值；不分组，min_periods=1；若上一交易日值缺失，则当日因子缺失。MEMORY_PRICE_INDEX为共同日频序列，所有股票使用同一滞后值。"
+            },
+            "inputs": {
+              "STORAGE_HBM_REVENUE": "每只股票最近一期已公告的存储/HBM相关主营业务分项营业收入，单位元，低频（季/年），按公告日实际可得版本对齐；经业务分类确认无存储/HBM业务时取0，无法确认或未披露则缺失。",
+              "ACCELERATOR_REVENUE": "每只股票最近一期已公告的GPU/加速器相关主营业务分项营业收入，单位元，低频（季/年），按公告日实际可得版本对齐；经业务分类确认无GPU/加速器业务时取0，无法确认或未披露则缺失。",
+              "TOTAL_REVENUE": "每只股票同期营业总收入，单位元，低频（季/年），按公告日实际可得版本对齐；缺失或为零时因子缺失。",
+              "MEMORY_PRICE_INDEX": "外部日度DRAM/HBM现货价格指数（如TrendForce DRAM现货价指数），单位指数点，日频，于观察日开盘前可得；缺失则因子缺失。该序列为共同冲击，不在Wind A股表索引中，需上游提供。"
+            },
+            "daily_update_variables": [
+              "MEMORY_PRICE_INDEX"
+            ],
+            "daily_change_mechanism": "每个交易日用MEMORY_PRICE_INDEX当日值与上一交易日值计算存储价格变化率；该变化率乘以个股低频净存储收入暴露，因此每日价格观测会改变因子值；无当日或上一交易日价格时因子缺失。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；MEMORY_PRICE_INDEX取观察日及前一交易日；财务分项取观察日已公告的最新报告期，不晚于观察日；2020-01-01前数据不读取，窗口或基期不足保留缺失。",
+            "comparison": "截面比较个股净存储收入暴露与当日存储价格变化率的乘积；值越高表示存储价格上涨对该股盈利预期的正向敏感度越强，值越低表示GPU/加速器成本端受压。基准为个股自身收入结构，日度价格冲击为共同变量，个股差异来自存储/HBM与GPU/加速器收入占比之差。",
+            "expected_direction": 1,
+            "assumptions": [
+              "HBM合约价无日频公开数据，使用外部日度DRAM现货价格指数作为存储供需紧张的日频代理；当HBM合约价与通用DRAM现货走势分化或HBM由长协锁价时信号可能失效。",
+              "存储/HBM与GPU/加速器分项收入由上游按产品名称统一分类；无法识别或未披露的公司对应分项缺失，不强行归零。",
+              "用GPU/加速器收入占比代理HBM采购成本暴露，假设加速器业务收入越高，HBM成本敏感度越高；该代理忽略各公司HBM采购占比、库存和长协锁价差异。",
+              "财务分项按公告日实际可得版本对齐，不使用未来修订；无公告日或报告期缺失则因子缺失。",
+              "MEMORY_PRICE_INDEX为外部日频数据，不在Wind A股表索引中；若上游无法提供，因子整体缺失，不虚构覆盖。",
+              "不使用固定公司、行业或指数成分清单作为筛选条件；每日按公式所需数据确定覆盖。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成分项的产品/行业名称、营业收入、营业成本、报告期；结合定期报告披露日期按观察日实际可得的最新版本对齐，用于识别存储/HBM相关收入与GPU/加速器相关收入。",
+                  "分项名称的文本分类由上游统一规则完成；无法识别的分项不计入存储或加速器暴露。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业总收入、营业成本、报告期和报表类型；结合定期报告披露日期按观察日实际可得的最新版本对齐，用于计算分项收入占比分母。",
+                  "若营业总收入缺失或为零，因子缺失。"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告预计、实际及更正披露日期；用于确定观察日已可得的最新财务分项版本，避免使用未来修订数据。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "77d8f0e9ccbd9919116b14c05cfc9480b9bf1d6beedadda9030ad8afeb04aea7"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "MEMORY_PRICE_INDEX：公式必需的日度DRAM/HBM现货价格指数为外部共同序列，未在本次 wind_catalog 候选表（AShareSalesSegment、AShareIncome、AShareIssuingDatePredict）中找到可映射的 Wind 物理字段；缺少该日频驱动变量时因子无法计算。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：MEMORY_PRICE_INDEX：公式必需的日度DRAM/HBM现货价格指数为外部共同序列，未在本次 wind_catalog 候选表（AShareSalesSegment、AShareIncome、AShareIssuingDatePredict）中找到可映射的 Wind 物理字段；缺少该日频驱动变量时因子无法计算。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项的产品/行业名称、营业收入、营业成本及报告期；用于识别并汇总存储/HBM相关分项收入和GPU/加速器相关分项收入。",
+                "分项名称按上游统一分类规则识别；无法识别或未披露的分项不计入对应收入暴露。",
+                "财务分项按观察日已公告的最新报告期及实际可得版本对齐，不使用未来修订数据。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "营业总收入、营业成本、报告期和报表类型；用于提供同期营业总收入作为净存储收入暴露的分母。",
+                "按观察日已公告的最新报告期及实际可得版本对齐；营业总收入缺失或为零时因子缺失。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告预计、实际及更正披露日期；用于确定观察日已可得的最新财务分项和营业总收入版本，避免使用未来修订数据。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "MEMORY_PRICE_INDEX：公式必需的日度DRAM/HBM现货价格指数为外部共同冲击序列；本次 wind_catalog 的候选表（AShareSalesSegment、AShareIncome、AShareIssuingDatePredict）中未提供可映射的日度存储价格指数物理字段，缺少该日频驱动变量时因子无法计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：MEMORY_PRICE_INDEX：公式必需的日度DRAM/HBM现货价格指数为外部共同冲击序列；本次 wind_catalog 的候选表（AShareSalesSegment、AShareIncome、AShareIssuingDatePredict）中未提供可映射的日度存储价格指数物理字段，缺少该日频驱动变量时因子无法计算。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: Wind A股表索引中没有可映射的日度DRAM/HBM现货价格或存储价格指数，上一轮失败的核心缺口仍未解决。AShareEODPrices等表仅提供股票日行情；若用存储产业链股票的日收益构造代理，本质上只是同板块行情，违反generalization中“代理必须与HBM供需紧张同向，若只是同板块行情则不能使用”的保留约束。AShareMajorEvent、AShareAnnInf等公告事件表需要文本分类才能识别存储涨价事件，无法形成连续、可复现的日频价格冲击，且依赖未定义的文本算子或模型调用。AShareSalesSegment、AShareIncome等财务分项为低频数据，只能提供个股暴露，不能单独驱动日频信号。因此无法在保持“HBM/存储价格上行→GPU成本承压、存储供应链收入改善”机制及日频截面要求的前提下重构该因子，如实拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "988b7a48b621bb3a3d406437a27a13379bb28dd8cc43ace9c84e54e84c384ac1",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T072320_133476Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "988b7a48b621bb3a3d406437a27a13379bb28dd8cc43ace9c84e54e84c384ac1",
+    "source_line_count": 756,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 0,
+    "Semantic_Review": 0,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "25_17945436892434432_1330222004313930899.md",
+  "source_index": 225
+}

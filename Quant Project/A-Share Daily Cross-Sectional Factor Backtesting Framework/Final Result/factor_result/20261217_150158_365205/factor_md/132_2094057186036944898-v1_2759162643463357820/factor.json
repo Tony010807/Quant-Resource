@@ -1,0 +1,1259 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 23,
+    "reviewed": 10,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 14,
+    "started": 1797496966.0269008,
+    "tokens": "输入 271,212  输出 362,355  合计 633,567"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "高端白酒(贵州茅台、五粮液)的批价性价比与份额抢占",
+      "mechanism": "原文指出高端酒受益于“批价高性价比”和“产品高质价比”实现市场份额抢占，业绩端相对稳定",
+      "causal_chain": "投资判断：高端酒在行业出清阶段仍能保持业绩稳定；传导路径：批价相对产品品质与竞品具备性价比→渠道与消费者接受度提升→高端酒份额被抢占→收入与利润稳定；预期含义：批价性价比越高、份额提升越明显的高端酒，业绩稳定性越强",
+      "observable_variables": [
+        "飞天茅台当年散装/原装批发参考价",
+        "普五(八代)批发参考价",
+        "批价与终端零售价价差",
+        "高端白酒收入及利润同比增速",
+        "高端酒市场份额变化"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s105"
+        },
+        {
+          "source_id": "report_s239"
+        },
+        {
+          "source_id": "report_s245"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出“批价高性价比+产品高质价比→抢占份额→业绩稳定”的传导链，属可检验投资逻辑。批价与终端零售价均为公开、可日频更新的价格序列，能直接刻画渠道利润与需求强弱，因此满足日频。性价比是相对概念，可按各公司主力单品分别计算“批价/官方指导价、批价/终端零售价、批价与同价位竞品之差”，从而形成同日可比截面差异，而非仅有行业共同值。",
+      "generalization": {
+        "core_mechanism": "主力单品批价相对终端价/同价位竞品的性价比提升→渠道利润与消费者接受度改善→份额抢占→收入与利润稳定",
+        "generalized_logic": "迁移到任何具备公开日频批发参考价的高端消费品：以个股主力单品的“批价—终端价—竞品价”相对位置刻画渠道利润与需求强弱，进行同日横截面比较",
+        "removed_constraints": [
+          "案例公司（茅台、五粮液）限定解除，机制不依赖特定品牌",
+          "报告期26Q2与单季业绩事件的时点限定解除"
+        ],
+        "retained_constraints": [
+          "必须存在可靠的日频批发参考价与终端零售价序列",
+          "性价比必须相对同价位竞品或官方指导价计算，绝对价格水平无意义"
+        ],
+        "proxies": [
+          "批价/官方指导价、批价/终端零售价之比",
+          "个股主力单品批价与同价位竞品批价之差及其20日变化",
+          "批价连续下跌/上涨天数"
+        ],
+        "daily_driver": "主力单品批发参考价与终端零售价的日频更新（渠道利润与需求强弱的直接读数）",
+        "cross_section": "各公司主力单品所处价位、批价水平、价差空间与渠道利润不同"
+      }
+    },
+    {
+      "entity": "啤酒板块高端化与成本红利",
+      "mechanism": "原文指出26Q2啤酒板块高端化趋势延续且成本红利小幅体现，毛利率/净利率同比提升，盈利端表现积极",
+      "causal_chain": "投资判断：高端化与成本红利共同改善啤酒盈利；传导路径：产品结构升级→吨价提升→收入端改善，同时原材料与包材成本回落→毛利率提升→净利率提升；预期含义：吨价提升幅度与成本项回落幅度共同决定啤酒公司利润弹性",
+      "observable_variables": [
+        "啤酒销售吨价",
+        "啤酒板块及公司毛利率同比",
+        "啤酒板块及公司净利率同比",
+        "期间费用率、销售费用率同比",
+        "报告跟踪的原材料及包材价格(中国大麦进口平均单价、瓦楞纸市场价、聚酯瓶片主流价)"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s108"
+        },
+        {
+          "source_id": "report_s110"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "“高端化提升吨价+包材原料成本回落→毛利率净利率提升”构成完整投资传导链。成本端为真实日频可观测：大麦、铝、玻璃、瓦楞纸等有日频或周频现货报价，可按个股成本敞口转化为毛利率弹性。截面差异来自各公司原料/包材占营业成本比重、锁价比例与高端产品占比不同，可形成同日可比暴露，而非行业共同值。局限是吨价需季报辅助、锁价使传导滞后，需在代理说明中标注。",
+      "generalization": {
+        "core_mechanism": "产品结构高端化→吨价提升，同时原料与包材价格回落→毛利率、净利率同比改善",
+        "generalized_logic": "泛化为“产品结构升级强度（季报低频）×成本敞口（日频价格×个股成本占比）”的盈利弹性逻辑，适用于所有原料包材可日频跟踪的食品饮料公司",
+        "removed_constraints": [
+          "啤酒行业限定解除，可推广至使用同类包材的其他饮品/食品公司",
+          "案例公司（燕京、青岛、重庆、华润）与报告期解除"
+        ],
+        "retained_constraints": [
+          "必须存在可日频获取的原料/包材价格序列",
+          "需要个股成本结构与锁价信息以计算敞口，采购周期使传导存在滞后"
+        ],
+        "proxies": [
+          "大麦进口均价、铝锭、玻璃、瓦楞纸日频价格×个股对应成本占比",
+          "吨价同比与高端产品收入占比（季报辅助）",
+          "毛利率同比（验证变量）"
+        ],
+        "daily_driver": "原料与包材日频价格变动及其带来的成本压力方向",
+        "cross_section": "各公司成本敞口、锁价比例与高端产品占比不同"
+      }
+    },
+    {
+      "entity": "啤酒销量受天气与旺季影响",
+      "mechanism": "原文指出天气偏弱带来啤酒销量压力明显，短期厄尔尼诺叠加啤酒旺季逐步来临，啤酒终端动销有望改善",
+      "causal_chain": "投资判断：天气是啤酒短期销量的重要扰动，旺季与厄尔尼诺可能带来动销改善；传导路径：气温/天气变化→终端消费与餐饮场景需求→啤酒销量→收入与业绩；预期含义：天气偏弱阶段销量承压，天气转暖与旺季来临时销量与动销弹性回升",
+      "observable_variables": [
+        "气温/天气异常指标(厄尔尼诺相关)",
+        "啤酒月度产量及当月同比",
+        "啤酒终端动销与销量",
+        "餐饮收入当月同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s108"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "“天气偏弱压销量、旺季与厄尔尼诺带来动销改善”是明确的短期需求传导逻辑，且天气是真正意义的每日新增外生观测（气温、降水、高温日数），不依赖任何行情拼接。截面差异来自各公司销售区域分布不同：把日频区域天气异常按个股区域收入权重加权，可得到同日可比的个股天气敞口。局限是区域收入结构为年报低频，权重更新慢，且渠道库存与促销可能抵消天气影响，需在代理中说明。",
+      "generalization": {
+        "core_mechanism": "天气/气温异常→餐饮与即饮消费场景需求变化→啤酒销量→收入与业绩",
+        "generalized_logic": "迁移为“季节性饮品公司的区域天气敞口”：日频气温/降水相对历史同期异常，按个股区域销售权重加权，仅在旺季窗口内有效",
+        "removed_constraints": [
+          "啤酒行业限定可放宽至其他季节性饮品",
+          "案例公司推荐与报告期限定解除"
+        ],
+        "retained_constraints": [
+          "天气必须发生在消费旺季窗口才有销量传导",
+          "需要个股区域收入分布作为敞口权重",
+          "事件（异常天气/厄尔尼诺）本身不得从逻辑中删除"
+        ],
+        "proxies": [
+          "每日气温距平、降水距平、连续高温日数，按区域收入加权",
+          "啤酒月度产量与餐饮收入当月同比（低频校准）"
+        ],
+        "daily_driver": "每日气温与降水相对历史同期的异常程度",
+        "cross_section": "各公司区域销售分布、旺季销量占比与产品即饮属性不同"
+      }
+    },
+    {
+      "entity": "软饮料板块原料锁价能力、库存缓冲与PET价格",
+      "mechanism": "原文指出头部企业具备较强原料锁价能力和库存缓冲空间，中长期若供应紧张局势改善、PET价格高位回落，板块成本压力将逐步缓解",
+      "causal_chain": "投资判断：软饮料短期回调源于盈利预期担忧，成本压力可控；传导路径：PET等包材价格回落→原料锁价与库存缓冲平滑成本→毛利率压力缓解→盈利修复；预期含义：锁价比例高、库存缓冲足、PET价格下行的软饮料公司盈利修复更确定",
+      "observable_variables": [
+        "华东市场聚酯瓶片主流价(PET相关)",
+        "公司原料锁价比例",
+        "原材料库存水平",
+        "公司毛利率及毛利率同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s114"
+        },
+        {
+          "source_id": "report_s225"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "“PET等包材价格回落→锁价与库存缓冲平滑成本→毛利率修复”是完整的盈利修复机制，PET/聚酯瓶片存在公开日频现货报价，可每日更新成本压力方向，满足日频要求。截面差异来自各公司包材成本占营业成本比重、锁价比例与库存缓冲不同，可构造“日频成本价格变动×个股敞口”的条件暴露。局限是锁价与库存使传导滞后并有衰减，需在代理中标注。",
+      "generalization": {
+        "core_mechanism": "PET等包材价格回落→原料锁价与库存缓冲平滑成本→毛利率压力缓解→盈利修复",
+        "generalized_logic": "泛化为“包材成本敞口×日频包材价格变动”的成本弹性框架，适用于所有以PET/塑料为主要包材的饮料与食品公司",
+        "removed_constraints": [
+          "软饮料板块与案例公司限定解除"
+        ],
+        "retained_constraints": [
+          "需要日频PET/聚酯瓶片价格序列",
+          "需要个股包材成本占比与锁价信息",
+          "锁价与库存使价格向毛利率的传导存在时滞"
+        ],
+        "proxies": [
+          "华东市场聚酯瓶片日频价及其同比、20日变化",
+          "个股包材成本占营业成本比（年报/半年报口径）",
+          "毛利率同比（验证变量）"
+        ],
+        "daily_driver": "聚酯瓶片等包材日频价格变动",
+        "cross_section": "各公司包材成本占比、锁价比例与库存缓冲不同"
+      }
+    },
+    {
+      "entity": "调味品板块需求韧性、成本红利与供应链提效",
+      "mechanism": "原文指出调味品需求韧性叠加成本红利、结构优化、供应链提效红利，综合表现居前",
+      "causal_chain": "投资判断：调味品盈利改善来自需求稳定与成本、效率多重红利；传导路径：餐饮与家庭需求稳定→收入端韧性，原材料成本回落+产品结构优化+供应链提效→毛利率与净利率提升；预期含义：成本端回落且费用率改善的调味品公司盈利表现居前",
+      "observable_variables": [
+        "调味品公司毛利率/净利率同比",
+        "报告跟踪的成本项(大豆现货价、白砂糖零售价、棕榈油平均价、瓦楞纸市场价)",
+        "期间费用率",
+        "餐饮收入当月同比",
+        "公司单季度收入与利润同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s110"
+        },
+        {
+          "source_id": "report_s137"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "“需求韧性+成本红利+结构优化+供应链提效→毛利率净利率改善”具有明确的盈利传导链。成本端大豆、白糖、棕榈油、瓦楞纸均有公开日频/周频现货价格，可按个股成本敞口形成日频成本压力观测，满足日频要求。截面差异来自各公司原料结构（大豆/糖/油脂占比）不同，可构造同日可比的成本暴露；餐饮需求端为月度低频，仅作辅助而非主要驱动。",
+      "generalization": {
+        "core_mechanism": "餐饮与家庭需求稳定→收入韧性；原料成本回落、产品结构优化、供应链提效→毛利率与净利率改善",
+        "generalized_logic": "泛化为“日频原料成本变动×个股原料敞口”的毛利红利框架，适用于大豆/糖/油脂/包材为主要成本的食品公司",
+        "removed_constraints": [
+          "调味品板块与推荐个股名单解除"
+        ],
+        "retained_constraints": [
+          "需要日频原料与包材价格序列",
+          "需要个股成本结构估算",
+          "需求端只能以月度餐饮数据校准，不作为日频驱动"
+        ],
+        "proxies": [
+          "大豆现货价、白砂糖、棕榈油平均价、瓦楞纸日频价格×个股成本占比",
+          "期间费用率与毛利率同比（季报辅助）",
+          "餐饮收入当月同比（低频校准）"
+        ],
+        "daily_driver": "主要原料与包材日频价格变动",
+        "cross_section": "各公司原料成本结构与成本占比不同"
+      }
+    },
+    {
+      "entity": "餐饮β(餐饮收入)对餐饮供应链与调味品需求的传导",
+      "mechanism": "原文指出25Q4开始餐饮β呈现企稳复苏态势，25Q2/Q3餐饮需求受禁酒令影响承压，预计26Q2/Q3餐饮需求稳健，后续需密切关注餐饮β向上拐点的节奏和弹性",
+      "causal_chain": "投资判断：餐饮需求是大众品与餐饮供应链的核心β；传导路径：餐饮收入增速回升→B端采购与门店需求增加→调味品、预加工食品、烘焙食品等收入改善；预期含义：餐饮收入同比增速拐点向上时，餐饮供应链与调味品公司业绩弹性更大",
+      "observable_variables": [
+        "社会消费品零售总额餐饮收入当月值及当月同比",
+        "限额以上企业餐饮收入当月值及当月同比",
+        "餐饮供应链公司单季度收入同比增速",
+        "调味品/预加工食品/烘焙食品子板块涨跌幅与业绩增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s137"
+        },
+        {
+          "source_id": "report_s110"
+        },
+        {
+          "source_id": "report_s300"
+        },
+        {
+          "source_id": "report_s308"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "“餐饮β企稳复苏→B端采购增加→调味品与餐饮供应链收入改善”是标准的需求传导逻辑，餐饮收入月度数据只能校准，但线下餐饮景气存在合理日频代理（城市地铁客运量、商圈客流、餐饮门店开业数等），可形成每日新增观测，因此日频方向成立。截面差异来自各公司餐饮渠道/B端收入占比不同，可用以把共同冲击转为个股敞口，而不是仅有行业共同值。局限是客流与客单价未必同步，餐饮收入月度数据仅作校准。",
+      "generalization": {
+        "core_mechanism": "餐饮需求回升→B端采购与门店消耗增加→调味品、预加工食品等餐饮供应链公司收入改善",
+        "generalized_logic": "迁移为“餐饮景气日频代理×个股餐饮渠道收入占比”的条件暴露框架，事件（禁酒令冲击与退出）保留在逻辑中作为需求状态切换",
+        "removed_constraints": [
+          "特定子板块与推荐个股名单解除"
+        ],
+        "retained_constraints": [
+          "必须有与餐饮景气直接相关的日频代理",
+          "必须估计个股餐饮/B端渠道收入占比",
+          "月度餐饮收入仅作低频校准"
+        ],
+        "proxies": [
+          "城市地铁客运量、商圈客流指数、餐饮门店营业数的日频变化",
+          "社会消费品零售总额餐饮收入与限额以上餐饮收入当月同比（校准）"
+        ],
+        "daily_driver": "日频线下出行与餐饮客流强度变化",
+        "cross_section": "各公司餐饮渠道/B端收入占比与门店结构不同"
+      }
+    },
+    {
+      "entity": "乳制品渠道健康度、价盘与龙头液奶收入修复",
+      "mechanism": "原文指出年初至今渠道健康度显著改善、价盘有恢复迹象，板块企稳向好趋势确立，预计26年乳制品大盘降幅收窄、龙头乳企液奶收入有望转正",
+      "causal_chain": "投资判断：乳制品板块企稳向好的趋势已确立；传导路径：渠道库存去化→健康度改善，终端价盘恢复→促销与价格战缓解→龙头液奶收入增速转正→业绩修复；预期含义：渠道库存低、价盘回升阶段，龙头乳企液奶收入增速由负转正是关键验证变量",
+      "observable_variables": [
+        "渠道库存水平",
+        "终端价盘/促销折扣力度",
+        "龙头乳企液奶收入同比增速",
+        "生鲜乳平均价及同比",
+        "乳制品板块及公司单季度收入同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s127"
+        },
+        {
+          "source_id": "report_s122"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "“渠道库存去化→价盘恢复→促销与价格战缓和→龙头液奶收入转正”中，价盘本身是价格类变量，终端成交价与促销折扣可通过日频渠道价格监测更新，具备日频构造空间；生鲜乳价格周频可作成本辅助。截面差异来自各公司主力单品价盘、促销力度与液奶收入占比不同。局限是库存调查为低频、线上价盘不完全代表全渠道，需在代理中标注。",
+      "generalization": {
+        "core_mechanism": "渠道库存去化→终端价盘回升、促销折扣收窄→价格战缓和→龙头液奶收入与毛利修复",
+        "generalized_logic": "泛化为“终端价盘/折扣日频相对自身历史与竞品的强弱”刻画供需与促销强度，适用于快消乳品等促销频繁的品类",
+        "removed_constraints": [
+          "乳制品板块与具体推荐标的解除"
+        ],
+        "retained_constraints": [
+          "必须有可靠的日频终端价格与促销监测",
+          "渠道库存为低频辅助，不能作为主驱动",
+          "必须在液奶收入口径下验证"
+        ],
+        "proxies": [
+          "主力单品终端成交价与折扣力度日频抓取，相对历史与竞品的价差",
+          "生鲜乳平均价（周频，成本端辅助）",
+          "渠道库存与液奶收入同比（季报/调研辅助）"
+        ],
+        "daily_driver": "终端成交价与促销折扣的日频变化",
+        "cross_section": "各公司主力单品价盘、促销强度与液奶收入占比不同"
+      }
+    },
+    {
+      "entity": "原奶周期与上游牧场(优然牧业、现代牧业)",
+      "mechanism": "原文预计随供需结构改善后续奶价温和上涨，叠加乳制品深加工产能释放助力原奶周期走向供需平衡；上游牧场更应关注牛肉价格周期逻辑中的边际催化",
+      "causal_chain": "投资判断：原奶供需改善与牛肉价格周期是上游牧场的主要边际催化；传导路径：供给端产能与进口调整→原奶价格温和回升→牧场售价与毛利改善；同时牛肉价格周期上行→淘汰牛/肉牛业务贡献增量利润；预期含义：生鲜乳价格同比回升与牛肉价格上行阶段，上游牧场盈利改善弹性更大",
+      "observable_variables": [
+        "中国主产区生鲜乳平均价及同比",
+        "散奶价格",
+        "合同奶价",
+        "牛肉价格(价格周期指标)",
+        "乳制品产量当月同比(报告供给端跟踪项)",
+        "中国进口奶粉数量及同比(GDT全脂奶粉中标价，报告供给与成本跟踪项)"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s127"
+        },
+        {
+          "source_id": "report_s122"
+        },
+        {
+          "source_id": "report_s212"
+        },
+        {
+          "source_id": "report_s286"
+        }
+      ],
+      "candidate_id": "candidate_0015",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确“原奶供需改善→奶价温和回升”与“上游牧场关注牛肉价格周期边际催化”两条传导。牛肉批发价存在公开日频报价，可直接构成每日新增观测；生鲜乳主产区价格为周频，可作辅助。截面差异来自各公司奶牛存栏、原奶销量与淘汰牛/肉牛业务占比不同，可把价格变动映射为个股盈利弹性。局限是合同奶价调整滞后于现货、牧场业务结构披露为半年/年度口径，需在代理中标注。",
+      "generalization": {
+        "core_mechanism": "原奶供需改善→奶价回升→牧场售价与毛利改善；牛肉价格上行→淘汰牛/肉牛业务贡献增量利润",
+        "generalized_logic": "泛化为“上游养殖公司的产品价格敞口”：日频牛肉价格与周频原奶价格的变动，按个股原奶销量与肉牛业务占比加权",
+        "removed_constraints": [
+          "案例公司（优然牧业、现代牧业）限定解除"
+        ],
+        "retained_constraints": [
+          "必须有原奶与牛肉价格序列",
+          "必须有牧场业务结构以计算敞口",
+          "合同奶价与现货存在时滞，牛肉日频价格为主驱动"
+        ],
+        "proxies": [
+          "农业农村部牛肉批发价日频及其变化率",
+          "主产区生鲜乳平均价（周频）与同比",
+          "GDT全脂奶粉拍卖价、乳制品产量当月同比（低频辅助）"
+        ],
+        "daily_driver": "牛肉批发价日频变动（原奶价格为周频辅助）",
+        "cross_section": "各公司奶牛存栏、原奶销量、肉牛/淘汰牛收入占比不同"
+      }
+    },
+    {
+      "entity": "高股息、低估值、业绩稳定的价值底标的(“均衡配置”风格)",
+      "mechanism": "原文在“均衡配置”风格下强调仓位>个股，关注业绩稳+高股息+有安全边际+价值底的标的，并在乳制品中推荐基本面修复+高股息视角的伊利",
+      "causal_chain": "投资判断：市场风格偏均衡时，资金偏好具备安全边际的价值底标的；传导路径：业绩稳定→现金流与分红可持续，高股息+估值处于低位→安全边际提升→在风险偏好下降时获得配置资金；预期含义：股息率高、估值分位低、业绩增速稳定的标的相对抗跌并具备估值修复空间",
+      "observable_variables": [
+        "股息率",
+        "PE/PB及其历史分位",
+        "经营现金流净额",
+        "单季度收入与利润增速稳定性",
+        "业绩确定性(增速区间/指引)"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s121"
+        },
+        {
+          "source_id": "report_s127"
+        }
+      ],
+      "candidate_id": "candidate_0019",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文在“均衡配置”风格下明确给出选股标准：业绩稳+高股息+有安全边际+价值底，传导为“分红与现金流可持续+估值处低位→安全边际→风险偏好下降时获配置资金→相对抗跌与估值修复”，属可检验的投资逻辑而非单纯评级。股息率与PE/PB及其历史分位均可由每日价格与最新披露分红/盈利计算，属直接进入机制变量的日频更新，不是拼接无关行情。截面差异来自各股股息率、估值分位与盈利稳定性。局限是分红与盈利为低频数据，需按最新披露滚动，且无稳定分红者该逻辑失效。",
+      "generalization": {
+        "core_mechanism": "高股息+低估值+业绩稳定→安全边际提升→风险偏好下降时配置资金流入→相对抗跌与估值修复",
+        "generalized_logic": "泛化为全市场可计算的防御性打分：股息率、估值历史分位与盈利波动率，不限定行业与个股名单",
+        "removed_constraints": [
+          "大众品行业与所列个股（颐海、海天、伊利、东鹏、农夫）限定解除",
+          "报告期与短期风格判断时点解除，保留风格状态作为条件而非硬约束"
+        ],
+        "retained_constraints": [
+          "必须有真实分红与估值数据",
+          "业绩稳定性需以历史盈利波动度量",
+          "分红不稳定的公司不适用该机制"
+        ],
+        "proxies": [
+          "TTM股息率（近12个月分红/总市值）",
+          "PE/PB历史分位",
+          "近8个季度利润增速标准差作为业绩稳定性代理"
+        ],
+        "daily_driver": "股价变动带来的股息率与估值分位的每日更新，配合最新披露分红与盈利滚动调整",
+        "cross_section": "各股股息率、估值历史分位、盈利稳定性与现金流质量不同"
+      }
+    },
+    {
+      "entity": "白酒行业供过于求与渠道库存压力",
+      "mechanism": "原文风险提示指出消费需求弱复苏，白酒供给市场流通量远超出需求市场消化能力，大量白酒企业库存多动销难",
+      "causal_chain": "投资判断：供过于求是白酒业绩与批价的核心下行风险；传导路径：渠道流通量超过终端消化能力→渠道库存被动累积→批价与动销承压→酒企出货与收入增速下行；预期含义：库存高企阶段批价与业绩承压，库存去化是板块企稳的前提",
+      "observable_variables": [
+        "渠道库存水平/库存周转",
+        "白酒当月产量及同比",
+        "主要单品批发参考价",
+        "终端动销率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s343"
+        },
+        {
+          "source_id": "report_s344"
+        },
+        {
+          "source_id": "report_s20"
+        }
+      ],
+      "candidate_id": "candidate_0020",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文虽置于风险提示，但给出完整因果链：供给流通量超出终端消化能力→渠道库存被动累积→批价与动销承压→酒企出货与收入下行，属可检验的负面投资逻辑。主要表现为主力单品批发参考价的日频走弱，属与机制直接相关的每日新增观测；截面差异来自各公司主力单品批价相对自身历史与同价位竞品的偏离程度，以及库存水平（低频辅助）。局限是厂家控货可短期托举批价，需在代理中标注。",
+      "generalization": {
+        "core_mechanism": "供给流通量超过终端消化能力→渠道库存累积→批价与动销承压→酒企出货与收入增速下行",
+        "generalized_logic": "泛化为“主力单品批价相对自身历史与同价位竞品走弱程度”刻画供需失衡，作为负面/减配信号，适用于所有有公开日频批发价的消费品",
+        "removed_constraints": [
+          "具体公司名单与报告期解除"
+        ],
+        "retained_constraints": [
+          "必须以批价或动销等可观测变量刻画供需失衡",
+          "需将个股映射到主力单品价格序列",
+          "渠道库存为低频辅助，不能作为主驱动",
+          "事件（供过于求状态）不得从逻辑中删除"
+        ],
+        "proxies": [
+          "主力单品批价相对250日均值偏离度、连续下跌天数",
+          "批价与同价位竞品批价之差",
+          "渠道库存水平与白酒产量当月同比（低频辅助）"
+        ],
+        "daily_driver": "主力单品批发参考价的日频变化",
+        "cross_section": "各公司主力单品批价走势、渠道库存与出货节奏不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文认为26Q2终端动销虽仍弱，但百元价位带扩容叠加结构升级(细分β)，核心单品表现优秀，形成市占率提升逻辑，对应区域酒业绩表现居前",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：细分价位带需求扩容、核心单品放量与结构升级，可传导至市占率与业绩领先。但能否用日频信号刻画这一机制存在障碍：价位带规模与增速、吨价/高端占比、市占率、单季收入与利润均为季度或年度口径；百元价位带具体 SKU 的批发参考价在公开日频价格源中覆盖稀疏，且不同 SKU 口径不统一，难以形成稳定日频个股观测。若仅用季报财务或月度行业数据，则属于沿用旧值与低频插补，故 has_daily_signal=false。若未来出现核心单品日频批价/终端价，可按各公司主力单品在同价位带的相对价差构造截面差异，因此截面方向成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文认为26Q2白酒业绩降幅环比扩大、酒企主动加速出清，同时26Q2白酒持仓位居历史底部，Q3有望迎拐点，板块高切低下优势明显，区域酒降幅改善最明显且后期或蓄能弹性向上",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“业绩加速出清+持仓历史低位→Q3拐点弹性”具备投资判断与传导机制，但两项核心变量均为低频：单季收入/利润同比及环比改善来自季报，基金持仓占比与历史分位来自季度披露，持仓分位在季报之间基本不变。可考虑的日频替代仅为股价相对强弱或成交活跃度，这属于拼接无关行情，不能刻画机制；因此 has_daily_signal=false。若信号成立，各公司单季业绩降幅改善幅度与持仓分位确实构成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文指出软饮料虽竞争加剧，但软饮料龙头仍录得明显市占率提升，并强调大众品更关注强α市占率提升逻辑",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“竞争加剧下仍提升份额的龙头具备强α”是清晰的选股逻辑，代理（公司收入增速减子行业增速）也有经济含义。但份额变化只能由季报收入与季度/年度零售监测数据推算，缺乏与机制直接相关的日频个股观测；软饮料龙头以线下渠道为主，第三方线上GMV日频数据无法代表真实份额，属于失真的代理。故 has_daily_signal=false。若份额数据可得，各公司相对子行业的超额收入增速天然形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文指出量贩渠道扩店加速，综合表现居前，并强调休闲零食个股通过品类扩张和新渠道渗透带来业绩增长",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“门店净增→渠道覆盖扩大→收入增长”的因果链清晰，且有万辰收入高增作为证据。但门店数与净增门店数来自公司季度披露或第三方月度监测，单店收入需收入/门店数配比，属季度口径；不存在与门店扩张机制直接相关的日频个股观测，用股价或成交数据替代属无关行情拼接。故 has_daily_signal=false。具备门店序列的公司之间仍可形成截面差异（净增速度、单店收入）。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文指出即时零售仍为啤酒重要渠道增量，燕京啤酒U8表现亮眼，渠道渗透与大单品放量带动销量与收入",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“即时零售渠道渗透+核心大单品放量对冲销量压力”具备投资含义与传导路径，但两项观测均无日频来源：渠道收入占比与占比变化来自公司披露/调研，大单品（如U8）销量为公司公告或季报口径，第三方即时零售平台数据既不覆盖全渠道也无法直接映射到单一公司。因此 has_daily_signal=false。若数据可得，渠道占比与大单品收入占比确实构成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文投资建议短期重视旺季备货期的时间窗口，旺季备货带动短期出货与收入确认",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅给出“短期重视旺季备货期时间窗口”的择时性建议，未说明备货如何通过渠道与收入传导的机制，也未提供可检验的个股变量，属时点提示而非投资逻辑。旺季窗口是日历季节性，对全样本同一时点，不产生每日新增观测，也不产生同日个股可比差异；备货水平需依赖调研或月度产量，无日频来源。三项均不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "原文指出乳制品需求端稳定，表观利润受税/计提等一次性原因利空加速出清，基本面修复叠加高股息视角推荐伊利",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“一次性税/计提压低表观利润→无同类项后表观利润修复”具备投资含义，且归母与扣非增速差是可观测的截面变量。但该变量只能在季报披露日更新，一次性计提金额同样来自财报或公告，不存在刻画该机制的每日新增观测；若用股价反应替代则属无关行情拼接。故 has_daily_signal=false。截面维度（各公司归母-扣非增速差、计提金额）在通过日频检验前已不构成可交易信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "原文建议重点布局核心爆品处于加速成长期或渠道景气度向上的C端公司，建议关注H&H",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“核心爆品加速成长+渠道景气向上→收入与利润增长”有投资含义，爆品收入占比在具备数据时可形成截面差异。但日频端不成立：爆品收入与经调整净利润来自公司公告/季报，渠道GMV日频数据仅覆盖电商占比高的品牌，而案例公司以线下药店与母婴渠道为主，线上数据无法代表真实动销，属失真代理；故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "原文指出有望受益于全球份额提升逻辑的B端龙头公司具备长期投资机会",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“全球份额提升→海外订单与收入结构改善→长期成长”是长期投资逻辑，但份额本身为年度第三方统计或公司披露，海外客户与订单数据低频且披露不完整，不存在刻画份额变化的每日新增观测；长期成长逻辑无法转化为日频信号。故 has_daily_signal=false。海外收入占比可作为截面差异变量，但更新频率同样是季度/年度。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "原文强调零食板块个股通过品类扩张和新渠道渗透带来业绩增长，零食需求受高势能渠道占比实现增长，但因结构变化与成本问题导致利润率提升幅度相对弱",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“品类扩张+新渠道渗透驱动收入，但渠道结构与成本约束利润率”是完整的收入-利润双轨逻辑。然而收入端的品类与新渠道贡献只能由季报或第三方零售监测得到，缺乏可覆盖全渠道的日频个股观测；成本端虽有日频原料价格，但只覆盖利润率一侧，不能刻画候选的核心机制，故 has_daily_signal=false。各公司新品贡献与高势能渠道占比在数据可得时可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "原文指出禁酒令颁布后商务用酒大大减少，市场需求不足情况下白酒行业普遍动销困难",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“禁酒令→商务宴请场景减少→终端动销下降→渠道库存与酒企收入承压”具备投资含义与传导链，且政策事件本身驱动收益，不应删除。但政策为一次性冲击，事件后没有刻画个股敞口强度的每日新增观测：商务消费占比需估算（年报/调研，低频），终端动销又只能借月度餐饮或日频批价，后者属于另一个候选（供需-批价）的机制而非本候选特有。故 has_daily_signal=false；截面方向（各公司商务消费敞口不同）本身成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0022",
+      "mechanism": "原文风险提示指出白酒行业竞品差异化不明显、同质化较高且创新能力与产品迭代速度缓慢，导致市场竞争激烈，未来抢占全国市场份额存在较大挑战",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "“同质化高、创新与迭代慢→价格竞争激烈→全国份额扩张与毛利受限”有经济含义，但缺乏可日频更新的观测：新品推出数量与迭代速度为事件式且口径不统一，毛利率为季报，全国份额为年度统计，无每日新增观测。同时“差异化程度、迭代速度”缺乏客观统一的个股度量，只能依赖主观评级或第三方口碑，难以在具备所需数据的股票间形成可比计算规则，故 is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0023",
+      "mechanism": "原文披露洋河股份与京东旗下欧洲线上零售业务Joybuy战略合作，依托其欧洲本地零售与供应链基础设施推进品牌海外本土化布局",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "“海外渠道与供应链合作→产品触达→海外收入与品牌认知提升”方向成立，但信息来自单一公司与单一平台的签约新闻，属公司专属事实：海外收入占比极低且按季/年披露，合作覆盖国家与上线产品数量为一次性披露，没有任何每日新增观测刻画该机制。要形成通用规则需以其他公司各自的同类合作事件替代，但此类事件披露不统一、多数公司缺乏可比的海外渠道口径，无法构成可复用计算规则，故 has_daily_signal=false、is_cross_sectional=false。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文指出高端酒受益于“批价高性价比”和“产品高质价比”实现市场份额抢占，业绩端相对稳定",
+      "reason": "Requires daily wholesale reference prices and terminal retail or competitor prices for each company's main product. Wind capabilities do not provide such daily liquor wholesale/terminal price tables. Using stock price or financial statements would not measure批价性价比 and would change the original mechanism.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出“批价高性价比+产品高质价比→抢占份额→业绩稳定”的传导链，属可检验投资逻辑。批价与终端零售价均为公开、可日频更新的价格序列，能直接刻画渠道利润与需求强弱，因此满足日频。性价比是相对概念，可按各公司主力单品分别计算“批价/官方指导价、批价/终端零售价、批价与同价位竞品之差”，从而形成同日可比截面差异，而非仅有行业共同值。",
+          "generalization": {
+            "core_mechanism": "主力单品批价相对终端价/同价位竞品的性价比提升→渠道利润与消费者接受度改善→份额抢占→收入与利润稳定",
+            "generalized_logic": "迁移到任何具备公开日频批发参考价的高端消费品：以个股主力单品的“批价—终端价—竞品价”相对位置刻画渠道利润与需求强弱，进行同日横截面比较",
+            "removed_constraints": [
+              "案例公司（茅台、五粮液）限定解除，机制不依赖特定品牌",
+              "报告期26Q2与单季业绩事件的时点限定解除"
+            ],
+            "retained_constraints": [
+              "必须存在可靠的日频批发参考价与终端零售价序列",
+              "性价比必须相对同价位竞品或官方指导价计算，绝对价格水平无意义"
+            ],
+            "proxies": [
+              "批价/官方指导价、批价/终端零售价之比",
+              "个股主力单品批价与同价位竞品批价之差及其20日变化",
+              "批价连续下跌/上涨天数"
+            ],
+            "daily_driver": "主力单品批发参考价与终端零售价的日频更新（渠道利润与需求强弱的直接读数）",
+            "cross_section": "各公司主力单品所处价位、批价水平、价差空间与渠道利润不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文指出26Q2啤酒板块高端化趋势延续且成本红利小幅体现，毛利率/净利率同比提升，盈利端表现积极",
+      "reason": "Requires daily barley, aluminum, glass, and corrugated paper prices plus company-specific raw material/package cost shares and lock-in ratios. Wind capabilities do not provide these daily commodity price series or cost exposure fields. Financial statements alone are low-frequency and cannot produce a daily cost-shock signal.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "“高端化提升吨价+包材原料成本回落→毛利率净利率提升”构成完整投资传导链。成本端为真实日频可观测：大麦、铝、玻璃、瓦楞纸等有日频或周频现货报价，可按个股成本敞口转化为毛利率弹性。截面差异来自各公司原料/包材占营业成本比重、锁价比例与高端产品占比不同，可形成同日可比暴露，而非行业共同值。局限是吨价需季报辅助、锁价使传导滞后，需在代理说明中标注。",
+          "generalization": {
+            "core_mechanism": "产品结构高端化→吨价提升，同时原料与包材价格回落→毛利率、净利率同比改善",
+            "generalized_logic": "泛化为“产品结构升级强度（季报低频）×成本敞口（日频价格×个股成本占比）”的盈利弹性逻辑，适用于所有原料包材可日频跟踪的食品饮料公司",
+            "removed_constraints": [
+              "啤酒行业限定解除，可推广至使用同类包材的其他饮品/食品公司",
+              "案例公司（燕京、青岛、重庆、华润）与报告期解除"
+            ],
+            "retained_constraints": [
+              "必须存在可日频获取的原料/包材价格序列",
+              "需要个股成本结构与锁价信息以计算敞口，采购周期使传导存在滞后"
+            ],
+            "proxies": [
+              "大麦进口均价、铝锭、玻璃、瓦楞纸日频价格×个股对应成本占比",
+              "吨价同比与高端产品收入占比（季报辅助）",
+              "毛利率同比（验证变量）"
+            ],
+            "daily_driver": "原料与包材日频价格变动及其带来的成本压力方向",
+            "cross_section": "各公司成本敞口、锁价比例与高端产品占比不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文指出天气偏弱带来啤酒销量压力明显，短期厄尔尼诺叠加啤酒旺季逐步来临，啤酒终端动销有望改善",
+      "reason": "Requires daily regional temperature and precipitation anomalies plus regional sales weights. Wind capabilities do not provide weather data. Monthly beer production or restaurant revenue cannot support a daily cross-sectional weather exposure signal.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "“天气偏弱压销量、旺季与厄尔尼诺带来动销改善”是明确的短期需求传导逻辑，且天气是真正意义的每日新增外生观测（气温、降水、高温日数），不依赖任何行情拼接。截面差异来自各公司销售区域分布不同：把日频区域天气异常按个股区域收入权重加权，可得到同日可比的个股天气敞口。局限是区域收入结构为年报低频，权重更新慢，且渠道库存与促销可能抵消天气影响，需在代理中说明。",
+          "generalization": {
+            "core_mechanism": "天气/气温异常→餐饮与即饮消费场景需求变化→啤酒销量→收入与业绩",
+            "generalized_logic": "迁移为“季节性饮品公司的区域天气敞口”：日频气温/降水相对历史同期异常，按个股区域销售权重加权，仅在旺季窗口内有效",
+            "removed_constraints": [
+              "啤酒行业限定可放宽至其他季节性饮品",
+              "案例公司推荐与报告期限定解除"
+            ],
+            "retained_constraints": [
+              "天气必须发生在消费旺季窗口才有销量传导",
+              "需要个股区域收入分布作为敞口权重",
+              "事件（异常天气/厄尔尼诺）本身不得从逻辑中删除"
+            ],
+            "proxies": [
+              "每日气温距平、降水距平、连续高温日数，按区域收入加权",
+              "啤酒月度产量与餐饮收入当月同比（低频校准）"
+            ],
+            "daily_driver": "每日气温与降水相对历史同期的异常程度",
+            "cross_section": "各公司区域销售分布、旺季销量占比与产品即饮属性不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文指出头部企业具备较强原料锁价能力和库存缓冲空间，中长期若供应紧张局势改善、PET价格高位回落，板块成本压力将逐步缓解",
+      "reason": "Requires daily PET/polyester bottle chip prices and company packaging cost, lock-in, and inventory exposure. Wind capabilities do not provide these daily price or exposure fields. Financial statements alone cannot produce the required daily cost-pressure observation.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "“PET等包材价格回落→锁价与库存缓冲平滑成本→毛利率修复”是完整的盈利修复机制，PET/聚酯瓶片存在公开日频现货报价，可每日更新成本压力方向，满足日频要求。截面差异来自各公司包材成本占营业成本比重、锁价比例与库存缓冲不同，可构造“日频成本价格变动×个股敞口”的条件暴露。局限是锁价与库存使传导滞后并有衰减，需在代理中标注。",
+          "generalization": {
+            "core_mechanism": "PET等包材价格回落→原料锁价与库存缓冲平滑成本→毛利率压力缓解→盈利修复",
+            "generalized_logic": "泛化为“包材成本敞口×日频包材价格变动”的成本弹性框架，适用于所有以PET/塑料为主要包材的饮料与食品公司",
+            "removed_constraints": [
+              "软饮料板块与案例公司限定解除"
+            ],
+            "retained_constraints": [
+              "需要日频PET/聚酯瓶片价格序列",
+              "需要个股包材成本占比与锁价信息",
+              "锁价与库存使价格向毛利率的传导存在时滞"
+            ],
+            "proxies": [
+              "华东市场聚酯瓶片日频价及其同比、20日变化",
+              "个股包材成本占营业成本比（年报/半年报口径）",
+              "毛利率同比（验证变量）"
+            ],
+            "daily_driver": "聚酯瓶片等包材日频价格变动",
+            "cross_section": "各公司包材成本占比、锁价比例与库存缓冲不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文指出调味品需求韧性叠加成本红利、结构优化、供应链提效红利，综合表现居前",
+      "reason": "Requires daily soybean, sugar, palm oil, and corrugated paper prices plus company raw material cost shares. Wind capabilities do not provide these daily commodity price series or cost structure fields. Financial statements alone are low-frequency and cannot drive a daily cost-redemption signal.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "“需求韧性+成本红利+结构优化+供应链提效→毛利率净利率改善”具有明确的盈利传导链。成本端大豆、白糖、棕榈油、瓦楞纸均有公开日频/周频现货价格，可按个股成本敞口形成日频成本压力观测，满足日频要求。截面差异来自各公司原料结构（大豆/糖/油脂占比）不同，可构造同日可比的成本暴露；餐饮需求端为月度低频，仅作辅助而非主要驱动。",
+          "generalization": {
+            "core_mechanism": "餐饮与家庭需求稳定→收入韧性；原料成本回落、产品结构优化、供应链提效→毛利率与净利率改善",
+            "generalized_logic": "泛化为“日频原料成本变动×个股原料敞口”的毛利红利框架，适用于大豆/糖/油脂/包材为主要成本的食品公司",
+            "removed_constraints": [
+              "调味品板块与推荐个股名单解除"
+            ],
+            "retained_constraints": [
+              "需要日频原料与包材价格序列",
+              "需要个股成本结构估算",
+              "需求端只能以月度餐饮数据校准，不作为日频驱动"
+            ],
+            "proxies": [
+              "大豆现货价、白砂糖、棕榈油平均价、瓦楞纸日频价格×个股成本占比",
+              "期间费用率与毛利率同比（季报辅助）",
+              "餐饮收入当月同比（低频校准）"
+            ],
+            "daily_driver": "主要原料与包材日频价格变动",
+            "cross_section": "各公司原料成本结构与成本占比不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原文指出25Q4开始餐饮β呈现企稳复苏态势，25Q2/Q3餐饮需求受禁酒令影响承压，预计26Q2/Q3餐饮需求稳健，后续需密切关注餐饮β向上拐点的节奏和弹性",
+      "reason": "Only monthly restaurant revenue data are available; Wind capabilities do not provide daily restaurant traffic, metro passenger, or store-opening proxies. Without a true daily demand observation, the restaurant-beta exposure cannot be constructed as a daily cross-sectional signal.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "“餐饮β企稳复苏→B端采购增加→调味品与餐饮供应链收入改善”是标准的需求传导逻辑，餐饮收入月度数据只能校准，但线下餐饮景气存在合理日频代理（城市地铁客运量、商圈客流、餐饮门店开业数等），可形成每日新增观测，因此日频方向成立。截面差异来自各公司餐饮渠道/B端收入占比不同，可用以把共同冲击转为个股敞口，而不是仅有行业共同值。局限是客流与客单价未必同步，餐饮收入月度数据仅作校准。",
+          "generalization": {
+            "core_mechanism": "餐饮需求回升→B端采购与门店消耗增加→调味品、预加工食品等餐饮供应链公司收入改善",
+            "generalized_logic": "迁移为“餐饮景气日频代理×个股餐饮渠道收入占比”的条件暴露框架，事件（禁酒令冲击与退出）保留在逻辑中作为需求状态切换",
+            "removed_constraints": [
+              "特定子板块与推荐个股名单解除"
+            ],
+            "retained_constraints": [
+              "必须有与餐饮景气直接相关的日频代理",
+              "必须估计个股餐饮/B端渠道收入占比",
+              "月度餐饮收入仅作低频校准"
+            ],
+            "proxies": [
+              "城市地铁客运量、商圈客流指数、餐饮门店营业数的日频变化",
+              "社会消费品零售总额餐饮收入与限额以上餐饮收入当月同比（校准）"
+            ],
+            "daily_driver": "日频线下出行与餐饮客流强度变化",
+            "cross_section": "各公司餐饮渠道/B端收入占比与门店结构不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原文指出年初至今渠道健康度显著改善、价盘有恢复迹象，板块企稳向好趋势确立，预计26年乳制品大盘降幅收窄、龙头乳企液奶收入有望转正",
+      "reason": "Requires daily terminal price and promotion monitoring plus channel inventory. Wind capabilities do not provide daily retail price or promotion data. Raw milk weekly prices and financial statements are low-frequency and cannot drive the daily price-discount signal.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "“渠道库存去化→价盘恢复→促销与价格战缓和→龙头液奶收入转正”中，价盘本身是价格类变量，终端成交价与促销折扣可通过日频渠道价格监测更新，具备日频构造空间；生鲜乳价格周频可作成本辅助。截面差异来自各公司主力单品价盘、促销力度与液奶收入占比不同。局限是库存调查为低频、线上价盘不完全代表全渠道，需在代理中标注。",
+          "generalization": {
+            "core_mechanism": "渠道库存去化→终端价盘回升、促销折扣收窄→价格战缓和→龙头液奶收入与毛利修复",
+            "generalized_logic": "泛化为“终端价盘/折扣日频相对自身历史与竞品的强弱”刻画供需与促销强度，适用于快消乳品等促销频繁的品类",
+            "removed_constraints": [
+              "乳制品板块与具体推荐标的解除"
+            ],
+            "retained_constraints": [
+              "必须有可靠的日频终端价格与促销监测",
+              "渠道库存为低频辅助，不能作为主驱动",
+              "必须在液奶收入口径下验证"
+            ],
+            "proxies": [
+              "主力单品终端成交价与折扣力度日频抓取，相对历史与竞品的价差",
+              "生鲜乳平均价（周频，成本端辅助）",
+              "渠道库存与液奶收入同比（季报/调研辅助）"
+            ],
+            "daily_driver": "终端成交价与促销折扣的日频变化",
+            "cross_section": "各公司主力单品价盘、促销强度与液奶收入占比不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0015",
+      "mechanism": "原文预计随供需结构改善后续奶价温和上涨，叠加乳制品深加工产能释放助力原奶周期走向供需平衡；上游牧场更应关注牛肉价格周期逻辑中的边际催化",
+      "reason": "Requires daily beef wholesale prices and raw milk prices plus company herd and product-mix exposure. Wind capabilities do not provide these daily price series or herd/product-mix fields. Financial statements alone cannot produce the required daily upstream price exposure.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0015",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确“原奶供需改善→奶价温和回升”与“上游牧场关注牛肉价格周期边际催化”两条传导。牛肉批发价存在公开日频报价，可直接构成每日新增观测；生鲜乳主产区价格为周频，可作辅助。截面差异来自各公司奶牛存栏、原奶销量与淘汰牛/肉牛业务占比不同，可把价格变动映射为个股盈利弹性。局限是合同奶价调整滞后于现货、牧场业务结构披露为半年/年度口径，需在代理中标注。",
+          "generalization": {
+            "core_mechanism": "原奶供需改善→奶价回升→牧场售价与毛利改善；牛肉价格上行→淘汰牛/肉牛业务贡献增量利润",
+            "generalized_logic": "泛化为“上游养殖公司的产品价格敞口”：日频牛肉价格与周频原奶价格的变动，按个股原奶销量与肉牛业务占比加权",
+            "removed_constraints": [
+              "案例公司（优然牧业、现代牧业）限定解除"
+            ],
+            "retained_constraints": [
+              "必须有原奶与牛肉价格序列",
+              "必须有牧场业务结构以计算敞口",
+              "合同奶价与现货存在时滞，牛肉日频价格为主驱动"
+            ],
+            "proxies": [
+              "农业农村部牛肉批发价日频及其变化率",
+              "主产区生鲜乳平均价（周频）与同比",
+              "GDT全脂奶粉拍卖价、乳制品产量当月同比（低频辅助）"
+            ],
+            "daily_driver": "牛肉批发价日频变动（原奶价格为周频辅助）",
+            "cross_section": "各公司奶牛存栏、原奶销量、肉牛/淘汰牛收入占比不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0020",
+      "mechanism": "原文风险提示指出消费需求弱复苏，白酒供给市场流通量远超出需求市场消化能力，大量白酒企业库存多动销难",
+      "reason": "Requires daily wholesale liquor prices and channel inventory/destocking data. Wind capabilities do not provide daily wholesale price or channel inventory fields. Stock price cannot proxy for批价 and would change the original supply-demand mechanism.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0020",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文虽置于风险提示，但给出完整因果链：供给流通量超出终端消化能力→渠道库存被动累积→批价与动销承压→酒企出货与收入下行，属可检验的负面投资逻辑。主要表现为主力单品批发参考价的日频走弱，属与机制直接相关的每日新增观测；截面差异来自各公司主力单品批价相对自身历史与同价位竞品的偏离程度，以及库存水平（低频辅助）。局限是厂家控货可短期托举批价，需在代理中标注。",
+          "generalization": {
+            "core_mechanism": "供给流通量超过终端消化能力→渠道库存累积→批价与动销承压→酒企出货与收入增速下行",
+            "generalized_logic": "泛化为“主力单品批价相对自身历史与同价位竞品走弱程度”刻画供需失衡，作为负面/减配信号，适用于所有有公开日频批发价的消费品",
+            "removed_constraints": [
+              "具体公司名单与报告期解除"
+            ],
+            "retained_constraints": [
+              "必须以批价或动销等可观测变量刻画供需失衡",
+              "需将个股映射到主力单品价格序列",
+              "渠道库存为低频辅助，不能作为主驱动",
+              "事件（供过于求状态）不得从逻辑中删除"
+            ],
+            "proxies": [
+              "主力单品批价相对250日均值偏离度、连续下跌天数",
+              "批价与同价位竞品批价之差",
+              "渠道库存水平与白酒产量当月同比（低频辅助）"
+            ],
+            "daily_driver": "主力单品批发参考价的日频变化",
+            "cross_section": "各公司主力单品批价走势、渠道库存与出货节奏不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "DefensiveDividendValueQuality",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "DefensiveDividendValueQuality",
+            "entity": "A-share stocks with valid daily price, valuation, dividend, and financial data",
+            "family": "DefensiveValueQuality",
+            "logic": "The original investment judgment is that in a balanced style, investors prefer stocks with stable earnings, high dividend yield, low valuation, and a value floor. The transmission mechanism is that stable earnings support sustainable cash flow and dividends; high dividend yield plus low valuation percentile raises the safety margin; when risk appetite weakens, allocation demand favors these stocks, supporting relative resilience and valuation repair. Cross-sectional differences come from each stock's own dividend yield, PE/PB historical percentile, earnings growth volatility, and cash conversion quality. The factor ranks these characteristics daily across eligible stocks, so stocks with higher dividend yield, cheaper valuation, more stable earnings, and stronger operating cash flow relative to net profit receive higher scores.",
+            "formula": "0.35*RANK(SAFE_DIV(CASH_DIVIDEND_PER_SHARE_TTM,CLOSE_PRICE))+0.25*(1-HIST_PCTL(PE_TTM,756))+0.20*(1-HIST_PCTL(PB_MRQ,756))+0.10*(1-RANK(STD(QUARTERLY_NET_PROFIT_GROWTH,8)))+0.10*RANK(SAFE_DIV(OPERATING_CASH_FLOW_TTM,NET_PROFIT_TTM))",
+            "operators": {
+              "HIST_PCTL": "For each stock, HIST_PCTL(x,756) computes the percentile rank of the current value within its trailing 756 trading days including the current day; min_periods=252; output 0 to 1; ties averaged; missing if current value or history is insufficient.",
+              "RANK": "Cross-sectional percentile rank on each A-share trading day among all stocks with non-missing input; output 0 to 1, higher input value receives higher rank; ties are averaged; if fewer than 20 valid stocks on a date, set missing.",
+              "SAFE_DIV": "SAFE_DIV(a,b) returns a/b when b>0, otherwise missing; no winsorization or filling.",
+              "STD": "STD(x,8) computes sample standard deviation of the latest 8 quarterly observations available as of the observation date; min_periods=4; ddof=1; missing if fewer than 4 observations."
+            },
+            "inputs": {
+              "CASH_DIVIDEND_PER_SHARE_TTM": "Trailing 12-month cash dividend per share for each stock, in CNY per share, computed from dividends with ex-date in the trailing 12 months and aligned to the observation date; missing if no valid dividend record.",
+              "CLOSE_PRICE": "Daily close price per stock, in CNY per share, from A-share daily market data on the observation date; missing if suspended or unavailable.",
+              "PE_TTM": "Daily trailing twelve-month price-to-earnings ratio per stock from daily valuation data; non-positive values set missing.",
+              "PB_MRQ": "Daily price-to-book ratio using most recent quarter book value per stock from daily valuation data; non-positive values set missing.",
+              "QUARTERLY_NET_PROFIT_GROWTH": "Quarterly year-over-year net profit growth rate per stock, in decimal or percent consistently, using reported values available by announcement date; prior-year same-quarter value must be available; missing if either quarter is unavailable.",
+              "OPERATING_CASH_FLOW_TTM": "Trailing 12-month operating cash flow per stock, in CNY, using latest disclosed financial statements aligned by announcement date; missing if unavailable.",
+              "NET_PROFIT_TTM": "Trailing 12-month net profit per stock, in CNY, using latest disclosed financial statements aligned by announcement date; missing if unavailable or non-positive."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE",
+              "PE_TTM",
+              "PB_MRQ"
+            ],
+            "daily_change_mechanism": "Daily close price changes the dividend yield and, together with daily PE_TTM and PB_MRQ, changes the valuation percentiles. Quarterly financial and dividend records update only when newly disclosed, but new daily price and valuation observations still change the factor value or eligibility each trading day.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; valuation percentile uses trailing 756 trading days with minimum 252 observations; earnings stability uses latest 8 quarterly year-over-year growth observations with minimum 4; dividend and cash-flow/profit measures use trailing 12 months as of the latest disclosed data; all low-frequency data aligned by announcement date with no look-ahead.",
+            "comparison": "Cross-sectional percentile composite across all eligible stocks each trading day; higher score indicates higher dividend yield, cheaper PE/PB valuation relative to own history, more stable quarterly net profit growth, and stronger operating cash flow relative to net profit; no industry or size neutralization.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Dividend yield is measured as trailing 12-month cash dividend per share divided by the latest close; stocks without a valid dividend record are treated as missing rather than assigned a zero, because the mechanism requires a stable dividend base.",
+              "PE_TTM and PB_MRQ are taken from daily valuation data; non-positive PE or PB values are set missing because they do not represent a meaningful valuation floor.",
+              "Quarterly net profit growth is year-over-year same-quarter growth using reported values available by announcement date; prior-year same-quarter data must be available and no restatement or full-sample backfill is used.",
+              "Operating cash flow and net profit TTM are aligned to the latest disclosed financial statements available on the observation date; the cash conversion ratio is missing when net profit TTM is non-positive.",
+              "Cross-sectional ranks require at least 20 valid stocks on a date; otherwise the factor is missing for that date.",
+              "No industry, size, or style neutralization is applied; the factor is a raw defensive value-quality composite.",
+              "Data source tables assumed available are AShareEODPrices, AShareEODDerivativeIndicator, AShareDividend, AShareIncome, AShareCashFlow, and AShareFinancialIndicator; if any required field is unavailable for a stock, that stock is missing for the factor on that date.",
+              "The factor does not use a fixed stock list; all A-share stocks with valid required data are eligible each day."
+            ],
+            "candidate_ids": [
+              "candidate_0019"
+            ],
+            "definition_sha256": "1b7585b9502f89abb6a68775c9346c37b275cd5c18716a0f5eaf685bcbdda1c4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "net_profit_incl_min_int_inc"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "net_profit_ttm",
+                  "net_cash_flows_oper_act_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DefensiveDividendValueQuality",
+            "entity": "A-share stocks with valid daily price, valuation, dividend, and financial statement data",
+            "family": "DefensiveValueQuality",
+            "logic": "The original investment judgment is that in a balanced style, investors prefer stocks with stable earnings, high dividend yield, low valuation, and a value floor. The transmission mechanism is that stable earnings support sustainable cash flow and dividends; high dividend yield plus low valuation percentile raises the safety margin; when risk appetite weakens, allocation demand favors these stocks, supporting relative resilience and valuation repair. Cross-sectional differences come from each stock's own dividend yield, PE/PB historical percentile, earnings growth volatility, and cash conversion quality. The factor ranks these characteristics daily across eligible stocks, so stocks with higher dividend yield, cheaper valuation, more stable earnings, and stronger operating cash flow relative to net profit receive higher scores.",
+            "formula": "0.35*RANK(SAFE_DIV(CASH_DVD_PER_SH_PRE_TAX,S_DQ_CLOSE))+0.25*(1-HIST_PCTL(S_VAL_PE_TTM,756))+0.20*(1-HIST_PCTL(S_VAL_PB_NEW,756))+0.10*(1-RANK(STD_QTR_YOY(NET_PROFIT_INCL_MIN_INT_INC,PRIOR_YEAR_NET_PROFIT_INCL_MIN_INT_INC,REPORT_PERIOD,ACTUAL_ANN_DT,8)))+0.10*RANK(SAFE_DIV(TTM_SUM(NET_CASH_FLOWS_OPER_ACT,REPORT_PERIOD,ACTUAL_ANN_DT),TTM_SUM(NET_PROFIT_INCL_MIN_INT_INC,REPORT_PERIOD,ACTUAL_ANN_DT)))",
+            "operators": {
+              "HIST_PCTL": "For each stock, HIST_PCTL(x,756) computes the percentile rank of the current value within its trailing 756 trading days including the current day; min_periods=252; output 0 to 1; ties averaged; missing if current value or history is insufficient.",
+              "RANK": "Cross-sectional percentile rank on each A-share trading day among all stocks with non-missing input; output 0 to 1, higher input value receives higher rank; ties are averaged; if fewer than 20 valid stocks on a date, set missing.",
+              "SAFE_DIV": "SAFE_DIV(a,b) returns a/b when b>0, otherwise missing; no winsorization or filling.",
+              "STD_QTR_YOY": "For each stock, STD_QTR_YOY(current_cum, prior_year_cum, report_period, actual_ann_dt, 8) computes the latest 8 quarterly year-over-year growth rates of single-quarter net profit, where single-quarter values are derived from cumulative year-to-date statements by subtracting the prior quarter within the same fiscal year (Q1 uses Q1 cumulative); prior-year same-quarter cumulative values are provided by PRIOR_YEAR_NET_PROFIT_INCL_MIN_INT_INC; growth=(current_single_quarter-prior_year_single_quarter)/ABS(prior_year_single_quarter), missing if prior_year_single_quarter=0; min_periods=4; sample standard deviation with ddof=1; missing if fewer than 4 valid growth observations.",
+              "TTM_SUM": "For each stock, TTM_SUM(x, report_period, actual_ann_dt) computes the trailing 12-month sum of single-quarter values derived from cumulative year-to-date statements, using the latest disclosed report period available as of the observation date; single-quarter value is cumulative value minus prior-quarter cumulative value within the same fiscal year, with Q1 equal to Q1 cumulative; min_periods=4; missing if fewer than 4 quarters are available."
+            },
+            "inputs": {
+              "CASH_DVD_PER_SH_PRE_TAX": "Cash dividend per share pre-tax for each stock, in CNY per share, from AShareDividend, using ex-dates in the trailing 12 months and aligned to the observation date; missing if no valid dividend record.",
+              "S_DQ_CLOSE": "Daily close price per stock, in CNY per share, from AShareEODPrices on the observation date; missing if suspended or unavailable.",
+              "S_VAL_PE_TTM": "Daily trailing twelve-month price-to-earnings ratio per stock from AShareEODDerivativeIndicator; non-positive values set missing.",
+              "S_VAL_PB_NEW": "Daily price-to-book ratio per stock from AShareEODDerivativeIndicator; non-positive values set missing.",
+              "NET_PROFIT_INCL_MIN_INT_INC": "Net profit including minority interest per stock, in CNY, cumulative year-to-date by report period, from AShareIncome, available by actual announcement date; missing if unavailable.",
+              "PRIOR_YEAR_NET_PROFIT_INCL_MIN_INT_INC": "Same-quarter prior-year net profit including minority interest per stock, in CNY, cumulative year-to-date by prior-year report period, provided as an independent snapshot available as of the observation date; missing if unavailable.",
+              "NET_CASH_FLOWS_OPER_ACT": "Operating cash flow per stock, in CNY, cumulative year-to-date by report period, from AShareCashFlow, available by actual announcement date; missing if unavailable.",
+              "REPORT_PERIOD": "Fiscal report period end date for each financial statement record, date; used to derive single-quarter and trailing-twelve-month values.",
+              "ACTUAL_ANN_DT": "Actual announcement date for each financial statement record, date; used to ensure information is available by the observation date without look-ahead."
+            },
+            "daily_update_variables": [
+              "S_DQ_CLOSE",
+              "S_VAL_PE_TTM",
+              "S_VAL_PB_NEW"
+            ],
+            "daily_change_mechanism": "Daily close price changes the dividend yield and, together with daily PE_TTM and PB_NEW, changes the valuation percentiles. Quarterly financial and dividend records update only when newly disclosed, but new daily price and valuation observations still change the factor value or eligibility each trading day.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; valuation percentile uses trailing 756 trading days with minimum 252 observations; earnings stability uses latest 8 quarterly year-over-year growth observations with minimum 4; TTM measures use latest 4 quarters; dividend yield uses trailing 12 months as of the latest disclosed data; all low-frequency data aligned by actual announcement date or ex-date with no look-ahead; pre-2020 records are not read and remain missing if windows are insufficient.",
+            "comparison": "Cross-sectional percentile composite across all eligible stocks each trading day; higher score indicates higher dividend yield, cheaper PE/PB valuation relative to own history, more stable quarterly net profit growth, and stronger operating cash flow relative to net profit; no industry or size neutralization.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Dividend yield is measured as trailing 12-month cash dividend per share divided by the latest close; stocks without a valid dividend record are treated as missing rather than assigned a zero, because the mechanism requires a stable dividend base.",
+              "PE_TTM and PB_NEW are taken from daily valuation data; non-positive PE or PB values are set missing because they do not represent a meaningful valuation floor.",
+              "Quarterly net profit growth is year-over-year same-quarter growth using reported values available by announcement date; prior-year same-quarter data must be available and no restatement or full-sample backfill is used.",
+              "Operating cash flow and net profit TTM are aligned to the latest disclosed financial statements available on the observation date; the cash conversion ratio is missing when net profit TTM is non-positive.",
+              "Single-quarter values are derived from cumulative year-to-date statements by subtracting the prior quarter within the same fiscal year; Q1 uses Q1 cumulative. This is a research convention required to construct TTM and quarterly growth from AShareIncome and AShareCashFlow.",
+              "PRIOR_YEAR_NET_PROFIT_INCL_MIN_INT_INC is an independent prior-year same-quarter snapshot supplied by upstream, not a full-sample latest restatement and not a shift(252) substitute.",
+              "Cross-sectional ranks require at least 20 valid stocks on a date; otherwise the factor is missing for that date.",
+              "No industry, size, or style neutralization is applied; the factor is a raw defensive value-quality composite.",
+              "Data source tables assumed available are AShareEODPrices, AShareEODDerivativeIndicator, AShareDividend, AShareIncome, and AShareCashFlow; AShareTTMHistory is not used. If any required field is unavailable for a stock, that stock is missing for the factor on that date.",
+              "The factor does not use a fixed stock list; all A-share stocks with valid required data are eligible each day."
+            ],
+            "candidate_ids": [
+              "candidate_0019"
+            ],
+            "adjustment": "Plan 2 replaces the failed AShareTTMHistory mapping with AShareIncome and AShareCashFlow. TTM net profit and operating cash flow are derived by TTM_SUM from cumulative year-to-date statements, and quarterly earnings stability uses an explicit prior-year same-quarter net profit input. This resolves the ORA-00942 missing-table error while preserving the original dividend-yield, valuation-percentile, earnings-stability, and cash-conversion mechanism.",
+            "definition_sha256": "5647b9831f6c5d53e95606d2633cef96fb55f742e17f8e00b7766095f7960742"
+          },
+          "adjustment": "Plan 2 replaces the failed AShareTTMHistory mapping with AShareIncome and AShareCashFlow. TTM net profit and operating cash flow are derived by TTM_SUM from cumulative year-to-date statements, and quarterly earnings stability uses an explicit prior-year same-quarter net profit input. This resolves the ORA-00942 missing-table error while preserving the original dividend-yield, valuation-percentile, earnings-stability, and cash-conversion mechanism.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "net_profit_incl_min_int_inc",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "net_cash_flows_oper_act",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "The original investment judgment is that in a balanced style, investors prefer stocks with stable earnings, high dividend yield, low valuation, and a value floor. The transmission mechanism is that stable earnings support sustainable cash flow and dividends; high dividend yield plus low valuation percentile raises the safety margin; when risk appetite weakens, allocation demand favors these stocks, supporting relative resilience and valuation repair. Cross-sectional differences come from each stock's own dividend yield, PE/PB historical percentile, earnings growth volatility, and cash conversion quality. The factor ranks these characteristics daily across eligible stocks, so stocks with higher dividend yield, cheaper valuation, more stable earnings, and stronger operating cash flow relative to net profit receive higher scores.",
+      "formula": "0.35*RANK(SAFE_DIV(CASH_DVD_PER_SH_PRE_TAX,S_DQ_CLOSE))+0.25*(1-HIST_PCTL(S_VAL_PE_TTM,756))+0.20*(1-HIST_PCTL(S_VAL_PB_NEW,756))+0.10*(1-RANK(STD_QTR_YOY(NET_PROFIT_INCL_MIN_INT_INC,PRIOR_YEAR_NET_PROFIT_INCL_MIN_INT_INC,REPORT_PERIOD,ACTUAL_ANN_DT,8)))+0.10*RANK(SAFE_DIV(TTM_SUM(NET_CASH_FLOWS_OPER_ACT,REPORT_PERIOD,ACTUAL_ANN_DT),TTM_SUM(NET_PROFIT_INCL_MIN_INT_INC,REPORT_PERIOD,ACTUAL_ANN_DT)))",
+      "daily_update_variables": [
+        "S_DQ_CLOSE",
+        "S_VAL_PE_TTM",
+        "S_VAL_PB_NEW"
+      ],
+      "daily_change_mechanism": "Daily close price changes the dividend yield and, together with daily PE_TTM and PB_NEW, changes the valuation percentiles. Quarterly financial and dividend records update only when newly disclosed, but new daily price and valuation observations still change the factor value or eligibility each trading day.",
+      "candidate_ids": [
+        "candidate_0019"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0019",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文在“均衡配置”风格下明确给出选股标准：业绩稳+高股息+有安全边际+价值底，传导为“分红与现金流可持续+估值处低位→安全边际→风险偏好下降时获配置资金→相对抗跌与估值修复”，属可检验的投资逻辑而非单纯评级。股息率与PE/PB及其历史分位均可由每日价格与最新披露分红/盈利计算，属直接进入机制变量的日频更新，不是拼接无关行情。截面差异来自各股股息率、估值分位与盈利稳定性。局限是分红与盈利为低频数据，需按最新披露滚动，且无稳定分红者该逻辑失效。",
+          "generalization": {
+            "core_mechanism": "高股息+低估值+业绩稳定→安全边际提升→风险偏好下降时配置资金流入→相对抗跌与估值修复",
+            "generalized_logic": "泛化为全市场可计算的防御性打分：股息率、估值历史分位与盈利波动率，不限定行业与个股名单",
+            "removed_constraints": [
+              "大众品行业与所列个股（颐海、海天、伊利、东鹏、农夫）限定解除",
+              "报告期与短期风格判断时点解除，保留风格状态作为条件而非硬约束"
+            ],
+            "retained_constraints": [
+              "必须有真实分红与估值数据",
+              "业绩稳定性需以历史盈利波动度量",
+              "分红不稳定的公司不适用该机制"
+            ],
+            "proxies": [
+              "TTM股息率（近12个月分红/总市值）",
+              "PE/PB历史分位",
+              "近8个季度利润增速标准差作为业绩稳定性代理"
+            ],
+            "daily_driver": "股价变动带来的股息率与估值分位的每日更新，配合最新披露分红与盈利滚动调整",
+            "cross_section": "各股股息率、估值历史分位、盈利稳定性与现金流质量不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码按全样本最新公告日选择每只股票的 statement_type，并强制净利润与经营现金流使用同一口径。该选择使用了未来公告信息，且未按因子定义指定合并报表口径，可能混用母公司/合并报表并造成前视偏差。应使用定义要求的固定合并报表口径，或按公告日 point-in-time 选择当时可用的正确口径，不得用全样本最新公告日决定历史日期的口径。\", \"evaluation\": {\"static_warnings\": [\"L319 B007 Loop control variable `st` not used within loop body\", \"L391 B007 Loop control variable `st` not used within loop body\"], \"attempts\": 3, \"review\": {\"errors\": [\"代码按全样本最新公告日选择每只股票的 statement_type，并强制净利润与经营现金流使用同一口径。该选择使用了未来公告信息，且未按因子定义指定合并报表口径，可能混用母公司/合并报表并造成前视偏差。应使用定义要求的固定合并报表口径，或按公告日 point-in-time 选择当时可用的正确口径，不得用全样本最新公告日决定历史日期的口径。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 340 行 merge_asof 右表需要按 'avail_date' 全局升序。请在参数中显式使用 .sort_values('avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务报表被按 (instrument, report_period) 去重只保留“最新公告版本”，并以该最新公告日作为可用日：一方面丢弃了最初公告时点本就可得的数据（早期日期被迫回退到更早报告期，值过期）；另一方面 TTM_SUM/STD_QTR_YOY 用的是各季度最新的重述值，却只把可用日设为当前报告期（及上一期）的公告日，若某较早季度在之后的公告中被重述，就会把未来修订值挂到较早日期，构成使用重述/未来数据的隐患，违反“按 actual_ann_dt 可得、禁止未来数据、不做重述回填”。应按 point-in-time 保留各版本：观测日仅采用 actual_ann_dt≤date 的最新版本推导单季、TTM 与同比增速，且对齐的可用日应取所用到各季度公告日（含重述）的最大值。；AShareIncome 与 AShareCashFlow 均带有 statement_type（合并/母公司等不同报表口径）但代码完全未使用，去重时可能把同一报告期不同口径的记录混用，导致净利润与经营现金流口径不一致、单季相减与 TTM 计算失真。应统一筛选到合并报表口径后再计算；若该枚举取值在本环境无明确依据，则按 [MAPPING] 处理。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "23a55018565cbcb3f7ee12e73cb484225705130bcbc596710e417f0e0f33405b",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T084707_803545Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "23a55018565cbcb3f7ee12e73cb484225705130bcbc596710e417f0e0f33405b",
+    "source_line_count": 1321,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "132_2094057186036944898-v1_2759162643463357820.md",
+  "source_index": 42
+}

@@ -1,0 +1,262 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797576235.2643638,
+    "tokens": "输入 34,510  输出 21,331  合计 55,841"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "全志科技上游成本与毛利率传导",
+      "mechanism": "上游存储、代工价格波动会对毛利率形成扰动；公司可顺势传导存储、封装成本，但成本传导受阻或滞后时毛利率承压。",
+      "causal_chain": "投资判断：上游成本波动是毛利率和盈利预测的重要风险变量。传导路径：存储、代工、封装成本上升→若公司不能同步提价则单位成本上升、毛利率下降；若可顺势传导则产品均价上行对冲成本压力。预期投资含义：成本上行且传导不畅时，毛利率和利润预期面临下修风险；成本可控或提价顺畅时，毛利率修复逻辑延续。",
+      "observable_variables": [
+        "存储价格",
+        "代工价格",
+        "封装成本",
+        "产品均价",
+        "综合毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确上游存储、封装、代工成本波动会扰动毛利率，同时公司可通过产品均价上行传导成本，形成“成本冲击→传导能力→毛利率→盈利”的可检验机制。日频构造可用存储/代工/封装价格指数作为每日新增成本冲击，并以个股成本敞口和定价能力做截面交互；跨公司可复用，不依赖全志科技单一案例。",
+      "generalization": {
+        "core_mechanism": "上游存储、封装、代工等投入品成本变化，经由公司成本传导能力和产品定价能力影响单位成本与产品均价，最终改变毛利率和盈利预期。",
+        "generalized_logic": "适用于具备投入品成本敞口和毛利率披露的半导体/SoC/电子制造类公司；同一日上游成本冲击下，成本敞口高且传导能力弱的公司毛利率预期承压，成本敞口可控或提价能力强的公司相对受益。不限定于全志科技、AIoT或车载/机器人单一业务。",
+        "removed_constraints": [
+          "解除全志科技单公司限制，允许映射到其他具备成本敞口和毛利率数据的公司",
+          "解除AIoT、智慧视觉、车载、机器人等具体产品线限制，保留成本传导这一必要条件",
+          "解除2Q26/3Q26案例窗口限制，改为按每日成本冲击滚动评估"
+        ],
+        "retained_constraints": [
+          "保留上游成本冲击→毛利率传导的经济机制",
+          "必须能获得个股投入品成本敞口或可靠代理，不能只用行业共同值",
+          "成本指数需与公司实际采购结构有经济对应关系，不能用无关行情拼接",
+          "成本传导存在滞后、库存和长协锁价时需在代理局限中说明"
+        ],
+        "proxies": [
+          "日频存储现货价格或存储价格指数，捕捉存储成本冲击；局限是现货指数未必等于公司实际采购价",
+          "代工/封装价格指数或上游材料价格，捕捉制造成本变化；局限是频率和公司匹配度可能不足",
+          "个股营业成本中存储/封装/代工占比、库存周转和毛利率历史，作为成本敞口与传导能力的低频条件变量；局限是披露滞后",
+          "产品均价或下游售价代理，用于判断成本传导强弱；局限是公司级日频ASP通常不可得"
+        ],
+        "daily_driver": "每日新增的上游存储、代工、封装等成本价格变化，以及可获得的公司产品价格/售价代理变化。",
+        "cross_section": "同一日成本冲击下，各公司因投入品成本占营业成本比例、库存周期、长协覆盖、产品定价权和下游需求强弱不同，预期毛利率变化不同；用个股成本敞口×每日成本变化构造同日可比差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "AIoT、智慧视觉新品大规模量产和端侧SoC产品力提升，使公司能够顺势传导上游存储、封装成本并提高产品均价，从而拉动毛利率抬升；2Q26毛利率进一步走高至45.84%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有清晰的投资判断与传导链：新品量产/产品力提升→成本传导与均价上行→毛利率提升→利润增长。但量产进度、产品力、产品均价和季度毛利率均非日频新增观测，只能用季报或事件披露，不能构造每日信号；可将机制推广到其他具备产品结构升级和成本传导数据的SoC/半导体公司，故截面构造有方向但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "车载芯片持续获得车企定点，已定点项目推进批量交付；车载芯片出货规模是Q3重点关注变量，车载智能化扩容打开第二成长曲线。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "车载定点转批量交付→出货规模→高附加值收入占比→盈利增长的机制成立。但定点、交付节奏和车载出货规模属于事件或季度级披露，不是每日新增观测；可推广到其他车规芯片公司用定点/交付和出货数据做截面差异，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "机器人主控芯片已导入扫地、四足机器人等终端客户，并继续拓展头部终端客户，覆盖服务机器人、人形机器人等多元场景，高附加值业务收入占比持续提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机器人主控芯片客户导入→出货和收入增加→高附加值收入占比提升的机制成立。但终端客户导入、头部客户拓展和机器人芯片出货量属于稀疏事件或低频披露，无法形成每日信号；可推广到其他机器人芯片供应商做截面比较，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "传统平板、机顶盒业务需求回暖，海内外渠道订单同步向好，支撑公司基本盘收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "传统平板、机顶盒需求回暖→渠道订单改善→传统业务收入恢复的机制成立。但需求景气、渠道订单和传统业务收入增速是低频行业/公司披露，每日只能借用无关行情，不能作为机制信号；可推广到有平板/机顶盒收入敞口的消费电子公司做截面，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "消费硬件传统旺季来临，AIoT、智能终端需求有望维持景气；端侧AI视觉芯片持续迭代，新一代高算力平台推进客户测试，有望逐步贡献增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "消费旺季和端侧AI新品测试转量产→订单释放→收入增量的机制成立。但消费旺季、客户测试和规模化验证进度是季节性、事件性信息，非每日新增；可通过新品测试/订单披露做公司间截面，但不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司推进更高工艺节点高端芯片研发，6nm高端AI芯片量产进度和高端AI芯片落地进度是Q3重点关注变量；量产落地可带来高端产品增量，但进度存在不确定性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "6nm高端AI芯片量产→高端产品收入增量→产品结构优化的机制成立。但量产进度、落地进度和客户测试属于事件/季度级信息，研发费用为低频财务项；可推广到其他推进高端制程的芯片公司做截面，但无日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "公司持续加码NPU、视频编解码核心技术，深化RISC-V生态布局，丰富端侧AI算力产品矩阵，并推进更高工艺节点高端芯片研发，增强产品竞争力并打开中长期成长天花板。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "研发加码NPU/视频编解码/RISC-V生态→产品矩阵丰富和竞争力提升→中长期收入增长的机制成立。但研发体系、技术进展和产品矩阵丰富度偏长期且非日频，研发费用为季度披露；可比较公司研发强度但无法形成每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "长期看端侧AI大模型落地带动海量硬件需求，公司深度受益端侧AI产业浪潮，端侧SoC需求随之扩张。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "端侧AI大模型落地→智能硬件需求增加→端侧SoC需求扩张的机制成立。但大模型落地、硬件需求和AIoT出货量是低频行业趋势，难以直接映射公司每日新增；可通过公司端侧AI收入敞口做截面，但原文未给出日频观测，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "车载智能化、机器人行业持续扩容，打开公司中长期成长天花板；车载和机器人芯片需求受益于行业扩容。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "汽车智能化渗透和机器人行业扩容→车规/机器人芯片需求增长→第二曲线收入的机制成立。但汽车智能化渗透率、机器人行业规模是低频行业变量；即便用公司业务敞口做截面，也缺少每日新增观测，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "行业竞争加剧可能带来产品价格、市场份额或毛利率压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "行业竞争加剧→价格/份额/毛利率承压的机制属于风险传导，但原文仅给出风险提示，没有可观测的每日公司级竞争强度；竞争程度通常是行业共同值，产品价格和份额数据也非日频，不能形成同日个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "市场需求不足会导致终端客户订单释放和收入增长不及预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "下游市场需求不足→订单释放放缓→收入增长低于预期的机制成立，但需求是低频行业风险，终端订单和收入增速非日频；原文未提供个股每日需求观测，截面也只能得到行业共同冲击，不能形成同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "产品结构优化和毛利率上行推动2026—2028年营业收入、归母净利润和摊薄EPS预测上调，对应PE逐年下降；盈利兑现可消化估值并支撑推荐评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "候选核心是盈利预测、EPS、PE和评级结论，属于预测/估值算术与分析师评级，不是原文论证的可观测经济变量到收益的独立传导；仅用PE或预测修订会变成价值/分析师修正因子，且缺少日频原始观测和明确的个股截面机制。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "上游存储、代工价格波动会对毛利率形成扰动；公司可顺势传导存储、封装成本，但成本传导受阻或滞后时毛利率承压。",
+      "reason": "该候选的核心机制依赖上游存储、代工、封装价格变化，并结合个股投入品成本敞口与成本传导能力形成毛利率预期差。但 Wind A 股表索引中缺少可逐日观测的存储现货价、代工价、封装价或公司级产品均价/ASP 日频数据；个股成本敞口、营业成本结构、库存与长协覆盖、毛利率历史等只能来自低频财务披露，无法提供每日新增的真实成本冲击。若改用上游供应商股票日收益作为成本冲击代理，其价格变化并不等于公司实际采购成本变化，且缺少由个股采购结构到毛利率传导的可观测日频映射，属于无关代理，不能支持原文机制。因此无法在不虚构数据或改造机制的前提下构造合规日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确上游存储、封装、代工成本波动会扰动毛利率，同时公司可通过产品均价上行传导成本，形成“成本冲击→传导能力→毛利率→盈利”的可检验机制。日频构造可用存储/代工/封装价格指数作为每日新增成本冲击，并以个股成本敞口和定价能力做截面交互；跨公司可复用，不依赖全志科技单一案例。",
+          "generalization": {
+            "core_mechanism": "上游存储、封装、代工等投入品成本变化，经由公司成本传导能力和产品定价能力影响单位成本与产品均价，最终改变毛利率和盈利预期。",
+            "generalized_logic": "适用于具备投入品成本敞口和毛利率披露的半导体/SoC/电子制造类公司；同一日上游成本冲击下，成本敞口高且传导能力弱的公司毛利率预期承压，成本敞口可控或提价能力强的公司相对受益。不限定于全志科技、AIoT或车载/机器人单一业务。",
+            "removed_constraints": [
+              "解除全志科技单公司限制，允许映射到其他具备成本敞口和毛利率数据的公司",
+              "解除AIoT、智慧视觉、车载、机器人等具体产品线限制，保留成本传导这一必要条件",
+              "解除2Q26/3Q26案例窗口限制，改为按每日成本冲击滚动评估"
+            ],
+            "retained_constraints": [
+              "保留上游成本冲击→毛利率传导的经济机制",
+              "必须能获得个股投入品成本敞口或可靠代理，不能只用行业共同值",
+              "成本指数需与公司实际采购结构有经济对应关系，不能用无关行情拼接",
+              "成本传导存在滞后、库存和长协锁价时需在代理局限中说明"
+            ],
+            "proxies": [
+              "日频存储现货价格或存储价格指数，捕捉存储成本冲击；局限是现货指数未必等于公司实际采购价",
+              "代工/封装价格指数或上游材料价格，捕捉制造成本变化；局限是频率和公司匹配度可能不足",
+              "个股营业成本中存储/封装/代工占比、库存周转和毛利率历史，作为成本敞口与传导能力的低频条件变量；局限是披露滞后",
+              "产品均价或下游售价代理，用于判断成本传导强弱；局限是公司级日频ASP通常不可得"
+            ],
+            "daily_driver": "每日新增的上游存储、代工、封装等成本价格变化，以及可获得的公司产品价格/售价代理变化。",
+            "cross_section": "同一日成本冲击下，各公司因投入品成本占营业成本比例、库存周期、长协覆盖、产品定价权和下游需求强弱不同，预期毛利率变化不同；用个股成本敞口×每日成本变化构造同日可比差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "ec95ab71b3f8c9bc83effecae28619dab780b0c92a8f41231a6a1c1cc936b33d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T064612_432563Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "ec95ab71b3f8c9bc83effecae28619dab780b0c92a8f41231a6a1c1cc936b33d",
+    "source_line_count": 279,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "25_17944425530724352_4530560489681506572.md",
+  "source_index": 212
+}

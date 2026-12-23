@@ -1,0 +1,959 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 6,
+    "reviewed": 5,
+    "sql": 3,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 1,
+    "started": 1797501991.7552774,
+    "tokens": "输入 296,124  输出 602,245  合计 898,369"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "华能蒙电煤炭业务",
+      "mechanism": "原文判断：煤价持续上行利好公司煤炭业务；26H1煤炭平均售价297.69元/吨，较26Q1的269.65元/吨边际改善，26Q2归母净利润环比+14.6%。",
+      "causal_chain": "投资判断：煤价持续上行利好公司煤炭业务。传导路径：煤炭平均售价上升→煤炭板块收入及毛利改善→公司盈利环比提升。预期投资含义：在煤价上行阶段，煤炭业务占比高或拥有煤炭产能的电力公司盈利弹性更大。",
+      "observable_variables": [
+        "煤炭平均售价（元/吨）",
+        "26Q1煤炭平均售价（元/吨）",
+        "26H1煤炭平均售价（元/吨）",
+        "煤炭产量（万吨）",
+        "煤炭外销量（万吨）",
+        "归母净利润环比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s5"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确煤价上行→煤炭销售均价和煤炭板块收入/毛利改善→公司盈利弹性提升。可用日频动力煤价格或期货价格作为煤价观测，按个股煤炭收入占比、煤炭销量或产能构造敞口，形成同日截面差异。需保留煤炭业务敞口这一必要条件。",
+      "generalization": {
+        "core_mechanism": "煤价上行→煤炭销售均价和煤炭板块收入/毛利改善→公司盈利弹性提升。",
+        "generalized_logic": "适用于拥有煤炭生产或外销业务且披露煤炭收入、产量或销量的上市公司；用日频煤价变化乘以个股煤炭业务敞口，比较煤价上行时不同公司的盈利弹性。",
+        "removed_constraints": [
+          "华能蒙电单一公司",
+          "26H1/26Q2特定报告期",
+          "电力行业限定，可扩展到有煤炭业务的公司"
+        ],
+        "retained_constraints": [
+          "公司必须有可观测的煤炭业务敞口（收入占比、产量或销量）",
+          "煤价需与公司销售煤种和区域相关",
+          "煤价上行对煤炭板块的利好不能被电力板块成本冲击完全抵消，需说明净敞口"
+        ],
+        "proxies": [
+          "日频动力煤现货、期货价格或煤炭价格指数作为煤价观测；局限是合同煤、长协价、热值和区域价差会使市场煤价与公司售价不同步",
+          "煤炭收入占比、煤炭销量、产量或产能作为个股敞口；局限是分部披露频率低，需用最近披露值并注意更新时点"
+        ],
+        "daily_driver": "每日动力煤价格、期货价格或相关煤炭价格指数变化。",
+        "cross_section": "各股煤炭业务收入占比、煤炭销量、产量、煤种与销售区域不同，导致对同一煤价冲击的盈利弹性不同。"
+      }
+    },
+    {
+      "entity": "华能蒙电煤电一体化经营",
+      "mechanism": "原文判断：公司拥有1500万吨煤炭产能，可充分发挥煤电一体化协同优势；煤电一体化优势下燃料成本相对稳定，26H1入炉标煤单价478.16元/吨，同比-39.01元/吨（-7.54%）。",
+      "causal_chain": "投资判断：煤电一体化优势下燃料成本相对稳定。传导路径：自有煤炭产能和自用煤供应→入炉标煤单价下降或波动减小→火电燃料成本受控→在电价下行时维持毛利率和盈利韧性。预期投资含义：煤电一体化程度高、燃料自给率高的火电企业具备相对成本优势。",
+      "observable_variables": [
+        "煤炭产能（万吨）",
+        "入炉标煤单价（元/吨）",
+        "入炉标煤单价同比变化",
+        "自用耗煤量",
+        "发电量（亿千瓦时）",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s45"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确煤电一体化→自有煤或自用煤→入炉标煤单价稳定→燃料成本受控→毛利率和盈利韧性。可用日频煤价变化与个股煤炭自给率或一体化程度交互，构造成本冲击敞口。需保留自给率和一体化程度这一必要条件。",
+      "generalization": {
+        "core_mechanism": "煤电一体化或煤炭自给→燃料成本波动减小→电价下行时毛利率和盈利韧性更强。",
+        "generalized_logic": "适用于拥有自有煤炭产能或较高煤炭自给率的火电公司；用日频煤价变化乘以外部购煤比例或1减自给率衡量成本压力，比较高一体化公司相对优势。",
+        "removed_constraints": [
+          "华能蒙电单一公司",
+          "1500万吨产能常数",
+          "26H1特定期间"
+        ],
+        "retained_constraints": [
+          "公司必须有火电业务和可观测的煤炭自给率或一体化程度",
+          "需区分自有煤内部结算与外部市场煤成本",
+          "燃料成本稳定优势需在电价下行或煤价波动时体现"
+        ],
+        "proxies": [
+          "日频动力煤价格或期货价格作为燃料成本冲击",
+          "煤炭自给率、自有煤炭产能、发电耗煤量或一体化程度作为敞口；局限是内部结算价、长协煤和煤质差异会削弱市场煤价与入炉标煤单价的关系"
+        ],
+        "daily_driver": "每日动力煤价格或期货价格变化。",
+        "cross_section": "各火电公司的煤炭自给率、自有产能、长协覆盖和区域煤价不同，导致同一煤价冲击下燃料成本敏感度不同。"
+      }
+    },
+    {
+      "entity": "华能蒙电火电业务及蒙西/华北电力市场",
+      "mechanism": "原文判断：蒙西及华北地区新能源发电机组装机容量增加导致煤机利用小时数下降；新能源机组增加叠加电力市场化交易深化加剧发电侧竞争，报价整体下探，公司发电量、上网电量和平均售电单价同比下降。",
+      "causal_chain": "投资判断：发电侧竞争使量、价下行。传导路径：新能源装机增加+电力市场化交易深化→煤机利用小时数下降、上网电量减少；竞争报价下探→平均售电单价下降→火电收入承压。预期投资含义：新能源渗透率提升、市场化交易程度高的区域，煤电企业面临利用小时数和电价双重压力。",
+      "observable_variables": [
+        "蒙西及华北新能源发电机组装机容量",
+        "煤机利用小时数",
+        "发电量（亿千瓦时）",
+        "上网电量（亿千瓦时）",
+        "平均售电单价（元/千瓦时）",
+        "蒙西电网平均售电单价（元/千瓦时）",
+        "华北电网平均售电单价（元/千瓦时）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确新能源装机增加和市场化交易深化→煤机利用小时和上网电量下降、电价下探→火电收入承压。可用日频省级现货电价和日频新能源出力作为竞争压力观测，按公司区域装机或收入敞口构造截面差异。需保留区域电力市场暴露和煤电业务这一必要条件。",
+      "generalization": {
+        "core_mechanism": "新能源渗透和市场化竞争→煤电利用小时与电价承压→火电收入或盈利下行。",
+        "generalized_logic": "适用于区域电力市场暴露可识别的火电公司；用日频省级现货电价或电价指数、日频新能源出力或渗透代理作为竞争冲击，乘以公司在该区域的煤电装机或收入占比，比较同日受压程度。",
+        "removed_constraints": [
+          "华能蒙电单一公司",
+          "蒙西和华北特定区域，可扩展到有日频现货或新能源出力数据的区域",
+          "26H1特定期间"
+        ],
+        "retained_constraints": [
+          "公司必须有可识别的区域煤电业务敞口",
+          "需有该区域日频或可代理的电力价格或新能源出力数据",
+          "市场化电价和调度规则差异需保留，不能把管制电价区域与现货区域混同"
+        ],
+        "proxies": [
+          "日频省级电力现货价格作为电价竞争压力代理；局限是仅覆盖有现货市场区域，管制电价和中长期合约会削弱传导",
+          "日频新能源出力或渗透率作为煤机让路压力代理；局限是出力数据可得性有限，装机容量为低频辅助",
+          "公司区域煤电装机或收入占比作为敞口；局限是分部披露频率低"
+        ],
+        "daily_driver": "每日省级现货电价变化及每日新能源出力或渗透变化。",
+        "cross_section": "各公司煤电装机所在区域、区域收入占比、市场化电量比例不同，对同一区域竞争冲击的敏感度不同。"
+      }
+    },
+    {
+      "entity": "华能蒙电煤炭外销与魏家峁煤电公司",
+      "mechanism": "原文判断及事实：26H1煤炭产量669.20万吨（同比-3.68%）、外销量323.33万吨（同比-9.59%），主因煤炭热值阶段性下降、魏家峁煤电公司发电量增长自用耗煤量增加；煤炭平均售价297.69元/吨（同比-5.21%）。相关研究标题提出期待煤炭热值修复带动业绩提升。",
+      "causal_chain": "投资判断：煤炭热值阶段性下降和自用煤增加导致外销量下降，压制煤炭外销收入；热值修复或外销量恢复有望带动业绩提升。传导路径：热值下降→可外销商品煤减少或售价承压；自用耗煤增加→外销量减少但内部发电燃料供应增加→煤炭外销收入下降、内部协同增强。预期投资含义：煤炭热值、外销量和自用煤比例是判断煤炭业务收入及煤电协同效果的可观测变量。",
+      "observable_variables": [
+        "煤炭产量（万吨）",
+        "煤炭外销量（万吨）",
+        "煤炭热值",
+        "魏家峁煤电公司发电量",
+        "自用耗煤量",
+        "煤炭平均售价（元/吨）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文提出煤炭热值下降压制可外销商品煤和售价，热值修复有望带动业绩。可把公司专属热值问题泛化为煤炭热值或煤质对实现价格的影响。日频可用不同热值动力煤价格指数或高低温煤价差作为热值定价观测，按个股煤质或低热值煤占比构造敞口。自用煤增加和魏家峁发电量属于案例背景，不是通用规则的必要条件。",
+      "generalization": {
+        "core_mechanism": "煤炭热值下降→可外销商品煤减少或销售折价→煤炭外销收入承压；热值修复→实现价格和外销量改善→业绩提升。",
+        "generalized_logic": "适用于有煤炭外销且煤质或热值可识别的煤炭或煤电一体化公司；用日频高低温煤价差或热值溢价乘以个股低热值煤敞口，比较热值定价变化对同日不同煤质公司的影响。",
+        "removed_constraints": [
+          "华能蒙电单一公司",
+          "魏家峁煤电公司特定自用煤增加事件，作为案例背景",
+          "26H1特定报告期"
+        ],
+        "retained_constraints": [
+          "公司必须有煤炭外销业务和可识别的煤质或热值敞口",
+          "热值变化需能影响实现售价或可外销量",
+          "需区分长协、内部结算与市场煤定价"
+        ],
+        "proxies": [
+          "日频不同热值动力煤价格指数或高低温煤价差作为热值定价代理；局限是指数热值档位与公司实际煤质不完全对应，长协和区域价差会削弱传导",
+          "公司低热值煤占比、煤炭热值或煤质披露作为敞口；局限是披露频率低，热值修复事件本身未必日频可观测"
+        ],
+        "daily_driver": "每日不同热值动力煤价格指数或高低温煤价差变化。",
+        "cross_section": "各公司煤炭热值、低热值煤占比、外销比例和定价机制不同，对热值溢价变化的敏感度不同。"
+      }
+    },
+    {
+      "entity": "华能蒙电股东回报政策",
+      "mechanism": "原文判断：公司规划2025-2027年分红比例不低于70%，且每股派息不低于0.1元；25年已实施每10股派2.20元（含税），股息率ttm 4.7%。",
+      "causal_chain": "投资判断：高比例分红和最低每股派息提供现金回报支撑。传导路径：归母净利润→分红比例不低于70%→每股派息和股息率→投资者现金回报及估值下沿支撑。预期投资含义：盈利稳定且高分红承诺的公司具备股息配置价值。",
+      "observable_variables": [
+        "分红比例",
+        "每股派息（元/股）",
+        "股息率（ttm）",
+        "归母净利润",
+        "股价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确2025至2027年分红比例不低于70%且每股派息不低于0.1元，已实施派息，股息率ttm为4.7%。传导为净利润→分红→每股派息或股息率→现金回报和估值支撑。日频可用最新公告DPS或分红承诺与每日股价计算股息率，按个股分红比例和DPS构造截面差异。需保留分红承诺和盈利稳定性这一必要条件。",
+      "generalization": {
+        "core_mechanism": "高分红比例和最低每股派息承诺→现金分红回报→股息率支撑和估值下沿。",
+        "generalized_logic": "适用于有明确分红政策、稳定盈利和可计算股息率的上市公司；用最新公告DPS或承诺下限除以每日股价得到日频股息率，比较不同分红承诺和盈利稳定性公司的现金回报吸引力。",
+        "removed_constraints": [
+          "华能蒙电单一公司",
+          "2025至2027特定承诺期，可扩展到其他有明确分红政策的公司",
+          "电力行业限定"
+        ],
+        "retained_constraints": [
+          "公司必须有可观测的分红政策或每股派息",
+          "盈利和现金流需支持分红承诺，否则高股息不可持续",
+          "股息率需用最新公告DPS和当日股价计算，不能把未公告的预期DPS当作事实"
+        ],
+        "proxies": [
+          "最新公告DPS或分红比例与每日股价计算股息率；局限是DPS更新频率低，股价波动主导短期变化，分红承诺可能调整",
+          "分红承诺下限、派息率、盈利稳定性作为质量辅助；局限是财报频率低"
+        ],
+        "daily_driver": "每日股价变化与最新公告DPS共同形成的股息率变化，以及分红公告更新。",
+        "cross_section": "各公司分红比例、DPS、盈利稳定性和股价不同，导致同日股息率和现金回报吸引力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文判断：报告预计2026-2028年归母净利润25.17、27.89、28.95亿元，最新收盘价对应PE为14.6、13.1、12.7x；参考同业给予26年18xPE估值，对应5.79元/股合理价值，维持买入。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文核心是分析师盈利预测、目标PE 18x、合理价值5.79元和买入评级，属于目标价和评级输出；未解释为何同业18x合理、折价为何收敛，缺乏独立经济传导机制。日频只能得到股价或PE等估值比率，不能把分析师目标价当作每日新增基本面观测；截面规则会退化为原文未论证的相对估值或目标价因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文判断：蒙西及华北地区新能源发电机组装机容量增加导致煤机利用小时数下降；新能源机组增加叠加电力市场化交易深化加剧发电侧竞争，报价整体下探，公司发电量、上网电量和平均售电单价同比下降。",
+      "reason": "缺少可得的日频省级现货电价和日频新能源出力/渗透率数据；公司区域煤电收入或装机占比为低频披露，无法在不改变原文电力市场竞争机制的情况下构造日频截面信号。用煤价或市场指数替代会改变机制，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确新能源装机增加和市场化交易深化→煤机利用小时和上网电量下降、电价下探→火电收入承压。可用日频省级现货电价和日频新能源出力作为竞争压力观测，按公司区域装机或收入敞口构造截面差异。需保留区域电力市场暴露和煤电业务这一必要条件。",
+          "generalization": {
+            "core_mechanism": "新能源渗透和市场化竞争→煤电利用小时与电价承压→火电收入或盈利下行。",
+            "generalized_logic": "适用于区域电力市场暴露可识别的火电公司；用日频省级现货电价或电价指数、日频新能源出力或渗透代理作为竞争冲击，乘以公司在该区域的煤电装机或收入占比，比较同日受压程度。",
+            "removed_constraints": [
+              "华能蒙电单一公司",
+              "蒙西和华北特定区域，可扩展到有日频现货或新能源出力数据的区域",
+              "26H1特定期间"
+            ],
+            "retained_constraints": [
+              "公司必须有可识别的区域煤电业务敞口",
+              "需有该区域日频或可代理的电力价格或新能源出力数据",
+              "市场化电价和调度规则差异需保留，不能把管制电价区域与现货区域混同"
+            ],
+            "proxies": [
+              "日频省级电力现货价格作为电价竞争压力代理；局限是仅覆盖有现货市场区域，管制电价和中长期合约会削弱传导",
+              "日频新能源出力或渗透率作为煤机让路压力代理；局限是出力数据可得性有限，装机容量为低频辅助",
+              "公司区域煤电装机或收入占比作为敞口；局限是分部披露频率低"
+            ],
+            "daily_driver": "每日省级现货电价变化及每日新能源出力或渗透变化。",
+            "cross_section": "各公司煤电装机所在区域、区域收入占比、市场化电量比例不同，对同一区域竞争冲击的敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "CoalPriceRevenueExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CoalPriceRevenueExposure",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "CommodityExposure",
+            "logic": "煤价上行改善煤炭销售均价和煤炭板块收入/毛利，煤炭业务占比高的公司盈利弹性更大；用日频煤价收益乘以最新煤炭收入占比形成截面暴露。个股差异来自各股煤炭收入占比。",
+            "formula": "RET20(COAL_PRICE_INDEX) * COAL_REVENUE_SHARE",
+            "operators": {
+              "RET20": "对每只股票对应的原始日频煤价指数序列计算20个A股交易日百分比变化：P_t / P_{t-20} - 1；min_periods=21；不分组；缺失保留缺失；不使用未来数据。"
+            },
+            "inputs": {
+              "COAL_PRICE_INDEX": "每只股票对应的日频动力煤价格指数或煤炭价格指数，单位元/吨，按交易日更新；需与公司煤种和销售区域匹配；缺失保留缺失。",
+              "COAL_REVENUE_SHARE": "每只股票最近一期已公告的煤炭业务收入占营业收入比例，单位小数，低频披露，按公告日对齐；无煤炭业务或未披露则缺失。"
+            },
+            "daily_update_variables": [
+              "COAL_PRICE_INDEX"
+            ],
+            "daily_change_mechanism": "每日煤价指数更新改变20日收益，乘以最新煤炭收入占比，形成同日截面排序；占比不变时煤价变化仍改变信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；20个A股交易日煤价变化窗口；煤炭收入占比取观察日最新已公告值，公告前使用上一可得值；2020-01-01前不读取。",
+            "comparison": "同日横截面比较20日煤价收益乘以煤炭收入占比；基准为0（无煤炭敞口），数值越高表示煤价上行时煤炭业务盈利弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "煤炭收入占比取最近一期分部报告，按公告日对齐，不使用未来披露值。",
+              "煤价指数需与公司煤种和区域匹配；长协煤、内部结算和电力板块燃料成本会稀释净敞口。",
+              "无煤炭业务或煤价指数缺失的股票保留缺失，不虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "0c4b8ee94baa1050063255e0485dd6cd0c145fca25d2bd4e27df150a85302d87"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "COAL_PRICE_INDEX：wind_catalog 中未找到可按个股关联的日频动力煤价格指数或煤炭价格指数字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：COAL_PRICE_INDEX：wind_catalog 中未找到可按个股关联的日频动力煤价格指数或煤炭价格指数字段"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CoalPriceRevenueExposure",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "CommodityExposure",
+            "logic": "原文判断煤价持续上行利好煤炭业务：煤炭销售均价上升→煤炭板块收入及毛利改善→公司盈利弹性提升。由于Wind字典未提供可直接按个股关联的日频动力煤价格指数，本定义改用申万煤炭行业股票等权日收益构造的市场隐含煤价冲击作为日频代理，并用个股最近一期已公告的煤炭业务收入占营业收入比例作为敞口。同一煤炭行业冲击下，煤炭收入占比越高的公司，煤炭业务收入弹性越大，截面值越高。个股差异来自各股煤炭收入占比，而非共同冲击本身。",
+            "formula": "RET20(COAL_MINER_BASKET_DAILY_RETURN(STOCK_DAILY_RETURN, SW_INDUSTRY_CODE)) * (COAL_SEGMENT_REVENUE / TOTAL_REVENUE)",
+            "operators": {
+              "COAL_MINER_BASKET_DAILY_RETURN": "在每个交易日t，对全市场股票中SW_INDUSTRY_CODE属于申万行业分类煤炭行业的股票，取其STOCK_DAILY_RETURN的等权算术平均；仅使用当日非缺失收益，至少1只有效股票；若当日无有效股票则返回缺失；该煤炭行业篮子日收益对所有目标股票共用，不按目标股票自身行业分组。",
+              "RET20": "对COAL_MINER_BASKET_DAILY_RETURN的日频序列计算20个A股交易日的累计收益：prod_{k=0}^{19}(1+r_{t-k})-1；要求20个有效日收益，min_periods=20；不分组；缺失保留缺失；不使用未来数据。"
+            },
+            "inputs": {
+              "STOCK_DAILY_RETURN": "个股日收益率，单位小数，按A股交易日更新；使用复权收盘价计算或Wind日收益率字段；停牌日缺失，不填充；用于构造煤炭行业等权日收益篮子。",
+              "SW_INDUSTRY_CODE": "个股申万行业分类代码，按观察日可得版本对齐；用于识别申万煤炭行业股票以构造共同煤炭行业冲击，不用于筛选目标股票；分类缺失时该股票不进入煤炭行业篮子。",
+              "COAL_SEGMENT_REVENUE": "个股最近一期已公告分部报告或主营业务构成中的煤炭相关业务收入合计，单位人民币元，低频披露；按公告日对齐，公告前使用上一可得值；若公司最新分部报告明确无煤炭业务且可确认，则记为0；未披露或无法判断则缺失。",
+              "TOTAL_REVENUE": "与COAL_SEGMENT_REVENUE同一报告期的公司营业收入合计，单位人民币元，低频披露；按公告日对齐，公告前使用上一可得值；分母缺失或小于等于0时整项缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每日煤炭行业股票的日收益率进入等权篮子，篮子日收益变化改变20日累计煤炭行业收益；该共同冲击乘以个股最新煤炭收入占比，形成当日截面信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；20个A股交易日煤炭行业篮子收益窗口；财务分部数据取观察日最新已公告报告期，按公告日对齐；2020-01-01前不读取，窗口或基期不足时保留缺失。",
+            "comparison": "同日横截面比较：申万煤炭行业股票等权日收益的20日累计收益（市场隐含煤价冲击）乘以个股最新煤炭业务收入占营业收入比例；基准为0（无煤炭收入敞口），数值越高表示煤价上行时煤炭业务收入弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind字典中未找到可直接按个股关联的日频动力煤价格指数；使用申万煤炭行业股票等权日收益构造市场隐含煤价冲击是替代物理实现，不是原文事实。",
+              "煤炭行业股票收益还受市场情绪、流动性和其他行业因素影响，并非纯煤价变化；该代理只保留煤炭价格冲击的市场隐含方向。",
+              "煤炭分部收入取最近一期已公告分部报告，按公告日对齐，不使用未来披露值；无煤炭分部且可确认时记为0，未披露或无法判断时保留缺失。",
+              "煤炭收入占比度量的是煤炭业务毛收入敞口，不保证净利方向；电力等下游业务可能受煤价成本冲击，净敞口可能被稀释或抵消。",
+              "停牌或缺失日收益不填充；煤炭行业篮子等权使用当日可得股票，至少1只有效股票；20日窗口需20个有效篮子日收益。",
+              "不硬编码案例公司、证券代码或固定股票池；所有具备所需数据的股票按同一公式逐日计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "上一版因COAL_PRICE_INDEX在Wind字典中无可用日频动力煤价格指数字段而失败。本次保留煤价上行→煤炭销售均价和煤炭板块收入/毛利改善→盈利弹性提升的核心机制及煤炭收入占比敞口，改用Wind可得的个股日收益率与申万行业分类构造申万煤炭行业股票等权日收益，并以20日累计收益作为市场隐含煤价冲击的日频代理；个股敞口改用同一报告期煤炭分部收入/营业收入计算，避免把复合因子值直接作为输入。",
+            "definition_sha256": "3e0acbdedd853b53f6ea228b130130010b565301cdf36c372502f656b88107b8"
+          },
+          "adjustment": "上一版因COAL_PRICE_INDEX在Wind字典中无可用日频动力煤价格指数字段而失败。本次保留煤价上行→煤炭销售均价和煤炭板块收入/毛利改善→盈利弹性提升的核心机制及煤炭收入占比敞口，改用Wind可得的个股日收益率与申万行业分类构造申万煤炭行业股票等权日收益，并以20日累计收益作为市场隐含煤价冲击的日频代理；个股敞口改用同一报告期煤炭分部收入/营业收入计算，避免把复合因子值直接作为输入。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "sw_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断煤价持续上行利好煤炭业务：煤炭销售均价上升→煤炭板块收入及毛利改善→公司盈利弹性提升。由于Wind字典未提供可直接按个股关联的日频动力煤价格指数，本定义改用申万煤炭行业股票等权日收益构造的市场隐含煤价冲击作为日频代理，并用个股最近一期已公告的煤炭业务收入占营业收入比例作为敞口。同一煤炭行业冲击下，煤炭收入占比越高的公司，煤炭业务收入弹性越大，截面值越高。个股差异来自各股煤炭收入占比，而非共同冲击本身。",
+      "formula": "RET20(COAL_MINER_BASKET_DAILY_RETURN(STOCK_DAILY_RETURN, SW_INDUSTRY_CODE)) * (COAL_SEGMENT_REVENUE / TOTAL_REVENUE)",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每日煤炭行业股票的日收益率进入等权篮子，篮子日收益变化改变20日累计煤炭行业收益；该共同冲击乘以个股最新煤炭收入占比，形成当日截面信号。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确煤价上行→煤炭销售均价和煤炭板块收入/毛利改善→公司盈利弹性提升。可用日频动力煤价格或期货价格作为煤价观测，按个股煤炭收入占比、煤炭销量或产能构造敞口，形成同日截面差异。需保留煤炭业务敞口这一必要条件。",
+          "generalization": {
+            "core_mechanism": "煤价上行→煤炭销售均价和煤炭板块收入/毛利改善→公司盈利弹性提升。",
+            "generalized_logic": "适用于拥有煤炭生产或外销业务且披露煤炭收入、产量或销量的上市公司；用日频煤价变化乘以个股煤炭业务敞口，比较煤价上行时不同公司的盈利弹性。",
+            "removed_constraints": [
+              "华能蒙电单一公司",
+              "26H1/26Q2特定报告期",
+              "电力行业限定，可扩展到有煤炭业务的公司"
+            ],
+            "retained_constraints": [
+              "公司必须有可观测的煤炭业务敞口（收入占比、产量或销量）",
+              "煤价需与公司销售煤种和区域相关",
+              "煤价上行对煤炭板块的利好不能被电力板块成本冲击完全抵消，需说明净敞口"
+            ],
+            "proxies": [
+              "日频动力煤现货、期货价格或煤炭价格指数作为煤价观测；局限是合同煤、长协价、热值和区域价差会使市场煤价与公司售价不同步",
+              "煤炭收入占比、煤炭销量、产量或产能作为个股敞口；局限是分部披露频率低，需用最近披露值并注意更新时点"
+            ],
+            "daily_driver": "每日动力煤价格、期货价格或相关煤炭价格指数变化。",
+            "cross_section": "各股煤炭业务收入占比、煤炭销量、产量、煤种与销售区域不同，导致对同一煤价冲击的盈利弹性不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"分部报告版本选择错误：seg_latest 只保留每个报告期最大 opdate 的版本，导致同一报告期在首次公告后、修订公告前不可用，违反“公告前使用上一可得值”和“最近一期已公告”的要求；应保留每个 opdate 的版本事件并按观察日 asof 对齐，而不是只保留最新 opdate。；计算个股日收益时，_prev_adjclose 直接对含缺失值的 s_dq_adjclose 做 shift(1)，若停牌日 adjclose 缺失，则复牌首日收益也会被置为缺失；应先按证券用最近有效复权收盘价前推或剔除缺失价格后再计算收益，确保复牌日收益可计算。；交易状态 s_dq_tradestatus 被假定为字符串 \\\"1\\\" 表示正常交易，若实际为数值 1.0 会全部判为不可交易，导致所有收益缺失；应按实际 Wind 枚举值做稳健归一化，或使用已确认的状态映射，不能猜测编码。；煤炭分部识别关键词包含“煤化工”，煤化工是煤炭下游用煤业务，不是煤炭销售/开采收入，会错误放大煤炭价格敞口；应仅保留煤炭开采、煤炭销售、动力煤、焦煤、无烟煤等煤炭业务收入，除非有明确依据将煤化工计入。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"分部报告版本选择错误：seg_latest 只保留每个报告期最大 opdate 的版本，导致同一报告期在首次公告后、修订公告前不可用，违反“公告前使用上一可得值”和“最近一期已公告”的要求；应保留每个 opdate 的版本事件并按观察日 asof 对齐，而不是只保留最新 opdate。\", \"计算个股日收益时，_prev_adjclose 直接对含缺失值的 s_dq_adjclose 做 shift(1)，若停牌日 adjclose 缺失，则复牌首日收益也会被置为缺失；应先按证券用最近有效复权收盘价前推或剔除缺失价格后再计算收益，确保复牌日收益可计算。\", \"交易状态 s_dq_tradestatus 被假定为字符串 \\\"1\\\" 表示正常交易，若实际为数值 1.0 会全部判为不可交易，导致所有收益缺失；应按实际 Wind 枚举值做稳健归一化，或使用已确认的状态映射，不能猜测编码。\", \"煤炭分部识别关键词包含“煤化工”，煤化工是煤炭下游用煤业务，不是煤炭销售/开采收入，会错误放大煤炭价格敞口；应仅保留煤炭开采、煤炭销售、动力煤、焦煤、无烟煤等煤炭业务收入，除非有明确依据将煤化工计入。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码将所有 factor 值直接设为 NaN，完全没有实现公式。应实际计算煤炭行业等权日收益篮子、20 日累计收益，并乘以煤炭业务收入占营业收入比例，而不是以\"缺少映射\"为由放弃计算。；代码未从 s_dq_adjclose 计算个股日收益率，也未构造煤炭行业等权篮子日收益。应使用复权收盘价计算日收益率（或使用 Wind 日收益率字段），并按申万煤炭行业分类对当日非缺失收益等权平均。；代码未使用 AShareSWIndustriesClass 的 sw_ind_code 识别煤炭行业股票，而是以\"缺少行业代码到煤炭行业名称的映射\"为由放弃。应按观察日可得版本对齐行业分类并筛选煤炭行业股票构造篮子，不得因映射不确定而整体返回 NaN。；代码未使用 AShareSalesSegment、AShareIncome、AShareIssuingDatePredict 计算煤炭业务收入占营业收入比例，也未按公告日对齐。应取观察日最近一期已公告报告期的煤炭收入与营业收入，分母缺失或小于等于 0 时整项缺失。；面板构造使用 min_dt/max_dt 扩展覆盖区间，会在股票无行情数据的交易日生成行，但更关键的是因子从未被计算。应确保每个交易日按统一公式计算因子值，缺失日保留缺失而非全表 NaN。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分部报告按 seg_avail_date 做 merge_asof 只取“最近公告”，不是取观察日已公告记录中 report_period 最新的一期；旧报告期的事后修订会覆盖新报告期。应先按观察日过滤可得记录，再取最新 report_period，并在同一报告期内取最新已可得版本。；AShareSalesSegment 的 opdate 完全未参与版本选择，同一报告期多版本记录会被全部求和，造成煤炭收入重复计算并可能引入未来修订。应按观察日可得的 opdate/公告时点选择最新版本后再汇总。；煤炭分部收入汇总使用 sum(min_count=1)，只要一个煤炭分部有效就忽略其他煤炭分部缺失，会低估煤炭收入占比。应对所有识别出的煤炭分部要求销售数据有效再求和，任一关键分部缺失则整项缺失。；未实现“最新分部报告明确无煤炭业务且可确认时记为0”：无匹配煤炭分部时 coal_rev 仍为缺失，使无煤炭敞口股票无法得到0因子。应在最新完整分部报告可确认无煤炭业务时置 coal_rev=0，仅无法判断时保留缺失。；煤炭分部识别仅按 s_segment_item 包含“煤炭”，忽略 s_segment_itemcode，且会漏掉“动力煤/焦煤/无烟煤/煤化工”等煤炭相关分部。应使用已确认的分部项目/代码映射汇总煤炭相关收入，不能仅靠名称子串。；停牌处理未使用 s_dq_tradestatus：停牌日可能按复权收盘价算出0收益并进入煤炭等权篮子，违反“停牌日缺失，不填充”。应按已确认的交易状态枚举将停牌日 STOCK_DAILY_RETURN 置缺失后再算篮子。；行业匹配后未将未匹配行业的 _is_coal 明确置为 False；merge_asof 无匹配会产生缺失，可能把无申万行业分类股票误纳入煤炭篮子。应将行业缺失一律视为非煤炭，不参与篮子。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "DividendYieldPolicy",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DividendYieldPolicy",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "ShareholderReturn",
+            "logic": "高分红比例和最低每股派息承诺通过现金分红形成股息率支撑；在盈利稳定前提下，最新公告DPS/股价越高，现金回报和估值下沿支撑越强。个股差异来自DPS和股价。",
+            "formula": "DIVIDEND_PER_SHARE_ANNOUNCED / CLOSE_PRICE",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE_ANNOUNCED": "每只股票最新已公告的每股派息（含税），单位元/股，低频披露，按公告日对齐；无分红或未公告则缺失。",
+              "CLOSE_PRICE": "每只股票当日未复权收盘价，单位元/股，日频；缺失保留缺失。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价更新改变股息率；DPS公告更新时跳变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；DPS取观察日最新已公告值，收盘价取当日；2020-01-01前不读取。",
+            "comparison": "同日横截面比较最新公告DPS/收盘价的股息率；基准为0（无分红），数值越高表示现金回报吸引力越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "DPS为最新已公告的每股派息（含税），不使用未公告预测。",
+              "分红政策可能调整；股价使用未复权收盘价。",
+              "无分红或未公告DPS的股票保留缺失，不虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "ebb5bbacf2640a37e8ff4cf02fb28250dc9529732b41f94c859a03f9298d12b7"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_div_preanndt",
+                  "s_div_prelandate",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "高分红比例和最低每股派息承诺通过现金分红形成股息率支撑；在盈利稳定前提下，最新公告DPS/股价越高，现金回报和估值下沿支撑越强。个股差异来自DPS和股价。",
+      "formula": "DIVIDEND_PER_SHARE_ANNOUNCED / CLOSE_PRICE",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价更新改变股息率；DPS公告更新时跳变。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确2025至2027年分红比例不低于70%且每股派息不低于0.1元，已实施派息，股息率ttm为4.7%。传导为净利润→分红→每股派息或股息率→现金回报和估值支撑。日频可用最新公告DPS或分红承诺与每日股价计算股息率，按个股分红比例和DPS构造截面差异。需保留分红承诺和盈利稳定性这一必要条件。",
+          "generalization": {
+            "core_mechanism": "高分红比例和最低每股派息承诺→现金分红回报→股息率支撑和估值下沿。",
+            "generalized_logic": "适用于有明确分红政策、稳定盈利和可计算股息率的上市公司；用最新公告DPS或承诺下限除以每日股价得到日频股息率，比较不同分红承诺和盈利稳定性公司的现金回报吸引力。",
+            "removed_constraints": [
+              "华能蒙电单一公司",
+              "2025至2027特定承诺期，可扩展到其他有明确分红政策的公司",
+              "电力行业限定"
+            ],
+            "retained_constraints": [
+              "公司必须有可观测的分红政策或每股派息",
+              "盈利和现金流需支持分红承诺，否则高股息不可持续",
+              "股息率需用最新公告DPS和当日股价计算，不能把未公告的预期DPS当作事实"
+            ],
+            "proxies": [
+              "最新公告DPS或分红比例与每日股价计算股息率；局限是DPS更新频率低，股价波动主导短期变化，分红承诺可能调整",
+              "分红承诺下限、派息率、盈利稳定性作为质量辅助；局限是财报频率低"
+            ],
+            "daily_driver": "每日股价变化与最新公告DPS共同形成的股息率变化，以及分红公告更新。",
+            "cross_section": "各公司分红比例、DPS、盈利稳定性和股价不同，导致同日股息率和现金回报吸引力不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"分红记录去重时把 `is_changed`、`s_div_progress` 等枚举字段直接按字符串排序并作为版本优先级，属于猜测编码含义；若编码为多位数或非字典序，会选错最新修订记录，导致 DPS 错误。应仅使用有明确业务映射的修订/进度规则，或在不解释枚举时避免用其排序。；同一公告日、同一报告期的多条分红记录最终以 `dps` 升序保留最后一条，等价于取最大 DPS；若最新修订为下调 DPS，会错误保留旧的高 DPS。应按明确的最新公告/修订标识选择记录，不能用 DPS 大小作为版本优先级。；价格表重复行按 `close` 排序后保留最后一条，等价于对同一证券同一交易日取最大收盘价；这没有业务依据，会改变未复权收盘价并扭曲因子。应使用明确唯一键或按原始记录规则处理重复，不能按收盘价大小去重。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"分红记录去重时把 `is_changed`、`s_div_progress` 等枚举字段直接按字符串排序并作为版本优先级，属于猜测编码含义；若编码为多位数或非字典序，会选错最新修订记录，导致 DPS 错误。应仅使用有明确业务映射的修订/进度规则，或在不解释枚举时避免用其排序。\", \"同一公告日、同一报告期的多条分红记录最终以 `dps` 升序保留最后一条，等价于取最大 DPS；若最新修订为下调 DPS，会错误保留旧的高 DPS。应按明确的最新公告/修订标识选择记录，不能用 DPS 大小作为版本优先级。\", \"价格表重复行按 `close` 排序后保留最后一条，等价于对同一证券同一交易日取最大收盘价；这没有业务依据，会改变未复权收盘价并扭曲因子。应使用明确唯一键或按原始记录规则处理重复，不能按收盘价大小去重。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareDividend 未按 ann_dt 过滤到 2020-01-01 及以后，代码仍读取并使用 2020 年前公告的 DPS 回填观察日，违反“2020-01-01前不读取”的口径；应在取最新公告 DPS 前先按 ann_dt 截断至 2020-01-01 起，允许期初因窗口不足而缺失。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分红表未使用 is_changed 处理历史修订，同一公告日多条记录按报告期和 DPS 最大值保留可能选到已被修订或取消的旧值，导致最新公告 DPS 错误；应依据修订标识和公告状态确定最终有效记录后再取最新公告 DPS。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "CoalHeatValueSpreadExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在可得Wind字段中构造日频煤炭热值价差及个股低热值煤敞口：wind_capabilities未提供高/低热值动力煤价格指数、煤炭热值、外销量或低热值煤收入占比字段；AShareSalesSegment仅提供低频分产品收入，AShareEODPrices等日频行情不能代表热值价差，若用股价或行业收益替代会改变原文热值定价机制。前次方案已因字段不可得失败，且无合理替代物理实现，故拒绝而非强凑。",
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文提出煤炭热值下降压制可外销商品煤和售价，热值修复有望带动业绩。可把公司专属热值问题泛化为煤炭热值或煤质对实现价格的影响。日频可用不同热值动力煤价格指数或高低温煤价差作为热值定价观测，按个股煤质或低热值煤占比构造敞口。自用煤增加和魏家峁发电量属于案例背景，不是通用规则的必要条件。",
+          "generalization": {
+            "core_mechanism": "煤炭热值下降→可外销商品煤减少或销售折价→煤炭外销收入承压；热值修复→实现价格和外销量改善→业绩提升。",
+            "generalized_logic": "适用于有煤炭外销且煤质或热值可识别的煤炭或煤电一体化公司；用日频高低温煤价差或热值溢价乘以个股低热值煤敞口，比较热值定价变化对同日不同煤质公司的影响。",
+            "removed_constraints": [
+              "华能蒙电单一公司",
+              "魏家峁煤电公司特定自用煤增加事件，作为案例背景",
+              "26H1特定报告期"
+            ],
+            "retained_constraints": [
+              "公司必须有煤炭外销业务和可识别的煤质或热值敞口",
+              "热值变化需能影响实现售价或可外销量",
+              "需区分长协、内部结算与市场煤定价"
+            ],
+            "proxies": [
+              "日频不同热值动力煤价格指数或高低温煤价差作为热值定价代理；局限是指数热值档位与公司实际煤质不完全对应，长协和区域价差会削弱传导",
+              "公司低热值煤占比、煤炭热值或煤质披露作为敞口；局限是披露频率低，热值修复事件本身未必日频可观测"
+            ],
+            "daily_driver": "每日不同热值动力煤价格指数或高低温煤价差变化。",
+            "cross_section": "各公司煤炭热值、低热值煤占比、外销比例和定价机制不同，对热值溢价变化的敏感度不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CoalHeatValueSpreadExposure",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "CoalQuality",
+            "logic": "煤炭热值下降或低热值煤占比高时，实现售价受热值折价影响；高低温煤价差扩大（低热值煤相对改善）时，低热值煤敞口高的公司实现价格和收入改善。个股差异来自低热值煤占比。",
+            "formula": "(RET20(LOW_HEAT_COAL_PRICE) - RET20(HIGH_HEAT_COAL_PRICE)) * LOW_HEAT_COAL_SHARE",
+            "operators": {
+              "RET20": "对每只股票对应的原始日频煤价指数序列计算20个A股交易日百分比变化：P_t / P_{t-20} - 1；min_periods=21；不分组；缺失保留缺失；不使用未来数据。"
+            },
+            "inputs": {
+              "LOW_HEAT_COAL_PRICE": "每只股票对应的日频低热值动力煤价格指数，单位元/吨，按交易日更新；需与公司煤质档位匹配；缺失保留缺失。",
+              "HIGH_HEAT_COAL_PRICE": "每只股票对应的日频高热值动力煤价格指数，单位元/吨，按交易日更新；需与公司煤质档位匹配；缺失保留缺失。",
+              "LOW_HEAT_COAL_SHARE": "每只股票最近一期已公告的低热值煤外销量占比或低热值煤收入占比，单位小数，低频披露，按公告日对齐；无煤炭外销或未披露则缺失。"
+            },
+            "daily_update_variables": [
+              "LOW_HEAT_COAL_PRICE",
+              "HIGH_HEAT_COAL_PRICE"
+            ],
+            "daily_change_mechanism": "每日高低温煤价指数更新改变20日相对收益，乘以低热值煤占比，形成热值定价敞口；占比不变时价差变化仍改变信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；20个A股交易日高低温煤价相对变化窗口；低热值煤占比取观察日最新已公告值，公告前使用上一可得值；2020-01-01前不读取。",
+            "comparison": "同日横截面比较低热值煤相对高热值煤的20日价格变化乘以低热值煤敞口；基准为0（无低热值煤敞口），数值越高表示热值折价修复时受益越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "低热值煤占比取最近披露的煤质或热值结构，按公告日对齐。",
+              "高低温煤价指数档位与公司实际煤质不完全对应；长协和区域价差会削弱传导。",
+              "无煤炭外销或热值披露的股票保留缺失，不虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "fd50e0c2ed27454927c7d62591322d0988aeb7f43c0dbe4c6fcd6ddd0c0abcfd"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "LOW_HEAT_COAL_PRICE：wind_catalog 中未找到可按个股关联的日频低热值动力煤价格指数字段",
+              "HIGH_HEAT_COAL_PRICE：wind_catalog 中未找到可按个股关联的日频高热值动力煤价格指数字段",
+              "LOW_HEAT_COAL_SHARE：wind_catalog 中未找到低热值煤外销量占比或低热值煤收入占比字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：LOW_HEAT_COAL_PRICE：wind_catalog 中未找到可按个股关联的日频低热值动力煤价格指数字段；HIGH_HEAT_COAL_PRICE：wind_catalog 中未找到可按个股关联的日频高热值动力煤价格指数字段；LOW_HEAT_COAL_SHARE：wind_catalog 中未找到低热值煤外销量占比或低热值煤收入占比字段"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在可得Wind字段中构造日频煤炭热值价差及个股低热值煤敞口：wind_capabilities未提供高/低热值动力煤价格指数、煤炭热值、外销量或低热值煤收入占比字段；AShareSalesSegment仅提供低频分产品收入，AShareEODPrices等日频行情不能代表热值价差，若用股价或行业收益替代会改变原文热值定价机制。前次方案已因字段不可得失败，且无合理替代物理实现，故拒绝而非强凑。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "CoalPowerIntegrationCostShield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CoalPowerIntegrationCostShield",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "CostShield",
+            "logic": "煤电一体化或高煤炭自给率降低外部购煤比例，从而降低煤价波动对燃料成本的冲击；在煤价波动加大时，高自给率公司成本更稳定、毛利率和盈利韧性更强。个股差异来自自给率和外部购煤比例。",
+            "formula": "(-1) * ABS(RET20(COAL_PRICE_INDEX)) * (1 - COAL_SELF_SUFFICIENCY)",
+            "operators": {
+              "ABS": "对输入序列逐日取绝对值，无分组、无窗口。",
+              "RET20": "对每只股票对应的原始日频煤价指数序列计算20个A股交易日百分比变化：P_t / P_{t-20} - 1；min_periods=21；不分组；缺失保留缺失；不使用未来数据。"
+            },
+            "inputs": {
+              "COAL_PRICE_INDEX": "每只股票对应的日频动力煤价格指数或煤炭价格指数，单位元/吨，按交易日更新；需与公司燃料采购区域和煤种匹配；缺失保留缺失。",
+              "COAL_SELF_SUFFICIENCY": "每只股票最近一期已公告的煤炭自给率，单位小数，低频披露，按公告日对齐；无火电业务或未披露则缺失。"
+            },
+            "daily_update_variables": [
+              "COAL_PRICE_INDEX"
+            ],
+            "daily_change_mechanism": "每日煤价指数更新改变20日绝对收益，乘以外部购煤比例，形成成本压力敞口；自给率不变时煤价波动仍改变信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；20个A股交易日煤价波动窗口；煤炭自给率取观察日最新已公告值，公告前使用上一可得值；2020-01-01前不读取。",
+            "comparison": "同日横截面比较煤价波动成本敞口；基准为完全自给（1-COAL_SELF_SUFFICIENCY=0），数值越高表示煤价波动下燃料成本压力越小。",
+            "expected_direction": 1,
+            "assumptions": [
+              "煤炭自给率取最近披露的自有煤产量/入炉煤量或等效口径，按公告日对齐。",
+              "内部结算价、长协煤和煤质差异会削弱市场煤价与入炉标煤单价的关系。",
+              "无火电业务或自给率缺失的股票保留缺失，不虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "0574fcc0a5d9e389fa8c751dd0aadd824e05af2b9cf0290374007b1908f72ed4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "COAL_PRICE_INDEX：wind_catalog 中未找到可按个股关联的日频动力煤价格指数或煤炭价格指数字段",
+              "COAL_SELF_SUFFICIENCY：wind_catalog 中未找到煤炭自给率字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：COAL_PRICE_INDEX：wind_catalog 中未找到可按个股关联的日频动力煤价格指数或煤炭价格指数字段；COAL_SELF_SUFFICIENCY：wind_catalog 中未找到煤炭自给率字段"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CoalPowerIntegrationCostShield",
+            "entity": "具有正的电力分部收入且煤炭与电力分部收入可识别的 A 股股票",
+            "family": "CostShield",
+            "logic": "原文判断煤电一体化使燃料成本相对稳定，煤价上行或波动时，自有煤炭或煤炭业务对冲越强的火电企业成本压力越小、毛利率和盈利韧性更强。个股差异来自煤炭分部收入/(煤炭分部收入+电力分部收入)所度量的一体化/煤炭业务对冲强度；每日煤炭开采行业股票等权收益作为市场隐含煤价冲击代理。煤价冲击越大，无煤炭分部公司的外部燃料成本暴露越大；煤炭分部占比越高，煤炭业务利润对冲或自用煤稳定成本的作用越强，信号值越高。",
+            "formula": "(-1) * ABS(COAL_MINING_RET_20(DAILY_CLOSE, INDUSTRY_CODE)) * (1 - COAL_SEGMENT_REVENUE / (COAL_SEGMENT_REVENUE + POWER_SEGMENT_REVENUE))",
+            "operators": {
+              "ABS": "对输入序列逐日取绝对值，无分组、无窗口、无滞后；缺失保留缺失。",
+              "COAL_MINING_RET_20": "无分组；在每个 A 股交易日 t，对 INDUSTRY_CODE 属于煤炭开采行业的全部股票，若 DAILY_CLOSE 在 t 与 t-20 均有效，计算个股 20 个 A 股交易日收益 DAILY_CLOSE_t / DAILY_CLOSE_{t-20} - 1；取等权平均作为当日煤炭行业冲击；要求至少 5 只有效股票，否则返回缺失；不使用未来数据，不插值，停牌或缺失日剔除该股票。"
+            },
+            "inputs": {
+              "DAILY_CLOSE": "所有 A 股股票的日收盘价，单位元/股，日频，观察日收盘后可得；用于构造煤炭开采行业等权 20 日收益基准；缺失或停牌保留缺失，不插值。",
+              "INDUSTRY_CODE": "所有 A 股股票观察日最新已公告的 Wind 行业分类代码，低频更新并按交易日对齐；仅用于识别煤炭开采行业股票以构造公共煤价冲击代理，不用于筛选目标股票；缺失则不进入该基准。",
+              "COAL_SEGMENT_REVENUE": "每只股票最近一期已公告主营业务构成中的煤炭分部营业收入，单位元，低频披露，按公告日对齐，观察日只使用已公告版本；若公司披露了分部数据但无煤炭分部则记为 0，未披露或无法识别则缺失。",
+              "POWER_SEGMENT_REVENUE": "每只股票最近一期已公告主营业务构成中的火电/电力分部营业收入，单位元，低频披露，按公告日对齐，观察日只使用已公告版本；必须大于 0 才进入计算，未披露或无法识别则缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日更新 DAILY_CLOSE，煤炭开采行业等权 20 日收益随收盘价变化，取绝对值后形成当日煤价冲击强度；COAL_SEGMENT_REVENUE 与 POWER_SEGMENT_REVENUE 仅在公告日更新并改变一体化比率。新增日频收盘观测会改变煤炭行业基准，从而改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以 A 股交易日为观察日；煤炭行业冲击使用 20 个 A 股交易日收益窗口（t 与 t-20）；分部收入使用观察日已公告的最近一期数据；2020-01-01 之前不读取，窗口或公告不足保留缺失。",
+            "comparison": "同日横截面比较煤价波动成本暴露；数值越高表示外部煤价冲击下燃料成本压力越小、煤炭业务对冲或一体化越强。基准为无煤炭分部（一体化比率=0），其值为 -ABS(煤炭行业20日收益)；完全一体化比率趋近1时暴露趋近0。行业分类仅用于构造公共煤炭冲击基准，不用于筛选目标股票。",
+            "expected_direction": 1,
+            "assumptions": [
+              "上一版直接要求日频动力煤价格指数与煤炭自给率字段，Wind 字典无法映射；本版改用 AShareIndustriesClass 与 AShareEODPrices 构造煤炭开采行业等权 20 日收益作为市场隐含煤价冲击代理，并用 AShareSalesSegment 的煤炭分部收入/(煤炭分部收入+电力分部收入)作为一体化/煤炭业务对冲强度代理。",
+              "煤炭开采行业股票收益是煤价冲击的 noisy 市场隐含代理，不是动力煤现货或期货价格；若煤炭开采行业有效股票不足 5 只，则基准缺失。",
+              "煤炭分部收入不是煤炭自给率，也不直接等于自用煤量；内部结算价、长协煤、煤质、运输和自用煤未形成外部收入等情况会削弱代理与真实燃料成本的联系。",
+              "分部收入按产品/分部名称识别煤炭与火电/电力，若公司未披露分部数据或名称无法对应，则保留缺失；若披露了电力分部但无煤炭分部，煤炭分部收入按 0 处理。",
+              "目标股票必须有正的电力分部收入；纯煤炭公司因无电力分部收入而缺失，不进入因子计算。",
+              "因子度量煤价波动下的成本盾暴露，不预测煤价方向；使用绝对值以对应原文“煤价波动加大时成本更稳定”的机制，但煤价下行时无一体化公司也可能受益，属于代理局限。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "adjustment": "针对上一版 WindFieldsUnmapped 缺口，不再要求 COAL_PRICE_INDEX 与 COAL_SELF_SUFFICIENCY 两个无法映射字段；改走两条可落地的物理实现路径：1）用 AShareEODPrices 的 DAILY_CLOSE 与 AShareIndustriesClass 的 INDUSTRY_CODE 构造煤炭开采行业等权 20 日收益，作为日频市场隐含煤价冲击代理；2）用 AShareSalesSegment 的煤炭分部收入与电力分部收入构造一体化比率。保留原机制“煤价冲击×外部成本暴露”，并要求电力分部收入大于 0；煤炭分部收入不是自给率，已在 assumptions 中列明代理局限。",
+            "definition_sha256": "df7895bd92c184d3b3a18a17f2727359f46510e05ae38fd337f1d38702427170"
+          },
+          "adjustment": "针对上一版 WindFieldsUnmapped 缺口，不再要求 COAL_PRICE_INDEX 与 COAL_SELF_SUFFICIENCY 两个无法映射字段；改走两条可落地的物理实现路径：1）用 AShareEODPrices 的 DAILY_CLOSE 与 AShareIndustriesClass 的 INDUSTRY_CODE 构造煤炭开采行业等权 20 日收益，作为日频市场隐含煤价冲击代理；2）用 AShareSalesSegment 的煤炭分部收入与电力分部收入构造一体化比率。保留原机制“煤价冲击×外部成本暴露”，并要求电力分部收入大于 0；煤炭分部收入不是自给率，已在 assumptions 中列明代理局限。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断煤电一体化使燃料成本相对稳定，煤价上行或波动时，自有煤炭或煤炭业务对冲越强的火电企业成本压力越小、毛利率和盈利韧性更强。个股差异来自煤炭分部收入/(煤炭分部收入+电力分部收入)所度量的一体化/煤炭业务对冲强度；每日煤炭开采行业股票等权收益作为市场隐含煤价冲击代理。煤价冲击越大，无煤炭分部公司的外部燃料成本暴露越大；煤炭分部占比越高，煤炭业务利润对冲或自用煤稳定成本的作用越强，信号值越高。",
+      "formula": "(-1) * ABS(COAL_MINING_RET_20(DAILY_CLOSE, INDUSTRY_CODE)) * (1 - COAL_SEGMENT_REVENUE / (COAL_SEGMENT_REVENUE + POWER_SEGMENT_REVENUE))",
+      "daily_update_variables": [
+        "DAILY_CLOSE"
+      ],
+      "daily_change_mechanism": "每个交易日更新 DAILY_CLOSE，煤炭开采行业等权 20 日收益随收盘价变化，取绝对值后形成当日煤价冲击强度；COAL_SEGMENT_REVENUE 与 POWER_SEGMENT_REVENUE 仅在公告日更新并改变一体化比率。新增日频收盘观测会改变煤炭行业基准，从而改变信号值。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确煤电一体化→自有煤或自用煤→入炉标煤单价稳定→燃料成本受控→毛利率和盈利韧性。可用日频煤价变化与个股煤炭自给率或一体化程度交互，构造成本冲击敞口。需保留自给率和一体化程度这一必要条件。",
+          "generalization": {
+            "core_mechanism": "煤电一体化或煤炭自给→燃料成本波动减小→电价下行时毛利率和盈利韧性更强。",
+            "generalized_logic": "适用于拥有自有煤炭产能或较高煤炭自给率的火电公司；用日频煤价变化乘以外部购煤比例或1减自给率衡量成本压力，比较高一体化公司相对优势。",
+            "removed_constraints": [
+              "华能蒙电单一公司",
+              "1500万吨产能常数",
+              "26H1特定期间"
+            ],
+            "retained_constraints": [
+              "公司必须有火电业务和可观测的煤炭自给率或一体化程度",
+              "需区分自有煤内部结算与外部市场煤成本",
+              "燃料成本稳定优势需在电价下行或煤价波动时体现"
+            ],
+            "proxies": [
+              "日频动力煤价格或期货价格作为燃料成本冲击",
+              "煤炭自给率、自有煤炭产能、发电耗煤量或一体化程度作为敞口；局限是内部结算价、长协煤和煤质差异会削弱市场煤价与入炉标煤单价的关系"
+            ],
+            "daily_driver": "每日动力煤价格或期货价格变化。",
+            "cross_section": "各火电公司的煤炭自给率、自有产能、长协覆盖和区域煤价不同，导致同一煤价冲击下燃料成本敏感度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 煤炭开采行业代码硬编码为 601010，数据口径未提供该映射，属于无依据的编码猜测；应使用明确的 Wind 行业代码映射或配置，不能猜测编码含义。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分部收入按股票和报告期直接汇总全部记录，未区分同一报告期的原始与修订版本，会重复相加并可能使用观察日尚未披露的修订值。应先按公告日保留每个分部项目在观察日可得的最新版本，再汇总煤炭和电力收入并计算一体化比率。；分部收入可用日仅使用 AShareSalesSegment.opdate，完全未使用 AShareIssuingDatePredict.s_stm_actual_issuingdate；这与按实际公告日对齐的口径不符，可能提前使用未公告分部数据。应以实际披露日确定报告期可用性。；在确定最近一期已公告分部数据前先过滤掉电力收入不大于 0 或煤炭收入缺失的报告期，导致最新报告期不完整时回退到旧报告期。应先按公告日选出每只股票最新已公告报告期，再计算该期煤炭/电力收入；该期不满足条件应保留缺失，不应回退。；用 EOD 中出现过的股票集合限制目标股票，会删除有分部数据但观察期内无收盘价记录的 A 股；目标股票应由正电力分部收入和可识别分部收入确定，EOD 只用于构造煤炭行业基准。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "607f0c3b7100ce8e74a800865bc3df40c3f0ef4e8edaa3d38864502f5053395a",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T101117_890495Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "607f0c3b7100ce8e74a800865bc3df40c3f0ef4e8edaa3d38864502f5053395a",
+    "source_line_count": 374,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 2,
+    "Python_Generation": 8,
+    "Semantic_Review": 8
+  },
+  "generation_completed": true,
+  "source_report": "14_500056214_20260830_1467207741926660792.md",
+  "source_index": 80
+}

@@ -1,0 +1,672 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797670883.623637,
+    "tokens": "输入 127,487  输出 222,043  合计 349,530"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "好孩子国际分红政策",
+      "mechanism": "公司宣布中期股息每股0.20港元，对应派息率约122%；2026/27E股息收益率分别为12.3%/13.2%。",
+      "causal_chain": "高派息率和高股息收益率→股东现金回报提升→估值下行保护/总回报支撑；可持续性取决于净现金和盈利。",
+      "observable_variables": [
+        "每股股利",
+        "派息率",
+        "股息收益率",
+        "净现金",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s41"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确支持‘高派息率和高股息收益率→股东现金回报提升→估值下行保护和总回报支撑，可持续性取决于净现金和盈利’的投资判断，传导完整。股息收益率可由每股股息除以每日股价计算，股价每日变动形成日频观测，股息宣告日提供新的派息信息，满足日频构造方向；各公司股息收益率与派息率不同，可形成同日横截面差异。局限是分子股息低频、日频变化主要来自价格，需结合派息率与净现金覆盖率过滤不可持续高股息。",
+      "generalization": {
+        "core_mechanism": "高派息率/高股息收益率→股东现金回报提升→估值下行保护与总回报支撑；派息可持续性由净现金和盈利覆盖决定。",
+        "generalized_logic": "适用于有稳定分红披露的公司，用TTM股息/价格、派息率、净现金对股息的覆盖倍数做横截面比较，并以股息宣告事件更新派息信息；案例中的中期股息0.20港元和122%派息率为证据，不限定好孩子国际。",
+        "removed_constraints": [
+          "解除好孩子国际单一公司限制，股息回报机制跨行业适用",
+          "解除港股与中期股息具体金额限制",
+          "解除2026/27E预测股息收益率的具体数值限制，只保留可计算的股息收益率口径"
+        ],
+        "retained_constraints": [
+          "必须具备已宣告股息与可计算股息收益率，否则无法形成信号",
+          "必须保留派息需由净现金和盈利支撑这一必要条件，以排除不可持续的一次性高派息"
+        ],
+        "proxies": [
+          "股息收益率（TTM股息/每日股价）：日频可算，局限是分子低频、日频变化主要来自价格，可能混入价值/反转效应",
+          "股息宣告事件（派息率、特别股息）：事件日新增信息，但事件稀疏",
+          "净现金/年度股息覆盖倍数：辅助判断派息可持续性，低频"
+        ],
+        "daily_driver": "每日股价变动更新股息收益率；股息宣告日新增派息率与股息金额信息。",
+        "cross_section": "各公司股息收益率、派息率与净现金覆盖不同，同日可比，差异来自分红政策与估值。"
+      }
+    },
+    {
+      "entity": "好孩子国际汇兑损益",
+      "mechanism": "1H26录得汇兑损失约9,127万港币（vs. 1H25收益6,283万港币），影响归母净利润率；若不考虑关税退款和汇兑损失等影响，经营性利润仍有明显增长。",
+      "causal_chain": "汇率波动→汇兑损失/收益→归母净利润波动→需剔除汇兑影响评估经营性利润。",
+      "observable_variables": [
+        "汇兑损失/收益",
+        "汇率变动",
+        "归母净利润",
+        "归母净利润率",
+        "经营性利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持‘汇率波动→汇兑损失/收益→归母净利润波动，需剔除汇兑影响评估经营性利润’的传导，投资逻辑成立。汇率是每日新增观测，结合个股外币净敞口可构造日频预期汇兑损益方向，与机制直接相关；各公司海外收入和外币负债敞口不同，同一汇率冲击下影响程度不同，可形成同日横截面差异。局限是敞口低频披露且对冲情况未知，需在代理中说明失效条件。",
+      "generalization": {
+        "core_mechanism": "汇率变动×公司外币净敞口→汇兑损益→归母净利润（非经营项）波动；投资者应区分经营性利润与汇兑噪音。",
+        "generalized_logic": "适用于披露海外收入、外币资产/负债的公司，用外币净敞口乘以汇率日变动预测汇兑损益方向，横截面比较受影响程度，并识别被汇兑噪音错杀的盈利；案例中的9,127万港元损失为证据，不限定好孩子国际或港币/美元。",
+        "removed_constraints": [
+          "解除好孩子国际单一公司限制",
+          "解除港币/美元及9,127万港元具体金额限制",
+          "解除港股与婴童用品行业限制"
+        ],
+        "retained_constraints": [
+          "必须具备外币敞口（海外收入、外币资产/负债）披露或可估计，否则无法计算敏感度",
+          "必须保留汇兑损益为非经营项、应与经营利润区分这一会计口径",
+          "汇率日频数据必须可得"
+        ],
+        "proxies": [
+          "外币净敞口×汇率日变动：直接对应机制，局限是敞口低频披露、对冲比例未知",
+          "汇兑损益占净利润比例：财报辅助，用于校准敞口敏感度",
+          "海外收入占比：粗略敞口代理，失效于成本端外币匹配或充分对冲的公司"
+        ],
+        "daily_driver": "每日汇率变动与个股外币敞口结合，产生预期汇兑损益的每日变化。",
+        "cross_section": "各公司外币净敞口不同，同一汇率冲击下汇兑损益敏感度不同，形成同日横截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文指出1H26业绩高于预期主要因品牌组合变化带动毛利率提升超预期；Cybex货币中性收入同比+3%至27.10亿港元，占总收入比例提升至57%，北美市场延续高增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出‘高毛利品牌收入占比提升→产品结构改善→综合毛利率提升→经营利润和归母净利润增长’的传导链，并有业绩超预期证据，投资逻辑成立；横截面规则可复用于披露分品牌/分产品收入与毛利差异的公司。但分品牌收入占比、综合毛利率均为半年度法定披露，无与机制直接相关的每日新增观测，若改用股价或渠道数据替代会改变机制，故 has_daily_signal=false，不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "1H26毛利率同比+6.6ppt至56.2%，主因美国子公司收到关税退款约1.98亿港元；剔除后毛利率同比+2.2ppt至51.9%，主因产品结构改善与成本优化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文区分一次性关税退款与经常性毛利率改善，支持‘剔除一次性项目后可持续盈利能力改善’的投资判断，逻辑成立；调整后毛利率可复用于有非经常性损益披露的公司。但毛利率与一次性项目识别依赖定期财报，关税退款本身是公司专属事件，无直接日频来源，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "1H26销售及管理费用率合计同比-1.5ppt至45.3%，银行贷款减少下财务费用率同比-0.4ppt；费用率下降释放经营杠杆。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出‘销售/管理费用率与财务费用率下降→营业利润率和净利率提升→归母净利润增长’的传导，投资逻辑成立；费用率变化可复用于有费用披露的公司形成横截面差异。但费用率为定期财报科目，无与机制直接相关的每日新增观测，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "1H26末计息负债同比-64%至4.14亿港元，净现金同比+164%至7.31亿港元；银行贷款减少下财务费用率同比-0.4ppt。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持‘计息负债下降→财务费用减少、净现金增加→净利润和分红能力提升’的传导，投资逻辑成立；净现金、资产负债率等可复用于有资产负债表披露的公司。但计息负债、净现金、财务费用为定期财报数据，无每日负债或净现金观测，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "1H26末存货/应收周转天数同比-5/-8天至134/37天，营运资本效率改善，配合净现金大幅提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持‘存货/应收周转天数下降→营运资本占用减少→经营现金流和净现金改善’的传导，投资逻辑成立；周转天数可复用于有资产负债表披露的公司。但周转天数与营运资本变动为定期财报数据，无每日新增观测，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "Evenflo货币中性收入同比-2%至10.75亿港元，推车品类表现较好，汽车座椅品类降幅逐季收窄；2H26有望修复渠道合作关系。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出‘渠道关系修复及推车品类增长→汽车座椅降幅收窄→Evenflo收入企稳→集团收入改善’的传导，投资逻辑成立；分品牌收入增速可复用于有多品牌披露的公司。但分品牌收入为半年度披露，渠道合作关系为定性且不可日频观测，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "Gb货币中性收入同比-7%至3.93亿港元，耐用品类积极表现抵消部分非耐用品品类下滑，线下门店优化稳步推进；2H26有望继续减亏。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持‘线下门店优化及耐用品表现→非耐用品下滑被部分抵消→Gb亏损收窄→集团利润率改善’的传导，投资逻辑成立；分部收入与经营亏损可复用于有分部披露的公司。但门店优化进度、分部收入与亏损为半年度披露或定性信息，无每日新增观测，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "预计Cybex竞争优势延续，2H26新品有望带动收入增速边际向上。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文‘新品推出→Cybex收入增速边际向上→集团收入改善’有传导，但主要是分析师前瞻预测，机制论证较弱；新品数量/上市时间缺乏标准化日频来源，且高度依赖公司专属产品管线与披露口径，不同公司新品定义不一致，难以形成通用的同日可比横截面规则，故 has_daily_signal=false、is_cross_sectional=false，不进入量化。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "1H26录得汇兑损失约9,127万港币（vs. 1H25收益6,283万港币），影响归母净利润率；若不考虑关税退款和汇兑损失等影响，经营性利润仍有明显增长。",
+      "reason": "原文机制需要每日汇率变动与个股外币净敞口相乘来预测汇兑损益方向；Wind A股索引中没有日频汇率表，AShareFinancialExpense仅提供低频汇兑损益，AShareSalesSegment或资产负债表只能提供低频海外收入/外币敞口，无法在不虚构日频汇率数据的情况下构造每日横截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持‘汇率波动→汇兑损失/收益→归母净利润波动，需剔除汇兑影响评估经营性利润’的传导，投资逻辑成立。汇率是每日新增观测，结合个股外币净敞口可构造日频预期汇兑损益方向，与机制直接相关；各公司海外收入和外币负债敞口不同，同一汇率冲击下影响程度不同，可形成同日横截面差异。局限是敞口低频披露且对冲情况未知，需在代理中说明失效条件。",
+          "generalization": {
+            "core_mechanism": "汇率变动×公司外币净敞口→汇兑损益→归母净利润（非经营项）波动；投资者应区分经营性利润与汇兑噪音。",
+            "generalized_logic": "适用于披露海外收入、外币资产/负债的公司，用外币净敞口乘以汇率日变动预测汇兑损益方向，横截面比较受影响程度，并识别被汇兑噪音错杀的盈利；案例中的9,127万港元损失为证据，不限定好孩子国际或港币/美元。",
+            "removed_constraints": [
+              "解除好孩子国际单一公司限制",
+              "解除港币/美元及9,127万港元具体金额限制",
+              "解除港股与婴童用品行业限制"
+            ],
+            "retained_constraints": [
+              "必须具备外币敞口（海外收入、外币资产/负债）披露或可估计，否则无法计算敏感度",
+              "必须保留汇兑损益为非经营项、应与经营利润区分这一会计口径",
+              "汇率日频数据必须可得"
+            ],
+            "proxies": [
+              "外币净敞口×汇率日变动：直接对应机制，局限是敞口低频披露、对冲比例未知",
+              "汇兑损益占净利润比例：财报辅助，用于校准敞口敏感度",
+              "海外收入占比：粗略敞口代理，失效于成本端外币匹配或充分对冲的公司"
+            ],
+            "daily_driver": "每日汇率变动与个股外币敞口结合，产生预期汇兑损益的每日变化。",
+            "cross_section": "各公司外币净敞口不同，同一汇率冲击下汇兑损益敏感度不同，形成同日横截面差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "SustainableDividendYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "SustainableDividendYield",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "DividendPolicy",
+            "logic": "高股息收益率通过现金分红提升股东总回报，并在估值下行时提供缓冲；但只有派息由净现金和盈利覆盖时才可持续。个股差异来自每股股利、股价、总股本、现金及净利润覆盖能力的不同。公式以TTM每股股利除以日收盘价度量股息收益率，并用现金覆盖和利润覆盖截断后的乘积惩罚不可持续的高派息。",
+            "formula": "(DPS_TTM / PRICE) * min(1, CASH_AND_EQUIV / (DPS_TTM * TOTAL_SHARES)) * min(1, NET_PROFIT_TTM / (DPS_TTM * TOTAL_SHARES))",
+            "operators": {
+              "MIN": "逐元素取第一个参数与1的较小值；不分组；无窗口；任一参数缺失则结果缺失；无滞后；用于将现金覆盖和利润覆盖截断在1以内，避免覆盖倍数无限放大。"
+            },
+            "inputs": {
+              "DPS_TTM": "每只股票过去12个月已公告的每股股利合计，单位元/股，按除权除息日和公告日对齐到观察日可得版本；缺失或非正时该股票当日缺失。",
+              "PRICE": "每只股票观察日A股收盘价，单位元/股，日频，未复权口径；缺失不填充。",
+              "CASH_AND_EQUIV": "每只股票最近一期可得资产负债表中的货币资金或现金及现金等价物，单位元，按公告日对齐；缺失不填充。",
+              "TOTAL_SHARES": "每只股票观察日可得的总股本，单位股，按股本变动公告日对齐；缺失不填充。",
+              "NET_PROFIT_TTM": "每只股票最近一期可得归母净利润TTM，单位元，按公告日对齐；缺失不填充。"
+            },
+            "daily_update_variables": [
+              "PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日用当日收盘价重算股息收益率；当公司公告新的股利、股本或财务数据时，DPS_TTM、TOTAL_SHARES、CASH_AND_EQUIV、NET_PROFIT_TTM按公告日更新，否则沿用最近可得值；价格日变动使信号每日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PRICE为观察日收盘价；DPS_TTM为过去12个月已公告每股股利；CASH_AND_EQUIV、TOTAL_SHARES、NET_PROFIT_TTM为截至观察日最近可得公告值；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较可持续股息收益率，数值越高表示单位股价的现金分红回报越高且现金/利润覆盖越充分；以全市场同日可计算股票为比较集合，不设行业限制。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以A股上市公司为适用范围，不限定原文港股公司；所有财务和股利数据按观察日实际可得版本对齐，不使用未来信息。",
+              "TTM每股股利为过去12个月已公告的每股派息合计，若同时存在税前/税后口径则统一使用税前口径；缺失或为零时该股票当日缺失。",
+              "总股本取观察日最近可得值，用于将每股股利换算为股利支付总额；若总股本缺失或为零，则覆盖比率缺失。",
+              "CASH_AND_EQUIV取最近一期可得资产负债表货币资金或现金及现金等价物；NET_PROFIT_TTM取最近一期可得TTM归母净利润；均按公告日对齐。",
+              "min截断仅用于防止覆盖倍数放大，不改变高股息率与覆盖不足的排序方向；负利润或负现金覆盖会降低因子值。",
+              "2020-01-01前记录不读取；上市或财务窗口不足时保留缺失，不进行填充或插值。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "观察日A股收盘价，未复权口径，用于计算股息收益率；缺失不填充"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每股派息金额、除权除息日、公告日及税前/税后口径；用于构建观察日可得的过去12个月每股股利TTM"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "观察日可得的总股本，用于将每股股利换算为股利支付总额；缺失不填充"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "最近一期可得资产负债表中的货币资金或现金及现金等价物，按公告日对齐，用于现金覆盖倍数"
+                ]
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "requirements": [
+                  "最近一期可得归母净利润TTM，按公告日对齐，用于利润覆盖倍数"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "d11ac682e2152f715ea3659af827814eb81e131518b651a1618c4e077bcc31df"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "NET_PROFIT_TTM：AShareTTMAndMRQ 仅提供 report_period、statement_type、s_fa_netprofit_ttm 和 opdate（更新日期），缺少公告日/实际可得日期字段；opdate 不能替代业务日期，无法按公告日对齐并避免未来信息，故该必要输入无法按定义构建。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：NET_PROFIT_TTM：AShareTTMAndMRQ 仅提供 report_period、statement_type、s_fa_netprofit_ttm 和 opdate（更新日期），缺少公告日/实际可得日期字段；opdate 不能替代业务日期，无法按公告日对齐并避免未来信息，故该必要输入无法按定义构建。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "观察日A股收盘价，未复权口径，用于计算股息收益率；缺失不填充。"
+              ]
+            },
+            {
+              "table": "AShareDividend",
+              "requirements": [
+                "每股派息金额、除权除息日、公告日及税前/税后口径；用于构建观察日可得的过去12个月已公告每股股利TTM，优先税前口径，缺失或非正时该股票当日缺失。"
+              ]
+            },
+            {
+              "table": "AShareCapitalization",
+              "requirements": [
+                "观察日可得的总股本及股本变动公告日/变动日期，用于将每股股利换算为股利支付总额；缺失或为零时不填充。"
+              ]
+            },
+            {
+              "table": "AShareBalanceSheet",
+              "requirements": [
+                "最近一期可得资产负债表中的货币资金或现金及现金等价物，附实际公告日，按公告日对齐到观察日；缺失不填充。"
+              ]
+            },
+            {
+              "table": "AShareTTMAndMRQ",
+              "requirements": [
+                "提供归母净利润TTM（s_fa_netprofit_ttm）及报告期，需结合实际公告日按报告期对齐到观察日；不得仅用 opdate 作为业务公告日，缺失不填充。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "提供单季或累计归母净利润、报告期及实际公告日期，用于计算观察日最近一期可得归母净利润TTM并按公告日对齐；缺失不填充。"
+              ]
+            },
+            {
+              "table": "AShareFinancialIndicator",
+              "requirements": [
+                "提供归母净利润TTM或可计算TTM的盈利指标、报告期及实际公告日/可得日期，用于补充核实NET_PROFIT_TTM的公告日对齐口径；缺失不填充。"
+              ]
+            },
+            {
+              "table": "AShareTTMHistory",
+              "requirements": [
+                "提供历史滚动四季归母净利润TTM及对应报告期、实际公告日/可得日期，用于按公告日对齐NET_PROFIT_TTM；若仅有更新日期则不能单独作为公告日使用。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "dvd_ann_dt",
+                  "s_div_prelandate",
+                  "ex_dt",
+                  "s_div_progress",
+                  "is_changed",
+                  "cash_dvd_per_sh_pre_tax",
+                  "cash_dvd_per_sh_after_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "change_dt",
+                  "is_valid",
+                  "cur_sign",
+                  "tot_shr"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "monetary_cap"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_profit_parent_comp_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "SustainableDividendYield",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "DividendPolicy",
+            "logic": "高股息收益率通过现金分红提升股东总回报，并在估值下行时提供缓冲；但只有派息由净现金和盈利覆盖时才可持续。个股差异来自每股股利、股价、总股本、现金及净利润覆盖能力的不同。公式以TTM每股股利除以日收盘价度量股息收益率，并用现金覆盖和利润覆盖截断后的乘积惩罚不可持续的高派息。",
+            "formula": "(DPS_TTM / PRICE) * min(1, CASH_AND_EQUIV / (DPS_TTM * TOTAL_SHARES)) * min(1, NET_PROFIT_TTM / (DPS_TTM * TOTAL_SHARES))",
+            "operators": {
+              "MIN": "逐元素取第一个参数与1的较小值；不分组；无窗口；任一参数缺失则结果缺失；无滞后；用于将现金覆盖和利润覆盖截断在1以内，避免覆盖倍数无限放大。"
+            },
+            "inputs": {
+              "DPS_TTM": "每只股票过去12个月已公告的每股股利合计，单位元/股，按除权除息日和公告日对齐到观察日可得版本；优先税前口径；缺失或非正时该股票当日缺失。",
+              "PRICE": "每只股票观察日A股收盘价，单位元/股，日频，未复权口径；缺失不填充。",
+              "CASH_AND_EQUIV": "每只股票最近一期可得资产负债表中的货币资金或现金及现金等价物，单位元，按实际公告日对齐；缺失不填充。",
+              "TOTAL_SHARES": "每只股票观察日可得的总股本，单位股，按股本变动公告日/变动日期对齐；缺失或为零时不填充。",
+              "NET_PROFIT_TTM": "每只股票最近四个已披露季度归母净利润合计，单位元，按实际公告日对齐到观察日可得版本；若披露累计值则按报告期差分得到单季值后滚动加总；缺失不填充。"
+            },
+            "daily_update_variables": [
+              "PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日用当日收盘价重算股息收益率；当公司公告新的股利、股本或财务数据时，DPS_TTM、TOTAL_SHARES、CASH_AND_EQUIV、NET_PROFIT_TTM按公告日更新，否则沿用最近可得值；价格日变动使信号每日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PRICE为观察日收盘价；DPS_TTM为过去12个月已公告每股股利；CASH_AND_EQUIV、TOTAL_SHARES、NET_PROFIT_TTM为截至观察日最近可得公告值；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较可持续股息收益率，数值越高表示单位股价的现金分红回报越高且现金/利润覆盖越充分；以全市场同日可计算股票为比较集合，不设行业限制。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以A股上市公司为适用范围，不限定原文港股公司；所有财务和股利数据按观察日实际可得版本对齐，不使用未来信息。",
+              "TTM每股股利为过去12个月已公告的每股派息合计，若同时存在税前/税后口径则统一使用税前口径；缺失或为零时该股票当日缺失。",
+              "总股本取观察日最近可得值，用于将每股股利换算为股利支付总额；若总股本缺失或为零，则覆盖比率缺失。",
+              "CASH_AND_EQUIV取最近一期可得资产负债表货币资金或现金及现金等价物；NET_PROFIT_TTM由AShareIncome最近四个已披露季度归母净利润加总，若披露累计值则按报告期差分得到单季值后滚动加总；均按实际公告日对齐。",
+              "min截断仅用于防止覆盖倍数放大，不改变高股息率与覆盖不足的排序方向；负利润或负现金覆盖会降低因子值。",
+              "2020-01-01前记录不读取；上市或财务窗口不足时保留缺失，不进行填充或插值。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "观察日A股收盘价，未复权口径，用于计算股息收益率；缺失不填充。"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "提供每股派息金额、除权除息日、公告日及税前/税后口径；用于构建观察日可得的过去12个月已公告每股股利TTM，优先税前口径；缺失或非正时该股票当日缺失。"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "提供总股本及股本变动公告日/变动日期，按观察日最近可得值对齐；缺失或为零时不填充。"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "提供货币资金或现金及现金等价物、报告期、实际公告日，按公告日对齐到观察日；缺失不填充。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "提供归母净利润、报告期、实际公告日/披露日期及累计/单季口径，用于构建观察日最近四个已披露季度归母净利润TTM；缺失不填充。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "将 NET_PROFIT_TTM 的物理实现从缺少公告日的 AShareTTMAndMRQ/AShareTTMHistory 改为 AShareIncome 按报告期和实际公告日构建最近四个已披露季度归母净利润TTM；保留原公式、经济机制、candidate_0005 和全部输入口径，解决上一轮因 TTM 表缺少公告日及表不可用导致的映射/预检失败。",
+            "definition_sha256": "49c4121354cf1f13c6074f71e50efb5b735bcb1124def0785c89aef5997ba9b2"
+          },
+          "adjustment": "将 NET_PROFIT_TTM 的物理实现从缺少公告日的 AShareTTMAndMRQ/AShareTTMHistory 改为 AShareIncome 按报告期和实际公告日构建最近四个已披露季度归母净利润TTM；保留原公式、经济机制、candidate_0005 和全部输入口径，解决上一轮因 TTM 表缺少公告日及表不可用导致的映射/预检失败。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "dvd_ann_dt",
+                  "s_div_prelandate",
+                  "ex_dt",
+                  "s_div_progress",
+                  "is_changed",
+                  "cash_dvd_per_sh_pre_tax",
+                  "cash_dvd_per_sh_after_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "change_dt",
+                  "is_valid",
+                  "cur_sign",
+                  "tot_shr"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "monetary_cap"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "高股息收益率通过现金分红提升股东总回报，并在估值下行时提供缓冲；但只有派息由净现金和盈利覆盖时才可持续。个股差异来自每股股利、股价、总股本、现金及净利润覆盖能力的不同。公式以TTM每股股利除以日收盘价度量股息收益率，并用现金覆盖和利润覆盖截断后的乘积惩罚不可持续的高派息。",
+      "formula": "(DPS_TTM / PRICE) * min(1, CASH_AND_EQUIV / (DPS_TTM * TOTAL_SHARES)) * min(1, NET_PROFIT_TTM / (DPS_TTM * TOTAL_SHARES))",
+      "daily_update_variables": [
+        "PRICE"
+      ],
+      "daily_change_mechanism": "每个交易日用当日收盘价重算股息收益率；当公司公告新的股利、股本或财务数据时，DPS_TTM、TOTAL_SHARES、CASH_AND_EQUIV、NET_PROFIT_TTM按公告日更新，否则沿用最近可得值；价格日变动使信号每日变化。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确支持‘高派息率和高股息收益率→股东现金回报提升→估值下行保护和总回报支撑，可持续性取决于净现金和盈利’的投资判断，传导完整。股息收益率可由每股股息除以每日股价计算，股价每日变动形成日频观测，股息宣告日提供新的派息信息，满足日频构造方向；各公司股息收益率与派息率不同，可形成同日横截面差异。局限是分子股息低频、日频变化主要来自价格，需结合派息率与净现金覆盖率过滤不可持续高股息。",
+          "generalization": {
+            "core_mechanism": "高派息率/高股息收益率→股东现金回报提升→估值下行保护与总回报支撑；派息可持续性由净现金和盈利覆盖决定。",
+            "generalized_logic": "适用于有稳定分红披露的公司，用TTM股息/价格、派息率、净现金对股息的覆盖倍数做横截面比较，并以股息宣告事件更新派息信息；案例中的中期股息0.20港元和122%派息率为证据，不限定好孩子国际。",
+            "removed_constraints": [
+              "解除好孩子国际单一公司限制，股息回报机制跨行业适用",
+              "解除港股与中期股息具体金额限制",
+              "解除2026/27E预测股息收益率的具体数值限制，只保留可计算的股息收益率口径"
+            ],
+            "retained_constraints": [
+              "必须具备已宣告股息与可计算股息收益率，否则无法形成信号",
+              "必须保留派息需由净现金和盈利支撑这一必要条件，以排除不可持续的一次性高派息"
+            ],
+            "proxies": [
+              "股息收益率（TTM股息/每日股价）：日频可算，局限是分子低频、日频变化主要来自价格，可能混入价值/反转效应",
+              "股息宣告事件（派息率、特别股息）：事件日新增信息，但事件稀疏",
+              "净现金/年度股息覆盖倍数：辅助判断派息可持续性，低频"
+            ],
+            "daily_driver": "每日股价变动更新股息收益率；股息宣告日新增派息率与股息金额信息。",
+            "cross_section": "各公司股息收益率、派息率与净现金覆盖不同，同日可比，差异来自分红政策与估值。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareBalanceSheet/AShareIncome 的 statement_type 未按合并报表口径筛选，代码仅按 statement_type 排序后去重，可能取到母公司或错误报表；需补充并使用合并报表 statement_type 映射。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "31b95ec7b96994431a884056a3464cd50745899a5433968bd5c522dea6489030",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T090453_344249Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "31b95ec7b96994431a884056a3464cd50745899a5433968bd5c522dea6489030",
+    "source_line_count": 524,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 3,
+    "Python_Generation": 2,
+    "Semantic_Review": 1,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399771_1788230407000_69404610517186845.md",
+  "source_index": 398
+}

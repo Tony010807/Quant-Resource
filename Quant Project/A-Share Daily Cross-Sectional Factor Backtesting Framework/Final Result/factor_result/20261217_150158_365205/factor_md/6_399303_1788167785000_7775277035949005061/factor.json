@@ -1,0 +1,179 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 4,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 3,
+    "started": 1797662565.6043775,
+    "tokens": "输入 40,640  输出 23,567  合计 64,207"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "柳工（000528.SZ）的汇兑与财务费用",
+      "mechanism": "汇兑影响通过财务费用侵蚀利润：报告将2Q26业绩低于预期主要归因于汇兑影响，财务费用率同比上升1.8ppt，且2026E财务费用预测较调整前大幅上调。",
+      "causal_chain": "汇率变动/汇兑损失 → 财务费用及财务费用率上升 → 净利率和归母净利润下降 → 盈利预测下修、目标价下调；预期投资含义是汇兑损失扩大时盈利下修压力增加，汇兑改善时利润弹性恢复。",
+      "observable_variables": [
+        "汇兑影响",
+        "财务费用",
+        "财务费用率",
+        "净利率",
+        "归母净利润同比增速",
+        "汇率变动对现金的影响"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s41"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确把2Q26业绩低于预期归因于汇兑，并显示财务费用率同比上升1.8ppt、2026E财务费用预测大幅上调，传导链为汇率/汇兑损失→财务费用→净利率/归母净利润→盈利预测与目标价。该机制不依赖柳工专属常数：可用日度汇率变动和公司最近披露的净外币敞口构造预期汇兑损益冲击；同日不同公司的净外币敞口、币种结构和套保比例不同，可形成横截面差异。日频信号来自汇率的新增变化，不是只用季度财务费用旧值。",
+      "generalization": {
+        "core_mechanism": "汇率变动产生汇兑损益，计入财务费用，改变净利率和归母净利润，进而影响盈利预期与估值。",
+        "generalized_logic": "适用于有实质性未套保外币货币性敞口、且汇兑损益进入财务费用/利润表的上市公司；以日度汇率变动和最近披露的净外币敞口估计汇兑冲击，比较同日各股的盈利敏感度。原文未给出日频公式，此为研究代理。",
+        "removed_constraints": [
+          "解除仅限柳工（000528.SZ）的案例公司限制，机制可迁移至其他有外币敞口的上市公司。",
+          "解除工程机械行业限制；汇兑损益影响财务费用的机制不依赖行业。",
+          "解除报告特定季度（2Q26）和特定目标价/评级限制，保留汇率变化到利润的传导。"
+        ],
+        "retained_constraints": [
+          "公司需披露可用的外币货币性资产/负债或外币收入成本敞口，且汇兑损益对财务费用和利润有实质影响。",
+          "需有与敞口币种匹配的日度汇率数据；若敞口主要是折算风险而非交易风险，或已被完全套保，代理会失效。",
+          "汇兑影响必须通过财务费用/利润渠道，而不是仅影响其他综合收益且不进入损益。"
+        ],
+        "proxies": [
+          "用最近财报披露的净外币货币性敞口乘以相关货币篮子日度变动，作为预期汇兑损益冲击；捕捉汇率变化对财务费用的方向性影响。局限：披露低频、套保和自然对冲未知、币种权重和折算影响可能造成误差。",
+          "用历史汇兑损益对汇率变动的回归敏感度作为公司层面敞口代理；局限：历史样本短、结构变化和衍生品会计可能扭曲。"
+        ],
+        "daily_driver": "相关货币兑本币汇率的每日新增变动，以及由此按公司净外币敞口折算的预期汇兑损益变化；公司敞口用最近可得披露更新。",
+        "cross_section": "各公司净外币资产/负债规模、币种构成、套保比例、外币收入成本匹配程度和财务费用占比不同，导致同一日汇率冲击对利润和盈利预期的影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "电动装载机收入占比提升叠加上电动装载机竞争加剧，导致土石方机械毛利率下降并拖累综合毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有明确毛利率传导：电动装载机收入占比提升叠加竞争加剧→土石方机械毛利率下降→综合毛利率/净利率承压，并影响盈利预测。但核心观测电动装载机收入占比、电装竞争强度和分部毛利率均为季度/半年度披露或行业月度数据，无法用与机制直接相关的每日新增观测刻画；日频只能用旧值延续或找无关行情代理，故不通过日频项。横截面上，具备电装收入占比和分部毛利率披露的工程机械公司可有不同敞口，计算规则可复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "电动装载机出口高速增长且公司占行业出口比重高，海外电动装载机发展被视为改善整体盈利能力的抓手。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提出电动装载机出口高增长、公司占行业出口比重高，并建议关注海外发展对整体盈利能力的改善，存在正向传导。但电动装载机出口增速、公司出口份额和行业销量来自协会/海关等月度或更低频数据，没有与机制直接相关的每日新增观测；不能用日行情拼接替代。横截面上，有出口和电动产品披露的工程机械公司可比较出口增速/份额差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "金融业务板块投放规模增加导致短期资金占用增加，经营活动现金流净额下滑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅解释1H26经营现金流下降的原因是金融业务板块投放增加、短期资金占用增加，属于现金流变动的运营归因，没有给出该变化如何影响未来盈利、估值或预期收益的投资判断；候选把“风险溢价”加入传导，属于原文未论证的扩展。金融业务投放和营运资本变动来自定期报告，无法形成与机制直接相关的每日新增观测。且该机制依赖公司金融业务板块的专属披露口径，难以在保持原机制的同时形成稳定的同日个股横截面规则，故三项均不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "汇兑影响通过财务费用侵蚀利润：报告将2Q26业绩低于预期主要归因于汇兑影响，财务费用率同比上升1.8ppt，且2026E财务费用预测较调整前大幅上调。",
+      "reason": "原文机制成立，但无法按日频横截面统一量化：Wind 索引中没有可用的日频汇率表，无法取得各币种兑人民币的每日变动；公司净外币货币性敞口、币种构成和套保比例通常只在定期报告或附注中低频披露，AShareFinancialExpense、AShareCashFlow 等表中的汇兑损益或汇率变动对现金的影响也不是日频观测。若仅用季度财务费用或汇兑损益构造信号，则信号只在低频披露时更新，其余交易日沿用旧值，缺少与原文机制直接相关的真实日频观测参与计算或触发判断；若用股价日收益替代汇率变动，则改变经济机制。故该候选无法同时满足日频和个股横截面差异要求，予以拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确把2Q26业绩低于预期归因于汇兑，并显示财务费用率同比上升1.8ppt、2026E财务费用预测大幅上调，传导链为汇率/汇兑损失→财务费用→净利率/归母净利润→盈利预测与目标价。该机制不依赖柳工专属常数：可用日度汇率变动和公司最近披露的净外币敞口构造预期汇兑损益冲击；同日不同公司的净外币敞口、币种结构和套保比例不同，可形成横截面差异。日频信号来自汇率的新增变化，不是只用季度财务费用旧值。",
+          "generalization": {
+            "core_mechanism": "汇率变动产生汇兑损益，计入财务费用，改变净利率和归母净利润，进而影响盈利预期与估值。",
+            "generalized_logic": "适用于有实质性未套保外币货币性敞口、且汇兑损益进入财务费用/利润表的上市公司；以日度汇率变动和最近披露的净外币敞口估计汇兑冲击，比较同日各股的盈利敏感度。原文未给出日频公式，此为研究代理。",
+            "removed_constraints": [
+              "解除仅限柳工（000528.SZ）的案例公司限制，机制可迁移至其他有外币敞口的上市公司。",
+              "解除工程机械行业限制；汇兑损益影响财务费用的机制不依赖行业。",
+              "解除报告特定季度（2Q26）和特定目标价/评级限制，保留汇率变化到利润的传导。"
+            ],
+            "retained_constraints": [
+              "公司需披露可用的外币货币性资产/负债或外币收入成本敞口，且汇兑损益对财务费用和利润有实质影响。",
+              "需有与敞口币种匹配的日度汇率数据；若敞口主要是折算风险而非交易风险，或已被完全套保，代理会失效。",
+              "汇兑影响必须通过财务费用/利润渠道，而不是仅影响其他综合收益且不进入损益。"
+            ],
+            "proxies": [
+              "用最近财报披露的净外币货币性敞口乘以相关货币篮子日度变动，作为预期汇兑损益冲击；捕捉汇率变化对财务费用的方向性影响。局限：披露低频、套保和自然对冲未知、币种权重和折算影响可能造成误差。",
+              "用历史汇兑损益对汇率变动的回归敏感度作为公司层面敞口代理；局限：历史样本短、结构变化和衍生品会计可能扭曲。"
+            ],
+            "daily_driver": "相关货币兑本币汇率的每日新增变动，以及由此按公司净外币敞口折算的预期汇兑损益变化；公司敞口用最近可得披露更新。",
+            "cross_section": "各公司净外币资产/负债规模、币种构成、套保比例、外币收入成本匹配程度和财务费用占比不同，导致同一日汇率冲击对利润和盈利预期的影响不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "c1ea9b5c97a7b4fe77f731f9ec03e440bcee940e994cf806a6dd3fdc46d209cf",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T064519_043215Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c1ea9b5c97a7b4fe77f731f9ec03e440bcee940e994cf806a6dd3fdc46d209cf",
+    "source_line_count": 486,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "6_399303_1788167785000_7775277035949005061.md",
+  "source_index": 316
+}

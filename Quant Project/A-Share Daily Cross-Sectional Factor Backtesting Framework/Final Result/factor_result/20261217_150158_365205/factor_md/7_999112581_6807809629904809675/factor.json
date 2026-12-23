@@ -1,0 +1,742 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 2,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797674495.7412992,
+    "tokens": "输入 100,351  输出 74,999  合计 175,350"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "渤海汽车原材料成本（铝价）",
+      "mechanism": "铝价上涨影响子公司滨州轻量化营业成本，压制毛利率和净利率；原材料价格大幅上涨是原文提示的风险。",
+      "causal_chain": "铝价上涨→滨州轻量化营业成本上升→毛利率/净利率下降→公司盈利承压。",
+      "observable_variables": [
+        "铝价",
+        "滨州轻量化营业成本",
+        "公司毛利率",
+        "公司净利率",
+        "原材料价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s15"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将“铝价上涨影响子公司滨州轻量化营业成本”列为毛利率/净利率承压原因，并在风险提示中列出“原材料价格大幅上涨”，构成“原材料价格→营业成本→毛利率/净利率→盈利”的完整投资传导。铝价有真实日频来源（SHFE/LME铝期货、现货报价），每日变动即为与机制直接相关的新增观测，无需依赖旧值或插值。铝价是共同冲击，但各股铝材成本占营业成本比重、套保比例与提价能力不同，可形成同日可比差异，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "铝价上涨→以铝为主要原材料的汽车零部件/轻量化企业营业成本上升→毛利率与净利率下降→盈利与股价承压（原文以滨州轻量化为案例证据）。",
+        "generalized_logic": "把案例主体替换为任何铝材成本占比可估计的制造企业：用日频铝价变动乘以个股铝成本敞口，构造“原材料成本冲击”因子，预期高敞口个股在铝价上行期相对低敞口个股跑输，铝价下行期反之。机制不依赖渤海汽车这一特定主体，只依赖“铝是可观测主要成本项”这一必要条件。",
+        "removed_constraints": [
+          "解除渤海汽车/滨州轻量化这一具体主体限制：机制只需个股铝成本敞口可估计，不依赖特定公司",
+          "解除汽车行业限定：可扩展到铝压铸、家电、包装等铝密集型制造，但要求成本口径可披露",
+          "解除半年度财报频率限制：改用日频铝价作为驱动，财报仅用于估计敞口"
+        ],
+        "retained_constraints": [
+          "铝必须是该企业可观测的主要成本项，否则敞口估计无意义",
+          "保留“成本占比/传导能力”这一必要条件：长协价、套保、提价能力会改变敏感度",
+          "铝价品种与采购口径需一致（SHFE铝、LME铝），并保留方向符号"
+        ],
+        "proxies": [
+          "日频SHFE/LME铝期货收益率作为铝价冲击",
+          "个股铝成本敞口=铝材采购额/营业成本（年报、招股书披露），或历史毛利率对铝价的回归敏感度",
+          "局限：套期保值、长协定价、库存周期与产品提价能力会使敏感度衰减甚至反向；铝价与终端需求共变时，代理会混入需求信息"
+        ],
+        "daily_driver": "每日铝期货/现货价格变动，及由此产生的单位成本冲击增量。",
+        "cross_section": "各股铝材成本占营业成本比重、套保比例、定价与提价能力不同，导致同一铝价冲击下毛利率敏感度存在截面差异。"
+      }
+    },
+    {
+      "entity": "渤海汽车一次性费用与汇兑损失",
+      "mechanism": "子公司泰安启程一次性离职补偿金增加及汇兑损失增加，推升费用并拖累净利率。",
+      "causal_chain": "一次性离职补偿金/汇兑损失增加→期间费用和财务费用上升→净利率下降→归母净利润承压。",
+      "observable_variables": [
+        "一次性离职补偿金",
+        "汇兑损失/汇兑损益",
+        "财务费用",
+        "净利率",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将“汇兑损失增加”列为净利率同比下降的原因之一，构成“汇率变动→汇兑损益→财务费用→净利率/归母净利润”的传导，属投资逻辑。汇率有真实日频来源（人民币中间价、离岸汇率），每日变动即与机制直接相关的新增观测。汇率是共同冲击，但各股外币货币性净敞口规模与符号、海外收入占比、套保比例不同，可形成同日可比差异。一次性离职补偿金属非经常性、不可日频观测且不可泛化，须从候选中剔除，仅保留汇兑损益这一支。",
+      "generalization": {
+        "core_mechanism": "汇率变动→外币货币性资产负债与外币结算产生汇兑损益→财务费用上升/下降→净利率与归母净利润变化（原文以泰安启程汇兑损失为案例证据）。",
+        "generalized_logic": "把案例主体替换为任何披露外币货币性项目或海外收入占比的公司：用日频汇率变动乘以个股外币净敞口（带符号），构造“汇兑损益冲击”因子，预期外币净负债敞口大的个股在人民币贬值期财务费用上升、盈利承压，升值期反之。机制不依赖渤海汽车，只依赖“外币净敞口可估计”这一必要条件。",
+        "removed_constraints": [
+          "解除渤海汽车及子公司泰安启程这一具体主体限制：机制只需个股外币敞口可估计",
+          "剔除一次性离职补偿金：非经常性、无日频观测、不可泛化，且不属于汇率机制",
+          "解除半年度财报频率限制：改用日频汇率作为驱动，财报仅用于估计敞口"
+        ],
+        "retained_constraints": [
+          "必须存在可估计的外币净敞口（外币货币性资产减负债，或海外收入/成本占比）",
+          "保留敞口符号：净外币资产与净外币负债对汇率变动的损益方向相反",
+          "汇兑损益须计入财务费用口径，不与公允价值变动、投资收益混同"
+        ],
+        "proxies": [
+          "日频USDCNY/EURCNY中间价或离岸汇率变动作为汇率冲击",
+          "个股外币净敞口来自年报“外币货币性项目”附注，或历史汇兑损益对汇率的回归系数",
+          "局限：远期结售汇等套保、外币收入与成本的自然对冲、汇率与贸易条件/外需共变，会使代理失真或符号反转"
+        ],
+        "daily_driver": "每日人民币兑主要外币汇率变动，及由此产生的汇兑损益增量。",
+        "cross_section": "各股外币净敞口规模与符号、海外收入占比、套保比例不同，导致同一汇率冲击下财务费用与净利率的敏感度存在截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文认为数据中心备用发电机组需求提升带动大缸径活塞需求持续走高，26H1大缸径活塞销售收入同比+42.9%，并有望快速放量，提高公司盈利水平。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文确实给出“AIDC建设及备用发电机组需求提升→大缸径活塞需求/销量增加→活塞有限收入与净利润增长→公司盈利上修”的完整投资传导，属于投资逻辑。但驱动变量（数据中心建设投资、发电机组产销量）为季度或月度低频，大缸径活塞销售收入为半年度披露，日频层面只能拼接AIDC概念股行情或不定期新闻，属于无关行情拼接，无法形成与机制直接相关的每日新增观测。截面维度可推广到其他具备大缸径活塞/发动机零部件业务的公司（原文可比公司含中原内配、天润工业、长源东谷），但日频不成立，故整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文将船舶行业高景气列为大缸径活塞产品需求持续走高的重要需求来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“船舶行业景气→船用大缸径活塞需求→收入增长”方向可成立，但原文仅一句并列提及，未给出传导强度或可检验环节。日频上，船舶新接订单/完工量为月度低频，BDI等日频运价指数反映运输需求而非造船用活塞订单，映射链条不成立；大缸径活塞收入为半年度披露。截面虽可按船用收入敞口区分个股，但日频不成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "活塞有限拟新建2条大缸径活塞产线，预计2026年底大缸径活塞年产能突破80万只，产能扩张支撑大缸径活塞放量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“新建产线/资本开支→年产能提升→产销量与收入增长→盈利增厚”是有效传导，但产线数量、年产能、资本性支出均来自半年度财报与项目公告，不是每日新增观测；产能到销量的转化还依赖需求条件，原文未给出日频可观测环节。截面可按在建工程/资本开支增速比较个股，但日频不成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司应用高耐热结构钢钎焊工艺，破解大功率高爆压工况下活塞耐久可靠性难题，增强产品竞争力并支撑大缸径活塞需求。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "“高耐热结构钢钎焊工艺应用→耐久可靠性提升→产品竞争力→收入增长”中，工艺应用情况与耐久可靠性指标均为定性描述，无统一口径、无数据来源，无法形成可观测变量；技术优势到收入的传导缺少可检验的中间变量，原文也未给出量化投资判断。截面无法形成同日可比的个股观测，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "商用车活塞销售收入同比增长16.6%，并新获中国重汽、一汽解放、东风汽车、HORSE、Lombardini及Stellantis等客户项目定点，支撑后续订单和收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“新获客户项目定点→订单/销量提升→商用车活塞收入增长”是有效传导。但定点公告为不定期事件，商用车活塞销量为月度、收入为半年度披露，无法形成每日新增观测；定点到收入的转化率与时间不确定，用事件后哑变量或机械衰减替代不可接受。截面可按定点事件比较个股，但日频不成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "活塞有限26H1实现营收12.3亿元、同比+18.2%，净利润0.7亿元、同比+102.3%，活塞业务整体稳步增长，是公司盈利改善的重要来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“活塞业务需求与销售增长→活塞有限营收/净利润提升→公司归母净利润改善”是有效传导，但子公司营收、净利润为半年度披露，日频无对应观测；沿用旧值、插值或机械衰减均不符合要求。截面可按各公司分部披露口径比较，但日频不成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "公司通过发行股份及支付现金购买北汽模塑51%、廊坊安道拓51%、廊坊莱尼线束50%股权，重组已获证监会同意注册批复并完成标的资产交割，正式切入内外饰、线束及座椅等汽车零部件赛道，丰富产品矩阵并增厚盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“重组获批及资产交割→标的并表→产品矩阵扩展与盈利增厚”是事件驱动的投资逻辑，事件本身不可删除。但批复与交割为一次性事件，完成后并表状态为静态哑变量，不产生每日新增信息；并表增厚属会计口径变化而非持续日频驱动。截面可推广到其他资产注入事件个股，但日频不成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "25H1原德国子公司BTAH申请破产不再纳入合并范围，超额亏损转回形成投资收益导致25年同期基数较高，使2026H1营收和归母净利润同比大幅下滑；剔除该影响后境内子公司合并营收同比+8.6%。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "BTAH出表与超额亏损转回属于合并范围变化和会计基数问题，原文只是解释同比失真的口径说明，未论证该口径差异如何通过基本面或交易传导至预期收益，不构成投资机制。剔除口径后的境内子公司营收增速仍为半年度低频，无日频观测；截面也无法据此形成同日可比的个股信号，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "大缸径活塞加速放量和收购优质资产提高盈利水平，使2026/27/28年归母净利润预测上调至4.37/5.62/6.79亿元，给予2026年28倍PE，目标价5.35元，维持“增持”评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选实质是“盈利预测上修→给定28倍PE→目标价5.35元→增持评级”的估值算术输出，属于评级、目标价与乘数结论；PE倍数与目标价为分析师约定参数，不是可观测经济变量，原文未论证预测修正本身通过何种机制传导至收益。按规则不得仅复刻算术表达式或评级结论，拒绝。"
+    }
+  ],
+  "errors": [
+    {
+      "name": "AluminumCostMarginSensitivity",
+      "stage": "quantify",
+      "error": "ValueError: 重构缺少具体调整依据 adjustment",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将“铝价上涨影响子公司滨州轻量化营业成本”列为毛利率/净利率承压原因，并在风险提示中列出“原材料价格大幅上涨”，构成“原材料价格→营业成本→毛利率/净利率→盈利”的完整投资传导。铝价有真实日频来源（SHFE/LME铝期货、现货报价），每日变动即为与机制直接相关的新增观测，无需依赖旧值或插值。铝价是共同冲击，但各股铝材成本占营业成本比重、套保比例与提价能力不同，可形成同日可比差异，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "铝价上涨→以铝为主要原材料的汽车零部件/轻量化企业营业成本上升→毛利率与净利率下降→盈利与股价承压（原文以滨州轻量化为案例证据）。",
+            "generalized_logic": "把案例主体替换为任何铝材成本占比可估计的制造企业：用日频铝价变动乘以个股铝成本敞口，构造“原材料成本冲击”因子，预期高敞口个股在铝价上行期相对低敞口个股跑输，铝价下行期反之。机制不依赖渤海汽车这一特定主体，只依赖“铝是可观测主要成本项”这一必要条件。",
+            "removed_constraints": [
+              "解除渤海汽车/滨州轻量化这一具体主体限制：机制只需个股铝成本敞口可估计，不依赖特定公司",
+              "解除汽车行业限定：可扩展到铝压铸、家电、包装等铝密集型制造，但要求成本口径可披露",
+              "解除半年度财报频率限制：改用日频铝价作为驱动，财报仅用于估计敞口"
+            ],
+            "retained_constraints": [
+              "铝必须是该企业可观测的主要成本项，否则敞口估计无意义",
+              "保留“成本占比/传导能力”这一必要条件：长协价、套保、提价能力会改变敏感度",
+              "铝价品种与采购口径需一致（SHFE铝、LME铝），并保留方向符号"
+            ],
+            "proxies": [
+              "日频SHFE/LME铝期货收益率作为铝价冲击",
+              "个股铝成本敞口=铝材采购额/营业成本（年报、招股书披露），或历史毛利率对铝价的回归敏感度",
+              "局限：套期保值、长协定价、库存周期与产品提价能力会使敏感度衰减甚至反向；铝价与终端需求共变时，代理会混入需求信息"
+            ],
+            "daily_driver": "每日铝期货/现货价格变动，及由此产生的单位成本冲击增量。",
+            "cross_section": "各股铝材成本占营业成本比重、套保比例、定价与提价能力不同，导致同一铝价冲击下毛利率敏感度存在截面差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "AluminumCostMarginSensitivity",
+            "entity": "具备至少8个已披露季度营业收入、营业成本且可获得对应季度铝价与观察日铝价日收益的A股股票",
+            "family": "CommodityCostExposure",
+            "logic": "原文以渤海汽车子公司滨州轻量化为例指出铝价上涨推升营业成本、压低毛利率和净利率，并在风险提示中列出原材料价格大幅上涨。将案例主体一般化后，核心机制是：铝价上升对铝成本敞口高的制造企业形成成本冲击，压缩利润率并压制盈利与股价。个股差异来自各股历史毛利率对铝价的敏感度：若某股过去8个季度毛利率在铝价上升时下降更多，则其铝成本传导更强；同一观察日铝价上涨时该股承受更大的成本压力。用季度毛利率对季度铝价对数做滚动回归得到敏感度，再乘以当日铝价对数收益，得到每日可比较的铝成本压力值。该值越高表示铝价上涨对毛利率的挤压越强，预期未来收益越低。",
+            "formula": "-1 * rolling_beta((OPERATING_REVENUE - OPERATING_COST) / OPERATING_REVENUE, log(QUARTERLY_ALUMINUM_PRICE), 8) * ALUMINUM_LOG_RET",
+            "operators": {
+              "LOG": "自然对数；仅对正数定义，输入小于等于0时返回NaN。",
+              "ROLLING_BETA": "按股票分组，按财务报告期排序，使用观察日已实际公告的最近8个季度观测；min_periods=8；计算第一个序列对第二个序列的OLS斜率；若不足8个观测、第二个序列方差为0或任一输入缺失则返回NaN；不使用未来公告数据；窗口按季度观测数，不是交易日。"
+            },
+            "inputs": {
+              "OPERATING_REVENUE": "每只股票最近已披露单季度营业收入，人民币元，季频，按实际公告日可得版本；用于计算季度毛利率和标准化，缺失季度不填补。",
+              "OPERATING_COST": "对应季度营业成本，人民币元，季频，按实际公告日可得版本；与营业收入同报告期同口径，缺失季度不填补。",
+              "QUARTERLY_ALUMINUM_PRICE": "对应报告期内SHFE铝期货主力合约或现货铝均价，人民币元/吨，季频；用于估计毛利率对铝价的敏感度，来源需与公司采购口径一致，缺失则因子缺失。",
+              "ALUMINUM_LOG_RET": "观察日SHFE铝期货主力合约收盘价相对前一交易日的自然对数收益，日频；无交易或停报日缺失，不插值。"
+            },
+            "daily_update_variables": [
+              "ALUMINUM_LOG_RET"
+            ],
+            "daily_change_mechanism": "每个交易日更新的铝价对数收益直接进入公式并与低频估计的毛利率-铝价敏感度相乘，因此同一财务季度内因子值随铝价日收益变化；新财报公告后敏感度更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务窗口为观察日已公告的最近8个季度；日频市场变量为当日相对前一交易日；财务数据按公告日滞后，2020-01-01之前的原始记录不读取，窗口不足保留缺失。",
+            "comparison": "在同一交易日横向比较各股铝成本压力值；该值等于负的季度毛利率对季度铝价敏感度乘以当日铝价对数收益，0表示无压力，正值越大表示铝价上涨对毛利率的挤压越强。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文仅以渤海汽车/滨州轻量化为例，未给出行业通用铝成本占比；本因子用个股历史毛利率对铝价的滚动敏感度作为铝成本敞口代理，属于研究约定，不是原文事实。",
+              "8个季度窗口为平衡估计噪音与覆盖面的研究约定；不足8个季度时因子缺失，不插值、不回填。",
+              "铝价采用SHFE主力连续或现货均价，需与公司采购和披露币种一致；若使用LME铝价需统一换算为人民币。",
+              "未考虑套期保值、长协价、库存周期、产品提价和需求共变，敏感度可能衰减、失真甚至反向。",
+              "财务数据按实际公告日point-in-time对齐，不使用修订后数据回填；营业收入或营业成本为零导致分母为零时该季度不可用。",
+              "铝价日收益为外部市场数据，不在Wind A股表索引中；若无法取得则因子缺失。",
+              "因子不指定行业或固定股票池，只覆盖有足够财务历史和可匹配铝价的股票。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "单季度营业收入、营业成本，人民币元，按报告期和实际公告日对齐，用于计算季度毛利率",
+                  "至少最近8个已披露季度；缺失季度不插值，窗口不足则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期，用于确保观察日只使用已公告的财务数据",
+                  "实际披露日缺失时标记该季度不可用，不用预计日替代实际日"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "3e88a7c95a1d7cf08c43f5dd90227c6b8451b0beb4fde0f1af617364fbabe1f7"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少季度铝价变量 QUARTERLY_ALUMINUM_PRICE：candidate_tables（AShareIncome、AShareIssuingDatePredict）中均无SHFE铝期货主力合约收盘价或现货铝均价字段，该变量属外部市场数据，无法从A股财务/披露表获得",
+                "缺少观察日铝价对数收益变量 ALUMINUM_LOG_RET：无铝价日频行情字段可映射，日频驱动无法构建（assumptions 亦注明铝价日收益为外部市场数据，无法取得则因子缺失）",
+                "财务侧 AShareIncome 含 oper_rev、less_oper_cost，AShareIssuingDatePredict 含 s_stm_actual_issuingdate、report_period 可用作 point-in-time 对齐，但因铝价输入缺失，公式无法重建，mapping 返回空数组"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少季度铝价变量 QUARTERLY_ALUMINUM_PRICE：candidate_tables（AShareIncome、AShareIssuingDatePredict）中均无SHFE铝期货主力合约收盘价或现货铝均价字段，该变量属外部市场数据，无法从A股财务/披露表获得；缺少观察日铝价对数收益变量 ALUMINUM_LOG_RET：无铝价日频行情字段可映射，日频驱动无法构建（assumptions 亦注明铝价日收益为外部市场数据，无法取得则因子缺失）；财务侧 AShareIncome 含 oper_rev、less_oper_cost，AShareIssuingDatePredict 含 s_stm_actual_issuingdate、report_period 可用作 point-in-time 对齐，但因铝价输入缺失，公式无法重建，mapping 返回空数组"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "单季度营业收入、营业成本，人民币元，按报告期和实际公告日对齐，用于计算季度毛利率；至少最近8个已披露季度，缺失季度不插值、不回填，窗口不足则因子缺失",
+                "季度铝价（SHFE铝期货主力或现货铝均价）及观察日铝价对数收益需外部市场数据源，Wind A股索引中无对应表；若无法取得，因子缺失"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际披露日期，用于point-in-time筛选观察日已公告的季度财务数据；实际披露日缺失时该季度不可用，不用预计日替代实际日"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 QUARTERLY_ALUMINUM_PRICE：给定 wind_catalog 的候选表 AShareIncome、AShareIssuingDatePredict 中没有 SHFE 铝期货主力合约收盘价或现货铝均价字段，无法估计季度毛利率对铝价的敏感度。",
+              "缺少 ALUMINUM_LOG_RET：候选表中没有观察日铝价日频行情或铝价对数收益字段，日频驱动无法构建。",
+              "财务侧 AShareIncome 的 oper_rev、less_oper_cost、report_period、actual_ann_dt 及 AShareIssuingDatePredict 的 report_period、s_stm_actual_issuingdate 可用于财务数据对齐，但因铝价输入缺失，公式无法重建，故 mapping 为空。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 QUARTERLY_ALUMINUM_PRICE：给定 wind_catalog 的候选表 AShareIncome、AShareIssuingDatePredict 中没有 SHFE 铝期货主力合约收盘价或现货铝均价字段，无法估计季度毛利率对铝价的敏感度。；缺少 ALUMINUM_LOG_RET：候选表中没有观察日铝价日频行情或铝价对数收益字段，日频驱动无法构建。；财务侧 AShareIncome 的 oper_rev、less_oper_cost、report_period、actual_ann_dt 及 AShareIssuingDatePredict 的 report_period、s_stm_actual_issuingdate 可用于财务数据对齐，但因铝价输入缺失，公式无法重建，故 mapping 为空。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "AluminumCostMarginSensitivity",
+            "entity": "具备至少8个已实际公告季度营业收入、营业成本且可获得对应财季末与观察日铝行业指数水平的A股股票",
+            "family": "CommodityCostExposure",
+            "logic": "原文以渤海汽车子公司滨州轻量化为例指出铝价上涨推升营业成本、压低毛利率和净利率，并在风险提示中列出原材料价格大幅上涨。将该案例一般化后，核心机制是：铝价上升对铝成本敞口高的企业形成成本冲击，压缩利润率并压制盈利与股价。由于给定Wind A股表索引中没有SHFE/LME铝期货或现货铝价字段，本方案用A股铝行业等权指数作为铝价冲击的日频交易代理：铝行业上市公司股价对铝价周期敏感，且该指数可由A股日行情和point-in-time行业归属构造。个股差异来自各股历史毛利率对铝行业指数代理的敏感度：若某股过去8个已公告季度毛利率在铝行业指数上升时下降更多，则其铝成本传导更强；同一观察日铝行业指数上涨时该股承受更大的成本压力。公式用负的滚动敏感度乘以铝行业指数对数日收益，得到每日可比较的铝成本压力值；该值越高表示铝价代理上涨对毛利率的挤压越强，预期未来收益越低。",
+            "formula": "-1 * ROLLING_BETA((OPERATING_REVENUE - OPERATING_COST) / OPERATING_REVENUE, LOG(QUARTERLY_ALUMINUM_INDEX_LEVEL), 8) * LOG(ALUMINUM_INDEX_LEVEL / LAG(ALUMINUM_INDEX_LEVEL, 1))",
+            "operators": {
+              "LAG": "按股票及A股交易日排序，取同一序列前一交易日值；n=1；min_periods=1；缺失不填充，无前一交易日时返回NaN；对共同铝行业指数所有股票使用同一基准序列。",
+              "LOG": "自然对数；仅对正数定义，输入小于等于0时返回NaN。",
+              "ROLLING_BETA": "按股票分组，按财务报告期排序；在每个观察日仅使用实际公告日不晚于观察日的最近8个单季度观测；min_periods=8；计算第一序列对第二序列的OLS斜率；第二序列为对应财季末的LOG(QUARTERLY_ALUMINUM_INDEX_LEVEL)；任一输入缺失、不足8期或第二序列方差为0时返回NaN；窗口按季度观测数，不是交易日，不使用未来公告数据。"
+            },
+            "inputs": {
+              "OPERATING_REVENUE": "每只股票最近已披露单季度营业收入，人民币元，季频；按报告期和实际公告日point-in-time对齐，观察日只取已实际公告版本；缺失不填补。",
+              "OPERATING_COST": "对应季度营业成本，人民币元，季频；与营业收入同报告期同口径，按实际公告日point-in-time对齐；缺失不填补。",
+              "QUARTERLY_ALUMINUM_INDEX_LEVEL": "每个财季末最后交易日A股铝行业等权指数收盘水平，无量纲指数点；由AShareEODPrices日收益和AShareIndustriesClassView point-in-time铝行业成分等权链式构造，与财务报告期匹配；无有效成分或缺失则该季度不可用，不插值。",
+              "ALUMINUM_INDEX_LEVEL": "观察日A股铝行业等权指数收盘水平，无量纲指数点，日频；由AShareEODPrices和AShareIndustriesClassView point-in-time铝行业成分等权链式构造；停牌或缺失收益的股票当日剔除，无有效成分则缺失，不插值。"
+            },
+            "daily_update_variables": [
+              "ALUMINUM_INDEX_LEVEL"
+            ],
+            "daily_change_mechanism": "每日更新铝行业指数收盘水平，公式中的日对数收益LOG(ALUMINUM_INDEX_LEVEL / LAG(ALUMINUM_INDEX_LEVEL, 1))随新交易日变化，并与低频估计的毛利率敏感度相乘；新财报公告后滚动敏感度更新；若当日或前一交易日指数缺失则因子缺失。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务回归窗口为观察日已实际公告的最近8个单季度；季度铝行业指数取对应财季末最后交易日水平；日频铝行业指数取观察日与前一A股交易日；财务数据按实际公告日滞后；2020-01-01之前的原始记录不读取；窗口或基期不足保留缺失。",
+            "comparison": "在同一交易日横向比较各股铝成本压力值；该值等于负的季度毛利率对铝行业指数敏感度乘以铝行业指数对数日收益。正值越大表示铝价代理上涨对毛利率挤压越强、成本压力越大；负值表示铝价代理下跌时高敏感度股票获得成本缓解；0表示估计敏感度为零或当日冲击为零。基准为A股铝行业等权指数，仅用于共同日频冲击，不限制目标股票池。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文以渤海汽车/滨州轻量化说明铝价上涨推升营业成本，但未给出行业通用铝成本占比；本因子用个股历史毛利率对铝行业指数代理的滚动敏感度作为铝成本敞口代理，属于研究约定，不是原文事实。",
+              "给定Wind A股表索引无SHFE/LME铝期货或现货铝价表，因此以A股铝行业等权指数日收益作为铝价冲击的可交易代理；该代理会混入市场风险、估值变化、其他金属价格和公司特有事件，可能衰减甚至扭曲真实铝价敏感度。",
+              "铝行业分类仅用于构造共同日频基准，不用于筛选目标股票池；按观察日point-in-time行业归属确定基准成分，不固定证券代码或成分清单。",
+              "8个季度窗口为平衡估计噪音与覆盖面的研究约定；不足8个季度时因子缺失，不插值、不回填。",
+              "季度铝行业指数取财季末最后交易日水平，作为该季度铝价代理的简化口径；未使用季度内均值或更复杂加权。",
+              "未考虑套期保值、长协定价、库存周期、产品提价和需求共变；滚动敏感度估计的是净历史关系，可能随时间变化。",
+              "财务数据按实际公告日point-in-time对齐，不使用修订后数据回填；营业收入为零导致毛利率分母为零时该季度不可用。",
+              "铝行业指数由等权日收益链式构造，停牌或缺失收益股票当日剔除；若某日无有效铝行业成分则因子缺失。",
+              "因子不指定行业或固定股票池，只覆盖具有足够财务历史和可匹配铝行业指数基准的股票。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "单季度营业收入、营业成本，人民币元，按报告期和实际公告日point-in-time对齐，用于计算季度毛利率",
+                  "至少最近8个已披露季度；缺失季度不插值、不回填，窗口不足则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期，用于确保观察日只使用已实际公告的季度财务数据",
+                  "实际披露日缺失时该季度不可用，不用预计披露日替代实际披露日"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A股日频复权收盘价或日收益率，人民币，按A股交易日对齐，用于构造A股铝行业等权指数日水平",
+                  "停牌或缺失收益的股票当日从指数成分中剔除；若当日无有效铝行业成分则指数缺失，不插值"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "requirements": [
+                  "按观察日point-in-time取Wind行业名称、行业代码及归属区间，用于识别铝行业成分并构造共同铝行业指数基准",
+                  "铝行业仅用于构造共同日频冲击基准，不用于限制目标股票池；不固定成分清单或证券代码"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "adjustment": "上一方案因Wind A股索引缺少SHFE/LME铝期货或现货价格而映射失败；本方案不重复外部铝价输入，改用AShareEODPrices与AShareIndustriesClassView按观察日point-in-time铝行业成分等权构造的A股铝行业指数作为铝价冲击日频代理。保留“毛利率对铝价敏感度×铝价日冲击”的核心机制和全部candidate_ids，新增指数构造所需候选表；铝行业仅用于共同基准，不筛选目标股票池，不固定成分或代码。",
+            "definition_sha256": "fd3e76bc464ac85fedcd04bc935982df6846b2f159ad84a5ee519b3e0458ac09"
+          },
+          "adjustment": "上一方案因Wind A股索引缺少SHFE/LME铝期货或现货价格而映射失败；本方案不重复外部铝价输入，改用AShareEODPrices与AShareIndustriesClassView按观察日point-in-time铝行业成分等权构造的A股铝行业指数作为铝价冲击日频代理。保留“毛利率对铝价敏感度×铝价日冲击”的核心机制和全部candidate_ids，新增指数构造所需候选表；铝行业仅用于共同基准，不筛选目标股票池，不固定成分或代码。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "less_oper_cost",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "industriesname",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "AluminumCostMarginSensitivity",
+                "candidate_ids": [
+                  "candidate_0008"
+                ],
+                "candidate_tables": [
+                  {
+                    "table": "AShareIncome",
+                    "requirements": [
+                      "单季度营业收入、营业成本，人民币元，按报告期和实际公告日 point-in-time 对齐，用于计算季度毛利率",
+                      "至少最近8个已实际公告季度；缺失季度不插值、不回填，窗口不足则因子缺失",
+                      "实际公告日字段用于确保观察日只使用已实际公告的财务数据，不使用未来公告或修订后数据回填"
+                    ]
+                  },
+                  {
+                    "table": "AShareEODPrices",
+                    "requirements": [
+                      "A股日频复权收盘价或日收益率，人民币，按A股交易日对齐，用于构造A股铝行业等权指数日水平",
+                      "停牌或缺失收益的股票当日从指数成分中剔除；若当日无有效铝行业成分则指数缺失，不插值"
+                    ]
+                  },
+                  {
+                    "table": "AShareIndustriesClass",
+                    "requirements": [
+                      "按观察日 point-in-time 取 Wind 行业名称、行业代码及归属区间，用于识别铝行业成分并构造共同铝行业指数基准",
+                      "铝行业仅用于构造共同日频冲击基准，不用于限制目标股票池；不固定成分清单或证券代码"
+                    ]
+                  }
+                ],
+                "entity": "具备至少8个已实际公告季度营业收入、营业成本且可获得对应财季末与观察日A股铝行业等权指数水平的A股股票",
+                "family": "CommodityCostExposure",
+                "logic": "原文以渤海汽车子公司滨州轻量化为例指出铝价上涨推升营业成本、压低毛利率和净利率，并在风险提示中列出原材料价格大幅上涨。将该案例一般化后，核心机制是：铝价上升对铝成本敞口高的企业形成成本冲击，压缩利润率并压制盈利与股价。由于给定Wind A股表索引中没有SHFE/LME铝期货或现货铝价字段，本方案用A股铝行业等权指数作为铝价冲击的日频交易代理：铝行业上市公司股价对铝价周期敏感，且该指数可由A股日行情和point-in-time行业归属构造。个股差异来自各股历史毛利率对铝行业指数代理的敏感度：若某股过去8个已公告季度毛利率在铝行业指数上升时下降更多，则其铝成本传导更强；同一观察日铝行业指数上涨时该股承受更大的成本压力。公式用负的滚动敏感度乘以铝行业指数对数日收益，得到每日可比较的铝成本压力值；该值越高表示铝价代理上涨对毛利率的挤压越强，预期未来收益越低。",
+                "formula": "-1 * ROLLING_BETA((OPERATING_REVENUE - OPERATING_COST) / OPERATING_REVENUE, LOG(QUARTERLY_ALUMINUM_INDEX_LEVEL), 8) * LOG(ALUMINUM_INDEX_LEVEL / LAG(ALUMINUM_INDEX_LEVEL, 1))",
+                "operators": {
+                  "LAG": "按股票及A股交易日排序，取同一序列前一交易日值；n=1；min_periods=1；缺失不填充，无前一交易日时返回NaN；对共同铝行业指数所有股票使用同一基准序列。",
+                  "LOG": "自然对数；仅对正数定义，输入小于等于0时返回NaN。",
+                  "ROLLING_BETA": "按股票分组，按财务报告期排序；在每个观察日仅使用实际公告日不晚于观察日的最近8个单季度观测；min_periods=8；计算第一序列对第二序列的OLS斜率；第二序列为对应财季末的LOG(QUARTERLY_ALUMINUM_INDEX_LEVEL)；任一输入缺失、不足8期或第二序列方差为0时返回NaN；窗口按季度观测数，不是交易日，不使用未来公告数据。"
+                },
+                "inputs": {
+                  "OPERATING_REVENUE": "每只股票最近已披露单季度营业收入，人民币元，季频；按报告期和实际公告日point-in-time对齐，观察日只取已实际公告版本；缺失不填补。",
+                  "OPERATING_COST": "对应季度营业成本，人民币元，季频；与营业收入同报告期同口径，按实际公告日point-in-time对齐；缺失不填补。",
+                  "QUARTERLY_ALUMINUM_INDEX_LEVEL": "每个财季末最后交易日A股铝行业等权指数收盘水平，无量纲指数点；由AShareEODPrices日收益和AShareIndustriesClass point-in-time铝行业成分等权链式构造，与财务报告期匹配；无有效成分或缺失则该季度不可用，不插值。",
+                  "ALUMINUM_INDEX_LEVEL": "观察日A股铝行业等权指数收盘水平，无量纲指数点，日频；由AShareEODPrices和AShareIndustriesClass point-in-time铝行业成分等权链式构造；停牌或缺失收益的股票当日剔除，无有效成分则缺失，不插值。"
+                },
+                "daily_update_variables": [
+                  "ALUMINUM_INDEX_LEVEL"
+                ],
+                "daily_change_mechanism": "每日更新铝行业指数收盘水平，公式中的日对数收益LOG(ALUMINUM_INDEX_LEVEL / LAG(ALUMINUM_INDEX_LEVEL, 1))随新交易日变化，并与低频估计的毛利率敏感度相乘；新财报公告后滚动敏感度更新；若当日或前一交易日指数缺失则因子缺失。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；财务回归窗口为观察日已实际公告的最近8个单季度；季度铝行业指数取对应财季末最后交易日水平；日频铝行业指数取观察日与前一A股交易日；财务数据按实际公告日滞后；2020-01-01之前的原始记录不读取；窗口或基期不足保留缺失。",
+                "comparison": "在同一交易日横向比较各股铝成本压力值；该值等于负的季度毛利率对铝行业指数敏感度乘以铝行业指数对数日收益。正值越大表示铝价代理上涨对毛利率挤压越强、成本压力越大；负值表示铝价代理下跌时高敏感度股票获得成本缓解；0表示估计敏感度为零或当日冲击为零。基准为A股铝行业等权指数，仅用于共同日频冲击，不限制目标股票池。",
+                "expected_direction": -1,
+                "assumptions": [
+                  "原文以渤海汽车/滨州轻量化说明铝价上涨推升营业成本，但未给出行业通用铝成本占比；本因子用个股历史毛利率对铝行业指数代理的滚动敏感度作为铝成本敞口代理，属于研究约定，不是原文事实。",
+                  "给定Wind A股表索引无SHFE/LME铝期货或现货铝价表，因此以A股铝行业等权指数日收益作为铝价冲击的可交易代理；该代理会混入市场风险、估值变化、其他金属价格和公司特有事件，可能衰减甚至扭曲真实铝价敏感度。",
+                  "铝行业分类仅用于构造共同日频基准，不用于筛选目标股票池；按观察日point-in-time行业归属确定基准成分，不固定证券代码或成分清单。",
+                  "8个季度窗口为平衡估计噪音与覆盖面的研究约定；不足8个季度时因子缺失，不插值、不回填。",
+                  "季度铝行业指数取财季末最后交易日水平，作为该季度铝价代理的简化口径；未使用季度内均值或更复杂加权。",
+                  "未考虑套期保值、长协定价、库存周期、产品提价和需求共变；滚动敏感度估计的是净历史关系，可能随时间变化。",
+                  "财务数据按实际公告日point-in-time对齐，不使用修订后数据回填；营业收入为零导致毛利率分母为零时该季度不可用。",
+                  "铝行业指数由等权日收益链式构造，停牌或缺失收益股票当日剔除；若某日无有效铝行业成分则因子缺失。",
+                  "因子不指定行业或固定股票池，只覆盖具有足够财务历史和可匹配铝行业指数基准的股票。"
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s11"
+                  },
+                  {
+                    "source_id": "report_s15"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": [],
+            "adjustment": "上一方案因 AShareIndustriesClassView 在 Oracle 预检中不存在而失败；本方案改用 AShareIndustriesClass 的 point-in-time 行业归属，并仅使用 AShareIncome 的实际公告日字段做财务可得性对齐，移除 AShareIssuingDatePredict 依赖。保留名称、candidate_0008、铝成本传导机制和日频铝行业指数代理；不改变目标股票池，不固定行业成分或证券代码。"
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "FXExchangeGainSensitivity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 前次方案依赖季度美元兑人民币均价与观察日美元兑人民币对数收益，但 Wind A 股表索引及候选表均无汇率行情或汇率均价字段，无法完成 Wind 字段映射。若改用个股日收益、行业收益、资金流或市场收益作为汇率冲击代理，会改变原文“汇率变动→汇兑损益→财务费用→净利率/归母净利润”的经济机制，且原文没有支持这些替代代理的证据；仅使用汇兑损益/营业收入只能形成低频截面暴露，缺少与机制直接相关的日频观测实际参与信号计算。按“没有合理替代方案时如实拒绝、不强凑”的要求，拒绝该候选。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将“汇兑损失增加”列为净利率同比下降的原因之一，构成“汇率变动→汇兑损益→财务费用→净利率/归母净利润”的传导，属投资逻辑。汇率有真实日频来源（人民币中间价、离岸汇率），每日变动即与机制直接相关的新增观测。汇率是共同冲击，但各股外币货币性净敞口规模与符号、海外收入占比、套保比例不同，可形成同日可比差异。一次性离职补偿金属非经常性、不可日频观测且不可泛化，须从候选中剔除，仅保留汇兑损益这一支。",
+          "generalization": {
+            "core_mechanism": "汇率变动→外币货币性资产负债与外币结算产生汇兑损益→财务费用上升/下降→净利率与归母净利润变化（原文以泰安启程汇兑损失为案例证据）。",
+            "generalized_logic": "把案例主体替换为任何披露外币货币性项目或海外收入占比的公司：用日频汇率变动乘以个股外币净敞口（带符号），构造“汇兑损益冲击”因子，预期外币净负债敞口大的个股在人民币贬值期财务费用上升、盈利承压，升值期反之。机制不依赖渤海汽车，只依赖“外币净敞口可估计”这一必要条件。",
+            "removed_constraints": [
+              "解除渤海汽车及子公司泰安启程这一具体主体限制：机制只需个股外币敞口可估计",
+              "剔除一次性离职补偿金：非经常性、无日频观测、不可泛化，且不属于汇率机制",
+              "解除半年度财报频率限制：改用日频汇率作为驱动，财报仅用于估计敞口"
+            ],
+            "retained_constraints": [
+              "必须存在可估计的外币净敞口（外币货币性资产减负债，或海外收入/成本占比）",
+              "保留敞口符号：净外币资产与净外币负债对汇率变动的损益方向相反",
+              "汇兑损益须计入财务费用口径，不与公允价值变动、投资收益混同"
+            ],
+            "proxies": [
+              "日频USDCNY/EURCNY中间价或离岸汇率变动作为汇率冲击",
+              "个股外币净敞口来自年报“外币货币性项目”附注，或历史汇兑损益对汇率的回归系数",
+              "局限：远期结售汇等套保、外币收入与成本的自然对冲、汇率与贸易条件/外需共变，会使代理失真或符号反转"
+            ],
+            "daily_driver": "每日人民币兑主要外币汇率变动，及由此产生的汇兑损益增量。",
+            "cross_section": "各股外币净敞口规模与符号、海外收入占比、套保比例不同，导致同一汇率冲击下财务费用与净利率的敏感度存在截面差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "FXExchangeGainSensitivity",
+            "entity": "具备至少8个已披露季度汇兑损益、营业收入且可获得对应季度美元兑人民币均价与观察日汇率日收益的A股股票",
+            "family": "ForeignExchangeExposure",
+            "logic": "原文将汇兑损失增加列为净利率同比下降的原因之一，传导为汇率变动→外币货币性资产负债或外币结算产生汇兑损益→财务费用变化→净利率与归母净利润变化。将案例主体一般化后，核心机制是：人民币贬值时，外币净负债敞口大的企业产生汇兑损失、财务费用上升、盈利承压；外币净资产敞口大的企业方向相反。个股差异来自各股历史汇兑损益对汇率变动的敏感度：若某股过去8个季度汇兑损益占收入比例在USDCNY上升时下降更多，说明其净外币负债敞口更强；同一汇率日变动下该股受损更大。用季度汇兑损益/营业收入对季度USDCNY对数做滚动回归得到带符号敏感度，再乘以当日USDCNY对数收益，得到每日可比较的汇兑损益冲击值。",
+            "formula": "rolling_beta(EXCHANGE_GAIN_LOSS / OPERATING_REVENUE, log(QUARTERLY_USDCNY), 8) * USDCNY_LOG_RET",
+            "operators": {
+              "LOG": "自然对数；仅对正数定义，输入小于等于0时返回NaN。",
+              "ROLLING_BETA": "按股票分组，按财务报告期排序，使用观察日已实际公告的最近8个季度观测；min_periods=8；计算第一个序列对第二个序列的OLS斜率；若不足8个观测、第二个序列方差为0或任一输入缺失则返回NaN；不使用未来公告数据；窗口按季度观测数，不是交易日。"
+            },
+            "inputs": {
+              "EXCHANGE_GAIN_LOSS": "每只股票最近已披露单季度汇兑损益金额，人民币元，季频，按实际公告日可得版本；收益为正、损失为负，符号按Wind字段口径确认，缺失不填补。",
+              "OPERATING_REVENUE": "对应季度营业收入，人民币元，季频，按实际公告日可得版本；用于将汇兑损益标准化为占收入比例，缺失不填补。",
+              "QUARTERLY_USDCNY": "对应报告期内美元兑人民币平均汇率，人民币/美元，季频；用于估计汇兑损益对汇率变动的敏感度。",
+              "USDCNY_LOG_RET": "观察日美元兑人民币中间价或收盘价相对前一交易日的自然对数收益，日频；人民币升值时为负、贬值时为正，无报价日缺失不插值。"
+            },
+            "daily_update_variables": [
+              "USDCNY_LOG_RET"
+            ],
+            "daily_change_mechanism": "每个交易日更新的USDCNY对数收益直接进入公式并与低频估计的汇兑损益敏感度相乘，因此同一财务季度内因子值随汇率日变动变化；新财报公告后敏感度更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务窗口为观察日已公告的最近8个季度；日频市场变量为当日相对前一交易日；财务数据按公告日滞后，2020-01-01之前的原始记录不读取，窗口不足保留缺失。",
+            "comparison": "在同一交易日横向比较各股汇率损益敏感度乘以当日汇率对数收益的符号值；0表示中性，正值表示人民币贬值（USDCNY上升）对该股汇兑损益和利润的边际影响为正，负值表示边际影响为负。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅披露汇兑损失增加，未披露外币净敞口币种和金额；本因子用汇兑损益/营业收入对USDCNY的历史滚动敏感度作为带符号外币敞口代理，属于研究约定。",
+              "以USDCNY代表主要汇率冲击；欧元、日元等其他币种敞口未单独覆盖，可能造成估计误差。",
+              "8个季度窗口为平衡估计噪音与覆盖面的研究约定；不足8个季度时因子缺失，不插值、不回填。",
+              "未考虑远期结售汇、自然对冲、外币收入与成本匹配、 translation 与 transaction 敞口差异，敏感度可能衰减或失真。",
+              "财务数据按实际公告日point-in-time对齐，不使用修订后数据回填；营业收入为零导致分母为零时该季度不可用。",
+              "一次性离职补偿金不属于汇率机制、非经常性且无日频观测，已从本因子中剔除。",
+              "汇率日收益为外部市场数据，不在Wind A股表索引中；若无法取得则因子缺失。",
+              "因子不指定行业或固定股票池，只覆盖有足够财务历史和可匹配汇率的股票。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "单季度汇兑损益金额，人民币元，按报告期和实际公告日对齐；保留正负号，收益为正、损失为负，具体符号按Wind字段口径确认",
+                  "至少最近8个已披露季度；缺失不插值"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "单季度营业收入，人民币元，用于将汇兑损益标准化为占收入比例",
+                  "与财务费用同报告期同口径，缺失季度不填补"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期，用于point-in-time对齐财务数据",
+                  "实际披露日缺失时标记该季度不可用，不用预计日替代实际日"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "3a1cabe3ca6a9316a42c59ebe9690b16cfc04a98079bd34781aa74cd259eaa56"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少季度美元兑人民币汇率变量 QUARTERLY_USDCNY：candidate_tables（AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict）中均无汇率均价字段，该变量属外部市场数据，无法从A股财务/披露表获得",
+                "缺少观察日汇率对数收益变量 USDCNY_LOG_RET：无USDCNY中间价或收盘价日频行情字段可映射，日频驱动无法构建（assumptions 亦注明汇率日收益为外部市场数据，无法取得则因子缺失）",
+                "财务侧 AShareFinancialExpense 含 s_stmnote_exch（汇兑损益）、AShareIncome 含 oper_rev（营业收入）、AShareIssuingDatePredict 含实际披露日，但因汇率输入缺失，公式无法重建，mapping 返回空数组"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少季度美元兑人民币汇率变量 QUARTERLY_USDCNY：candidate_tables（AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict）中均无汇率均价字段，该变量属外部市场数据，无法从A股财务/披露表获得；缺少观察日汇率对数收益变量 USDCNY_LOG_RET：无USDCNY中间价或收盘价日频行情字段可映射，日频驱动无法构建（assumptions 亦注明汇率日收益为外部市场数据，无法取得则因子缺失）；财务侧 AShareFinancialExpense 含 s_stmnote_exch（汇兑损益）、AShareIncome 含 oper_rev（营业收入）、AShareIssuingDatePredict 含实际披露日，但因汇率输入缺失，公式无法重建，mapping 返回空数组"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareFinancialExpense",
+              "requirements": [
+                "单季度汇兑损益金额，人民币元，按报告期和实际公告日对齐；收益为正、损失为负，符号按Wind字段口径确认；至少最近8个已披露季度，缺失不插值",
+                "季度USDCNY均价及观察日USDCNY对数收益需外部汇率数据源，Wind A股索引中无对应表；若无法取得，因子缺失"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "单季度营业收入，人民币元，与财务费用同报告期同口径，用于将汇兑损益标准化为占收入比例；缺失季度不填补"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际披露日期，用于point-in-time对齐财务数据；实际披露日缺失时该季度不可用，不用预计日替代实际日"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 QUARTERLY_USDCNY：给定 wind_catalog 的候选表 AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict 中没有季度美元兑人民币平均汇率字段，无法估计汇兑损益对汇率变动的敏感度。",
+              "缺少 USDCNY_LOG_RET：候选表中没有观察日 USDCNY 中间价或收盘价的日频行情及对数收益字段，日频驱动无法构建。",
+              "财务侧 AShareFinancialExpense 的 s_stmnote_exch、report_period、ann_dt，AShareIncome 的 oper_rev、report_period、actual_ann_dt，以及 AShareIssuingDatePredict 的 report_period、s_stm_actual_issuingdate 可用于财务数据对齐，但因汇率输入缺失，公式无法重建，故 mapping 为空。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 QUARTERLY_USDCNY：给定 wind_catalog 的候选表 AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict 中没有季度美元兑人民币平均汇率字段，无法估计汇兑损益对汇率变动的敏感度。；缺少 USDCNY_LOG_RET：候选表中没有观察日 USDCNY 中间价或收盘价的日频行情及对数收益字段，日频驱动无法构建。；财务侧 AShareFinancialExpense 的 s_stmnote_exch、report_period、ann_dt，AShareIncome 的 oper_rev、report_period、actual_ann_dt，以及 AShareIssuingDatePredict 的 report_period、s_stm_actual_issuingdate 可用于财务数据对齐，但因汇率输入缺失，公式无法重建，故 mapping 为空。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 前次方案依赖季度美元兑人民币均价与观察日美元兑人民币对数收益，但 Wind A 股表索引及候选表均无汇率行情或汇率均价字段，无法完成 Wind 字段映射。若改用个股日收益、行业收益、资金流或市场收益作为汇率冲击代理，会改变原文“汇率变动→汇兑损益→财务费用→净利率/归母净利润”的经济机制，且原文没有支持这些替代代理的证据；仅使用汇兑损益/营业收入只能形成低频截面暴露，缺少与机制直接相关的日频观测实际参与信号计算。按“没有合理替代方案时如实拒绝、不强凑”的要求，拒绝该候选。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "c6457b49710e4a849f871a408a2ec4dd4cce53f062672b383a35ece04b03e0b1",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T100621_401242Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c6457b49710e4a849f871a408a2ec4dd4cce53f062672b383a35ece04b03e0b1",
+    "source_line_count": 281,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 3,
+    "Python_Generation": 0,
+    "Semantic_Review": 0,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "7_999112581_6807809629904809675.md",
+  "source_index": 431
+}

@@ -1,0 +1,340 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 3,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 3,
+    "started": 1797662363.222162,
+    "tokens": "输入 34,340  输出 28,603  合计 62,943"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "东方盛虹炼化一体化装置",
+      "mechanism": "炼化一体化装置按计划检修会在检修期内压缩原油加工量和产品产出，对3Q26业绩形成阶段性拖累；检修结束并逐步复产则恢复产出，缓解三季度盈利压力。",
+      "causal_chain": "报告判断6月底开始的45天检修对3Q26业绩或有一定影响，但8月17日以来已逐步恢复生产；若复产进度顺利，炼化产销量和盈利将自三季度后段修复，对全年盈利预测形成支撑。",
+      "observable_variables": [
+        "炼化一体化装置检修开始日期",
+        "检修持续时间",
+        "装置复产日期",
+        "复产进度/开工率",
+        "3Q26炼化产销量",
+        "3Q26净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "检修压缩炼化装置加工量和产品产出、复产恢复产出的因果链成立，能够传导至当期盈利。可将单一公司单套装置事件推广为所有有可识别检修/复产事件的炼化与化工生产商，用每日公告和装置状态更新受影响产能占比；事件本身保留。",
+      "generalization": {
+        "core_mechanism": "炼化或化工装置计划检修、非计划停产会降低原油加工量和产品产出，在停产窗口压制当期盈利；复产逐步恢复产出，盈利自低位修复。",
+        "generalized_logic": "将东方盛虹单套炼化一体化装置的45天检修推广到所有有可识别装置检修/复产事件的炼化与化工生产商：在任意交易日按各公司受影响产能占比、检修状态和复产状态构造个股事件敞口，保留事件本身，不删除检修冲击。",
+        "removed_constraints": [
+          "东方盛虹单一公司",
+          "炼化一体化装置单一装置",
+          "45天检修和3Q26特定窗口"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的检修/停产事件并影响产量或收入",
+          "事件窗口和复产状态需可观测",
+          "不能仅用季度利润或旧值外推替代事件状态"
+        ],
+        "proxies": [
+          "用公司公告、行业检修公告和装置产能数据构造“受影响产能/总产能”的日度状态；捕捉产量损失。局限：披露不全、公告滞后，未披露装置无法覆盖。",
+          "用装置或行业开工率辅助验证复产，但需按公司自身产能敞口加权，不能把行业开工率直接当个股信号。"
+        ],
+        "daily_driver": "每日新增的检修开始/结束、复产公告以及装置运行状态变化；由此更新受影响产能占比和事件窗口。",
+        "cross_section": "各公司当日处于检修状态的产能占比、检修持续时间、复产进度和产品结构不同，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "芳烃产业链（PX/PTA/涤纶长丝）及东方盛虹",
+      "mechanism": "下游涤纶长丝库存快速去化形成补库缺口，叠加PTA行业开工率虽回升但仍低于去年同期、供给偏紧，推动PTA价格和加工费维持高位、PX-石脑油价差扩大，芳烃景气度有望延续。",
+      "causal_chain": "报告判断下游库存缺口显现、供给收缩与终端开工率刚性上涨将使芳烃维持高景气；若该机制成立，PX/PTA价格及价差维持高位，公司芳烃和炼化板块盈利改善，支撑跑赢行业判断。",
+      "observable_variables": [
+        "涤纶长丝工厂库存",
+        "涤纶长丝库存天数",
+        "涤纶长丝库存天数环比变化",
+        "PTA行业开工率",
+        "PTA行业开工率较月初变化",
+        "PTA行业开工率较去年同期变化",
+        "PTA价格",
+        "PTA加工费",
+        "PX-石脑油价差",
+        "PX价格",
+        "终端开工率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s28"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "下游库存去化与PTA开工率偏低导致芳烃链供给偏紧，并通过PTA价格/加工费和PX-石脑油价差传导至企业盈利，机制清晰。PX、PTA、石脑油价格及价差具备日频观测，且可按公司PX/PTA/聚酯产能或营收敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "下游涤纶长丝库存去化与PTA开工率偏低使芳烃链供给偏紧，推升PTA价格/加工费和PX-石脑油价差，改善PX/PTA/聚酯一体化企业盈利。",
+        "generalized_logic": "推广至任何拥有PX、PTA或涤纶长丝产能/营收敞口的上市公司；以日频PX/PTA价格和价差作为行业景气信号，以公司产能或收入敞口形成个股差异。",
+        "removed_constraints": [
+          "东方盛虹单一公司",
+          "报告8月22日时点和具体库存/开工率读数",
+          "仅限报告覆盖的芳烃链标的"
+        ],
+        "retained_constraints": [
+          "必须存在PX/PTA/涤纶长丝产业链价格与价差传导",
+          "供给偏紧或库存去化需通过价格/加工费体现",
+          "公司需有对应产品敞口"
+        ],
+        "proxies": [
+          "日频PTA价格、PX价格、石脑油价格、PTA加工费和PX-石脑油价差；直接刻画芳烃景气。局限：现货/期货、地区与牌号口径差异。",
+          "周频涤纶长丝库存、PTA开工率和终端开工率作为辅助确认供给紧张；不能单独替代日频价格信号。",
+          "公司PX/PTA/聚酯产能或营收占比作为敞口权重；局限：产能披露低频。"
+        ],
+        "daily_driver": "每日PX、PTA、石脑油价格及PTA加工费、PX-石脑油价差的新增变化。",
+        "cross_section": "各公司PX/PTA/聚酯产能占比、一体化程度和产品结构不同，对同一价差变化的盈利敏感度不同。"
+      }
+    },
+    {
+      "entity": "斯尔邦石化新材料产品",
+      "mechanism": "MMA和ABS价格同比/环比上涨、EVA价格环比持平但同比仍下降，报告以“新材料产品价格修复”概括该趋势；产品价格修复会提升新材料板块收入与价差。",
+      "causal_chain": "报告披露8月MMA均价同比+16%、环比+8%，ABS价格同比+8%、环比+4%，EVA均价环比基本持平、同比-5%；若MMA和ABS价格维持强势，斯尔邦新材料盈利改善，增强公司整体盈利弹性。",
+      "observable_variables": [
+        "MMA均价",
+        "MMA均价同比变化",
+        "MMA均价环比变化",
+        "EVA均价",
+        "EVA均价同比变化",
+        "EVA均价环比变化",
+        "ABS价格",
+        "ABS价格同比变化",
+        "ABS价格环比变化"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "MMA、ABS价格上升和EVA价格持平/下跌会通过产品售价与价差影响新材料业务盈利，原文“价格修复”给出了投资判断。MMA/EVA/ABS产品价格可日频跟踪，且可按公司分产品产能或营收敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "MMA、ABS等新材料产品价格上升或价差修复会提高相关生产商收入和毛利；EVA价格持平或同比下跌则盈利弹性较弱。",
+        "generalized_logic": "推广至任何有MMA、EVA、ABS等产品产能或营收敞口的上市公司；用日频产品价格变化和公司分产品敞口构造个股信号。",
+        "removed_constraints": [
+          "斯尔邦石化/东方盛虹单一子公司",
+          "报告8月月度均价时点"
+        ],
+        "retained_constraints": [
+          "公司须有对应新材料产品的生产或销售敞口",
+          "产品价格需通过售价或价差传导至盈利",
+          "需区分MMA、EVA、ABS品种，不能合并为单一化工价格"
+        ],
+        "proxies": [
+          "日频MMA/EVA/ABS现货或评估价；捕捉产品价格修复。局限：牌号、地区、结算方式差异，部分品种日频来源不完整。",
+          "公司分产品营收或产能占比作为敞口权重；局限：披露低频、产品结构变化。"
+        ],
+        "daily_driver": "每日MMA、EVA、ABS价格及其环比变化，必要时结合原料价差。",
+        "cross_section": "各公司MMA/EVA/ABS产能和收入占比、成本曲线不同，对产品价格变化的敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0003",
+      "mechanism": "中邮金融对斯尔邦石化增资5亿元、股权比例10.6%，外部战略资本注入补充子公司资本金，若用于新材料项目或降低负债，可能改善斯尔邦资本结构和业务扩张能力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅披露中邮金融对斯尔邦增资5亿元、持股10.6%，未说明资金用途、对母公司盈利/估值或资本开支的明确传导；“可能改善”是条件性推测。且属于单次子公司股权事件，缺少可持续日频观测和通用截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "消费税是炼油环节的税负成本，消费税同比增加会压缩扣税后的炼油利润；在炼油价差不变时，税负上升对炼化板块盈利形成负向影响。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "消费税增加压缩扣税后炼油利润的机制成立，且不同炼厂税负和炼油利润存在截面差异。但消费税金额和扣税后炼油利润来自半年度/季度财报，缺少日频来源；只能低频更新或沿用旧值，不能形成每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "经营现金流强劲且资本开支收缩，使经营现金流覆盖资本开支后的剩余现金改善，并降低净债务资本比率；财务杠杆下降可降低风险溢价并支撑估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经营现金流覆盖资本开支、去杠杆降低风险溢价的传导机制成立，且不同公司的现金流、资本开支和净债务资本比率存在截面差异。但这些变量来自定期报告，更新频率低；没有日频来源，不能用旧值插值或机械延续构造每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "国际油价大幅波动和地缘冲突影响原油供应，会通过原料成本与供应稳定性传导至炼化开工和价差，增加公司盈利波动。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文仅把国际油价大幅波动和地缘冲突影响原油供应列为风险，未给出可检验的方向性投资判断、盈利传导或估值含义。油价和波动率虽有日频数据，炼厂原油成本敞口也有截面差异，但原文没有据此建立投资因子机制。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "炼化一体化装置按计划检修会在检修期内压缩原油加工量和产品产出，对3Q26业绩形成阶段性拖累；检修结束并逐步复产则恢复产出，缓解三季度盈利压力。",
+      "reason": "该机制要求逐日观测各公司装置检修开始、持续时长、复产进度与“受影响产能/总产能”，但 Wind A 股表索引中不存在装置级产能、开工率或运行状态字段；可用公告类表（AShareAnnInf、AShareCompanyfilings、AShareMajorEvent）仅为标题摘要文本或通用事件，无法给出装置产能口径与日度状态数值。使用总资产、固定资产或季度产量替代产能敞口属于机械乘以无关指标替换，违反机制必要条件。检修/复产本身是公告触发的低频离散事件，缺乏与检修直接相关的真实日频观测进入信号计算，故按频率要求淘汰。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "检修压缩炼化装置加工量和产品产出、复产恢复产出的因果链成立，能够传导至当期盈利。可将单一公司单套装置事件推广为所有有可识别检修/复产事件的炼化与化工生产商，用每日公告和装置状态更新受影响产能占比；事件本身保留。",
+          "generalization": {
+            "core_mechanism": "炼化或化工装置计划检修、非计划停产会降低原油加工量和产品产出，在停产窗口压制当期盈利；复产逐步恢复产出，盈利自低位修复。",
+            "generalized_logic": "将东方盛虹单套炼化一体化装置的45天检修推广到所有有可识别装置检修/复产事件的炼化与化工生产商：在任意交易日按各公司受影响产能占比、检修状态和复产状态构造个股事件敞口，保留事件本身，不删除检修冲击。",
+            "removed_constraints": [
+              "东方盛虹单一公司",
+              "炼化一体化装置单一装置",
+              "45天检修和3Q26特定窗口"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的检修/停产事件并影响产量或收入",
+              "事件窗口和复产状态需可观测",
+              "不能仅用季度利润或旧值外推替代事件状态"
+            ],
+            "proxies": [
+              "用公司公告、行业检修公告和装置产能数据构造“受影响产能/总产能”的日度状态；捕捉产量损失。局限：披露不全、公告滞后，未披露装置无法覆盖。",
+              "用装置或行业开工率辅助验证复产，但需按公司自身产能敞口加权，不能把行业开工率直接当个股信号。"
+            ],
+            "daily_driver": "每日新增的检修开始/结束、复产公告以及装置运行状态变化；由此更新受影响产能占比和事件窗口。",
+            "cross_section": "各公司当日处于检修状态的产能占比、检修持续时间、复产进度和产品结构不同，形成同日可比差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "下游涤纶长丝库存快速去化形成补库缺口，叠加PTA行业开工率虽回升但仍低于去年同期、供给偏紧，推动PTA价格和加工费维持高位、PX-石脑油价差扩大，芳烃景气度有望延续。",
+      "reason": "机制核心日频驱动为 PX、PTA、石脑油价格及 PTA 加工费、PX-石脑油价差，这些属于商品现货/期货价格数据，Wind A 股表索引（98 张 A 股公司、行情、财务与股东表）中无任何商品价格或价差表，AShareEODPrices 等仅提供个股价格，无法替代行业价差。补充的涤纶长丝库存、PTA 与终端开工率同属外部产业数据库频率，亦无对应表。若改用个股行情相对行业基准强弱，则变成原文未论证的动量/反转机制，属于改造机制以凑数据。因此该候选在给定表索引下无法构造日频价格—加工费信号，亦无法以可观测敞口乘以真实行业冲击形成截面差异。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "下游库存去化与PTA开工率偏低导致芳烃链供给偏紧，并通过PTA价格/加工费和PX-石脑油价差传导至企业盈利，机制清晰。PX、PTA、石脑油价格及价差具备日频观测，且可按公司PX/PTA/聚酯产能或营收敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "下游涤纶长丝库存去化与PTA开工率偏低使芳烃链供给偏紧，推升PTA价格/加工费和PX-石脑油价差，改善PX/PTA/聚酯一体化企业盈利。",
+            "generalized_logic": "推广至任何拥有PX、PTA或涤纶长丝产能/营收敞口的上市公司；以日频PX/PTA价格和价差作为行业景气信号，以公司产能或收入敞口形成个股差异。",
+            "removed_constraints": [
+              "东方盛虹单一公司",
+              "报告8月22日时点和具体库存/开工率读数",
+              "仅限报告覆盖的芳烃链标的"
+            ],
+            "retained_constraints": [
+              "必须存在PX/PTA/涤纶长丝产业链价格与价差传导",
+              "供给偏紧或库存去化需通过价格/加工费体现",
+              "公司需有对应产品敞口"
+            ],
+            "proxies": [
+              "日频PTA价格、PX价格、石脑油价格、PTA加工费和PX-石脑油价差；直接刻画芳烃景气。局限：现货/期货、地区与牌号口径差异。",
+              "周频涤纶长丝库存、PTA开工率和终端开工率作为辅助确认供给紧张；不能单独替代日频价格信号。",
+              "公司PX/PTA/聚酯产能或营收占比作为敞口权重；局限：产能披露低频。"
+            ],
+            "daily_driver": "每日PX、PTA、石脑油价格及PTA加工费、PX-石脑油价差的新增变化。",
+            "cross_section": "各公司PX/PTA/聚酯产能占比、一体化程度和产品结构不同，对同一价差变化的盈利敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "MMA和ABS价格同比/环比上涨、EVA价格环比持平但同比仍下降，报告以“新材料产品价格修复”概括该趋势；产品价格修复会提升新材料板块收入与价差。",
+      "reason": "机制要求 MMA、EVA、ABS 分品种日频（或月度均价）价格，Wind A 股表索引中无化工品价格表；AShareSalesSegment 只能提供分产品营收/利润敞口（且为低频披露），没有任何可得的价格或价差时间序列与之相乘。仅用分产品营收占比而无价格变化项时，信号不随日频观测变化，等于复制共同值或静态敞口，违反日频与截面要求；另设价格代理指标则须虚构不可得数据。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "MMA、ABS价格上升和EVA价格持平/下跌会通过产品售价与价差影响新材料业务盈利，原文“价格修复”给出了投资判断。MMA/EVA/ABS产品价格可日频跟踪，且可按公司分产品产能或营收敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "MMA、ABS等新材料产品价格上升或价差修复会提高相关生产商收入和毛利；EVA价格持平或同比下跌则盈利弹性较弱。",
+            "generalized_logic": "推广至任何有MMA、EVA、ABS等产品产能或营收敞口的上市公司；用日频产品价格变化和公司分产品敞口构造个股信号。",
+            "removed_constraints": [
+              "斯尔邦石化/东方盛虹单一子公司",
+              "报告8月月度均价时点"
+            ],
+            "retained_constraints": [
+              "公司须有对应新材料产品的生产或销售敞口",
+              "产品价格需通过售价或价差传导至盈利",
+              "需区分MMA、EVA、ABS品种，不能合并为单一化工价格"
+            ],
+            "proxies": [
+              "日频MMA/EVA/ABS现货或评估价；捕捉产品价格修复。局限：牌号、地区、结算方式差异，部分品种日频来源不完整。",
+              "公司分产品营收或产能占比作为敞口权重；局限：披露低频、产品结构变化。"
+            ],
+            "daily_driver": "每日MMA、EVA、ABS价格及其环比变化，必要时结合原料价差。",
+            "cross_section": "各公司MMA/EVA/ABS产能和收入占比、成本曲线不同，对产品价格变化的敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "a038fd15454a1bdb7e7a8791718ac8cab8d99762e9906d47e84fc2a8fb687433",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T064224_236534Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "a038fd15454a1bdb7e7a8791718ac8cab8d99762e9906d47e84fc2a8fb687433",
+    "source_line_count": 539,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "6_399145_1788169871000_7743493040872912318.md",
+  "source_index": 310
+}

@@ -1,0 +1,1207 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 4,
+    "sql": 3,
+    "first": 1,
+    "retried": 1,
+    "daily_rejected": 9,
+    "started": 1797675897.0124636,
+    "tokens": "输入 172,223  输出 324,342  合计 496,565"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "上市险企",
+      "mechanism": "上市险企稳健增配权益资产以提升综合投资收益，但权益市场波动会影响投资收益和利润；权益市场表现是资产端驱动。",
+      "causal_chain": "权益市场上涨 → 权益投资收益增加 → 净利润或综合投资收益改善 → 估值修复；市场下跌或波动则反向。预期权益配置比例高的险企对市场更敏感。",
+      "observable_variables": [
+        "权益资产配置比例",
+        "股票基金配置规模",
+        "沪深300/恒生指数收益",
+        "综合投资收益率",
+        "净利润增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s122"
+        },
+        {
+          "source_id": "report_s130"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：权益市场上涨通过权益投资收益改善净利润和综合投资收益率，进而支持估值修复；权益配置比例越高，敏感度越大。日频可用沪深300/恒生指数收益及个股权益敞口或beta刻画；截面可用权益配置比例、股票基金持仓和beta形成同日差异。",
+      "generalization": {
+        "core_mechanism": "权益市场表现→险企权益投资收益→净利润/综合投资收益率→估值修复；权益配置比例越高，敏感度越大。",
+        "generalized_logic": "对具备权益配置和投资资产披露的上市险企，可用每日市场收益×个股权益敞口（或beta）构造资产端敏感度因子；可迁移至其他持有类似权益资产的金融企业，但需保留权益敞口和会计计量口径。",
+        "removed_constraints": [
+          "解除原文仅列示的中国平安/中国太保/新华保险/中国财险/中国人寿/中国人保等个股限制",
+          "解除A/H和申万保险指数成分限制",
+          "解除中报披露时点限制，机制不依赖单次中报"
+        ],
+        "retained_constraints": [
+          "保留权益市场收益到投资收益的传导",
+          "保留个股权益配置比例/持仓规模作为敏感度必要条件",
+          "保留保险资金投资和会计计量口径"
+        ],
+        "proxies": [
+          "沪深300/恒生指数日收益作为权益市场代理；捕捉权益资产价格变动，失效于会计分类、对冲或非权益资产主导时",
+          "个股beta或权益配置比例作为敞口代理；失效于持仓快速调整或数据滞后",
+          "综合投资收益率/净利润增速作为低频验证"
+        ],
+        "daily_driver": "每日权益市场收益及个股权益敞口/beta变化",
+        "cross_section": "各险企权益配置比例、股票基金持仓规模、beta和投资资产结构不同，导致同日市场冲击下相对收益差异"
+      }
+    },
+    {
+      "entity": "保险板块估值/上市险企",
+      "mechanism": "长期估值中枢受利率及资负匹配水平影响；长端利率下行是风险，压制再投资收益和估值。",
+      "causal_chain": "长端利率下行 → 再投资收益下降、利差损压力上升 → 估值中枢下移；预期久期缺口小、资负匹配好的险企抗压。",
+      "observable_variables": [
+        "10年期国债收益率",
+        "长端利率变化",
+        "久期缺口",
+        "资产负债匹配水平"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s122"
+        },
+        {
+          "source_id": "report_s130"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：长端利率下行会压低再投资收益并加大利差损压力，久期缺口小、资负匹配好的险企更抗压。日频可用10年期国债收益率日变动刻画；截面可用久期缺口或资负匹配水平形成同日差异。",
+      "generalization": {
+        "core_mechanism": "长端利率下行→再投资收益下降、利差损压力上升→估值中枢下移；久期缺口/资负匹配较差的险企更敏感。",
+        "generalized_logic": "对具备久期缺口或资负匹配披露的上市险企，可用每日长端利率变动×久期缺口（或利率敏感度）构造利率风险敞口因子；可迁移至其他利率敏感型金融机构，但需保留负债久期和资产久期口径。",
+        "removed_constraints": [
+          "解除原文仅列示的六家险企限制",
+          "解除A/H和保险指数成分限制",
+          "解除报告时点限制"
+        ],
+        "retained_constraints": [
+          "保留长端利率到再投资收益/利差损的传导",
+          "保留久期缺口或资负匹配水平作为敏感度必要条件",
+          "保留保险负债和资产计量口径"
+        ],
+        "proxies": [
+          "10年期国债收益率日变动作为长端利率代理；失效于利率管制、快速财政/货币冲击或期限利差主导时",
+          "久期缺口/资产负债匹配水平作为敞口代理；失效于披露滞后或对冲行为",
+          "综合投资收益率作为低频验证"
+        ],
+        "daily_driver": "每日10年期国债收益率变动及个股久期缺口/利率敏感度",
+        "cross_section": "各险企久期缺口、资产久期、负债久期和资负匹配水平不同，导致同日利率变动下相对收益差异"
+      }
+    },
+    {
+      "entity": "低估值上市险企",
+      "mechanism": "原文看好估值低位修复；在核心指标改善和资负共振下，低P/EV、P/B的险企估值有修复空间。",
+      "causal_chain": "低估值 + 基本面改善 → 估值修复；预期P/EV、P/B较低且核心指标改善的险企相对收益。",
+      "observable_variables": [
+        "P/EV",
+        "P/B",
+        "P/E",
+        "EVPS/EPS/BPS预测",
+        "估值分位"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s122"
+        },
+        {
+          "source_id": "report_s124"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：低P/EV、P/B且核心指标改善的险企存在估值修复空间。日频可用每日价格与一致预期EVPS/EPS/BPS计算估值分位；截面可用各险企估值指标形成同日差异。",
+      "generalization": {
+        "core_mechanism": "低P/EV、P/B且核心指标改善→估值修复；估值越低且基本面改善越明显，相对收益越高。",
+        "generalized_logic": "对具备EVPS/EPS/BPS一致预期和每日价格的上市险企，可用每日估值分位与核心指标改善代理构造估值修复因子；可迁移至其他有内含价值或账面价值锚的金融企业，但需保留估值口径和基本面改善条件。",
+        "removed_constraints": [
+          "解除原文仅列示的六家险企限制",
+          "解除A/H和保险指数成分限制",
+          "解除中报披露时点限制"
+        ],
+        "retained_constraints": [
+          "保留低估值到估值修复的传导",
+          "保留P/EV、P/B等估值口径",
+          "保留核心指标改善或盈利稳定条件，避免纯低估值陷阱"
+        ],
+        "proxies": [
+          "P/EV、P/B、P/E及估值分位作为每日估值代理；失效于价值陷阱、会计口径差异或预期数据缺失时",
+          "一致预期EVPS/EPS/BPS作为分母代理；失效于预测滞后或覆盖不足",
+          "净利润/NBV/营运利润增速作为低频基本面改善验证"
+        ],
+        "daily_driver": "每日股价与一致预期EVPS/EPS/BPS变化所隐含的估值分位",
+        "cross_section": "各险企P/EV、P/B、P/E和估值分位不同，形成同日估值修复空间差异"
+      }
+    },
+    {
+      "entity": "高股息上市险企",
+      "mechanism": "原文列示A/H险企股息率并强调稳定公司利润与股东回报；稳定分红或较高股息率提供估值支撑。",
+      "causal_chain": "盈利稳定 + 分红派发 → 股东回报提升 → 估值支撑；预期高股息率且盈利稳定的险企相对受益。",
+      "observable_variables": [
+        "股息率",
+        "每股股息",
+        "分红率",
+        "净利润稳定性"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s57"
+        },
+        {
+          "source_id": "report_s60"
+        },
+        {
+          "source_id": "report_s97"
+        },
+        {
+          "source_id": "report_s118"
+        },
+        {
+          "source_id": "report_s122"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：盈利稳定和分红派发提升股东回报，高股息率提供估值支撑。日频可用每日股价与已公告或一致预期股息计算股息率；截面可用股息率、分红率和利润稳定性形成同日差异。",
+      "generalization": {
+        "core_mechanism": "盈利稳定+分红派发→股东回报提升→估值支撑；股息率越高且利润稳定，相对收益越强。",
+        "generalized_logic": "对具备分红公告和每日价格的上市险企，可用每日股息率、分红率和利润稳定性构造高股息因子；可迁移至其他高分红金融企业，但需保留分红可持续性和盈利稳定条件。",
+        "removed_constraints": [
+          "解除原文仅列示的A/H险企限制",
+          "解除保险指数成分限制",
+          "解除报告时点限制"
+        ],
+        "retained_constraints": [
+          "保留分红派发到股东回报的传导",
+          "保留股息率、分红率和利润稳定性作为必要条件",
+          "保留分红可持续性，避免一次性分红或价格下跌造成的虚假高股息"
+        ],
+        "proxies": [
+          "每日股价与已公告/一致预期每股股息计算的股息率；失效于分红削减、特别股息或价格短期波动时",
+          "分红率、净利润稳定性作为低频验证；失效于会计口径变化",
+          "每股股息公告作为事件补充"
+        ],
+        "daily_driver": "每日股价变化及股息公告/一致预期变化",
+        "cross_section": "各险企股息率、分红率、每股股息和利润稳定性不同，形成同日股东回报差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "中期业绩披露后，价值与利润等核心指标整体符合预期，资负共振带动业绩持续向好，基本面长期向好，支撑估值低位修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：核心指标改善或符合预期可提升盈利与价值创造稳定性，并支持低估值修复。但日频信号不成立：归母净利润、NBV、营运利润、综合投资收益率均为半年/季度低频披露，无法用每日新增观测直接刻画；仅用日度P/EV会退化为估值因子并改变原机制。截面可复用于不同险企。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "新业务价值快速增长是价值核心指标改善，反映负债端价值创造能力提升，支持内含价值与利润释放。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：NBV或新单保费增长可支持未来利润与内含价值释放，并带来估值修复。但日频信号不成立：新业务价值、新单保费、总保费及NBV同比增速均为低频披露，无法形成每日新增观测。截面可复用于不同寿险公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "负债成本改善降低利差损压力并提升利润稳定性；原文将“负债成本改善不及预期”列为风险，反向支持该机制。以万能险平均年化结算利率作为负债成本的观测代理（研究约定）。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：负债成本改善可降低利差损压力并提升利润稳定性。但日频信号不成立：万能险平均年化结算利率为月度披露，负债成本率、新单保费结构和净利润增速为低频数据，无法用每日新增观测直接刻画。截面可复用于不同寿险公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "分红险分红实现率反映产品实际收益与客户体验，高实现率强化产品竞争力和客户留存，支持保费持续性与龙头优势；相关报告标题明确“分红险实现率亮眼，资负联动强化龙头优势”。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：分红实现率可反映产品实际收益与客户体验，并通过客户信任、续保和新单需求影响保费与NBV。但日频信号不成立：分红实现率为年度/产品层面披露，无法形成每日新增观测。截面可复用于不同险企。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "《保险公司资产负债管理办法》明确董事会和高管职责、设置监管与监测指标、强化错配风险管控，长期提升资产负债匹配水平和盈利稳定性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：资负管理新规通过强化错配风险管控，可提升资负匹配水平和盈利稳定性，并影响估值。但日频信号不成立：新规为一次性事件，监管/监测指标和久期缺口为低频数据；事件虚拟变量会退化为旧值或机械衰减，不能作为每日新增信号。截面可复用于不同险企的资负匹配敞口。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "《非车险综合治理行动方案》从产品源头、稳健经营、数据、中介、治理五维整治，推动财险合规高质量发展；相关报告明确“利好头部险企承保盈利改善”。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：非车险监管趋严可提高不合规中小主体成本或促使其出清，从而改善头部险企市场份额与承保盈利。但日频信号不成立：政策为一次性事件，非车险保费增速、综合成本率、承保利润率和市场份额均为低频数据，无法形成每日新增观测。截面可复用于头部与中小险企。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "监管支持保险资金通过沪深港通投资港交所ETF，扩大可配置资产范围，有利于资产配置优化和综合投资收益提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：保险资金可投港股ETF有助于扩大可配置资产范围、优化风险收益并提升投资收益稳定性。但日频信号不成立：政策放开为一次性事件，港股ETF持仓、境外及权益配置比例、综合投资收益率均为低频披露，无法形成每日新增观测。截面可复用于不同险企投资敞口。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "监管趋严和行业治理下，优质龙头在合规、资产负债管理、承保盈利上更具优势，原文建议关注优质龙头个股。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：监管趋严和行业治理下，优质龙头在合规、资负管理和承保盈利上更具优势，可提升份额和盈利稳定性并带来估值溢价。但日频信号不成立：市场份额、综合成本率、偿付能力、合规记录和ROE均为低频数据，无法形成每日新增观测。截面可复用于龙头与非龙头。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "客户保险储蓄需求持续性影响新单保费和NBV；原文将需求持续性不及预期列为风险，反向支持需求稳定时负债端增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：客户保险储蓄需求稳定或增强可推动新单保费、总保费和NBV增长，并改善业绩。但日频信号不成立：新单保费、总保费、储蓄型产品占比和NBV同比增速均为月度/季度低频数据，无法形成每日新增观测。截面可复用于不同寿险公司。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "长期估值中枢受利率及资负匹配水平影响；长端利率下行是风险，压制再投资收益和估值。",
+      "reason": "缺少可用的日频长端利率数据：Wind索引未提供10年期国债收益率日频表，无法按观察日计算利率变动；仅有低频久期缺口不能形成日频截面信号。若上游提供日频长端利率，可按利率变动×久期缺口重构。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "投资逻辑成立：长端利率下行会压低再投资收益并加大利差损压力，久期缺口小、资负匹配好的险企更抗压。日频可用10年期国债收益率日变动刻画；截面可用久期缺口或资负匹配水平形成同日差异。",
+          "generalization": {
+            "core_mechanism": "长端利率下行→再投资收益下降、利差损压力上升→估值中枢下移；久期缺口/资负匹配较差的险企更敏感。",
+            "generalized_logic": "对具备久期缺口或资负匹配披露的上市险企，可用每日长端利率变动×久期缺口（或利率敏感度）构造利率风险敞口因子；可迁移至其他利率敏感型金融机构，但需保留负债久期和资产久期口径。",
+            "removed_constraints": [
+              "解除原文仅列示的六家险企限制",
+              "解除A/H和保险指数成分限制",
+              "解除报告时点限制"
+            ],
+            "retained_constraints": [
+              "保留长端利率到再投资收益/利差损的传导",
+              "保留久期缺口或资负匹配水平作为敏感度必要条件",
+              "保留保险负债和资产计量口径"
+            ],
+            "proxies": [
+              "10年期国债收益率日变动作为长端利率代理；失效于利率管制、快速财政/货币冲击或期限利差主导时",
+              "久期缺口/资产负债匹配水平作为敞口代理；失效于披露滞后或对冲行为",
+              "综合投资收益率作为低频验证"
+            ],
+            "daily_driver": "每日10年期国债收益率变动及个股久期缺口/利率敏感度",
+            "cross_section": "各险企久期缺口、资产久期、负债久期和资负匹配水平不同，导致同日利率变动下相对收益差异"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "InsuranceDividendStability",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceDividendStability",
+            "entity": "具备每日价格、已公告每股股息和ROE稳定性数据的股票",
+            "family": "股东回报",
+            "logic": "盈利稳定和分红派发提升股东回报，高股息率提供估值支撑；股息率越高且利润越稳定，相对收益越强。因子用最新已公告每股股息/当日收盘价构造股息率分位，用ROE同比变化绝对值构造盈利稳定性分位，个股差异来自各自股息率和ROE稳定性。",
+            "formula": "cs_rank_pct(DIVIDEND_PER_SHARE / CLOSE) + cs_rank_pct(-1 * abs(ROE - ROE_PRIOR))",
+            "operators": {
+              "ABS": "取绝对值。",
+              "CS_RANK_PCT": "按交易日对输入变量在全部有效股票中计算百分位排名，0到1，值越大排名越高，并列取平均秩；不分组。"
+            },
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "每只股票最新已公告每股现金股息，元/股，低频，按公告日可得版本对齐；缺失剔除。",
+              "CLOSE": "每只股票当日收盘价，元，日频，交易日收盘后可得。",
+              "ROE": "每只股票最新已披露净资产收益率，小数，低频，按报告期公告日可得版本对齐。",
+              "ROE_PRIOR": "每只股票上年同期已披露净资产收益率，小数，低频，按上年同期公告日可得版本对齐。"
+            },
+            "daily_update_variables": [
+              "CLOSE"
+            ],
+            "daily_change_mechanism": "每日CLOSE更新股息率，因子值随价格变化；DIVIDEND_PER_SHARE和ROE仅在公告更新时变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；股息率用最新已公告每股股息/当日收盘价；ROE取观察日可得最新报告期及上年同期；缺失保留缺失。",
+            "comparison": "同日截面百分位比较；股息率越高、ROE越稳定，因子值越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "每股股息取观察日已公告的最新现金股息；若一年内多次分红，上游按公告日可得版本提供最近一次或TTM口径，缺失剔除。",
+              "ROE稳定性用最新ROE与上年同期ROE之差的绝对值代理，越小越稳定。",
+              "股息率用最新每股股息/当日收盘价；价格下跌导致的高股息需结合ROE稳定性，避免一次性分红。",
+              "百分位排名并列取平均秩。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "个股最新已公告每股现金股息DIVIDEND_PER_SHARE及公告日，按观察日可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价CLOSE，按交易日对齐"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "个股最新已披露ROE及上年同期ROE，按报告期公告日可得版本对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "32bbe8472ad34f3bb9ef60df9b8a5361c8e40ceeb96b459b8151e6c57d4ff67c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "s_fa_roe"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "盈利稳定和分红派发提升股东回报，高股息率提供估值支撑；股息率越高且利润越稳定，相对收益越强。因子用最新已公告每股股息/当日收盘价构造股息率分位，用ROE同比变化绝对值构造盈利稳定性分位，个股差异来自各自股息率和ROE稳定性。",
+      "formula": "cs_rank_pct(DIVIDEND_PER_SHARE / CLOSE) + cs_rank_pct(-1 * abs(ROE - ROE_PRIOR))",
+      "daily_update_variables": [
+        "CLOSE"
+      ],
+      "daily_change_mechanism": "每日CLOSE更新股息率，因子值随价格变化；DIVIDEND_PER_SHARE和ROE仅在公告更新时变化。",
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "投资逻辑成立：盈利稳定和分红派发提升股东回报，高股息率提供估值支撑。日频可用每日股价与已公告或一致预期股息计算股息率；截面可用股息率、分红率和利润稳定性形成同日差异。",
+          "generalization": {
+            "core_mechanism": "盈利稳定+分红派发→股东回报提升→估值支撑；股息率越高且利润稳定，相对收益越强。",
+            "generalized_logic": "对具备分红公告和每日价格的上市险企，可用每日股息率、分红率和利润稳定性构造高股息因子；可迁移至其他高分红金融企业，但需保留分红可持续性和盈利稳定条件。",
+            "removed_constraints": [
+              "解除原文仅列示的A/H险企限制",
+              "解除保险指数成分限制",
+              "解除报告时点限制"
+            ],
+            "retained_constraints": [
+              "保留分红派发到股东回报的传导",
+              "保留股息率、分红率和利润稳定性作为必要条件",
+              "保留分红可持续性，避免一次性分红或价格下跌造成的虚假高股息"
+            ],
+            "proxies": [
+              "每日股价与已公告/一致预期每股股息计算的股息率；失效于分红削减、特别股息或价格短期波动时",
+              "分红率、净利润稳定性作为低频验证；失效于会计口径变化",
+              "每股股息公告作为事件补充"
+            ],
+            "daily_driver": "每日股价变化及股息公告/一致预期变化",
+            "cross_section": "各险企股息率、分红率、每股股息和利润稳定性不同，形成同日股东回报差异"
+          }
+        }
+      ],
+      "error": "TimeoutExpired: Command '['./windows_runtime\\\\python\\\\ruff.exe', 'check', '--isolated', '--no-cache', '--target-version', 'py310', '--select', 'F,B,PERF,PD,C4', '--output-format', 'json', '-']' timed out after 15 seconds",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码硬编码了 2020-01-01 作为起始日期，过滤掉了 2020 年之前的所有数据。因子定义未指定起始日期，应使用全部可用的交易日和价格数据，不得人为限制输出日期范围。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "InsuranceEquityMarketExposure",
+      "entity": "具备连续日行情且可计算剔除自身市场收益和60日滚动beta的股票；上市不足或有效配对少于20日时缺失。",
+      "family": "资产端权益市场敏感度",
+      "logic": "原文判断权益市场上涨通过提升险企权益投资收益改善净利润和综合投资收益率，进而支持估值修复；权益敞口越高的公司对同一权益市场冲击越敏感。由于上一轮映射确认保险专用表和资产负债表没有可直接构造权益资产配置比例、股票基金配置规模或投资资产合计的字段，本方案改用个股对权益市场的滚动beta作为敞口的市场可观测代理：beta越高，股价对同一权益市场冲击的敏感度越大。因子以每日全市场等权收益作为共同权益冲击，乘以个股自身beta形成截面差异；个股差异来自各自beta，而非复制共同市场收益。",
+      "formula": "CS_MEAN_EXCL_SELF(PCT_CHG) * ROLLING_BETA(PCT_CHG, CS_MEAN_EXCL_SELF(PCT_CHG), 60, 20, 1)",
+      "operators": {
+        "CS_MEAN_EXCL_SELF": "按交易日对全部有效PCT_CHG计算剔除当前股票自身的等权算术平均，min_periods=20，不分组；缺失值剔除且不填充；输出每只股票对应的当日市场收益序列。",
+        "ROLLING_BETA": "按股票分组，对每个观察日t，使用t-1至t-60共60个交易日（lag=1，不含t）的个股PCT_CHG与同一股票对应的CS_MEAN_EXCL_SELF(PCT_CHG)市场序列计算协方差/市场方差；min_periods=20，ddof=1；缺失配对剔除；若市场方差为0或有效配对不足20则返回缺失。"
+      },
+      "inputs": {
+        "PCT_CHG": "每只A股当日涨跌幅，单位%，日频，交易日收盘后可得；用于计算剔除自身的全市场等权收益和每只股票60日滚动beta；停牌或缺失不填充。"
+      },
+      "daily_update_variables": [
+        "PCT_CHG"
+      ],
+      "daily_change_mechanism": "每日新增PCT_CHG同时更新当日剔除自身的全市场等权收益和滑动窗口内的个股滚动beta；当前市场冲击与滞后beta共同改变因子值，停牌或缺失日不填充。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；市场冲击为观察日t当日；beta窗口为t-1至t-60，min_periods=20，lag=1；2020-01-01之前原始记录不读取；窗口不足保留缺失，不填充。",
+      "comparison": "同日全市场截面比较；共同权益冲击由剔除自身的全部有效股票等权日收益表示，个股差异来自各自滚动beta；因子值越高表示该股对当日权益市场正向冲击的暴露越大，若当日市场收益为负则高beta股票因子值更低。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文未提供可直接映射的权益资产配置比例、股票基金配置规模或投资资产合计字段；上一轮映射表明AShareInsuranceIndicator与AShareBalanceSheet无法构造该敞口。改用个股对权益市场的滚动beta作为市场可观测的敞口代理，保留“市场冲击×个股敞口”的核心机制。",
+        "以全部A股当日PCT_CHG剔除当前股票后的等权平均作为权益市场冲击代理；原文未指定具体指数，等权全市场收益仅作共同冲击基准，个股差异由beta提供。",
+        "beta用60个交易日、min_periods=20、ddof=1、滞后1日估计，避免使用当日收益估计beta造成机械相关；窗口不足不填充。",
+        "该beta代理无法区分承保负债、财务杠杆、对冲和会计分类的影响，可能与真实权益资产配置比例偏离；经济解释对持有较大权益资产的金融企业更强，非金融企业beta含经营风险。",
+        "不按行业、指数成分或原文推荐个股筛选；对同日具备数据的股票统一计算，缺失或停牌保留缺失。",
+        "因子为日频，不依赖低频财务输入；若未来获得直接权益配置披露，应优先替换beta代理。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "全部A股交易日日涨跌幅PCT_CHG，按证券和交易日对齐，单位%；用于计算剔除自身后的全市场等权日收益以及每只股票60日滚动市场beta；停牌、缺失或窗口不足不填充，保留缺失。"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16",
+          "line_start": 38,
+          "line_end": 38,
+          "quote": "投资建议：上市险企中期业绩报已全部披露，业绩整体符合预期，资负共振带动险企业绩持续向好。长期估值中枢仍受利率以及资负匹配水平影响，预计上市险企持续优化资产配置，稳健增配权益资产，提升综合投资收益，稳定公司利润与股东回报，看好估值低位修复，维持行业“增持”评级。个股方面，推荐中国平安/中国太保/新华保险/中国财险/中国人寿/中国人民保险集团。 "
+        },
+        {
+          "source_id": "report_s26",
+          "line_start": 60,
+          "line_end": 60,
+          "quote": "保险《26Q2 险资股票基金配置创新高，建议关注优质保险个股》2026.08.16 "
+        },
+        {
+          "source_id": "report_s122",
+          "line_start": 366,
+          "line_end": 366,
+          "quote": "上市险企中期业绩报已全部披露，业绩整体符合预期，资负共振带动险企业绩持续向好。长期估值中枢仍受利率以及资负匹配水平影响，预计上市险企持续优化资产配置，稳健增配权益资产，提升综合投资收益，稳定公司利润与股东回报，看好估值低位修复，维持行业“增持”评级。个股方面，推荐中国平安/中国太保/新华保险/中国财险/中国人寿/中国人民保险集团。 "
+        },
+        {
+          "source_id": "report_s130",
+          "line_start": 419,
+          "line_end": 419,
+          "quote": "2） 资产端：长端利率下行；权益市场波动。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "adjustment": "将上一轮无法映射的EQUITY_EXPOSURE替换为可由AShareEODPrices日行情计算的个股滚动市场beta；保留权益市场冲击×个股敞口的核心机制，但敞口由直接配置比例改为市场敏感度代理，原因是Wind索引中保险专用表和资产负债表均无可用的权益投资规模或投资资产合计字段。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "投资逻辑成立：权益市场上涨通过权益投资收益改善净利润和综合投资收益率，进而支持估值修复；权益配置比例越高，敏感度越大。日频可用沪深300/恒生指数收益及个股权益敞口或beta刻画；截面可用权益配置比例、股票基金持仓和beta形成同日差异。",
+          "generalization": {
+            "core_mechanism": "权益市场表现→险企权益投资收益→净利润/综合投资收益率→估值修复；权益配置比例越高，敏感度越大。",
+            "generalized_logic": "对具备权益配置和投资资产披露的上市险企，可用每日市场收益×个股权益敞口（或beta）构造资产端敏感度因子；可迁移至其他持有类似权益资产的金融企业，但需保留权益敞口和会计计量口径。",
+            "removed_constraints": [
+              "解除原文仅列示的中国平安/中国太保/新华保险/中国财险/中国人寿/中国人保等个股限制",
+              "解除A/H和申万保险指数成分限制",
+              "解除中报披露时点限制，机制不依赖单次中报"
+            ],
+            "retained_constraints": [
+              "保留权益市场收益到投资收益的传导",
+              "保留个股权益配置比例/持仓规模作为敏感度必要条件",
+              "保留保险资金投资和会计计量口径"
+            ],
+            "proxies": [
+              "沪深300/恒生指数日收益作为权益市场代理；捕捉权益资产价格变动，失效于会计分类、对冲或非权益资产主导时",
+              "个股beta或权益配置比例作为敞口代理；失效于持仓快速调整或数据滞后",
+              "综合投资收益率/净利润增速作为低频验证"
+            ],
+            "daily_driver": "每日权益市场收益及个股权益敞口/beta变化",
+            "cross_section": "各险企权益配置比例、股票基金持仓规模、beta和投资资产结构不同，导致同日市场冲击下相对收益差异"
+          }
+        }
+      ],
+      "definition_sha256": "0e646bcea8d46302a27b9bd23c8cc4f1ebafd85992181d4eb58ac47953607eed",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceEquityMarketExposure",
+            "entity": "具备权益资产配置比例和日行情数据的股票",
+            "family": "资产端市场敞口",
+            "logic": "权益市场上涨通过提升险企权益投资收益改善净利润和综合投资收益率，进而支持估值修复；权益配置比例越高的险企对同日市场冲击越敏感。因子以当日全市场等权收益作为共同权益冲击，以个股权益配置比例作为敞口，个股差异来自各自权益敞口而非市场收益本身。",
+            "formula": "cs_mean(PCT_CHG) * EQUITY_EXPOSURE",
+            "operators": {
+              "CS_MEAN": "按交易日对全部有效PCT_CHG做等权算术平均，min_periods=1，不分组；输出当日市场收益，所有股票共享该公共基准。"
+            },
+            "inputs": {
+              "PCT_CHG": "每只股票当日涨跌幅，单位%，日频，交易日收盘后可得；用于截面均值。",
+              "EQUITY_EXPOSURE": "每只股票最新已披露权益资产配置比例（权益资产/投资资产）或股票基金配置规模/投资资产，小数，低频，按公告日可得版本对齐；缺失剔除。"
+            },
+            "daily_update_variables": [
+              "PCT_CHG"
+            ],
+            "daily_change_mechanism": "每日PCT_CHG更新截面均值，市场收益变化直接改变因子值；EQUITY_EXPOSURE仅在公告更新时变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场收益为当日；权益敞口取观察日可得最新报告期，报告间保持不变；缺失保留缺失。",
+            "comparison": "同日截面比较；市场收益为公共基准，个股差异来自EQUITY_EXPOSURE；因子值越高表示对上涨权益市场敞口越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以全部A股当日涨跌幅等权均值作为权益市场收益代理，原文未指定具体指数；该代理仅用于共同冲击，个股差异由权益敞口提供。",
+              "权益敞口取最新已披露权益资产配置比例或股票基金配置规模/投资资产；若公司未披露或口径不可比，剔除。",
+              "低频率敞口在两次报告之间保持不变，但每日市场收益仍改变因子值。",
+              "市场收益为负时因子值反向，不构成对实际投资收益的保证。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股日涨跌幅PCT_CHG，按交易日对齐，用于计算当日截面等权市场收益"
+                ]
+              },
+              {
+                "table": "AShareInsuranceIndicator",
+                "requirements": [
+                  "上市险企最新已披露权益资产配置比例，或股票基金配置规模/投资资产，按公告日可得版本对齐，缺失则剔除"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "ed5b357d052f87e55508bc2c29d9ca6c42f71650a8b54f35a997c8b2c744eee7"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareInsuranceIndicator 未提供可映射的权益资产配置比例、股票/基金配置规模或投资资产字段，无法构造 EQUITY_EXPOSURE"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareInsuranceIndicator 未提供可映射的权益资产配置比例、股票/基金配置规模或投资资产字段，无法构造 EQUITY_EXPOSURE"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "全部A股日涨跌幅PCT_CHG，按交易日对齐；用于按交易日计算全部有效股票的等权算术平均（min_periods=1），输出当日市场收益"
+              ]
+            },
+            {
+              "table": "AShareBalanceSheet",
+              "requirements": [
+                "保险公司最新已披露资产科目中的权益投资（股票、基金等）规模、投资资产合计或可计算权益资产配置比例的明细，按公告日可得版本对齐；用于构造EQUITY_EXPOSURE，缺失剔除"
+              ]
+            },
+            {
+              "table": "AShareInsuranceIndicator",
+              "requirements": [
+                "上市险企保险专用口径的权益资产配置比例、股票基金配置规模或投资资产字段，按公告日可得版本对齐；用于核实或补充权益敞口，若确实无对应字段则剔除"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "EQUITY_EXPOSURE 缺少可映射字段：AShareInsuranceIndicator 未提供权益资产配置比例、股票/基金配置规模或投资资产字段；AShareBalanceSheet 仅有交易性金融资产、可供出售金融资产等混合资产科目，未提供股票/基金权益投资规模或投资资产合计，无法按定义构造权益敞口，且不得以混合科目替代。因必需敞口字段缺失，mapping 为空。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：EQUITY_EXPOSURE 缺少可映射字段：AShareInsuranceIndicator 未提供权益资产配置比例、股票/基金配置规模或投资资产字段；AShareBalanceSheet 仅有交易性金融资产、可供出售金融资产等混合资产科目，未提供股票/基金权益投资规模或投资资产合计，无法按定义构造权益敞口，且不得以混合科目替代。因必需敞口字段缺失，mapping 为空。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceEquityMarketExposure",
+            "entity": "具备连续日行情且可计算剔除自身市场收益和60日滚动beta的股票；上市不足或有效配对少于20日时缺失。",
+            "family": "资产端权益市场敏感度",
+            "logic": "原文判断权益市场上涨通过提升险企权益投资收益改善净利润和综合投资收益率，进而支持估值修复；权益敞口越高的公司对同一权益市场冲击越敏感。由于上一轮映射确认保险专用表和资产负债表没有可直接构造权益资产配置比例、股票基金配置规模或投资资产合计的字段，本方案改用个股对权益市场的滚动beta作为敞口的市场可观测代理：beta越高，股价对同一权益市场冲击的敏感度越大。因子以每日全市场等权收益作为共同权益冲击，乘以个股自身beta形成截面差异；个股差异来自各自beta，而非复制共同市场收益。",
+            "formula": "CS_MEAN_EXCL_SELF(PCT_CHG) * ROLLING_BETA(PCT_CHG, CS_MEAN_EXCL_SELF(PCT_CHG), 60, 20, 1)",
+            "operators": {
+              "CS_MEAN_EXCL_SELF": "按交易日对全部有效PCT_CHG计算剔除当前股票自身的等权算术平均，min_periods=20，不分组；缺失值剔除且不填充；输出每只股票对应的当日市场收益序列。",
+              "ROLLING_BETA": "按股票分组，对每个观察日t，使用t-1至t-60共60个交易日（lag=1，不含t）的个股PCT_CHG与同一股票对应的CS_MEAN_EXCL_SELF(PCT_CHG)市场序列计算协方差/市场方差；min_periods=20，ddof=1；缺失配对剔除；若市场方差为0或有效配对不足20则返回缺失。"
+            },
+            "inputs": {
+              "PCT_CHG": "每只A股当日涨跌幅，单位%，日频，交易日收盘后可得；用于计算剔除自身的全市场等权收益和每只股票60日滚动beta；停牌或缺失不填充。"
+            },
+            "daily_update_variables": [
+              "PCT_CHG"
+            ],
+            "daily_change_mechanism": "每日新增PCT_CHG同时更新当日剔除自身的全市场等权收益和滑动窗口内的个股滚动beta；当前市场冲击与滞后beta共同改变因子值，停牌或缺失日不填充。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；市场冲击为观察日t当日；beta窗口为t-1至t-60，min_periods=20，lag=1；2020-01-01之前原始记录不读取；窗口不足保留缺失，不填充。",
+            "comparison": "同日全市场截面比较；共同权益冲击由剔除自身的全部有效股票等权日收益表示，个股差异来自各自滚动beta；因子值越高表示该股对当日权益市场正向冲击的暴露越大，若当日市场收益为负则高beta股票因子值更低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未提供可直接映射的权益资产配置比例、股票基金配置规模或投资资产合计字段；上一轮映射表明AShareInsuranceIndicator与AShareBalanceSheet无法构造该敞口。改用个股对权益市场的滚动beta作为市场可观测的敞口代理，保留“市场冲击×个股敞口”的核心机制。",
+              "以全部A股当日PCT_CHG剔除当前股票后的等权平均作为权益市场冲击代理；原文未指定具体指数，等权全市场收益仅作共同冲击基准，个股差异由beta提供。",
+              "beta用60个交易日、min_periods=20、ddof=1、滞后1日估计，避免使用当日收益估计beta造成机械相关；窗口不足不填充。",
+              "该beta代理无法区分承保负债、财务杠杆、对冲和会计分类的影响，可能与真实权益资产配置比例偏离；经济解释对持有较大权益资产的金融企业更强，非金融企业beta含经营风险。",
+              "不按行业、指数成分或原文推荐个股筛选；对同日具备数据的股票统一计算，缺失或停牌保留缺失。",
+              "因子为日频，不依赖低频财务输入；若未来获得直接权益配置披露，应优先替换beta代理。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股交易日日涨跌幅PCT_CHG，按证券和交易日对齐，单位%；用于计算剔除自身后的全市场等权日收益以及每只股票60日滚动市场beta；停牌、缺失或窗口不足不填充，保留缺失。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "adjustment": "将上一轮无法映射的EQUITY_EXPOSURE替换为可由AShareEODPrices日行情计算的个股滚动市场beta；保留权益市场冲击×个股敞口的核心机制，但敞口由直接配置比例改为市场敏感度代理，原因是Wind索引中保险专用表和资产负债表均无可用的权益投资规模或投资资产合计字段。",
+            "definition_sha256": "0e646bcea8d46302a27b9bd23c8cc4f1ebafd85992181d4eb58ac47953607eed"
+          },
+          "adjustment": "将上一轮无法映射的EQUITY_EXPOSURE替换为可由AShareEODPrices日行情计算的个股滚动市场beta；保留权益市场冲击×个股敞口的核心机制，但敞口由直接配置比例改为市场敏感度代理，原因是Wind索引中保险专用表和资产负债表均无可用的权益投资规模或投资资产合计字段。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_InsuranceEquityMarketExposure(df):\n    \"\"\"\n    计算 InsuranceEquityMarketExposure 因子。\n\n    因子口径：\n        1. 每日先按全部有效 A 股 PCT_CHG 计算剔除当前股票自身的等权平均，\n           作为当前股票对应的权益市场冲击代理；min_periods=20。\n        2. 按股票分组，使用 t-1 至 t-60 共 60 个交易日窗口，计算个股 PCT_CHG\n           对上述剔除自身市场收益的滚动 beta；lag=1，min_periods=20，ddof=1。\n        3. 因子值 = 当日剔除自身的市场等权收益 * 滞后 1 日的个股滚动 beta。\n        4. 仅输出 2020-01-01 起的 A 股交易日；缺失、停牌、窗口不足或方差为 0\n           时保留 NaN，不填充、不外推。\n\n    参数\n    ----------\n    df : dict\n        键为 Wind 原始表名，值为对应原始记录 DataFrame。必须包含：\n        - AShareEODPrices: s_info_windcode, trade_dt, s_dq_pctchange\n        - AShareCalendar: trade_days\n\n    返回\n    ----------\n    pandas.DataFrame\n        恰好包含 date、instrument、factor 三列，日频，每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_pctchange\"],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise TypeError(\"df 必须是字典，键为表名，值为 DataFrame。\")\n\n    for table_name, cols in required_columns.items():\n        if table_name not in df:\n            raise KeyError(f\"缺少输入表：{table_name}\")\n        if not isinstance(df[table_name], pd.DataFrame):\n            raise TypeError(f\"{table_name} 必须是 pandas DataFrame。\")\n        missing_cols = [c for c in cols if c not in df[table_name].columns]\n        if missing_cols:\n            raise ValueError(f\"{table_name} 缺少字段：{missing_cols}\")\n\n    def _empty_result():\n        return pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"object\"),\n                \"factor\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 使用独立工作表，避免修改传入原始数据。\n    eod = df[\"AShareEODPrices\"].loc[:, required_columns[\"AShareEODPrices\"]].copy()\n    calendar = df[\"AShareCalendar\"].loc[:, required_columns[\"AShareCalendar\"]].copy()\n\n    eod[\"trade_dt\"] = pd.to_datetime(eod[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    calendar[\"trade_days\"] = pd.to_datetime(\n        calendar[\"trade_days\"], errors=\"coerce\"\n    ).dt.normalize()\n\n    eod = eod.dropna(subset=[\"trade_dt\"])\n    calendar = calendar.dropna(subset=[\"trade_days\"])\n\n    # 2020-01-01 之前原始记录不读取。\n    eod = eod[eod[\"trade_dt\"] >= start_date].copy()\n    calendar = calendar[calendar[\"trade_days\"] >= start_date].copy()\n\n    trade_days = pd.Index(\n        calendar[\"trade_days\"].drop_duplicates().sort_values().to_list(),\n        name=\"date\",\n    )\n\n    if trade_days.empty:\n        return _empty_result()\n\n    eod = eod.dropna(subset=[\"s_info_windcode\"]).copy()\n    eod[\"instrument\"] = eod[\"s_info_windcode\"]\n    eod[\"pct_chg\"] = pd.to_numeric(eod[\"s_dq_pctchange\"], errors=\"coerce\")\n\n    # 日行情表正常情况下每个证券、交易日一条记录；如存在重复行，先做确定性排序，\n    # 再仅保留一条，避免输出出现同一证券同一交易日多行。\n    eod = eod.sort_values(\n        [\"trade_dt\", \"instrument\", \"pct_chg\"], na_position=\"last\"\n    ).drop_duplicates(subset=[\"trade_dt\", \"instrument\"], keep=\"last\")\n\n    instruments = pd.Index(\n        eod[\"instrument\"].drop_duplicates().sort_values().to_list(),\n        name=\"instrument\",\n    )\n\n    if instruments.empty:\n        return _empty_result()\n\n    # 按交易日历与证券范围建立完整日频观察面板，缺失输入保留 NaN。\n    panel = pd.MultiIndex.from_product(\n        [trade_days, instruments], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n\n    eod_daily = eod[[\"trade_dt\", \"instrument\", \"pct_chg\"]].rename(\n        columns={\"trade_dt\": \"date\"}\n    )\n    panel = panel.merge(\n        eod_daily, on=[\"date\", \"instrument\"], how=\"left\", sort=False\n    )\n\n    # 计算每日全部有效 PCT_CHG 的总和与数量。\n    daily_stats = (\n        panel.groupby(\"date\", sort=False)[\"pct_chg\"]\n        .agg(valid_sum=\"sum\", valid_count=\"count\")\n        .reset_index()\n    )\n    panel = panel.merge(daily_stats, on=\"date\", how=\"left\", sort=False)\n\n    own_valid = panel[\"pct_chg\"].notna()\n    panel[\"mkt_count_excl\"] = panel[\"valid_count\"] - own_valid.astype(\"int64\")\n    panel[\"mkt_sum_excl\"] = panel[\"valid_sum\"] - panel[\"pct_chg\"].fillna(0.0)\n\n    # 剔除当前股票自身后的等权市场收益，min_periods=20。\n    # 对当日自身 PCT_CHG 缺失的股票，仅在需要构造 beta 配对时使用；\n    # 最终因子仍要求当日自身 PCT_CHG 有效，因此停牌或缺失日不会输出非缺失因子。\n    count_excl = panel[\"mkt_count_excl\"]\n    denom = count_excl.where(count_excl > 0)\n    panel[\"market_shock\"] = (panel[\"mkt_sum_excl\"] / denom).where(\n        count_excl >= 20, float(\"nan\")\n    )\n\n    # 按证券、交易日排序，用于分组滚动计算。\n    panel = panel.sort_values([\"instrument\", \"date\"]).copy()\n\n    # 滚动 beta 的配对要求：个股收益与剔除自身市场收益同时有效。\n    pair_valid = panel[\"pct_chg\"].notna() & panel[\"market_shock\"].notna()\n    panel[\"_pair_valid\"] = pair_valid.astype(float)\n    panel[\"_x\"] = panel[\"pct_chg\"].where(pair_valid, 0.0)\n    panel[\"_y\"] = panel[\"market_shock\"].where(pair_valid, 0.0)\n    panel[\"_xx\"] = panel[\"_x\"] * panel[\"_x\"]\n    panel[\"_yy\"] = panel[\"_y\"] * panel[\"_y\"]\n    panel[\"_xy\"] = panel[\"_x\"] * panel[\"_y\"]\n\n    roll_cols = [\"_pair_valid\", \"_x\", \"_y\", \"_xx\", \"_yy\", \"_xy\"]\n\n    grouped = panel.groupby(\"instrument\", sort=False, group_keys=False)\n    rolled = grouped[roll_cols].rolling(window=60, min_periods=1).sum()\n\n    if isinstance(rolled.index, pd.MultiIndex):\n        rolled = rolled.reset_index(level=0, drop=True)\n\n    rolled = rolled.rename(\n        columns={\n            \"_pair_valid\": \"roll_n\",\n            \"_x\": \"roll_sx\",\n            \"_y\": \"roll_sy\",\n            \"_xx\": \"roll_sxx\",\n            \"_yy\": \"roll_syy\",\n            \"_xy\": \"roll_sxy\",\n        }\n    )\n    panel = panel.join(rolled)\n\n    # t 日使用 t-1 至 t-60 的窗口，因此对已滚动汇总结果再做组内 shift(1)。\n    shifted_cols = [\n        \"roll_n\",\n        \"roll_sx\",\n        \"roll_sy\",\n        \"roll_sxx\",\n        \"roll_syy\",\n        \"roll_sxy\",\n    ]\n    grouped_shift = panel.groupby(\"instrument\", sort=False, group_keys=False)\n    shifted = grouped_shift[shifted_cols].shift(1)\n    shifted = shifted.rename(\n        columns={\n            \"roll_n\": \"prev_n\",\n            \"roll_sx\": \"prev_sx\",\n            \"roll_sy\": \"prev_sy\",\n            \"roll_sxx\": \"prev_sxx\",\n            \"roll_syy\": \"prev_syy\",\n            \"roll_sxy\": \"prev_sxy\",\n        }\n    )\n    panel = panel.join(shifted)\n\n    n = panel[\"prev_n\"]\n    sx = panel[\"prev_sx\"]\n    sy = panel[\"prev_sy\"]\n    sxx = panel[\"prev_sxx\"]\n    syy = panel[\"prev_syy\"]\n    sxy = panel[\"prev_sxy\"]\n\n    # 样本协方差与市场方差，ddof=1。\n    cov_num = sxy - sx * sy / n\n    var_num = syy - sy * sy / n\n\n    cov = cov_num / (n - 1.0)\n    market_var = var_num / (n - 1.0)\n\n    valid_beta = n.ge(20) & market_var.gt(0)\n    beta = cov / market_var\n    beta = beta.where(valid_beta, float(\"nan\"))\n\n    panel[\"beta\"] = beta\n\n    # 因子 = 当日剔除自身的市场冲击 * 滞后 1 日滚动 beta。\n    factor = panel[\"market_shock\"] * panel[\"beta\"]\n\n    # 当日自身 PCT_CHG 缺失、停牌或无行情时，因子保留 NaN。\n    factor = factor.where(panel[\"pct_chg\"].notna(), float(\"nan\"))\n\n    # 非有限值转为 NaN。\n    factor = factor.where(\n        factor.notna()\n        & (factor != float(\"inf\"))\n        & (factor != float(\"-inf\")),\n        float(\"nan\"),\n    )\n\n    panel[\"factor\"] = factor\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_pctchange"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_pctchange AS \"s_dq_pctchange\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [
+          "L190 F841 Local variable `sxx` is assigned to but never used"
+        ],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "7_999112621_1660572964167703849.md",
+      "code_file": "InsuranceEquityMarketExposure.py",
+      "sql_file": "InsuranceEquityMarketExposure.sql"
+    },
+    {
+      "name": "InsuranceValuationRepair",
+      "entity": "具备观察日有效且为正的日频PB、PE，并具备观察日可得最新已披露净利润同比数据的股票",
+      "family": "估值修复",
+      "logic": "原文在中期业绩符合预期、资负共振、盈利与股东回报稳定的条件下，看好低P/EV、P/B、P/E险企的估值低位修复；传导为低估值提供安全边际，核心盈利改善提供修复触发，二者同时较强时预期相对收益更高。由于公司口径每股内含价值EVPS在Wind字段中不可得，本定义不强行使用P/EV，而用原文估值表同样列示的P/B和P/E作为日频估值锚，并用最新已披露净利润同比作为核心盈利改善代理。个股差异来自每只股票自身的PB、PE和净利润同比；每日PB/PE变化改变估值分位，盈利同比在公告更新时改变改善分位，同日截面排序比较，不使用固定公司或行业名单。",
+      "formula": "-1 * (CS_RANK_PCT(PB) + CS_RANK_PCT(PE)) / 2 + CS_RANK_PCT(NET_PROFIT_YOY)",
+      "operators": {
+        "CS_RANK_PCT": "每个A股交易日，对全部输入值非缺失且估值口径有效的股票按输入值升序排名并转换为0到1百分位，并列取平均秩；不分组；缺失值不参与排名。PB、PE仅正值参与，公式外层取负以表示估值越低得分越高；NET_PROFIT_YOY排名越高表示盈利改善越强。"
+      },
+      "inputs": {
+        "PB": "每只股票观察日日频市净率，倍，来自日度估值快照；仅正值有效，非正或缺失按缺失处理。",
+        "PE": "每只股票观察日日频市盈率，倍，来自日度估值快照；仅正值有效，非正或缺失按缺失处理。",
+        "NET_PROFIT_YOY": "每只股票观察日可得最新已披露净利润同比增速，小数；按报告期公告日或披露日对齐，同口径上年同期基数由上游按当时可得版本提供；缺失保留缺失。"
+      },
+      "daily_update_variables": [
+        "PB",
+        "PE"
+      ],
+      "daily_change_mechanism": "每日新的PB、PE观测进入同日截面排名，改变估值分位并改变因子值；净利润同比仅在公告更新时变化，但每日估值观测持续参与计算。",
+      "low_frequency_dependency": true,
+      "period": "日频输出，以A股交易日为观察日；PB、PE取观察日日度估值快照；NET_PROFIT_YOY取观察日已披露最新报告期，按公告日对齐；2020-01-01之前记录不读取，窗口或基期不足时保留缺失。",
+      "comparison": "同日所有具备有效PB、PE和净利润同比的股票横截面百分位比较；PB/PE估值分位取负向、净利润同比改善分位取正向；因子越高表示相对估值越低且盈利改善越强。未使用固定公司、行业或指数成分筛选。",
+      "expected_direction": 1,
+      "assumptions": [
+        "上一版因AShareInsuranceIndicator无法映射公司口径每股内含价值EVPS而失败；本版删除P/EV及EVPS输入，不使用寿险子口径或总股本单独换算EVPS。",
+        "P/B和P/E是原文估值表中同样列示的估值口径，作为EVPS不可得时的日频替代估值锚；该替代属于数据可得性下的研究约定，不声称原文以P/B、P/E替代P/EV。",
+        "净利润同比作为核心盈利改善的通用代理；原文还提及NBV、营运利润等保险指标，但本定义不额外引入不可稳定对齐的专属低频字段。",
+        "PB、PE非正或缺失时该股票当日不参与排名；不插值、不回填。",
+        "财务同比按观察日实际可得版本对齐；若无同口径上年同期基数或公告日不可得，则保留缺失。",
+        "估值分位和盈利改善分位等权相加为研究约定，不代表原文权重或收益承诺。",
+        "排名在同一交易日全部有效股票中进行，不使用案例公司代码、案例数值、行业成分或固定股票池作为参数。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "个股日频市净率PB和市盈率PE，按A股交易日对齐；PB、PE仅保留正值，非正或缺失按缺失处理；用于构造同日估值分位"
+          ]
+        },
+        {
+          "table": "AShareFinancialIndicator",
+          "requirements": [
+            "个股最新已披露净利润同比增速NET_PROFIT_YOY，按报告期公告日或披露日可得版本对齐，不使用未来修正值；同口径上年同期基数须由上游按当时可得披露口径提供；缺失保留缺失"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16",
+          "line_start": 38,
+          "line_end": 38,
+          "quote": "投资建议：上市险企中期业绩报已全部披露，业绩整体符合预期，资负共振带动险企业绩持续向好。长期估值中枢仍受利率以及资负匹配水平影响，预计上市险企持续优化资产配置，稳健增配权益资产，提升综合投资收益，稳定公司利润与股东回报，看好估值低位修复，维持行业“增持”评级。个股方面，推荐中国平安/中国太保/新华保险/中国财险/中国人寿/中国人民保险集团。 "
+        },
+        {
+          "source_id": "report_s122",
+          "line_start": 366,
+          "line_end": 366,
+          "quote": "上市险企中期业绩报已全部披露，业绩整体符合预期，资负共振带动险企业绩持续向好。长期估值中枢仍受利率以及资负匹配水平影响，预计上市险企持续优化资产配置，稳健增配权益资产，提升综合投资收益，稳定公司利润与股东回报，看好估值低位修复，维持行业“增持”评级。个股方面，推荐中国平安/中国太保/新华保险/中国财险/中国人寿/中国人民保险集团。 "
+        },
+        {
+          "source_id": "report_s124",
+          "line_start": 370,
+          "line_end": 404,
+          "quote": "| EVPS| 2024A| 2025A| 2026E| 2027E| 2028E| P/EV| 2024A| 2025A| 2026E| 2027E| 2028E| 评级 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 中国平安| 78.10| 82.60| 87.30| 92.80| 98.70| 中国平安| 0.72| 0.68| 0.64| 0.60| 0.57| 增持 |\n| 新华保险| 82.80| 92.30| 100.00| 109.30| 120.20| 新华保险| 0.72| 0.65| 0.60| 0.55| 0.50| 增持 |\n| 中国太保| 58.40| 63.70| 69.40| 75.80| 82.90| 中国太保| 0.54| 0.50| 0.46| 0.42| 0.38| 增持 |\n| 中国人寿| 49.60| 51.90| 57.30| 63.00| 69.30| 中国人寿| 0.77| 0.74| 0.67| 0.61| 0.55| 增持 |\n| 中国人保H| 3.39| 3.61| 3.90| 4.49| 5.33| 中国人保H| 1.41| 1.32| 1.23| 1.06| 0.90| 增持 |\n| 中国太平H| 48.58| 58.16| 67.58| 77.86| 83.59| 中国太平H| 0.43| 0.36| 0.31| 0.27| 0.25| 增持 |\n| 阳光保险H| 10.06| 10.50| 11.31| 12.03| 12.68| 阳光保险H| 0.30| 0.29| 0.27| 0.25| 0.24| 增持 |\n| 友邦保险H| 6.37| 7.31| 8.08| 8.79| 9.59| 友邦保险H| 1.54| 1.34| 1.21| 1.12| 1.02| 增持 |\n| 保诚H| 16.64| 14.84| 16.88| 17.82| 18.86| 保诚H| 0.84| 0.94| 0.83| 0.79| 0.74| 增持 |\n| EPS| 2024A| 2025A| 2026E| 2027E| 2028E| P/E| 2024A| 2025A| 2026E| 2027E| 2028E| 评级 |\n| 中国平安| 6.95| 7.44| 8.04| 8.64| 9.27| 中国平安| 8.04| 7.51| 6.95| 6.46| 6.02| 增持 |\n| 新华保险| 8.41| 11.63| 12.07| 12.96| 14.32| 新华保险| 7.11| 5.14| 4.95| 4.61| 4.18| 增持 |\n| 中国太保| 4.67| 5.56| 5.71| 6.18| 6.77| 中国太保| 6.80| 5.71| 5.56| 5.14| 4.69| 增持 |\n| 中国人寿| 3.78| 5.45| 5.75| 6.31| 6.91| 中国人寿| 10.12| 7.02| 6.66| 6.06| 5.54| 增持 |\n| 中国人保H| 0.95| 1.04| 1.06| 1.08| 1.10| 中国人保H| 5.03| 4.59| 4.51| 4.42| 4.34| 增持 |\n| 中国太平H| 2.35| 7.53| 5.99| 6.39| 6.66| 中国太平H| 7.78| 2.43| 3.05| 2.86| 2.75| 增持 |\n| 阳光保险H| 0.47| 0.55| 0.58| 0.66| 0.72| 阳光保险H| 6.50| 5.55| 5.26| 4.63| 4.24| 增持 |\n| 友邦保险H| 0.63| 0.59| 0.87| 0.99| 1.15| 友邦保险H| 15.58| 16.64| 11.28| 9.91| 8.53| 增持 |\n| 中国财险H| 1.45| 1.82| 1.97| 2.07| 2.21| 中国财险H| 9.75| 7.77| 7.64| 7.56| 7.52| 增持 |\n| 众安在线H| 0.41| 0.65| 0.97| 1.01| 1.06| 众安在线H| 25.34| 15.98| 10.71| 10.29| 9.80| 增持 |\n| 保诚H| 0.86| 1.56| 1.36| 1.39| 1.46| 保诚H| 16.30| 8.98| 10.30| 10.08| 9.60| 增持 |\n| BPS| 2024A| 2025A| 2026E| 2027E| 2028E| P/B| 2024A| 2025A| 2026E| 2027E| 2028E| 评级 |\n| 中国平安| 50.99| 55.25| 58.83| 62.41| 66.05| 中国平安| 1.10| 1.01| 0.95| 0.89| 0.85| 增持 |\n| 新华保险| 30.85| 35.75| 39.64| 44.44| 48.57| 新华保险| 1.94| 1.67| 1.51| 1.35| 1.23| 增持 |\n| 中国太保| 30.29| 31.41| 33.35| 34.89| 36.51| 中国太保| 1.05| 1.01| 0.95| 0.91| 0.87| 增持 |\n| 中国人寿| 18.03| 21.06| 23.51| 25.64| 28.10| 中国人寿| 2.12| 1.82| 1.63| 1.49| 1.36| 增持 |\n| 中国人保H| 6.08| 6.99| 7.20| 7.37| 7.53| 中国人保H| 0.79| 0.68| 0.66| 0.65| 0.63| 增持 |\n| 中国太平H| 24.23| 30.92| 33.41| 35.72| 37.66| 中国太平H| 0.85| 0.67| 0.62| 0.58| 0.55| 增持 |\n| 阳光保险H| 5.40| 5.06| 5.35| 5.71| 6.08| 阳光保险H| 0.57| 0.60| 0.57| 0.53| 0.50| 增持 |\n| 友邦保险H| 3.74| 4.12| 4.47| 4.78| 5.14| 友邦保险H| 2.62| 2.38| 2.20| 2.05| 1.91| 增持 |\n| 中国财险H| 11.60| 12.86| 13.91| 14.98| 16.15| 中国财险H| 1.22| 1.10| 1.02| 0.96| 0.90| 增持 |\n| 众安在线H| 14.24| 15.11| 16.17| 17.28| 18.45| 众安在线H| 0.73| 0.69| 0.64| 0.60| 0.56| 增持 |\n| 保诚H| 6.58| 7.89| 8.30| 8.52| 8.94| 保诚H| 2.13| 1.78| 1.69| 1.64| 1.57| 增持 |"
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "adjustment": "上一版因AShareInsuranceIndicator无法映射公司口径每股内含价值EVPS而失败。本版删除P/EV、CLOSE/EVPS和EVPS输入，不再尝试用寿险子口径或总股本单独换算EVPS；保留估值低位+核心盈利改善→估值修复机制，改用原文估值表同样列示且日频可得的P/B、P/E作为估值锚，以最新已披露净利润同比作为基本面改善代理。候选表仅保留AShareEODDerivativeIndicator和AShareFinancialIndicator；公式和输入均按日频PB/PE与公告日对齐的盈利同比逐股计算。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "投资逻辑成立：低P/EV、P/B且核心指标改善的险企存在估值修复空间。日频可用每日价格与一致预期EVPS/EPS/BPS计算估值分位；截面可用各险企估值指标形成同日差异。",
+          "generalization": {
+            "core_mechanism": "低P/EV、P/B且核心指标改善→估值修复；估值越低且基本面改善越明显，相对收益越高。",
+            "generalized_logic": "对具备EVPS/EPS/BPS一致预期和每日价格的上市险企，可用每日估值分位与核心指标改善代理构造估值修复因子；可迁移至其他有内含价值或账面价值锚的金融企业，但需保留估值口径和基本面改善条件。",
+            "removed_constraints": [
+              "解除原文仅列示的六家险企限制",
+              "解除A/H和保险指数成分限制",
+              "解除中报披露时点限制"
+            ],
+            "retained_constraints": [
+              "保留低估值到估值修复的传导",
+              "保留P/EV、P/B等估值口径",
+              "保留核心指标改善或盈利稳定条件，避免纯低估值陷阱"
+            ],
+            "proxies": [
+              "P/EV、P/B、P/E及估值分位作为每日估值代理；失效于价值陷阱、会计口径差异或预期数据缺失时",
+              "一致预期EVPS/EPS/BPS作为分母代理；失效于预测滞后或覆盖不足",
+              "净利润/NBV/营运利润增速作为低频基本面改善验证"
+            ],
+            "daily_driver": "每日股价与一致预期EVPS/EPS/BPS变化所隐含的估值分位",
+            "cross_section": "各险企P/EV、P/B、P/E和估值分位不同，形成同日估值修复空间差异"
+          }
+        }
+      ],
+      "definition_sha256": "5581827589023dfbbb816d021ded319e7b9093c022c643a151e1dc81a8e6145d",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceValuationRepair",
+            "entity": "具备每日价格、PB/PE、EVPS和净利润同比数据的股票",
+            "family": "估值修复",
+            "logic": "低P/EV、P/B、P/E且核心盈利指标改善的险企存在估值修复空间；估值越低且盈利改善越明显，相对收益越高。因子用每日价格与EVPS、PB、PE构造估值分位，用净利润同比构造基本面改善分位，个股差异来自各自估值和盈利改善程度。",
+            "formula": "-1 * (cs_rank_pct(CLOSE / EVPS) + cs_rank_pct(PB) + cs_rank_pct(PE)) / 3 + cs_rank_pct(NET_PROFIT_YOY)",
+            "operators": {
+              "CS_RANK_PCT": "按交易日对输入变量在全部有效股票中计算百分位排名，0到1，值越大排名越高，并列取平均秩；不分组。"
+            },
+            "inputs": {
+              "CLOSE": "每只股票当日收盘价，元，日频，交易日收盘后可得。",
+              "EVPS": "每只股票最新已披露每股内含价值，元/股，低频，按公告日可得版本对齐；非正或缺失剔除。",
+              "PB": "每只股票当日市净率，倍，日频。",
+              "PE": "每只股票当日市盈率，倍，日频。",
+              "NET_PROFIT_YOY": "每只股票最新已披露净利润同比增速，小数，低频，按报告期公告日可得版本对齐。"
+            },
+            "daily_update_variables": [
+              "CLOSE",
+              "PB",
+              "PE"
+            ],
+            "daily_change_mechanism": "每日CLOSE、PB、PE更新估值排名，因子值随价格和估值变化；EVPS和净利润同比仅在公告更新时变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；估值用当日价格和当日PB/PE；EVPS和净利润同比取观察日可得最新报告期；缺失保留缺失。",
+            "comparison": "同日截面百分位比较；估值越低、盈利改善越高，因子值越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "P/EV用收盘价/最新EVPS计算；EVPS缺失或非正时剔除。",
+              "PB、PE取日度估值表；负PE或缺失按缺失处理。",
+              "净利润同比取最新报告期，按公告日可得版本对齐，不使用未来修正值。",
+              "百分位排名并列取平均秩；因子为估值与盈利改善的等权组合，权重为研究约定。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价CLOSE，按交易日对齐"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股日度PB、PE估值指标，按交易日对齐"
+                ]
+              },
+              {
+                "table": "AShareInsuranceIndicator",
+                "requirements": [
+                  "个股最新已披露每股内含价值EVPS，按公告日可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "个股最新已披露净利润同比增速NET_PROFIT_YOY，按报告期公告日可得版本对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "6297b8994167f50552bf248c9283c61a83793ea302632ff38cef0aa158b17a3a"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareInsuranceIndicator 未提供可直接映射的每股内含价值 EVPS 字段；现有内含价值字段为寿险总量口径，不能替代按公告日对齐的每股口径"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareInsuranceIndicator 未提供可直接映射的每股内含价值 EVPS 字段；现有内含价值字段为寿险总量口径，不能替代按公告日对齐的每股口径"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日收盘价CLOSE，按交易日对齐；用于计算CLOSE/EVPS及估值分位"
+              ]
+            },
+            {
+              "table": "AShareEODDerivativeIndicator",
+              "requirements": [
+                "个股日度市净率PB、市盈率PE，按交易日对齐；负PE或缺失按缺失处理"
+              ]
+            },
+            {
+              "table": "AShareInsuranceIndicator",
+              "requirements": [
+                "个股最新已披露公司口径内含价值总量或每股内含价值EVPS，按公告日可得版本对齐；非正或缺失剔除；不能仅用寿险子口径替代公司口径"
+              ]
+            },
+            {
+              "table": "AShareCapitalization",
+              "requirements": [
+                "个股总股本，按公告日或除权日对齐，用于将公司口径内含价值总量换算为每股内含价值EVPS；与内含价值披露版本匹配"
+              ]
+            },
+            {
+              "table": "AShareFinancialIndicator",
+              "requirements": [
+                "个股最新已披露净利润同比增速NET_PROFIT_YOY，按报告期公告日可得版本对齐；缺失保留缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "EVPS 缺少可映射字段：AShareInsuranceIndicator 仅有寿险口径内含价值、有效业务价值和新业务价值，未提供公司口径内含价值总量或每股内含价值 EVPS；AShareCapitalization 的总股本无法在缺少公司口径内含价值总量时单独换算 EVPS，且不得以寿险子口径替代公司口径。因必需 EVPS 字段缺失，mapping 为空。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：EVPS 缺少可映射字段：AShareInsuranceIndicator 仅有寿险口径内含价值、有效业务价值和新业务价值，未提供公司口径内含价值总量或每股内含价值 EVPS；AShareCapitalization 的总股本无法在缺少公司口径内含价值总量时单独换算 EVPS，且不得以寿险子口径替代公司口径。因必需 EVPS 字段缺失，mapping 为空。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceValuationRepair",
+            "entity": "具备观察日有效且为正的日频PB、PE，并具备观察日可得最新已披露净利润同比数据的股票",
+            "family": "估值修复",
+            "logic": "原文在中期业绩符合预期、资负共振、盈利与股东回报稳定的条件下，看好低P/EV、P/B、P/E险企的估值低位修复；传导为低估值提供安全边际，核心盈利改善提供修复触发，二者同时较强时预期相对收益更高。由于公司口径每股内含价值EVPS在Wind字段中不可得，本定义不强行使用P/EV，而用原文估值表同样列示的P/B和P/E作为日频估值锚，并用最新已披露净利润同比作为核心盈利改善代理。个股差异来自每只股票自身的PB、PE和净利润同比；每日PB/PE变化改变估值分位，盈利同比在公告更新时改变改善分位，同日截面排序比较，不使用固定公司或行业名单。",
+            "formula": "-1 * (CS_RANK_PCT(PB) + CS_RANK_PCT(PE)) / 2 + CS_RANK_PCT(NET_PROFIT_YOY)",
+            "operators": {
+              "CS_RANK_PCT": "每个A股交易日，对全部输入值非缺失且估值口径有效的股票按输入值升序排名并转换为0到1百分位，并列取平均秩；不分组；缺失值不参与排名。PB、PE仅正值参与，公式外层取负以表示估值越低得分越高；NET_PROFIT_YOY排名越高表示盈利改善越强。"
+            },
+            "inputs": {
+              "PB": "每只股票观察日日频市净率，倍，来自日度估值快照；仅正值有效，非正或缺失按缺失处理。",
+              "PE": "每只股票观察日日频市盈率，倍，来自日度估值快照；仅正值有效，非正或缺失按缺失处理。",
+              "NET_PROFIT_YOY": "每只股票观察日可得最新已披露净利润同比增速，小数；按报告期公告日或披露日对齐，同口径上年同期基数由上游按当时可得版本提供；缺失保留缺失。"
+            },
+            "daily_update_variables": [
+              "PB",
+              "PE"
+            ],
+            "daily_change_mechanism": "每日新的PB、PE观测进入同日截面排名，改变估值分位并改变因子值；净利润同比仅在公告更新时变化，但每日估值观测持续参与计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；PB、PE取观察日日度估值快照；NET_PROFIT_YOY取观察日已披露最新报告期，按公告日对齐；2020-01-01之前记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "同日所有具备有效PB、PE和净利润同比的股票横截面百分位比较；PB/PE估值分位取负向、净利润同比改善分位取正向；因子越高表示相对估值越低且盈利改善越强。未使用固定公司、行业或指数成分筛选。",
+            "expected_direction": 1,
+            "assumptions": [
+              "上一版因AShareInsuranceIndicator无法映射公司口径每股内含价值EVPS而失败；本版删除P/EV及EVPS输入，不使用寿险子口径或总股本单独换算EVPS。",
+              "P/B和P/E是原文估值表中同样列示的估值口径，作为EVPS不可得时的日频替代估值锚；该替代属于数据可得性下的研究约定，不声称原文以P/B、P/E替代P/EV。",
+              "净利润同比作为核心盈利改善的通用代理；原文还提及NBV、营运利润等保险指标，但本定义不额外引入不可稳定对齐的专属低频字段。",
+              "PB、PE非正或缺失时该股票当日不参与排名；不插值、不回填。",
+              "财务同比按观察日实际可得版本对齐；若无同口径上年同期基数或公告日不可得，则保留缺失。",
+              "估值分位和盈利改善分位等权相加为研究约定，不代表原文权重或收益承诺。",
+              "排名在同一交易日全部有效股票中进行，不使用案例公司代码、案例数值、行业成分或固定股票池作为参数。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股日频市净率PB和市盈率PE，按A股交易日对齐；PB、PE仅保留正值，非正或缺失按缺失处理；用于构造同日估值分位"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "个股最新已披露净利润同比增速NET_PROFIT_YOY，按报告期公告日或披露日可得版本对齐，不使用未来修正值；同口径上年同期基数须由上游按当时可得披露口径提供；缺失保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "adjustment": "上一版因AShareInsuranceIndicator无法映射公司口径每股内含价值EVPS而失败。本版删除P/EV、CLOSE/EVPS和EVPS输入，不再尝试用寿险子口径或总股本单独换算EVPS；保留估值低位+核心盈利改善→估值修复机制，改用原文估值表同样列示且日频可得的P/B、P/E作为估值锚，以最新已披露净利润同比作为基本面改善代理。候选表仅保留AShareEODDerivativeIndicator和AShareFinancialIndicator；公式和输入均按日频PB/PE与公告日对齐的盈利同比逐股计算。",
+            "definition_sha256": "5581827589023dfbbb816d021ded319e7b9093c022c643a151e1dc81a8e6145d"
+          },
+          "adjustment": "上一版因AShareInsuranceIndicator无法映射公司口径每股内含价值EVPS而失败。本版删除P/EV、CLOSE/EVPS和EVPS输入，不再尝试用寿险子口径或总股本单独换算EVPS；保留估值低位+核心盈利改善→估值修复机制，改用原文估值表同样列示且日频可得的P/B、P/E作为估值锚，以最新已披露净利润同比作为基本面改善代理。候选表仅保留AShareEODDerivativeIndicator和AShareFinancialIndicator；公式和输入均按日频PB/PE与公告日对齐的盈利同比逐股计算。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new",
+                  "s_val_pe"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "s_fa_yoynetprofit",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_InsuranceValuationRepair(df):\n    \"\"\"\n    计算保险估值修复因子 InsuranceValuationRepair。\n\n    因子定义：\n        -1 * (CS_RANK_PCT(PB) + CS_RANK_PCT(PE)) / 2 + CS_RANK_PCT(NET_PROFIT_YOY)\n\n    其中：\n        PB、PE 为观察日日度估值快照，仅正值有效；\n        NET_PROFIT_YOY 为观察日当时最新已披露报告期的净利润同比增速；\n        每个交易日仅对 PB、PE、NET_PROFIT_YOY 均有效且 PB/PE 为正的同一批股票\n        构建统一截面，并分别计算三个截面百分位排名；\n        PB、PE 排名取负向，净利润同比排名取正向。\n\n    输出为 2020-01-01 起的 A 股交易日日频数据，列仅含 date、instrument、factor。\n    \"\"\"\n    required_columns = {\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\", \"trade_dt\", \"s_val_pb_new\", \"s_val_pe\"\n        ],\n        \"AShareFinancialIndicator\": [\n            \"s_info_windcode\", \"report_period\", \"ann_dt\", \"s_fa_yoynetprofit\", \"opdate\"\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表与字段是否齐备\n    for table, cols in required_columns.items():\n        if table not in df or not isinstance(df[table], pd.DataFrame):\n            raise ValueError(f\"缺少输入表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"输入表 {table} 缺少字段: {missing}\")\n\n    def _parse_date(series):\n        \"\"\"统一解析 Wind 日期字段，兼容 YYYYMMDD、YYYY-MM-DD 及带时间戳格式。\"\"\"\n        s = series.astype(\"string\").str.strip()\n        s = s.str.replace(r\"\\.0$\", \"\", regex=True)\n        return pd.to_datetime(s, errors=\"coerce\", format=\"mixed\")\n\n    # 交易日历：仅保留 2020-01-01 起的 A 股交易日\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"trade_days\"] = _parse_date(cal[\"trade_days\"])\n    trade_days = cal[\"trade_days\"].dropna().drop_duplicates().sort_values()\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n    trade_days = trade_days[trade_days >= start_date]\n    if trade_days.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    end_date = trade_days.max()\n\n    # 日度估值快照\n    eod = df[\"AShareEODDerivativeIndicator\"][\n        required_columns[\"AShareEODDerivativeIndicator\"]\n    ].copy()\n    eod[\"date\"] = _parse_date(eod[\"trade_dt\"])\n    eod[\"instrument\"] = eod[\"s_info_windcode\"].astype(\"string\")\n    eod[\"pb\"] = pd.to_numeric(eod[\"s_val_pb_new\"], errors=\"coerce\")\n    eod[\"pe\"] = pd.to_numeric(eod[\"s_val_pe\"], errors=\"coerce\")\n\n    for col in [\"pb\", \"pe\"]:\n        eod[col] = eod[col].replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n        eod.loc[eod[col] <= 0, col] = float(\"nan\")\n\n    eod = eod.dropna(subset=[\"date\", \"instrument\"])\n    eod = eod[eod[\"date\"].isin(trade_days)]\n    eod = eod[(eod[\"date\"] >= start_date) & (eod[\"date\"] <= end_date)]\n    if eod.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 同一证券同一交易日保留一条日度估值快照\n    eod = eod.sort_values(\n        [\"date\", \"instrument\", \"pb\", \"pe\"], na_position=\"last\"\n    ).drop_duplicates([\"date\", \"instrument\"], keep=\"first\")\n\n    panel = eod[[\"date\", \"instrument\", \"pb\", \"pe\"]].copy()\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    panel[\"_row_id\"] = range(len(panel))\n\n    # 财务指标：净利润同比，按公告日对齐当时可得的最新报告期版本\n    fin = df[\"AShareFinancialIndicator\"][\n        required_columns[\"AShareFinancialIndicator\"]\n    ].copy()\n    fin[\"instrument\"] = fin[\"s_info_windcode\"].astype(\"string\")\n    fin[\"report_period\"] = _parse_date(fin[\"report_period\"])\n    fin[\"ann_dt\"] = _parse_date(fin[\"ann_dt\"])\n    fin[\"opdate\"] = _parse_date(fin[\"opdate\"])\n    fin[\"yoy\"] = pd.to_numeric(fin[\"s_fa_yoynetprofit\"], errors=\"coerce\")\n    fin[\"yoy\"] = fin[\"yoy\"].replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n\n    fin = fin.dropna(subset=[\"instrument\", \"report_period\", \"ann_dt\"]).copy()\n\n    max_obs_date = panel[\"date\"].max()\n    fin = fin[\n        (fin[\"ann_dt\"] >= start_date)\n        & (fin[\"ann_dt\"] <= max_obs_date)\n    ].copy()\n\n    if fin.empty:\n        panel[\"yoy\"] = float(\"nan\")\n    else:\n        # 同一证券、报告期、公告日下确定唯一版本；opdate 用于同一公告日的确定性选择\n        fin = fin.sort_values(\n            [\"ann_dt\", \"instrument\", \"report_period\", \"opdate\", \"yoy\"],\n            na_position=\"first\"\n        ).reset_index(drop=True)\n        fin = fin.drop_duplicates(\n            [\"instrument\", \"report_period\", \"ann_dt\"], keep=\"last\"\n        )\n\n        # 每个报告期首次可得日期\n        period_avail = fin.groupby(\n            [\"instrument\", \"report_period\"], as_index=False\n        )[\"ann_dt\"].min()\n        period_avail = period_avail.rename(columns={\"ann_dt\": \"avail_date\"})\n        period_avail = period_avail.sort_values(\n            [\"instrument\", \"avail_date\", \"report_period\"]\n        ).reset_index(drop=True)\n\n        # 用累计最大报告期确定观察日当时最新已披露报告期\n        period_avail[\"_period_ns\"] = period_avail[\"report_period\"].astype(\"int64\")\n        period_avail[\"_latest_ns\"] = period_avail.groupby(\n            \"instrument\", sort=False\n        )[\"_period_ns\"].cummax()\n        period_avail[\"latest_report_period\"] = pd.to_datetime(\n            period_avail[\"_latest_ns\"], unit=\"ns\", errors=\"coerce\"\n        )\n        period_avail = period_avail.drop(\n            columns=[\"_period_ns\", \"_latest_ns\"]\n        )\n\n        period_avail = period_avail.sort_values(\n            [\"instrument\", \"avail_date\", \"report_period\"]\n        ).drop_duplicates([\"instrument\", \"avail_date\"], keep=\"last\")\n\n        step = period_avail[\n            [\"avail_date\", \"instrument\", \"latest_report_period\"]\n        ].sort_values([\"avail_date\", \"instrument\"]).reset_index(drop=True)\n\n        # 观察日 -> 当时最新已披露报告期\n        panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        panel = pd.merge_asof(\n            panel,\n            step,\n            left_on=\"date\",\n            right_on=\"avail_date\",\n            by=\"instrument\",\n            direction=\"backward\"\n        )\n\n        # 最新报告期 -> 该报告期在观察日当时最新可得版本\n        left = panel.loc[\n            panel[\"latest_report_period\"].notna(),\n            [\"_row_id\", \"date\", \"instrument\", \"latest_report_period\"]\n        ].copy()\n        left = left.rename(columns={\"latest_report_period\": \"report_period\"})\n        left = left.sort_values(\n            [\"date\", \"instrument\", \"report_period\"]\n        ).reset_index(drop=True)\n\n        right = fin[\n            [\"ann_dt\", \"instrument\", \"report_period\", \"yoy\"]\n        ].sort_values([\"ann_dt\", \"instrument\", \"report_period\"]).reset_index(drop=True)\n\n        if left.empty:\n            panel[\"yoy\"] = float(\"nan\")\n        else:\n            yoy_match = pd.merge_asof(\n                left,\n                right,\n                left_on=\"date\",\n                right_on=\"ann_dt\",\n                by=[\"instrument\", \"report_period\"],\n                direction=\"backward\"\n            )\n            yoy_match = yoy_match[[\"_row_id\", \"yoy\"]]\n            panel = panel.merge(\n                yoy_match, on=\"_row_id\", how=\"left\", validate=\"one_to_one\"\n            )\n\n    # 统一截面：PB、PE、净利润同比均有效且 PB/PE 为正\n    valid_mask = (\n        panel[\"pb\"].notna()\n        & panel[\"pe\"].notna()\n        & panel[\"yoy\"].notna()\n        & (panel[\"pb\"] > 0)\n        & (panel[\"pe\"] > 0)\n    )\n\n    valid = panel.loc[\n        valid_mask, [\"_row_id\", \"date\", \"pb\", \"pe\", \"yoy\"]\n    ].copy()\n\n    if valid.empty:\n        panel[\"factor\"] = float(\"nan\")\n    else:\n        # 在同一批三列均有效的股票内计算截面百分位排名\n        valid[\"pb_rank\"] = valid.groupby(\"date\", sort=False)[\"pb\"].rank(\n            method=\"average\", pct=True, na_option=\"keep\"\n        )\n        valid[\"pe_rank\"] = valid.groupby(\"date\", sort=False)[\"pe\"].rank(\n            method=\"average\", pct=True, na_option=\"keep\"\n        )\n        valid[\"yoy_rank\"] = valid.groupby(\"date\", sort=False)[\"yoy\"].rank(\n            method=\"average\", pct=True, na_option=\"keep\"\n        )\n\n        valid[\"factor\"] = (\n            -1.0 * (valid[\"pb_rank\"] + valid[\"pe_rank\"]) / 2.0\n            + valid[\"yoy_rank\"]\n        )\n        valid[\"factor\"] = valid[\"factor\"].replace(\n            [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n        )\n\n        factor_map = valid.set_index(\"_row_id\")[\"factor\"]\n        panel[\"factor\"] = panel[\"_row_id\"].map(factor_map)\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out[out[\"date\"] >= start_date]\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    out[\"factor\"] = out[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_pb_new",
+              "s_val_pe"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareFinancialIndicator",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "s_fa_yoynetprofit",
+              "opdate"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_pb_new AS \"s_val_pb_new\",\n    w.s_val_pe AS \"s_val_pe\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.s_fa_yoynetprofit AS \"s_fa_yoynetprofit\",\n    w.opdate AS \"opdate\"\nFROM AShareFinancialIndicator w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "截面排名的股票池与定义不一致。当前 CS_RANK_PCT 只在具有当日 EOD 估值记录的股票内分别排名：PB/PE 排名包含了净利润同比缺失的股票，而 NET_PROFIT_YOY 排名又被限制在 EOD 面板内，遗漏了当日有有效净利润同比但无 PB/PE 记录（如停牌）的股票。定义要求对“全部输入值（PB、PE、净利润同比）均非缺失且 PB/PE 为正”的同一批股票按统一截面做百分位排名；应先以三列均有效的股票构建统一截面，再在该截面内计算三个 CS_RANK_PCT，否则百分位分母和因子值都会偏离。"
+          }
+        ]
+      },
+      "source_report": "7_999112621_1660572964167703849.md",
+      "code_file": "InsuranceValuationRepair.py",
+      "sql_file": "InsuranceValuationRepair.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "ae246cba556af9c4bfc273d8adcbb63ab3d7744bca343895cf7ec626b1d8bd25",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T102956_471547Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "ae246cba556af9c4bfc273d8adcbb63ab3d7744bca343895cf7ec626b1d8bd25",
+    "source_line_count": 473,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 3,
+    "Python_Generation": 5,
+    "Semantic_Review": 4,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "7_999112621_1660572964167703849.md",
+  "source_index": 438
+}

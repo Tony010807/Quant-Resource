@@ -1,0 +1,541 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 10,
+    "started": 1797670080.7100759,
+    "tokens": "输入 117,765  输出 244,749  合计 362,514"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "壁仞科技估值（P/S）",
+      "mechanism": "原文指出当前股价对应10.5倍27年P/S，分析师基于16倍27年P/S给予公司1783亿港币目标市值、目标价68.81港币，较当前股价有48%上行空间；估值倍数向目标修复构成投资逻辑。",
+      "causal_chain": "投资判断：维持跑赢行业评级和目标价；传导路径：当前27年P/S 10.5倍→若估值向目标16倍修复→目标市值1783亿港币→目标价68.81港币；预期投资含义：估值修复带来约48%上行空间。",
+      "observable_variables": [
+        "当前股价",
+        "目标价",
+        "当前27年P/S",
+        "目标27年P/S",
+        "目标市值",
+        "上行空间",
+        "历史NTM P/S区间",
+        "可比公司P/S"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s47"
+        },
+        {
+          "source_id": "report_s50"
+        },
+        {
+          "source_id": "report_s24"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有当前P/S相对目标/历史/可比估值折价→估值修复→目标市值和上行空间的投资判断，is_investment_logic成立；每日股价可更新P/S及相对折价，预测收入低频辅助，has_daily_signal成立；不同股票P/S相对自身历史或可比组存在差异，可构造截面，is_cross_sectional成立。三项成立，进入量化。",
+      "generalization": {
+        "core_mechanism": "当前P/S低于目标/历史/可比估值锚→估值修复→目标市值和价格上行。",
+        "generalized_logic": "将壁仞科技特定10.5倍/16倍P/S、1783亿目标市值和68.81目标价替换为个股P/S相对自身历史分位或可比公司P/S折价，适用于有P/S和预测销售额的股票；不保留公司专属目标价常数。",
+        "removed_constraints": [
+          "解除壁仞科技单一公司限定",
+          "解除16倍目标P/S、1783亿目标市值和68.81目标价",
+          "解除48%特定上行空间"
+        ],
+        "retained_constraints": [
+          "必须有可比的P/S口径和预测销售额/收入",
+          "必须有历史或可比估值锚",
+          "估值修复需有合理锚定依据"
+        ],
+        "proxies": [
+          "当前NTM P/S",
+          "历史NTM P/S分位",
+          "可比公司P/S折价",
+          "P/S相对行业均值；局限是估值锚不稳定、预测收入误差、低P/S可能是价值陷阱"
+        ],
+        "daily_driver": "每日股价更新当前P/S及相对历史/可比折价；预测销售额按财报或分析师预测低频更新。",
+        "cross_section": "各股P/S相对自身历史或可比组的折价程度不同，可形成同日截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司已完成头部互联网大客户供应商准入认证并开始批量交付产品；互联网及云厂商具备算力行业较高准入壁垒与大额采购需求，原文判断这为明年收入放量奠定基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有客户准入认证→批量采购→收入放量的投资传导，is_investment_logic成立；但认证状态和批量交付是离散公告事件，客户覆盖与采购需求为低频披露，无法形成每日新增观测，has_daily_signal不成立；该机制可抽象为大客户认证/批量交付事件并比较各公司事件时点与客户覆盖，is_cross_sectional成立。三项未全成立，拒绝进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文指出1H26大模型参数、上下文规模与Agent应用加速迭代，算力行业需求旺盛，带动公司营收同比增长1998%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有AI模型迭代→算力需求→公司营收增长的投资传导，is_investment_logic成立；但模型参数、上下文规模、Agent迭代和营收同比均为低频或离散信息，缺乏每日新增直接观测，has_daily_signal不成立；可用算力收入占比、需求暴露和营收增速构造截面，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "公司今年一代产品发力，下一代BR20X正按计划推进发布与生产工作，原文建议关注相关进展；产品迭代为明年收入放量奠定基础，并影响26/27年收入预测与估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有下一代产品发布/量产→竞争力→客户采购与收入放量的投资传导，is_investment_logic成立；但产品发布和生产进展是离散事件，无法形成每日新增观测，has_daily_signal不成立；可抽象为新产品发布/量产事件并比较各公司进展，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司重视量产交付能力，存货及预付款指标先行；截至2026年6月30日存货余额12.1亿元、较2025年末增长28%，存货及服务相关预付款项15.3亿元、较2025年末增长230%。原文判断锁定核心产业链产能可为下一代产品量产及客户交付提供保障。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有存货/预付款先行增长→锁定供应链产能→量产交付→未来收入放量的投资传导，is_investment_logic成立；但存货和预付款是季度/半年度财务数据，无法形成每日新增观测，has_daily_signal不成立；可用存货/预付款增速和供应链集中度构造截面，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司于2026年7月8日完成H股配售，募资净额约70.4亿港元，原文判断可为供应链备货提供坚实资金支持；配售同时带来股本摊薄，目标价已考虑摊薄。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有配售募资→资金支持备货/交付、同时股本摊薄的投资传导，is_investment_logic成立；但配售完成、货币资金和股本变动是事件或低频数据，无法形成每日新增观测，has_daily_signal不成立；可抽象为股权融资事件并比较募资规模与摊薄率，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "1H26公司净亏损大幅收窄至-3.77亿元，净亏损同比降低76.4%；Non-IFRS期内亏损为-3.37亿元，同比减亏38.9%，业绩符合预期，原文判断盈利能力改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有净亏损/Non-IFRS亏损收窄→盈利质量改善→盈利拐点预期的投资传导，is_investment_logic成立；但净亏损、毛利率等为财报低频数据，无法形成每日新增观测，has_daily_signal不成立；可用亏损收窄幅度和毛利率变化构造截面，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文表格显示1H26营业收入同比增长1998%，同时销售费用率、管理费用率、研发费用率较1H25显著下降，经营亏损率由-1204%收窄至-35%，正文判断亏损大幅收窄。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有收入增长→费用率摊薄→经营亏损率收窄→净亏损改善的投资传导，is_investment_logic成立；但营收、费用率和经营亏损率均为财报低频数据，无法形成每日新增观测，has_daily_signal不成立；可用营收增速与费用率变化构造截面，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "公司自研GPGPU芯片架构，BR106、BR166系列已实现量产交付，率先落地2.5D封装与芯粒（Chiplet）技术，配套自研BIRENSUPA软件栈并兼容主流AI开源框架，建成千卡级商用智算集群，光互连超节点已落地应用；原文判断公司重视产品竞争力，产品获互联网客户认可并开始批量交付。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有技术竞争力→客户认可与准入→批量交付→收入增长的投资传导，is_investment_logic成立；但产品型号、封装技术和集群落地等为离散事件或低频披露，无法形成每日新增观测，has_daily_signal不成立；可用专利、研发、产品发布等代理构造截面，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文明确“公司1H26业绩符合我们预期”，并维持26/27年收入预测、跑赢行业评级和目标价；实际业绩与预期一致，未触发盈利预测下修。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有实际业绩相对分析师预期一致→维持盈利预测和目标价→评级不变的投资传导，可视为预期差机制，is_investment_logic成立；但实际业绩为财报低频，分析师预期修正也非每日直接观测，has_daily_signal不成立；可用业绩surprise和预测修正构造截面，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文盈利预测表显示2027E归属母公司净利润2,102百万元、每股净利润0.81元、市盈率48.1倍，而2026E仍为亏损；2027年扭亏为盈对应估值体系可能从P/S向P/E切换。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有收入放量→归母净利润转正→EPS转正→估值从P/S向P/E切换的投资传导，is_investment_logic成立；但2027E盈利预测为低频分析师数据，无法形成每日新增观测，has_daily_signal不成立；可用扭亏预期和盈利修正构造截面，is_cross_sectional成立。三项未全成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原文提示新产品市场需求风险、供应链安全风险、地缘局势与政策风险；这些风险可能通过需求、产能交付、客户采购或供应链限制影响公司收入与估值。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅列示新产品需求、供应链安全、地缘局势与政策风险，未展开可检验的投资判断和具体传导变量，is_investment_logic不成立；风险事件低频且难以映射为每日新增个股观测，has_daily_signal不成立；地缘/政策多为共同冲击，供应链安全缺乏个股同口径数据，is_cross_sectional不成立。拒绝。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "PSMultipleHistoryDiscount",
+      "entity": "具备正的市销率TTM日度观测、且自身过去252个交易日内有效观测不少于120个的A股股票",
+      "family": "ValuationRepair",
+      "logic": "原文以当前市销率相对估值锚的折价判断估值修复空间：当前股价对应10.5倍27年P/S，低于其16倍目标P/S，且位于历史NTM P/S区间（8x—35.7x）的偏低位置，据此给出1783亿港币目标市值、68.81港币目标价与约48%上行空间。传导机制为：当个股当前市销率显著低于自身历史估值中枢、而销售基本面未同步恶化时，估值倍数向中枢回归将转化为预期收益。个股差异来源是各股当前市销率TTM相对其自身过去252个交易日市销率TTM中位数的偏离程度——偏离由每只股票自己的每日收盘价与自身已公告的TTM营业收入决定，每个交易日随价格更新，因此同日可跨股票比较与排序。以自身历史中位数替代原文的公司专属16倍目标倍数与目标价常数，以TTM实际营业收入口径替代原文27E预测收入口径，保留“价格/销售倍数相对估值锚折价”这一核心机制。",
+      "formula": "1 - PS_TTM / TS_MEDIAN(PS_TTM, 252)",
+      "operators": {
+        "TS_MEDIAN": "对每只股票按其自身交易日序列（仅使用2020-01-01起可得的日度记录，按交易日排序，含当日）计算过去252个交易日内 PS_TTM 的中位数；仅纳入 PS_TTM 为有限正值的观测，缺失与非正值不进入窗口；min_periods=120，有效观测少于120个时返回缺失；不分组、不跨股票、不跨行业；中位数结果对并列不敏感；当前值 PS_TTM 为当日值，若当日 PS_TTM 缺失或非正则整条信号缺失，不以历史值替代。"
+      },
+      "inputs": {
+        "PS_TTM": "个股交易日市销率TTM（倍），日频，交易日收盘后可得，定义为当日收盘价对应的总市值除以最近四个季度已公告营业收入合计（由上游按当日实际可得财务版本计算，不使用后续修正值回填）；缺失或小于等于0时当日信号缺失；用于构成当前值与自身历史锚序列。"
+      },
+      "daily_update_variables": [
+        "PS_TTM"
+      ],
+      "daily_change_mechanism": "每个交易日收盘后新的价格进入市销率TTM，使当日 PS_TTM 变化，从而同时改变折价度的分子与滚动252日窗口内最新纳入的观测，信号值逐日变化并驱动同日截面排序更新；TTM营业收入仅在季度报告公告日切换为新版本，其余交易日沿用当日可得版本，因此新增日频价格观测必然改变信号值。",
+      "low_frequency_dependency": true,
+      "period": "日频输出，以A股交易日为观察日；当前值取当日 PS_TTM，历史锚窗口为含当日在内的过去252个交易日；min_periods=120；2020-01-01之前的原始记录不读取，上市未满或窗口不足的股票保留缺失。",
+      "comparison": "个股当前市销率TTM与其自身过去252个交易日市销率TTM中位数的相对折价：1 - 当前P/S(TTM) / 历史中位数P/S(TTM)；取值越大表示当前相对自身历史估值越低、隐含修复空间越大，在同一交易日内按该值横截面排序比较。",
+      "expected_direction": 1,
+      "assumptions": [
+        "以个股自身过去252个交易日市销率TTM中位数作为估值锚，替代原文未系统披露的16倍目标P/S与历史NTM P/S区间中枢，属于研究约定。",
+        "以市销率TTM（TTM实际营业收入口径）替代原文的27E预测营业收入口径，因一致预测营业收入字段可得性未在表索引中确认；两者同为价格/销售倍数口径，仅期限不同。",
+        "原文的估值修复判断隐含销售基本面不恶化；本因子未引入排除该情形的可观测条件，低P/S相对自身历史可能来自基本面恶化（价值陷阱），该局限如实标记而不做额外剔除。",
+        "市销率TTM由数据源按统一口径（总市值/最近四个季度已公告营业收入）计算；若同一股票历史上口径发生切换，按数据源实际版本使用，不做人工拼接或回填。",
+        "市销率TTM为负或缺失（无收入、负收入或财务未披露）时比值缺乏经济意义，当日信号记为缺失。",
+        "停牌日若无当日行情记录则不产生观测；窗口按该股自身实际交易日序列计数，不按自然日填充。",
+        "候选表中具体物理字段名与数据类型需在Wind_Mapping阶段核对；若该表未提供市销率TTM字段，可按同一口径以日行情收盘价、总股本与TTM营业收入（如AShareEODPrices结合股本与TTM营收来源）在映射阶段落地，不改变本公式的分子分母结构与比较口径。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "个股每个A股交易日的市销率TTM（倍），即当日收盘价对应的总市值/最近四个季度已公告营业收入合计；日频，交易日收盘后更新，含证券代码与交易日字段",
+            "同一表中的交易日字段用于构建每只股票自身的滚动252个交易日市销率TTM序列，历史值与当日值取自同一口径，不使用后续修正值回填",
+            "若该表同时提供流通市值与总市值口径的市销率，统一采用与总市值/总股本一致的口径，并保持当前值与历史锚序列口径一致",
+            "市销率TTM缺失或小于等于0的记录不参与中位数计算"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33",
+          "line_start": 98,
+          "line_end": 98,
+          "quote": "我们考虑到公司下一代产品正在按计划推进，我们维持公司26/27 年收入预测。当前股价对应 10.5 倍 27 年 P/S。我们维持跑赢行业评级，维持基于 16 倍 27 年 P/S 给予公司 1783 亿港币目标市值，维持目标价 68.81 港币（考虑 26 年 7 月 8 日股本摊薄）元港币，较当前股价有 48%上行空间。 "
+        },
+        {
+          "source_id": "report_s47",
+          "line_start": 324,
+          "line_end": 344,
+          "quote": "#### 图表 4：历史 P/S \n![图表 4：历史 P/S ](report-parsed-markdown/research_parsed/20260901/00/cirs_new/figure/figure_18/6_399741_1788223870000_756746951476737624_6.png, \"P/S band (NTM)\n06082.HK\nHKD\n8x\n18.1x\n26.9x\n35.7x\n140\n120\n100\n80\n60\n40\n20\n0\n2026-01\n2026-03\n2026-04\n2026-06\n2026-08\")"
+        },
+        {
+          "source_id": "report_s50",
+          "line_start": 354,
+          "line_end": 375,
+          "quote": "| | | | | | | | | 市销率| | | 市盈率|  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 股票代码公司名称| | 财报货币| 收盘价| | 市值(百市值(百| | | | | | |  |\n| | | | | 万元)| 万港元)| | 2025A| 2026E| 2027E| 2025A| 2026E| 2027E |\n| 06082.HK壁仞科技*| | CNY| 46.62| 103,707| | 120,832| 85.4| 45.2| 10.5| N.M.| N.M.| 48.1 |\n| 港股半导体公司| | | | | | | | | | | |  |\n| 02577.HK英诺赛科| | CNY| 45.70| 35,905| | 41,835| 29.6| 16.3| 9.0| N.M.| N.M.| 130.2 |\n| 09903.HK天数智芯| | CNY| 388.20| 89,715| | 104,530| 86.8| 30.8| 12.4| N.M.| N.M.| 75.2 |\n| 平均值| | | | 62,810| | 73,182| 58.2| 23.5| 10.7| N.M.| N.M.| 102.7 |\n| A股半导体公司| | | | | | | | | | | |  |\n| 688256.SH寒武纪-U| | CNY| 1112.18| 700,263| | 815,901| 107.8| 39.7| 18.4| 340.1| 120.2| 56.6 |\n| 688041.SH海光信息| | CNY| 253.90| 590,878| | 688,454| 41.1| 26.3| 18.0| 232.2| 128.1| 79.9 |\n| 688795.SH 摩尔线程-U| | CNY| 535.89| 252,195| | 293,841| 167.5| 71.4| 44.5| N.M.| N.M.| 657.5 |\n| 688521.SH芯原股份| | CNY| 200.26| 105,450| | 122,863| 33.5| 17.7| 11.6| N.M.| 531.0| 100.7 |\n| 688802.SH沐曦股份-U| | CNY| 691.20| 276,891| | 322,615| 168.4| 75.2| 39.5| N.M.| N.M.| 314.8 |\n| 平均值| | | | 385,135| | 448,735| 103.7| 46.0| 26.4| N.M.| N.M.| 241.9 |\n| 美国半导体公司| | | | | | | | | | | |  |\n| NVDA.US 英伟达(NVIDIA)*| | USD| 217.55| | 35,279,844 41,105,816| | 24.7(a)| 13.0(a)| 7.6(a)| 45.6(a)| 24.0(a)| 14.1(a) |\n| AMD.US| 超威半导体(AMD)*| USD| 465.58| | 5,114,3615,958,926| | 22.2| 15.2| 7.5| 112.4| 64.5| 27.3 |\n| | AVGO.US 博通(BROADCOM)*| USD| 368.79| | 11,806,35313,756,007| | 28.5| 17.1| 10.0| 54.0| 31.8| 18.4 |\n| | | | | | 17,400,186 20,273,583| | | | | | |  |\n注：标*公司为中金覆盖，采用中金预测数据；其余使用市场一致预期 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "adjustment": "上一轮方案Oracle预检报ORA-00942（表或视图不存在），说明原物理实现路径中至少一张候选表（AShareEODPrices收盘价、AShareCapitalization总股本、AShareTTMHistory滚动营业收入）在查询环境不可用，而原逻辑与公式结构本身可行。本轮保留因子名称、candidate_0008、经济机制（当前市销率相对自身历史估值锚的折价→估值修复）以及 1 - 当前P/S / 自身历史中位数 的比较口径，仅更换物理实现路径：不再自行用收盘价×总股本除以TTM营业收入拼接市销率，改为直接使用A股日行情估值指标表中的日度市销率TTM字段作为唯一输入，单表即可同时提供当日值与构成252日历史锚的序列，从根源上移除对总股本表与TTM历史表的依赖，避免重复同一失败方案。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有当前P/S相对目标/历史/可比估值折价→估值修复→目标市值和上行空间的投资判断，is_investment_logic成立；每日股价可更新P/S及相对折价，预测收入低频辅助，has_daily_signal成立；不同股票P/S相对自身历史或可比组存在差异，可构造截面，is_cross_sectional成立。三项成立，进入量化。",
+          "generalization": {
+            "core_mechanism": "当前P/S低于目标/历史/可比估值锚→估值修复→目标市值和价格上行。",
+            "generalized_logic": "将壁仞科技特定10.5倍/16倍P/S、1783亿目标市值和68.81目标价替换为个股P/S相对自身历史分位或可比公司P/S折价，适用于有P/S和预测销售额的股票；不保留公司专属目标价常数。",
+            "removed_constraints": [
+              "解除壁仞科技单一公司限定",
+              "解除16倍目标P/S、1783亿目标市值和68.81目标价",
+              "解除48%特定上行空间"
+            ],
+            "retained_constraints": [
+              "必须有可比的P/S口径和预测销售额/收入",
+              "必须有历史或可比估值锚",
+              "估值修复需有合理锚定依据"
+            ],
+            "proxies": [
+              "当前NTM P/S",
+              "历史NTM P/S分位",
+              "可比公司P/S折价",
+              "P/S相对行业均值；局限是估值锚不稳定、预测收入误差、低P/S可能是价值陷阱"
+            ],
+            "daily_driver": "每日股价更新当前P/S及相对历史/可比折价；预测销售额按财报或分析师预测低频更新。",
+            "cross_section": "各股P/S相对自身历史或可比组的折价程度不同，可形成同日截面差异。"
+          }
+        }
+      ],
+      "definition_sha256": "bba069746ed7f3762ecc1cb35db9d66394beff8496e8d160b1a4b6a6cb9a6e13",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "PSMultipleHistoryDiscount",
+            "entity": "具备正的TTM营业收入、有效总股本与交易日收盘价，且自身P/S(TTM)日序列不少于120个有效观测的股票",
+            "family": "ValuationRepair",
+            "logic": "原文以当前市销率相对估值锚的折价判断估值修复空间：当前股价对应10.5倍27年P/S，低于其16倍目标P/S及历史NTM P/S区间中枢，从而给出目标市值与约48%上行空间。传导机制为：当个股当前市销率显著低于自身历史估值中枢、而销售基本面未同步恶化时，估值倍数向中枢回归将转化为预期收益。个股差异来源是各股当前P/S(TTM)相对其自身过去252个交易日P/S中位数的偏离程度——偏离由每只股票自己的收盘价、总股本与TTM营业收入决定，每日随收盘价更新，因此同日可比较、可排序。以自身历史中位数替代原文的公司专属16倍目标倍数与目标价常数；以TTM实际营业收入替代原文27E预测收入，保持“股价/每股销售”的估值折价口径。",
+            "formula": "1 - (CLOSE_PRICE * TOTAL_SHARES / TTM_REVENUE) / ts_median(CLOSE_PRICE * TOTAL_SHARES / TTM_REVENUE, 252)",
+            "operators": {
+              "TS_MEDIAN": "对每只股票按其自身交易日序列（仅使用2020-01-01起可得的记录）计算含当日在内的过去252个交易日 (CLOSE_PRICE*TOTAL_SHARES/TTM_REVENUE) 序列的中位数；每个历史交易日使用该日实际可得的 TTM_REVENUE 版本，不使用后续修正值回填，也不使用当前版本回填历史；min_periods=120，有效观测不足120个时返回缺失；不分组、不跨股票、不跨行业；中位数对并列不敏感；分子与分母均为同一股票的同一口径序列。"
+            },
+            "inputs": {
+              "CLOSE_PRICE": "个股交易日收盘价（交易货币，元/股），日频，交易日收盘后可得；采用未复权价格以与总股本口径匹配；停牌日以最后有效收盘价或缺失由上游统一处理并记录。",
+              "TOTAL_SHARES": "个股总股本（股），按股本变动生效日期对齐的观察日快照，日频可得、事件驱动更新；缺失或非正时当日信号缺失。",
+              "TTM_REVENUE": "个股最近四个季度营业收入合计（TTM，报表货币元），季度频率，按实际公告日期对齐，观察日仅使用当日已公告版本；不得用全样本最新修正值回填；小于等于0或缺失时当日信号缺失。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE",
+              "TOTAL_SHARES"
+            ],
+            "daily_change_mechanism": "每个交易日新的收盘价（及当日生效的总股本）直接进入分子重算当前P/S(TTM)，并与含当日在内的滚动252个交易日P/S中位数比较，使折价度逐日变化并可触发截面排序更新；TTM营业收入仅在公告日切换为新版本，其余交易日沿用当日可得版本，因此新增日频价格观测必然改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；当前P/S使用当日收盘价与当日生效总股本；历史锚窗口为含当日在内的过去252个交易日，min_periods=120；TTM营业收入按公告时点对齐，无前视；2020-01-01之前的原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "个股当前P/S(TTM)与其自身过去252个交易日P/S(TTM)中位数的相对折价：1 - 当前P/S / 历史中位数；取值越大表示相对自身历史估值越低、隐含修复空间越大，按该值在同一交易日内横截面排序比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以个股自身过去252个交易日P/S(TTM)中位数作为估值锚，替代原文未系统披露的16倍目标P/S与历史NTM P/S区间中枢，属于研究约定。",
+              "以TTM实际营业收入替代原文的27E预测营业收入作为销售分母，因一致预测营业收入的字段可得性未在表索引中确认；两者同为价格/销售口径，仅期限不同。",
+              "财务报表货币与交易货币不一致时（如港股标的），由上游按观察日汇率统一换算为同一货币；无法换算或汇率缺失的标的当日信号缺失，不使用虚构汇率。",
+              "TTM营业收入小于等于0（无收入或负收入公司）时P/S无经济意义，当日信号记为缺失。",
+              "总股本按观察日生效版本使用；送转、增发、回购引起的股本变动会造成P/S机械跳变，视为真实公开信息，不做平滑。",
+              "财务数据一律按公告日实际可得版本对齐，同口径历史快照由上游提供，不使用shift替代公告对齐。",
+              "低P/S相对自身历史可能反映基本面恶化（价值陷阱），原文未提供排除该情形的可观测条件，本因子不做额外剔除，仅如实标记该局限。",
+              "候选表字段名称与类型需在Wind_Mapping阶段核对；若TTM营业收入或股本字段不可得，则该股当日不进入计算而非以替代值填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股交易日未复权收盘价（交易货币，元/股），日频，用于与总股本相乘得到市值分子",
+                  "需区分交易日与数据可得时点，停牌日处理口径由上游统一并记录"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "个股总股本（股）及股本变动生效日期，用于构建每个观察日实际生效的总股本快照",
+                  "送转、增发等导致股本变动时按生效日切换，不得用最新股本回填历史"
+                ]
+              },
+              {
+                "table": "AShareTTMHistory",
+                "requirements": [
+                  "滚动四季营业收入（TTM，报表货币元）及其报告期与实际公告日期",
+                  "按观察日只使用当日已公告的版本对齐，用于构成P/S的销售分母与历史锚序列"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "7d0c28c41adb8b4fb4efc935c738bfac0d399cb59e51fcd55d5936d28b38fc50"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "change_dt",
+                  "tot_shr",
+                  "is_valid"
+                ],
+                "date_filter_column": "change_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "oper_rev_ttm",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PSMultipleHistoryDiscount",
+            "entity": "具备正的市销率TTM日度观测、且自身过去252个交易日内有效观测不少于120个的A股股票",
+            "family": "ValuationRepair",
+            "logic": "原文以当前市销率相对估值锚的折价判断估值修复空间：当前股价对应10.5倍27年P/S，低于其16倍目标P/S，且位于历史NTM P/S区间（8x—35.7x）的偏低位置，据此给出1783亿港币目标市值、68.81港币目标价与约48%上行空间。传导机制为：当个股当前市销率显著低于自身历史估值中枢、而销售基本面未同步恶化时，估值倍数向中枢回归将转化为预期收益。个股差异来源是各股当前市销率TTM相对其自身过去252个交易日市销率TTM中位数的偏离程度——偏离由每只股票自己的每日收盘价与自身已公告的TTM营业收入决定，每个交易日随价格更新，因此同日可跨股票比较与排序。以自身历史中位数替代原文的公司专属16倍目标倍数与目标价常数，以TTM实际营业收入口径替代原文27E预测收入口径，保留“价格/销售倍数相对估值锚折价”这一核心机制。",
+            "formula": "1 - PS_TTM / TS_MEDIAN(PS_TTM, 252)",
+            "operators": {
+              "TS_MEDIAN": "对每只股票按其自身交易日序列（仅使用2020-01-01起可得的日度记录，按交易日排序，含当日）计算过去252个交易日内 PS_TTM 的中位数；仅纳入 PS_TTM 为有限正值的观测，缺失与非正值不进入窗口；min_periods=120，有效观测少于120个时返回缺失；不分组、不跨股票、不跨行业；中位数结果对并列不敏感；当前值 PS_TTM 为当日值，若当日 PS_TTM 缺失或非正则整条信号缺失，不以历史值替代。"
+            },
+            "inputs": {
+              "PS_TTM": "个股交易日市销率TTM（倍），日频，交易日收盘后可得，定义为当日收盘价对应的总市值除以最近四个季度已公告营业收入合计（由上游按当日实际可得财务版本计算，不使用后续修正值回填）；缺失或小于等于0时当日信号缺失；用于构成当前值与自身历史锚序列。"
+            },
+            "daily_update_variables": [
+              "PS_TTM"
+            ],
+            "daily_change_mechanism": "每个交易日收盘后新的价格进入市销率TTM，使当日 PS_TTM 变化，从而同时改变折价度的分子与滚动252日窗口内最新纳入的观测，信号值逐日变化并驱动同日截面排序更新；TTM营业收入仅在季度报告公告日切换为新版本，其余交易日沿用当日可得版本，因此新增日频价格观测必然改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；当前值取当日 PS_TTM，历史锚窗口为含当日在内的过去252个交易日；min_periods=120；2020-01-01之前的原始记录不读取，上市未满或窗口不足的股票保留缺失。",
+            "comparison": "个股当前市销率TTM与其自身过去252个交易日市销率TTM中位数的相对折价：1 - 当前P/S(TTM) / 历史中位数P/S(TTM)；取值越大表示当前相对自身历史估值越低、隐含修复空间越大，在同一交易日内按该值横截面排序比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以个股自身过去252个交易日市销率TTM中位数作为估值锚，替代原文未系统披露的16倍目标P/S与历史NTM P/S区间中枢，属于研究约定。",
+              "以市销率TTM（TTM实际营业收入口径）替代原文的27E预测营业收入口径，因一致预测营业收入字段可得性未在表索引中确认；两者同为价格/销售倍数口径，仅期限不同。",
+              "原文的估值修复判断隐含销售基本面不恶化；本因子未引入排除该情形的可观测条件，低P/S相对自身历史可能来自基本面恶化（价值陷阱），该局限如实标记而不做额外剔除。",
+              "市销率TTM由数据源按统一口径（总市值/最近四个季度已公告营业收入）计算；若同一股票历史上口径发生切换，按数据源实际版本使用，不做人工拼接或回填。",
+              "市销率TTM为负或缺失（无收入、负收入或财务未披露）时比值缺乏经济意义，当日信号记为缺失。",
+              "停牌日若无当日行情记录则不产生观测；窗口按该股自身实际交易日序列计数，不按自然日填充。",
+              "候选表中具体物理字段名与数据类型需在Wind_Mapping阶段核对；若该表未提供市销率TTM字段，可按同一口径以日行情收盘价、总股本与TTM营业收入（如AShareEODPrices结合股本与TTM营收来源）在映射阶段落地，不改变本公式的分子分母结构与比较口径。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股每个A股交易日的市销率TTM（倍），即当日收盘价对应的总市值/最近四个季度已公告营业收入合计；日频，交易日收盘后更新，含证券代码与交易日字段",
+                  "同一表中的交易日字段用于构建每只股票自身的滚动252个交易日市销率TTM序列，历史值与当日值取自同一口径，不使用后续修正值回填",
+                  "若该表同时提供流通市值与总市值口径的市销率，统一采用与总市值/总股本一致的口径，并保持当前值与历史锚序列口径一致",
+                  "市销率TTM缺失或小于等于0的记录不参与中位数计算"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "adjustment": "上一轮方案Oracle预检报ORA-00942（表或视图不存在），说明原物理实现路径中至少一张候选表（AShareEODPrices收盘价、AShareCapitalization总股本、AShareTTMHistory滚动营业收入）在查询环境不可用，而原逻辑与公式结构本身可行。本轮保留因子名称、candidate_0008、经济机制（当前市销率相对自身历史估值锚的折价→估值修复）以及 1 - 当前P/S / 自身历史中位数 的比较口径，仅更换物理实现路径：不再自行用收盘价×总股本除以TTM营业收入拼接市销率，改为直接使用A股日行情估值指标表中的日度市销率TTM字段作为唯一输入，单表即可同时提供当日值与构成252日历史锚的序列，从根源上移除对总股本表与TTM历史表的依赖，避免重复同一失败方案。",
+            "definition_sha256": "bba069746ed7f3762ecc1cb35db9d66394beff8496e8d160b1a4b6a6cb9a6e13"
+          },
+          "adjustment": "上一轮方案Oracle预检报ORA-00942（表或视图不存在），说明原物理实现路径中至少一张候选表（AShareEODPrices收盘价、AShareCapitalization总股本、AShareTTMHistory滚动营业收入）在查询环境不可用，而原逻辑与公式结构本身可行。本轮保留因子名称、candidate_0008、经济机制（当前市销率相对自身历史估值锚的折价→估值修复）以及 1 - 当前P/S / 自身历史中位数 的比较口径，仅更换物理实现路径：不再自行用收盘价×总股本除以TTM营业收入拼接市销率，改为直接使用A股日行情估值指标表中的日度市销率TTM字段作为唯一输入，单表即可同时提供当日值与构成252日历史锚的序列，从根源上移除对总股本表与TTM历史表的依赖，避免重复同一失败方案。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_ps_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_PSMultipleHistoryDiscount(df):\n    \"\"\"\n    计算 PSMultipleHistoryDiscount 因子。\n\n    因子公式：\n        factor = 1 - PS_TTM / TS_MEDIAN(PS_TTM, 252)\n\n    其中：\n        PS_TTM 为个股交易日市销率 TTM（倍），仅当其为有限正值时有效；\n        TS_MEDIAN 为每只股票按自身实际交易日序列（含当日）过去 252 个交易日内\n        PS_TTM 有限正值的滚动中位数，min_periods=120；\n        当前 PS_TTM 缺失或非正时，因子为 NaN。\n\n    输出：\n        DataFrame，包含 date、instrument、factor 三列。仅保留 2020-01-01 起的\n        A 股交易日中实际存在的日度记录行，不按交易日历对证券进行笛卡尔补齐；\n        每个交易日和证券最多一行，缺失与窗口不足自然保留为 NaN。\n    \"\"\"\n    required_columns = {\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_val_ps_ttm\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表与列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise KeyError(f\"表 {table} 缺少列: {missing}\")\n\n    # 复制数据，保持传入数据不变\n    deriv = df[\"AShareEODDerivativeIndicator\"].copy()\n    cal = df[\"AShareCalendar\"].copy()\n\n    # 日期解析\n    deriv[\"trade_dt\"] = pd.to_datetime(deriv[\"trade_dt\"], errors=\"coerce\")\n    cal[\"trade_days\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\")\n\n    # 删除无效日期与证券代码\n    deriv = deriv.dropna(subset=[\"trade_dt\", \"s_info_windcode\"]).copy()\n    cal = cal.dropna(subset=[\"trade_days\"]).copy()\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n    if deriv.empty or cal.empty:\n        return empty_result\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 仅使用 2020-01-01 及之后的日度记录\n    deriv = deriv[deriv[\"trade_dt\"] >= start_date].copy()\n    if deriv.empty:\n        return empty_result\n\n    # 使用传入交易日历确定观察范围\n    max_date = deriv[\"trade_dt\"].max()\n    trade_days = (\n        cal.loc[\n            (cal[\"trade_days\"] >= start_date) & (cal[\"trade_days\"] <= max_date),\n            \"trade_days\",\n        ]\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if trade_days.empty:\n        return empty_result\n\n    # 仅保留实际存在于 A 股交易日历中的日度记录行\n    deriv = deriv[deriv[\"trade_dt\"].isin(trade_days)].copy()\n    if deriv.empty:\n        return empty_result\n\n    # 重命名为中间列\n    deriv = deriv.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"trade_dt\": \"date\",\n            \"s_val_ps_ttm\": \"ps_ttm\",\n        }\n    )\n\n    # 类型转换与清洗\n    deriv[\"instrument\"] = deriv[\"instrument\"].astype(str)\n    deriv[\"ps_ttm\"] = pd.to_numeric(deriv[\"ps_ttm\"], errors=\"coerce\")\n    deriv[\"ps_ttm\"] = deriv[\"ps_ttm\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 仅 PS_TTM 为有限正值时有效；非正值与缺失值置 NaN，不进入中位数窗口\n    deriv[\"ps_ttm\"] = deriv[\"ps_ttm\"].where(deriv[\"ps_ttm\"] > 0, float(\"nan\"))\n\n    # 按证券自身交易日序列排序并去重，确保每个交易日和证券最多一行\n    deriv = (\n        deriv.sort_values([\"instrument\", \"date\"])\n        .drop_duplicates(subset=[\"instrument\", \"date\"], keep=\"first\")\n        .reset_index(drop=True)\n    )\n\n    # 按证券分组、按交易日排序计算过去 252 个交易日滚动中位数，min_periods=120\n    deriv[\"median_ps\"] = deriv.groupby(\"instrument\")[\"ps_ttm\"].transform(\n        lambda s: s.rolling(window=252, min_periods=120).median()\n    )\n\n    # 计算因子：1 - PS_TTM / 历史中位数\n    deriv[\"factor\"] = 1.0 - deriv[\"ps_ttm\"] / deriv[\"median_ps\"]\n    deriv[\"factor\"] = deriv[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 直接以实际存在的日度记录行作为输出对象，不按日历补齐\n    result = (\n        deriv[[\"date\", \"instrument\", \"factor\"]]\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_ps_ttm"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_ps_ttm AS \"s_val_ps_ttm\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "输出阶段用「交易日历 × 全股票」笛卡尔积再按每只股票首末记录日回填所有交易日，会给停牌日或本身无当日行情/PS_TTM 记录的日期凭空生成观测行（factor 为 NaN），这与「停牌日若无当日行情记录则不产生观测」「按每日有效数据确定计算对象」的口径相悖，也会与按实际可得日度记录直接输出的结果在行集上不一致。应直接以实际存在的日度记录行（有效驱动字段所在行）作为输出对象，不强制按交易日历补齐，缺失自然允许；该乘积构造同时带来不必要的内存与耗时。"
+          }
+        ]
+      },
+      "source_report": "6_399741_1788223870000_756746951476737624.md",
+      "code_file": "PSMultipleHistoryDiscount.py",
+      "sql_file": "PSMultipleHistoryDiscount.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "5f1698427d77221e40adeb9617a2fac1dc811368813269e68bdf86aa09705dd4",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T085308_000540Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "5f1698427d77221e40adeb9617a2fac1dc811368813269e68bdf86aa09705dd4",
+    "source_line_count": 590,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 2,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "6_399741_1788223870000_756746951476737624.md",
+  "source_index": 383
+}

@@ -1,0 +1,224 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797579973.4417608,
+    "tokens": "输入 39,833  输出 74,976  合计 114,809"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "公司财务费用与汇兑损失",
+      "mechanism": "财务费用同比增加，主要受汇兑损失增加影响，对当期利润形成拖累；汇率波动通过财务费用传导至净利润，可能使利润增长承压。",
+      "causal_chain": "汇兑损失增加→财务费用同比增加0.90亿元→对当期利润形成一定拖累→净利润增长承压。",
+      "observable_variables": [
+        "财务费用",
+        "财务费用同比变化",
+        "汇兑损失",
+        "营业收入同比增速",
+        "归母净利润同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s3"
+        },
+        {
+          "source_id": "report_s2"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确“汇兑损失增加→财务费用同比增加0.90亿元→对当期利润形成拖累”，构成“汇率变动→汇兑损益→财务费用→净利润”的可检验盈利传导，is_investment_logic成立。汇率存在真实日频来源（如USD/CNY中间价、按结算币种加权的一篮子汇率），与个股外币敞口相乘即可得到每日新增的未预期汇兑损益冲击，无需插值或沿用旧值，has_daily_signal成立。各公司海外收入占比、外币货币性资产负债净额、结算币种结构不同，同一汇率日变动下盈利冲击不同，可形成同日可比差异，is_cross_sectional成立。",
+      "generalization": {
+        "core_mechanism": "本币对外币升值（或外币贬值）→公司以外币计价的收入折算与外币货币性资产负债重估产生汇兑损失→财务费用上升→当期净利润与净利率承压；反向变动时形成汇兑收益并改善利润。",
+        "generalized_logic": "把案例公司替换为任何具有可识别外币敞口的上市公司：以个股外币净敞口（收入端＋资产负债端）为暴露，以日频汇率变动为冲击，构造“汇率冲击×外币敞口”的截面盈利冲击假设。适用于跨境销售、出口制造、持有外币债务或外币资产的公司；不把结论限定在电动出行行业或单一公司。",
+        "removed_constraints": [
+          "解除案例公司限制：汇兑损益对所有持有外币敞口的公司均可测算",
+          "解除行业限制：不限于电动出行与动力运动，出口制造、跨境消费、资源类等具备外币敞口的行业均可纳入",
+          "解除币种限制：USD/CNY可替换为公司实际结算币种或按收入地区加权的一篮子货币汇率",
+          "解除报表期间限制：由半年报汇兑损失描述转为按日汇率观测＋低频外币敞口更新的组合"
+        ],
+        "retained_constraints": [
+          "保留“汇兑损益→财务费用→净利润”这一必要条件传导链",
+          "保留必须有可识别的外币敞口披露（海外收入占比、外币货币性资产负债净额）作为暴露口径",
+          "保留敞口方向与汇率变动方向的符号匹配：净外币资产与净外币负债的损益方向相反",
+          "保留汇率必须为真实日频行情，不得用股票自身行情或无关指数替代汇率冲击"
+        ],
+        "proxies": [
+          "海外收入占比或美洲收入占比：代理收入端外币敞口，依据是外币结算收入越多汇兑折算影响越大；局限是无法区分以本币结算的出口与真实外币结算",
+          "外币货币性资产负债净额／总资产：代理存量重估敞口，依据是汇兑损益来自外币货币性项目重估；局限是多数公司仅半年或年度披露一次",
+          "结算币种加权汇率指数：按公司出口地区结构加权，依据是敞口币种结构差异；局限是地区结构与实际结算币种不完全一致",
+          "衍生品与对冲披露：用于调整净敞口，依据是对冲会削弱汇率冲击；局限是披露不完整、口径不统一"
+        ],
+        "daily_driver": "每日汇率变动（USD/CNY及按公司结算结构加权的货币篮子的日变动）与个股外币净敞口的乘积，刻画每日新增的未预期汇兑损益冲击；辅以定期报告中外币敞口数据的更新作为敞口校准。",
+        "cross_section": "各公司海外收入占比、外币货币性资产与负债净额、结算币种构成、对冲比例不同，导致同一日汇率变动下的汇兑损益冲击与净利润敏感度不同，从而形成同日可比的截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "北美电动低速车需求拉动电动出行产品收入高增，电动出行收入占营业收入比重高，是核心增长引擎；收入增长进一步传导至公司营收和归母净利润增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“终端需求与产品结构改善→电动出行产品收入高增（占营收76.66%）→整体营收与归母净利润增长”的经营成长传导，具备投资判断含义，因此is_investment_logic成立。但电动出行收入、收入同比增速、占营业收入比重均为半年报或季报口径，频率低，日频只能沿用旧值或插值；原文也未给出北美电动低速车需求、渠道出货的真实日频来源，故has_daily_signal=false。截面维度可按各公司相关产品收入占比或海外需求敞口构造同日差异，is_cross_sectional成立。因日频观测缺失，整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "美洲是公司收入的主要增长来源，美洲区域收入高增带动整体营业收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“美洲需求与渠道扩张→美洲收入增长（占营收绝大比重）→总营业收入与利润增长”的区域收入传导，属可检验的经营逻辑，is_investment_logic成立。但美洲收入及其同比、占比均来自定期报告，频率为半年或季度；原文未提供区域终端需求、出口或渠道的日频新增观测，日频无法刻画，has_daily_signal=false。截面可以按各地区收入占比作为区域需求敞口形成同日可比差异，is_cross_sectional成立。因核心观测为低频披露，整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "经销商网络扩张/提质与得州工厂本土制造协同，缩短交付周期、增强渠道黏性，支撑电动低速车销售增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持“经销商网络扩张提质＋本土工厂投产→缩短交付周期、增强渠道黏性→电动低速车销量与收入增长”的传导，is_investment_logic成立。但经销商总数、分品类经销商数、投产生产线数量、月产能、交付周期均为公司定期报告或自愿披露口径，且披露频率低且格式不统一；日频无真实新增来源，has_daily_signal=false。同时“渠道黏性”“交付周期”缺乏跨公司统一可比的个体观测口径，产能与经销商统计方式因公司而异，难以形成通用截面规则，is_cross_sectional=false。整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "综合毛利率提升且销售、管理、研发费用率下降，主业盈利能力增强；分产品毛利率分化，电动出行毛利率小幅下降，动力运动和其他产品毛利率提升，共同影响整体毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“产品结构与成本改善＋销售、管理、研发费用率下降→综合毛利率提升→净利率与归母净利润增长”的盈利能力传导，is_investment_logic成立。但综合毛利率、分产品毛利率、各项费用率均为半年报或季报口径，日频只能沿用旧值；若改用原材料价格等日频成本代理，原文并未论证成本项对毛利率的传导路径，属于无依据替换，故has_daily_signal=false。截面可用毛利率与费用率构造同日可比差异，is_cross_sectional成立。整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "动力运动产品向中大排量延伸，300CC/350CC ATV已批量销售，500CC ATV和650CC UTV进入小批试产及销售，700CC UTV研发推进；300CC/350CC发动机自研量产，650CC/1000CC高排量发动机研发推进，产品升级和自研能力支撑动力运动业务恢复及毛利率提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持“中大排量ATV/UTV投放＋发动机自研量产→产品结构升级→动力运动收入恢复与毛利率提升”的传导，is_investment_logic成立。但车型排量投放、试产与销售状态、发动机研发量产进度属于公司专属、不定期披露的项目节点，没有真实日频新增观测，has_daily_signal=false；且排量分级与试产或量产状态的表述因公司产品线而异，缺乏统一可比口径，难以复用为通用截面规则，is_cross_sectional=false。整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "海外产能扩建不及预期会削弱北美本土交付能力和渠道协同，进而影响电动低速车销售增长和盈利预测实现；得州工厂生产线投产数量、月产能和第四条线筹备状态是观察产能扩建进度的变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文以风险提示方式给出“海外产能扩建不及预期→本土交付与渠道协同弱于预期→电动低速车销售与盈利预测下修”的反向传导，具备方向性投资含义，is_investment_logic成立。但观测变量为得州工厂投产生产线数量、月产能、后续生产线筹备状态，属公司专属、不定期披露的项目节点；资本开支为定期报告口径，日频只能沿用旧值，has_daily_signal=false。同时“海外产能扩建进度”缺乏跨公司统一披露口径，无法复用为通用截面规则，is_cross_sectional=false。整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "市场竞争加剧可能对综合毛利率和收入增速形成压力；综合毛利率、分产品毛利率和营业收入增速是观察竞争影响的变量。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅在风险提示中列出“市场竞争加剧风险”，未给出竞争强度到价格、份额、毛利率或收入增速的可观测传导论证，且报告期内综合毛利率同比上升2.36个百分点，与所述竞争压制方向并不一致，属于风险清单而非可检验机制，is_investment_logic=false。原文也未提供竞争强度的日频或截面度量（经销商数量为定期披露且非竞争强度指标），has_daily_signal与is_cross_sectional均不成立。整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "战略转型与新业务推进不及预期可能使动力运动新产品和发动机研发量产进度低于预期，影响动力运动业务恢复和整体增长。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅在风险提示中笼统提及“战略转型与新业务推进不及预期风险”，未论证新业务推进如何具体传导至收入、毛利率与估值，缺乏可检验的传导机制，is_investment_logic=false。可观测变量为该公司专属的车型试产与发动机研发节点，属不定期自愿披露，无真实日频来源，has_daily_signal=false；且研发与试产状态的表述无法在具备所需数据的其他股票上以统一口径复现，is_cross_sectional=false。整体拒绝。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "财务费用同比增加，主要受汇兑损失增加影响，对当期利润形成拖累；汇率波动通过财务费用传导至净利润，可能使利润增长承压。",
+      "reason": "原文机制要求以真实日频汇率变动作为外生冲击，并与个股外币敞口相乘形成每日更新的汇兑损益冲击。本次提供的 Wind A 股表索引中没有汇率、外币牌价或货币市场行情表；AShareFinancialExpense 仅能提供定期报告口径的汇兑损益或财务费用明细，属于低频财务数据，无法按交易日产生新的汇率冲击，也不能用股票自身日行情、行业指数或日历变量替代汇率变动，否则会破坏原文“汇率变动→汇兑损益→财务费用→净利润”的传导链。外币货币性资产负债净额等敞口数据同样主要为定期披露，在缺少日频汇率输入的情况下，信号只能在报告期更新，无法满足日频观测实际参与计算或触发判断的要求，故拒绝该候选。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确“汇兑损失增加→财务费用同比增加0.90亿元→对当期利润形成拖累”，构成“汇率变动→汇兑损益→财务费用→净利润”的可检验盈利传导，is_investment_logic成立。汇率存在真实日频来源（如USD/CNY中间价、按结算币种加权的一篮子汇率），与个股外币敞口相乘即可得到每日新增的未预期汇兑损益冲击，无需插值或沿用旧值，has_daily_signal成立。各公司海外收入占比、外币货币性资产负债净额、结算币种结构不同，同一汇率日变动下盈利冲击不同，可形成同日可比差异，is_cross_sectional成立。",
+          "generalization": {
+            "core_mechanism": "本币对外币升值（或外币贬值）→公司以外币计价的收入折算与外币货币性资产负债重估产生汇兑损失→财务费用上升→当期净利润与净利率承压；反向变动时形成汇兑收益并改善利润。",
+            "generalized_logic": "把案例公司替换为任何具有可识别外币敞口的上市公司：以个股外币净敞口（收入端＋资产负债端）为暴露，以日频汇率变动为冲击，构造“汇率冲击×外币敞口”的截面盈利冲击假设。适用于跨境销售、出口制造、持有外币债务或外币资产的公司；不把结论限定在电动出行行业或单一公司。",
+            "removed_constraints": [
+              "解除案例公司限制：汇兑损益对所有持有外币敞口的公司均可测算",
+              "解除行业限制：不限于电动出行与动力运动，出口制造、跨境消费、资源类等具备外币敞口的行业均可纳入",
+              "解除币种限制：USD/CNY可替换为公司实际结算币种或按收入地区加权的一篮子货币汇率",
+              "解除报表期间限制：由半年报汇兑损失描述转为按日汇率观测＋低频外币敞口更新的组合"
+            ],
+            "retained_constraints": [
+              "保留“汇兑损益→财务费用→净利润”这一必要条件传导链",
+              "保留必须有可识别的外币敞口披露（海外收入占比、外币货币性资产负债净额）作为暴露口径",
+              "保留敞口方向与汇率变动方向的符号匹配：净外币资产与净外币负债的损益方向相反",
+              "保留汇率必须为真实日频行情，不得用股票自身行情或无关指数替代汇率冲击"
+            ],
+            "proxies": [
+              "海外收入占比或美洲收入占比：代理收入端外币敞口，依据是外币结算收入越多汇兑折算影响越大；局限是无法区分以本币结算的出口与真实外币结算",
+              "外币货币性资产负债净额／总资产：代理存量重估敞口，依据是汇兑损益来自外币货币性项目重估；局限是多数公司仅半年或年度披露一次",
+              "结算币种加权汇率指数：按公司出口地区结构加权，依据是敞口币种结构差异；局限是地区结构与实际结算币种不完全一致",
+              "衍生品与对冲披露：用于调整净敞口，依据是对冲会削弱汇率冲击；局限是披露不完整、口径不统一"
+            ],
+            "daily_driver": "每日汇率变动（USD/CNY及按公司结算结构加权的货币篮子的日变动）与个股外币净敞口的乘积，刻画每日新增的未预期汇兑损益冲击；辅以定期报告中外币敞口数据的更新作为敞口校准。",
+            "cross_section": "各公司海外收入占比、外币货币性资产与负债净额、结算币种构成、对冲比例不同，导致同一日汇率变动下的汇兑损益冲击与净利润敏感度不同，从而形成同日可比的截面差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "8336fdd035d7256c7905df4c1f3481199ba84b6285d7c0b18a0923e16371dd06",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T075423_863063Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "8336fdd035d7256c7905df4c1f3481199ba84b6285d7c0b18a0923e16371dd06",
+    "source_line_count": 308,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "2_44F4797E60CB49F9B5DE16F45DDD4156_3997528531210698858.md",
+  "source_index": 240
+}

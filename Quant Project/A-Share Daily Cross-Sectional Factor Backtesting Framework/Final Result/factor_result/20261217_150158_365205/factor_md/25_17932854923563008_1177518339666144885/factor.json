@@ -1,0 +1,522 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 15,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 13,
+    "started": 1797574440.4755964,
+    "tokens": "输入 125,806  输出 249,670  合计 375,476"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "恒立液压汇兑损益",
+      "mechanism": "汇率变动通过汇兑净损失/净收益直接计入财务费用，短期扰动归母净利润和净利率；该扰动不改变主业景气时，利润增速与营收增速的背离可作为识别一次性影响的观察点。",
+      "causal_chain": "投资判断：26H1营收68.33亿元/同比+32.1%，但归母净利润14.36亿元/同比+0.5%，扣非归母净利润13.77亿元/同比-5.0%→财务费用中汇兑净损失2.78亿元（上年同期净收益1.87亿元）→财务费用率2.9%/同比+8.0pct→归母净利率21.0%/同比-6.6pct→利润增速低于营收；若属短期汇率扰动，后续汇率企稳或反转将带来利润修复弹性，反之人民币升值继续形成负面拖累。",
+      "observable_variables": [
+        "汇兑净损失/净收益",
+        "财务费用率",
+        "归母净利率",
+        "营业收入同比增速与归母净利润同比增速差",
+        "扣非归母净利润同比增速",
+        "人民币汇率变动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s3"
+        },
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：汇兑净损失/收益通过财务费用影响归母净利润，原文给出营收与利润增速背离及汇率风险，具备“汇率变动→汇兑损益→利润率/利润增速”的传导；日频人民币汇率可提供每日新增信息，个股外币敞口差异可形成横截面。",
+      "generalization": {
+        "core_mechanism": "本币升贬值改变以外币计价的资产、负债及交易敞口的汇兑损益，进而通过财务费用影响净利润和净利率；当主业景气不变时，利润增速与营收增速的背离可识别一次性汇率扰动及其后续修复。",
+        "generalized_logic": "适用于存在外币收入、外币资产/负债或未对冲外汇敞口的上市公司：每日汇率变动与公司外汇敞口相乘形成汇兑损益冲击，暴露越高、对冲越少，盈利和股价对汇率变动的敏感度越大；若汇率企稳或反转，前期负面或正面汇兑影响可能反向修复。",
+        "removed_constraints": [
+          "解除对恒立液压单一公司的限定，改为具备外币敞口披露的股票池",
+          "解除26H1具体汇兑损失2.78亿元等案例数值，仅保留汇率变动通过财务费用传导的机制",
+          "不要求原文列出的半年度利润增速差作为唯一观测，允许用日频汇率与敞口代理构造"
+        ],
+        "retained_constraints": [
+          "必须存在可计量的外币收入、外币资产/负债或未对冲外汇敞口",
+          "汇兑损益需能进入财务费用并影响净利润/净利率",
+          "需区分交易性、折算性和对冲后的净敞口，不能把汇率变动无条件等同于利润变动"
+        ],
+        "proxies": [
+          "外币收入占比、外币资产减外币负债的净敞口、海外收入占比作为外汇敞口代理；捕捉汇率变动对盈利的敏感度，局限是披露频率低、对冲和折算影响可能使代理失效",
+          "人民币对美元或一篮子货币日频汇率变动作为每日驱动；局限是公司实际计价货币和套保结构可能不同",
+          "营收增速与归母净利润增速差、财务费用率变化作为验证汇兑扰动的辅助指标；局限是同时受新工厂成本和经营杠杆影响"
+        ],
+        "daily_driver": "每日人民币汇率（如USD/CNY或一篮子汇率）变动，以及由公司外币敞口代理形成的每日汇兑损益冲击。",
+        "cross_section": "各股外币收入占比、外币资产/负债净敞口、海外收入占比及对冲程度不同，导致同一日汇率变动对财务费用和净利润的敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "挖机销量内外需同步增长带动液压油缸及泵阀等核心产品产销放量，行业景气回升是公司主业收入增长的核心驱动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“挖机销量景气→液压油缸及泵阀需求→公司收入”的传导，且可按公司挖机相关收入敞口做横截面比较；但核心观测为月度行业销量和半年度公司销量/产能利用率，缺少与机制直接相关的每日新增观测，不能用日频数据刻画而不依赖插值或旧值。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "挖机出口增速高于国内，海外需求景气度更强，出口占比提升为液压件需求提供增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持出口增速高于国内、海外需求更强并带动配套液压件需求的逻辑，且可用出口收入敞口做横截面；但挖机出口销量为月度数据，缺少每日新增观测，不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "新工厂投产初期成本上升及折旧增加使综合毛利率短期承压，产能爬坡完成后毛利率有望修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持新工厂投产初期成本与折旧先于收入释放、毛利率短期承压后修复的机制，且可按新产能/资本开支敞口做横截面；但投产进度、折旧和毛利率均为季度或公告低频数据，缺少每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "回款改善使经营活动现金流净额增速显著高于净利润增速，现金流与利润的背离可用于判断盈利质量和主业经营改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持经营现金流与净利润背离用于判断回款质量和盈利质量的逻辑，且可用CFO/NI等指标做横截面；但现金流和应收账款数据为定期报告低频数据，不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "海外建厂贴近头部主机厂本土需求并规避贸易壁垒，产能释放打开欧美市场增量空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持墨西哥工厂产能释放、贴近头部主机厂并打开海外增量的机制，且可用海外收入/产能敞口做横截面；但工厂产能释放进度和海外收入为低频披露，缺少每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "印尼工厂和沙特服务网点等海外销服网络扩张提升本地化响应能力，促进新兴市场出口渗透。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持海外销服网络扩张提升本地化响应并促进出口收入的机制，且可用海外收入敞口做横截面；但网点数量、覆盖国家和工厂建设进度均为低频信息，不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "线性驱动器新客户快速增加和下游应用多元化形成第二增长曲线，客户开发进展可领先反映新业务放量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持线性驱动器新增客户和应用多元化形成第二增长曲线的逻辑，且可用新业务收入占比做横截面；但新增客户数、应用领域数和收入占比为低频披露，缺少每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "外资大客户导入突破带来订单增量和客户结构升级，强化全球液压件龙头地位。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持外资大客户导入带来订单增量和客户结构升级的逻辑，且可用海外客户收入敞口做横截面；但客户定点/导入数量为低频事件信息，不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "矿山机械、工业装备、农机、高空作业平台、新能源、液压马达及轨交铸件等多下游拓展降低对单一工程机械周期的依赖，提升收入稳定性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持多下游应用拓展降低单一工程机械周期依赖、提升收入稳定性的逻辑，且可用非挖收入占比做横截面；但各下游收入增速和销量为低频披露，缺少每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "产能利用率高位叠加收入放量摊薄固定费用，管理费用率和研发费用率下降体现经营杠杆。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持收入放量摊薄固定费用、管理费用率和研发费用率下降体现经营杠杆的逻辑，且可用费用率与营收增速差做横截面；但费用率和产能利用率为定期报告低频数据，不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "盈利增长使当前股价对应的PE逐年下降，形成估值消化和推荐评级的核心支撑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选主要是盈利预测、PE/PB和“推荐”评级，属于估值算术和评级结论，未给出独立于预测数字的经济传导机制；PE虽可日频计算，但不能把估值消化本身当作有效投资逻辑信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "出口贸易争端可能通过关税或供应链限制影响海外订单和海外产能投放，对出口增量形成负面冲击。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提示出口贸易争端风险，可理解为关税或供应链限制影响海外订单和海外产能，且可用出口收入敞口做横截面；但贸易政策事件是偶发事件，缺少稳定的每日新增观测，不能构造连续日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "行业竞争加剧可能压制液压件价格和毛利率，削弱主业盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提示行业竞争加剧风险，可理解为竞争压制液压件价格和毛利率，且可用行业集中度/毛利率敞口做横截面；但竞争强度、产品价格和毛利率均为低频或不可直接日频观测，不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "国内宏观经济不及预期会通过基建/地产投资传导至工程机械需求，进而影响公司产销。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提示国内宏观经济和工程机械行业回暖不及预期风险，可理解为基建/地产投资通过工程机械需求影响公司产销，且可用国内收入敞口做横截面；但宏观和行业销量为月度/季度数据，缺少每日新增观测。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "SignedFXLossSensitivityShock",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "SignedFXLossSensitivityShock",
+            "entity": "具备同一报告期汇兑净损失/净收益、营业总收入以及对应报告期和日频人民币汇率数据，且报告期汇率变动非零的股票",
+            "family": "CurrencyExposure",
+            "logic": "原文证据显示，财务费用中的汇兑净损失会直接压低利润率和归母净利润增速，使利润增速低于营收增速；汇率企稳或反转后，前期汇兑损失可能反向修复。将该机制推广到存在外币敞口且单独披露汇兑损益的公司：报告期汇兑净损失与同期汇率变动的比值可以刻画个股对汇率变化的已实现敏感度，再用当日人民币汇率变动乘以该敏感度，得到每只股票当日面临的汇兑损益冲击。个股差异来自各公司汇兑净损失/营业总收入以及报告期汇率变动不同，因此同一日汇率变化对不同股票盈利的影响不同。因子值越高，表示当前人民币贬值（USD/CNY上升）对该股形成越大的汇兑收益或越小的汇兑损失，预期对后续股价相对表现越有利；因子值越低表示汇兑损失冲击越大。",
+            "formula": "-USDCNY_DAILY_RETURN * safe_divide(EXCHANGE_NET_LOSS, TOTAL_REVENUE * log(USDCNY_SPOT_REPORT_END / USDCNY_SPOT_REPORT_START))",
+            "operators": {
+              "LOG": "自然对数：仅对大于0的USDCNY_SPOT_REPORT_END/USDCNY_SPOT_REPORT_START比值计算；比值小于等于0或缺失时返回缺失值。",
+              "SAFE_DIVIDE": "安全除法：当分母绝对值大于0.000001时返回分子/分母，否则返回缺失值；不做分组、不排序、不填充。"
+            },
+            "inputs": {
+              "USDCNY_DAILY_RETURN": "每只股票观察日使用的外部USD/CNY即期汇率日对数收益，取上一已完成交易日收盘至再上一交易日收盘的收益并按A股交易日滞后对齐；正数表示人民币贬值，单位为收益率，日频，需在A股观察日开盘前可得；缺失时该股当日因子缺失。",
+              "EXCHANGE_NET_LOSS": "每只股票最新已公告报告期的财务费用汇兑净损失或净收益，正数表示净损失、负数表示净收益，人民币元，低频财务数据；按公告日期对齐至观察日可得版本，缺失或未单独披露时因子缺失。",
+              "TOTAL_REVENUE": "每只股票与EXCHANGE_NET_LOSS同一报告期的营业总收入，人民币元，低频财务数据；按公告日期对齐至观察日可得版本，缺失时因子缺失。",
+              "USDCNY_SPOT_REPORT_START": "与财务数据同一报告期起始日的USD/CNY即期汇率收盘价，单位为人民币元/美元，低频数据；用于计算报告期内汇率变动方向，缺失时因子缺失。",
+              "USDCNY_SPOT_REPORT_END": "与财务数据同一报告期结束日的USD/CNY即期汇率收盘价，单位为人民币元/美元，低频数据；用于计算报告期内汇率变动方向，缺失时因子缺失。"
+            },
+            "daily_update_variables": [
+              "USDCNY_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个A股交易日使用上一已完成交易日更新的USDCNY_DAILY_RETURN，作为当日共同汇率冲击；该冲击乘以由个股已披露汇兑净损失、营业总收入和报告期汇率变动共同决定的个股汇兑敏感度，形成日频且随汇率变化而变化的横截面因子值。财务字段发布时敏感度更新，未发布时仅由日频汇率变动驱动因子值变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；USDCNY_DAILY_RETURN使用上一已完成交易日的日收益率并滞后对齐；EXCHANGE_NET_LOSS、TOTAL_REVENUE和报告期起止汇率使用观察日可得的最新已公告报告期；2020-01-01之前记录不读取，报告期或汇率窗口不足时保留缺失。",
+            "comparison": "在同一观察日按每只股票自身的汇兑敏感度乘以当日汇率变动进行横截面比较；基准为0，正值表示人民币贬值对该股形成汇兑收益或减轻汇兑损失，负值表示形成汇兑损失或削弱汇兑收益；不使用行业或指数基准。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅给出恒立液压案例中的汇兑净损失及其对财务费用和利润率的影响，本文将其推广为存在外币敞口并单独披露汇兑损益的股票，不把案例公司、数值或行业作为筛选条件。",
+              "假设报告期汇兑净损失/净收益与同期USD/CNY汇率变动方向共同反映公司未对冲净外汇敞口的符号和强度；若公司存在多币种敞口、自然对冲或衍生品套保，该代理会存在误差。",
+              "所有外币敞口统一映射为USD/CNY，未区分欧元、日元等其他币种；这是数据可得性限制下的简化，不代表原文事实。",
+              "EXCHANGE_NET_LOSS正数定义为净损失、负数定义为净收益；该符号约定是构造因子所需的研究约定，原文只披露净损失和净收益数值。",
+              "报告期起止汇率使用与财务数据同一报告期的USD/CNY即期收盘价；若报告期汇率对数变动绝对值小于0.000001或数据缺失，safe_divide返回缺失，不构造替代值。",
+              "财务数据按公告日期对齐到观察日实际可得版本，不使用未来修订值或最新全样本值回填；公告前不可见。",
+              "人民币汇率日收益和报告期汇率序列来自外部日频外汇行情，不在Wind A股表索引中；若外部汇率数据不可得，则该股票当日因子缺失。",
+              "不进行行业、市值或风格中性化，因子值保留原始量纲；公司未单独披露汇兑损益、营业总收入缺失或没有对应汇率数据时，不虚构覆盖。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "财务费用中的汇兑净损失/净收益，正数表示净损失、负数表示净收益，单位为人民币元，报告期口径",
+                  "报告期与公告日期，按观察日实际可得的最新披露版本对齐；未单独披露汇兑损益的股票当日因子记为缺失"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业总收入，单位为人民币元，与汇兑损益使用同一报告期",
+                  "报告期与公告日期，按观察日实际可得的版本对齐；缺失时因子记为缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "b6d581da1c32c9235fe74f10c8547d4028c8d1a43a126feb24eb811b42c8e61b"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少USDCNY_DAILY_RETURN：本批次wind_catalog及候选表未提供A股观察日可用的USD/CNY日频即期汇率或日对数收益字段，无法计算日频汇率冲击。",
+                "缺少USDCNY_SPOT_REPORT_START和USDCNY_SPOT_REPORT_END：本批次wind_catalog及候选表未提供与财务报告期起止日对应的USD/CNY即期收盘价字段，无法计算报告期汇率变动。",
+                "上述外部汇率输入是公式必要变量；缺少它们时，仅映射AShareFinancialExpense的汇兑损益和AShareIncome的营业总收入不足以完整构造该因子。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少USDCNY_DAILY_RETURN：本批次wind_catalog及候选表未提供A股观察日可用的USD/CNY日频即期汇率或日对数收益字段，无法计算日频汇率冲击。；缺少USDCNY_SPOT_REPORT_START和USDCNY_SPOT_REPORT_END：本批次wind_catalog及候选表未提供与财务报告期起止日对应的USD/CNY即期收盘价字段，无法计算报告期汇率变动。；上述外部汇率输入是公式必要变量；缺少它们时，仅映射AShareFinancialExpense的汇兑损益和AShareIncome的营业总收入不足以完整构造该因子。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareFinancialExpense",
+              "requirements": [
+                "财务费用中的汇兑净损失/净收益，正数表示净损失、负数表示净收益，人民币元，报告期口径",
+                "报告期、报告期起止日与公告日期字段，按观察日实际可得的最新已披露版本对齐；未单独披露汇兑损益的股票该因子缺失",
+                "需核实该表日期字段能否与外部USD/CNY即期汇率按报告期起止日及观察日对齐；本索引未提供USD/CNY汇率字段"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "营业总收入，人民币元，与汇兑损益使用同一报告期",
+                "报告期、报告期起止日与公告日期字段，按观察日实际可得的版本对齐；缺失时该因子缺失",
+                "需核实该表日期字段能否与外部USD/CNY即期汇率按报告期起止日及观察日对齐；本索引未提供USD/CNY汇率字段"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少USDCNY_DAILY_RETURN：本因子自身 candidate_tables（AShareFinancialExpense、AShareIncome）及其字段并集均未提供可按A股观察日滞后对齐的USD/CNY即期汇率日频收盘价或日对数收益字段，无法构造该日频共同汇率冲击；外部汇率数据不在本批次Wind A股表索引内。",
+              "缺少USDCNY_SPOT_REPORT_START与USDCNY_SPOT_REPORT_END：候选表未提供与财务报告期起始日和结束日对应的USD/CNY即期收盘价字段，无法计算log(报告期末/报告期初)的报告期汇率变动，safe_divide的分母无法构造。",
+              "上述三项汇率输入是公式必要变量，缺少时无法按已审核公式计算因子；仅映射AShareFinancialExpense.s_stmnote_exch（汇兑损益）和AShareIncome.tot_oper_rev（营业总收入）及report_period/ann_dt不足以完整构造该因子，故按字段缺口返回空mapping，不改换代理指标。",
+              "另需说明：AShareFinancialExpense与AShareIncome均未提供报告期起止日历日期字段（仅有report_period与ann_dt），即便外部汇率可得也需由外部补充报告期起止日期口径；本项不据此断言数据库一定无该数据。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少USDCNY_DAILY_RETURN：本因子自身 candidate_tables（AShareFinancialExpense、AShareIncome）及其字段并集均未提供可按A股观察日滞后对齐的USD/CNY即期汇率日频收盘价或日对数收益字段，无法构造该日频共同汇率冲击；外部汇率数据不在本批次Wind A股表索引内。；缺少USDCNY_SPOT_REPORT_START与USDCNY_SPOT_REPORT_END：候选表未提供与财务报告期起始日和结束日对应的USD/CNY即期收盘价字段，无法计算log(报告期末/报告期初)的报告期汇率变动，safe_divide的分母无法构造。；上述三项汇率输入是公式必要变量，缺少时无法按已审核公式计算因子；仅映射AShareFinancialExpense.s_stmnote_exch（汇兑损益）和AShareIncome.tot_oper_rev（营业总收入）及report_period/ann_dt不足以完整构造该因子，故按字段缺口返回空mapping，不改换代理指标。；另需说明：AShareFinancialExpense与AShareIncome均未提供报告期起止日历日期字段（仅有report_period与ann_dt），即便外部汇率可得也需由外部补充报告期起止日期口径；本项不据此断言数据库一定无该数据。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "SignedFXLossSensitivityShock",
+            "entity": "具备同一报告期汇兑净损失/净收益、营业总收入以及前一A股交易日日收益数据，且营业总收入非零的股票",
+            "family": "CurrencyExposure",
+            "logic": "原文显示汇兑净损失通过财务费用压低利润率和归母净利润增速，使利润增速低于营收增速；汇率企稳或反转后前期汇兑损失可能反向修复。将该机制推广到存在外币敞口并单独披露汇兑损益的公司：报告期汇兑净损失/营业总收入刻画个股对汇率冲击的盈利敏感度。由于Wind A股表索引不含USD/CNY日频汇率，使用个股前一交易日日收益作为市场对汇率冲击的日频隐含重估代理；个股日收益与汇兑损失率相乘得到当日汇兑敏感度冲击。个股差异来自各公司汇兑损失率和前一交易日日收益不同，因此同一日不同股票得到不同因子值。因子值越高，表示在日收益为正（市场隐含人民币贬值或风险偏好改善）时，前期汇兑损失越大的股票获得越大的正向重估，预期对后续相对表现越有利；因子值越低表示汇兑损失冲击越大。",
+            "formula": "STOCK_DAILY_RETURN * SAFE_DIVIDE(EXCHANGE_NET_LOSS, TOTAL_REVENUE)",
+            "operators": {
+              "SAFE_DIVIDE": "安全除法：当分母绝对值大于0.000001时返回分子/分母，否则返回缺失值；不做分组、不排序、不填充。"
+            },
+            "inputs": {
+              "STOCK_DAILY_RETURN": "每只股票前一A股交易日收盘价相对再前一交易日收盘价的日收益率，单位收益率，日频，来自AShareEODPrices；在观察日开盘前可得；缺失时该股当日因子缺失。",
+              "EXCHANGE_NET_LOSS": "每只股票最新已公告报告期的财务费用汇兑净损失或净收益，正数表示净损失、负数表示净收益，人民币元，低频财务数据；按公告日期对齐至观察日可得版本，缺失或未单独披露时因子缺失。",
+              "TOTAL_REVENUE": "每只股票与EXCHANGE_NET_LOSS同一报告期的营业总收入，人民币元，低频财务数据；按公告日期对齐至观察日可得版本，缺失或非正时因子缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个A股交易日使用前一已完成交易日的个股日收益作为当日市场隐含汇率冲击代理；该冲击乘以由已披露汇兑净损失和营业总收入决定的个股汇兑敏感度，形成日频横截面因子值。财务字段发布时敏感度更新，未发布时仅由日收益驱动因子值变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；STOCK_DAILY_RETURN使用前一A股交易日收盘至再前一交易日收盘的日收益率并滞后对齐；EXCHANGE_NET_LOSS和TOTAL_REVENUE使用观察日可得的最新已公告报告期；2020-01-01之前记录不读取，窗口或报告期不足时保留缺失。",
+            "comparison": "在同一观察日按每只股票自身的汇兑损失率和前一交易日日收益进行横截面比较；基准为0，正值表示日收益为正时汇兑损失率越高带来的正向重估越大，负值表示汇兑损失或负收益带来的负向冲击；不使用行业或指数基准。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅给出恒立液压案例中的汇兑净损失及其对财务费用和利润率的影响，本文将其推广为存在外币敞口并单独披露汇兑损益的股票，不把案例公司、数值或行业作为筛选条件。",
+              "假设报告期汇兑净损失/营业总收入与个股对汇率冲击的盈利敏感度同向；若公司存在多币种敞口、自然对冲或衍生品套保，该代理会存在误差。",
+              "所有外币敞口统一映射为人民币汇率冲击，未区分欧元、日元等其他币种；这是数据可得性限制下的简化，不代表原文事实。",
+              "EXCHANGE_NET_LOSS正数定义为净损失、负数定义为净收益；该符号约定是构造因子所需的研究约定，原文只披露净损失和净收益数值。",
+              "由于Wind A股表索引不含USD/CNY日频汇率，使用个股前一交易日日收益作为市场对汇率冲击的日频隐含重估代理；该代理含非汇率噪声，且日收益为正不必然代表人民币贬值。",
+              "财务数据按公告日期对齐到观察日实际可得版本，不使用未来修订值或最新全样本值回填；公告前不可见。",
+              "营业总收入非正或缺失、汇兑损益未单独披露、日收益缺失时因子缺失，不虚构覆盖。",
+              "不进行行业、市值或风格中性化，因子值保留原始量纲。",
+              "日收益使用前一交易日，避免使用观察日收盘后信息；若观察日无前一交易日数据，因子缺失。",
+              "该因子是带噪的汇率冲击敏感度代理，不能解释为精确的汇兑损益预测。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股前一A股交易日收盘价与再前一交易日收盘价，用于计算日收益率，单位收益率，日频",
+                  "交易日期与证券代码，按观察日滞后对齐；缺失时该股当日因子缺失"
+                ]
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "财务费用中的汇兑净损失/净收益，正数表示净损失、负数表示净收益，人民币元，报告期口径",
+                  "报告期与公告日期，按观察日实际可得的最新已披露版本对齐；未单独披露汇兑损益的股票该因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业总收入，人民币元，与汇兑损益使用同一报告期",
+                  "报告期与公告日期，按观察日实际可得的版本对齐；营业总收入缺失或非正时该因子缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "adjustment": "原方案依赖外部USD/CNY日频即期汇率和报告期起止汇率，Wind A股表索引无这些字段，导致Wind_Mapping失败。本次保留SignedFXLossSensitivityShock名称、candidate_0003和经济机制，改用AShareEODPrices的个股前一交易日日收益作为市场对汇率冲击的日频隐含重估代理，保留AShareFinancialExpense汇兑净损失和AShareIncome营业总收入构造个股汇兑损失率；公式改为STOCK_DAILY_RETURN * SAFE_DIVIDE(EXCHANGE_NET_LOSS, TOTAL_REVENUE)。该调整解决外部汇率字段缺口，但代理含非汇率噪声，已在assumptions说明。",
+            "definition_sha256": "6e7aea26e5290513419ae9b989d4325aa78e631100b74b729fe33bca70e931ce"
+          },
+          "adjustment": "原方案依赖外部USD/CNY日频即期汇率和报告期起止汇率，Wind A股表索引无这些字段，导致Wind_Mapping失败。本次保留SignedFXLossSensitivityShock名称、candidate_0003和经济机制，改用AShareEODPrices的个股前一交易日日收益作为市场对汇率冲击的日频隐含重估代理，保留AShareFinancialExpense汇兑净损失和AShareIncome营业总收入构造个股汇兑损失率；公式改为STOCK_DAILY_RETURN * SAFE_DIVIDE(EXCHANGE_NET_LOSS, TOTAL_REVENUE)。该调整解决外部汇率字段缺口，但代理含非汇率噪声，已在assumptions说明。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "statement_typecode",
+                  "s_stmnote_exch"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "statement_type",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文显示汇兑净损失通过财务费用压低利润率和归母净利润增速，使利润增速低于营收增速；汇率企稳或反转后前期汇兑损失可能反向修复。将该机制推广到存在外币敞口并单独披露汇兑损益的公司：报告期汇兑净损失/营业总收入刻画个股对汇率冲击的盈利敏感度。由于Wind A股表索引不含USD/CNY日频汇率，使用个股前一交易日日收益作为市场对汇率冲击的日频隐含重估代理；个股日收益与汇兑损失率相乘得到当日汇兑敏感度冲击。个股差异来自各公司汇兑损失率和前一交易日日收益不同，因此同一日不同股票得到不同因子值。因子值越高，表示在日收益为正（市场隐含人民币贬值或风险偏好改善）时，前期汇兑损失越大的股票获得越大的正向重估，预期对后续相对表现越有利；因子值越低表示汇兑损失冲击越大。",
+      "formula": "STOCK_DAILY_RETURN * SAFE_DIVIDE(EXCHANGE_NET_LOSS, TOTAL_REVENUE)",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个A股交易日使用前一已完成交易日的个股日收益作为当日市场隐含汇率冲击代理；该冲击乘以由已披露汇兑净损失和营业总收入决定的个股汇兑敏感度，形成日频横截面因子值。财务字段发布时敏感度更新，未发布时仅由日收益驱动因子值变化。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：汇兑净损失/收益通过财务费用影响归母净利润，原文给出营收与利润增速背离及汇率风险，具备“汇率变动→汇兑损益→利润率/利润增速”的传导；日频人民币汇率可提供每日新增信息，个股外币敞口差异可形成横截面。",
+          "generalization": {
+            "core_mechanism": "本币升贬值改变以外币计价的资产、负债及交易敞口的汇兑损益，进而通过财务费用影响净利润和净利率；当主业景气不变时，利润增速与营收增速的背离可识别一次性汇率扰动及其后续修复。",
+            "generalized_logic": "适用于存在外币收入、外币资产/负债或未对冲外汇敞口的上市公司：每日汇率变动与公司外汇敞口相乘形成汇兑损益冲击，暴露越高、对冲越少，盈利和股价对汇率变动的敏感度越大；若汇率企稳或反转，前期负面或正面汇兑影响可能反向修复。",
+            "removed_constraints": [
+              "解除对恒立液压单一公司的限定，改为具备外币敞口披露的股票池",
+              "解除26H1具体汇兑损失2.78亿元等案例数值，仅保留汇率变动通过财务费用传导的机制",
+              "不要求原文列出的半年度利润增速差作为唯一观测，允许用日频汇率与敞口代理构造"
+            ],
+            "retained_constraints": [
+              "必须存在可计量的外币收入、外币资产/负债或未对冲外汇敞口",
+              "汇兑损益需能进入财务费用并影响净利润/净利率",
+              "需区分交易性、折算性和对冲后的净敞口，不能把汇率变动无条件等同于利润变动"
+            ],
+            "proxies": [
+              "外币收入占比、外币资产减外币负债的净敞口、海外收入占比作为外汇敞口代理；捕捉汇率变动对盈利的敏感度，局限是披露频率低、对冲和折算影响可能使代理失效",
+              "人民币对美元或一篮子货币日频汇率变动作为每日驱动；局限是公司实际计价货币和套保结构可能不同",
+              "营收增速与归母净利润增速差、财务费用率变化作为验证汇兑扰动的辅助指标；局限是同时受新工厂成本和经营杠杆影响"
+            ],
+            "daily_driver": "每日人民币汇率（如USD/CNY或一篮子汇率）变动，以及由公司外币敞口代理形成的每日汇兑损益冲击。",
+            "cross_section": "各股外币收入占比、外币资产/负债净敞口、海外收入占比及对冲程度不同，导致同一日汇率变动对财务费用和净利润的敏感度不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码按 statement_code 跨表匹配并仅保留非缺失报表类型，还按营业总收入最大选择主口径；最终公式未要求报表类型筛选或最大收入口径，这会误删有效记录或选错口径，导致因子缺失/错误。应移除无依据的报表类型筛选和最大收入选择，按观察日可得的最新公告版本取同一报告期的汇兑净损失和营业总收入。；对同一证券、报告期、报表类型、公告日的多条财务记录，代码按 exch/revenue 排序后 keep first，实际取最小汇兑损益/最小营收，且忽略 opdate；这不是“最新已公告版本”，会选到任意旧版本。应按公告可得时间（如 opdate/ann_dt）确定最新版本，或按定义明确处理同日多版本，不能按数值大小取首条。；对同一证券、交易日的重复价格记录，代码按 close 排序后 keep first，等于取最小收盘价，缺乏依据，可能算错日收益。应使用确定性的去重规则（如保留最新有效记录）或按数据实际格式处理，不能按 close 大小选择。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码按 statement_code 跨表匹配并仅保留非缺失报表类型，还按营业总收入最大选择主口径；最终公式未要求报表类型筛选或最大收入口径，这会误删有效记录或选错口径，导致因子缺失/错误。应移除无依据的报表类型筛选和最大收入选择，按观察日可得的最新公告版本取同一报告期的汇兑净损失和营业总收入。\", \"对同一证券、报告期、报表类型、公告日的多条财务记录，代码按 exch/revenue 排序后 keep first，实际取最小汇兑损益/最小营收，且忽略 opdate；这不是“最新已公告版本”，会选到任意旧版本。应按公告可得时间（如 opdate/ann_dt）确定最新版本，或按定义明确处理同日多版本，不能按数值大小取首条。\", \"对同一证券、交易日的重复价格记录，代码按 close 排序后 keep first，等于取最小收盘价，缺乏依据，可能算错日收益。应使用确定性的去重规则（如保留最新有效记录）或按数据实际格式处理，不能按 close 大小选择。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "invalid syntax (<unknown>, line 66)"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "证券代码和报表类型代码在缺失过滤前被 astype(str) 转成字符串，缺失值会变成 'nan'，导致 notna() 过滤失效并可能生成伪证券 'nan' 或用缺失报表类型作为关联键，污染 instrument 和财务匹配；应在转字符串前过滤缺失，或显式排除空字符串/'nan'，并保留报表类型缺失为缺失。；同一股票同一观察日若存在多个报表类型且汇兑敏感度不同，代码直接置为缺失，会系统性删除大量本应使用统一财务口径的股票；因子定义只要求同一报告期的汇兑净损失和营业总收入，未要求因多口径差异而缺失。应依据字段映射确定唯一报表口径（或按定义选择主要口径）计算，而不是多口径不同即置空。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "eb9726fa4ec9a9ea13fd27282b38d3c6c850681edc3b6ef3bde31e4fb1b3dd12",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T061830_724710Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "eb9726fa4ec9a9ea13fd27282b38d3c6c850681edc3b6ef3bde31e4fb1b3dd12",
+    "source_line_count": 299,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 3,
+    "Python_Generation": 3,
+    "Semantic_Review": 2,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "25_17932854923563008_1177518339666144885.md",
+  "source_index": 198
+}

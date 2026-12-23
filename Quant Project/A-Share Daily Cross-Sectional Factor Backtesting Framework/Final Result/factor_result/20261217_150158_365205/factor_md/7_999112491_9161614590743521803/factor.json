@@ -1,0 +1,582 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 3,
+    "started": 1797673949.9613347,
+    "tokens": "输入 95,043  输出 83,046  合计 178,089"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "玉马科技出口业务与汇兑损益",
+      "mechanism": "人民币升值导致出口业务汇兑损失增加，财务费用由负转正，拖累净利率和归母净利润；人民币贬值则形成反向盈利弹性。",
+      "causal_chain": "原文投资判断为利润受汇率等外部环境扰动；传导路径为人民币升值→汇兑损失增加→财务费用率上升→净利率和归母净利润下降。预期投资含义：人民币升值期间公司盈利承压，人民币贬值期间利润弹性改善。",
+      "observable_variables": [
+        "人民币汇率",
+        "出口收入占比",
+        "汇兑损益",
+        "财务费用",
+        "财务费用率",
+        "销售净利率",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出人民币升值→汇兑损失增加→财务费用率上升→净利率和归母净利润下降的传导链，并含反向弹性，支持投资判断。日频汇率变动可直接作为每日新增冲击，个股海外收入/外币敞口提供截面差异，满足三项条件。",
+      "generalization": {
+        "core_mechanism": "人民币汇率变动通过出口收入与外币净敞口影响汇兑损益和财务费用，进而改变净利率与归母净利润；升值对出口企业形成损失，贬值形成收益。",
+        "generalized_logic": "适用于有境外收入或外币敞口且以本币记账的上市公司；用个股海外收入占比或外币净头寸作为敞口，乘以日频汇率变动构造汇兑损益冲击，比较同日不同敞口股票的盈利预期与价格反应。",
+        "removed_constraints": [
+          "解除仅限玉马科技及2026H1案例的限制，机制可迁移至其他有出口或外币敞口的公司",
+          "解除特定70%出口占比的常数限制，改用各公司披露的海外收入占比或外币敞口",
+          "解除特定行业和特定报告期限制，按每日有效数据动态确定样本"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的境外收入或外币净敞口，否则汇率变动不产生该机制",
+          "汇率变动方向与汇兑损益方向需符合记账币种和外币资产/负债结构",
+          "汇兑损益需能传导至财务费用和净利润，若公司完全对冲或记账币种不匹配则失效"
+        ],
+        "proxies": [
+          "日频人民币有效汇率或USD/CNY汇率变动；捕捉汇率冲击，局限是公司实际结算币种可能非美元",
+          "最新披露海外收入占比或外币货币性项目净额；捕捉敞口，局限是低频且可能滞后",
+          "汇兑损益/财务费用历史敏感度；捕捉实际传导，局限是披露频率低"
+        ],
+        "daily_driver": "每日人民币汇率（双边或多边）变动，与个股滞后披露的外币敞口相乘得到每日新增汇兑冲击。",
+        "cross_section": "各股海外收入占比、外币资产/负债净额、结算币种、对冲比例和定价能力不同，同一汇率变动对财务费用和利润的影响不同。"
+      }
+    },
+    {
+      "entity": "玉马科技原材料成本",
+      "mechanism": "原材料价格上涨推高营业成本并压缩毛利率，进而导致盈利预期下修。",
+      "causal_chain": "原文投资判断为考虑原材料价格上涨调整盈利预期；传导路径为原材料价格上行→营业成本增加→销售毛利率下降→净利润和EPS预测下修。预期投资含义：原材料价格上行期公司盈利承压，价格回落则毛利率和盈利预期改善。",
+      "observable_variables": [
+        "原材料价格",
+        "营业成本",
+        "销售毛利率",
+        "毛利率同比变化",
+        "归母净利润",
+        "EPS预测"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s39"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出原材料价格上涨→营业成本增加→销售毛利率下降→盈利预期下修的传导链，支持投资判断。主要原材料价格存在日频商品/现货价格来源，个股原材料成本占比和定价能力提供截面差异，满足三项条件。",
+      "generalization": {
+        "core_mechanism": "关键原材料价格上行推高营业成本、压缩毛利率，进而下修盈利；价格回落则改善毛利率和盈利预期。",
+        "generalized_logic": "适用于原材料成本占营业成本较高、产品价格调整滞后的上市公司；用个股主要原材料与日频商品/现货价格匹配，按成本占比构造投入成本冲击，比较同日不同成本敞口和定价能力公司的毛利率与盈利预期变化。",
+        "removed_constraints": [
+          "解除仅限玉马科技及特定原材料/报告期的限制，可迁移至其他有明确原材料成本敞口的公司",
+          "解除特定2026-2028年EPS预测和28倍PE等估值输出限制，保留成本→毛利率→盈利的传导",
+          "解除特定行业限制，按公司披露的主要原材料和成本结构确定样本"
+        ],
+        "retained_constraints": [
+          "必须能识别公司主要原材料及其在营业成本中的占比，否则无法匹配价格冲击",
+          "原材料价格需能传导至营业成本，若存在长协锁价、套保或强定价能力则敏感度下降",
+          "毛利率变化需能进一步影响净利润或盈利预期，否则传导链不完整"
+        ],
+        "proxies": [
+          "日频商品期货/现货价格或行业原材料价格指数；捕捉投入成本变化，局限是公司实际采购品种和合同价可能不同",
+          "营业成本中原材料占比或单位原材料耗用量；捕捉成本敞口，局限是披露频率低",
+          "历史毛利率对原材料价格的敏感度；捕捉传导强度，局限是样本期和产品结构变化"
+        ],
+        "daily_driver": "每日相关原材料商品价格或现货价格指数变动，按个股原材料成本占比映射为每日投入成本冲击。",
+        "cross_section": "各股主要原材料种类、成本占比、库存周期、长协锁价、套保比例和产品定价能力不同，同一原材料价格变动对毛利率和盈利的影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "新产品陆续推出及产销规模扩大推动收入增长，但产品结构变化会拉低综合毛利率，形成收入增长与利润承压并存的局面。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持新产品放量推动收入增长、产品结构变化压低毛利率的经济机制，但新产品推出和产品结构变化属于低频或事件性披露，缺乏与机制直接相关的每日新增观测；产品结构依赖公司专属披露，难以形成同日可比的通用截面规则，故 has_daily_signal=false、is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "薪酬支出及折旧摊销增长推高期间费用率，在收入增长不足以覆盖时压制净利率和归母净利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持薪酬支出和折旧摊销增长推高期间费用率、压制净利率和归母净利润的机制，但薪酬、折旧摊销为季度或年度会计项目，缺乏与机制直接相关的每日新增观测，只能依赖低频财报或事件，故 has_daily_signal=false。劳动密集度和资产密集度可形成截面差异，但无法弥补日频信号缺失。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "基于产品创新和市场潮流把控，持续丰富产品品类、调整产品结构并挖掘客户偏好，形成客户资源优势，推动收入增长和海外市场覆盖。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持品类扩张和客户开拓推动收入增长的中长期机制，但关键变量为新产品推出、产品结构和客户关系，属于事件性或定性披露，缺乏统一日频观测；难以构造同日可比的通用截面规则，故 has_daily_signal=false、is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原材料价格上涨及汇兑亏损导致盈利预期下调，参考可比公司并考虑盈利承压和下游需求不确定性，给予2026年28倍PE，形成目标价和增持评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选本质是盈利预测下修、目标PE和目标价/评级的估值输出，不是独立的经济传导机制；评级和目标价本身不能作为因子，且分析师预测与目标价更新为事件性低频数据，缺乏每日新增观测和通用截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "行业竞争加剧可能压制毛利率，新业务扩张不及预期会削弱收入增长，从而影响盈利和估值。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选仅为风险提示，行业竞争程度和新业务扩张进度缺乏明确、统一的可观测口径，未形成可检验的投资判断与传导链；也无日频新增观测和同日可比截面规则。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "FXExposureToRMBAppreciation",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的核心机制要求以日频人民币汇率变动作为外生冲击，乘以个股海外收入占比构造汇兑损益敞口。但本批次 Wind 表索引中仅包含 A 股行情、财务、分部收入等表，没有任何日频 USDCNY 或人民币有效汇率序列；AShareSalesSegment 与 AShareIncome 只能提供低频海外收入与营业总收入，无法生成每日变化的汇率冲击。若改用 A 股日收益率、成交额或高海外收入组合收益差作为日频驱动，则机制会变成价格反转/动量或组合收益外推，而非原文论证的人民币升值→汇兑损失→财务费用上升→净利润下降，属于更换投资逻辑，不能作为合理替代。因此该候选无法按原文机制构造日频截面因子，予以拒绝。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出人民币升值→汇兑损失增加→财务费用率上升→净利率和归母净利润下降的传导链，并含反向弹性，支持投资判断。日频汇率变动可直接作为每日新增冲击，个股海外收入/外币敞口提供截面差异，满足三项条件。",
+          "generalization": {
+            "core_mechanism": "人民币汇率变动通过出口收入与外币净敞口影响汇兑损益和财务费用，进而改变净利率与归母净利润；升值对出口企业形成损失，贬值形成收益。",
+            "generalized_logic": "适用于有境外收入或外币敞口且以本币记账的上市公司；用个股海外收入占比或外币净头寸作为敞口，乘以日频汇率变动构造汇兑损益冲击，比较同日不同敞口股票的盈利预期与价格反应。",
+            "removed_constraints": [
+              "解除仅限玉马科技及2026H1案例的限制，机制可迁移至其他有出口或外币敞口的公司",
+              "解除特定70%出口占比的常数限制，改用各公司披露的海外收入占比或外币敞口",
+              "解除特定行业和特定报告期限制，按每日有效数据动态确定样本"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的境外收入或外币净敞口，否则汇率变动不产生该机制",
+              "汇率变动方向与汇兑损益方向需符合记账币种和外币资产/负债结构",
+              "汇兑损益需能传导至财务费用和净利润，若公司完全对冲或记账币种不匹配则失效"
+            ],
+            "proxies": [
+              "日频人民币有效汇率或USD/CNY汇率变动；捕捉汇率冲击，局限是公司实际结算币种可能非美元",
+              "最新披露海外收入占比或外币货币性项目净额；捕捉敞口，局限是低频且可能滞后",
+              "汇兑损益/财务费用历史敏感度；捕捉实际传导，局限是披露频率低"
+            ],
+            "daily_driver": "每日人民币汇率（双边或多边）变动，与个股滞后披露的外币敞口相乘得到每日新增汇兑冲击。",
+            "cross_section": "各股海外收入占比、外币资产/负债净额、结算币种、对冲比例和定价能力不同，同一汇率变动对财务费用和利润的影响不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "FXExposureToRMBAppreciation",
+            "entity": "具备最新披露海外业务收入、营业总收入和日频USDCNY汇率的A股股票",
+            "family": "CurrencyExposure",
+            "logic": "原文判断人民币升值会通过汇兑损失增加、财务费用由负转正拖累净利率和归母净利润，贬值则形成反向盈利弹性。传导机制为汇率变动先影响出口企业外币收入和外币货币性项目的本币价值，再经汇兑损益进入财务费用并改变净利润预期。个股差异来自各公司海外收入占比不同：海外收入占比越高，同一人民币升值幅度对应的汇兑损失和盈利压力越大。因此用最新披露海外收入占比构造个股敞口，乘以观察窗口内人民币升值幅度形成日频截面信号；信号越高表示人民币升值对该股盈利的负向冲击越大，预期未来收益越低。",
+            "formula": "(-1) * (OVERSEAS_REVENUE / TOTAL_OPERATING_REVENUE) * PCT_CHANGE(USDCNY, 20)",
+            "operators": {
+              "PCT_CHANGE": "对每个序列按A股交易日排序，计算当前值除以20个交易日前值再减1；窗口20个交易日，min_periods=21，不做填补，不使用未来数据；USDCNY为公共日频序列。"
+            },
+            "inputs": {
+              "OVERSEAS_REVENUE": "个股最新已披露定期报告中的境外/海外业务营业收入，金额单位统一为人民币元；按公告日不晚于观察日的最新可得版本对齐，无披露则缺失。",
+              "TOTAL_OPERATING_REVENUE": "个股同一报告期的营业总收入，人民币元；与OVERSEAS_REVENUE同报告期同币种口径，按公告日可得时点对齐，缺失则因子缺失。",
+              "USDCNY": "观察日可得的美元兑人民币即期汇率，人民币元/美元，日频；非交易日沿用前一可得交易日值但不插值，缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "USDCNY"
+            ],
+            "daily_change_mechanism": "每日USDCNY更新并进入20个交易日汇率变化；在海外收入占比不变时，人民币升值幅度越大，因子值越高，表示该股盈利压力越大。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率使用20个交易日变化；海外收入和营业总收入取观察日可得最新定期报告；2020-01-01之前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "同日横截面比较个股海外收入占比乘以人民币升值幅度；因子值越高表示本币升值对该股盈利的负向冲击越大。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文仅披露玉马科技出口占比约70%，本研究按可迁移机制使用最新披露海外业务收入占营业总收入比例作为个股外币收入敞口代理，不以原文公司或固定占比作为筛选条件。",
+              "假设人民币升值对应USDCNY下跌，出口企业以人民币记账时外币收入重估和汇兑损益方向与原文机制一致；未单独建模公司结算币种、对冲比例和定价转嫁能力。",
+              "20个交易日汇率变化为研究约定，用于捕捉阶段性汇率冲击而非复刻原文半年度报表口径。",
+              "财务数据按公告日可得版本对齐，不使用全样本最新修正值回填；汇率或财务数据缺失的股票不填充、不虚构覆盖。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按观察日可得的最新定期报告，取境外/海外业务营业收入及同一报告期主营业务收入合计；按公告日对齐，缺失则不可计算。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "按观察日可得的最新定期报告，取营业总收入；与分部收入同一报告期和币种口径。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "8bf0f557bf15e17e5d3a1465a8838a0446e907c0a582d16773cbaa7a7d144113"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少日频 USDCNY(美元兑人民币即期汇率)序列：本批次 wind_catalog 仅含 AShareSalesSegment、AShareIncome、AShareIndustriesClass，均无日频汇率/外币价格行情字段，无法构造 PCT_CHANGE(USDCNY,20) 的日频驱动变量，因此个股海外收入占比敞口无法与汇率变化相乘，因子不可计算。",
+                "虽然 AShareSalesSegment(s_segment_sales、s_segment_item、report_period、opdate)与 AShareIncome(tot_oper_rev、report_period、ann_dt/actual_ann_dt)可支撑 OVERSEAS_REVENUE 与 TOTAL_OPERATING_REVENUE 的对齐，但因缺失日频汇率这一必要驱动字段，按规则 mapping 返回空数组。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频 USDCNY(美元兑人民币即期汇率)序列：本批次 wind_catalog 仅含 AShareSalesSegment、AShareIncome、AShareIndustriesClass，均无日频汇率/外币价格行情字段，无法构造 PCT_CHANGE(USDCNY,20) 的日频驱动变量，因此个股海外收入占比敞口无法与汇率变化相乘，因子不可计算。；虽然 AShareSalesSegment(s_segment_sales、s_segment_item、report_period、opdate)与 AShareIncome(tot_oper_rev、report_period、ann_dt/actual_ann_dt)可支撑 OVERSEAS_REVENUE 与 TOTAL_OPERATING_REVENUE 的对齐，但因缺失日频汇率这一必要驱动字段，按规则 mapping 返回空数组。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按观察日可得的最新定期报告，取境外/海外业务营业收入（按地区或业务分部披露）；金额统一为人民币元，按公告日不晚于观察日对齐，缺失则海外收入占比不可计算。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "按观察日可得的最新定期报告，取营业总收入；与境外/海外业务营业收入同报告期、同币种口径，按公告日可得时点对齐，缺失则因子缺失。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频 USDCNY（美元兑人民币即期汇率）序列：本批次候选表 AShareSalesSegment、AShareIncome 均无日频汇率或外币价格行情字段，无法构造 PCT_CHANGE(USDCNY,20) 的日频驱动变量，因此无法将个股海外收入占比与人民币汇率变化相乘，因子不可计算。",
+              "虽然 AShareSalesSegment 可提供 s_segment_sales、s_segment_item、report_period 等分部收入字段，AShareIncome 可提供 tot_oper_rev、report_period、ann_dt/actual_ann_dt 等营业总收入和可得时点字段，但因缺少日频 USDCNY 这一必要驱动字段，按规则 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频 USDCNY（美元兑人民币即期汇率）序列：本批次候选表 AShareSalesSegment、AShareIncome 均无日频汇率或外币价格行情字段，无法构造 PCT_CHANGE(USDCNY,20) 的日频驱动变量，因此无法将个股海外收入占比与人民币汇率变化相乘，因子不可计算。；虽然 AShareSalesSegment 可提供 s_segment_sales、s_segment_item、report_period 等分部收入字段，AShareIncome 可提供 tot_oper_rev、report_period、ann_dt/actual_ann_dt 等营业总收入和可得时点字段，但因缺少日频 USDCNY 这一必要驱动字段，按规则 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的核心机制要求以日频人民币汇率变动作为外生冲击，乘以个股海外收入占比构造汇兑损益敞口。但本批次 Wind 表索引中仅包含 A 股行情、财务、分部收入等表，没有任何日频 USDCNY 或人民币有效汇率序列；AShareSalesSegment 与 AShareIncome 只能提供低频海外收入与营业总收入，无法生成每日变化的汇率冲击。若改用 A 股日收益率、成交额或高海外收入组合收益差作为日频驱动，则机制会变成价格反转/动量或组合收益外推，而非原文论证的人民币升值→汇兑损失→财务费用上升→净利润下降，属于更换投资逻辑，不能作为合理替代。因此该候选无法按原文机制构造日频截面因子，予以拒绝。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "RawMaterialCostPressure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "RawMaterialCostPressure",
+            "entity": "具备最新披露营业成本、营业总收入、有效行业分类及对应日频行业原材料价格指数的A股股票",
+            "family": "InputCostExposure",
+            "logic": "原文判断原材料价格上涨会推高营业成本、压缩毛利率并导致盈利预期下修，价格回落则改善毛利率和盈利预期。传导机制为行业投入品价格上行先增加生产成本，再压低单位收入对应的毛利，最终影响净利润预期。个股差异来自营业成本占营业收入的比重不同：成本率越高，同一行业原材料价格涨幅对毛利率和盈利的压缩越大。因此用营业成本率构造个股成本敞口，乘以观察窗口内所属行业原材料价格指数涨幅形成日频截面信号；信号越高表示投入成本上行对该股毛利率的压缩压力越大，预期未来收益越低。",
+            "formula": "(OPERATING_COST / TOTAL_OPERATING_REVENUE) * PCT_CHANGE(INDUSTRY_RAW_MATERIAL_PRICE_INDEX, 20)",
+            "operators": {
+              "PCT_CHANGE": "对每个行业原材料价格指数按A股交易日排序，计算当前值除以20个交易日前值再减1；窗口20个交易日，min_periods=21，不做填补，不使用未来数据；同一行业内股票共享该行业指数变化，但截面差异由个股营业成本率产生。"
+            },
+            "inputs": {
+              "OPERATING_COST": "个股最新已披露定期报告中的营业成本，人民币元；按公告日不晚于观察日的最新可得版本对齐，缺失则因子缺失。",
+              "TOTAL_OPERATING_REVENUE": "个股同一报告期的营业总收入，人民币元；与OPERATING_COST同报告期同币种口径，按公告日可得时点对齐，缺失则因子缺失。",
+              "INDUSTRY_RAW_MATERIAL_PRICE_INDEX": "个股所属行业的日频原材料价格指数或商品现货价格指数，按观察日可得收盘值；行业映射使用观察日有效分类，非交易日沿用前一可得交易日值但不插值，缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "INDUSTRY_RAW_MATERIAL_PRICE_INDEX"
+            ],
+            "daily_change_mechanism": "每日行业原材料价格指数更新并进入20个交易日涨幅；在个股营业成本率不变时，所属行业原材料价格涨幅越大，因子值越高，表示该股毛利率压力越大。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；行业原材料价格使用20个交易日变化；营业成本和营业总收入取观察日可得最新定期报告；2020-01-01之前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "同日横截面比较个股营业成本率乘以所属行业原材料价格涨幅；因子值越高表示投入成本上行对毛利率的压缩压力越大。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文仅讨论玉马科技受原材料价格上涨影响，本研究按可迁移机制使用营业成本占营业总收入比例作为成本敏感度代理，不把原文公司、行业或特定原材料作为筛选条件。",
+              "行业级原材料价格指数是个股实际采购价格的代理，假设行业投入品价格上行会传导至营业成本并压缩毛利率；长协锁价、库存周期、套期保值和产品定价能力会削弱传导，未单独建模。",
+              "20个交易日价格变化为研究约定，用于捕捉阶段性投入成本冲击；行业分类按观察日有效版本，缺失或无法映射则不计算。",
+              "财务数据按公告日可得版本对齐，不使用全样本最新修正值回填；价格、行业或财务数据缺失的股票不填充、不虚构覆盖。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "按观察日可得的最新定期报告，取营业成本与营业总收入；同一报告期、同一币种口径，按公告日对齐。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "按观察日有效的Wind行业分类，将个股映射至行业级原材料价格指数；行业分类缺失或无法映射则不可计算。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "6fb62258ac9d461794eb4ddc108e1a59e81a1218b34475eb4fb2c8ece30d26b9"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少个股所属行业的日频原材料价格指数或商品现货价格指数：AShareIndustriesClass 仅提供 wind_ind_code 行业分类代码及 entry_dt/remove_dt 有效期，用于行业映射，但无对应的行业级日频原材料价格/商品现货价格行情字段，无法构造 PCT_CHANGE(INDUSTRY_RAW_MATERIAL_PRICE_INDEX,20)，因子不可计算。",
+                "虽然 AShareIncome(less_oper_cost/tot_oper_cost、tot_oper_rev、report_period、ann_dt/actual_ann_dt)可支撑 OPERATING_COST 与 TOTAL_OPERATING_REVENUE 的对齐，但因缺失行业原材料价格这一必要日频驱动字段，按规则 mapping 返回空数组。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少个股所属行业的日频原材料价格指数或商品现货价格指数：AShareIndustriesClass 仅提供 wind_ind_code 行业分类代码及 entry_dt/remove_dt 有效期，用于行业映射，但无对应的行业级日频原材料价格/商品现货价格行情字段，无法构造 PCT_CHANGE(INDUSTRY_RAW_MATERIAL_PRICE_INDEX,20)，因子不可计算。；虽然 AShareIncome(less_oper_cost/tot_oper_cost、tot_oper_rev、report_period、ann_dt/actual_ann_dt)可支撑 OPERATING_COST 与 TOTAL_OPERATING_REVENUE 的对齐，但因缺失行业原材料价格这一必要日频驱动字段，按规则 mapping 返回空数组。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "按观察日可得的最新定期报告，取营业成本与营业总收入；同一报告期、同一币种口径，按公告日不晚于观察日对齐，缺失则因子缺失。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "按观察日有效的Wind行业分类，取行业代码及归属有效期，用于将个股映射至对应行业原材料价格指数；行业分类缺失或无法映射则因子缺失。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少个股所属行业的日频原材料价格指数或商品现货价格指数：本批次候选表 AShareIndustriesClass 仅提供 wind_ind_code 行业分类代码及 entry_dt/remove_dt 有效期，用于行业映射，但无对应的行业级日频原材料价格或商品现货价格行情字段，无法构造 PCT_CHANGE(INDUSTRY_RAW_MATERIAL_PRICE_INDEX,20)，因子不可计算。",
+              "虽然 AShareIncome 可提供 less_oper_cost/tot_oper_cost、tot_oper_rev、report_period、ann_dt/actual_ann_dt 等营业成本、营业总收入和可得时点字段，但因缺少行业原材料价格这一必要日频驱动字段，按规则 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少个股所属行业的日频原材料价格指数或商品现货价格指数：本批次候选表 AShareIndustriesClass 仅提供 wind_ind_code 行业分类代码及 entry_dt/remove_dt 有效期，用于行业映射，但无对应的行业级日频原材料价格或商品现货价格行情字段，无法构造 PCT_CHANGE(INDUSTRY_RAW_MATERIAL_PRICE_INDEX,20)，因子不可计算。；虽然 AShareIncome 可提供 less_oper_cost/tot_oper_cost、tot_oper_rev、report_period、ann_dt/actual_ann_dt 等营业成本、营业总收入和可得时点字段，但因缺少行业原材料价格这一必要日频驱动字段，按规则 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RawMaterialCostPressure",
+            "entity": "具备最新披露营业成本、营业总收入及可构造公共原材料生产行业价格指数的A股股票",
+            "family": "InputCostExposure",
+            "logic": "原文判断原材料价格上涨会推高营业成本、压缩毛利率并导致盈利预期下修，价格回落则改善毛利率和盈利预期。传导机制为原材料价格上行先增加生产成本，再压低单位收入对应的毛利，最终影响净利润预期。个股差异来自营业成本占营业收入的比重不同：成本率越高，同一原材料价格涨幅对毛利率和盈利的压缩越大。因此用营业成本率构造个股成本敞口，乘以观察窗口内公共原材料生产行业价格指数涨幅形成日频截面信号；信号越高表示投入成本上行对该股毛利率的压缩压力越大，预期未来收益越低。该公共指数由A股原材料生产行业股票等权价格合成，是Wind缺少商品/现货原材料价格指数时可逐日计算的代理基准，个股差异仍由营业成本率产生。",
+            "formula": "(OPERATING_COST / TOTAL_OPERATING_REVENUE) * PCT_CHANGE(RAW_MATERIAL_PRODUCER_INDEX, 20)",
+            "operators": {
+              "PCT_CHANGE": "对RAW_MATERIAL_PRODUCER_INDEX按A股交易日排序，计算当前值除以20个交易日前值再减1；窗口20个交易日，min_periods=21，不做填补，不使用未来数据；同一交易日所有股票共享该公共基准变化，截面差异由个股营业成本率产生。"
+            },
+            "inputs": {
+              "OPERATING_COST": "个股最新已披露定期报告中的营业成本，人民币元；按公告日不晚于观察日的最新可得版本对齐，缺失则因子缺失。",
+              "TOTAL_OPERATING_REVENUE": "个股同一报告期的营业总收入，人民币元；与OPERATING_COST同报告期同币种口径，按公告日不晚于观察日对齐，缺失则因子缺失。",
+              "RAW_MATERIAL_PRODUCER_INDEX": "公共基准：由观察日有效的Wind行业分类中属于上游原材料生产性质的A股股票，按复权收盘价等权合成的日频价格指数；每日收盘后可得，缺失或停牌股票按指数编制规则剔除，不插值，不把该行业范围用于筛选目标股票。"
+            },
+            "daily_update_variables": [
+              "RAW_MATERIAL_PRODUCER_INDEX"
+            ],
+            "daily_change_mechanism": "每日A股原材料生产行业股票的复权收盘价更新后，重算等权公共价格指数及其20个交易日涨幅；在个股营业成本率不变时，该指数涨幅越大，因子值越高，表示该股毛利率面临的投入成本压力越大。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；公共原材料生产行业价格指数使用20个交易日变化；营业成本和营业总收入取观察日可得最新定期报告；2020-01-01之前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "同日横截面比较个股营业成本率乘以公共原材料生产行业价格指数20个交易日涨幅；因子值越高表示投入成本上行对毛利率的压缩压力越大，预期未来收益越低。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文仅讨论单家公司受原材料价格上涨影响，本研究按可迁移机制使用营业成本占营业总收入比例作为成本敏感度代理，不把原文公司、行业或特定原材料作为筛选条件。",
+              "Wind A股表索引中没有可用的商品期货、现货或行业原材料价格指数；本方案以A股原材料生产行业股票等权价格指数作为日频代理，假设该指数与原材料价格变化同向。该代理可能混入权益市场估值和风险偏好变化，是相对较弱的间接代理。",
+              "原材料生产行业范围由上游按观察日有效的Wind行业分类统一确定，仅用于构造公共基准，不用于筛选或限制目标股票；目标股票只需要营业成本、营业总收入和可得的公共基准。",
+              "营业成本率是个股投入成本敞口的代理；长协锁价、库存周期、套期保值和产品定价能力会削弱原材料价格向毛利率的传导，未单独建模。",
+              "20个交易日价格变化为研究约定，用于捕捉阶段性投入成本冲击；财务数据按公告日可得版本对齐，不使用全样本最新修正值回填。",
+              "价格、行业或财务数据缺失的股票不填充、不虚构覆盖；公共指数成分股缺失时按指数编制规则剔除，不影响目标股票公式的统一性。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "按观察日可得的最新定期报告，取营业成本与营业总收入；同一报告期、同一币种口径，按公告日不晚于观察日对齐，缺失则因子缺失。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "取A股原材料生产行业股票的日频复权收盘价，按交易日计算等权价格指数及其20个交易日涨幅；使用观察日收盘后可得数据，缺失或停牌股票按上游指数编制规则剔除，不插值。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "按观察日有效的Wind行业分类识别原材料生产行业股票，用于构造公共原材料价格冲击基准；行业分类缺失或无法映射则不纳入指数。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "adjustment": "方案1因Wind无行业原材料价格指数或商品现货价格指数失败。本方案保留“原材料成本上行×个股成本率→毛利率压缩→盈利预期下修”的核心机制，但将不可得的商品/现货指数替换为可由AShareEODPrices和AShareIndustriesClass逐日构造的A股原材料生产行业等权价格指数涨幅。该替换解决日频驱动字段缺失问题，个股截面差异仍来自营业成本率；不改变原材料成本压力越高、预期收益越低的传导方向。",
+            "definition_sha256": "00edf42962679c129cdfc084c38d832d1daa3321d37084ca86cc64cd33546a8b"
+          },
+          "adjustment": "方案1因Wind无行业原材料价格指数或商品现货价格指数失败。本方案保留“原材料成本上行×个股成本率→毛利率压缩→盈利预期下修”的核心机制，但将不可得的商品/现货指数替换为可由AShareEODPrices和AShareIndustriesClass逐日构造的A股原材料生产行业等权价格指数涨幅。该替换解决日频驱动字段缺失问题，个股截面差异仍来自营业成本率；不改变原材料成本压力越高、预期收益越低的传导方向。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "crncy_code",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "opdate",
+                  "less_oper_cost",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断原材料价格上涨会推高营业成本、压缩毛利率并导致盈利预期下修，价格回落则改善毛利率和盈利预期。传导机制为原材料价格上行先增加生产成本，再压低单位收入对应的毛利，最终影响净利润预期。个股差异来自营业成本占营业收入的比重不同：成本率越高，同一原材料价格涨幅对毛利率和盈利的压缩越大。因此用营业成本率构造个股成本敞口，乘以观察窗口内公共原材料生产行业价格指数涨幅形成日频截面信号；信号越高表示投入成本上行对该股毛利率的压缩压力越大，预期未来收益越低。该公共指数由A股原材料生产行业股票等权价格合成，是Wind缺少商品/现货原材料价格指数时可逐日计算的代理基准，个股差异仍由营业成本率产生。",
+      "formula": "(OPERATING_COST / TOTAL_OPERATING_REVENUE) * PCT_CHANGE(RAW_MATERIAL_PRODUCER_INDEX, 20)",
+      "daily_update_variables": [
+        "RAW_MATERIAL_PRODUCER_INDEX"
+      ],
+      "daily_change_mechanism": "每日A股原材料生产行业股票的复权收盘价更新后，重算等权公共价格指数及其20个交易日涨幅；在个股营业成本率不变时，该指数涨幅越大，因子值越高，表示该股毛利率面临的投入成本压力越大。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出原材料价格上涨→营业成本增加→销售毛利率下降→盈利预期下修的传导链，支持投资判断。主要原材料价格存在日频商品/现货价格来源，个股原材料成本占比和定价能力提供截面差异，满足三项条件。",
+          "generalization": {
+            "core_mechanism": "关键原材料价格上行推高营业成本、压缩毛利率，进而下修盈利；价格回落则改善毛利率和盈利预期。",
+            "generalized_logic": "适用于原材料成本占营业成本较高、产品价格调整滞后的上市公司；用个股主要原材料与日频商品/现货价格匹配，按成本占比构造投入成本冲击，比较同日不同成本敞口和定价能力公司的毛利率与盈利预期变化。",
+            "removed_constraints": [
+              "解除仅限玉马科技及特定原材料/报告期的限制，可迁移至其他有明确原材料成本敞口的公司",
+              "解除特定2026-2028年EPS预测和28倍PE等估值输出限制，保留成本→毛利率→盈利的传导",
+              "解除特定行业限制，按公司披露的主要原材料和成本结构确定样本"
+            ],
+            "retained_constraints": [
+              "必须能识别公司主要原材料及其在营业成本中的占比，否则无法匹配价格冲击",
+              "原材料价格需能传导至营业成本，若存在长协锁价、套保或强定价能力则敏感度下降",
+              "毛利率变化需能进一步影响净利润或盈利预期，否则传导链不完整"
+            ],
+            "proxies": [
+              "日频商品期货/现货价格或行业原材料价格指数；捕捉投入成本变化，局限是公司实际采购品种和合同价可能不同",
+              "营业成本中原材料占比或单位原材料耗用量；捕捉成本敞口，局限是披露频率低",
+              "历史毛利率对原材料价格的敏感度；捕捉传导强度，局限是样本期和产品结构变化"
+            ],
+            "daily_driver": "每日相关原材料商品价格或现货价格指数变动，按个股原材料成本占比映射为每日投入成本冲击。",
+            "cross_section": "各股主要原材料种类、成本占比、库存周期、长协锁价、套保比例和产品定价能力不同，同一原材料价格变动对毛利率和盈利的影响不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIndustriesClass 仅提供 wind_ind_code 而无行业名称/层级映射，实现将 RAW_MATERIAL_PRODUCER_INDEX 整体置为缺失，导致因子恒为 NaN、公式要求的日频驱动完全未参与计算。需补充可用的 Wind 行业分类映射（或明确的行业代码口径），以按观察日有效分类等权合成公共指数并按 20 个交易日计算涨幅，否则无法落地该基准。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "43746267ef9a45211186c01afc45e092937d75ffaf9080fbca1d71974f2c5dc1",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T095541_352865Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "43746267ef9a45211186c01afc45e092937d75ffaf9080fbca1d71974f2c5dc1",
+    "source_line_count": 278,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 3,
+    "Python_Generation": 1,
+    "Semantic_Review": 1,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "7_999112491_9161614590743521803.md",
+  "source_index": 424
+}

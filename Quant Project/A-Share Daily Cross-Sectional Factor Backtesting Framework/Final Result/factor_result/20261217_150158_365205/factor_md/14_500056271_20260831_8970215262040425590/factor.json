@@ -1,0 +1,1378 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 27,
+    "reviewed": 7,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 19,
+    "started": 1797505678.5197825,
+    "tokens": "输入 351,324  输出 631,732  合计 983,056"
+  },
+  "candidate_count": 5,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "纺织服装行业整体（低估值与低基金持仓）",
+      "mechanism": "2026H1行业业绩增长稳健，但PE(TTM)处于历史较低水平，公募基金重仓持股占比降至近十年最低位附近，形成低估值、低持仓的配置状态。",
+      "causal_chain": "投资判断：业绩增长与低估值、低持仓并存，悲观预期可能已较充分反映；传导机制：若后续基本面延续改善或市场风险偏好回升，估值与机构持仓存在修复空间；可观测变量：行业PE(TTM)、历史PE分位、公募基金重仓持股占比、行业股息率；预期投资含义：低估值低持仓的行业龙头具备估值修复弹性。",
+      "observable_variables": [
+        "SW纺织服装PE(TTM)",
+        "2017年以来PE最大值/最小值/中位数",
+        "公募基金重仓持股纺织服装占A股总市值比重",
+        "纺织制造/服装家纺基金重仓持股占比",
+        "行业股息率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s3"
+        },
+        {
+          "source_id": "report_s160"
+        },
+        {
+          "source_id": "report_s191"
+        },
+        {
+          "source_id": "report_s196"
+        },
+        {
+          "source_id": "report_s197"
+        },
+        {
+          "source_id": "report_s203"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "低估值与低机构持仓反映悲观预期充分，后续估值与持仓修复是清晰的投资传导；PE和价格日频可得，基金持仓低频仅作状态辅助；个股层面可计算各自PE分位与基金重仓占比，形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "低估值与低机构持仓反映悲观预期充分，基本面或风险偏好改善时估值与持仓修复。",
+        "generalized_logic": "适用于具备估值和机构持仓数据的股票；不限于纺织服装行业，按个股自身估值分位和基金重仓占比比较。",
+        "removed_constraints": [
+          "解除纺织服装行业整体限制，改为个股层面估值与持仓",
+          "解除SW行业指数成分限制"
+        ],
+        "retained_constraints": [
+          "需要可比的PE(TTM)及历史分位",
+          "需要公募基金重仓持股占比数据；低频数据仅作状态变量"
+        ],
+        "proxies": [
+          "个股PE(TTM)历史分位",
+          "公募基金重仓持股占流通市值或总市值比例",
+          "股息率作为低估值辅助"
+        ],
+        "daily_driver": "每日股价变化带来的PE(TTM)及估值分位更新；基金持仓按最新披露值作为慢变量。",
+        "cross_section": "各股估值分位、基金重仓占比和股息率不同，形成同日可比的低估值低持仓敞口。"
+      }
+    },
+    {
+      "entity": "棉纺行业龙头（棉价上涨与库存升值）",
+      "mechanism": "国内外棉花供求格局改善，利好中长期棉价，棉纺龙头有望持续受益库存升值。",
+      "causal_chain": "投资判断：棉纺行业龙头受益棉价上涨；传导机制：棉花供求格局改善→棉价中长期上行→低成本库存升值→盈利改善；可观测变量：国内外棉花供求、棉花价格、棉纺子行业营收增速、库存水平；预期投资含义：棉价上行周期中棉纺龙头库存收益和利润弹性。",
+      "observable_variables": [
+        "国内外棉花供求格局",
+        "棉花价格",
+        "棉纺子行业营收同比",
+        "存货"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s549"
+        },
+        {
+          "source_id": "report_s557"
+        },
+        {
+          "source_id": "report_s283"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "棉花供求改善推动棉价上行，进而带来低成本库存升值和盈利改善，机制清晰；棉花期货或现货价格日频可得；个股棉花库存强度、成本占比和成本转嫁能力不同，可形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "棉花供求格局改善推动棉价上行，持有低成本棉花库存的棉纺企业获得库存升值和盈利改善。",
+        "generalized_logic": "适用于具有棉花成本敞口和库存的纺织制造企业，不限于棉纺行业龙头；按个股棉花库存强度和成本转嫁能力比较。",
+        "removed_constraints": [
+          "解除棉纺行业龙头限制",
+          "解除A股纺织服装行业范围限制"
+        ],
+        "retained_constraints": [
+          "需要棉花价格日频数据",
+          "需要个股棉花库存、成本占比和成本转嫁能力数据"
+        ],
+        "proxies": [
+          "郑棉期货或现货价格",
+          "存货/营业收入",
+          "棉花成本占营业成本比例",
+          "毛利率稳定性作为成本转嫁代理"
+        ],
+        "daily_driver": "每日棉花期货或现货价格变化。",
+        "cross_section": "各股棉花库存强度、成本占比和定价转嫁能力不同，形成同日可比的棉价敞口差异。"
+      }
+    },
+    {
+      "entity": "国产运动品牌龙头（亚运会赛事窗口）",
+      "mechanism": "国产运动品牌龙头借助亚运会赛事窗口提升市场关注度，通过比赛场景和运动员曝光实现品牌露出，短期内对销售有积极拉动作用。",
+      "causal_chain": "投资判断：亚运会赛事窗口利好国产运动品牌短期销售；传导机制：赛事曝光→品牌关注度提升→短期销售拉动；可观测变量：亚运会赛事窗口、品牌曝光度、市场关注度、运动品牌短期销售；预期投资含义：赛事催化带来短期交易机会和销售提升。",
+      "observable_variables": [
+        "亚运会赛事窗口",
+        "品牌曝光度",
+        "市场关注度",
+        "运动品牌短期销售"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s560"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "亚运会赛事窗口通过品牌曝光和关注度提升短期销售与交易机会，事件本身驱动收益，不能删除事件；赛事日期和事件窗口日频可得，曝光度可用搜索或社交关注代理；不同运动品牌的赞助、代言和曝光敞口不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "大型赛事窗口提升运动品牌曝光度和市场关注度，短期拉动销售并带来事件性收益。",
+        "generalized_logic": "适用于具有赛事赞助、代言或品牌曝光敞口的运动品牌；不限于国产运动品牌龙头，按个股赛事曝光强度比较。",
+        "removed_constraints": [
+          "解除国产运动品牌龙头限制",
+          "解除A股和港股市场范围限制"
+        ],
+        "retained_constraints": [
+          "必须保留亚运会赛事窗口这一事件",
+          "需要个股赞助、代言或品牌曝光数据"
+        ],
+        "proxies": [
+          "赛事日期事件窗口",
+          "赞助或代言公告",
+          "搜索指数和社交媒关注度",
+          "事件窗口异常收益"
+        ],
+        "daily_driver": "赛事窗口内每日关注度、曝光度和事件窗口收益变化。",
+        "cross_section": "各运动品牌赞助级别、代言资源和曝光强度不同，形成同日可比的赛事敞口差异。"
+      }
+    },
+    {
+      "entity": "纺织服装行业股息率（高股息防御）",
+      "mechanism": "截至2026年6月30日，纺织服装行业股息率为3.30%，在28个行业中排名第4，股息率处于前列。",
+      "causal_chain": "投资判断：高股息率提供防御和配置价值；传导机制：稳定分红→股息率较高→吸引收益型资金→估值支撑；可观测变量：行业股息率、行业排名、分红率；预期投资含义：高股息龙头具备防御配置价值。",
+      "observable_variables": [
+        "纺织服装行业股息率",
+        "行业股息率排名",
+        "分红率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s191"
+        },
+        {
+          "source_id": "report_s193"
+        }
+      ],
+      "candidate_id": "candidate_0018",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "高股息率通过吸引收益型资金和提供防御配置价值支撑估值，机制成立；股息率随每日股价变化，分红公告也提供日频事件信息；个股股息率和分红可持续性不同，可形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "高股息率提供防御和配置价值，吸引收益型资金并支撑估值。",
+        "generalized_logic": "适用于具有稳定分红和较高股息率的股票，不限于纺织服装行业；按个股股息率和分红可持续性比较。",
+        "removed_constraints": [
+          "解除纺织服装行业限制",
+          "解除28个行业股息率排名限制"
+        ],
+        "retained_constraints": [
+          "需要股息率和分红数据",
+          "需要分红可持续性和自由现金流辅助判断"
+        ],
+        "proxies": [
+          "滚动股息率",
+          "分红率",
+          "自由现金流收益率"
+        ],
+        "daily_driver": "每日股价变化带来的股息率变化，以及分红公告事件。",
+        "cross_section": "各股股息率、分红率和自由现金流稳定性不同，形成同日可比的防御配置差异。"
+      }
+    },
+    {
+      "entity": "纺织制造出口企业（人民币汇率升值风险）",
+      "mechanism": "如果人民币汇率大幅升值，则会影响国内纺织企业的竞争力。",
+      "causal_chain": "投资判断：人民币升值对纺织出口企业构成负面风险；传导机制：人民币升值→出口产品价格竞争力下降→订单和盈利承压；可观测变量：人民币汇率、出口收入占比、纺织企业竞争力；预期投资含义：出口占比高的纺织制造企业受汇率升值冲击更大。",
+      "observable_variables": [
+        "人民币汇率",
+        "出口收入占比",
+        "纺织企业竞争力"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s567"
+        }
+      ],
+      "candidate_id": "candidate_0022",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "人民币升值削弱出口价格竞争力并压制订单和盈利，机制清晰；汇率日频可得；个股出口收入占比和汇率敏感度不同，可形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "人民币升值削弱出口产品价格竞争力，进而压制出口订单和盈利。",
+        "generalized_logic": "适用于具有海外收入敞口的出口企业，不限于纺织制造；按个股出口收入占比和汇率敏感度比较。",
+        "removed_constraints": [
+          "解除纺织制造出口企业限制",
+          "解除国内纺织企业范围限制"
+        ],
+        "retained_constraints": [
+          "需要人民币汇率日频数据",
+          "需要个股出口收入占比和汇率敏感度数据"
+        ],
+        "proxies": [
+          "美元兑人民币汇率",
+          "海外收入占比",
+          "出口收入占比",
+          "汇兑损益占利润比例"
+        ],
+        "daily_driver": "每日人民币汇率变化。",
+        "cross_section": "各股海外收入占比、出口依赖度和汇率敏感度不同，形成同日可比的汇率敞口差异。"
+      }
+    },
+    {
+      "entity": "纺织服装行业（原材料价格大幅波动风险）",
+      "mechanism": "如果纺织服装行业原材料价格出现大幅波动，则可能对行业正常生产经营活动造成扰动，或影响产品销售毛利率，或影响生产销售业务效率。",
+      "causal_chain": "投资判断：原材料价格大幅波动是行业盈利风险；传导机制：原材料价格波动→生产成本和库存价值波动→毛利率和经营效率受影响；可观测变量：原材料价格、毛利率、存货、生产效率；预期投资含义：原材料价格波动大的阶段，成本传导能力弱的公司盈利承压。",
+      "observable_variables": [
+        "原材料价格",
+        "毛利率",
+        "存货",
+        "生产效率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s570"
+        }
+      ],
+      "candidate_id": "candidate_0023",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原材料价格波动通过生产成本和库存价值影响毛利率与经营效率，机制成立；棉花、羊毛等原材料价格日频或可日频化；个股原材料成本占比、库存水平和成本转嫁能力不同，可形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格波动影响生产成本和库存价值，进而影响毛利率和经营效率。",
+        "generalized_logic": "适用于原材料成本占比较高的制造企业，不限于纺织服装；按个股原材料成本敞口和成本转嫁能力比较。",
+        "removed_constraints": [
+          "解除纺织服装行业限制"
+        ],
+        "retained_constraints": [
+          "需要原材料价格日频数据",
+          "需要个股原材料成本占比、库存和成本转嫁能力数据"
+        ],
+        "proxies": [
+          "棉花、羊毛等原材料价格",
+          "原材料成本占营业成本比例",
+          "存货/营业收入",
+          "毛利率波动作为转嫁能力代理"
+        ],
+        "daily_driver": "每日原材料价格变化及波动率。",
+        "cross_section": "各股原材料成本占比、库存水平和成本转嫁能力不同，形成同日可比的原材料价格敞口差异。"
+      }
+    },
+    {
+      "entity": "纺织制造（成本加成定价与库存升值对冲汇率）",
+      "mechanism": "板块内多数公司成本加成定价，库存受益原材料涨价升值，冲减了汇率波动的负面影响。",
+      "causal_chain": "投资判断：成本加成定价和库存升值可对冲汇率波动；传导机制：成本加成定价→汇率波动可转嫁；原材料涨价→库存升值→冲减汇率负面影响；可观测变量：成本加成定价比例、库存水平、原材料价格、汇率；预期投资含义：具备成本转嫁和库存收益的制造企业汇率风险较低。",
+      "observable_variables": [
+        "成本加成定价",
+        "库存水平",
+        "原材料价格",
+        "汇率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s548"
+        }
+      ],
+      "candidate_id": "candidate_0027",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "成本加成定价和原材料涨价带来的库存升值可对冲汇率波动，机制清晰；汇率和原材料价格日频可得；个股定价模式、库存水平和成本转嫁能力不同，可形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "成本加成定价使汇率波动可转嫁，原材料涨价带来的库存升值可进一步对冲汇率负面影响。",
+        "generalized_logic": "适用于采用成本加成定价且持有原材料库存的制造企业，不限于纺织制造；按个股定价模式和库存强度比较。",
+        "removed_constraints": [
+          "解除纺织制造板块限制"
+        ],
+        "retained_constraints": [
+          "需要汇率和原材料价格日频数据",
+          "需要个股成本加成定价、库存和成本转嫁能力数据"
+        ],
+        "proxies": [
+          "毛利率稳定性作为成本加成定价代理",
+          "存货/营业收入",
+          "原材料价格变化",
+          "汇兑损益占利润比例"
+        ],
+        "daily_driver": "每日汇率和原材料价格变化。",
+        "cross_section": "各股定价模式、库存强度和成本转嫁能力不同，形成同日可比的汇率与原材料价格对冲差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "2025H2受美国对等关税和贸易摩擦影响形成低基数，2026年贸易环境趋于平稳，外需回暖、内需企稳，下游海外客户下单节奏恢复正常，制造龙头业绩有望见底回升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "低基数、关税环境与订单恢复的盈利修复机制成立，且可按个股海外收入敞口形成横截面差异；但订单节奏、上年基数和板块营收利润增速均为季度或事件性披露，美国关税政策也缺乏稳定日频序列，无法构造与机制直接对应的每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "澳洲羊毛供应紧缺，下游户外运动需求畅旺，羊毛价格有望上涨，毛纺龙头持续受益库存升值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "羊毛涨价与库存升值的传导成立，且可按个股羊毛库存和成本敞口形成横截面差异；但澳洲羊毛拍卖价格通常为周频，缺乏稳定日频价格序列，不能仅用旧值或低频插值构造每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "传统企业依托技术同源优势，跨界高端材料拥抱新质生产力，涉及第二曲线转型，把握产业升级红利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "技术同源跨界高端材料、第二曲线放量并带来估值重估的机制可理解，且可按个股第二曲线收入占比形成横截面差异；但技术同源、业务布局和第二曲线收入均为定期披露或事件性信息，缺乏与机制直接对应的每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "消费K型分化，年初以来持续领跑行业的高端品牌龙头公司受益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "消费K型分化下高端品牌相对占优的机制成立，且可按个股高端定位和同店表现形成横截面差异；但消费分化、同店增长和毛利率均为低频或季度数据，缺乏直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "睡眠经济快速发展，家纺子龙头积极布局枕头等爆款产品，受益需求增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "睡眠经济与枕头爆款放量带动家纺收入的机制成立，且可按个股产品布局和线上收入占比形成横截面差异；但睡眠经济景气度、爆款销售和线上收入均为低频披露，缺乏直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "童装需求刚性且受益政策支持，童装子行业龙头公司受益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "童装需求刚性与政策支持带来相对稳定的收入和份额逻辑成立，且可按个股童装业务占比形成横截面差异；但童装需求、政策和子行业营收利润均为低频数据，无法构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "户外行业高景气，户外子行业龙头公司受益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "户外行业高景气向户外子行业龙头收入利润传导的机制成立，且可按个股户外业务敞口形成横截面差异；但行业景气度和户外体育子行业营收增速为季度或低频数据，缺乏直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "板块内涉及IP授权业务、文创工艺产品业务或服饰鞋包折扣零售业务等新消费业务的行业龙头，若新消费业务有更好表现，估值股价或有更大弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "IP授权、文创和折扣零售等新消费业务放量带来收入结构升级和估值重估的机制成立，且可按个股新消费收入占比形成横截面差异；但相关业务收入和占比为定期披露，缺乏直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "今年9月中秋节单独放假，使得今年9月比去年多一个节假日，利好服装家纺销售。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "中秋节假日增加利好服装家纺销售的机制可理解，但节假日天数不是每日新增信息，社零和线下客流为低频数据；且该冲击对服装家纺公司是行业共同值，缺乏个股层面的同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "上市公司更加注重经营质量提升，多数公司上半年渠道数量净减少，但同店实现增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道净减少但同店增长反映经营质量提升和单店效率改善，机制成立，且可按个股渠道和同店数据形成横截面差异；但渠道数量、同店收入和直营同店销售额均为季度或定期披露，缺乏直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "虽然线上竞争激烈，但线上依然是很多上市公司收入重要的增长驱动力，多数公司上半年线上收入占比进一步提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "线上收入占比提升驱动总营收增长的机制成立，且可按个股线上收入占比形成横截面差异；但线上收入及占比为定期披露，缺乏与机制直接对应的每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "2026H1多数服装家纺公司电商平台退货率提升，退货压力较大，或反映线上渠道竞争加剧。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "退货率上升反映线上竞争加剧并可能拖累线上盈利质量，机制成立，且可按个股平台退货率形成横截面差异；但退货率按半年度或定期披露，缺乏直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "如果终端销售不景气，渠道库存压力大，则经销商面临资金回笼压力，欠公司货款偿还速度变慢；反之终端销售好、渠道库存下降，经销商资金压力小，偿还货款速度加快，因此渠道库存情况一定程度体现在应收账款周转率上。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "应收账款周转率作为渠道库存和终端销售代理的机制成立，且可按个股周转率形成横截面差异；但应收账款周转率为季度财务指标，无法构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "2026H1行业扣非归母净利润增速高于营收增速，毛利率同比提升，盈利水平同比改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率提升和扣非净利增速高于营收反映盈利质量改善，机制成立，且可按个股财务指标形成横截面差异；但毛利率、营收和扣非净利均为季度披露，缺乏直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "2026H1纺织制造板块中毛纺营收增长最多（19.8%），无纺布、辅料、棉纺、户外代工、印染、皮革增长；服装家纺板块中户外体育增长最多（25.0%），童装、男装、女装、家纺增长，休闲、内衣、职业装持平，鞋帽下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "细分行业营收增速分化下高增长子行业龙头占优的机制成立，且可按个股所属子行业形成横截面差异；但各子行业营收同比为季度数据，缺乏直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0020",
+      "mechanism": "2026H1纺织制造板块中皮革扣非归母净利润增长最多（780.1%），皮革、无纺布、毛纺、棉纺、辅料增长，印染、户外代工下降；服装家纺板块中鞋帽增长最多（123.1%），鞋帽、休闲、童装、户外体育、女装、男装、内衣、家纺增长，职业装下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "细分行业扣非净利增速分化下高增长子行业盈利弹性更大的机制成立，且可按个股所属子行业形成横截面差异；但扣非净利同比为季度数据，无法构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "2026H1纺织制造板块辅料毛利率最高（39.5%），棉纺、无纺布、皮革毛利率同比提升，毛纺、印染、辅料、户外代工下降；服装家纺板块女装毛利率最高（67.2%），休闲、鞋帽、家纺、童装、职业装提升，男装、女装、内衣、户外体育下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "子行业毛利率分化反映产品结构、成本传导和利润弹性差异，机制成立，且可按个股毛利率变化形成横截面差异；但毛利率为季度财务指标，缺乏直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0024",
+      "mechanism": "经济持续下滑会影响到终端消费，如果终端消费持续低迷，则对整个服装消费有很大影响，一旦下游销售渠道不畅，则整个行业都将受到影响。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "宏观经济下滑通过终端消费压制行业收入和盈利的机制可理解，但宏观增速和服装社零为月度或季度数据，缺乏直接日频信号；且该冲击是行业共同值，无法形成个股层面的同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0025",
+      "mechanism": "1-2月春节较晚，旺销季拉长，且服装家纺消费需求整体保持稳定。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "春节较晚拉长旺销季利好服装家纺销售的机制可理解，但春节日期不是每日新增信息，社零为低频数据；且该冲击对服装家纺公司是行业共同值，缺乏个股层面的同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0026",
+      "mechanism": "7月受异常天气影响，服装家纺社零出现小幅下降，但是8月天气恢复正常，且服装家纺消费需求预计未出现明显波动。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "异常天气影响线下客流和服装家纺社零的机制成立，天气数据可日频获得；但该冲击对服装家纺公司是行业共同值，缺乏个股层面的同日可比差异，无法形成横截面因子。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "国产运动品牌龙头借助亚运会赛事窗口提升市场关注度，通过比赛场景和运动员曝光实现品牌露出，短期内对销售有积极拉动作用。",
+      "reason": "亚运会赛事窗口是特定事件，品牌曝光度、市场关注度和短期销售拉动缺乏统一、可逐股日频观测的原始字段；用赞助或代言公告构造曝光分数需主观判断，且事件窗口为共同值，无法形成稳健的横截面差异。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "亚运会赛事窗口通过品牌曝光和关注度提升短期销售与交易机会，事件本身驱动收益，不能删除事件；赛事日期和事件窗口日频可得，曝光度可用搜索或社交关注代理；不同运动品牌的赞助、代言和曝光敞口不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "大型赛事窗口提升运动品牌曝光度和市场关注度，短期拉动销售并带来事件性收益。",
+            "generalized_logic": "适用于具有赛事赞助、代言或品牌曝光敞口的运动品牌；不限于国产运动品牌龙头，按个股赛事曝光强度比较。",
+            "removed_constraints": [
+              "解除国产运动品牌龙头限制",
+              "解除A股和港股市场范围限制"
+            ],
+            "retained_constraints": [
+              "必须保留亚运会赛事窗口这一事件",
+              "需要个股赞助、代言或品牌曝光数据"
+            ],
+            "proxies": [
+              "赛事日期事件窗口",
+              "赞助或代言公告",
+              "搜索指数和社交媒关注度",
+              "事件窗口异常收益"
+            ],
+            "daily_driver": "赛事窗口内每日关注度、曝光度和事件窗口收益变化。",
+            "cross_section": "各运动品牌赞助级别、代言资源和曝光强度不同，形成同日可比的赛事敞口差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0023",
+      "mechanism": "如果纺织服装行业原材料价格出现大幅波动，则可能对行业正常生产经营活动造成扰动，或影响产品销售毛利率，或影响生产销售业务效率。",
+      "reason": "逐股原材料成本占比和成本转嫁能力缺乏统一可得字段；以毛利率波动代理会与成本加成库存对冲机制重复，且原材料价格波动对毛利率的方向不稳定，难以形成可检验的单一横截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0023",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原材料价格波动通过生产成本和库存价值影响毛利率与经营效率，机制成立；棉花、羊毛等原材料价格日频或可日频化；个股原材料成本占比、库存水平和成本转嫁能力不同，可形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格波动影响生产成本和库存价值，进而影响毛利率和经营效率。",
+            "generalized_logic": "适用于原材料成本占比较高的制造企业，不限于纺织服装；按个股原材料成本敞口和成本转嫁能力比较。",
+            "removed_constraints": [
+              "解除纺织服装行业限制"
+            ],
+            "retained_constraints": [
+              "需要原材料价格日频数据",
+              "需要个股原材料成本占比、库存和成本转嫁能力数据"
+            ],
+            "proxies": [
+              "棉花、羊毛等原材料价格",
+              "原材料成本占营业成本比例",
+              "存货/营业收入",
+              "毛利率波动作为转嫁能力代理"
+            ],
+            "daily_driver": "每日原材料价格变化及波动率。",
+            "cross_section": "各股原材料成本占比、库存水平和成本转嫁能力不同，形成同日可比的原材料价格敞口差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "name": "CottonInventoryAppreciation",
+      "stage": "quantify",
+      "error": "ValueError: 重构缺少具体调整依据 adjustment",
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "棉花供求改善推动棉价上行，进而带来低成本库存升值和盈利改善，机制清晰；棉花期货或现货价格日频可得；个股棉花库存强度、成本占比和成本转嫁能力不同，可形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "棉花供求格局改善推动棉价上行，持有低成本棉花库存的棉纺企业获得库存升值和盈利改善。",
+            "generalized_logic": "适用于具有棉花成本敞口和库存的纺织制造企业，不限于棉纺行业龙头；按个股棉花库存强度和成本转嫁能力比较。",
+            "removed_constraints": [
+              "解除棉纺行业龙头限制",
+              "解除A股纺织服装行业范围限制"
+            ],
+            "retained_constraints": [
+              "需要棉花价格日频数据",
+              "需要个股棉花库存、成本占比和成本转嫁能力数据"
+            ],
+            "proxies": [
+              "郑棉期货或现货价格",
+              "存货/营业收入",
+              "棉花成本占营业成本比例",
+              "毛利率稳定性作为成本转嫁代理"
+            ],
+            "daily_driver": "每日棉花期货或现货价格变化。",
+            "cross_section": "各股棉花库存强度、成本占比和定价转嫁能力不同，形成同日可比的棉价敞口差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CottonInventoryAppreciation",
+            "entity": "具备棉花价格、存货/营业收入、棉花成本占比和毛利率稳定性有效数据的股票",
+            "family": "Commodity exposure",
+            "logic": "棉花供求改善推动棉价上行时，持有较高低成本棉花库存且棉花成本占比较高的制造企业获得库存升值和盈利改善；毛利率稳定性高的企业成本转嫁能力更强，放大正向敞口。个股差异来自存货强度、棉花成本占比和毛利率稳定性。",
+            "formula": "INVENTORY_TO_REVENUE * COTTON_COST_RATIO * pct_change(COTTON_FUTURES_CLOSE, 20) * GROSS_MARGIN_STABILITY",
+            "operators": {
+              "PCT_CHANGE": "对每只股票使用同一公共棉花期货收盘价序列，计算观察日相对20个交易日前的变化率，min_periods=15，缺失则缺失。"
+            },
+            "inputs": {
+              "COTTON_FUTURES_CLOSE": "郑棉或代表棉花期货主力合约收盘价，元/吨，日频，观察日可得；公共基准序列。",
+              "INVENTORY_TO_REVENUE": "每只股票最新已披露存货/营业收入(TTM)，小数，低频，按公告可得日对齐；缺失则缺失。",
+              "COTTON_COST_RATIO": "每只股票最新已披露棉花成本占营业成本比例，小数，低频，按公告可得日对齐；无披露则缺失。",
+              "GROSS_MARGIN_STABILITY": "每只股票最近8个季度毛利率的稳定性（1减去毛利率标准差/均值绝对值，截断到[0,1]），小数，低频，按公告可得日对齐；缺失则缺失。"
+            },
+            "daily_update_variables": [
+              "COTTON_FUTURES_CLOSE"
+            ],
+            "daily_change_mechanism": "每日棉花期货价格变化进入20日变化率，改变库存升值敞口；存货、棉花成本占比和毛利率稳定性在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；棉花价格20日变化，财务变量使用最新已披露季度值。",
+            "comparison": "棉花价格20日涨幅乘以个股存货强度、棉花成本占比和毛利率稳定性；高库存、高棉花成本、高稳定性股票得分更高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "棉花期货价格代表棉花现货价格。",
+              "无棉花成本披露的股票缺失。",
+              "毛利率稳定性截断到[0,1]。",
+              "20日窗口不足15日缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "bf7235619302794574e69510a8318704b89b22cb2b7e4552060127766b1adc25"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 COTTON_FUTURES_CLOSE：wind_catalog 未提供郑棉/棉花期货或现货日频收盘价字段",
+              "缺少 COTTON_COST_RATIO：无直接棉花成本占营业成本比例字段；AShareSalesSegment 无标准化棉花成本口径，不能直接重建该变量"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 COTTON_FUTURES_CLOSE：wind_catalog 未提供郑棉/棉花期货或现货日频收盘价字段；缺少 COTTON_COST_RATIO：无直接棉花成本占营业成本比例字段；AShareSalesSegment 无标准化棉花成本口径，不能直接重建该变量"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "CottonInventoryAppreciation",
+            "entity": "具备公式所需有效日频价格、存货、TTM营业收入、棉花相关收入占比和毛利率稳定性数据的A股股票",
+            "family": "Commodity inventory exposure",
+            "logic": "原文判断棉花供求格局改善将支持棉价上行，持有低成本棉花库存的棉纺企业会获得库存升值和盈利改善。传导链条为：棉花价格/预期上行→高棉花库存和高棉花业务暴露企业的存货价值与毛利改善→盈利和预期收益上升。由于Wind目录未提供直接棉花期货或现货价格、也未提供标准棉花成本占比，本版用其他棉花业务暴露A股的等权日收益构造市场隐含棉花冲击日频代理，并用棉花相关业务收入占比代替不可得的棉花成本占比来度量个股棉花暴露；存货/营业收入度量库存强度，毛利率稳定性度量成本转嫁能力。个股差异来自存货强度、棉花相关收入占比和毛利率稳定性，公共棉花冲击通过个股敞口产生不同影响。",
+            "formula": "(INVENTORY / REVENUE_TTM) * COTTON_SEGMENT_REVENUE_SHARE * COTTON_BASKET_RETURN_20D(ADJ_CLOSE, COTTON_SEGMENT_REVENUE_SHARE) * GROSS_MARGIN_STABILITY",
+            "operators": {
+              "COTTON_BASKET_RETURN_20D": "对每个观察日t和股票i，先取除i外所有满足COTTON_SEGMENT_REVENUE_SHARE>0且ADJ_CLOSE有效的股票j；对每个交易日s∈[t-19,t]计算R_j,s=ADJ_CLOSE_j,s/ADJ_CLOSE_j,s-1-1；按日等权平均得R_s=mean_j(R_j,s)；再计算∏_{s=t-19}^t(1+R_s)-1；要求至少15个有效交易日且每日至少1只同行股票，否则缺失。该值作为公共日频棉花冲击序列赋给股票i；排除自身以降低机械自相关。"
+            },
+            "inputs": {
+              "INVENTORY": "每只股票最新已披露资产负债表存货，元，季度低频，按公告日可得时点对齐；观察日使用已公告最新值，缺失则缺失。",
+              "REVENUE_TTM": "每只股票最新已披露TTM营业收入，元，季度低频，按公告日可得时点对齐；观察日使用已公告最新值，缺失则缺失。",
+              "COTTON_SEGMENT_REVENUE_SHARE": "每只股票最新已披露主营业务构成中棉花相关产品/业务营业收入占公司营业总收入比例，小数，低频，按公告日可得时点对齐；若披露主营业务构成但无棉花相关业务则取0；未披露分部或无法识别则缺失。",
+              "GROSS_MARGIN_STABILITY": "每只股票最近8个已披露季度毛利率的稳定性=max(0,min(1,1-标准差/绝对值均值))，小数，低频，按公告日可得时点对齐；窗口不足8个季度或均值绝对值为0则缺失。",
+              "ADJ_CLOSE": "每只股票日频复权收盘价，元，日频，观察日收盘可得；用于计算日简单收益率和棉花业务暴露股票等权组合收益，停牌或缺失日不参与当日收益计算。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的ADJ_CLOSE改变各棉花业务暴露股票的日收益，从而改变20个交易日等权棉花篮子累计收益；即使存货、棉花收入占比和毛利率稳定性等低频变量不变，日频公共棉花冲击仍会每日更新并改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；ADJ_CLOSE使用20个交易日窗口，min_periods=15；存货、TTM营业收入、棉花相关收入占比和毛利率稳定性使用观察日已公告的最新季度/TTM快照；2020-01-01之前的原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "同日对每只股票计算：存货/营业收入TTM × 棉花相关收入占比 × 其他棉花业务暴露股票20日等权累计收益 × 毛利率稳定性。横截面比较经个股棉花库存与成本转嫁敞口调整后的棉花冲击得分；棉花篮子收益为公共日频冲击，个股差异来自存货强度、棉花相关收入占比和毛利率稳定性。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind目录未提供直接棉花期货或现货日频价格，本版用其他棉花业务暴露A股的等权日收益构造市场隐含棉花冲击代理；假设这些股票的日收益与预期棉价及库存升值信息同向变动。",
+              "棉花成本占比不可得，本版用棉花相关业务收入占比作为个股棉花业务暴露和成本敏感度的代理；假设收入占比越高，对棉花价格和库存价值变化越敏感。",
+              "存货/营业收入作为库存强度代理；假设存货按成本计价，棉价上行时高库存企业获得更强的库存升值收益。",
+              "毛利率稳定性作为成本转嫁和定价能力代理，并截断到[0,1]；稳定性越高，单位棉花敞口对应的盈利改善越可持续。",
+              "棉花业务篮子排除被评估股票自身，以降低机械自相关；若有效同行不足或20日窗口内有效交易日少于15日则缺失。",
+              "棉花相关分部的识别依赖公司披露的产品/业务名称标准化映射；不使用固定公司名单、行业成分或代码清单作为筛选条件。",
+              "财务和分部数据按公告日实际可得版本对齐，不用全样本最新修正值回填；缺失或无法识别时保留缺失，不虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "adjustment": "Plan 1失败于Wind缺少直接棉花期货收盘价和标准棉花成本占营业成本比例。本版保留CottonInventoryAppreciation的名称、candidate_0004和经济机制，但改用不同的物理实现路径：用其他棉花业务暴露A股的日频复权收盘价构造市场隐含棉花冲击，替代不可得的棉花期货/现货价格；用AShareSalesSegment可披露的棉花相关业务收入占比替代不可得的棉花成本占比；仍保留存货/营业收入和毛利率稳定性作为库存强度与成本转嫁能力代理。",
+            "definition_sha256": "6e03a54e0173d4911ea6decc38cd8c3f1ac0dcdced7f4f2e2948be224d73dac4"
+          },
+          "adjustment": "Plan 1失败于Wind缺少直接棉花期货收盘价和标准棉花成本占营业成本比例。本版保留CottonInventoryAppreciation的名称、candidate_0004和经济机制，但改用不同的物理实现路径：用其他棉花业务暴露A股的日频复权收盘价构造市场隐含棉花冲击，替代不可得的棉花期货/现货价格；用AShareSalesSegment可披露的棉花相关业务收入占比替代不可得的棉花成本占比；仍保留存货/营业收入和毛利率稳定性作为库存强度与成本转嫁能力代理。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "inventories"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "oper_rev",
+                  "less_oper_cost",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "oper_rev_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "CottonInventoryAppreciation",
+                "candidate_ids": [
+                  "candidate_0004"
+                ],
+                "entity": "具有正的棉花相关分部销售收入、同报告期存货和营业总收入、最近8个已披露季度毛利率稳定性以及日频复权收盘价的股票",
+                "family": "Commodity inventory exposure",
+                "logic": "原文判断棉花供求格局改善将支持中长期棉价上行，持有低成本棉花库存的棉纺企业将通过库存升值和盈利改善受益。由于Wind目录不提供直接棉花期货或现货日频价格和标准棉花成本占比，本版用其他棉花相关业务收入为正的A股等权日收益构造市场隐含棉花冲击，替代不可得的棉花价格日频序列；用棉花相关分部销售收入占同报告期营业总收入比例度量个股棉花业务暴露；用存货/营业总收入度量库存强度；用最近8个季度毛利率稳定性度量成本转嫁能力。个股差异来自各股自身存货强度、棉花相关收入占比和毛利率稳定性，公共棉花冲击通过这些个股敞口产生不同影响。",
+                "formula": "(INVENTORY / TOTAL_OPER_REV) * (COTTON_SEGMENT_SALES / TOTAL_OPER_REV) * COTTON_BASKET_RETURN_20D(ADJ_CLOSE, COTTON_SEGMENT_SALES) * GROSS_MARGIN_STABILITY",
+                "operators": {
+                  "COTTON_BASKET_RETURN_20D": "对每个观察日t和股票i，先取除i外所有满足COTTON_SEGMENT_SALES>0且ADJ_CLOSE有效的股票j；对每个交易日s∈[t-19,t]计算R_j,s=ADJ_CLOSE_j,s/ADJ_CLOSE_j,s-1-1；按日等权平均得R_s=mean_j(R_j,s)；再计算∏_{s=t-19}^t(1+R_s)-1；要求至少15个有效交易日且每日至少1只除i外的合格股票，否则缺失。停牌或价格缺失日不参与当日收益计算，不填充。该值作为公共日频棉花冲击序列赋给股票i；排除自身以降低机械自相关。"
+                },
+                "inputs": {
+                  "INVENTORY": "每只股票最新已披露且与TOTAL_OPER_REV同报告期的合并资产负债表存货，元，季度/年度低频，来自AShareBalanceSheet；仅当该报告期actual_ann_dt不晚于观察日时可用，缺失则缺失。",
+                  "TOTAL_OPER_REV": "每只股票最新已披露且与COTTON_SEGMENT_SALES同报告期的营业总收入，元，季度/年度低频，来自AShareIncome；仅当该报告期actual_ann_dt不晚于观察日时可用，缺失则缺失。",
+                  "COTTON_SEGMENT_SALES": "每只股票最新已披露且与TOTAL_OPER_REV同报告期的棉花相关产品/业务分部销售收入合计，元，季度/年度低频，来自AShareSalesSegment；按披露的分部项目名称标准化识别棉纱、棉布、棉纺织品等棉花相关业务，不指定公司、行业或代码清单；无棉花相关分部或无法识别则缺失。",
+                  "GROSS_MARGIN_STABILITY": "每只股票最近8个已披露季度毛利率的稳定性=max(0,min(1,1-标准差/绝对值均值))，小数，季度低频，按各报告期actual_ann_dt对齐；窗口不足8个季度或均值绝对值为0则缺失。",
+                  "ADJ_CLOSE": "每只股票日频复权收盘价，元，日频，观察日收盘可得；用于计算日简单收益率和棉花业务暴露股票等权组合收益，停牌或缺失日不参与当日收益计算。"
+                },
+                "daily_update_variables": [
+                  "ADJ_CLOSE"
+                ],
+                "daily_change_mechanism": "每个交易日新增的ADJ_CLOSE改变各棉花业务暴露股票的日收益，从而改变20个交易日等权棉花篮子累计收益；即使存货、棉花收入占比和毛利率稳定性等低频变量不变，日频公共棉花冲击仍会每日更新并改变信号值。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；ADJ_CLOSE使用20个交易日窗口，min_periods=15；存货、营业总收入、棉花相关分部销售收入和毛利率稳定性使用观察日已公告的最新可用快照，并尽量要求收入与分部收入同报告期；2020-01-01之前的原始记录不读取，窗口或基期不足时保留缺失。",
+                "comparison": "同日对每只股票计算：存货/营业总收入 × 棉花相关分部销售收入/营业总收入 × 其他棉花业务暴露股票20日等权累计收益 × 毛利率稳定性。横截面比较经个股棉花库存强度、棉花业务暴露和成本转嫁能力调整后的棉花冲击得分；棉花篮子收益为公共日频冲击，个股差异来自存货强度、棉花相关收入占比和毛利率稳定性。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "Wind目录未提供直接棉花期货或现货日频价格，本版用其他棉花相关业务收入为正的A股等权日收益构造市场隐含棉花冲击代理；假设这些股票的日收益与预期棉价及库存升值信息同向变动。",
+                  "棉花成本占比不可得，本版用棉花相关分部销售收入占营业总收入比例作为个股棉花业务暴露和成本敏感度的代理；假设收入占比越高，对棉花价格和库存价值变化越敏感。",
+                  "存货/营业总收入作为库存强度代理；假设存货按成本计价，棉价上行时高库存企业获得更强的库存升值收益。",
+                  "毛利率稳定性作为成本转嫁和定价能力代理，并截断到[0,1]；稳定性越高，单位棉花敞口对应的盈利改善越可持续。",
+                  "棉花业务篮子排除被评估股票自身，以降低机械自相关；若有效同行不足或20日窗口内有效交易日少于15日则缺失。",
+                  "棉花相关分部的识别依赖公司披露的产品/业务名称标准化映射；不使用固定公司名单、行业成分或代码清单作为筛选条件。",
+                  "财务和分部数据按公告日实际可得版本对齐，不用全样本最新修正值回填；缺失或无法识别时保留缺失，不虚构覆盖。",
+                  "本版避免使用上一版失败映射中可能不存在的AShareTTMHistory和AShareIssuingDatePredict，改用AShareEODPrices、AShareBalanceSheet、AShareIncome和AShareSalesSegment的原始字段及实际公告日。"
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s6"
+                  },
+                  {
+                    "source_id": "report_s549"
+                  },
+                  {
+                    "source_id": "report_s557"
+                  },
+                  {
+                    "source_id": "report_s283"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "HighDividendDefensive",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "HighDividendDefensive",
+            "entity": "具备股息率、分红率和自由现金流收益率有效数据的股票",
+            "family": "Income and defensive",
+            "logic": "稳定分红和较高股息率吸引收益型资金并支撑估值；个股差异来自股息率、分红率和自由现金流收益率。每日股价变化更新股息率和自由现金流收益率，分红公告更新分红率。",
+            "formula": "rank_cs(DIVIDEND_YIELD) + rank_cs(PAYOUT_RATIO) + rank_cs(FREE_CASH_FLOW_YIELD)",
+            "operators": {
+              "RANK_CS": "在观察日对全部具备有效值的股票按字段升序排名并归一化到[0,1]，min_periods=1，并列取平均秩；DIVIDEND_YIELD、PAYOUT_RATIO和FREE_CASH_FLOW_YIELD分别独立排名。"
+            },
+            "inputs": {
+              "DIVIDEND_YIELD": "每只股票观察日滚动股息率（近12个月现金分红/总市值），小数，日频；无分红按0。",
+              "PAYOUT_RATIO": "每只股票最新已披露现金分红/净利润(TTM)，小数，低频，按公告可得日对齐；缺失则缺失。",
+              "FREE_CASH_FLOW_YIELD": "每只股票最新已披露自由现金流(TTM)/总市值，小数，日频价格更新，低频财务按公告可得日对齐；缺失则缺失。"
+            },
+            "daily_update_variables": [
+              "DIVIDEND_YIELD",
+              "FREE_CASH_FLOW_YIELD"
+            ],
+            "daily_change_mechanism": "每日股价变化改变股息率和自由现金流收益率，从而改变横截面排名；分红率在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；股息率滚动12个月，分红率和自由现金流使用最新已披露TTM值。",
+            "comparison": "横截面排名加总；高股息率、高分红率、高自由现金流收益率得分更高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "无分红记录按0股息率处理。",
+              "分红率过高可能不可持续，但未单独设上限；由自由现金流收益率辅助。",
+              "自由现金流和分红率按公告可得日对齐，缺失则缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0018"
+            ],
+            "definition_sha256": "457fd25fb72461be045c63a15040fb1d08064a20891ea417b7ac317afc4c7d5e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "ex_dt",
+                  "report_period",
+                  "s_div_progress",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_baseshare"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "free_cash_flow"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "稳定分红和较高股息率吸引收益型资金并支撑估值；个股差异来自股息率、分红率和自由现金流收益率。每日股价变化更新股息率和自由现金流收益率，分红公告更新分红率。",
+      "formula": "rank_cs(DIVIDEND_YIELD) + rank_cs(PAYOUT_RATIO) + rank_cs(FREE_CASH_FLOW_YIELD)",
+      "daily_update_variables": [
+        "DIVIDEND_YIELD",
+        "FREE_CASH_FLOW_YIELD"
+      ],
+      "daily_change_mechanism": "每日股价变化改变股息率和自由现金流收益率，从而改变横截面排名；分红率在公告日更新。",
+      "candidate_ids": [
+        "candidate_0018"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0018",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "高股息率通过吸引收益型资金和提供防御配置价值支撑估值，机制成立；股息率随每日股价变化，分红公告也提供日频事件信息；个股股息率和分红可持续性不同，可形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "高股息率提供防御和配置价值，吸引收益型资金并支撑估值。",
+            "generalized_logic": "适用于具有稳定分红和较高股息率的股票，不限于纺织服装行业；按个股股息率和分红可持续性比较。",
+            "removed_constraints": [
+              "解除纺织服装行业限制",
+              "解除28个行业股息率排名限制"
+            ],
+            "retained_constraints": [
+              "需要股息率和分红数据",
+              "需要分红可持续性和自由现金流辅助判断"
+            ],
+            "proxies": [
+              "滚动股息率",
+              "分红率",
+              "自由现金流收益率"
+            ],
+            "daily_driver": "每日股价变化带来的股息率变化，以及分红公告事件。",
+            "cross_section": "各股股息率、分红率和自由现金流稳定性不同，形成同日可比的防御配置差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"TTM 计算要求连续四个单季值，缺少任一季度即返回 NaN；当最新披露为年报或季度累计值可用时，即使缺少单季拆分仍可计算 TTM，当前实现会误删此类股票。应改用累计值口径计算 TTM（本期累计 + 上年年报 - 上年同期累计）或在 Q4 直接使用累计值。；分红率计算未使用 s_div_progress 过滤，可能将取消或未实施的现金分红方案计入最新已披露现金分红；应保留有效/已实施的现金分红记录，若进度编码映射不明确需明确处理。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"TTM 计算要求连续四个单季值，缺少任一季度即返回 NaN；当最新披露为年报或季度累计值可用时，即使缺少单季拆分仍可计算 TTM，当前实现会误删此类股票。应改用累计值口径计算 TTM（本期累计 + 上年年报 - 上年同期累计）或在 Q4 直接使用累计值。\", \"分红率计算未使用 s_div_progress 过滤，可能将取消或未实施的现金分红方案计入最新已披露现金分红；应保留有效/已实施的现金分红记录，若进度编码映射不明确需明确处理。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "硬编码 output_start=2020-01-01 会人为删除 2020 年前所有有效日期，因子定义未要求该起始日；应以数据实际可用且满足滚动窗口的最早日期为起点，不人为截断输出。；AShareIncome.net_profit_excl_min_int_inc 和 AShareCashFlow.free_cash_flow 通常为元，而 AShareEODDerivativeIndicator.s_val_mv 通常为万元；当前仅将分红总额换算为万元，导致 PAYOUT_RATIO 和 FREE_CASH_FLOW_YIELD 量纲不一致，应统一财务与市值单位后再计算。；AShareIncome/AShareCashFlow 同一证券同一报告期通常存在多个 statement_type，当前将多 statement_type 的报告期整体置缺失会误删绝大多数净利润和自由现金流数据；应按 Wind 合并报表口径筛选 statement_type 并保留对应记录，不能把多类型直接视为无效。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "输出被硬编码限制在 2020-01-01 之后，因子定义未要求该起始日期，会误删更早的有效日频结果；应移除该日期过滤，按交易日历和有效数据输出全部观察日。；股息率滚动窗口使用 365 天近似“近 12 个月”，与定义要求的 12 个月窗口不完全一致，闰年附近会产生偏差；应使用 12 个月日期偏移计算滚动窗口。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "CostPlusInventoryFXHedge",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 原机制要求以日频原材料价格变化和美元兑人民币汇率变化驱动个股库存与成本转嫁敞口，但 Wind 目录未提供日频原材料价格指数/PPI 或美元兑人民币即期汇率字段；用行业指数或航空指数等替代会改变机制为行业轮动或无关贝塔，不能忠实复现。同时缺少标准化海外收入/出口收入占比字段，AShareSalesSegment 无统一地区口径，无法可靠构造出口敞口。若仅保留存货/营收和毛利率稳定性则退化为低频静态特征，缺少原文机制所需的真实日频观测参与信号计算，故拒绝。",
+      "candidate_ids": [
+        "candidate_0027"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0027",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "成本加成定价和原材料涨价带来的库存升值可对冲汇率波动，机制清晰；汇率和原材料价格日频可得；个股定价模式、库存水平和成本转嫁能力不同，可形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "成本加成定价使汇率波动可转嫁，原材料涨价带来的库存升值可进一步对冲汇率负面影响。",
+            "generalized_logic": "适用于采用成本加成定价且持有原材料库存的制造企业，不限于纺织制造；按个股定价模式和库存强度比较。",
+            "removed_constraints": [
+              "解除纺织制造板块限制"
+            ],
+            "retained_constraints": [
+              "需要汇率和原材料价格日频数据",
+              "需要个股成本加成定价、库存和成本转嫁能力数据"
+            ],
+            "proxies": [
+              "毛利率稳定性作为成本加成定价代理",
+              "存货/营业收入",
+              "原材料价格变化",
+              "汇兑损益占利润比例"
+            ],
+            "daily_driver": "每日汇率和原材料价格变化。",
+            "cross_section": "各股定价模式、库存强度和成本转嫁能力不同，形成同日可比的汇率与原材料价格对冲差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CostPlusInventoryFXHedge",
+            "entity": "具备存货/营业收入、出口收入占比、毛利率稳定性、原材料价格和美元兑人民币汇率有效数据的股票",
+            "family": "Macro hedge",
+            "logic": "采用成本加成定价且持有原材料库存的制造企业，原材料涨价带来库存升值，可部分对冲人民币升值对出口盈利的负面冲击；个股差异来自存货强度、出口收入占比和毛利率稳定性。每日原材料价格和汇率变化驱动信号。",
+            "formula": "GROSS_MARGIN_STABILITY * (INVENTORY_TO_REVENUE * pct_change(RAW_MATERIAL_PRICE_INDEX, 20) + EXPORT_REVENUE_RATIO * pct_change(USDCNY, 20))",
+            "operators": {
+              "PCT_CHANGE": "对每只股票使用同一公共原材料价格指数和同一公共美元兑人民币汇率序列，分别计算观察日相对20个交易日前的变化率，min_periods=15，缺失则缺失。"
+            },
+            "inputs": {
+              "GROSS_MARGIN_STABILITY": "每只股票最近8个季度毛利率稳定性（1减去毛利率标准差/均值绝对值，截断到[0,1]），小数，低频，按公告可得日对齐；缺失则缺失。",
+              "INVENTORY_TO_REVENUE": "每只股票最新已披露存货/营业收入(TTM)，小数，低频，按公告可得日对齐；缺失则缺失。",
+              "RAW_MATERIAL_PRICE_INDEX": "代表原材料价格指数（如棉花/羊毛综合或PPI原材料）收盘值，日频，观察日可得；公共基准序列。",
+              "EXPORT_REVENUE_RATIO": "每只股票最新已披露海外收入或出口收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则缺失。",
+              "USDCNY": "美元兑人民币即期汇率，元/美元，日频，观察日可得；公共基准序列。"
+            },
+            "daily_update_variables": [
+              "RAW_MATERIAL_PRICE_INDEX",
+              "USDCNY"
+            ],
+            "daily_change_mechanism": "每日原材料价格和汇率变化进入20日变化率；存货、出口占比和毛利率稳定性在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；原材料价格和汇率20日变化，财务变量使用最新已披露季度值。",
+            "comparison": "毛利率稳定性乘以（存货强度×原材料价格20日变化 + 出口占比×美元兑人民币20日变化）；原材料涨价和人民币贬值对高敞口股票更有利，人民币升值对高出口占比股票不利。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原材料价格指数以棉花/羊毛或PPI原材料代理；无统一可得指数时缺失。",
+              "毛利率稳定性截断到[0,1]。",
+              "20日窗口不足15日缺失。",
+              "成本加成定价以毛利率稳定性代理，未直接观测定价合同。"
+            ],
+            "candidate_ids": [
+              "candidate_0027"
+            ],
+            "definition_sha256": "4ac5359ec4b978c39bf700104ab5be8c0928d530e19333510d18c8c5963a16a2"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 RAW_MATERIAL_PRICE_INDEX：wind_catalog 未提供原材料价格指数/PPI 等日频公共价格序列字段",
+              "缺少 USDCNY：wind_catalog 未提供美元兑人民币即期汇率日频字段",
+              "缺少 EXPORT_REVENUE_RATIO：无直接海外收入或出口收入占比字段；AShareSalesSegment 为主营业务构成且无标准化地区口径，不能直接重建该变量"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 RAW_MATERIAL_PRICE_INDEX：wind_catalog 未提供原材料价格指数/PPI 等日频公共价格序列字段；缺少 USDCNY：wind_catalog 未提供美元兑人民币即期汇率日频字段；缺少 EXPORT_REVENUE_RATIO：无直接海外收入或出口收入占比字段；AShareSalesSegment 为主营业务构成且无标准化地区口径，不能直接重建该变量"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 原机制要求以日频原材料价格变化和美元兑人民币汇率变化驱动个股库存与成本转嫁敞口，但 Wind 目录未提供日频原材料价格指数/PPI 或美元兑人民币即期汇率字段；用行业指数或航空指数等替代会改变机制为行业轮动或无关贝塔，不能忠实复现。同时缺少标准化海外收入/出口收入占比字段，AShareSalesSegment 无统一地区口径，无法可靠构造出口敞口。若仅保留存货/营收和毛利率稳定性则退化为低频静态特征，缺少原文机制所需的真实日频观测参与信号计算，故拒绝。"
+        }
+      ]
+    },
+    {
+      "name": "FXAppreciationExportExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: Plan 1 的两个核心字段缺口仍未解决：提供的 Wind 能力目录中未识别到可用于逐日计算的美元兑人民币汇率原始字段，且主营业务构成表没有可验证的标准化地区或出口收入口径来重建个股出口收入占比。若缺少日频汇率共同冲击，则只能保留静态出口占比，无法形成随交易日变化的汇率敞口信号；若缺少个股出口敞口，则又退化为全市场共同信号。用无关行情变量替代汇率或出口敞口会改变原文机制，因此按规则拒绝，不再以改名、改窗口或改参数重复失败方案。",
+      "candidate_ids": [
+        "candidate_0022"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0022",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "人民币升值削弱出口价格竞争力并压制订单和盈利，机制清晰；汇率日频可得；个股出口收入占比和汇率敏感度不同，可形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "人民币升值削弱出口产品价格竞争力，进而压制出口订单和盈利。",
+            "generalized_logic": "适用于具有海外收入敞口的出口企业，不限于纺织制造；按个股出口收入占比和汇率敏感度比较。",
+            "removed_constraints": [
+              "解除纺织制造出口企业限制",
+              "解除国内纺织企业范围限制"
+            ],
+            "retained_constraints": [
+              "需要人民币汇率日频数据",
+              "需要个股出口收入占比和汇率敏感度数据"
+            ],
+            "proxies": [
+              "美元兑人民币汇率",
+              "海外收入占比",
+              "出口收入占比",
+              "汇兑损益占利润比例"
+            ],
+            "daily_driver": "每日人民币汇率变化。",
+            "cross_section": "各股海外收入占比、出口依赖度和汇率敏感度不同，形成同日可比的汇率敞口差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FXAppreciationExportExposure",
+            "entity": "具备出口收入占比和美元兑人民币汇率有效数据的股票",
+            "family": "Macro exposure",
+            "logic": "人民币升值削弱出口产品价格竞争力并压制订单和盈利；个股差异来自出口收入占比。每日美元兑人民币汇率变化提供共同冲击，出口占比高的股票在人民币升值时承受更大负面敞口。",
+            "formula": "EXPORT_REVENUE_RATIO * pct_change(USDCNY, 20)",
+            "operators": {
+              "PCT_CHANGE": "对每只股票使用同一公共美元兑人民币汇率序列，计算观察日相对20个交易日前的变化率，min_periods=15，缺失则缺失。"
+            },
+            "inputs": {
+              "EXPORT_REVENUE_RATIO": "每只股票最新已披露海外收入或出口收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则缺失。",
+              "USDCNY": "美元兑人民币即期汇率，元/美元，日频，观察日可得；公共基准序列。"
+            },
+            "daily_update_variables": [
+              "USDCNY"
+            ],
+            "daily_change_mechanism": "每日美元兑人民币汇率变化进入20日变化率；出口占比在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率20日变化，出口收入占比使用最新已披露值。",
+            "comparison": "出口收入占比乘以美元兑人民币20日变化率；人民币升值（美元兑人民币下跌）时高出口占比股票得分更低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "出口收入占比以海外收入占比代理；无海外收入披露按缺失处理。",
+              "20日窗口不足15日缺失。",
+              "未单独估计企业汇率对冲和定价转嫁。"
+            ],
+            "candidate_ids": [
+              "candidate_0022"
+            ],
+            "definition_sha256": "525e72aec2776cf46772b23d6def0279690677fd4b38fcfa8f10e88981df9093"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 USDCNY：wind_catalog 未提供美元兑人民币即期汇率日频字段",
+              "缺少 EXPORT_REVENUE_RATIO：无直接海外收入或出口收入占比字段；AShareSalesSegment 为主营业务构成且无标准化地区口径，不能直接重建该变量"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 USDCNY：wind_catalog 未提供美元兑人民币即期汇率日频字段；缺少 EXPORT_REVENUE_RATIO：无直接海外收入或出口收入占比字段；AShareSalesSegment 为主营业务构成且无标准化地区口径，不能直接重建该变量"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: Plan 1 的两个核心字段缺口仍未解决：提供的 Wind 能力目录中未识别到可用于逐日计算的美元兑人民币汇率原始字段，且主营业务构成表没有可验证的标准化地区或出口收入口径来重建个股出口收入占比。若缺少日频汇率共同冲击，则只能保留静态出口占比，无法形成随交易日变化的汇率敞口信号；若缺少个股出口敞口，则又退化为全市场共同信号。用无关行情变量替代汇率或出口敞口会改变原文机制，因此按规则拒绝，不再以改名、改窗口或改参数重复失败方案。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "LowValuationLowFundHolding",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LowValuationLowFundHolding",
+            "entity": "具备正PE(TTM)、历史PE窗口、基金重仓持股比例和股息率有效数据的股票",
+            "family": "Valuation and positioning",
+            "logic": "个股PE(TTM)处于自身历史较低分位且公募基金重仓持股比例较低，反映悲观预期已较充分反映；每日股价变化更新PE分位和股息率，基金持仓为最新披露慢变量。低估值、低持仓且股息率较高的股票在风险偏好或基本面改善时估值修复弹性更大。个股差异来自各自PE历史分位、基金重仓占比和股息率。",
+            "formula": "(-1) * percentile_rank(PE_TTM, 252) + (-1) * rank_cs(FUND_HOLDING_RATIO) + rank_cs(DIVIDEND_YIELD)",
+            "operators": {
+              "PERCENTILE_RANK": "对每只股票，在截至观察日（含）的252个交易日窗口内计算PE_TTM的历史百分位，min_periods=120，升序，输出0到1，窗口内缺失值剔除，并列取平均百分位；PE_TTM<=0视为缺失。",
+              "RANK_CS": "在观察日对全部具备有效值的股票按字段升序排名并归一化到[0,1]，min_periods=1，并列取平均秩；FUND_HOLDING_RATIO和DIVIDEND_YIELD分别独立排名。"
+            },
+            "inputs": {
+              "PE_TTM": "每只股票观察日可得的最新PE(TTM)，倍，日频，来自日行情估值指标；非正值视为缺失。",
+              "FUND_HOLDING_RATIO": "每只股票最新已披露公募基金重仓持股占流通市值比例，小数，低频（季度）按公告或披露可得日对齐，未披露则缺失。",
+              "DIVIDEND_YIELD": "每只股票观察日滚动股息率（近12个月现金分红/总市值），小数，日频，由分红和日行情计算；无现金分红记录按0处理。"
+            },
+            "daily_update_variables": [
+              "PE_TTM",
+              "DIVIDEND_YIELD"
+            ],
+            "daily_change_mechanism": "每日股价变化改变PE_TTM和股息率，从而改变历史分位和横截面排名；基金重仓比例仅在披露日更新，未更新时沿用最新值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PE历史分位窗口252个交易日，基金持仓使用观察日已披露最新季度值，股息率使用滚动12个月。",
+            "comparison": "个股自身PE历史分位、横截面基金重仓占比排名和股息率排名的线性组合；低PE分位、低基金持仓、高股息率得分更高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "PE(TTM)为负或缺失的股票不参与该因子。",
+              "基金重仓持股比例按最新公告披露值对齐，披露频率低于日频，仅作慢变量。",
+              "股息率无分红记录按0处理；分红可持续性未单独建模。",
+              "历史窗口不足120个交易日的股票保留缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "187cd6e1829cff8e6f567557e13c61c48d9fea432cefccff20e92c0c6d3b9b14"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm",
+                  "s_val_mv",
+                  "float_a_shr_today",
+                  "tot_shr_today"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "ex_dt",
+                  "report_period",
+                  "s_div_progress",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_baseshare"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareinstHolderDerData",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_date",
+                  "report_period",
+                  "s_holder_holdercategory",
+                  "s_holder_quantity",
+                  "s_holder_pct"
+                ],
+                "date_filter_column": "ann_date"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "个股PE(TTM)处于自身历史较低分位且公募基金重仓持股比例较低，反映悲观预期已较充分反映；每日股价变化更新PE分位和股息率，基金持仓为最新披露慢变量。低估值、低持仓且股息率较高的股票在风险偏好或基本面改善时估值修复弹性更大。个股差异来自各自PE历史分位、基金重仓占比和股息率。",
+      "formula": "(-1) * percentile_rank(PE_TTM, 252) + (-1) * rank_cs(FUND_HOLDING_RATIO) + rank_cs(DIVIDEND_YIELD)",
+      "daily_update_variables": [
+        "PE_TTM",
+        "DIVIDEND_YIELD"
+      ],
+      "daily_change_mechanism": "每日股价变化改变PE_TTM和股息率，从而改变历史分位和横截面排名；基金重仓比例仅在披露日更新，未更新时沿用最新值。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "低估值与低机构持仓反映悲观预期充分，后续估值与持仓修复是清晰的投资传导；PE和价格日频可得，基金持仓低频仅作状态辅助；个股层面可计算各自PE分位与基金重仓占比，形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "低估值与低机构持仓反映悲观预期充分，基本面或风险偏好改善时估值与持仓修复。",
+            "generalized_logic": "适用于具备估值和机构持仓数据的股票；不限于纺织服装行业，按个股自身估值分位和基金重仓占比比较。",
+            "removed_constraints": [
+              "解除纺织服装行业整体限制，改为个股层面估值与持仓",
+              "解除SW行业指数成分限制"
+            ],
+            "retained_constraints": [
+              "需要可比的PE(TTM)及历史分位",
+              "需要公募基金重仓持股占比数据；低频数据仅作状态变量"
+            ],
+            "proxies": [
+              "个股PE(TTM)历史分位",
+              "公募基金重仓持股占流通市值或总市值比例",
+              "股息率作为低估值辅助"
+            ],
+            "daily_driver": "每日股价变化带来的PE(TTM)及估值分位更新；基金持仓按最新披露值作为慢变量。",
+            "cross_section": "各股估值分位、基金重仓占比和股息率不同，形成同日可比的低估值低持仓敞口。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 未实现 FUND_HOLDING_RATIO，代码将整列置为缺失，导致公式中的 rank_cs(FUND_HOLDING_RATIO) 项无法计算、最终 factor 全为缺失；需补充 AShareinstHolderDerData.s_holder_holdercategory 的公募基金枚举映射，并按 ann_date/report_period 取观察日已披露最新值计算占流通市值比例，不能以缺失列继续输出。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "384677941f76bb474f9d57a2db3e955a28b3c1002ece3a836ce584e783c5eedd",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T111316_826248Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "384677941f76bb474f9d57a2db3e955a28b3c1002ece3a836ce584e783c5eedd",
+    "source_line_count": 2755,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 5,
+    "Wind_Mapping": 2,
+    "Python_Generation": 4,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "14_500056271_20260831_8970215262040425590.md",
+  "source_index": 102
+}

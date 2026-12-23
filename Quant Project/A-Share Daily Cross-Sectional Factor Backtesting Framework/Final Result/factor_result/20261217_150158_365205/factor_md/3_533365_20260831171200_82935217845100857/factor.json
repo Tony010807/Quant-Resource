@@ -1,0 +1,226 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797582569.6206071,
+    "tokens": "输入 30,734  输出 20,725  合计 51,459"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "车险保费增长",
+      "mechanism": "汽车产销边际改善、新能源车销量高增，支撑车险保费；车险长期增长依赖汽车消费复苏力度。",
+      "causal_chain": "7月汽车产量/销量同比+0.8%/-0.3%，终端需求降幅收窄，新能源车销量yoy+23.7%→汽车保有和投保需求改善→车险保费增长获得支撑→车险占比高的财险公司保费端受益，但长期弹性取决于汽车消费复苏。",
+      "observable_variables": [
+        "汽车产量同比",
+        "汽车销量同比",
+        "新能源汽车销量同比",
+        "车险单月保费同比",
+        "车险累计保费同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s27"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立：汽车终端销量（含新能源车高景气）改善→新车投保需求增加→车险保费增速获得支撑→车险业务占比高的险企保费端与承保增长受益，原文明确‘车险长期增长仍依赖汽车消费复苏力度’，构成可检验的传导。日频可行：新车交强险上险量存在真实日频数据源，乘联会周度批发/零售销量可作辅助，二者直接刻画新车投保需求这一每日新增信息，不是沿用旧值或插值，也不是拼接无关行情。截面可行：各上市险企车险保费占其总保费（或集团保费）的比例不同，新车业务占比与渠道结构不同，对同一日上险量冲击的敞口不同，可形成同日可比差异。因此三项均通过，进入量化。",
+      "generalization": {
+        "core_mechanism": "汽车终端销量（尤其新能源车）边际改善→新车投保需求上升→车险新增保费增长→车险业务占比较高的险企保费端与承保增长相对受益；长期弹性取决于汽车消费复苏持续性。",
+        "generalized_logic": "把日频（或周度高频）新车销量/上险量同比当作车险需求的共同冲击，用各上市险企车险保费占比（及新车业务占比）当作个股敞口，构造‘敞口×冲击’的日频负债端信号；适用范围为所有具备车险业务且能拆出车险保费口径的上市险企，不限于原文列举标的，也不限于A股或沪深300。",
+        "removed_constraints": [
+          "解除‘2026年7月单月’的案例时点限制，改用滚动同比以剔除季节性",
+          "解除汽车工业协会月度数据频率限制，改用日频上险量或周度乘联会数据",
+          "解除推荐名单、A股与沪深300成分限制，扩展到所有有车险业务披露的上市险企（含H股）",
+          "解除行业整体口径限制，下沉到个股车险保费口径"
+        ],
+        "retained_constraints": [
+          "必须保留‘汽车销量→新车投保需求→车险保费’这一因果链，不得替换为汽车板块行情",
+          "必须保留车险业务口径，不得用总保费或非车险增速替代",
+          "必须保留个股车险保费占比这一敞口条件；无车险业务的公司不进入当期有效样本",
+          "必须保留同比口径与同口径对齐，避免季节性（购车旺季）造成伪信号"
+        ],
+        "proxies": [
+          "每日新车上险量同比：直接捕捉新车投保需求，是最贴近机制的日频代理；失效于数据覆盖不全、单均保费（车均保费）下降、退保与续保占比上升的时期",
+          "乘联会周度厂商批发/零售销量同比：覆盖更全但周内不更新，作为辅助确认",
+          "新能源车销量或渗透率变动：反映结构性增量投保需求，但新能源车均保费与传统车差异会干扰保费弹性"
+        ],
+        "daily_driver": "每日新增的新车上险量（及周度厂商销量）同比变化，提供车险新增保费需求的每日增量信息。",
+        "cross_section": "各上市险企车险保费占其总保费/集团保费比例、新车业务与续保业务结构、渠道与区域分布不同，对同一日上险量冲击的保费弹性与承保利润敏感度不同；车险占比越高、新车业务占比越高的公司敞口越大。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "上年同期保费高增形成高基数，压低当期单月保费同比增速；基数回落时负债端增速压力缓解。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：上年同期单月保费高增抬高基数，压低当期单月同比；基数回落后负债端增速压力缓解，这是可检验的负债端传导，也与原文‘9月基数回落’的投资判断一致。但核心可观测变量（当月原保费同比、上年同期单月同比、累计同比）来自金融监管总局月度行业数据及上市险企月度保费公告，整个月内是同一取值，只在月度发布日跳变一次，其余交易日没有新增观测，属于典型‘只能沿用旧值’，不能构成每日新增观测，故 has_daily_signal=false。截面方向可行：各险企自身披露的月度原保费及其上年同期基数的抬升幅度不同，可形成同日可比差异，故 is_cross_sectional=true；但日频关卡不通过，本候选整体不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "传统险预定利率下调预期会催化脉冲式投保和需求前置，推高上年同期基数；若全年预定利率不调整，脉冲式投保难再现，业务节奏回归平稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制清晰：预定利率下调预期催化需求前置、形成脉冲式投保→推高上年同期基数→拖累当期寿险单月保费；若全年预定利率不调整，脉冲难再现，业务节奏回归常态。这是负债端增速的投资逻辑。但预定利率调整是偶发监管事件，‘下调预期’没有稳定的每日新增观测，寿险单月保费/新单保费为月度披露；若用长期利率每日变动代理下调预期，其对保费脉冲的方向与时滞不稳定（先因抢售推高、后因高基数压低），且需要额外假设原文未论证的传导，不应作为日频信号，故 has_daily_signal=false。截面方向可行（各公司寿险占比与上年同期脉冲幅度不同），is_cross_sectional=true，但日频关卡不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "银保渠道报行合一政策深化落地，渠道展业持续调整，新单规模扩张承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制可解释：报行合一深化→银保渠道费用与展业模式调整→渠道新单扩张承压→银保占比高的寿险公司新单增长受抑，具备投资含义。但‘报行合一政策执行力度’是偶发监管事件，无每日新增的量化观测；银保渠道新单保费与手续费为月度/季度披露，月内沿用旧值。若用政策新闻条数或渠道费率传闻构造日频信号，需额外假设且无法与保费口径对齐，判定 has_daily_signal=false。截面方向成立：各公司银保渠道保费占比可由定期报告披露，形成敞口差异，is_cross_sectional=true；整体仍因日频缺陷不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "企业投保需求提升、农作物投保季和健康险需求分别驱动责任险、农险和健康险保费增长；意外险增速回落，非车险内部结构分化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制可解释（企业投保需求、农险投保季、健康险需求分别驱动责任险、农险、健康险保费，非车险内部结构分化）。但可观测变量均为金融监管总局月度分险种保费数据，‘企业投保需求’无直接日频观测，‘农作物投保季’只是年度日历而非每日新增信息，无法构造与机制直接相关的每日新增观测，判定 has_daily_signal=false。截面方向存在（各财险公司非车险及细分险种结构可由定期报告拆解），is_cross_sectional=true，但本候选因日频不可行不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "地产政策支持落地对保险资产端形成正向催化，改善保险股资产端预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文给出投资判断（地产政策支持落地对资产端形成正向催化），传导方向可理解：地产政策支持→保险资金地产相关资产风险与估值压力缓解→资产端预期改善→估值修复。但‘地产政策支持力度’是偶发政策事件，‘地产相关资产敞口’仅在年报/半年报零星汇总披露且口径不一，无法形成同日可比的个股观测，判定 is_cross_sectional=false；同时缺乏与机制直接相关的每日新增观测（若用地产股或地产债行情代理，等于拼接其他资产行情，且需额外假设原文未论证的映射），判定 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "部分保险标的作为沪深300权重股处于显著欠配状态，若市场风格切换或资金面担忧消减，具有较强向上弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制上有投资判断（权重股欠配→风格切换或资金面担忧消减→增量资金回补→欠配标的弹性更强），但两个关键变量均不满足日频要求：‘机构配置欠配程度’只能由季度基金持仓披露推算，月内只能沿用旧值；‘市场风格切换/资金面担忧消减’是无明确可观测定义的模糊条件，若用每日资金流或风格指数代理，则依赖额外假设且易与原文机制脱节。故 has_daily_signal=false。截面方向存在（各保险股权重与欠配程度不同），is_cross_sectional=true，但本候选整体不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "健康险单月降幅显著收窄，意外险降幅收窄，边际改善态势显现。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文该句仅陈述健康险单月同比由-4.0%收窄至-0.5%、意外险由-9.0%收窄至-4.8%的行业月度数据，属于现象描述与结构归因，未给出投资判断、未说明对盈利或估值的传导，也未指出可观测变量到预期投资含义的链条，不满足‘投资判断→传导机制→可观测变量→预期投资含义’的要求，is_investment_logic=false。同时变量为月度行业口径，无每日新增观测（has_daily_signal=false），且只有行业共同值、缺乏个股敞口口径，is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "7月传统销售淡季，居民保险配置需求偏弱，寿险保费承压。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文以‘7月为传统销售淡季、居民保险配置需求偏弱’解释当月寿险保费降幅，属于对已发生数据的归因，不构成可检验的投资判断与收益传导，is_investment_logic=false。‘销售淡季’是年度固定日历，月内不产生新的每日观测，若用于信号只能得到机械的季节性哑变量（has_daily_signal=false）；‘居民保险配置需求’无直接观测口径，且为行业共同因素，缺乏个股差异来源（is_cross_sectional=false）。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "人身险单月降幅扩大拖累行业总量，财产险增速逆势提升，行业结构分化加剧。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制上可推出投资含义：人身险单月降幅扩大拖累行业总量，财产险单月增速逆势提升，则财产险占比高或财险增长更快的公司在行业结构分化中相对占优。但可观测变量为人身险/财产险单月与累计保费同比及占比，来自月度监管披露，月内沿用旧值，没有与机制直接相关的每日新增观测，判定 has_daily_signal=false。截面方向成立（各险企人身险与财险保费占比不同），is_cross_sectional=true；整体因日频缺陷不进入量化。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "汽车产销边际改善、新能源车销量高增，支撑车险保费；车险长期增长依赖汽车消费复苏力度。",
+      "reason": "该候选的核心日频驱动是每日新车交强险上险量或周度乘联会汽车销量，用以刻画新车投保需求；但Wind A股表索引未提供上险量、乘联会周度销量或车险保费日频/月频明细。可用的AShareSalesSegment等仅为低频财务/主营构成数据，且不能保证拆出车险保费口径；AShareEODPrices只能提供汽车板块或个股行情，若用作日频冲击会违反候选保留约束中“不得替换为汽车板块行情”的要求。因此无法在不虚构数据、不改变机制的前提下构造日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "投资逻辑成立：汽车终端销量（含新能源车高景气）改善→新车投保需求增加→车险保费增速获得支撑→车险业务占比高的险企保费端与承保增长受益，原文明确‘车险长期增长仍依赖汽车消费复苏力度’，构成可检验的传导。日频可行：新车交强险上险量存在真实日频数据源，乘联会周度批发/零售销量可作辅助，二者直接刻画新车投保需求这一每日新增信息，不是沿用旧值或插值，也不是拼接无关行情。截面可行：各上市险企车险保费占其总保费（或集团保费）的比例不同，新车业务占比与渠道结构不同，对同一日上险量冲击的敞口不同，可形成同日可比差异。因此三项均通过，进入量化。",
+          "generalization": {
+            "core_mechanism": "汽车终端销量（尤其新能源车）边际改善→新车投保需求上升→车险新增保费增长→车险业务占比较高的险企保费端与承保增长相对受益；长期弹性取决于汽车消费复苏持续性。",
+            "generalized_logic": "把日频（或周度高频）新车销量/上险量同比当作车险需求的共同冲击，用各上市险企车险保费占比（及新车业务占比）当作个股敞口，构造‘敞口×冲击’的日频负债端信号；适用范围为所有具备车险业务且能拆出车险保费口径的上市险企，不限于原文列举标的，也不限于A股或沪深300。",
+            "removed_constraints": [
+              "解除‘2026年7月单月’的案例时点限制，改用滚动同比以剔除季节性",
+              "解除汽车工业协会月度数据频率限制，改用日频上险量或周度乘联会数据",
+              "解除推荐名单、A股与沪深300成分限制，扩展到所有有车险业务披露的上市险企（含H股）",
+              "解除行业整体口径限制，下沉到个股车险保费口径"
+            ],
+            "retained_constraints": [
+              "必须保留‘汽车销量→新车投保需求→车险保费’这一因果链，不得替换为汽车板块行情",
+              "必须保留车险业务口径，不得用总保费或非车险增速替代",
+              "必须保留个股车险保费占比这一敞口条件；无车险业务的公司不进入当期有效样本",
+              "必须保留同比口径与同口径对齐，避免季节性（购车旺季）造成伪信号"
+            ],
+            "proxies": [
+              "每日新车上险量同比：直接捕捉新车投保需求，是最贴近机制的日频代理；失效于数据覆盖不全、单均保费（车均保费）下降、退保与续保占比上升的时期",
+              "乘联会周度厂商批发/零售销量同比：覆盖更全但周内不更新，作为辅助确认",
+              "新能源车销量或渗透率变动：反映结构性增量投保需求，但新能源车均保费与传统车差异会干扰保费弹性"
+            ],
+            "daily_driver": "每日新增的新车上险量（及周度厂商销量）同比变化，提供车险新增保费需求的每日增量信息。",
+            "cross_section": "各上市险企车险保费占其总保费/集团保费比例、新车业务与续保业务结构、渠道与区域分布不同，对同一日上险量冲击的保费弹性与承保利润敏感度不同；车险占比越高、新车业务占比越高的公司敞口越大。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "910c8a2782c38123ef998217a909162182aec4f22dbf53f6e885e5d399444eab",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T083153_576138Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "910c8a2782c38123ef998217a909162182aec4f22dbf53f6e885e5d399444eab",
+    "source_line_count": 382,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "3_533365_20260831171200_82935217845100857.md",
+  "source_index": 261
+}

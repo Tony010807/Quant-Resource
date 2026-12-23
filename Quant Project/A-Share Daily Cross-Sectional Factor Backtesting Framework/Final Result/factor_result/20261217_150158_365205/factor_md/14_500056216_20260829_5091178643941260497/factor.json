@@ -1,0 +1,1161 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 19,
+    "reviewed": 5,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797502274.8664563,
+    "tokens": "输入 450,851  输出 612,499  合计 1,063,350"
+  },
+  "candidate_count": 5,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国银行净息差",
+      "mechanism": "计息负债成本率下降幅度大于生息资产收益率下降幅度，负债端成为息差企稳主引擎，净息差同比由降转升，带动净利息收入增速回升。",
+      "causal_chain": "负债成本下行→净息差同比转正、环比企稳→净利息收入增速提升→营收和拨备前利润增长→盈利改善。",
+      "observable_variables": [
+        "净息差",
+        "净利差",
+        "生息资产收益率",
+        "计息负债成本率",
+        "存款付息率",
+        "同业负债付息率",
+        "发行债券付息率",
+        "贷款收益率",
+        "投资类资产收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s127"
+        },
+        {
+          "source_id": "report_s131"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确负债成本降幅大于资产收益降幅→净息差企稳→净利息收入与盈利改善，机制完整。可用每日货币市场利率、存单/回购利率、LPR和国债收益率变化，结合各行最新存款、同业负债和资产重定价结构构造日频NIM冲击暴露；同日利率变动下各行负债结构不同形成截面差异。实际NIM为季度披露，需用代理并说明基差和重定价时滞。",
+      "generalization": {
+        "core_mechanism": "计息负债成本下降幅度大于生息资产收益率下降幅度→净息差同比转正、环比企稳→净利息收入增速提升→盈利改善",
+        "generalized_logic": "推广到有利率重定价敏感性的银行股，以每日市场利率变动作为共同冲击，以各行存款/同业负债结构、活期存款占比和资产久期作为个股暴露，形成同日可比NIM预期差",
+        "removed_constraints": [
+          "中国银行个案",
+          "2026H1单期窗口",
+          "仅用报告期NIM"
+        ],
+        "retained_constraints": [
+          "银行利息业务口径",
+          "负债成本与资产收益率的息差传导",
+          "需要可得的资产负债结构数据"
+        ],
+        "proxies": [
+          "每日SHIBOR、回购、存单利率、LPR和国债收益率变化；以最新披露的存款、同业负债和资产结构作暴露。局限是存款利率非连续日频、重定价有时滞、基差风险存在"
+        ],
+        "daily_driver": "每日资金面利率、存单/回购利率、LPR和国债收益率变化",
+        "cross_section": "各银行存款占比、活期存款占比、同业负债依赖度、资产久期和重定价缺口差异"
+      }
+    },
+    {
+      "entity": "中国银行中期分红与股东回报",
+      "mechanism": "中期分红占归属于母公司普通股股东净利润比例提升，分红频率和比例改善增强股东回报，叠加低估值和高股息收益率，提升高股息配置价值。",
+      "causal_chain": "中期分红比例提升→股息收益率上升、分红稳定性增强→高股息资产吸引力提升→估值支撑。",
+      "observable_variables": [
+        "中期分红比例",
+        "股息支付率",
+        "每股股利",
+        "股息收益率",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s182"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "中期分红比例提升→股息收益率上升、分红稳定性增强→高股息配置价值提升，原文支持投资传导。可用最新公告DPS/支付率与每日股价计算股息收益率，并结合分红频率和支付率形成日频截面信号；分红公告更新低频，但股价每日变化使收益率每日更新。需注意高股息可能反映资本约束或价值陷阱。",
+      "generalization": {
+        "core_mechanism": "中期分红比例提升→股息收益率上升、分红稳定性增强→高股息资产吸引力提升→估值支撑",
+        "generalized_logic": "推广到有稳定分红政策和可得DPS/支付率的公司，按最新公告分红与每日价格构造股息收益率和分红稳定性比较；不限定银行或中国银行",
+        "removed_constraints": [
+          "中国银行个案",
+          "仅银行行业限制",
+          "2026H1单期窗口"
+        ],
+        "retained_constraints": [
+          "真实分红公告与支付率口径",
+          "股息收益率与分红稳定性机制"
+        ],
+        "proxies": [
+          "每日股息收益率、支付率、中期分红标识、分红频率；局限是分红公告低频、高股息可能含风险溢价和资本约束信息"
+        ],
+        "daily_driver": "每日股价变化及新分红公告带来的DPS/支付率更新",
+        "cross_section": "各公司DPS、支付率、分红频率、股价和股息收益率差异"
+      }
+    },
+    {
+      "entity": "中国银行负债结构",
+      "mechanism": "存款同比少增、单季净减，同业负债同比多增，存款占计息负债比重下降、同业负债占比上升，负债稳定性下降，可能推升负债成本并增加流动性管理压力。",
+      "causal_chain": "存款增长乏力、存款非银化→同业负债替代→负债成本刚性和流动性风险上升→息差与盈利稳定性承压。",
+      "observable_variables": [
+        "存款增量",
+        "存款同比增速",
+        "同业负债增量",
+        "同业负债同比增速",
+        "存款/计息负债",
+        "同业负债/计息负债",
+        "存款付息率",
+        "同业负债付息率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s133"
+        },
+        {
+          "source_id": "report_s135"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "存款少增/非银化→同业负债替代→负债成本刚性和流动性风险上升，是原文明确的风险传导。可用每日SHIBOR、回购、存单利率变化与各行最新存款/同业负债缺口、流动性结构相乘，形成日频融资成本冲击暴露；同日资金面变化下存款基础不同的银行截面分化。存款迁移本身低频，是代理局限。",
+      "generalization": {
+        "core_mechanism": "存款增长乏力、存款非银化→同业负债替代→负债成本刚性和流动性风险上升→息差与盈利稳定性承压",
+        "generalized_logic": "推广到有存款和同业负债结构的银行，以每日货币市场利率作为融资成本冲击，以各行存款基础、同业负债占比和流动性覆盖作为暴露，比较资金面收紧时的相对风险",
+        "removed_constraints": [
+          "中国银行个案",
+          "2026H1单期窗口"
+        ],
+        "retained_constraints": [
+          "存款/同业负债结构口径",
+          "负债成本与流动性风险传导"
+        ],
+        "proxies": [
+          "每日SHIBOR、回购、存单利率和流动性利差；局限是存款迁移低频、监管流动性指标披露不连续"
+        ],
+        "daily_driver": "每日货币市场利率和融资流动性利差变化",
+        "cross_section": "各银行存款/计息负债、同业负债占比、存款增速和流动性缓冲差异"
+      }
+    },
+    {
+      "entity": "中国银行估值",
+      "mechanism": "综合考虑历史PB估值中枢和基本面，给予最新财报每股净资产一定目标PB，对应A股合理价值高于当前股价；低估值叠加基本面改善支撑估值修复。",
+      "causal_chain": "基本面改善+历史PB中枢→目标PB提升→合理价值高于当前股价→买入评级。",
+      "observable_variables": [
+        "每股净资产",
+        "历史PB中枢",
+        "当前PB",
+        "目标PB",
+        "A股合理价值",
+        "当前股价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s182"
+        }
+      ],
+      "candidate_id": "candidate_0015",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有低估值叠加基本面改善→目标PB/合理价值高于当前价→估值修复的投资判断。可泛化为每日PB、PE、股息率相对自身历史和同业分位；股价每日更新，形成同日截面差异。原文目标PB是研究约定，不应直接复制，需用当前估值和历史/同业中枢替代。",
+      "generalization": {
+        "core_mechanism": "基本面改善+历史PB中枢→目标PB提升→合理价值高于当前股价→估值修复",
+        "generalized_logic": "推广到有账面价值和盈利数据的股票，按每日PB/PE相对自身历史和同业分位比较估值修复空间；用市场估值替代分析师目标PB",
+        "removed_constraints": [
+          "中国银行个案",
+          "单一目标PB和评级",
+          "A/H市场限制"
+        ],
+        "retained_constraints": [
+          "估值相对历史/同业中枢的机制",
+          "基本面改善的必要条件"
+        ],
+        "proxies": [
+          "每日PB、PE、股息率及历史/同业分位；局限是价值陷阱、账面价值滞后和分析师目标价不可直接日频复制"
+        ],
+        "daily_driver": "每日价格变化带来的估值倍数和相对分位更新",
+        "cross_section": "各股票PB、PE、ROE、账面价值增速和估值分位差异"
+      }
+    },
+    {
+      "entity": "中国银行金融投资结构",
+      "mechanism": "投资类资产占比提升，以摊余成本、以公允价值计量且变动计入其他综合收益、以公允价值计量且变动计入当期损益的会计分类结构变化，使市场利率波动通过公允价值变动和其他综合收益传导至利润和净资产。",
+      "causal_chain": "投资类资产扩张+会计分类结构→市场利率波动→公允价值变动损益和其他综合收益波动→利润和资本波动。",
+      "observable_variables": [
+        "投资类资产占比",
+        "FVTPL占比",
+        "FVOCI占比",
+        "AC占比",
+        "公允价值变动损益",
+        "其他综合收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s140"
+        },
+        {
+          "source_id": "report_s144"
+        }
+      ],
+      "candidate_id": "candidate_0018",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确投资类资产扩张及FVTPL/FVOCI/AC会计分类使利率波动通过公允价值变动和其他综合收益传导至利润和净资产，构成可检验的利率敏感度机制。可用每日国债收益率变化乘以各行最新FVTPL、FVOCI、AC占比和久期代理构造利率敏感度；同日利率变动下组合结构不同的银行截面分化。需注意久期、对冲和会计分类调整限制。",
+      "generalization": {
+        "core_mechanism": "投资类资产扩张+会计分类结构→市场利率波动→公允价值变动损益和其他综合收益波动→利润和资本波动",
+        "generalized_logic": "推广到披露金融投资会计分类和久期的金融机构，以每日无风险利率变化作为共同冲击，以FVTPL/FVOCI/AC占比和久期作为个股暴露，比较利率上行或下行时的盈利和净资产敏感度",
+        "removed_constraints": [
+          "中国银行个案",
+          "2026H1单期窗口",
+          "仅银行行业限制"
+        ],
+        "retained_constraints": [
+          "FVTPL/FVOCI/AC分类口径",
+          "利率变动到公允价值/OCI的传导"
+        ],
+        "proxies": [
+          "每日国债收益率曲线变化；以最新披露的FVTPL/FVOCI/AC占比和久期代理暴露。局限是久期未日频披露、存在对冲和会计重分类"
+        ],
+        "daily_driver": "每日国债收益率和利率曲线变化",
+        "cross_section": "各机构FVTPL、FVOCI、AC占比、组合久期和投资资产规模差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "全球化经营优势巩固，境内分行与境外机构国际结算量、跨境人民币结算量保持高增，结算清算、托管等轻资本手续费收入占比提升，形成不依赖息差的收入护城河。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有跨境结算量增长→轻资本手续费收入→非息收入稳定性提升的投资传导，机制成立；但国际结算量、跨境人民币结算量和手续费结构均为半年/季度披露，缺乏与个股跨境业务直接对应的每日新增观测。按最新披露值在报告间沿用只能得到低频截面，故日频不通过。截面可比较各银行跨境结算与手续费占比。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "生息资产同比扩张叠加净息差同比由降转升，量价共振推动净利息收入同比实现两位数增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "规模扩张+息差企稳→净利息收入增长的投资链条成立，但生息资产增速、贷款增速和净息差均为季度/半年数据；没有直接对应的每日新增个股观测，日频只能用旧财报值或宏观信用总量代理，不能保留个股量价共振机制。截面上各行资产增速和息差有差异，可复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "贷款降速提质，对公增量集中于租赁商务、制造业、基建，房地产贷款净减，零售贷款减少、票据贴现增加；结构优化有助于资产质量，但零售需求弱和票据冲量拖累贷款收益率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "贷款投向调整→资产质量和贷款收益率变化的双向传导在原文有论述，机制可理解；但贷款行业投向、票据/零售增量和贷款收益率均为季度披露。用行业信用利差或地产销售日频数据只能做局部风险代理，无法同时刻画租赁商务、制造、基建、零售和票据对收益率与不良的双向传导。截面可按银行披露的贷款结构比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "零售贷款不良率上升，个人住房、信用卡、经营贷不良率分别上行，零售风险延续暴露，推升信用减值损失和拨备计提压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "零售不良率上升→信用减值损失增加→拨备计提侵蚀利润的链条成立，但零售不良率、分项不良和拨备均为季度/半年披露；没有直接对应的每日个股不良生成观测。消费者信用或信用卡ABS利差只能做行业代理，难以保留个股分项资产质量机制。截面可按银行零售贷款占比和不良率比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "不良净新生成率环比上升、核销转出率上升，逾期/不良和重组+逾期/不良上升，显示不良认定趋严和潜在资产质量压力，拨备覆盖率下降削弱风险缓冲。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "不良净生成、核销、逾期/不良和拨备覆盖率变化→拨备消耗→利润缓冲减少，机制成立；但这些指标均为季度披露，且核销行为受会计政策影响，缺乏每日新增个股观测。用信用利差或地产销售日频数据只能间接代理，无法构造同日可比的个股资产质量前瞻信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "拨备覆盖率环比下降、拨贷比保持稳定，拨备缓冲下降限制反哺利润空间；若资产质量压力上升，拨备计提将拖累利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拨备覆盖率下降→风险抵补能力减弱→信用成本刚性→利润增长受约束的机制成立，但拨备覆盖率、拨贷比和贷款减值准备是季度数据，没有每日个股拨备观测；日频只能沿用旧值或拼接宏观信用利差，不能保留机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "成本收入比同比下降、业务及管理费占营收比重下降，经营效率提升推动拨备前利润增速高于营业收入增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "成本收入比下降→营业支出增速低于营收→拨备前利润增速提升的机制成立，但成本收入比和业务管理费为季度/半年披露；无每日个股成本效率数据。日频代理如股价或行业费用率不直接对应机制。截面可比较银行成本收入比。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "投资收益和公允价值变动同比多增，但汇兑净损益同比大幅少增，市场利率和汇率波动导致其他非息收入内部对冲，增加营收波动。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文只描述投资收益、公允价值变动和汇兑损益相互对冲导致其他非息收入波动，未给出波动性向预期收益或估值的明确方向，不构成完整投资判断。因此即使可用每日利率/汇率乘以交易敞口做暴露，也缺乏原文支持的收益含义。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "净手续费收入同比增速较一季度回落，代理业务手续费下降，中收增长放缓，对营收的支撑减弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "代理业务手续费下降→净手续费收入增速回落→非息收入增长放缓→营收支撑减弱，投资链条成立；但净手续费及分项手续费为季度/半年披露，没有每日个股代销、托管费收入观测。用市场成交或基金发行日频数据只能代理行业景气，无法精确映射银行手续费结构。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "金融投资减值由上年同期转回转为计提，贷款减值同比多增，信用减值损失同比增长，减值结构变化拖累净利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "金融投资减值转计提和贷款减值增加→信用减值损失增长→净利润增速低于拨备前利润增速，机制成立；但信用减值损失及分项减值为季度数据。每日信用利差或债市收益变动只能做间接代理，不能直接得到个股减值计提。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "风险加权资产增速高于由ROE和分红率决定的内生资本增长，核心一级资本充足率下降，资本内生补充不足可能约束扩表速度和分红空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "风险加权资产增速高于内生资本增长→资本充足率下行→扩表或分红受限→估值折价或再融资风险，机制成立；但RWA、ROE、分红率和资本充足率均为季度/半年数据，每日价格或市值不能替代资本内生增长观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0016",
+      "mechanism": "按照当前AH溢价比例，H股合理价值对应一定港币价格，AH价差影响两地相对配置价值。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅用当前AH溢价把A股合理价值换算为H股合理价值，属于目标价换算约定，并未论证AH溢价变化→资金配置→收益的投资机制。因此不构成可检验投资逻辑；AH溢价虽可日频计算，但方向缺乏原文依据，且仅覆盖A/H双重上市股票。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "个人存款定期占比上升、公司存款活期占比下降，存款定期化推升平均付息率，削弱息差改善的持续性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "存款定期化→计息负债成本率下降放缓→净息差企稳可持续性受限，机制成立；但个人/公司定期存款占比和存款付息率为季度/半年披露。每日货币市场利率不能直接刻画存款定期化，存款利率也非连续日频。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "贷款占生息资产比重下降、投资类资产占比上升，贷款收益率高于投资类资产，资产结构变化拖累生息资产收益率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "贷款占比下降、投资类资产占比上升→生息资产收益率下降→净息差承压，机制成立；但贷款/投资占比和两类资产收益率为季度数据。每日债券收益率只能代理投资端，贷款收益率和配置比例无日频个股观测，难以构造完整日频信号。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "DividendYieldPayout",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DividendYieldPayout",
+            "entity": "A-share stocks with valid trailing dividend per share and daily close price data",
+            "family": "Shareholder Return",
+            "logic": "Higher dividend per share relative to the daily share price raises the dividend yield and the attractiveness of shareholder return. Daily price changes update the yield even when dividend announcements are infrequent, producing cross-sectional differences across firms with different DPS and prices.",
+            "formula": "DPS_TTM / CLOSE",
+            "operators": {},
+            "inputs": {
+              "DPS_TTM": "Latest announced trailing twelve-month dividend per share, currency per share, updated only when a new dividend announcement becomes effective; aligned to the observation date using information available before that date.",
+              "CLOSE": "Daily unadjusted A-share closing price, currency per share, observed at each trading day close."
+            },
+            "daily_update_variables": [
+              "CLOSE"
+            ],
+            "daily_change_mechanism": "Daily close price changes alter the dividend yield for a given DPS_TTM; new dividend announcements update DPS_TTM when they become effective.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward; DPS_TTM from the latest available dividend announcement; daily close price; missing DPS or price remains missing.",
+            "comparison": "Dividend yield level; higher values indicate higher expected shareholder return per unit of price.",
+            "expected_direction": 1,
+            "assumptions": [
+              "DPS_TTM is the latest announced trailing dividend per share and is not backfilled with future dividend information.",
+              "Unadjusted close price is used to avoid mixing dividend yield with price-adjustment effects.",
+              "Firms without a valid dividend record are excluded as missing rather than assigned zero."
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "fa0f9c17e8434ae8b68b19d3a1a1a5f84a89077380da91505228dd1ba5ce77d0"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "Higher dividend per share relative to the daily share price raises the dividend yield and the attractiveness of shareholder return. Daily price changes update the yield even when dividend announcements are infrequent, producing cross-sectional differences across firms with different DPS and prices.",
+      "formula": "DPS_TTM / CLOSE",
+      "daily_update_variables": [
+        "CLOSE"
+      ],
+      "daily_change_mechanism": "Daily close price changes alter the dividend yield for a given DPS_TTM; new dividend announcements update DPS_TTM when they become effective.",
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "中期分红比例提升→股息收益率上升、分红稳定性增强→高股息配置价值提升，原文支持投资传导。可用最新公告DPS/支付率与每日股价计算股息收益率，并结合分红频率和支付率形成日频截面信号；分红公告更新低频，但股价每日变化使收益率每日更新。需注意高股息可能反映资本约束或价值陷阱。",
+          "generalization": {
+            "core_mechanism": "中期分红比例提升→股息收益率上升、分红稳定性增强→高股息资产吸引力提升→估值支撑",
+            "generalized_logic": "推广到有稳定分红政策和可得DPS/支付率的公司，按最新公告分红与每日价格构造股息收益率和分红稳定性比较；不限定银行或中国银行",
+            "removed_constraints": [
+              "中国银行个案",
+              "仅银行行业限制",
+              "2026H1单期窗口"
+            ],
+            "retained_constraints": [
+              "真实分红公告与支付率口径",
+              "股息收益率与分红稳定性机制"
+            ],
+            "proxies": [
+              "每日股息收益率、支付率、中期分红标识、分红频率；局限是分红公告低频、高股息可能含风险溢价和资本约束信息"
+            ],
+            "daily_driver": "每日股价变化及新分红公告带来的DPS/支付率更新",
+            "cross_section": "各公司DPS、支付率、分红频率、股价和股息收益率差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"DPS_TTM 的 TTM 窗口实现错误：代码以最新报告期向前强制取四个季度，并要求四个季度均有有效分红记录，否则置为 NaN。A 股分红通常为年度或半年度，并非按季度披露，这会导致大量股票 DPS_TTM 被错误置为缺失，且与“最近十二个月已公告每股分红”的定义不符。应按公告可得时间汇总最近十二个月实际已公告的现金分红，而不是强制四个季度报告期均存在记录。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"DPS_TTM 的 TTM 窗口实现错误：代码以最新报告期向前强制取四个季度，并要求四个季度均有有效分红记录，否则置为 NaN。A 股分红通常为年度或半年度，并非按季度披露，这会导致大量股票 DPS_TTM 被错误置为缺失，且与“最近十二个月已公告每股分红”的定义不符。应按公告可得时间汇总最近十二个月实际已公告的现金分红，而不是强制四个季度报告期均存在记录。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "TTM 计算按 report_period 直接在 12 个月窗口内累加现金分红，未按各报告期长度把累计分红拆为单期金额，导致年报（全年）与中报/季报（半年或单季）金额混加，使滚动区间实际覆盖超过 12 个月（如上一年度全年 + 本期中报），系统性高估 DPS_TTM。应先将各期累计分红拆分为单期金额，再按真实近 12 个月窗口滚动求和。；合并分红事件时使用了 allow_exact_matches=True，使公告当日（ann_dt 等于观察日）的分红信息参与当日收盘因子计算，违背“仅使用该日期之前可得的公告信息”的口径，产生同日信息泄露/前视。应只使用公告日严格早于观察日的分红事件，将新公告的有效生效对齐到下一交易日。；分红事件按 report_period 逐项覆盖累加（同 report_period 仅保留最后一次公告值），会丢失同一报告期内多笔不同现金分红（如普通+特别分红）而使 DPS 低估；应确保每个报告期内每笔独立分红都被正确计入，而非按报告期覆盖。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "DPS_TTM 聚合口径不一致：代码对同一报告期多笔公告直接求和，又用同一财年上一季度值相减，等价于把 `cash_dvd_per_sh_pre_tax` 当作累计数；按 Wind 该字段的报告期每股派现口径，这会少计同一财年多次分红（如中期+年度），且遇修订公告会重复计入。应按最终定义在 trailing 12 个月窗口内直接汇总各报告期现金分红，并对同一报告期按公告时间取最新修订值或明确区分独立分红事件。；TTM 窗口内缺失季度被直接按 0 分红处理，会把尚未公告或数据缺失误当成无分红，导致 DPS_TTM 低估；窗口内必要季度缺失时应保留缺失或沿用上一完整 TTM，而不是补零。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "ValuationDiscountROE",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "ValuationDiscountROE",
+            "entity": "A-share stocks with valid daily PB, industry classification and latest ROE_TTM data",
+            "family": "Valuation",
+            "logic": "Stocks trading below both their industry median PB and their own historical PB median have greater valuation-repair potential, especially when profitability is higher. The daily signal combines the industry and historical PB discounts and scales by ROE_TTM, so daily price changes and cross-sectional profitability differences jointly determine the ranking.",
+            "formula": "((INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) - PB) / INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) + (HISTORICAL_MEDIAN(PB, 750) - PB) / HISTORICAL_MEDIAN(PB, 750)) * ROE_TTM",
+            "operators": {
+              "HISTORICAL_MEDIAN": "HISTORICAL_MEDIAN(x, 750) = median of x over the trailing 750 trading days for each stock, including the current day; requires at least 250 valid observations, otherwise missing.",
+              "INDUSTRY_MEDIAN": "INDUSTRY_MEDIAN(x, INDUSTRY_CODE) = cross-sectional median of x on date t among stocks with the same industry code and valid x; missing x excluded; requires at least 5 valid peers, otherwise missing."
+            },
+            "inputs": {
+              "PB": "Daily price-to-book ratio, times, observed at each A-share trading day close from the daily valuation data.",
+              "INDUSTRY_CODE": "Latest available industry classification code for each stock, used only to form the industry median benchmark.",
+              "ROE_TTM": "Latest available trailing twelve-month return on equity, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date."
+            },
+            "daily_update_variables": [
+              "PB"
+            ],
+            "daily_change_mechanism": "Daily PB changes with the share price, altering the discount to the industry median and to the stock's own historical median; ROE_TTM updates when new financial reports become available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward; PB daily; historical median over trailing 750 trading days; ROE_TTM from the latest available report; missing data remain missing.",
+            "comparison": "Valuation discount versus industry median and own 750-day historical median, scaled by ROE_TTM; higher positive values indicate cheaper valuation with higher profitability.",
+            "expected_direction": 1,
+            "assumptions": [
+              "PB is taken from daily valuation data and is not reconstructed from stale book value.",
+              "Industry median is computed within the same industry code on each date and requires at least 5 valid peers.",
+              "Historical median uses a 750-trading-day window with at least 250 valid observations.",
+              "ROE_TTM is the latest disclosed trailing twelve-month value and is not backfilled with future reports."
+            ],
+            "candidate_ids": [
+              "candidate_0015"
+            ],
+            "definition_sha256": "68bbd0466bd659836d754487697529dda0a916f2789c0a3dad86af6d8680c155"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_roe_ttm"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: AShareFinancialIndicator 未收录字段：statement_type"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ValuationDiscountROE",
+            "entity": "A-share stocks with valid daily PB, an industry classification code, at least five same-industry peers on the observation date, sufficient historical PB observations, and an as-of-aligned TTM ROE observation.",
+            "family": "Valuation",
+            "logic": "When a stock trades below both its same-day industry median PB and its own historical PB center, the market price is low relative to valuation benchmarks and may have greater re-rating potential toward a target PB. Higher trailing ROE provides fundamental support for that re-rating, so cheap valuation and profitability jointly strengthen the expected valuation-repair signal. Each stock differs through its own daily PB, its own historical PB median, its own industry peers, and its own ROE_TTM, while daily PB updates make the signal vary across trading days.",
+            "formula": "((INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) - PB) / INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) + (HISTORICAL_MEDIAN(PB, 750) - PB) / HISTORICAL_MEDIAN(PB, 750)) * ROE_TTM",
+            "operators": {
+              "HISTORICAL_MEDIAN": "HISTORICAL_MEDIAN(x, 750) = per-stock median of x over the trailing 750 A-share trading days including the current observation day; missing x excluded; median is the average of the two central values for an even count; requires at least 250 valid observations, otherwise missing.",
+              "INDUSTRY_MEDIAN": "INDUSTRY_MEDIAN(x, INDUSTRY_CODE) = cross-sectional median of x on the observation date among all stocks with the same INDUSTRY_CODE and valid x; missing x excluded; median is the average of the two central values for an even count; requires at least 5 valid same-industry peers, otherwise missing."
+            },
+            "inputs": {
+              "PB": "Daily price-to-book ratio, times, for each stock at the A-share trading day close from daily valuation data; missing on suspension or unavailable dates remains missing.",
+              "INDUSTRY_CODE": "Latest available industry classification code for each stock as of the observation date, used only to form the same-industry peer median; no fixed industry list or stock list is imposed.",
+              "ROE_TTM": "Latest disclosed trailing-twelve-month return on equity, fraction, for each stock, aligned to the observation date using the announcement timestamp of the report; only reports announced on or before the observation date are used; missing if no valid disclosed TTM ROE exists. Upstream preparation must deduplicate multiple records for the same stock and report period by latest announcement date without using future reports."
+            },
+            "daily_update_variables": [
+              "PB"
+            ],
+            "daily_change_mechanism": "Each trading day's PB changes the discounts versus the same-day same-industry median PB and versus the stock's trailing 750-day historical median PB, so daily price movements alter the signal. ROE_TTM is held as the latest as-of disclosed value and updates only when a new report becomes available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days from 2020-01-01 onward; PB observed daily; historical median uses a trailing 750-trading-day window with at least 250 valid observations; ROE_TTM uses the latest announced quarterly/TTM report available on the observation date with no look-ahead.",
+            "comparison": "Positive values measure how far current PB is below both the same-day same-industry median PB and the stock's own trailing 750-day median PB, scaled by TTM ROE; higher values indicate cheaper relative valuation with stronger profitability support.",
+            "expected_direction": 1,
+            "assumptions": [
+              "PB is taken from daily valuation data and is not reconstructed from stale book value.",
+              "The industry median is computed within the same industry code on each date and requires at least 5 valid peers; otherwise the signal is missing for that stock.",
+              "The historical PB median uses a 750-trading-day window with at least 250 valid observations; otherwise the signal is missing.",
+              "ROE_TTM is the latest disclosed trailing-twelve-month value aligned by announcement timestamp and is not backfilled with future reports.",
+              "ROE_TTM is used as a profitability/fundamental-support proxy for the unobservable analyst target PB; it is a research approximation, not an explicit target price from the report.",
+              "No fixed stock list, case company, industry list, or index membership is used as a selection constraint; all stocks with the required data are eligible."
+            ],
+            "candidate_ids": [
+              "candidate_0015"
+            ],
+            "adjustment": "Plan 1 failed because AShareFinancialIndicator does not provide statement_type. This reconstruction removes statement_type from all inputs. ROE_TTM is sourced from AShareTTMAndMRQ.s_fa_roe_ttm and aligned as-of using AShareFinancialIndicator.ann_dt matched by stock and report_period, selecting the latest announced record; no statement_type filter and no look-ahead are used. The economic mechanism, name, candidate_ids, PB discounts, and ROE scaling remain unchanged.",
+            "definition_sha256": "f556c43064771aa36a9b84514bf32dc27fde6e10529ce1e645f15821a5510900"
+          },
+          "adjustment": "Plan 1 failed because AShareFinancialIndicator does not provide statement_type. This reconstruction removes statement_type from all inputs. ROE_TTM is sourced from AShareTTMAndMRQ.s_fa_roe_ttm and aligned as-of using AShareFinancialIndicator.ann_dt matched by stock and report_period, selecting the latest announced record; no statement_type filter and no look-ahead are used. The economic mechanism, name, candidate_ids, PB discounts, and ROE scaling remain unchanged.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_fa_roe_ttm"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "When a stock trades below both its same-day industry median PB and its own historical PB center, the market price is low relative to valuation benchmarks and may have greater re-rating potential toward a target PB. Higher trailing ROE provides fundamental support for that re-rating, so cheap valuation and profitability jointly strengthen the expected valuation-repair signal. Each stock differs through its own daily PB, its own historical PB median, its own industry peers, and its own ROE_TTM, while daily PB updates make the signal vary across trading days.",
+      "formula": "((INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) - PB) / INDUSTRY_MEDIAN(PB, INDUSTRY_CODE) + (HISTORICAL_MEDIAN(PB, 750) - PB) / HISTORICAL_MEDIAN(PB, 750)) * ROE_TTM",
+      "daily_update_variables": [
+        "PB"
+      ],
+      "daily_change_mechanism": "Each trading day's PB changes the discounts versus the same-day same-industry median PB and versus the stock's trailing 750-day historical median PB, so daily price movements alter the signal. ROE_TTM is held as the latest as-of disclosed value and updates only when a new report becomes available.",
+      "candidate_ids": [
+        "candidate_0015"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0015",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有低估值叠加基本面改善→目标PB/合理价值高于当前价→估值修复的投资判断。可泛化为每日PB、PE、股息率相对自身历史和同业分位；股价每日更新，形成同日截面差异。原文目标PB是研究约定，不应直接复制，需用当前估值和历史/同业中枢替代。",
+          "generalization": {
+            "core_mechanism": "基本面改善+历史PB中枢→目标PB提升→合理价值高于当前股价→估值修复",
+            "generalized_logic": "推广到有账面价值和盈利数据的股票，按每日PB/PE相对自身历史和同业分位比较估值修复空间；用市场估值替代分析师目标PB",
+            "removed_constraints": [
+              "中国银行个案",
+              "单一目标PB和评级",
+              "A/H市场限制"
+            ],
+            "retained_constraints": [
+              "估值相对历史/同业中枢的机制",
+              "基本面改善的必要条件"
+            ],
+            "proxies": [
+              "每日PB、PE、股息率及历史/同业分位；局限是价值陷阱、账面价值滞后和分析师目标价不可直接日频复制"
+            ],
+            "daily_driver": "每日价格变化带来的估值倍数和相对分位更新",
+            "cross_section": "各股票PB、PE、ROE、账面价值增速和估值分位差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"ROE_TTM 单位未按定义归一到分数。因子定义明确 ROE_TTM 为 fraction，但代码直接把 Wind 的 s_fa_roe_ttm 原值当作分数参与计算；该字段一般以百分比（%）存储，未除以 100 会使因子整体放大 100 倍，与目标口径不一致。应在 as-of 对齐前将 s_fa_roe_ttm 换算成分数（若原值为百分数则除以 100）。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"ROE_TTM 单位未按定义归一到分数。因子定义明确 ROE_TTM 为 fraction，但代码直接把 Wind 的 s_fa_roe_ttm 原值当作分数参与计算；该字段一般以百分比（%）存储，未除以 100 会使因子整体放大 100 倍，与目标口径不一致。应在 as-of 对齐前将 s_fa_roe_ttm 换算成分数（若原值为百分数则除以 100）。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "invalid syntax (<unknown>, line 231)"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 212 行 merge_asof 右表需要按 'entry_dt' 全局升序。请在参数中显式使用 .sort_values('entry_dt', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "InvestmentAccountingRateSensitivity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在不改变原文机制的前提下构造日频截面因子：缺少可得的日频中国国债收益率冲击字段，无法形成每日利率变动；同时缺少FVTPL、FVOCI、AC会计分类占比及金融投资组合久期字段。若改用银行股日收益或市场指数日收益作为利率冲击代理，会引入内生性和无关波动，不再是原文的利率变动通过公允价值计量影响利润和净资产的机制；若仅用低频财报结构而无真实日频冲击参与，则不符合日频信号要求。因此如实拒绝，不重复上一方案。",
+      "candidate_ids": [
+        "candidate_0018"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0018",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确投资类资产扩张及FVTPL/FVOCI/AC会计分类使利率波动通过公允价值变动和其他综合收益传导至利润和净资产，构成可检验的利率敏感度机制。可用每日国债收益率变化乘以各行最新FVTPL、FVOCI、AC占比和久期代理构造利率敏感度；同日利率变动下组合结构不同的银行截面分化。需注意久期、对冲和会计分类调整限制。",
+          "generalization": {
+            "core_mechanism": "投资类资产扩张+会计分类结构→市场利率波动→公允价值变动损益和其他综合收益波动→利润和资本波动",
+            "generalized_logic": "推广到披露金融投资会计分类和久期的金融机构，以每日无风险利率变化作为共同冲击，以FVTPL/FVOCI/AC占比和久期作为个股暴露，比较利率上行或下行时的盈利和净资产敏感度",
+            "removed_constraints": [
+              "中国银行个案",
+              "2026H1单期窗口",
+              "仅银行行业限制"
+            ],
+            "retained_constraints": [
+              "FVTPL/FVOCI/AC分类口径",
+              "利率变动到公允价值/OCI的传导"
+            ],
+            "proxies": [
+              "每日国债收益率曲线变化；以最新披露的FVTPL/FVOCI/AC占比和久期代理暴露。局限是久期未日频披露、存在对冲和会计重分类"
+            ],
+            "daily_driver": "每日国债收益率和利率曲线变化",
+            "cross_section": "各机构FVTPL、FVOCI、AC占比、组合久期和投资资产规模差异"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "InvestmentAccountingRateSensitivity",
+            "entity": "A-share financial institutions with valid daily Treasury yield and latest FVTPL, FVOCI and duration data",
+            "family": "Bank Investment Risk",
+            "logic": "Financial investments classified as FVTPL or FVOCI transmit market interest-rate changes into fair-value gains and losses, while amortized-cost assets do not. The daily signal scales the fair-value investment share and duration by the daily Treasury yield change; higher values indicate greater fair-value loss exposure when yields rise, implying lower expected return under rate increases.",
+            "formula": "(FVTPL_SHARE + FVOCI_SHARE) * DURATION * DELTA(TREASURY10Y,1)",
+            "operators": {
+              "DELTA": "DELTA(x,1) = x_t - x_{t-1}; one trading-day change; missing if either current or prior observation is unavailable."
+            },
+            "inputs": {
+              "FVTPL_SHARE": "Latest available reported financial investments measured at fair value through profit or loss divided by total financial investments, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "FVOCI_SHARE": "Latest available reported financial investments measured at fair value through other comprehensive income divided by total financial investments, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "DURATION": "Latest available estimated duration of the financial investment portfolio, years, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "TREASURY10Y": "Daily 10-year Chinese government bond yield, percent, observed at each A-share trading day close."
+            },
+            "daily_update_variables": [
+              "TREASURY10Y"
+            ],
+            "daily_change_mechanism": "Daily Treasury yield changes are multiplied by each institution's fair-value investment share and duration, producing a daily cross-sectional fair-value sensitivity to interest-rate moves.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward; one-trading-day Treasury yield change; FVTPL, FVOCI and duration from the latest available quarterly report; missing data remain missing.",
+            "comparison": "Cross-sectional fair-value rate sensitivity; higher positive values indicate greater expected fair-value loss when Treasury yields rise, and therefore lower expected return under rate increases.",
+            "expected_direction": -1,
+            "assumptions": [
+              "FVTPL_SHARE and FVOCI_SHARE are measured as shares of total financial investments from the latest disclosed report.",
+              "DURATION is a reported or estimated portfolio duration; if unavailable, the stock is excluded as missing.",
+              "TREASURY10Y is a daily proxy for the common interest-rate shock; actual portfolio duration and hedging are not observed daily.",
+              "Amortized-cost assets are treated as not marked to fair value and are therefore not included in the sensitivity formula."
+            ],
+            "candidate_ids": [
+              "candidate_0018"
+            ],
+            "definition_sha256": "db8393f69890eb431618dca8de5511e268781bb04296f04cefe721941b4d767a"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频10年期中国国债收益率TREASURY10Y字段",
+              "缺少金融投资组合久期DURATION字段",
+              "缺少FVTPL_SHARE和FVOCI_SHARE所需的金融投资会计分类占比字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频10年期中国国债收益率TREASURY10Y字段；缺少金融投资组合久期DURATION字段；缺少FVTPL_SHARE和FVOCI_SHARE所需的金融投资会计分类占比字段"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在不改变原文机制的前提下构造日频截面因子：缺少可得的日频中国国债收益率冲击字段，无法形成每日利率变动；同时缺少FVTPL、FVOCI、AC会计分类占比及金融投资组合久期字段。若改用银行股日收益或市场指数日收益作为利率冲击代理，会引入内生性和无关波动，不再是原文的利率变动通过公允价值计量影响利润和净资产的机制；若仅用低频财报结构而无真实日频冲击参与，则不符合日频信号要求。因此如实拒绝，不重复上一方案。"
+        }
+      ]
+    },
+    {
+      "name": "LiabilityCostNIMAdvantage",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在给定 Wind 能力内构造与净息差负债成本机制直接相关的日频驱动。上一方案依赖的日频存单收益率、SHIBOR 和 LPR 字段不可得；现有日频表中没有可替代的银行负债成本、资产收益率或市场利率字段。若改用股价、估值、资金流或技术指标作日频代理，只会变成动量、反转或市场情绪信号，改变原文“负债成本降幅大于资产收益降幅→净息差改善”的经济机制。低频财报中的净息差和资产负债结构只能按报告期更新，无法让新增日频观测实际驱动该机制信号。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确负债成本降幅大于资产收益降幅→净息差企稳→净利息收入与盈利改善，机制完整。可用每日货币市场利率、存单/回购利率、LPR和国债收益率变化，结合各行最新存款、同业负债和资产重定价结构构造日频NIM冲击暴露；同日利率变动下各行负债结构不同形成截面差异。实际NIM为季度披露，需用代理并说明基差和重定价时滞。",
+          "generalization": {
+            "core_mechanism": "计息负债成本下降幅度大于生息资产收益率下降幅度→净息差同比转正、环比企稳→净利息收入增速提升→盈利改善",
+            "generalized_logic": "推广到有利率重定价敏感性的银行股，以每日市场利率变动作为共同冲击，以各行存款/同业负债结构、活期存款占比和资产久期作为个股暴露，形成同日可比NIM预期差",
+            "removed_constraints": [
+              "中国银行个案",
+              "2026H1单期窗口",
+              "仅用报告期NIM"
+            ],
+            "retained_constraints": [
+              "银行利息业务口径",
+              "负债成本与资产收益率的息差传导",
+              "需要可得的资产负债结构数据"
+            ],
+            "proxies": [
+              "每日SHIBOR、回购、存单利率、LPR和国债收益率变化；以最新披露的存款、同业负债和资产结构作暴露。局限是存款利率非连续日频、重定价有时滞、基差风险存在"
+            ],
+            "daily_driver": "每日资金面利率、存单/回购利率、LPR和国债收益率变化",
+            "cross_section": "各银行存款占比、活期存款占比、同业负债依赖度、资产久期和重定价缺口差异"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "LiabilityCostNIMAdvantage",
+            "entity": "A-share banks with valid daily market rate and latest balance-sheet structure data",
+            "family": "Bank NIM Rate Sensitivity",
+            "logic": "When funding market rates fall, banks with larger deposit and interbank liability shares obtain greater liability-cost relief, while loan-yield repricing drags asset yields. The daily expected NIM change is the liability-cost relief from CD and SHIBOR declines minus the asset-yield drag from LPR declines. Cross-sectional differences arise from each bank's deposit share, interbank liability share and loan share.",
+            "formula": "DEPOSIT_LIAB_SHARE * (-DELTA(CD1Y,1)) + INTERBANK_LIAB_SHARE * (-DELTA(SHIBOR3M,1)) - LOAN_SHARE * DELTA(LPR1Y,1)",
+            "operators": {
+              "DELTA": "DELTA(x,1) = x_t - x_{t-1}; one trading-day change; missing if either current or prior observation is unavailable."
+            },
+            "inputs": {
+              "DEPOSIT_LIAB_SHARE": "Latest available reported deposits divided by interest-bearing liabilities, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "INTERBANK_LIAB_SHARE": "Latest available reported interbank liabilities divided by interest-bearing liabilities, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "LOAN_SHARE": "Latest available reported loans divided by total earning assets, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "CD1Y": "Daily 1-year negotiable certificate of deposit yield, percent, observed at each A-share trading day close.",
+              "SHIBOR3M": "Daily 3-month SHIBOR fixing, percent, observed at each A-share trading day.",
+              "LPR1Y": "Daily 1-year loan prime rate fixing, percent, observed at each A-share trading day; unchanged on non-announcement days."
+            },
+            "daily_update_variables": [
+              "CD1Y",
+              "SHIBOR3M",
+              "LPR1Y"
+            ],
+            "daily_change_mechanism": "Daily changes in CD1Y, SHIBOR3M and LPR1Y alter the expected liability-cost relief and asset-yield drag; each bank's fixed structure shares scale the common rate shock into a bank-specific daily NIM sensitivity.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward; one-trading-day rate changes; balance-sheet structure from the latest available quarterly report; missing rate or structure observations remain missing.",
+            "comparison": "Cross-sectional ranking of expected NIM change per one-day market rate move; higher positive values indicate greater expected NIM benefit from falling funding costs relative to asset-yield repricing.",
+            "expected_direction": 1,
+            "assumptions": [
+              "CD1Y is used as a daily proxy for deposit funding cost because bank-specific deposit rates are not available daily.",
+              "LPR1Y is used as a daily proxy for asset-yield repricing; actual loan yields reprice with lags and differ by loan type.",
+              "Balance-sheet shares are from the latest disclosed report and are held constant between reports.",
+              "Rate changes are in percentage points; missing data are not filled or extrapolated."
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "e0a3a40ec85f5996be00054e43bd792e819e105f98a758eab352f278a75af23c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频CD1Y存单收益率字段",
+              "缺少日频SHIBOR3M利率字段",
+              "缺少日频LPR1Y贷款市场报价利率字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频CD1Y存单收益率字段；缺少日频SHIBOR3M利率字段；缺少日频LPR1Y贷款市场报价利率字段"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在给定 Wind 能力内构造与净息差负债成本机制直接相关的日频驱动。上一方案依赖的日频存单收益率、SHIBOR 和 LPR 字段不可得；现有日频表中没有可替代的银行负债成本、资产收益率或市场利率字段。若改用股价、估值、资金流或技术指标作日频代理，只会变成动量、反转或市场情绪信号，改变原文“负债成本降幅大于资产收益降幅→净息差改善”的经济机制。低频财报中的净息差和资产负债结构只能按报告期更新，无法让新增日频观测实际驱动该机制信号。"
+        }
+      ]
+    },
+    {
+      "name": "InterbankFundingRiskExposure",
+      "stage": "wind_mapping",
+      "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频银行行业指数收盘价字段 BANK_SECTOR_CLOSE：wind_catalog 中无行业指数行情表/字段，AShareEODPrices 为中国A股个股日行情；该变量属于行业汇总值，且不得用个股或行业分类自行合成指数，因此无法计算 DOWNSIDE_RETURN(BANK_SECTOR_CLOSE,1)。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "存款少增/非银化→同业负债替代→负债成本刚性和流动性风险上升，是原文明确的风险传导。可用每日SHIBOR、回购、存单利率变化与各行最新存款/同业负债缺口、流动性结构相乘，形成日频融资成本冲击暴露；同日资金面变化下存款基础不同的银行截面分化。存款迁移本身低频，是代理局限。",
+          "generalization": {
+            "core_mechanism": "存款增长乏力、存款非银化→同业负债替代→负债成本刚性和流动性风险上升→息差与盈利稳定性承压",
+            "generalized_logic": "推广到有存款和同业负债结构的银行，以每日货币市场利率作为融资成本冲击，以各行存款基础、同业负债占比和流动性覆盖作为暴露，比较资金面收紧时的相对风险",
+            "removed_constraints": [
+              "中国银行个案",
+              "2026H1单期窗口"
+            ],
+            "retained_constraints": [
+              "存款/同业负债结构口径",
+              "负债成本与流动性风险传导"
+            ],
+            "proxies": [
+              "每日SHIBOR、回购、存单利率和流动性利差；局限是存款迁移低频、监管流动性指标披露不连续"
+            ],
+            "daily_driver": "每日货币市场利率和融资流动性利差变化",
+            "cross_section": "各银行存款/计息负债、同业负债占比、存款增速和流动性缓冲差异"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "InterbankFundingRiskExposure",
+            "entity": "A-share banks with valid daily SHIBOR and latest deposit and interbank liability structure data",
+            "family": "Bank Funding Risk",
+            "logic": "Banks with weaker deposit funding and greater reliance on interbank liabilities face more funding-cost rigidity and liquidity risk when money-market rates rise. The daily signal measures the net interbank funding dependence multiplied by the daily SHIBOR change; higher values indicate greater risk exposure and lower expected return under funding stress.",
+            "formula": "(INTERBANK_LIAB_SHARE - DEPOSIT_LIAB_SHARE) * DELTA(SHIBOR3M,1)",
+            "operators": {
+              "DELTA": "DELTA(x,1) = x_t - x_{t-1}; one trading-day change; missing if either current or prior observation is unavailable."
+            },
+            "inputs": {
+              "INTERBANK_LIAB_SHARE": "Latest available reported interbank liabilities divided by interest-bearing liabilities, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "DEPOSIT_LIAB_SHARE": "Latest available reported deposits divided by interest-bearing liabilities, fraction, quarterly frequency, aligned to the observation date using the latest disclosed report before that date.",
+              "SHIBOR3M": "Daily 3-month SHIBOR fixing, percent, observed at each A-share trading day."
+            },
+            "daily_update_variables": [
+              "SHIBOR3M"
+            ],
+            "daily_change_mechanism": "Daily SHIBOR3M changes are scaled by each bank's net interbank funding dependence, so the same money-market shock produces different daily risk exposures across banks.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward; one-trading-day SHIBOR change; balance-sheet structure from the latest available quarterly report; missing observations remain missing.",
+            "comparison": "Cross-sectional funding-risk exposure; higher values indicate greater risk from rising interbank funding costs and therefore lower expected return under funding stress.",
+            "expected_direction": -1,
+            "assumptions": [
+              "Interbank liabilities and deposits are measured as shares of interest-bearing liabilities from the latest disclosed report.",
+              "SHIBOR3M is a daily proxy for marginal interbank funding cost.",
+              "Deposit migration and liquidity coverage are not directly observed daily; the factor captures the structural exposure component only.",
+              "Missing data are not filled or extrapolated."
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "58593249005c6c96ca07dff002737d6f09ca16830238a65c26c587c8ffe0de11"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频SHIBOR3M利率字段，无法计算DELTA(SHIBOR3M,1)"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频SHIBOR3M利率字段，无法计算DELTA(SHIBOR3M,1)"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "InterbankFundingRiskExposure",
+                "candidate_ids": [
+                  "candidate_0006"
+                ],
+                "entity": "A-share banks with valid latest reported deposits, interbank liabilities and interest-bearing liabilities, and valid daily bank-sector index close",
+                "family": "Bank Funding Risk",
+                "logic": "Banks whose funding mix relies more on interbank liabilities and less on customer deposits have less stable funding and greater refinancing-cost rigidity. When the daily bank sector experiences a downside move, the market-implied funding and liquidity stress is stronger. The same sector-level stress should hurt banks with higher net interbank reliance more, because their structural funding exposure is larger. The factor combines each bank's reported net interbank funding dependence with the daily downside return of a broad bank-sector index; individual differences come from each bank's balance-sheet funding structure, while the daily index return provides the common funding-stress trigger.",
+                "formula": "((INTERBANK_LIABILITIES - DEPOSITS) / INTEREST_BEARING_LIABILITIES) * DOWNSIDE_RETURN(BANK_SECTOR_CLOSE,1)",
+                "operators": {
+                  "DOWNSIDE_RETURN": "For each observation date t, DOWNSIDE_RETURN(x,1) = max(0, -(x_t / x_{t-1} - 1)); x_{t-1} is the previous A-share trading day close. It is missing if either current or previous close is unavailable or if previous close is non-positive. No cross-sectional grouping is used; the series is the same public bank-sector index for all stocks."
+                },
+                "inputs": {
+                  "INTERBANK_LIABILITIES": "For each bank, latest disclosed consolidated balance-sheet interbank liabilities (deposits from banks and non-bank financial institutions plus interbank placements/borrowings as reported), CNY, quarterly frequency. Aligned to each observation date using the latest report whose announcement date is on or before that date; missing before first disclosure or when the field is unavailable; no interpolation or extrapolation.",
+                  "DEPOSITS": "For each bank, latest disclosed consolidated customer deposits, CNY, quarterly frequency. Aligned to each observation date using the latest report whose announcement date is on or before that date; missing before first disclosure or when the field is unavailable; no interpolation or extrapolation.",
+                  "INTEREST_BEARING_LIABILITIES": "For each bank, latest disclosed total interest-bearing liabilities used as the funding-structure denominator, CNY, quarterly frequency. Aligned to each observation date using the latest report whose announcement date is on or before that date; missing when unavailable; no interpolation or extrapolation.",
+                  "BANK_SECTOR_CLOSE": "Daily close of a broad A-share bank-sector index, points, daily frequency. Observed at each A-share trading day close and available for that day after close; missing if the index close is unavailable."
+                },
+                "daily_update_variables": [
+                  "BANK_SECTOR_CLOSE"
+                ],
+                "daily_change_mechanism": "Each new trading day's bank-sector close changes the downside-return term through the current and previous close. On days with negative bank-sector return, the shock magnitude scales each bank's net interbank funding dependence; on nonnegative-return days the shock term is zero. The low-frequency balance-sheet shares determine the cross-sectional exposure.",
+                "low_frequency_dependency": true,
+                "period": "Daily output for each A-share trading day from 2020-01-01 onward. The balance-sheet structure uses the latest disclosed quarterly report available by the observation date. The daily bank-sector downside return uses the observation date close and the previous A-share trading day close. No pre-2020 backfill; missing observations remain missing.",
+                "comparison": "Cross-sectional funding-risk exposure: higher net interbank reliance, measured as interbank liabilities minus deposits divided by interest-bearing liabilities, multiplied by the bank-sector downside-return magnitude, indicates greater exposure to funding stress. Higher factor values are expected to predict lower returns under funding stress; the factor is neutral when the bank-sector return is nonnegative.",
+                "expected_direction": -1,
+                "assumptions": [
+                  "A broad A-share bank-sector downside return is used as a daily market-implied proxy for funding and liquidity stress because the previous plan showed that a daily SHIBOR3M field was not available for mapping.",
+                  "The bank-sector index return is a common shock; cross-sectional differences come from each bank's latest reported deposit and interbank liability structure, not from the common index value alone.",
+                  "Interbank liabilities and deposits are measured from the latest disclosed report and are proxies for structural funding dependence; intra-quarter funding-mix changes are not observed daily.",
+                  "Interest-bearing liabilities are taken from reported bank funding-structure data; if unavailable, the stock remains missing rather than using an arbitrary denominator.",
+                  "On nonnegative bank-sector return days the downside term is zero, representing a neutral no-stress state rather than missing data.",
+                  "No filling, interpolation, extrapolation or use of the case bank's specific values is applied; each stock must satisfy the same data requirements with its own reported values."
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s7"
+                  },
+                  {
+                    "source_id": "report_s133"
+                  },
+                  {
+                    "source_id": "report_s135"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        },
+        {
+          "number": 3,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "InterbankFundingRiskExposure",
+            "entity": "A-share listed deposit-taking banks with valid latest disclosed interbank liabilities, deposits and interest-bearing liabilities, and valid daily bank-sector index close and previous close",
+            "family": "Bank Funding Risk",
+            "logic": "Banks whose funding mix relies more on interbank liabilities and less on customer deposits have less stable funding and greater refinancing-cost rigidity. When the bank sector experiences a downside move, market-implied funding and liquidity stress is stronger. The same sector-level stress should hurt banks with higher net interbank reliance more, because their structural funding exposure is larger. The factor combines each bank's reported net interbank funding dependence with the daily downside return of a broad bank-sector index; individual differences come from each bank's balance-sheet funding structure, while the daily index return provides the common funding-stress trigger.",
+            "formula": "((INTERBANK_LIABILITIES - DEPOSITS) / INTEREST_BEARING_LIABILITIES) * DOWNSIDE_RETURN(BANK_SECTOR_CLOSE,1)",
+            "operators": {
+              "DOWNSIDE_RETURN": "For each observation date t, DOWNSIDE_RETURN(x,1) = max(0, -(x_t / x_{t-1} - 1)); x_{t-1} is the previous A-share trading day close. It is missing if either current or previous close is unavailable or if previous close is non-positive. No cross-sectional grouping is used; the series is the same public bank-sector index for all stocks."
+            },
+            "inputs": {
+              "INTERBANK_LIABILITIES": "For each bank, latest disclosed consolidated balance-sheet interbank liabilities (deposits from banks and non-bank financial institutions plus interbank placements/borrowings as reported), CNY, quarterly frequency. Aligned to each observation date using the latest report whose announcement date is on or before that date; missing before first disclosure or when the field is unavailable; no interpolation or extrapolation.",
+              "DEPOSITS": "For each bank, latest disclosed consolidated customer deposits, CNY, quarterly frequency. Aligned to each observation date using the latest report whose announcement date is on or before that date; missing before first disclosure or when the field is unavailable; no interpolation or extrapolation.",
+              "INTEREST_BEARING_LIABILITIES": "For each bank, latest disclosed total interest-bearing liabilities used as the funding-structure denominator, CNY, quarterly frequency. Aligned to each observation date using the latest report whose announcement date is on or before that date; missing when unavailable; no interpolation or extrapolation.",
+              "BANK_SECTOR_CLOSE": "Daily close of a broad A-share bank-sector index, points, daily frequency. Observed at each A-share trading day close and available for that day after close; missing if the index close is unavailable."
+            },
+            "daily_update_variables": [
+              "BANK_SECTOR_CLOSE"
+            ],
+            "daily_change_mechanism": "Each new trading day's bank-sector close changes the downside-return term through the current and previous close. On days with negative bank-sector return, the shock magnitude scales each bank's net interbank funding dependence; on nonnegative-return days the shock term is zero. The low-frequency balance-sheet shares determine the cross-sectional exposure.",
+            "low_frequency_dependency": true,
+            "period": "Daily output for each A-share trading day from 2020-01-01 onward. The balance-sheet structure uses the latest disclosed quarterly report available by the observation date. The daily bank-sector downside return uses the observation date close and the previous A-share trading day close. No pre-2020 backfill; missing observations remain missing.",
+            "comparison": "Cross-sectional funding-risk exposure: higher net interbank reliance, measured as interbank liabilities minus deposits divided by interest-bearing liabilities, multiplied by the bank-sector downside-return magnitude, indicates greater exposure to funding stress. Higher factor values are expected to predict lower returns under funding stress; the factor is neutral when the bank-sector return is nonnegative.",
+            "expected_direction": -1,
+            "assumptions": [
+              "A broad A-share bank-sector downside return is used as a daily market-implied proxy for funding and liquidity stress because the previous plan showed that a daily SHIBOR3M field was not available for mapping.",
+              "The bank-sector index return is a common shock; cross-sectional differences come from each bank's latest reported deposit and interbank liability structure, not from the common index value alone.",
+              "Interbank liabilities and deposits are measured from the latest disclosed report and are proxies for structural funding dependence; intra-quarter funding-mix changes are not observed daily.",
+              "Interest-bearing liabilities are taken from reported bank funding-structure data; if unavailable, the stock remains missing rather than using an arbitrary denominator.",
+              "On nonnegative bank-sector return days the downside term is zero, representing a neutral no-stress state rather than missing data.",
+              "No filling, interpolation, extrapolation or use of the case bank's specific values is applied; each stock must satisfy the same data requirements with its own reported values."
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "adjustment": "Plan 2 was rejected only because the reconstruction lacked a specific adjustment rationale. This version retains the same economic mechanism and candidate but explicitly documents the physical implementation change: because a daily SHIBOR3M field could not be mapped in Plan 1, the common funding-stress trigger is implemented with the daily downside return of a broad A-share bank-sector index, while each bank's net interbank funding dependence is measured from its latest disclosed balance sheet. This is not a rename or window change; it replaces an unavailable daily money-market rate with an available daily market-implied funding/liquidity stress proxy and preserves the required cross-sectional exposure.",
+            "definition_sha256": "fc8825aa2df86db6d9bb42e540bb02483b68dcdb5a2a2ca0b6f1b247f1383114"
+          },
+          "adjustment": "Plan 2 was rejected only because the reconstruction lacked a specific adjustment rationale. This version retains the same economic mechanism and candidate but explicitly documents the physical implementation change: because a daily SHIBOR3M field could not be mapped in Plan 1, the common funding-stress trigger is implemented with the daily downside return of a broad A-share bank-sector index, while each bank's net interbank funding dependence is measured from its latest disclosed balance sheet. This is not a rename or window change; it replaces an unavailable daily money-market rate with an available daily market-implied funding/liquidity stress proxy and preserves the required cross-sectional exposure.",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频银行行业指数收盘价字段 BANK_SECTOR_CLOSE：wind_catalog 中无行业指数行情表/字段，AShareEODPrices 为中国A股个股日行情；该变量属于行业汇总值，且不得用个股或行业分类自行合成指数，因此无法计算 DOWNSIDE_RETURN(BANK_SECTOR_CLOSE,1)。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频银行行业指数收盘价字段 BANK_SECTOR_CLOSE：wind_catalog 中无行业指数行情表/字段，AShareEODPrices 为中国A股个股日行情；该变量属于行业汇总值，且不得用个股或行业分类自行合成指数，因此无法计算 DOWNSIDE_RETURN(BANK_SECTOR_CLOSE,1)。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "bda65cb799fba92365d08033b279bcdda12bdc47cd83c505e5f093c6a266d0bb",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T101714_287361Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "bda65cb799fba92365d08033b279bcdda12bdc47cd83c505e5f093c6a266d0bb",
+    "source_line_count": 1394,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 6,
+    "Wind_Mapping": 3,
+    "Python_Generation": 6,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "14_500056216_20260829_5091178643941260497.md",
+  "source_index": 82
+}

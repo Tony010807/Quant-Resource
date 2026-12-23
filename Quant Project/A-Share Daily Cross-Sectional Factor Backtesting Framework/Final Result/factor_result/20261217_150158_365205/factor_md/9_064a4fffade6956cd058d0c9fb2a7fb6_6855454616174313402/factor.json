@@ -1,0 +1,638 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 5,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797681209.5977952,
+    "tokens": "输入 168,563  输出 288,159  合计 456,722"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "国有大行",
+      "mechanism": "上半年大行继续大力兑现AC及OCI债券浮盈，同时公允价值受益于股债市场行情（AIC子公司股权投资），非利息净收入保持接近或超过双位数高增速，支撑营收。",
+      "causal_chain": "债券浮盈兑现/股债市场行情向好→AC投资收益和公允价值收益增加→非利息净收入高增→营业收入增长和利润稳定。",
+      "observable_variables": [
+        "非利息净收入累计及单季同比增速",
+        "AC投资收益金额及同比增速",
+        "AC账户浮盈及浮盈/营收",
+        "公允价值变动收益",
+        "债券市场表现",
+        "股票市场表现"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s61"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "债券浮盈兑现和股债市场行情通过AC投资收益、公允价值收益和非利息净收入影响营收与利润，传导链完整；每日债券价格/利率、股票指数变化可作为与机制直接相关的日频驱动，结合银行披露的债券久期、AC/OCI浮盈和权益投资敞口可构造日频冲击。不同银行组合久期、浮盈规模和权益敞口不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "债券浮盈兑现或股债市场行情改善→AC投资收益和公允价值收益增加→非利息净收入高增→营业收入增长和利润稳定。",
+        "generalized_logic": "适用于持有AC/OCI债券组合或权益投资组合的银行及金融机构，不限定国有大行；用最新披露的债券/权益敞口乘以每日市场收益构造非息收入冲击。",
+        "removed_constraints": [
+          "解除国有大行、2026H1、具体AC/OCI科目和AIC子公司等案例范围限制，保留债券/权益市场暴露到非息收入的传导。"
+        ],
+        "retained_constraints": [
+          "必须存在债券或权益投资敞口及其会计科目映射；每日市场收益需能合理映射到投资收益或公允价值变动。"
+        ],
+        "proxies": [
+          "债券指数或利率变动×组合久期；股票指数收益×AIC/权益投资敞口；AC账户浮盈/营收。局限是持仓披露滞后、AC与OCI会计处理不同、未实现浮盈不一定每日计入利润。"
+        ],
+        "daily_driver": "每日债券价格/利率变化、股票指数收益以及银行个股敞口变化。",
+        "cross_section": "各银行债券久期、AC/OCI浮盈、权益投资/AIC规模和占比不同。"
+      }
+    },
+    {
+      "entity": "国有大行（通过AIC持股）",
+      "mechanism": "长鑫等科技企业上市带来超额营收弹性，大行普遍通过AIC持股；考虑Q3长鑫上市影响，下半年非利息净收入增速可能重新加速。",
+      "causal_chain": "科技企业IPO/上市→AIC股权公允价值或投资收益增加→非利息净收入增速重新加速→营收弹性和估值修复。",
+      "observable_variables": [
+        "长鑫等科技企业上市进度",
+        "国有大行AIC持股比例/投资金额",
+        "非利息净收入同比增速",
+        "公允价值变动收益/投资收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s35"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "科技企业IPO通过银行AIC持股的公允价值或投资收益影响非利息净收入和营收弹性，具备事件驱动的投资传导；IPO日历、上市日期和持仓公告可作为事件窗口的日频观测，事件本身不可删除。不同银行AIC持股标的、比例和投资金额不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "科技企业IPO/上市→AIC股权公允价值或投资收益增加→非利息净收入增速重新加速→营收弹性和估值修复。",
+        "generalized_logic": "适用于拥有AIC或股权直投平台的银行及金融机构；用IPO日历、发行估值和银行持仓敞口构造事件窗口信号，不限定长鑫或国有大行。",
+        "removed_constraints": [
+          "解除长鑫、国有大行、2026Q3等具体案例限制，保留IPO事件和银行持股敞口这一必要条件。"
+        ],
+        "retained_constraints": [
+          "必须存在IPO事件以及银行对发行人的持股或估值敞口；事件日期和持仓披露是机制成立的必要条件。"
+        ],
+        "proxies": [
+          "IPO上市日期、发行估值、银行AIC持股比例/投资金额；事件窗口收益。局限是持仓披露稀疏、锁定期和会计确认时点不确定。"
+        ],
+        "daily_driver": "IPO日历、上市日期临近、发行定价和持仓公告。",
+        "cross_section": "各银行AIC持股标的、持股比例和投资规模不同。"
+      }
+    },
+    {
+      "entity": "国有大行",
+      "mechanism": "2026年中期分红比例统一提升1pct至31%，为2015年以来首次提升，反映高度重视股东回报，并在资本留存和规模扩张之间再平衡；分红比例突破30%强化银行股红利价值重估，估值修复、股息率压降。",
+      "causal_chain": "分红比例提升→股东回报和股息吸引力增强→红利价值重估/估值修复→股息率进一步压降。",
+      "observable_variables": [
+        "中期分红比例",
+        "分红比例同比变化（pct）",
+        "2026E股息率（A股/H股）",
+        "2026E PB",
+        "2026E PE",
+        "核心一级资本充足率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s61"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "分红比例提升通过增强股东回报和股息吸引力推动红利价值重估与估值修复；每日股价可结合最新公布分红率计算股息率，分红公告/预案提供事件日频信息，低频分红数据可辅助。不同银行分红率变化、股息率和资本充足率不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "分红比例提升→股东回报和股息吸引力增强→红利价值重估/估值修复→股息率压降。",
+        "generalized_logic": "适用于具有稳定分红政策的银行或公司；用最新公布分红率和每日股价计算股息率，并结合分红公告事件构造信号，不限定国有大行和31%这一具体水平。",
+        "removed_constraints": [
+          "解除国有大行、2026年中期、统一提升至31%等案例限制，保留分红政策变化到股息率和估值修复的传导。"
+        ],
+        "retained_constraints": [
+          "必须有分红公告或分红率数据以及每日股价；分红提升需能影响预期股息和股东回报。"
+        ],
+        "proxies": [
+          "最新分红率×EPS/股价、股息率历史分位、分红公告事件。局限是分红可持续性、资本约束和公告后预期已计入。"
+        ],
+        "daily_driver": "每日股价、股息率变化以及分红公告/预案。",
+        "cross_section": "各银行分红率变化、股息率和资本充足率不同。"
+      }
+    },
+    {
+      "entity": "高股息率H股国有大行（工商银行/农业银行等）",
+      "mechanism": "同一国有大行H股2026E股息率普遍高于A股，报告重点推荐高股息率H股国有大行；在整体估值修复过程中，股息率将进一步压降。",
+      "causal_chain": "H股股息率高于A股→H股相对吸引力/红利资金配置→H股估值修复→A/H股息率差收敛。",
+      "observable_variables": [
+        "2026E股息率（A股）",
+        "2026E股息率（H股）",
+        "A/H股息率差",
+        "AH溢价",
+        "2026E PB（A股/H股）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s61"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "同一公司H股股息率高于A股时，红利资金配置可能推动H股估值修复和A/H股息率差收敛，具备投资逻辑；每日A/H价格、汇率和预期分红可构造日频相对股息率。不同双重上市公司的A/H股息率差和溢价不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "H股股息率高于A股→H股相对吸引力/红利资金配置→H股估值修复→A/H股息率差收敛。",
+        "generalized_logic": "适用于A/H或其他双重上市、股息率存在差异的股票；用每日价格和预期分红构造相对股息率，不限定国有大行或具体H股推荐。",
+        "removed_constraints": [
+          "解除国有大行、2026E和重点推荐H股等案例限制，保留双重上市股息率差与资金配置机制。"
+        ],
+        "retained_constraints": [
+          "必须有双重上市价格、预期分红和可比的股息率；机制依赖股息套利或红利配置。"
+        ],
+        "proxies": [
+          "A/H股息率差、AH溢价、每日价格。局限是资本管制、投资者结构、汇率和流动性差异。"
+        ],
+        "daily_driver": "每日A/H价格、汇率、预期分红和AH溢价。",
+        "cross_section": "各双重上市公司的A/H股息率差和溢价不同。"
+      }
+    },
+    {
+      "entity": "国有大行",
+      "mechanism": "当前2026E PB/PE较低、股息率较高，报告认为整体估值仍具备修复空间，股息率将进一步压降。",
+      "causal_chain": "低PB/PE+高股息率→估值修复→股息率压降→投资回报。",
+      "observable_variables": [
+        "2026E PB（A股/H股）",
+        "2026E PE（A股/H股）",
+        "2026E股息率（A股/H股）",
+        "估值历史分位"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s61"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "低PB/PE叠加高股息率通过估值修复和股息率压降提供投资回报，具备价值-红利传导；每日股价、PB/PE和股息率可直接形成日频观测。不同银行估值、股息率和资产质量不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "低PB/PE+高股息率→估值修复→股息率压降→投资回报。",
+        "generalized_logic": "适用于具有估值和分红数据的银行或金融股；每日更新PB/PE/股息率形成横截面价值-红利信号，不限定国有大行和2026E预测。",
+        "removed_constraints": [
+          "解除国有大行、2026E等案例限制，保留低估值、高股息与估值修复机制。"
+        ],
+        "retained_constraints": [
+          "必须有每日价格、每股净资产/盈利和分红预期；估值修复需有基本面稳定或红利配置支持。"
+        ],
+        "proxies": [
+          "PB、PE、股息率、估值历史分位。局限是价值陷阱、资产质量恶化和分红不可持续。"
+        ],
+        "daily_driver": "每日股价、PB/PE、股息率和市场利率。",
+        "cross_section": "各银行估值、股息率和资产质量不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "净息差在2026Q2延续企稳回升，叠加去年同期息差加速下降形成低基数，推动利息净收入加速，成为营收和归母净利润加速的核心支撑；零售贷款占比高的招商银行/邮储银行息差边际趋势弱于其他大行，利息净收入增速较低。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "净息差企稳回升通过利息净收入传导至营收和利润，具备投资逻辑；但净息差、利息净收入及营收利润增速均为季度/半年度披露，缺乏与个股净息差直接对应的日频新增观测，不能用旧值或机械外推替代，故日频信号不成立。不同银行净息差和零售贷款占比可形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "营收高增长情况下更充分计提信用减值，广义信用成本同比提高，导致利润增速普遍低于营收；同时夯实资产质量，为未来利润可持续增长储备空间，预计利润增速稳定在5%左右。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "营收增长后增加信用减值计提、抬升广义信用成本并压低归母利润增速，同时夯实资产质量，具备投资逻辑；但信用成本率、拨备覆盖率和减值损失均为季度/半年度披露，缺乏与个股信用成本直接对应的日频新增观测，故日频信号不成立。不同银行信用成本和拨备水平可形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "大行今年税率普遍同比上升，税前利润增速更高，导致归母净利润增速低于税前利润和营收。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "所得税率同比上升降低税前利润向归母净利润的转化率，影响归母净利润增速，具备盈利质量传导；但所得税率、税前利润和归母净利润均为定期报告数据，缺乏日频直接观测，故日频信号不成立。不同银行税率和税前利润增速可形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "国有大行贷款较期初普遍增长4%-6%，增速高于全国，县域优势的农业银行和体量较小的邮储银行领先，主要靠对公贷款拉动；招商银行受零售贷款收缩影响，总贷款增速低于大行。贷款扩张支撑利息收入，零售收缩形成拖累。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "对公贷款扩张或县域优势通过生息资产扩张支撑利息收入和营收，零售贷款收缩形成拖累，具备投资逻辑；但贷款较期初增速、对公/零售贷款增速和存款增速均为季度披露，缺乏直接日频观测，故日频信号不成立。不同银行贷款结构和区域优势可形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "四大行存款较期初增长约2.5%-5%，Q2增长明显放缓且低于资产增速，面临一定存款搬家压力，同业负债占比上升，资产端贷款和债券扩张、同业资产收缩。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "存款增长放缓或存款搬家通过同业负债占比上升影响负债成本、流动性和息差稳定性，具备投资逻辑；但存款增速、同业负债占比和资产负债结构均为定期报告数据，缺乏直接日频观测，故日频信号不成立。不同银行存款基础和负债结构可形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "行业收紧不良认定标准后充分暴露潜在风险，不良净生成率同比升高，存量问题资产进入加速处置周期；个人贷款不良率普遍上升，交通银行较年初升高44BP至2.02%，邮储银行总不良率连续多个季度小幅上行；但国有大行关注率和逾期率波动明显优于中小银行。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "不良认定收紧和零售风险暴露通过不良净生成率、信用成本和拨备计提影响利润与资产质量透明度，具备投资逻辑；但不良率、关注率、逾期率和拨备覆盖率均为季度披露，缺乏直接日频观测，故日频信号不成立。不同银行资产质量和零售风险敞口可形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "本轮周期内国有大行持续强势，市占率上升、息差企稳营收反转、资产质量更稳定、领先同业分享科创红利，同时作为银行股红利价值重估的核心资产，分红比例开始突破30%，整体估值具备修复空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "市占率、息差、资产质量、科创红利和分红比例共同支撑国有大行相对强势与估值修复，方向上有投资逻辑；但这是一个多基本面驱动的综合判断，核心变量均为季度/年度披露，若改用日频相对价格强弱则只是动量，并非原文机制，故日频信号不成立。不同银行基本面可形成横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "寿险等综合经营子公司业绩普遍大幅增长，净利润增速高于归母口径，少数股东损益明显增加，导致归母净利润增速低于净利润增速。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "该候选只解释寿险等综合经营子公司利润增长导致少数股东损益增加、归母净利润增速低于净利润增速，属于会计归因，未给出投资判断或预期收益传导；相关数据也为定期报告低频数据，缺乏日频信号。虽然少数股东损益占比可在银行间做横截面计算，但缺少投资逻辑，不能单独构成因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "上半年大行继续大力兑现AC及OCI债券浮盈，同时公允价值受益于股债市场行情（AIC子公司股权投资），非利息净收入保持接近或超过双位数高增速，支撑营收。",
+      "reason": "需要银行AC/OCI债券组合久期、逐日债券市场收益和浮盈敞口；Wind A股表索引无债券指数或利率日行情，财务表仅提供低频且不披露逐日AC/OCI公允价值，无法构造统一日频截面。仅用股票市场收益会改变原文债券浮盈兑现的核心机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "债券浮盈兑现和股债市场行情通过AC投资收益、公允价值收益和非利息净收入影响营收与利润，传导链完整；每日债券价格/利率、股票指数变化可作为与机制直接相关的日频驱动，结合银行披露的债券久期、AC/OCI浮盈和权益投资敞口可构造日频冲击。不同银行组合久期、浮盈规模和权益敞口不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "债券浮盈兑现或股债市场行情改善→AC投资收益和公允价值收益增加→非利息净收入高增→营业收入增长和利润稳定。",
+            "generalized_logic": "适用于持有AC/OCI债券组合或权益投资组合的银行及金融机构，不限定国有大行；用最新披露的债券/权益敞口乘以每日市场收益构造非息收入冲击。",
+            "removed_constraints": [
+              "解除国有大行、2026H1、具体AC/OCI科目和AIC子公司等案例范围限制，保留债券/权益市场暴露到非息收入的传导。"
+            ],
+            "retained_constraints": [
+              "必须存在债券或权益投资敞口及其会计科目映射；每日市场收益需能合理映射到投资收益或公允价值变动。"
+            ],
+            "proxies": [
+              "债券指数或利率变动×组合久期；股票指数收益×AIC/权益投资敞口；AC账户浮盈/营收。局限是持仓披露滞后、AC与OCI会计处理不同、未实现浮盈不一定每日计入利润。"
+            ],
+            "daily_driver": "每日债券价格/利率变化、股票指数收益以及银行个股敞口变化。",
+            "cross_section": "各银行债券久期、AC/OCI浮盈、权益投资/AIC规模和占比不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "长鑫等科技企业上市带来超额营收弹性，大行普遍通过AIC持股；考虑Q3长鑫上市影响，下半年非利息净收入增速可能重新加速。",
+      "reason": "需要银行AIC对具体非上市科技公司的逐笔持股、IPO发行估值和上市后每日价格之间的可靠关联；A股表无法可靠覆盖AIC间接持股和事件映射，事件稀疏且难以让日频观测普遍驱动同一截面信号，无法按统一规则逐股计算。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "科技企业IPO通过银行AIC持股的公允价值或投资收益影响非利息净收入和营收弹性，具备事件驱动的投资传导；IPO日历、上市日期和持仓公告可作为事件窗口的日频观测，事件本身不可删除。不同银行AIC持股标的、比例和投资金额不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "科技企业IPO/上市→AIC股权公允价值或投资收益增加→非利息净收入增速重新加速→营收弹性和估值修复。",
+            "generalized_logic": "适用于拥有AIC或股权直投平台的银行及金融机构；用IPO日历、发行估值和银行持仓敞口构造事件窗口信号，不限定长鑫或国有大行。",
+            "removed_constraints": [
+              "解除长鑫、国有大行、2026Q3等具体案例限制，保留IPO事件和银行持股敞口这一必要条件。"
+            ],
+            "retained_constraints": [
+              "必须存在IPO事件以及银行对发行人的持股或估值敞口；事件日期和持仓披露是机制成立的必要条件。"
+            ],
+            "proxies": [
+              "IPO上市日期、发行估值、银行AIC持股比例/投资金额；事件窗口收益。局限是持仓披露稀疏、锁定期和会计确认时点不确定。"
+            ],
+            "daily_driver": "IPO日历、上市日期临近、发行定价和持仓公告。",
+            "cross_section": "各银行AIC持股标的、持股比例和投资规模不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "同一国有大行H股2026E股息率普遍高于A股，报告重点推荐高股息率H股国有大行；在整体估值修复过程中，股息率将进一步压降。",
+      "reason": "需要同一公司A/H两地每日价格、汇率和可比预期分红；Wind A股表索引仅含A股行情，无H股日行情或汇率表，无法构造A/H股息率差及收敛信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "同一公司H股股息率高于A股时，红利资金配置可能推动H股估值修复和A/H股息率差收敛，具备投资逻辑；每日A/H价格、汇率和预期分红可构造日频相对股息率。不同双重上市公司的A/H股息率差和溢价不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "H股股息率高于A股→H股相对吸引力/红利资金配置→H股估值修复→A/H股息率差收敛。",
+            "generalized_logic": "适用于A/H或其他双重上市、股息率存在差异的股票；用每日价格和预期分红构造相对股息率，不限定国有大行或具体H股推荐。",
+            "removed_constraints": [
+              "解除国有大行、2026E和重点推荐H股等案例限制，保留双重上市股息率差与资金配置机制。"
+            ],
+            "retained_constraints": [
+              "必须有双重上市价格、预期分红和可比的股息率；机制依赖股息套利或红利配置。"
+            ],
+            "proxies": [
+              "A/H股息率差、AH溢价、每日价格。局限是资本管制、投资者结构、汇率和流动性差异。"
+            ],
+            "daily_driver": "每日A/H价格、汇率、预期分红和AH溢价。",
+            "cross_section": "各双重上市公司的A/H股息率差和溢价不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "DividendPayoutValuationRepricing",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DividendPayoutValuationRepricing",
+            "entity": "具备有效现金分红、TTM每股收益、观察日收盘价和PB的股票（EPS>0、PB>0）",
+            "family": "红利与估值修复",
+            "logic": "原文判断分红比例提升和低PB/高股息率会增强股东回报与股息吸引力，推动红利价值重估和估值修复，随后股息率压降。可观测变量为股息率（每股分红/股价）、PB和分红率同比变化；个股差异来自各股分红水平、估值和分红率变化不同。每日收盘价和PB变化会改变股息率/PB及横截面排序，因此同一规则可逐日对具备数据的股票计算。",
+            "formula": "(DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE) / PB * (1 + (DIVIDEND_PER_SHARE_TTM / EARNINGS_PER_SHARE_TTM - DIVIDEND_PER_SHARE_PRIOR_YEAR_SAME_PERIOD / EARNINGS_PER_SHARE_PRIOR_YEAR_SAME_PERIOD))",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE_TTM": "每只股票最近公告的TTM每股现金分红，元/股，低频，按公告日可得版本对齐，缺失保留缺失",
+              "EARNINGS_PER_SHARE_TTM": "每只股票最近可得TTM基本每股收益，元/股，低频，按财报公告日对齐，EPS<=0时因子缺失",
+              "DIVIDEND_PER_SHARE_PRIOR_YEAR_SAME_PERIOD": "上年同期同口径每股现金分红，元/股，低频，按当时公告日可得版本对齐，缺失保留缺失",
+              "EARNINGS_PER_SHARE_PRIOR_YEAR_SAME_PERIOD": "上年同期同口径TTM基本每股收益，元/股，低频，按当时财报公告日可得版本对齐，EPS<=0时因子缺失",
+              "CLOSE_PRICE": "观察日未复权收盘价，元/股，日频，按A股交易日对齐，缺失保留缺失",
+              "PB": "观察日市净率，倍，日频，按A股交易日对齐，PB<=0时因子缺失"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE",
+              "PB"
+            ],
+            "daily_change_mechanism": "每日收盘价和PB更新后，股息率与估值比价随之变化，从而每日改变因子值和横截面排序；分红和EPS低频输入仅在公告后更新，但日频价格/PB观测仍实际参与公式计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为A股交易日；DPS和EPS取最近公告TTM及上年同期同口径快照，价格和PB取观察日值；2020-01-01前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "横截面比较股息率除以PB并乘以分红率同比变化调整项；信号越高表示股东回报相对估值越有吸引力且分红率提升越大，预期估值修复越强；不做行业中性化。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文关于国有大行分红率提升和低PB/高股息率推荐是机制证据，本因子不限定银行或国有大行，只要求具备有效分红、EPS、PB和价格数据。",
+              "分红率变化用DPS_TTM/EPS_TTM减去上年同期同口径DPS/EPS作为代理；DPS和EPS均按公告日可得版本对齐，不使用最新修正值回填。",
+              "PB作为估值代表，未同时使用PE以避免重复计价；EPS>0且PB>0时有效，否则保留缺失。",
+              "分红可持续性、资本约束和公告后预期已计入等风险未直接建模，保留在假设中。",
+              "低频分红和财务数据只在公告后更新，日频价格和PB每日改变信号，满足日频截面计算要求。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "观察日未复权收盘价，日频，按A股交易日对齐；缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "观察日市净率PB，日频，按A股交易日对齐；缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每股现金分红金额及公告日期，按公告日可得版本对齐；取最近公告TTM及上年同期同口径值，缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "基本每股收益TTM及上年同期同口径值，按财报公告日可得版本对齐；EPS非正时因子缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006",
+              "candidate_0012"
+            ],
+            "definition_sha256": "3eef655ed5631103bfd8305d8fe8bd5bce4a0868ccd79156a2d43fc2d497c941"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "s_fa_eps_basic",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断分红比例提升和低PB/高股息率会增强股东回报与股息吸引力，推动红利价值重估和估值修复，随后股息率压降。可观测变量为股息率（每股分红/股价）、PB和分红率同比变化；个股差异来自各股分红水平、估值和分红率变化不同。每日收盘价和PB变化会改变股息率/PB及横截面排序，因此同一规则可逐日对具备数据的股票计算。",
+      "formula": "(DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE) / PB * (1 + (DIVIDEND_PER_SHARE_TTM / EARNINGS_PER_SHARE_TTM - DIVIDEND_PER_SHARE_PRIOR_YEAR_SAME_PERIOD / EARNINGS_PER_SHARE_PRIOR_YEAR_SAME_PERIOD))",
+      "daily_update_variables": [
+        "CLOSE_PRICE",
+        "PB"
+      ],
+      "daily_change_mechanism": "每日收盘价和PB更新后，股息率与估值比价随之变化，从而每日改变因子值和横截面排序；分红和EPS低频输入仅在公告后更新，但日频价格/PB观测仍实际参与公式计算。",
+      "candidate_ids": [
+        "candidate_0006",
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "分红比例提升通过增强股东回报和股息吸引力推动红利价值重估与估值修复；每日股价可结合最新公布分红率计算股息率，分红公告/预案提供事件日频信息，低频分红数据可辅助。不同银行分红率变化、股息率和资本充足率不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "分红比例提升→股东回报和股息吸引力增强→红利价值重估/估值修复→股息率压降。",
+            "generalized_logic": "适用于具有稳定分红政策的银行或公司；用最新公布分红率和每日股价计算股息率，并结合分红公告事件构造信号，不限定国有大行和31%这一具体水平。",
+            "removed_constraints": [
+              "解除国有大行、2026年中期、统一提升至31%等案例限制，保留分红政策变化到股息率和估值修复的传导。"
+            ],
+            "retained_constraints": [
+              "必须有分红公告或分红率数据以及每日股价；分红提升需能影响预期股息和股东回报。"
+            ],
+            "proxies": [
+              "最新分红率×EPS/股价、股息率历史分位、分红公告事件。局限是分红可持续性、资本约束和公告后预期已计入。"
+            ],
+            "daily_driver": "每日股价、股息率变化以及分红公告/预案。",
+            "cross_section": "各银行分红率变化、股息率和资本充足率不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "低PB/PE叠加高股息率通过估值修复和股息率压降提供投资回报，具备价值-红利传导；每日股价、PB/PE和股息率可直接形成日频观测。不同银行估值、股息率和资产质量不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "低PB/PE+高股息率→估值修复→股息率压降→投资回报。",
+            "generalized_logic": "适用于具有估值和分红数据的银行或金融股；每日更新PB/PE/股息率形成横截面价值-红利信号，不限定国有大行和2026E预测。",
+            "removed_constraints": [
+              "解除国有大行、2026E等案例限制，保留低估值、高股息与估值修复机制。"
+            ],
+            "retained_constraints": [
+              "必须有每日价格、每股净资产/盈利和分红预期；估值修复需有基本面稳定或红利配置支持。"
+            ],
+            "proxies": [
+              "PB、PE、股息率、估值历史分位。局限是价值陷阱、资产质量恶化和分红不可持续。"
+            ],
+            "daily_driver": "每日股价、PB/PE、股息率和市场利率。",
+            "cross_section": "各银行估值、股息率和资产质量不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"DPS 计算以 opdate（派现日）做 12 个月滚动窗口并按派现日对齐，而定义要求 DIVIDEND_PER_SHARE_TTM 及其上年同期口径按公告日（ann_dt）可得版本对齐，并与 EPS 一致按报告期 TTM/同比口径构造；同时实现直接删除了 opdate 缺失的分红记录（未按“缺失保留缺失”处理）。这会使 DPS 的数值及其进入因子的时点发生偏移，应改为按 ann_dt 对齐、按与 EPS 相同的报告期 TTM/上年同期口径累计，并保留缺失。；上年同期 TTM EPS 取的是截至观察日的最新版本（merge_asof 以当前 ann_dt 回看），当财报存在历史修订时会用到“当时”公告日尚不可得的修订值，违反“按当时财报公告日可得版本对齐、不使用最新修正值回填”。上年同期 EPS/DPS 应以其自身公告日可得版本对齐（取当时版本），再用于同比计算。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"DPS 计算以 opdate（派现日）做 12 个月滚动窗口并按派现日对齐，而定义要求 DIVIDEND_PER_SHARE_TTM 及其上年同期口径按公告日（ann_dt）可得版本对齐，并与 EPS 一致按报告期 TTM/同比口径构造；同时实现直接删除了 opdate 缺失的分红记录（未按“缺失保留缺失”处理）。这会使 DPS 的数值及其进入因子的时点发生偏移，应改为按 ann_dt 对齐、按与 EPS 相同的报告期 TTM/上年同期口径累计，并保留缺失。\", \"上年同期 TTM EPS 取的是截至观察日的最新版本（merge_asof 以当前 ann_dt 回看），当财报存在历史修订时会用到“当时”公告日尚不可得的修订值，违反“按当时财报公告日可得版本对齐、不使用最新修正值回填”。上年同期 EPS/DPS 应以其自身公告日可得版本对齐（取当时版本），再用于同比计算。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "TTM DPS 把同一报告期/公告日的多条现金分红记录去重并只取最新值，且未先筛选现金分红，普通分红与特别分红等同报告期多笔分红会被漏掉；应按股票和报告期汇总观察日前可得的 cash_dvd_per_sh_pre_tax，再滚动加总最近四个报告期的全部现金分红。；TTM DPS 对缺失的前序季度分红直接填 0。在“2020-01-01 前记录不读取”的口径下，2020 年部分窗口会因 2019 年分红未读取而被错误当成 0，产生不完整窗口的非缺失值；若所需前序分红不可得，应保留 TTM DPS 缺失，或明确允许读取 2020 年前记录用于回看。；TTM EPS 在 Q4 报告期仍依赖 Q1-Q3 累计 EPS 拆单季，但 Q4 年度累计基本 EPS 本身即当年 TTM EPS；2019 年报在 2020 年公告时会因 2019 年 Q1-Q3 记录被过滤而误判为缺失，导致 2020Q4 及后续可比期丢失。应对 Q4 直接用年度累计 EPS 作为 TTM EPS，或单独处理 Q4 的拆单季逻辑。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "DPS_TTM 计算错误：当前按最近四个报告期加总，未使用 opdate 按滚动12个月现金分红计算，导致年度分红股票 DPS 被严重高估；应基于 opdate 在观察日前12个月内加总 cash_dvd_per_sh_pre_tax。；DPS 与 EPS 分别独立 merge_asof 到面板，可能取到不同报告期的值，导致 DPS_TTM/EPS_TTM 不是同一口径的分红率；应先将 DPS 和 EPS 对齐到同一 base_period 后再计算。；代码读取 2020-01-01 之前的低频分红和财务数据用于回看，违反“2020-01-01前记录不读取”的期间约束；应对所有原始表按日期过滤，窗口不足时保留缺失。；在构建 DPS 事件时先 dropna 掉缺失 dps，导致有分红记录但数值缺失的报告期被误判为无记录并置 0，违反“缺失保留缺失”；应保留缺失记录以正确标记 TTM 缺失。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "954de65a0d6e8e0d7ddf03c2279f356d842012cf647ff16fe5a146e2ff554c1b",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T120219_095212Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "954de65a0d6e8e0d7ddf03c2279f356d842012cf647ff16fe5a146e2ff554c1b",
+    "source_line_count": 317,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "9_064a4fffade6956cd058d0c9fb2a7fb6_6855454616174313402.md",
+  "source_index": 471
+}

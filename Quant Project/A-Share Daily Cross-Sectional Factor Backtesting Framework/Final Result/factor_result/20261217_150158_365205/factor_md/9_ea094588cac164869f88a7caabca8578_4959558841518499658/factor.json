@@ -1,0 +1,977 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 4,
+    "reviewed": 4,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 1,
+    "started": 1797685475.4556348,
+    "tokens": "输入 243,262  输出 537,327  合计 780,589"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "经济景气指数及分项高频基本面",
+      "mechanism": "经济景气指数环比下降且分项分化，基本面信号分化，对债市仍有支撑",
+      "causal_chain": "8月第5周经济景气指数38分、环比降8分，低于2014-2019年基准情形50分；融资、出口、消费、投资、生产分项分别为26、56、35、19、19分，消费降7分、投资降1分、生产持平，信号分化且消费投资偏弱；基本面信号分化，债券配置需求相对稳定，预期对债市形成支撑、收益率上行压力有限。",
+      "observable_variables": [
+        "经济景气指数",
+        "融资分项",
+        "出口分项",
+        "消费分项",
+        "投资分项",
+        "生产分项",
+        "30大中城市商品房成交面积",
+        "12城二手房成交面积",
+        "十大城市商品房存销比",
+        "成交土地占地面积",
+        "一线城市二手房价格",
+        "带看量",
+        "水泥出货率",
+        "石油沥青装置开工率",
+        "沥青库存",
+        "纯碱库存",
+        "玻璃价格",
+        "六大发电耗煤",
+        "螺纹钢开工率",
+        "PTA开工率",
+        "PX开工率",
+        "甲醇开工率",
+        "涤纶开工率",
+        "全钢胎开工率",
+        "半钢胎开工率",
+        "主要钢材品种库存",
+        "铜精矿七港库存",
+        "SCFI",
+        "CCFI",
+        "BDI",
+        "BPI",
+        "BCI",
+        "欧盟港口停靠量",
+        "东南亚港口停靠量",
+        "墨西哥港口停靠量",
+        "中发美集装箱量",
+        "前20港口离港船只载重",
+        "乘用车批发销量",
+        "乘用车零售销量",
+        "一线地铁客运量",
+        "拥堵指数",
+        "电影票房",
+        "国内航班量",
+        "国内大模型Token调用量",
+        "海外大模型Token调用量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s43"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s38"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有明确传导链：经济景气及分项走弱、信号分化→增长与通胀预期下修→债券配置需求相对稳定、收益率上行压力有限。虽然原文是债市周度观点，但可用日频高频分项构造宏观 nowcast，并用个股对宏观景气的历史敏感度形成同日截面差异；不是只能得到市场共同值。",
+      "generalization": {
+        "core_mechanism": "经济景气与高频基本面边际走弱且分项分化→增长和通胀预期下修→债券收益率上行压力有限；迁移到股票后，同一宏观冲击通过盈利预期和贴现率影响不同敏感度的股票。",
+        "generalized_logic": "不限定债市、报告单周读数或原自建指数权重，将景气指数替换为可日更的高频宏观 nowcast；按个股对宏观景气的敞口比较同日预期收益差异。保留“基本面边际变化驱动资产重定价”的必要条件。",
+        "removed_constraints": [
+          "解除仅用于债券市场的限制，允许迁移到股票截面。",
+          "解除仅使用报告周度38分读数的限制，允许用日频分项更新宏观状态。",
+          "解除照搬原自建指数权重和标准化方式的限制，只保留宏观基本面机制。"
+        ],
+        "retained_constraints": [
+          "必须保留宏观基本面边际变化这一驱动，不能退化为静态景气水平。",
+          "必须有可日更的高频分项或低频数据辅助更新。",
+          "必须估计个股宏观敞口以形成截面，不能只用全市场共同值。"
+        ],
+        "proxies": [
+          "30大中城市商品房成交、土地成交、水泥/沥青/化工开工、发电耗煤、运价与港口、乘用车销量、地铁客运/拥堵/票房/航班、Token调用等高频活动指标可合成日频宏观 nowcast；捕捉增长动能，局限是频率不一、噪声大且可能与风险偏好混淆。",
+          "个股历史收益对宏观 nowcast 的敏感度可代理周期性敞口；局限是结构变化和极端政策期估计失效。"
+        ],
+        "daily_driver": "每个交易日新公布或可更新的高频分项及其合成的宏观 nowcast 变化。",
+        "cross_section": "各股对宏观景气的历史敏感度、周期性与防御性差异；敏感度估计失效时截面区分减弱。"
+      }
+    },
+    {
+      "entity": "物价与工业品价格",
+      "mechanism": "物价超预期回升会触发债市重新定价基本面及政策预期，债券收益率上行概率增加；油价转跌则缓和物价压力",
+      "causal_chain": "8月第5周布伦特、WTI原油价格分别降3.05%、2.94%，南华工业品升0.36%，化工指数升0.04%，蔬菜降1.25%、猪肉升1.06%、水果降2.45%；若物价超预期回升，债市需重新定价基本面预期及政策预期，债券收益率上行概率增加；若油价转跌，物价压力缓和，对债市偏支撑。",
+      "observable_variables": [
+        "布伦特原油价格",
+        "WTI原油价格",
+        "南华工业品指数",
+        "化工指数",
+        "28种重点监测蔬菜平均批发价",
+        "猪肉平均批发价",
+        "水果价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s41"
+        },
+        {
+          "source_id": "report_s42"
+        },
+        {
+          "source_id": "report_s170"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有明确传导链：物价或工业品价格超预期变化→通胀和政策预期重定价→债券收益率变化。原油、工业品和农产品价格具有日频来源，可作为每日新增通胀冲击；同时可用个股对通胀、投入成本和利润率的敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "物价与工业品价格超预期变化→通胀预期和政策预期重定价→债券收益率变化；股票层面通过贴现率以及成本/收入敞口产生截面差异。",
+        "generalized_logic": "将布伦特/WTI原油、南华工业品、化工品、农产品批发价等日频价格变化作为通胀冲击代理，比较不同股票的通胀敏感度或成本转嫁能力。保留“价格意外变化驱动重定价”的机制。",
+        "removed_constraints": [
+          "解除仅用于债市和报告周的限制，允许迁移到股票。",
+          "解除仅限原文商品列表的限制，可纳入其他有经济依据的日频商品和农产品价格。"
+        ],
+        "retained_constraints": [
+          "必须保留价格变化作为新增信息，不能只用静态价格水平。",
+          "必须区分不同股票的通胀、成本和收入敞口。",
+          "商品价格需与通胀或企业成本收入机制直接相关。"
+        ],
+        "proxies": [
+          "原油、工业品指数、化工品价格、蔬菜/猪肉/水果批发价等日频价格可代理通胀冲击；局限是供给冲击与需求冲击方向不同，农产品有季节性。",
+          "个股历史收益对通胀或商品价格的敏感度可代理敞口；局限是套保、定价权和成本转嫁会削弱敏感度。"
+        ],
+        "daily_driver": "每日商品、工业品和农产品价格变动及其相对预期或趋势的意外。",
+        "cross_section": "上游资源、能源、材料与下游制造、消费等行业的成本转嫁和利润率敏感度差异；也可用个股通胀 beta 区分。"
+      }
+    },
+    {
+      "entity": "货币政策操作与宽货币预期",
+      "mechanism": "降准降息不及预期而债市过度定价宽货币预期时，债市可能出现调整",
+      "causal_chain": "若降准降息落地不及预期，而债券收益率已过度计入宽货币预期，预期修正会引发债券抛压，债市出现调整。",
+      "observable_variables": [
+        "降准",
+        "降息",
+        "政策利率",
+        "债券收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s171"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有明确传导链：降准降息不及预期且债市已过度定价宽货币→预期修正→债券抛压和收益率上行。该机制保留政策事件，但可用日频货币市场利率、公开市场操作和利率衍生品隐含政策预期刻画每日宽松预期变化；个股可按利率敏感度形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "货币政策宽松不及预期且市场已过度定价宽货币→预期修正→债券收益率上行；股票层面通过贴现率和融资成本影响不同利率敏感度的股票。",
+        "generalized_logic": "保留货币政策事件和预期差这一核心，不简化为静态政策利率水平；用日频短端利率、流动性操作和隐含政策预期更新宽松预期，并按个股久期、杠杆和融资依赖度比较截面影响。",
+        "removed_constraints": [
+          "解除仅用于债市和仅政策公告日的限制，允许日频预期与流动性观测。",
+          "解除只能使用降准降息事件本身的限制，允许用市场隐含政策预期代理。"
+        ],
+        "retained_constraints": [
+          "必须保留政策预期差，而不是单纯利率水平。",
+          "事件本身不能删除，公告日预期修正仍是核心。",
+          "必须有日频预期或流动性观测以刻画每日新增信息。"
+        ],
+        "proxies": [
+          "DR007、公开市场净投放、短端国债收益率、利率互换或利率期货隐含政策利率可代理宽货币预期；局限是预期数据可得性和事件窗口较短。",
+          "个股历史收益对短端利率或政策冲击的敏感度可代理利率敞口；局限是银行等息差敏感行业方向可能与其他行业不同。"
+        ],
+        "daily_driver": "每日短端利率、流动性操作和隐含政策预期的变化，以及政策事件日的预期差。",
+        "cross_section": "高久期成长、杠杆高、融资依赖强的股票对贴现率更敏感；银行等息差敏感行业的传导方向可能不同。"
+      }
+    },
+    {
+      "entity": "经济基本面趋势",
+      "mechanism": "经济基本面趋势性修复会引发债市重定价",
+      "causal_chain": "若经济基本面趋势性修复，增长预期改善，债券收益率上行，债市可能重定价。",
+      "observable_variables": [
+        "经济景气指数",
+        "经济基本面高频数据"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s169"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有明确传导链：经济基本面趋势性修复→增长预期改善→债券重定价。趋势性修复可用日频高频活动 nowcast 的趋势变化刻画，而非仅沿用旧值；个股可按宏观周期敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "经济基本面趋势性修复→增长预期改善→债券收益率上行和债市重定价；股票层面通过盈利预期和贴现率影响不同周期敏感度的股票。",
+        "generalized_logic": "用日频高频活动 nowcast 的趋势变化而非单周水平刻画基本面修复，并按个股对宏观周期的敞口比较同日预期收益差异。保留“趋势性修复”而非短期噪声的必要条件。",
+        "removed_constraints": [
+          "解除仅用于债市和报告周的限制，允许迁移到股票截面。",
+          "解除仅使用原文单一景气指数的限制，允许用多源日频高频数据合成趋势。"
+        ],
+        "retained_constraints": [
+          "必须保留趋势性变化，不能只用静态景气水平。",
+          "必须有日频新增信息更新趋势。",
+          "必须估计个股宏观周期敞口以形成截面。"
+        ],
+        "proxies": [
+          "住房成交、土地成交、工业开工、发电耗煤、运价、出行消费等高频活动指标可合成日频 nowcast 并取趋势变化；局限是趋势定义和时点选择敏感。",
+          "个股历史收益对宏观 nowcast 的敏感度可代理周期敞口；局限是结构变化时估计失效。"
+        ],
+        "daily_driver": "每日高频宏观 nowcast 的趋势更新或趋势变化。",
+        "cross_section": "周期股与防御股、盈利对增长弹性不同的股票之间的截面差异；也可用个股宏观 beta 区分。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "降准降息不及预期而债市过度定价宽货币预期时，债市可能出现调整",
+      "reason": "原文核心是降准降息不及预期与债市过度定价宽货币之间的预期差；量化需要日频政策利率、公开市场操作、DR007、利率互换或利率期货隐含政策预期等可观测变量。当前Wind A股表索引未提供这些日频政策与利率数据，仅用银行或地产等A股行业日收益代理政策事件会构成循环推断，无法在保留原文货币政策预期差机制的同时构造可靠的个股截面暴露，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有明确传导链：降准降息不及预期且债市已过度定价宽货币→预期修正→债券抛压和收益率上行。该机制保留政策事件，但可用日频货币市场利率、公开市场操作和利率衍生品隐含政策预期刻画每日宽松预期变化；个股可按利率敏感度形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "货币政策宽松不及预期且市场已过度定价宽货币→预期修正→债券收益率上行；股票层面通过贴现率和融资成本影响不同利率敏感度的股票。",
+            "generalized_logic": "保留货币政策事件和预期差这一核心，不简化为静态政策利率水平；用日频短端利率、流动性操作和隐含政策预期更新宽松预期，并按个股久期、杠杆和融资依赖度比较截面影响。",
+            "removed_constraints": [
+              "解除仅用于债市和仅政策公告日的限制，允许日频预期与流动性观测。",
+              "解除只能使用降准降息事件本身的限制，允许用市场隐含政策预期代理。"
+            ],
+            "retained_constraints": [
+              "必须保留政策预期差，而不是单纯利率水平。",
+              "事件本身不能删除，公告日预期修正仍是核心。",
+              "必须有日频预期或流动性观测以刻画每日新增信息。"
+            ],
+            "proxies": [
+              "DR007、公开市场净投放、短端国债收益率、利率互换或利率期货隐含政策利率可代理宽货币预期；局限是预期数据可得性和事件窗口较短。",
+              "个股历史收益对短端利率或政策冲击的敏感度可代理利率敞口；局限是银行等息差敏感行业方向可能与其他行业不同。"
+            ],
+            "daily_driver": "每日短端利率、流动性操作和隐含政策预期的变化，以及政策事件日的预期差。",
+            "cross_section": "高久期成长、杠杆高、融资依赖强的股票对贴现率更敏感；银行等息差敏感行业的传导方向可能不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "InflationProxyBetaTrend",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "InflationProxyBetaTrend",
+            "entity": "具备有效行业分类和足够日收益历史的A股股票",
+            "family": "通胀与商品价格暴露",
+            "logic": "原文判断物价或工业品价格超预期变化会触发通胀和政策预期重定价；迁移到股票层面，上游资源/农业行业相对下游制造/消费行业的日收益差可作为商品价格和通胀冲击的日频市场代理。个股历史收益对该冲击的滚动beta反映其收入端或成本端对通胀的敞口：上游资源类股票通常呈正beta，下游成本敏感型股票可能呈负beta。5日累计通胀代理冲击乘以个股beta给出截面信号，捕捉同一通胀冲击下不同成本转嫁和利润率敏感度。",
+            "formula": "rolling_beta(STOCK_RETURN, inflation_proxy(STOCK_RETURN, INDUSTRY_CODE), 60, 40, 1) * rolling_sum(inflation_proxy(STOCK_RETURN, INDUSTRY_CODE), 5, 5)",
+            "operators": {
+              "INFLATION_PROXY": "按交易日期和观察日有效的Wind一级行业代码，将全市场股票分组为上游资源/农业组与下游制造/消费组；上游组和下游组均按等权平均计算日收益。通胀代理值=上游资源/农业组等权日收益-下游制造/消费组等权日收益。上游组包括能源、材料及与农产品价格直接相关的行业，下游组包括工业制造、可选消费和日常消费中成本敏感行业；组内有效股票少于5只或行业缺失时，该日代理值缺失。该算子返回同日全市场共同值，不使用未来数据。",
+              "ROLLING_BETA": "对每只股票，在观察日t使用t-1及之前60个A股交易日的日度序列，计算STOCK_RETURN对通胀代理值的OLS斜率beta，含截距项，ddof=1，min_periods=40，滞后1日以排除当日收益对beta估计的同期污染；若窗口不足、代理值缺失或代理方差为0，则beta缺失。",
+              "ROLLING_SUM": "对通胀代理值计算截至观察日t的最近5个A股交易日累计和，窗口=5，min_periods=5；不足5日或存在缺失值时结果缺失。"
+            },
+            "inputs": {
+              "STOCK_RETURN": "每只股票每个A股交易日的复权日收益率（小数），由AShareEODPrices复权收盘价按相邻交易日计算；以观察日收盘后可得数据对齐，停牌或价格缺失日不计算收益并保留缺失。",
+              "INDUSTRY_CODE": "每只股票在观察日有效的Wind一级行业分类代码（分类变量），由AShareIndustriesClass按生效日期和失效日期匹配到观察日；分类缺失或当日无有效记录的股票不参与对应截面。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股日收益会更新上游与下游行业等权收益差、5日累计通胀代理趋势，并进入滚动beta估计；因此同一股票在不同交易日的信号会随新收益观测和其历史beta变化。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；滚动beta窗口60个A股交易日、最少40个有效观测、滞后1日；通胀代理趋势窗口5个A股交易日；观察日收盘后计算，2020-01-01之前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面按信号值排序；信号值越高表示在观察日通胀代理趋势下该股的正向通胀暴露越强。比较基准为同日全市场股票，不使用固定股票池。",
+            "expected_direction": 0,
+            "assumptions": [
+              "原文为债券市场对物价超预期变化的判断，迁移到A股截面属于研究外推，不是原文直接给出的股票结论。",
+              "Wind A股表索引未提供原油、南华工业品、化工品和农产品批发价等原文日频价格，本文用上游资源/农业行业相对下游制造/消费行业的日收益差作为通胀冲击代理；该代理可能混入风险偏好、供给冲击和行业特有新闻，并非纯通胀指标。",
+              "通胀冲击对股票收益的方向取决于收入端提价能力和成本端转嫁能力，截面方向并不确定，故预期方向填0。",
+              "上游/下游行业映射基于Wind一级行业名称预先固定，仅用于构造共同通胀基准，不作为个股入选或剔除条件。",
+              "滚动beta使用OLS斜率并在观察日滞后1日，结构变化、商品套保和定价权变化可能使历史beta失效。",
+              "若某日上游组或下游组有效股票少于5只、或个股行业分类缺失，则该日相关股票信号缺失，不进行插值或回填。",
+              "所有收益使用复权口径，财务和公司行为调整由上游价格数据处理；不读取2020-01-01之前数据。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股每日复权收盘价或可由复权收盘价计算的日收益率，含交易日期；按观察日收盘后可得数据对齐，用于构造上游资源/农业与下游制造/消费行业收益差并估计个股滚动beta。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股在观察日有效的Wind一级行业分类代码、行业名称、生效日期和失效日期；仅用于构造上游资源/农业与下游制造/消费行业收益基准，不作为股票池筛选条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "1e68bd8af911e8b22ccf96106881b94bbf0c065a8175830262ed3f7d28fca146"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareIndustriesClass 当前候选字段缺少行业名称，无法按 Wind 一级行业名称将股票划分为上游资源/农业组与下游制造/消费组，因此无法构造 inflation_proxy 并估计滚动 beta"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareIndustriesClass 当前候选字段缺少行业名称，无法按 Wind 一级行业名称将股票划分为上游资源/农业组与下游制造/消费组，因此无法构造 inflation_proxy 并估计滚动 beta"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股每日复权收盘价或可由复权收盘价计算的日收益率，含交易日期；按观察日收盘后可得数据对齐，用于构造上游资源/农业与下游制造/消费行业收益差并估计个股滚动beta。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股在观察日有效的Wind一级行业分类代码、生效日期和失效日期；用于按观察日匹配行业代码，不作为股票池筛选条件。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClassView",
+              "requirements": [
+                "个股在观察日有效的Wind一级行业名称、行业代码及归属区间；用于将行业代码映射为Wind一级行业名称，划分上游资源/农业组与下游制造/消费组并构造行业等权日收益差，不作为股票池筛选条件。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InflationProxyBetaTrend",
+            "entity": "具备有效日收益、有效Wind一级行业名称和足够历史窗口的A股股票",
+            "family": "通胀与商品价格暴露",
+            "logic": "原文判断物价或工业品价格超预期变化会触发通胀和政策预期重定价；迁移到股票层面，上游资源/农业行业相对下游制造/消费行业的日收益差可作为商品价格和通胀冲击的日频市场代理。个股历史收益对该冲击的滚动beta反映其收入端或成本端对通胀的敞口：上游资源类股票通常呈正beta，下游成本敏感型股票可能呈负beta。5日累计通胀代理冲击乘以个股beta给出截面信号，捕捉同一通胀冲击下不同成本转嫁和利润率敏感度。个股差异来自每只股票自身的日收益路径、行业归属及其对通胀代理的历史敏感度，而不是使用共同信号值直接作为因子值。",
+            "formula": "rolling_beta(STOCK_RETURN, inflation_proxy(STOCK_RETURN, INDUSTRY_NAME), 60, 40, 1) * rolling_sum(inflation_proxy(STOCK_RETURN, INDUSTRY_NAME), 5, 5)",
+            "operators": {
+              "INFLATION_PROXY": "按交易日期和观察日有效的Wind一级行业名称分组；上游资源/农业组包括能源、材料及与农产品价格直接相关的Wind一级行业，下游制造/消费组包括工业制造、可选消费和日常消费中成本敏感行业。上游组和下游组均按等权平均计算日收益，通胀代理值=上游资源/农业组等权日收益-下游制造/消费组等权日收益。组内有效股票少于5只或行业名称缺失时，该日代理值缺失。该算子返回同日全市场共同值，不使用未来数据。",
+              "ROLLING_BETA": "对每只股票，在观察日t使用t-1及之前60个A股交易日的日度序列，计算STOCK_RETURN对通胀代理值的OLS斜率beta，含截距项，ddof=1，min_periods=40，滞后1日以排除当日收益对beta估计的同期污染；若窗口不足、代理值缺失或代理方差为0，则beta缺失。",
+              "ROLLING_SUM": "对通胀代理值计算截至观察日t的最近5个A股交易日累计和，窗口=5，min_periods=5；不足5日或存在缺失值时结果缺失。"
+            },
+            "inputs": {
+              "STOCK_RETURN": "每只股票每个A股交易日的复权日收益率（小数），由AShareEODPrices复权收盘价按相邻交易日计算；以观察日收盘后可得数据对齐，停牌或价格缺失日不计算收益并保留缺失。",
+              "INDUSTRY_NAME": "每只股票在观察日有效的Wind一级行业名称（分类变量），由AShareIndustriesClass按生效日期和失效日期匹配行业代码，再按AShareIndustriesCode的代码-名称映射得到；分类缺失或当日无有效记录的股票不参与对应截面。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股日收益会更新上游与下游行业等权收益差、5日累计通胀代理趋势，并进入滚动beta估计；因此同一股票在不同交易日的信号会随新收益观测和其历史beta变化。行业归属在有效期切换时也会改变分组。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；滚动beta窗口60个A股交易日、最少40个有效观测、滞后1日；通胀代理趋势窗口5个A股交易日、最少5个有效观测；观察日收盘后计算，2020-01-01之前原始记录不读取，窗口不足或分组不足时保留缺失。",
+            "comparison": "按观察日信号值横截面排序；信号值=个股通胀代理beta×近5日通胀代理累计冲击。值越高表示在近5日通胀代理为正时正向通胀暴露越强，在近5日通胀代理为负时则相反；比较基准为同日全市场具备数据的股票，不使用固定股票池。",
+            "expected_direction": 0,
+            "assumptions": [
+              "原文为债券市场对物价超预期变化的判断，迁移到A股截面属于研究外推，不是原文直接给出的股票结论。",
+              "Wind A股表索引未提供原油、南华工业品、化工品和农产品批发价等原文日频价格，本文用上游资源/农业行业相对下游制造/消费行业的日收益差作为通胀冲击代理；该代理可能混入风险偏好、供给冲击和行业特有新闻，并非纯通胀指标。",
+              "上游/下游行业映射基于Wind一级行业名称预先固定，仅用于构造共同通胀基准，不作为个股入选或剔除条件。",
+              "前版使用AShareIndustriesClassView提供行业名称，预检报ORA-00942表或视图不存在；本版改为以AShareIndustriesClass的行业代码匹配AShareIndustriesCode的行业名称映射，保留Wind一级行业分组和滚动beta机制，不再依赖该View。",
+              "通胀冲击对股票收益的方向取决于收入端提价能力和成本端转嫁能力，截面方向并不确定，故预期方向填0。",
+              "滚动beta使用OLS斜率并在观察日滞后1日，结构变化、商品套保和定价权变化可能使历史beta失效。",
+              "若某日上游组或下游组有效股票少于5只、个股行业分类缺失或行业名称映射缺失，则该日相关股票信号缺失，不进行插值或回填。",
+              "所有收益使用复权口径，财务和公司行为调整由上游价格数据处理；不读取2020-01-01之前数据。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股每个A股交易日的复权收盘价或可由复权收盘价计算的日收益率，含证券代码、交易日期和交易状态；按观察日收盘后可得数据对齐，用于构造个股日收益并估计滚动beta。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股在观察日有效的Wind一级行业代码、生效日期和失效日期；按观察日匹配行业代码，仅用于把股票归入上游资源/农业组与下游制造/消费组以构造共同通胀代理，不作为个股筛选条件。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "requirements": [
+                  "Wind行业代码与行业名称的映射、有效性或生效区间；用于把个股观察日有效的Wind一级行业代码映射为行业名称，支持上游资源/农业组与下游制造/消费组的划分，不作为个股筛选条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "adjustment": "针对前版Oracle预检失败（AShareIndustriesClassView表或视图不存在），本版移除该View，改用AShareIndustriesClass的观察日有效Wind一级行业代码，并关联AShareIndustriesCode的行业名称映射得到INDUSTRY_NAME。公式、经济机制、候选编号和因子名称保持不变；行业分组仍仅用于构造通胀代理，不作为股票池筛选条件。",
+            "definition_sha256": "b2f147f421f4982938190b93bdcc4434fefdd5bb6368e4af14963123aa1b9bf9"
+          },
+          "adjustment": "针对前版Oracle预检失败（AShareIndustriesClassView表或视图不存在），本版移除该View，改用AShareIndustriesClass的观察日有效Wind一级行业代码，并关联AShareIndustriesCode的行业名称映射得到INDUSTRY_NAME。公式、经济机制、候选编号和因子名称保持不变；行业分组仍仅用于构造通胀代理，不作为股票池筛选条件。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断物价或工业品价格超预期变化会触发通胀和政策预期重定价；迁移到股票层面，上游资源/农业行业相对下游制造/消费行业的日收益差可作为商品价格和通胀冲击的日频市场代理。个股历史收益对该冲击的滚动beta反映其收入端或成本端对通胀的敞口：上游资源类股票通常呈正beta，下游成本敏感型股票可能呈负beta。5日累计通胀代理冲击乘以个股beta给出截面信号，捕捉同一通胀冲击下不同成本转嫁和利润率敏感度。个股差异来自每只股票自身的日收益路径、行业归属及其对通胀代理的历史敏感度，而不是使用共同信号值直接作为因子值。",
+      "formula": "rolling_beta(STOCK_RETURN, inflation_proxy(STOCK_RETURN, INDUSTRY_NAME), 60, 40, 1) * rolling_sum(inflation_proxy(STOCK_RETURN, INDUSTRY_NAME), 5, 5)",
+      "daily_update_variables": [
+        "STOCK_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的个股日收益会更新上游与下游行业等权收益差、5日累计通胀代理趋势，并进入滚动beta估计；因此同一股票在不同交易日的信号会随新收益观测和其历史beta变化。行业归属在有效期切换时也会改变分组。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有明确传导链：物价或工业品价格超预期变化→通胀和政策预期重定价→债券收益率变化。原油、工业品和农产品价格具有日频来源，可作为每日新增通胀冲击；同时可用个股对通胀、投入成本和利润率的敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "物价与工业品价格超预期变化→通胀预期和政策预期重定价→债券收益率变化；股票层面通过贴现率以及成本/收入敞口产生截面差异。",
+            "generalized_logic": "将布伦特/WTI原油、南华工业品、化工品、农产品批发价等日频价格变化作为通胀冲击代理，比较不同股票的通胀敏感度或成本转嫁能力。保留“价格意外变化驱动重定价”的机制。",
+            "removed_constraints": [
+              "解除仅用于债市和报告周的限制，允许迁移到股票。",
+              "解除仅限原文商品列表的限制，可纳入其他有经济依据的日频商品和农产品价格。"
+            ],
+            "retained_constraints": [
+              "必须保留价格变化作为新增信息，不能只用静态价格水平。",
+              "必须区分不同股票的通胀、成本和收入敞口。",
+              "商品价格需与通胀或企业成本收入机制直接相关。"
+            ],
+            "proxies": [
+              "原油、工业品指数、化工品价格、蔬菜/猪肉/水果批发价等日频价格可代理通胀冲击；局限是供给冲击与需求冲击方向不同，农产品有季节性。",
+              "个股历史收益对通胀或商品价格的敏感度可代理敞口；局限是套保、定价权和成本转嫁会削弱敏感度。"
+            ],
+            "daily_driver": "每日商品、工业品和农产品价格变动及其相对预期或趋势的意外。",
+            "cross_section": "上游资源、能源、材料与下游制造、消费等行业的成本转嫁和利润率敏感度差异；也可用个股通胀 beta 区分。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: STOCK_RETURN 的“停牌日不计算收益”未落实：已提供的 s_dq_tradestatus 完全未参与计算，仅依赖复权收盘价缺失判断。若停牌日仍保留收盘价，会产生伪日收益并污染通胀代理与 beta；需补充停牌状态到“收益置空”的映射规则，或明确说明只能用价格缺失判断的依据。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "停牌/非交易日处理缺失：代码虽读取了 s_dq_tradestatus 但未用于置空收益，停牌日若复权价存在会被当作有效收益进入行业等权差和滚动 beta；应按实际交易状态将停牌或非交易日的 STOCK_RETURN 置为缺失后再计算。；观察日行业缺失未使信号缺失：最终 factor 仅由 beta 和 proxy_sum 相乘，未要求观察日 industry_name 有效，行业分类或名称映射缺失的股票仍可能得到非空因子；应在输出前将当日行业名称缺失或映射缺失的 factor 置空。；通胀代理行业分组未完全按算子定义：上游仅含能源、材料，未包含与农产品价格直接相关的 Wind 一级行业；下游将日常消费整体纳入而非成本敏感行业，并同时包含“工业”和“工业制造”；应按最终 Wind 一级行业名称映射核对并修正上下游集合。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "上游/下游行业映射与算子定义不一致：代码把“日常消费”（及“主要消费”）整体放入上游，而定义要求下游包含“日常消费中成本敏感行业”，且上游仅含能源、材料及与农产品价格直接相关的行业；这会改变通胀代理值。应按定义固定上游/下游行业集合，避免将日常消费整体归入上游或遗漏下游成本敏感行业。；交易状态处理猜测编码：将数值2/字符串“2”及文本关键词视为停牌，且把缺失交易状态直接判为无效收益；定义只要求停牌或价格缺失日不计算收益，未给出状态编码映射。应仅使用明确映射的停牌标识，缺失状态不应自动使收益缺失，否则会误删有效收益并改变代理和beta。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "MacroGrowthBetaTrend",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "MacroGrowthBetaTrend",
+            "entity": "具备有效行业分类和足够日收益历史的A股股票",
+            "family": "宏观周期暴露",
+            "logic": "原文判断经济景气及高频基本面边际走弱或趋势性修复会通过增长预期和贴现率推动资产重定价；迁移到股票层面，周期行业相对防御行业的日收益差可作为市场每日对宏观增长状态的即时nowcast。个股历史收益对该nowcast的滚动beta刻画其宏观周期敞口：当nowcast的5日累计变化为正、增长动能改善时，正beta较高的股票应获得更高的预期收益，负beta或低beta的防御型股票相对落后；当nowcast为负时方向相反。截面差异来自每只股票自身的宏观周期beta，而不是全市场共同值。",
+            "formula": "rolling_beta(STOCK_RETURN, macro_growth_proxy(STOCK_RETURN, INDUSTRY_CODE), 60, 40, 1) * rolling_sum(macro_growth_proxy(STOCK_RETURN, INDUSTRY_CODE), 5, 5)",
+            "operators": {
+              "MACRO_GROWTH_PROXY": "按交易日期和观察日有效的Wind一级行业代码，将全市场股票分组为周期组与防御组；周期组和防御组均按等权平均计算日收益。宏观增长代理值=周期组等权日收益-防御组等权日收益。周期/防御映射按Wind一级行业的经济属性预先固定：材料、工业、能源等归为周期组，公用事业、日常消费、医疗保健、电信服务等归为防御组；组内有效股票少于5只或行业缺失时，该日代理值缺失。该算子返回同日全市场共同值，不使用未来数据。",
+              "ROLLING_BETA": "对每只股票，在观察日t使用t-1及之前60个A股交易日的日度序列，计算STOCK_RETURN对宏观增长代理值的OLS斜率beta，含截距项，ddof=1，min_periods=40，滞后1日以排除当日收益对beta估计的同期污染；若窗口不足、代理值缺失或代理方差为0，则beta缺失。",
+              "ROLLING_SUM": "对宏观增长代理值计算截至观察日t的最近5个A股交易日累计和，窗口=5，min_periods=5；不足5日或存在缺失值时结果缺失。"
+            },
+            "inputs": {
+              "STOCK_RETURN": "每只股票每个A股交易日的复权日收益率（小数），由AShareEODPrices复权收盘价按相邻交易日计算；以观察日收盘后可得数据对齐，停牌或价格缺失日不计算收益并保留缺失。",
+              "INDUSTRY_CODE": "每只股票在观察日有效的Wind一级行业分类代码（分类变量），由AShareIndustriesClass按生效日期和失效日期匹配到观察日；分类缺失或当日无有效记录的股票不参与对应截面。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股日收益会更新周期与防御行业等权收益差、5日累计宏观增长代理趋势，并进入滚动beta估计；因此同一股票在不同交易日的信号会随新收益观测和其历史beta变化。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；滚动beta窗口60个A股交易日、最少40个有效观测、滞后1日；宏观增长趋势窗口5个A股交易日；观察日收盘后计算，2020-01-01之前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面按信号值排序；信号值越高表示在观察日宏观增长代理趋势下该股的正向周期暴露越强。比较基准为同日全市场股票，不使用固定股票池。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为债券市场周度观点，迁移到A股截面属于研究外推，不是原文直接给出的股票结论。",
+              "Wind A股表索引未提供原文的经济景气指数和高频分项，本文用周期行业相对防御行业的日收益差作为日频宏观增长代理；该代理可能混入风险偏好和行业特有新闻，并非纯宏观增长指标。",
+              "周期/防御行业映射基于Wind一级行业名称预先固定，仅用于构造共同宏观基准，不作为个股入选或剔除条件。",
+              "滚动beta使用OLS斜率并在观察日滞后1日，结构变化、极端政策和行业分类调整可能使历史beta失效。",
+              "若某日周期组或防御组有效股票少于5只、或个股行业分类缺失，则该日相关股票信号缺失，不进行插值或回填。",
+              "所有收益使用复权口径，财务和公司行为调整由上游价格数据处理；不读取2020-01-01之前数据。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股每日复权收盘价或可由复权收盘价计算的日收益率，含交易日期；按观察日收盘后可得数据对齐，用于构造行业等权收益差和估计个股滚动beta。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股在观察日有效的Wind一级行业分类代码、行业名称、生效日期和失效日期；仅用于构造周期与防御行业收益基准，不作为股票池筛选条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0004"
+            ],
+            "definition_sha256": "e0ea7293511a41b5226166928e71f5e31a574e5f9e1d70a5d19f68d831a51135"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareIndustriesClass 当前候选字段缺少行业名称，无法按 Wind 一级行业名称将股票划分为周期组与防御组，因此无法构造 macro_growth_proxy 并估计滚动 beta"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareIndustriesClass 当前候选字段缺少行业名称，无法按 Wind 一级行业名称将股票划分为周期组与防御组，因此无法构造 macro_growth_proxy 并估计滚动 beta"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股每日复权收盘价或可由复权收盘价计算的日收益率，含交易日期；按观察日收盘后可得数据对齐，用于构造行业等权收益差和估计个股滚动beta。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股在观察日有效的Wind一级行业分类代码、生效日期和失效日期；用于按观察日匹配行业代码，不作为股票池筛选条件。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClassView",
+              "requirements": [
+                "个股在观察日有效的Wind一级行业名称、行业代码及归属区间；用于将行业代码映射为Wind一级行业名称，划分周期组与防御组并构造行业等权日收益差，不作为股票池筛选条件。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MacroGrowthBetaTrend",
+            "entity": "具备有效申万一级行业分类和足够日收益历史的A股股票",
+            "family": "宏观周期暴露",
+            "logic": "原文判断经济景气及高频基本面边际走弱或趋势性修复会通过增长预期和贴现率推动资产重定价；迁移到股票层面，周期行业相对防御行业的日收益差可作为市场每日对宏观增长状态的即时nowcast。个股历史收益对该nowcast的滚动beta刻画其宏观周期敞口：当nowcast的5日累计变化为正、增长动能改善时，正beta较高的股票应获得更高的预期收益，负beta或低beta的防御型股票相对落后；当nowcast为负时方向相反。截面差异来自每只股票自身的宏观周期beta，而不是全市场共同值。",
+            "formula": "rolling_beta(STOCK_RETURN, macro_growth_proxy(STOCK_RETURN, INDUSTRY_NAME), 60, 40, 1) * rolling_sum(macro_growth_proxy(STOCK_RETURN, INDUSTRY_NAME), 5, 5)",
+            "operators": {
+              "MACRO_GROWTH_PROXY": "按交易日期和观察日有效的申万一级行业名称，将全市场股票分组为周期组与防御组；周期组和防御组均按等权平均计算日收益。宏观增长代理值=周期组等权日收益-防御组等权日收益。周期/防御映射按申万一级行业名称的经济属性预先固定：石油石化、煤炭、有色金属、钢铁、基础化工、建筑材料、建筑装饰、机械设备、电力设备、国防军工、汽车、交通运输、房地产、电子、计算机、通信等归为周期组；公用事业、食品饮料、医药生物、农林牧渔、商贸零售、社会服务、家用电器、纺织服饰、轻工制造、美容护理、银行、非银金融等归为防御组；组内有效股票少于5只或行业缺失时，该日代理值缺失。该算子返回同日全市场共同值，不使用未来数据。",
+              "ROLLING_BETA": "对每只股票，在观察日t使用t-1及之前60个A股交易日的日度序列，计算STOCK_RETURN对宏观增长代理值的OLS斜率beta，含截距项，ddof=1，min_periods=40，滞后1日以排除当日收益对beta估计的同期污染；若窗口不足、代理值缺失或代理方差为0，则beta缺失。",
+              "ROLLING_SUM": "对宏观增长代理值计算截至观察日t的最近5个A股交易日累计和，窗口=5，min_periods=5；不足5日或存在缺失值时结果缺失。"
+            },
+            "inputs": {
+              "STOCK_RETURN": "每只股票每个A股交易日的复权日收益率（小数），由AShareEODPrices复权收盘价按相邻交易日计算；以观察日收盘后可得数据对齐，停牌或价格缺失日不计算收益并保留缺失。",
+              "INDUSTRY_NAME": "每只股票在观察日有效的申万一级行业名称（分类变量），由AShareSWIndustriesClass按生效日期和失效日期匹配到观察日；分类缺失或当日无有效记录的股票不参与对应截面。"
+            },
+            "daily_update_variables": [
+              "STOCK_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股日收益会更新周期与防御行业等权收益差、5日累计宏观增长代理趋势，并进入滚动beta估计；因此同一股票在不同交易日的信号会随新收益观测和其历史beta变化。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；滚动beta窗口60个A股交易日、最少40个有效观测、滞后1日；宏观增长趋势窗口5个A股交易日；观察日收盘后计算，2020-01-01之前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面按信号值排序；信号值越高表示在观察日宏观增长代理趋势下该股的正向周期暴露越强。比较基准为同日全市场股票，不使用固定股票池。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为债券市场周度观点，迁移到A股截面属于研究外推，不是原文直接给出的股票结论。",
+              "将行业分类来源由AShareIndustriesClass/AShareIndustriesClassView改为AShareSWIndustriesClass：前者缺少行业名称，后者在Oracle预检中不存在；改用申万一级行业名称和生效/失效日期匹配观察日，按预先固定的周期/防御映射构造宏观增长代理，保留原宏观周期beta与5日趋势机制。",
+              "周期/防御行业映射基于申万一级行业名称预先固定，仅用于构造共同宏观基准，不作为个股入选或剔除条件。",
+              "宏观增长代理为周期组等权日收益减防御组等权日收益，可能混入风险偏好和行业特有新闻，并非纯宏观增长指标。",
+              "滚动beta使用OLS斜率并在观察日滞后1日，结构变化、极端政策和行业分类调整可能使历史beta失效。",
+              "若某日周期组或防御组有效股票少于5只、或个股行业分类缺失，则该日相关股票信号缺失，不进行插值或回填。",
+              "所有收益使用复权口径，财务和公司行为调整由上游价格数据处理；不读取2020-01-01之前数据。",
+              "申万行业分类的生效/失效日期用于按观察日匹配，避免使用未来分类信息。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股每日复权收盘价或可由复权收盘价计算的日收益率，含交易日期和交易状态；按观察日收盘后可得数据对齐，用于构造行业等权收益差和估计个股滚动beta。"
+                ]
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "requirements": [
+                  "个股在观察日有效的申万一级行业名称、行业代码、生效日期和失效日期；用于将行业名称映射为周期组与防御组并构造行业等权日收益差，不作为股票池筛选条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0004"
+            ],
+            "adjustment": "将行业分类来源由AShareIndustriesClass/AShareIndustriesClassView改为AShareSWIndustriesClass：前者缺少行业名称，后者在Oracle预检中不存在；改用申万一级行业名称和生效/失效日期匹配观察日，按预先固定的周期/防御映射构造宏观增长代理，保留原宏观周期beta与5日趋势机制。",
+            "definition_sha256": "6a1802ba97aa34783d2f60053d964c08d1fa9e4f7ef5b4545d29435fb90e1ca5"
+          },
+          "adjustment": "将行业分类来源由AShareIndustriesClass/AShareIndustriesClassView改为AShareSWIndustriesClass：前者缺少行业名称，后者在Oracle预检中不存在；改用申万一级行业名称和生效/失效日期匹配观察日，按预先固定的周期/防御映射构造宏观增长代理，保留原宏观周期beta与5日趋势机制。",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSWIndustriesClass 仅有 sw_ind_code、entry_dt、remove_dt 等字段，缺少申万一级行业名称字段；候选表中也无申万行业代码到名称的映射，无法按申万一级行业名称划分周期组与防御组并构造 macro_growth_proxy。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSWIndustriesClass 仅有 sw_ind_code、entry_dt、remove_dt 等字段，缺少申万一级行业名称字段；候选表中也无申万行业代码到名称的映射，无法按申万一级行业名称划分周期组与防御组并构造 macro_growth_proxy。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股每日复权收盘价或可由复权收盘价计算的日收益率，含交易日期和交易状态；按观察日收盘后可得数据对齐，用于构造行业等权收益差并估计个股滚动beta。"
+              ]
+            },
+            {
+              "table": "AShareSWIndustriesClass",
+              "requirements": [
+                "个股在观察日有效的申万行业代码、生效日期和失效日期；用于按观察日匹配行业归属，不作为股票池筛选条件。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesCode",
+              "requirements": [
+                "申万行业代码到行业名称的映射，含行业代码、行业名称、别名和有效性；用于将 sw_ind_code 映射为申万一级行业名称，进而划分周期组与防御组并构造宏观增长代理。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "sw_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "industriesalias",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断经济景气及高频基本面边际走弱或趋势性修复会通过增长预期和贴现率推动资产重定价；迁移到股票层面，周期行业相对防御行业的日收益差可作为市场每日对宏观增长状态的即时nowcast。个股历史收益对该nowcast的滚动beta刻画其宏观周期敞口：当nowcast的5日累计变化为正、增长动能改善时，正beta较高的股票应获得更高的预期收益，负beta或低beta的防御型股票相对落后；当nowcast为负时方向相反。截面差异来自每只股票自身的宏观周期beta，而不是全市场共同值。",
+      "formula": "rolling_beta(STOCK_RETURN, macro_growth_proxy(STOCK_RETURN, INDUSTRY_NAME), 60, 40, 1) * rolling_sum(macro_growth_proxy(STOCK_RETURN, INDUSTRY_NAME), 5, 5)",
+      "daily_update_variables": [
+        "STOCK_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的个股日收益会更新周期与防御行业等权收益差、5日累计宏观增长代理趋势，并进入滚动beta估计；因此同一股票在不同交易日的信号会随新收益观测和其历史beta变化。",
+      "candidate_ids": [
+        "candidate_0001",
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有明确传导链：经济景气及分项走弱、信号分化→增长与通胀预期下修→债券配置需求相对稳定、收益率上行压力有限。虽然原文是债市周度观点，但可用日频高频分项构造宏观 nowcast，并用个股对宏观景气的历史敏感度形成同日截面差异；不是只能得到市场共同值。",
+          "generalization": {
+            "core_mechanism": "经济景气与高频基本面边际走弱且分项分化→增长和通胀预期下修→债券收益率上行压力有限；迁移到股票后，同一宏观冲击通过盈利预期和贴现率影响不同敏感度的股票。",
+            "generalized_logic": "不限定债市、报告单周读数或原自建指数权重，将景气指数替换为可日更的高频宏观 nowcast；按个股对宏观景气的敞口比较同日预期收益差异。保留“基本面边际变化驱动资产重定价”的必要条件。",
+            "removed_constraints": [
+              "解除仅用于债券市场的限制，允许迁移到股票截面。",
+              "解除仅使用报告周度38分读数的限制，允许用日频分项更新宏观状态。",
+              "解除照搬原自建指数权重和标准化方式的限制，只保留宏观基本面机制。"
+            ],
+            "retained_constraints": [
+              "必须保留宏观基本面边际变化这一驱动，不能退化为静态景气水平。",
+              "必须有可日更的高频分项或低频数据辅助更新。",
+              "必须估计个股宏观敞口以形成截面，不能只用全市场共同值。"
+            ],
+            "proxies": [
+              "30大中城市商品房成交、土地成交、水泥/沥青/化工开工、发电耗煤、运价与港口、乘用车销量、地铁客运/拥堵/票房/航班、Token调用等高频活动指标可合成日频宏观 nowcast；捕捉增长动能，局限是频率不一、噪声大且可能与风险偏好混淆。",
+              "个股历史收益对宏观 nowcast 的敏感度可代理周期性敞口；局限是结构变化和极端政策期估计失效。"
+            ],
+            "daily_driver": "每个交易日新公布或可更新的高频分项及其合成的宏观 nowcast 变化。",
+            "cross_section": "各股对宏观景气的历史敏感度、周期性与防御性差异；敏感度估计失效时截面区分减弱。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有明确传导链：经济基本面趋势性修复→增长预期改善→债券重定价。趋势性修复可用日频高频活动 nowcast 的趋势变化刻画，而非仅沿用旧值；个股可按宏观周期敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "经济基本面趋势性修复→增长预期改善→债券收益率上行和债市重定价；股票层面通过盈利预期和贴现率影响不同周期敏感度的股票。",
+            "generalized_logic": "用日频高频活动 nowcast 的趋势变化而非单周水平刻画基本面修复，并按个股对宏观周期的敞口比较同日预期收益差异。保留“趋势性修复”而非短期噪声的必要条件。",
+            "removed_constraints": [
+              "解除仅用于债市和报告周的限制，允许迁移到股票截面。",
+              "解除仅使用原文单一景气指数的限制，允许用多源日频高频数据合成趋势。"
+            ],
+            "retained_constraints": [
+              "必须保留趋势性变化，不能只用静态景气水平。",
+              "必须有日频新增信息更新趋势。",
+              "必须估计个股宏观周期敞口以形成截面。"
+            ],
+            "proxies": [
+              "住房成交、土地成交、工业开工、发电耗煤、运价、出行消费等高频活动指标可合成日频 nowcast 并取趋势变化；局限是趋势定义和时点选择敏感。",
+              "个股历史收益对宏观 nowcast 的敏感度可代理周期敞口；局限是结构变化时估计失效。"
+            ],
+            "daily_driver": "每日高频宏观 nowcast 的趋势更新或趋势变化。",
+            "cross_section": "周期股与防御股、盈利对增长弹性不同的股票之间的截面差异；也可用个股宏观 beta 区分。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 停牌状态处理依赖文本包含“停”的猜测，未按实际交易状态枚举映射；若状态为数值或非“停”文本，停牌日仍可能计算收益，违反“停牌日不计算收益”。应使用明确的停牌标识或仅依赖价格缺失，不能猜测编码。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "行业分类匹配使用 `pd.merge_asof` 时，`panel` 按 `[\"date\",\"instrument\"]` 排序、`events` 按 `[\"entry_dt\",\"instrument\"]` 排序，但 `merge_asof` 配合 `by=\"instrument\"` 要求两侧均按 `[by, on]` 即 `[\"instrument\",\"date\"]` 与 `[\"instrument\",\"entry_dt\"]` 排序。当前排序会使每个 instrument 的日期不连续，导致 asof 匹配错误或直接报错，从而行业名称/周期防御分组错配、宏观代理与最终因子全部偏差。应按 `[\"instrument\",\"date\"]` 和 `[\"instrument\",\"entry_dt\"]` 排序后再做 asof 合并。；停牌处理仅对文本型 `s_dq_tradestatus` 生效（含“停”才置空价格），若该字段为数值枚举则完全未处理停牌日。定义要求“停牌或价格缺失日不计算收益并保留缺失”，若停牌日复权价被前值填充，将产生 0 收益而非缺失，污染滚动 beta 与 5 日累计。应依据实际字段类型/编码明确识别停牌日并置为缺失，或确认价格在停牌日已为缺失；不得以“未给出枚举含义”为由遗漏停牌处理。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 219 行 merge_asof 左表需要按 'date' 全局升序。请在参数中显式使用 .sort_values('date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "633f66f617db6e17425013bd33edb31e24f1769b56fcf6a2aac19acb3b92e6b8",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T130824_117732Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "633f66f617db6e17425013bd33edb31e24f1769b56fcf6a2aac19acb3b92e6b8",
+    "source_line_count": 645,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 4,
+    "Python_Generation": 6,
+    "Semantic_Review": 5,
+    "Wind_Reselect": 2
+  },
+  "generation_completed": true,
+  "source_report": "9_ea094588cac164869f88a7caabca8578_4959558841518499658.md",
+  "source_index": 498
+}

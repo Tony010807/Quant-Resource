@@ -1,0 +1,735 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 8,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 10,
+    "started": 1797574586.3654726,
+    "tokens": "输入 32,042  输出 30,817  合计 62,859"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "马来西亚汽车行业总销量（TIV）",
+      "mechanism": "车企促销、车展、新车上市及宏观经济向好共同拉动门店客流和购车意愿，推动行业销量环比增长；下半年促销与消费旺季延续，原文预计2026年下半年TIV环比上半年增长2%。",
+      "causal_chain": "促销、车展、新车和消费改善→购车意愿与成交提升→TIV环比和累计同比改善→马来西亚汽车销售敞口企业的营收与盈利预期改善。",
+      "observable_variables": [
+        "月度TIV（辆）",
+        "TIV环比",
+        "TIV同比",
+        "前7个月累计TIV",
+        "全年销量预测完成率",
+        "KLIMS观展人数",
+        "车企促销活动",
+        "新车上市数量",
+        "马来西亚私人消费同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持行业销量增长通过汽车销售敞口传导至车企营收和盈利预期；可用日频汽车注册/上牌/零售销量、促销和新车发布事件构造信号，月度TIV作为慢变量辅助；不同股票对马来西亚汽车销量的收入敞口和品牌/车型暴露不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "促销、车展、新车上市和宏观改善→购车意愿与成交提升→TIV环比和累计同比改善→马来西亚汽车销售敞口企业的营收与盈利预期改善。",
+        "generalized_logic": "不限于马来西亚或原文列举品牌，任何具备月度行业销量和日频注册/销售/事件数据的汽车市场，均可按个股收入敞口映射到汽车销售链。",
+        "removed_constraints": [
+          "解除马来西亚国别限制",
+          "解除原文Perodua、宝腾、丰田、比亚迪等具体品牌限制",
+          "解除仅使用月度TIV的限制，允许日频注册/销售和事件代理"
+        ],
+        "retained_constraints": [
+          "保留汽车销量增长到企业营收盈利的传导",
+          "保留可识别的汽车销售敞口",
+          "保留月度TIV作为慢变量辅助验证"
+        ],
+        "proxies": [
+          "日频汽车注册/上牌/零售销量作为TIV日频代理，捕捉每日成交；若只有月度TIV则退化为慢变量",
+          "日频促销公告、车展观展人数、新车发布事件作为需求冲击代理；局限是事件可能提前释放需求"
+        ],
+        "daily_driver": "每日汽车注册/上牌/零售销量、促销和新车发布事件、车展每日观展人数",
+        "cross_section": "个股对马来西亚汽车销量的收入敞口、品牌/车型销量暴露和事件参与度差异"
+      }
+    },
+    {
+      "entity": "吉隆坡国际移动车展（KLIMS）与车企促销活动",
+      "mechanism": "为期10天的KLIMS吸引20.5万名观展者，展会拉动门店客流、刺激购车意愿，车企促销同步放大成交，但也会提前释放部分消费需求。",
+      "causal_chain": "车展和促销→观展与门店客流增加→购车意愿和成交提升→当月TIV增长→活动力度大的品牌销量占优；提前释放需求可能对后续月份形成透支。",
+      "observable_variables": [
+        "KLIMS观展人数",
+        "车展持续时间",
+        "车企促销活动",
+        "门店客流",
+        "月度TIV环比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "车展和促销是明确的需求事件，原文支持观展/门店客流到购车成交和TIV增长的传导；日频观展人数、促销公告、门店客流和品牌注册销量可构造信号；不同品牌参与车展和促销的力度不同，形成截面差异。",
+      "generalization": {
+        "core_mechanism": "车展和促销→观展与门店客流增加→购车意愿和成交提升→当月TIV增长→活动力度大的品牌销量占优；提前释放需求可能对后续月份形成透支。",
+        "generalized_logic": "不限于KLIMS，任何车展、节日促销和门店活动均可按事件窗口、活动强度和品牌参与度映射到汽车股。",
+        "removed_constraints": [
+          "解除KLIMS具体10天和20.5万观展者的案例限制",
+          "解除马来西亚市场限制",
+          "解除仅月度TIV限制"
+        ],
+        "retained_constraints": [
+          "保留事件窗口和促销强度可观测",
+          "保留提前释放需求对后续的负向影响",
+          "保留汽车销售敞口"
+        ],
+        "proxies": [
+          "每日观展人数、门店客流、促销公告",
+          "日频品牌注册销量",
+          "事件窗口虚拟变量；局限是门店客流数据可得性"
+        ],
+        "daily_driver": "车展每日观展人数、促销公告、门店客流和日频品牌销量",
+        "cross_section": "品牌是否参与车展/促销、活动力度和区域客流暴露差异"
+      }
+    },
+    {
+      "entity": "马来西亚市场新车上市周期",
+      "mechanism": "宝腾e.MAS、Saga、改款S70/X90、比亚迪Atto3以及下半年J5、欧萌达C7/C7插混版等新车上市和营销活动推高行业整体销量。",
+      "causal_chain": "新车型或改款上市→产品吸引力和营销活动增加→购车需求释放→行业销量和车企份额提升→新车周期强的车企受益。",
+      "observable_variables": [
+        "新车上市数量",
+        "新车上市时间",
+        "改款车型数量",
+        "车型月度销量",
+        "品牌月度销量",
+        "行业TIV"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持新车型或改款上市通过产品吸引力和营销活动释放购车需求，进而提升行业销量和车企份额；日频新车发布、预售、订单和车型注册销量可构造信号；不同车企新车周期和车型暴露不同。",
+      "generalization": {
+        "core_mechanism": "新车型或改款上市→产品吸引力和营销活动增加→购车需求释放→行业销量和车企份额提升→新车周期强的车企受益。",
+        "generalized_logic": "不限于原文车型，任何市场的新车发布事件和车型销量均可按车企暴露映射到汽车销售链。",
+        "removed_constraints": [
+          "解除原文具体车型和品牌限制",
+          "解除马来西亚市场限制",
+          "解除仅月度车型销量限制"
+        ],
+        "retained_constraints": [
+          "保留新车发布事件和车型周期可识别",
+          "保留产品周期到销量份额的传导",
+          "保留汽车销售敞口"
+        ],
+        "proxies": [
+          "日频新车发布/预售/订单公告",
+          "日频车型注册销量",
+          "改款和营销事件密度；局限是订单数据可能不公开"
+        ],
+        "daily_driver": "每日新车发布、预售、订单和车型注册销量",
+        "cross_section": "车企新车发布数量、车型周期位置和品牌/车型销量暴露差异"
+      }
+    },
+    {
+      "entity": "马来西亚RON95汽油补贴额度与电动车渗透率",
+      "mechanism": "自2026年4月RON95汽油补贴额度由300升降至200升后，电动车渗透率持续高于8%，燃油使用成本上升推动电动车逐步渗透市场。",
+      "causal_chain": "燃油补贴削减→汽油使用成本上升→电动车相对经济性提升→电动车销量和渗透率上升→新能源车及中国品牌受益。",
+      "observable_variables": [
+        "RON95汽油补贴额度（升）",
+        "电动车月度销量",
+        "电动车占总销量比重",
+        "电动车渗透率同比变化",
+        "电动车销量环比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持燃油补贴削减通过提高汽油使用成本、改善电动车相对经济性，进而推动电动车渗透率和销量；日频燃油价格、补贴政策公告和电动车注册/销量可构造信号；不同车企电动车敞口不同。",
+      "generalization": {
+        "core_mechanism": "燃油补贴削减→汽油使用成本上升→电动车相对经济性提升→电动车销量和渗透率上升→新能源车及中国品牌受益。",
+        "generalized_logic": "不限于马来西亚RON95，任何燃油税或补贴变化均可按日频燃油价格、政策事件和EV销量映射到汽车股。",
+        "removed_constraints": [
+          "解除马来西亚RON95具体补贴额度限制",
+          "解除原文比亚迪、宝腾等品牌限制",
+          "解除仅月度EV销量限制"
+        ],
+        "retained_constraints": [
+          "保留燃油成本到EV相对经济性的传导",
+          "保留日频燃油价格或政策事件",
+          "保留EV销售敞口"
+        ],
+        "proxies": [
+          "日频RON95/汽油价格、补贴政策公告",
+          "日频EV注册/销量和渗透率；局限是政策一次性，长期需销量验证"
+        ],
+        "daily_driver": "每日燃油价格、补贴政策公告、电动车注册/销量",
+        "cross_section": "车企EV车型销量占比、对燃油车替代的暴露和品牌新能源敞口差异"
+      }
+    },
+    {
+      "entity": "马来西亚新能源车渗透率与中国自主品牌份额",
+      "mechanism": "当前新能源渗透率较低、提升空间广阔，以比亚迪为代表的中国品牌当地认可度逐渐提升，有望引领马来西亚新能源车转型，新能源增量明显，中国自主品牌充分受益。",
+      "causal_chain": "低渗透率和中国品牌认可度提升→中国品牌新能源销量和份额提升→新能源转型加速→推荐新能源全球化领先的比亚迪、吉利汽车。",
+      "observable_variables": [
+        "电动车渗透率（2026年7月8.4%，2025年同期5.5%）",
+        "比亚迪月度销量",
+        "宝腾e.MAS月度销量",
+        "中国品牌新车型上市",
+        "中国品牌新能源销量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持低渗透率和中国品牌认可度提升推动中国品牌新能源销量和份额提升，进而使新能源全球化领先车企受益；日频品牌EV注册/销量、新车型发布和订单可构造信号；不同车企中国品牌/新能源敞口不同。",
+      "generalization": {
+        "core_mechanism": "低渗透率和中国品牌认可度提升→中国品牌新能源销量和份额提升→新能源转型加速→新能源全球化领先车企受益。",
+        "generalized_logic": "不限于马来西亚或比亚迪、吉利，任何市场均可用日频品牌EV销量和份额变化映射到汽车股。",
+        "removed_constraints": [
+          "解除马来西亚市场限制",
+          "解除原文比亚迪、吉利具体推荐限制",
+          "解除仅月度渗透率限制"
+        ],
+        "retained_constraints": [
+          "保留低渗透率/品牌认可到份额提升的传导",
+          "保留日频品牌EV销量或注册数据",
+          "保留新能源销售敞口"
+        ],
+        "proxies": [
+          "日频品牌EV注册/销量、车型发布和订单",
+          "月度渗透率作为慢变量；局限是品牌认可度难直接日频观测"
+        ],
+        "daily_driver": "每日品牌EV注册/销量、新车型发布和订单",
+        "cross_section": "各车企中国品牌/新能源车型销量占比和区域认可度差异"
+      }
+    },
+    {
+      "entity": "马来西亚CBU进口政策收紧与比亚迪库存",
+      "mechanism": "7月起整车进口（CBU）政策收紧，但比亚迪手握数月库存、产品售价暂未调整，因而短期销量和价格竞争力保持稳健。",
+      "causal_chain": "CBU政策收紧→进口车供应和成本压力→有库存缓冲的车企维持售价和交付→比亚迪销量稳定→相对无库存进口品牌占优。",
+      "observable_variables": [
+        "CBU政策收紧",
+        "库存月数",
+        "终端售价调整",
+        "比亚迪月度销量",
+        "进口车销量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持CBU政策收紧造成进口车供应和成本压力，有库存缓冲的车企可维持售价和交付，从而获得相对优势；政策公告、日频售价调整和日频销量/注册可构造事件窗口信号；不同车企库存和进口敞口不同。",
+      "generalization": {
+        "core_mechanism": "CBU政策收紧→进口车供应和成本压力→有库存缓冲的车企维持售价和交付→销量稳定→相对无库存进口品牌占优。",
+        "generalized_logic": "不限于比亚迪或马来西亚CBU政策，任何进口/关税政策变化均可按事件窗口、库存缓冲和进口敞口映射到汽车股。",
+        "removed_constraints": [
+          "解除比亚迪具体库存案例限制",
+          "解除马来西亚CBU政策限制",
+          "解除仅月度销量限制"
+        ],
+        "retained_constraints": [
+          "保留政策冲击到供应/成本再至相对优势的传导",
+          "保留库存缓冲和进口敞口可观测",
+          "保留日频售价和销量/注册数据"
+        ],
+        "proxies": [
+          "政策公告事件窗口、日频售价调整",
+          "日频销量/注册和进口车销量；局限是库存月数多为低频"
+        ],
+        "daily_driver": "每日政策公告、售价调整、销量/注册和进口车销量",
+        "cross_section": "车企库存月数、进口车依赖度和价格调整能力差异"
+      }
+    },
+    {
+      "entity": "Perodua QVE电动车",
+      "mechanism": "QVE通过调整售价、开放全款购车选项、推进零部件本土化，降低购买门槛并改善供给；7月销量109台、环比增长68%，自2025年12月上市后单月销量首次破百，预计后续对Perodua销量贡献提升。",
+      "causal_chain": "售价调整、全款购车和本土化→购买门槛下降、供应改善→QVE销量增长→Perodua新能源车销量和整体销量贡献提升。",
+      "observable_variables": [
+        "QVE月度销量",
+        "QVE销量环比",
+        "售价调整",
+        "全款购车选项",
+        "零部件本土化进度",
+        "Perodua总销量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持售价调整、全款购车选项和零部件本土化降低购买门槛并改善供给，从而提升车型销量和车企新能源贡献；日频车型订单、注册销量、售价和金融方案公告可构造信号；不同车企车型价格和本地化进度不同。",
+      "generalization": {
+        "core_mechanism": "售价调整、全款购车和本土化→购买门槛下降、供应改善→车型销量增长→车企新能源车销量和整体销量贡献提升。",
+        "generalized_logic": "不限于Perodua QVE，任何车型的价格、金融方案和本地化事件均可按日频订单和注册销量映射到车企。",
+        "removed_constraints": [
+          "解除Perodua QVE具体车型限制",
+          "解除马来西亚市场限制",
+          "解除仅月度车型销量限制"
+        ],
+        "retained_constraints": [
+          "保留价格/购买门槛到销量的传导",
+          "保留日频订单或注册数据",
+          "保留车型销售敞口"
+        ],
+        "proxies": [
+          "日频车型订单、注册销量、价格和金融方案公告；局限是车型级日频数据可得性"
+        ],
+        "daily_driver": "每日车型订单、注册销量、售价和金融方案公告",
+        "cross_section": "各车企车型价格调整、金融方案和本地化进度差异"
+      }
+    },
+    {
+      "entity": "马来西亚各汽车品牌销量增速与竞争格局",
+      "mechanism": "2026年7月Perodua环比增长16%、宝腾环比增长10%、丰田环比增长22%，共同贡献行业增长；品牌销量增速差异反映促销、新车和产品周期效果，领先品牌获得更多增量。",
+      "causal_chain": "品牌促销、新车和产品周期→品牌月度销量增速分化→品牌份额变化→销量增长品牌及其相关企业盈利预期改善。",
+      "observable_variables": [
+        "各品牌月度销量",
+        "品牌销量同比",
+        "品牌销量环比",
+        "品牌累计销量",
+        "品牌市场份额",
+        "行业总销量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s49"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持品牌促销、新车和产品周期导致品牌月度销量增速分化，进而改变份额和盈利预期；日频品牌注册/销量、促销和新车发布事件可构造信号；不同上市公司品牌销量暴露和份额变化不同。",
+      "generalization": {
+        "core_mechanism": "品牌促销、新车和产品周期→品牌月度销量增速分化→品牌份额变化→销量增长品牌及相关企业盈利预期改善。",
+        "generalized_logic": "不限于马来西亚7月品牌数据，任何市场均可用日频品牌注册/销量和份额变化映射到汽车股。",
+        "removed_constraints": [
+          "解除马来西亚7月具体品牌增速限制",
+          "解除原文Perodua、宝腾、丰田等品牌限制",
+          "解除仅月度品牌销量限制"
+        ],
+        "retained_constraints": [
+          "保留品牌销量增速到份额和盈利的传导",
+          "保留日频品牌销量/注册数据",
+          "保留品牌销售敞口"
+        ],
+        "proxies": [
+          "日频品牌注册/销量、促销和新车发布事件",
+          "月度份额作为慢变量；局限是品牌归属和上市公司映射"
+        ],
+        "daily_driver": "每日品牌注册/销量、促销和新车发布事件",
+        "cross_section": "各上市公司品牌销量暴露、品牌份额变化和产品周期差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "宏观经济向好和2026年二季度马来西亚私人消费同比增长4.8%的韧性支撑居民购车需求，使汽车销量在短期促销之外保持增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持私人消费韧性到汽车需求再到车企受益的传导，但私人消费为季度数据，缺乏与机制直接相关的每日新增观测；日频汽车销量是结果而非驱动，不能把月度TIV或市场行情当作每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "下半年是汽车销售旺季，叠加独立日主题促销和年末营销活动，原文预计2026年下半年行业总销量环比上半年增长2%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持下半年旺季和节日促销到销量及盈利预期改善的传导，但核心是日历季节性，无法用每日新增观测刻画；只能做月度或季节虚拟变量，不能作为日频信号。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "车企促销、车展、新车上市及宏观经济向好共同拉动门店客流和购车意愿，推动行业销量环比增长；下半年促销与消费旺季延续，原文预计2026年下半年TIV环比上半年增长2%。",
+      "reason": "该机制依赖马来西亚月度TIV、日频汽车注册、上牌或零售销量，以及促销、车展、新车发布等事件数据。Wind A股表索引中没有马来西亚汽车销量、注册量或促销事件数据；财务和主营业务构成只能提供低频收入敞口，不能形成每日变化的销量信号，用A股日行情、成交或资金流替代则会改变原文“销量增长→营收盈利改善”的机制。因此无法构造合规的日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持行业销量增长通过汽车销售敞口传导至车企营收和盈利预期；可用日频汽车注册/上牌/零售销量、促销和新车发布事件构造信号，月度TIV作为慢变量辅助；不同股票对马来西亚汽车销量的收入敞口和品牌/车型暴露不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "促销、车展、新车上市和宏观改善→购车意愿与成交提升→TIV环比和累计同比改善→马来西亚汽车销售敞口企业的营收与盈利预期改善。",
+            "generalized_logic": "不限于马来西亚或原文列举品牌，任何具备月度行业销量和日频注册/销售/事件数据的汽车市场，均可按个股收入敞口映射到汽车销售链。",
+            "removed_constraints": [
+              "解除马来西亚国别限制",
+              "解除原文Perodua、宝腾、丰田、比亚迪等具体品牌限制",
+              "解除仅使用月度TIV的限制，允许日频注册/销售和事件代理"
+            ],
+            "retained_constraints": [
+              "保留汽车销量增长到企业营收盈利的传导",
+              "保留可识别的汽车销售敞口",
+              "保留月度TIV作为慢变量辅助验证"
+            ],
+            "proxies": [
+              "日频汽车注册/上牌/零售销量作为TIV日频代理，捕捉每日成交；若只有月度TIV则退化为慢变量",
+              "日频促销公告、车展观展人数、新车发布事件作为需求冲击代理；局限是事件可能提前释放需求"
+            ],
+            "daily_driver": "每日汽车注册/上牌/零售销量、促销和新车发布事件、车展每日观展人数",
+            "cross_section": "个股对马来西亚汽车销量的收入敞口、品牌/车型销量暴露和事件参与度差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "为期10天的KLIMS吸引20.5万名观展者，展会拉动门店客流、刺激购车意愿，车企促销同步放大成交，但也会提前释放部分消费需求。",
+      "reason": "该机制的核心是车展每日观展人数、门店客流、促销活动强度及其对成交和TIV的拉动，并包含需求提前释放。Wind A股表索引不提供KLIMS或类似车展的每日观展、门店客流、促销强度数据，也没有可验证的活动窗口与品牌参与度表。仅用A股价格、换手或公告标题不能度量该机制，且可能改变投资逻辑。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "车展和促销是明确的需求事件，原文支持观展/门店客流到购车成交和TIV增长的传导；日频观展人数、促销公告、门店客流和品牌注册销量可构造信号；不同品牌参与车展和促销的力度不同，形成截面差异。",
+          "generalization": {
+            "core_mechanism": "车展和促销→观展与门店客流增加→购车意愿和成交提升→当月TIV增长→活动力度大的品牌销量占优；提前释放需求可能对后续月份形成透支。",
+            "generalized_logic": "不限于KLIMS，任何车展、节日促销和门店活动均可按事件窗口、活动强度和品牌参与度映射到汽车股。",
+            "removed_constraints": [
+              "解除KLIMS具体10天和20.5万观展者的案例限制",
+              "解除马来西亚市场限制",
+              "解除仅月度TIV限制"
+            ],
+            "retained_constraints": [
+              "保留事件窗口和促销强度可观测",
+              "保留提前释放需求对后续的负向影响",
+              "保留汽车销售敞口"
+            ],
+            "proxies": [
+              "每日观展人数、门店客流、促销公告",
+              "日频品牌注册销量",
+              "事件窗口虚拟变量；局限是门店客流数据可得性"
+            ],
+            "daily_driver": "车展每日观展人数、促销公告、门店客流和日频品牌销量",
+            "cross_section": "品牌是否参与车展/促销、活动力度和区域客流暴露差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "宝腾e.MAS、Saga、改款S70/X90、比亚迪Atto3以及下半年J5、欧萌达C7/C7插混版等新车上市和营销活动推高行业整体销量。",
+      "reason": "该机制需要新车/改款上市日期、预售订单、车型级日频注册或销量，以及车企车型周期暴露。Wind A股表索引缺少车型级发布、订单和注册销量数据；财务和行业分类不能反映日频新车周期，公告文本也未提供结构化、可核验的车型订单和销量字段。无法在不虚构数据的情况下构造日频因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持新车型或改款上市通过产品吸引力和营销活动释放购车需求，进而提升行业销量和车企份额；日频新车发布、预售、订单和车型注册销量可构造信号；不同车企新车周期和车型暴露不同。",
+          "generalization": {
+            "core_mechanism": "新车型或改款上市→产品吸引力和营销活动增加→购车需求释放→行业销量和车企份额提升→新车周期强的车企受益。",
+            "generalized_logic": "不限于原文车型，任何市场的新车发布事件和车型销量均可按车企暴露映射到汽车销售链。",
+            "removed_constraints": [
+              "解除原文具体车型和品牌限制",
+              "解除马来西亚市场限制",
+              "解除仅月度车型销量限制"
+            ],
+            "retained_constraints": [
+              "保留新车发布事件和车型周期可识别",
+              "保留产品周期到销量份额的传导",
+              "保留汽车销售敞口"
+            ],
+            "proxies": [
+              "日频新车发布/预售/订单公告",
+              "日频车型注册销量",
+              "改款和营销事件密度；局限是订单数据可能不公开"
+            ],
+            "daily_driver": "每日新车发布、预售、订单和车型注册销量",
+            "cross_section": "车企新车发布数量、车型周期位置和品牌/车型销量暴露差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "自2026年4月RON95汽油补贴额度由300升降至200升后，电动车渗透率持续高于8%，燃油使用成本上升推动电动车逐步渗透市场。",
+      "reason": "该机制依赖RON95补贴额度、日频燃油价格、电动车注册/销量和渗透率。Wind A股表索引没有马来西亚燃油补贴、RON95价格或电动车日频注册销量；可用财务和概念板块数据仅为低频或静态敞口，不能反映补贴削减后每日相对经济性变化。缺少真实日频观测，拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持燃油补贴削减通过提高汽油使用成本、改善电动车相对经济性，进而推动电动车渗透率和销量；日频燃油价格、补贴政策公告和电动车注册/销量可构造信号；不同车企电动车敞口不同。",
+          "generalization": {
+            "core_mechanism": "燃油补贴削减→汽油使用成本上升→电动车相对经济性提升→电动车销量和渗透率上升→新能源车及中国品牌受益。",
+            "generalized_logic": "不限于马来西亚RON95，任何燃油税或补贴变化均可按日频燃油价格、政策事件和EV销量映射到汽车股。",
+            "removed_constraints": [
+              "解除马来西亚RON95具体补贴额度限制",
+              "解除原文比亚迪、宝腾等品牌限制",
+              "解除仅月度EV销量限制"
+            ],
+            "retained_constraints": [
+              "保留燃油成本到EV相对经济性的传导",
+              "保留日频燃油价格或政策事件",
+              "保留EV销售敞口"
+            ],
+            "proxies": [
+              "日频RON95/汽油价格、补贴政策公告",
+              "日频EV注册/销量和渗透率；局限是政策一次性，长期需销量验证"
+            ],
+            "daily_driver": "每日燃油价格、补贴政策公告、电动车注册/销量",
+            "cross_section": "车企EV车型销量占比、对燃油车替代的暴露和品牌新能源敞口差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "当前新能源渗透率较低、提升空间广阔，以比亚迪为代表的中国品牌当地认可度逐渐提升，有望引领马来西亚新能源车转型，新能源增量明显，中国自主品牌充分受益。",
+      "reason": "该机制需要品牌级新能源车日频销量/注册量、渗透率和中国品牌份额变化。Wind A股表索引不提供品牌级EV销量或注册数据；概念板块归属、行业分类和财务收入只能提供低频或静态暴露，不能计算每日份额变化。若用股价动量或资金流替代，则不是原文的新能源销量与份额机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持低渗透率和中国品牌认可度提升推动中国品牌新能源销量和份额提升，进而使新能源全球化领先车企受益；日频品牌EV注册/销量、新车型发布和订单可构造信号；不同车企中国品牌/新能源敞口不同。",
+          "generalization": {
+            "core_mechanism": "低渗透率和中国品牌认可度提升→中国品牌新能源销量和份额提升→新能源转型加速→新能源全球化领先车企受益。",
+            "generalized_logic": "不限于马来西亚或比亚迪、吉利，任何市场均可用日频品牌EV销量和份额变化映射到汽车股。",
+            "removed_constraints": [
+              "解除马来西亚市场限制",
+              "解除原文比亚迪、吉利具体推荐限制",
+              "解除仅月度渗透率限制"
+            ],
+            "retained_constraints": [
+              "保留低渗透率/品牌认可到份额提升的传导",
+              "保留日频品牌EV销量或注册数据",
+              "保留新能源销售敞口"
+            ],
+            "proxies": [
+              "日频品牌EV注册/销量、车型发布和订单",
+              "月度渗透率作为慢变量；局限是品牌认可度难直接日频观测"
+            ],
+            "daily_driver": "每日品牌EV注册/销量、新车型发布和订单",
+            "cross_section": "各车企中国品牌/新能源车型销量占比和区域认可度差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "7月起整车进口（CBU）政策收紧，但比亚迪手握数月库存、产品售价暂未调整，因而短期销量和价格竞争力保持稳健。",
+      "reason": "该机制依赖CBU进口政策公告、车企库存月数、终端售价调整和日频销量/注册及进口车销量。Wind A股表索引没有政策事件、库存月数和终端售价的日频结构化数据；库存和进口敞口即使可从低频财务或文本中近似，也无法与每日销量冲击按统一规则逐股计算。拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持CBU政策收紧造成进口车供应和成本压力，有库存缓冲的车企可维持售价和交付，从而获得相对优势；政策公告、日频售价调整和日频销量/注册可构造事件窗口信号；不同车企库存和进口敞口不同。",
+          "generalization": {
+            "core_mechanism": "CBU政策收紧→进口车供应和成本压力→有库存缓冲的车企维持售价和交付→销量稳定→相对无库存进口品牌占优。",
+            "generalized_logic": "不限于比亚迪或马来西亚CBU政策，任何进口/关税政策变化均可按事件窗口、库存缓冲和进口敞口映射到汽车股。",
+            "removed_constraints": [
+              "解除比亚迪具体库存案例限制",
+              "解除马来西亚CBU政策限制",
+              "解除仅月度销量限制"
+            ],
+            "retained_constraints": [
+              "保留政策冲击到供应/成本再至相对优势的传导",
+              "保留库存缓冲和进口敞口可观测",
+              "保留日频售价和销量/注册数据"
+            ],
+            "proxies": [
+              "政策公告事件窗口、日频售价调整",
+              "日频销量/注册和进口车销量；局限是库存月数多为低频"
+            ],
+            "daily_driver": "每日政策公告、售价调整、销量/注册和进口车销量",
+            "cross_section": "车企库存月数、进口车依赖度和价格调整能力差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "QVE通过调整售价、开放全款购车选项、推进零部件本土化，降低购买门槛并改善供给；7月销量109台、环比增长68%，自2025年12月上市后单月销量首次破百，预计后续对Perodua销量贡献提升。",
+      "reason": "该机制是车型级逻辑，需要QVE或同类车型的日频订单、注册销量、售价调整、全款购车方案和零部件本土化进度。Wind A股表索引缺少车型级订单和注册销量，也没有可比的金融方案与本地化进度日频字段；该逻辑还高度依赖单一车型案例，无法推广为统一截面因子。拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持售价调整、全款购车选项和零部件本土化降低购买门槛并改善供给，从而提升车型销量和车企新能源贡献；日频车型订单、注册销量、售价和金融方案公告可构造信号；不同车企车型价格和本地化进度不同。",
+          "generalization": {
+            "core_mechanism": "售价调整、全款购车和本土化→购买门槛下降、供应改善→车型销量增长→车企新能源车销量和整体销量贡献提升。",
+            "generalized_logic": "不限于Perodua QVE，任何车型的价格、金融方案和本地化事件均可按日频订单和注册销量映射到车企。",
+            "removed_constraints": [
+              "解除Perodua QVE具体车型限制",
+              "解除马来西亚市场限制",
+              "解除仅月度车型销量限制"
+            ],
+            "retained_constraints": [
+              "保留价格/购买门槛到销量的传导",
+              "保留日频订单或注册数据",
+              "保留车型销售敞口"
+            ],
+            "proxies": [
+              "日频车型订单、注册销量、价格和金融方案公告；局限是车型级日频数据可得性"
+            ],
+            "daily_driver": "每日车型订单、注册销量、售价和金融方案公告",
+            "cross_section": "各车企车型价格调整、金融方案和本地化进度差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "2026年7月Perodua环比增长16%、宝腾环比增长10%、丰田环比增长22%，共同贡献行业增长；品牌销量增速差异反映促销、新车和产品周期效果，领先品牌获得更多增量。",
+      "reason": "该机制需要各品牌月度/日频销量、品牌市场份额及上市公司品牌销量暴露。Wind A股表索引没有品牌级汽车销量或注册数据；月度品牌销量本身为低频，且不能通过机械填充或仅用价格、成交、资金流替代来制造日频变化。缺少真实日频横截面观测，拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持品牌促销、新车和产品周期导致品牌月度销量增速分化，进而改变份额和盈利预期；日频品牌注册/销量、促销和新车发布事件可构造信号；不同上市公司品牌销量暴露和份额变化不同。",
+          "generalization": {
+            "core_mechanism": "品牌促销、新车和产品周期→品牌月度销量增速分化→品牌份额变化→销量增长品牌及相关企业盈利预期改善。",
+            "generalized_logic": "不限于马来西亚7月品牌数据，任何市场均可用日频品牌注册/销量和份额变化映射到汽车股。",
+            "removed_constraints": [
+              "解除马来西亚7月具体品牌增速限制",
+              "解除原文Perodua、宝腾、丰田等品牌限制",
+              "解除仅月度品牌销量限制"
+            ],
+            "retained_constraints": [
+              "保留品牌销量增速到份额和盈利的传导",
+              "保留日频品牌销量/注册数据",
+              "保留品牌销售敞口"
+            ],
+            "proxies": [
+              "日频品牌注册/销量、促销和新车发布事件",
+              "月度份额作为慢变量；局限是品牌归属和上市公司映射"
+            ],
+            "daily_driver": "每日品牌注册/销量、促销和新车发布事件",
+            "cross_section": "各上市公司品牌销量暴露、品牌份额变化和产品周期差异"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "92630a8a197f3a4549770b5c738f2becab802a190eef1b1841054604ebb89060",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T062035_602216Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "92630a8a197f3a4549770b5c738f2becab802a190eef1b1841054604ebb89060",
+    "source_line_count": 262,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "25_17940195005763584_2665148296147392138.md",
+  "source_index": 200
+}

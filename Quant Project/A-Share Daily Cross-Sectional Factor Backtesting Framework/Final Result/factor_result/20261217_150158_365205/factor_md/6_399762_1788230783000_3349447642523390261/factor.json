@@ -1,0 +1,212 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797670799.8535092,
+    "tokens": "输入 33,394  输出 23,771  合计 57,165"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "豪迈科技（002595.SZ）境外收入与汇率敞口",
+      "mechanism": "公司境外收入占比较大，汇率波动会影响毛利率；期间汇率波动导致的汇兑损失增加会进一步扩大净利率降幅。2Q26业绩低于预期即受汇兑损失拖累。",
+      "causal_chain": "原文判断2Q26业绩低于预期，原因包括汇兑损失与扩产加人导致盈利能力下滑；境外收入占比大使得汇率波动直接影响毛利率，汇率波动产生的汇兑损失影响净利率；因此汇率不利变动或波动加大时，毛利率、净利率和归母净利润承压，汇率有利时则相反。",
+      "observable_variables": [
+        "境外收入占比",
+        "汇率波动",
+        "汇兑损失/汇兑损益",
+        "毛利率",
+        "净利率",
+        "归母净利润同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出投资判断与传导链：境外收入占比高使汇率波动直接影响毛利率，汇率波动产生的汇兑损失进一步压低净利率与归母净利润，2Q26业绩低于预期即由汇兑损失拖累。该机制可脱离豪迈科技这一案例主体：任何具有境外收入或外币净敞口的公司，其利润对汇率变动的敏感度随敞口大小而异。日频层面有真实新增观测——汇率每日变动，可与个股敞口相乘构造每日信号；敞口（境外收入占比、外币货币性项目净额）为低频缓变状态变量，仅作权重而非插值填充。截面层面各股境外收入占比与外币净敞口不同，形成同日可比差异。",
+      "generalization": {
+        "core_mechanism": "个股境外收入占比/外币净敞口越大，本币升值（或不利汇率变动）对其毛利率与净利率的负向冲击越大；汇兑损益通过财务费用进一步放大净利率波动，反之有利汇率变动则正向。",
+        "generalized_logic": "将案例公司替换为任何披露境外收入占比或外币货币性项目净敞口的上市股票，构造“汇率变动×个股敞口”的日频敏感度信号：预期不利汇率冲击下高敞口股票相对低敞口股票盈利预期与股价承压。机制保留汇率→毛利率/净利率→盈利这一传导，不保留豪迈科技这一特定主体。",
+        "removed_constraints": [
+          "解除“豪迈科技（002595.SZ）”单一公司限制：机制依赖的是境外收入占比与外币敞口，任何具备同口径披露的股票均可计算。",
+          "解除行业与指数成分限制：不限定机械制造或特定指数，按每日有效数据确定计算对象。",
+          "解除“2Q26业绩低于预期”这一具体事件窗口：事件只是机制的证据，不构成因子的必要条件。"
+        ],
+        "retained_constraints": [
+          "必须保留“境外收入占比/外币敞口”这一必要条件，否则无法区分个股对同一汇率冲击的敏感度。",
+          "必须保留汇率变动这一外生冲击的方向性，机制核心是敞口×汇率变动，而非单纯敞口水平。",
+          "汇兑损益口径需与财务费用中的汇兑项目一致，避免用非经常性损益替代。"
+        ],
+        "proxies": [
+          "以最新披露的境外收入占比作为外币收入敞口权重：捕捉经营层面汇率对毛利率的传导，局限是披露频率低（半年/年度），敞口结构变化时滞后。",
+          "以外币货币性项目净额（外币货币资金、应收、应付、借款轧差）占总资产比例作为汇兑损益敞口：更贴近净利率层面的汇兑损失，局限是多数公司仅在附注披露，覆盖不全。",
+          "以人民币名义/实际有效汇率或主要结算币种（美元、欧元）汇率指数日变动作为冲击变量：日频可得，局限是无法区分各股结算币种结构差异。"
+        ],
+        "daily_driver": "每日新增的汇率变动观测（人民币兑主要结算货币即期汇率或有效汇率指数日收益率），与个股缓变敞口权重相乘得到每日更新的汇率敏感度信号。",
+        "cross_section": "各股境外收入占比、外币货币性项目净额占比及结算币种结构不同，导致同一日汇率变动下盈利敏感度与预期收益差异，形成同日横截面排序。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司扩产导致人工成本上升，是毛利率下滑的主要原因之一；扩产加人导致盈利能力阶段性下滑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“扩产加人→人工成本上升→毛利率下降→净利率承压”的传导，属于投资逻辑；扩产强度在个股间也可比。但所需观测（新增人员、人工成本、扩产进度、购建固定资产支付现金）均为半年报/年报或季度现金流披露，缺乏与机制直接相关的每日新增观测。若以最近一期资本开支或员工数构造日频信号，只能沿用旧值或机械衰减，不满足日频新增信息要求，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "上半年研发费用和购建固定资产支付现金同比高增，新设柬埔寨子公司并推进日照项目；公司阶段性研发和扩产投入较大，短期导致盈利预测下调，但支撑向全球化高端平台型加工企业发展。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出“研发与资本开支阶段性加大→短期费用与成本压力、盈利预测下调，同时支撑长期成长”的判断，具备投资含义；研发费用率与资本开支强度在个股间可比。但研发费用、购建固定资产支付现金、新设子公司与项目进度均为定期报告或事件披露，非每日新增观测；长期成长部分更难以日频刻画。以最近披露值填充日频序列属于沿用旧值，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "1H26大型零部件收入同比仅+3.4%，增速放缓主要系风电行业需求周期性疲软影响。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文机制为风电行业需求周期性疲软→大型零部件收入增速放缓，方向清晰但观测依赖公司分部收入（半年报披露）与风电装机等月度低频数据，无每日新增观测，has_daily_signal=false。截面层面需要各股风电业务收入占比，多数公司不披露该分部口径，且原文未给出可复用的通用敞口定义；若以风电板块行情替代则属拼接无关行情，故 is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "1H26数控机床收入同比-24.5%，收入下滑受到公司自用机床挤占外销产能影响。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "机制依赖“公司自用机床挤占外销产能”这一公司专属事实，自用机床数量/比例与外销产能均不对外披露，无法替换为其他股票的同口径数据，必须依赖该公司专属信息才能成立，故 is_cross_sectional=false；同时无每日新增观测来源，has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "1H26模具收入31.45亿元，同比+20%，保持高增，是整体收入增长的重要支撑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅陈述模具收入31.45亿元、同比+20%且为增长支撑，属于对已发生分部收入增速的描述，未给出“模具收入增速→未来盈利或股价”的因果传导与预期投资含义，不构成可检验的投资逻辑，is_investment_logic=false。分部收入为半年报低频披露，无日频新增观测；且模具业务口径为该公司专属分类，故 has_daily_signal 与 is_cross_sectional 均为 false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "由于公司短期扩张投入较大，2026/2027净利润预测下调13.5%/10.8%至25.45亿元/30.52亿元。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文所述为分析师因短期扩张投入下调自身净利润预测并下调目标价，属于卖方预测与目标价调整行为，而非“预测下修→企业盈利或股价”的经济传导机制；原文同时维持跑赢行业评级并保留36.8%上行空间，未论证预测下修对股价的负向含义，故 is_investment_logic=false。该信号依赖卖方一致预期数据库的离散修订事件，非每日真实新增观测，且不同券商覆盖范围差异导致截面不可比，has_daily_signal 与 is_cross_sectional 均为 false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文判断行业估值中枢下行，是目标价下调的估值端原因之一；行业估值中枢下移会压低目标估值倍数，进而下调目标价。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "“行业估值中枢下行→目标估值倍数下降→目标价下调”是分析师估值假设调整，不构成企业层面的经济机制与可检验投资逻辑，is_investment_logic=false。行业估值中枢为市场或行业共同值，对同日所有股票取值相同，无法形成个股截面差异，is_cross_sectional=false；且无与机制直接相关的每日新增观测，has_daily_signal=false。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司境外收入占比较大，汇率波动会影响毛利率；期间汇率波动导致的汇兑损失增加会进一步扩大净利率降幅。2Q26业绩低于预期即受汇兑损失拖累。",
+      "reason": "该候选的核心机制要求“个股境外收入/外币净敞口 × 日频汇率变动”共同形成日频横截面信号。Wind A 股表索引仅提供 A 股日行情、财务报告、主营业务构成、财务费用等数据，未提供人民币兑主要结算货币即期汇率、有效汇率指数或其他可逐日观测的汇率冲击字段；境外收入占比和外币货币性项目净额/汇兑损益均为低频披露数据，不能单独产生每日变化。若改用个股日收益或其他 A 股行情变量替代汇率变动，将改变原文“汇率波动→毛利率/净利率/汇兑损失→盈利预期”的传导机制，属于无依据的代理替换。因此无法在满足日频和截面可比要求下量化该候选。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出投资判断与传导链：境外收入占比高使汇率波动直接影响毛利率，汇率波动产生的汇兑损失进一步压低净利率与归母净利润，2Q26业绩低于预期即由汇兑损失拖累。该机制可脱离豪迈科技这一案例主体：任何具有境外收入或外币净敞口的公司，其利润对汇率变动的敏感度随敞口大小而异。日频层面有真实新增观测——汇率每日变动，可与个股敞口相乘构造每日信号；敞口（境外收入占比、外币货币性项目净额）为低频缓变状态变量，仅作权重而非插值填充。截面层面各股境外收入占比与外币净敞口不同，形成同日可比差异。",
+          "generalization": {
+            "core_mechanism": "个股境外收入占比/外币净敞口越大，本币升值（或不利汇率变动）对其毛利率与净利率的负向冲击越大；汇兑损益通过财务费用进一步放大净利率波动，反之有利汇率变动则正向。",
+            "generalized_logic": "将案例公司替换为任何披露境外收入占比或外币货币性项目净敞口的上市股票，构造“汇率变动×个股敞口”的日频敏感度信号：预期不利汇率冲击下高敞口股票相对低敞口股票盈利预期与股价承压。机制保留汇率→毛利率/净利率→盈利这一传导，不保留豪迈科技这一特定主体。",
+            "removed_constraints": [
+              "解除“豪迈科技（002595.SZ）”单一公司限制：机制依赖的是境外收入占比与外币敞口，任何具备同口径披露的股票均可计算。",
+              "解除行业与指数成分限制：不限定机械制造或特定指数，按每日有效数据确定计算对象。",
+              "解除“2Q26业绩低于预期”这一具体事件窗口：事件只是机制的证据，不构成因子的必要条件。"
+            ],
+            "retained_constraints": [
+              "必须保留“境外收入占比/外币敞口”这一必要条件，否则无法区分个股对同一汇率冲击的敏感度。",
+              "必须保留汇率变动这一外生冲击的方向性，机制核心是敞口×汇率变动，而非单纯敞口水平。",
+              "汇兑损益口径需与财务费用中的汇兑项目一致，避免用非经常性损益替代。"
+            ],
+            "proxies": [
+              "以最新披露的境外收入占比作为外币收入敞口权重：捕捉经营层面汇率对毛利率的传导，局限是披露频率低（半年/年度），敞口结构变化时滞后。",
+              "以外币货币性项目净额（外币货币资金、应收、应付、借款轧差）占总资产比例作为汇兑损益敞口：更贴近净利率层面的汇兑损失，局限是多数公司仅在附注披露，覆盖不全。",
+              "以人民币名义/实际有效汇率或主要结算币种（美元、欧元）汇率指数日变动作为冲击变量：日频可得，局限是无法区分各股结算币种结构差异。"
+            ],
+            "daily_driver": "每日新增的汇率变动观测（人民币兑主要结算货币即期汇率或有效汇率指数日收益率），与个股缓变敞口权重相乘得到每日更新的汇率敏感度信号。",
+            "cross_section": "各股境外收入占比、外币货币性项目净额占比及结算币种结构不同，导致同一日汇率变动下盈利敏感度与预期收益差异，形成同日横截面排序。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "c387acf579daab176d45e457c9fc7738e6701681798effb72350c77590b0773d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T090147_211863Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c387acf579daab176d45e457c9fc7738e6701681798effb72350c77590b0773d",
+    "source_line_count": 556,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "6_399762_1788230783000_3349447642523390261.md",
+  "source_index": 394
+}

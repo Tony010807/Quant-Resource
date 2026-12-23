@@ -1,0 +1,675 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 3,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797679863.020117,
+    "tokens": "输入 128,255  输出 231,143  合计 359,398"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "绿城中国（03900.HK）资产减值与公平值变动损失",
+      "mechanism": "审慎计提非金融资产减值损失和信用减值损失，叠加公平值变动损失，对利润端形成较大压制；若销售复苏持续性和强度不及预期，后续仍有进一步减值可能。",
+      "causal_chain": "原文判断减值计提对利润形成较大压制；传导路径为市场下行与销售复苏不及预期→非金融资产减值损失、信用减值损失及公平值变动损失增加→归母净利润下降；可观测非金融资产减值损失、信用减值损失、资产减值及公平值变动损失净额、销售复苏的持续性和强度；预期减值风险仍是盈利磨底的重要来源。",
+      "observable_variables": [
+        "非金融资产减值损失",
+        "信用减值损失",
+        "资产减值及公平值变动损失净额",
+        "销售复苏的持续性和强度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s27"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s54"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出“市场下行或销售复苏不及预期→非金融资产减值、信用减值及公平值变动损失增加→归母净利润下降”的传导，并明确把销售复苏的持续性和强度作为后续减值风险来源。日度城市新房销售和价格恢复数据可作为减值触发条件的直接代理；不同房企可按其弱城市存货、老库存和信用敞口形成同日可比差异。减值计提本身是定期会计估计，因此日频信号只能作为减值风险代理，不能当作已披露减值。",
+      "generalization": {
+        "core_mechanism": "市场下行或销售复苏不及预期→非金融资产减值、信用减值及公平值变动损失增加→归母净利润下降",
+        "generalized_logic": "适用于有房地产存货、应收款或投资性资产且披露减值信息的上市公司；用日度城市销售/价格恢复强度作为减值触发代理，按公司项目城市分布、老库存占比和信用敞口加权，比较减值风险。",
+        "removed_constraints": [
+          "绿城中国个案",
+          "2026H报告期",
+          "港股上市地",
+          "具体减值金额"
+        ],
+        "retained_constraints": [
+          "必须具备可识别的存货、应收或投资资产敞口和减值会计口径",
+          "日度销售代理必须能映射到公司项目所在城市，否则不能形成个股信号",
+          "减值具有定期性和管理层裁量，日频代理只表示风险概率，不等于实际计提"
+        ],
+        "proxies": [
+          "日度城市新房成交面积、成交价格和恢复斜率；公司城市布局、老库存和应收敞口权重。捕捉减值触发概率；失效于减值裁量、项目级数据缺失、城市销售不能代表公司项目去化时。"
+        ],
+        "daily_driver": "每日城市新房成交、价格和恢复强度变化，叠加公司项目城市敞口更新。",
+        "cross_section": "各房企存货城市分布、老库存占比、应收和合联营敞口不同，对同一日销售恢复强度的减值敏感度不同。"
+      }
+    },
+    {
+      "entity": "绿城中国（03900.HK）核心城市高权益拿地",
+      "mechanism": "新增项目聚焦一二线核心城市并提升平均权益比，改善土储质量与权益货值占比，增强安全边际。",
+      "causal_chain": "原文判断公司投资精准聚焦高能级城市、高权益重仓核心城市；传导路径为新增项目权益拿地金额与预计新增货值增加、新拓项目平均权益比提升、一二线及北上杭货值占比高→土储质量与安全边际提升→龙头地位巩固；可观测新增项目宗数、权益拿地金额、预计新增货值、新拓项目平均权益比、一二线货值占比、北上杭货值占比；预期核心城市高权益土储有利于后续销售与利润修复。",
+      "observable_variables": [
+        "新增项目宗数",
+        "权益拿地金额",
+        "预计新增货值",
+        "新拓项目平均权益比",
+        "一二线货值占比",
+        "北上杭货值占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s41"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“新增项目聚焦一二线核心城市并提高权益比例→土储质量与权益货值占比提升→后续销售与利润安全边际增强”的投资逻辑；土地拍卖和公司拿地公告发生在具体日期，可按日聚合公司新增土储的城市能级、权益比例和金额，形成事件型日频信号；不同房企同日的拿地质量与强度可横向比较。",
+      "generalization": {
+        "core_mechanism": "新增项目聚焦一二线核心城市并提高权益比例→土储质量与权益货值占比提升→后续销售与利润安全边际增强",
+        "generalized_logic": "适用于有土地获取公告或土地成交数据的上市房企；以每日新增拿地事件为信号，按城市能级、权益比例、拿地金额或预计货值相对公司规模加权，比较土储质量改善。",
+        "removed_constraints": [
+          "绿城中国个案",
+          "2026H报告期",
+          "港股上市地",
+          "上半年22宗等具体项目数"
+        ],
+        "retained_constraints": [
+          "必须保留拿地事件本身，事件发生日驱动信号",
+          "必须具备城市能级、权益比例、拿地金额或新增货值等必要字段",
+          "房地产土地获取与后续销售/利润的传导需成立；高地价低利润项目应视为反例"
+        ],
+        "proxies": [
+          "土地拍卖或公司公告的每日新增项目；城市能级分类、权益比例、预计新增货值或拿地金额。捕捉土储质量改善；失效于拿地价格过高、项目利润被地价侵蚀、公告延迟或城市能级划分失真时。"
+        ],
+        "daily_driver": "每日新增土地成交或公司拿地公告，包括城市、金额、权益比例和预计货值。",
+        "cross_section": "各房企每日拿地事件的数量、城市能级、权益比例和拿地强度相对市值或土储不同。"
+      }
+    },
+    {
+      "entity": "绿城中国（03900.HK）融资成本与债务结构",
+      "mechanism": "有息负债规模压降、平均融资成本下探、现金短债比与短债占比保持安全，叠加境内外融资渠道畅通，提升财务安全垫和抗风险能力。",
+      "causal_chain": "原文判断公司融资成本再创新低、财务安全垫深厚；传导路径为有息负债规模下降、平均融资成本下降、现金及银行存款充足、现金短债比高、短债占比低、净资产负债率下降、境内外融资渠道畅通→财务风险下降与抗风险能力提升；可观测有息负债规模、平均融资成本、银行存款及现金总额、现金短债比、短债占比、净资产负债率、境内信用债发行额、美元优先票据发行额；预期融资成本与债务结构改善有助于支撑估值与经营安全。",
+      "observable_variables": [
+        "有息负债规模",
+        "平均融资成本",
+        "银行存款及现金总额",
+        "现金短债比",
+        "短债占比",
+        "净资产负债率",
+        "境内信用债发行额",
+        "美元优先票据发行额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s41"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“有息负债压降、平均融资成本下降、现金短债比和短债占比改善→财务安全垫增厚→估值与抗风险能力提升”的投资逻辑；公司债券二级市场收益率、信用利差和新发债票息是每日可观测的边际融资成本代理，不同发行人可同日比较；平均融资成本和债务结构仍可用定期财报辅助。",
+      "generalization": {
+        "core_mechanism": "有息负债压降、平均融资成本下降、现金短债比和短债占比改善→财务风险下降→估值与抗风险能力提升",
+        "generalized_logic": "适用于有可交易债务或披露融资成本/债务结构的上市公司；以日度债券收益率、信用利差和新发债票息作为边际融资成本代理，结合定期债务期限和现金覆盖数据，比较财务安全边际变化。",
+        "removed_constraints": [
+          "绿城中国个案",
+          "房地产行业",
+          "2026H报告期",
+          "港股上市地",
+          "1308亿元等具体数值"
+        ],
+        "retained_constraints": [
+          "必须具备可观测的融资成本或可交易债务价格；无债券或无披露则缺失",
+          "必须保留融资成本和债务结构→财务安全垫的传导，不能只用股价动量替代",
+          "信用利差需剔除无风险利率和行业共同冲击，保留个股信用差异"
+        ],
+        "proxies": [
+          "公司债或美元债二级市场YTM、信用利差、新发债票息、CDS（如有）；定期财报的现金短债比、短债占比、净资产负债率。捕捉市场定价的边际融资成本和信用风险；失效于债券流动性差、担保或母公司支持扭曲、利率整体变动未剔除时。"
+        ],
+        "daily_driver": "每日公司债收益率、信用利差变化和新发债、回购、到期等融资事件。",
+        "cross_section": "各发行人信用利差、债务到期结构、现金短债覆盖和净负债率不同，对同一日利率和信用环境变化的敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "结转面积下降与结转均价回落共同压制营业收入，进而拖累归母净利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“结转面积下降、结转均价回落→营业收入下降→归母净利润承压”的投资判断，且不同房企的结转量价变化可横向比较；但结转面积、结转均价和结算收入均为半年度/年度公司披露，缺乏每日新增的公司级结算观测。用日度城市新房成交面积或价格只能代理未来销售，不能直接刻画当期结转，且会改变原文的滞后结算机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "市场调整期积极推进长库存去化导致货值折损，压制开发业务毛利率及综合毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“长库存去化→货值折损→开发业务毛利率下降→综合毛利率和盈利承压”的投资判断，且各房企长库存占比与毛利率敏感度不同；但长库存去化、货值折损和开发业务毛利率均为定期披露或项目级低频数据，日度城市降价和去化数据只能代理市场环境，不能直接观测公司特定长库存的货值折损。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "合同负债增长、已售未结金额较高及下半年自投可售货值充足，提供后续结算资源，但行业价格承压与去库存需求仍制约毛利率和业绩修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“合同负债增长、已售未结资源较高和可售货值充足→未来结算资源有支撑，但毛利率仍受价格与去库存压制”的投资判断，且各房企合同负债和已售未结资源不同；但合同负债、已售未结金额和可售货值均为定期披露余额，日度销售只能增量影响未来合同负债，不能直接观测当期余额和结算资源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "自投销售金额与权益销售额位居行业前列，体现经营韧性和龙头地位，有助于在行业下行期维持资源获取与销售能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“销售金额和权益销售额居行业前列→经营韧性强、龙头地位巩固”的质量判断，且各房企销售规模和排名可横向比较；但自投销售金额、权益销售额和行业排名主要来自月度/定期披露，日度城市新房成交只能代理行业销售环境，不能直接恢复公司权益销售额和行业排名，构造日频信号会改变原文机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "总未售货值规模较大且21年及以前老货占比下降，土储结构更加安全，有利于降低后续去化与减值压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“总未售货值较大、老货占比下降→土储结构更安全→后续去化和减值压力可控”的投资判断，且各房企未售货值和老货占比不同；但总未售货值、21年及以前老货占比和未开发土地货值均为定期披露的存量结构，日度销售和拿地数据不能直接更新老货占比，难以形成与原文机制直接对应的每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "三费全面压降体现管理精益和管控质效提升，有助于在收入承压期改善费用效率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“三费全面压降→管控质效提升→费用效率改善、在收入承压期形成盈利缓冲”的投资判断，且各房企费用率不同；但三费及费用率来自定期利润表，缺乏每日新增的公司级费用观测，日度数据无法直接刻画费用管控。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "合联营企业业绩由亏转盈，对公司利润端形成正向支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“合联营企业业绩由亏转盈→投资收益或利润份额增加→对归母净利润形成支撑”的投资判断，且各房企合联营贡献不同；但合联营企业业绩为定期披露或项目级低频数据，缺乏每日新增的公司级合联营利润观测，难以构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "董事会主席变更及董事会成员变动可能影响公司经营决策，带来经营不确定性。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅提示“管理层变动对经营决策的影响有待进一步观察”，没有给出方向性投资判断或可检验的收益传导。董事会主席和成员变动虽可按公告日形成事件观测，但缺少“变动→经营决策→盈利或估值”的明确方向，不能构造有效因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "审慎计提非金融资产减值损失和信用减值损失，叠加公平值变动损失，对利润端形成较大压制；若销售复苏持续性和强度不及预期，后续仍有进一步减值可能。",
+      "reason": "机制为“市场下行或销售复苏不及预期→非金融资产减值、信用减值及公平值变动损失增加→归母净利润下降”，但可用表索引中没有城市级新房成交面积、成交均价或项目去化率的日频表，无法把同一日城市销售恢复强度映射到各公司的项目城市分布、老库存占比与信用敞口，因而无法构造满足截面要求的日频股敞口；减值计提本身是定期会计估计（非金融资产减值损失、信用减值损失、公平值变动损失仅随定期报告披露），只保留年度/半年度频率则缺少真实日频观测参与信号计算。用股价、换手或资金流替代销售复苏属于更换机制，故按规则拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出“市场下行或销售复苏不及预期→非金融资产减值、信用减值及公平值变动损失增加→归母净利润下降”的传导，并明确把销售复苏的持续性和强度作为后续减值风险来源。日度城市新房销售和价格恢复数据可作为减值触发条件的直接代理；不同房企可按其弱城市存货、老库存和信用敞口形成同日可比差异。减值计提本身是定期会计估计，因此日频信号只能作为减值风险代理，不能当作已披露减值。",
+          "generalization": {
+            "core_mechanism": "市场下行或销售复苏不及预期→非金融资产减值、信用减值及公平值变动损失增加→归母净利润下降",
+            "generalized_logic": "适用于有房地产存货、应收款或投资性资产且披露减值信息的上市公司；用日度城市销售/价格恢复强度作为减值触发代理，按公司项目城市分布、老库存占比和信用敞口加权，比较减值风险。",
+            "removed_constraints": [
+              "绿城中国个案",
+              "2026H报告期",
+              "港股上市地",
+              "具体减值金额"
+            ],
+            "retained_constraints": [
+              "必须具备可识别的存货、应收或投资资产敞口和减值会计口径",
+              "日度销售代理必须能映射到公司项目所在城市，否则不能形成个股信号",
+              "减值具有定期性和管理层裁量，日频代理只表示风险概率，不等于实际计提"
+            ],
+            "proxies": [
+              "日度城市新房成交面积、成交价格和恢复斜率；公司城市布局、老库存和应收敞口权重。捕捉减值触发概率；失效于减值裁量、项目级数据缺失、城市销售不能代表公司项目去化时。"
+            ],
+            "daily_driver": "每日城市新房成交、价格和恢复强度变化，叠加公司项目城市敞口更新。",
+            "cross_section": "各房企存货城市分布、老库存占比、应收和合联营敞口不同，对同一日销售恢复强度的减值敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "InterestBurdenToCapital",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InterestBurdenToCapital",
+            "entity": "存在有效有息负债与TTM利息支出（可为0）、且观察日总市值大于0的股票",
+            "family": "财务安全与信用风险",
+            "logic": "原文判断公司有息负债规模压降、平均融资成本下探至历史新低、现金与债务结构保持安全，从而增厚财务安全垫、提升抗风险能力并支撑估值（report_s39、report_s41）。传导机制是：融资成本相对资本规模越低、市场口径的杠杆越低，企业的利息负担与信用风险越小，估值的安全边际越高。原文列出的可观测变量中，债券二级市场收益率、信用利差与新发债票息在可用表索引中没有对应的日频表，因此按研究约定改用可计算的合成日频代理：INTEREST_EXPENSE_TTM/(INTEREST_BEARING_DEBT+TOTAL_MARKET_CAP)，该式可分解为“平均利息成本（利息支出/有息负债）”乘以“市场杠杆（有息负债/(有息负债+市值)）”，两个乘数分别对应原文的融资成本和债务结构两个维度。个股差异来源：各公司利息支出、有息负债规模不同，即使同一日市场利率环境相同，分母中的总市值不同也导致单位资本的利息负担不同；同时个股总市值每日随行情变动，使信号每日更新。数值越高表示单位资本的利息负担越重、财务安全垫越薄。",
+            "formula": "INTEREST_EXPENSE_TTM / (INTEREST_BEARING_DEBT + TOTAL_MARKET_CAP)",
+            "operators": {},
+            "inputs": {
+              "INTEREST_EXPENSE_TTM": "个股滚动四季利息支出（利润表利息费用或财务费用中的利息支出明细），人民币元，低频（季度/半年度），按公告日对齐观察日可得的最新TTM值；无利息支出披露按缺失处理，不填0",
+              "INTEREST_BEARING_DEBT": "个股有息负债合计=短期借款+一年内到期的非流动负债+长期借款+应付债券，人民币元，低频，取观察日可得的最新报告期数值；单项未披露且业务上不存在的按0计，整体缺失则该股当日不输出因子值",
+              "TOTAL_MARKET_CAP": "个股观察日总市值，人民币元，日频，取观察日收盘后可得值；非正或缺失时不输出因子值"
+            },
+            "daily_update_variables": [
+              "TOTAL_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "观察日总市值每日随行情更新，直接改变分母（有息负债+总市值），使同一套季度财务数据在不同交易日得到不同的利息负担强度；财务数据仅在公告日更新版本，其余交易日沿用最新可得快照，但日频市值始终参与计算，保证新增日频观测能改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为A股交易日；利息支出与有息负债取观察日实际可得的最新报告期/TTM快照（低频，按公告日对齐）；总市值为观察日日频值；2020-01-01之前记录不读取，财务快照缺失时该股当日缺失",
+            "comparison": "观察日横截面比较：TTM利息支出相对（有息负债账面值+市场总市值）的比值，即以债务与市场股权合计资本为基准的利息负担率；越低表示融资成本与市场杠杆合成的信用负担越轻",
+            "expected_direction": -1,
+            "assumptions": [
+              "可用表索引中缺少公司债/美元债二级市场收益率、信用利差、新发债票息与CDS的日频表，故按研究约定改用利息支出与市场杠杆合成的日频代理，属于对原文“融资成本+债务结构”的量化抽象，不是原文口径",
+              "该比值内含市值效应：股价下跌会压低分母并推高指标值，因而混入市场化信用风险上升的成分；解释时应视为融资成本与市场杠杆的合成，而非纯粹的票面利率",
+              "有息负债口径为短期借款+一年内到期的非流动负债+长期借款+应付债券，不含租赁负债、永续债与合联营担保；与公司披露口径差异构成测量误差",
+              "现金短债比、短债占比与净资产负债率未进入公式，作为同一机制的辅助验证变量而非替代项；若某公司利息支出或有息负债整体缺失，则该股票当日不输出因子值，不做行业均值或零值填充",
+              "原文为单家公司案例，本因子仅要求个股具备可观测的利息支出、有息负债与市值，不限定行业、上市地或指数成分"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "利润表财务费用中的利息费用（或利息支出）明细，按公告日对齐观察日可得的最新累计值",
+                  "用于构造滚动四季（TTM）利息支出；同口径上年同期快照不作为同比基数使用，仅取当期数值"
+                ]
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "财务费用明细中的利息支出、汇兑损益与手续费，用于利润表未单列利息费用时还原利息支出",
+                  "需保留报告期与公告日期，用于按观察日可得时间对齐"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "短期借款、一年内到期的非流动负债、长期借款、应付债券的期末余额（人民币元），按公告日对齐观察日可得的最新报告期",
+                  "四项加总为有息负债口径，缺失项按0处理仅限该项确实未披露且业务上不存在；全部缺失则该股当日不输出因子值"
+                ]
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "requirements": [
+                  "滚动四季口径的利息费用或财务费用，用于在利润表仅披露累计值时构造TTM利息支出",
+                  "按观察时点实际可得版本对齐，不使用全样本最新修正值回填"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "观察日个股总市值（人民币元，日频），作为市场口径的股权缓冲",
+                  "停牌或市值缺失当日不输出因子值"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "96185e296500c70056a44a64a9867b200ac810cc33a05e33b2a8e09bdcd5933c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "less_int_exp",
+                  "less_fin_exp"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_typecode",
+                  "opdate",
+                  "s_stmnote_intexp",
+                  "s_stmnote_finexp"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "st_borrow",
+                  "non_cur_liab_due_within_1y",
+                  "lt_borrow",
+                  "bonds_payable"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断公司有息负债规模压降、平均融资成本下探至历史新低、现金与债务结构保持安全，从而增厚财务安全垫、提升抗风险能力并支撑估值（report_s39、report_s41）。传导机制是：融资成本相对资本规模越低、市场口径的杠杆越低，企业的利息负担与信用风险越小，估值的安全边际越高。原文列出的可观测变量中，债券二级市场收益率、信用利差与新发债票息在可用表索引中没有对应的日频表，因此按研究约定改用可计算的合成日频代理：INTEREST_EXPENSE_TTM/(INTEREST_BEARING_DEBT+TOTAL_MARKET_CAP)，该式可分解为“平均利息成本（利息支出/有息负债）”乘以“市场杠杆（有息负债/(有息负债+市值)）”，两个乘数分别对应原文的融资成本和债务结构两个维度。个股差异来源：各公司利息支出、有息负债规模不同，即使同一日市场利率环境相同，分母中的总市值不同也导致单位资本的利息负担不同；同时个股总市值每日随行情变动，使信号每日更新。数值越高表示单位资本的利息负担越重、财务安全垫越薄。",
+      "formula": "INTEREST_EXPENSE_TTM / (INTEREST_BEARING_DEBT + TOTAL_MARKET_CAP)",
+      "daily_update_variables": [
+        "TOTAL_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "观察日总市值每日随行情更新，直接改变分母（有息负债+总市值），使同一套季度财务数据在不同交易日得到不同的利息负担强度；财务数据仅在公告日更新版本，其余交易日沿用最新可得快照，但日频市值始终参与计算，保证新增日频观测能改变信号值。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“有息负债压降、平均融资成本下降、现金短债比和短债占比改善→财务安全垫增厚→估值与抗风险能力提升”的投资逻辑；公司债券二级市场收益率、信用利差和新发债票息是每日可观测的边际融资成本代理，不同发行人可同日比较；平均融资成本和债务结构仍可用定期财报辅助。",
+          "generalization": {
+            "core_mechanism": "有息负债压降、平均融资成本下降、现金短债比和短债占比改善→财务风险下降→估值与抗风险能力提升",
+            "generalized_logic": "适用于有可交易债务或披露融资成本/债务结构的上市公司；以日度债券收益率、信用利差和新发债票息作为边际融资成本代理，结合定期债务期限和现金覆盖数据，比较财务安全边际变化。",
+            "removed_constraints": [
+              "绿城中国个案",
+              "房地产行业",
+              "2026H报告期",
+              "港股上市地",
+              "1308亿元等具体数值"
+            ],
+            "retained_constraints": [
+              "必须具备可观测的融资成本或可交易债务价格；无债券或无披露则缺失",
+              "必须保留融资成本和债务结构→财务安全垫的传导，不能只用股价动量替代",
+              "信用利差需剔除无风险利率和行业共同冲击，保留个股信用差异"
+            ],
+            "proxies": [
+              "公司债或美元债二级市场YTM、信用利差、新发债票息、CDS（如有）；定期财报的现金短债比、短债占比、净资产负债率。捕捉市场定价的边际融资成本和信用风险；失效于债券流动性差、担保或母公司支持扭曲、利率整体变动未剔除时。"
+            ],
+            "daily_driver": "每日公司债收益率、信用利差变化和新发债、回购、到期等融资事件。",
+            "cross_section": "各发行人信用利差、债务到期结构、现金短债覆盖和净负债率不同，对同一日利率和信用环境变化的敏感度不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"`_select_consolidated` 按文本（'合并'/'母公司'）筛选 `statement_type` 与 `statement_typecode`，但 Wind 这两列通常是数字代码（如 408xxx）而非中文文本；一旦某表内存在多种报表类型（多数股票都会同时有合并报表与母公司报表），该函数既匹配不到'合并'也匹配不到'母公司'，且 `nunique > 1`，会直接返回空表，从而把 AShareIncome、AShareFinancialExpense、AShareBalanceSheet 的全部记录误删，导致整个因子无输出。请改为不依赖猜测编码的非破坏性处理：保留记录并以 (instrument, report_period, ann_dt, opdate) 去重取最新版本，或仅在有明确、有依据的合并报表标识时才做口径筛选，避免在无法确证时清空数据。\", \"evaluation\": {\"static_warnings\": [\"L68 PD101 Using `series.nunique()` for checking that a series is constant is inefficient\"], \"attempts\": 3, \"review\": {\"errors\": [\"`_select_consolidated` 按文本（'合并'/'母公司'）筛选 `statement_type` 与 `statement_typecode`，但 Wind 这两列通常是数字代码（如 408xxx）而非中文文本；一旦某表内存在多种报表类型（多数股票都会同时有合并报表与母公司报表），该函数既匹配不到'合并'也匹配不到'母公司'，且 `nunique > 1`，会直接返回空表，从而把 AShareIncome、AShareFinancialExpense、AShareBalanceSheet 的全部记录误删，导致整个因子无输出。请改为不依赖猜测编码的非破坏性处理：保留记录并以 (instrument, report_period, ann_dt, opdate) 去重取最新版本，或仅在有明确、有依据的合并报表标识时才做口径筛选，避免在无法确证时清空数据。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "利润表（AShareIncome）与资产负债表（AShareBalanceSheet）中同一 (instrument, report_period) 通常存在合并报表、母公司报表、调整/重述等多个 statement_type 版本，代码既未按报表类型筛选也未在 as-of 合并前去重，merge_asof 会按 avail_date/opdate 末位任意取到母公司或旧重述口径，导致利息支出与有息负债口径错误；应保证每个 (instrument, report_period) 只保留合并报表口径的一条记录后再做时点对齐。；分母中总市值直接取 s_val_mv，而 Wind 该字段一般为万元，利润表/资产负债表金额为元，二者直接相加会造成量纲不一致（市值项被缩小约 1 万倍）；需确认 s_val_mv 单位并换算为元后，再与以元计的有息负债相加。；利润表/资产负债表可得日优先使用 actual_ann_dt，而声明 date_filter_column=ann_dt，且财务费用表仅用 ann_dt，导致两个利息支出来源与财务数据的可得时间口径不统一，TTM 回退切换时会出现快照错配；应统一按声明口径对齐可得日，避免各来源可用时点不一致。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "报表类型过滤依赖猜测的 Wind 编码含义（将 408001/408003 视为合并报表、408002/408004 视为母公司报表），违反“不得猜测编码含义”的要求；若实际 statement_type/statement_typecode 编码与假设不符，会误删合并报表记录或混入母公司口径，导致利息支出与有息负债取值错误。应按数据中实际存在的合并报表标识进行过滤；若该业务映射无依据且无法确证，应作为映射问题处理而非硬编码猜测。；输出保留了利息支出或有息负债缺失、factor 为 NaN 的股票-日（panel 仅由市值表全量生成，缺失的财务项未剔除），与“整体缺失则该股当日不输出因子值”“财务快照缺失时该股当日缺失”“无利息支出披露按缺失处理”以及“按每日有效数据确定计算对象、覆盖可随日期变化”的口径不符。应在最终结果中剔除 factor 无效（利息支出、有息负债或市值缺失/非正）的记录，使覆盖度按每日有效数据自然变化。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "CoreCityEquityLandAcquisitionIntensity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的核心机制要求逐笔识别“新增土地获取事件”，并取得成交总价款、公司权益比例和项目所在城市能级；但是，在Wind A股表索引及其此前已核验的候选中，AShareCompanyfilings、AShareAnnInf、AShareMajorEvent只提供公告标题、摘要或事件内容文本，不提供结构化的土地获取成交金额、权益比例或项目城市字段；AShareEODDerivativeIndicator虽可提供观察日总市值，但没有前述事件字段，就无法构造公式分子。用财务报表存货、购建长期资产现金或资本运作金额替代，会丢失原文机制所必需的城市能级、权益比例和拿地事件，不属于同一经济机制；再次从公告文本抽取结构化字段，则重复此前两次Wind_Mapping失败路径，不能解决缺口。直接使用文本关键词计数或公告事件数，又缺少权益比例、金额和城市能级，无法验证“核心城市高权益拿地强度”机制，且不能形成具备所需数据的统一日频截面信号。因此没有合理替代方案，按规则拒绝，不虚构结构化土地获取数据，也不以无关变量凑造因子。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“新增项目聚焦一二线核心城市并提高权益比例→土储质量与权益货值占比提升→后续销售与利润安全边际增强”的投资逻辑；土地拍卖和公司拿地公告发生在具体日期，可按日聚合公司新增土储的城市能级、权益比例和金额，形成事件型日频信号；不同房企同日的拿地质量与强度可横向比较。",
+          "generalization": {
+            "core_mechanism": "新增项目聚焦一二线核心城市并提高权益比例→土储质量与权益货值占比提升→后续销售与利润安全边际增强",
+            "generalized_logic": "适用于有土地获取公告或土地成交数据的上市房企；以每日新增拿地事件为信号，按城市能级、权益比例、拿地金额或预计货值相对公司规模加权，比较土储质量改善。",
+            "removed_constraints": [
+              "绿城中国个案",
+              "2026H报告期",
+              "港股上市地",
+              "上半年22宗等具体项目数"
+            ],
+            "retained_constraints": [
+              "必须保留拿地事件本身，事件发生日驱动信号",
+              "必须具备城市能级、权益比例、拿地金额或新增货值等必要字段",
+              "房地产土地获取与后续销售/利润的传导需成立；高地价低利润项目应视为反例"
+            ],
+            "proxies": [
+              "土地拍卖或公司公告的每日新增项目；城市能级分类、权益比例、预计新增货值或拿地金额。捕捉土储质量改善；失效于拿地价格过高、项目利润被地价侵蚀、公告延迟或城市能级划分失真时。"
+            ],
+            "daily_driver": "每日新增土地成交或公司拿地公告，包括城市、金额、权益比例和预计货值。",
+            "cross_section": "各房企每日拿地事件的数量、城市能级、权益比例和拿地强度相对市值或土储不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "CoreCityEquityLandAcquisitionIntensity",
+            "entity": "观察日总市值有效、且在观察日前60个A股交易日内至少披露一笔可结构化的土地获取公告（含成交价款、项目所在城市与权益比例）的股票",
+            "family": "土储获取与质量",
+            "logic": "原文判断公司投资聚焦一二线核心城市并提高新拓项目平均权益比，权益拿地金额与预计新增货值位居行业前列，从而提升土储质量与权益货值占比、增强后续销售与利润的安全边际（report_s37、report_s41）。传导机制是：新增土储的城市能级越高、权益比例越高，单位市值对应的优质可售货值补充越多，未来结算的质量与利润确定性越强。个股差异来源有两点：一是同一交易日不同公司披露的拿地事件在城市能级、权益比例和成交金额上不同；二是各公司总市值不同，因此同样的拿地金额对应的土储补充强度不同。用最近60个交易日滚动窗口，是为了让新披露事件按披露日进入、旧事件到期滚出，既有经济意义上“近期新增土储”的时点窗口，又保证每日都有真实的日频观测（新公告、市值变动）改变信号值。指标为强度而非绝对规模，避免大公司规模优势；单位为元/元。",
+            "formula": "rolling_sum(LAND_ACQ_TOTAL_PRICE * LAND_ACQ_EQUITY_RATIO * LAND_ACQ_TIER12_FLAG, 60) / TOTAL_MARKET_CAP",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，窗口为含观察日在内的最近60个A股交易日，min_periods=1，ddof不适用；对窗口内披露日落在该区间、且成交总价与权益比例均有效的每一笔土地获取公告求 LAND_ACQ_TOTAL_PRICE*LAND_ACQ_EQUITY_RATIO*LAND_ACQ_TIER12_FLAG 之和；非公告日该等事件字段取0；无任何有效事件时窗口和为0；不做滞后、不做插值"
+            },
+            "inputs": {
+              "LAND_ACQ_TOTAL_PRICE": "个股每笔土地获取公告的成交总价款，人民币元，事件频率，按公告首次披露日（交易时点之后）进入窗口；同一地块多次公告取首次披露值，缺失则该笔事件不纳入",
+              "LAND_ACQ_EQUITY_RATIO": "个股每笔土地获取公告中公司享有的权益比例，取值0~1，事件频率，按公告首次披露日可得；未披露权益比例的按缺失处理，不用1或其他默认值替代",
+              "LAND_ACQ_TIER12_FLAG": "个股每笔土地获取项目的城市能级标记，属于一二线城市取1、否则取0，事件频率，按事件发生时点可得的城市分级口径确定",
+              "TOTAL_MARKET_CAP": "个股观察日总市值，人民币元，日频，取观察日收盘后可得值；缺失或停牌当日不输出因子值"
+            },
+            "daily_update_variables": [
+              "LAND_ACQ_TOTAL_PRICE",
+              "LAND_ACQ_EQUITY_RATIO",
+              "LAND_ACQ_TIER12_FLAG",
+              "TOTAL_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新披露的拿地公告以披露日进入60日窗口并按其成交总价、权益比例、城市能级标记贡献分子，超过60个交易日的旧公告滚出窗口使分子下降；同时观察日总市值随日行情更新改变分母。新增日频观测因此每日都能改变信号值或触发条件判断。",
+            "low_frequency_dependency": false,
+            "period": "日频输出，观察日为A股交易日；事件窗口为最近60个交易日；公告按首次披露日对齐，不使用报告期数据回填；2020-01-01之前的公告记录不读取，窗口不足时按min_periods=1使用可得事件",
+            "comparison": "观察日横截面比较：过去60个交易日内权益口径较正的一二线城市拿地金额合计除以观察日总市值，即单位市值的高能级、高权益土储补充强度，数值越高表示优质土储补充越强",
+            "expected_direction": 1,
+            "assumptions": [
+              "原始公告文本需由上游结构化抽取成交总价款、项目城市与权益比例；若某笔公告无法抽取，则该笔事件不纳入，不采用行业均值、文本情感或价格推断替代",
+              "一二线城市划分采用事件发生时点可得的权威城市分级（如国务院城市规模划分或第三方城市分级）作为静态映射，不随观察日变化；口径切换需在数据准备阶段记录",
+              "只在窗口内存在至少一笔有效拿地事件时输出非缺失值，样本由数据条件逐日决定，不预设行业、指数成分或代码清单；无拿地事件的股票记为空值而非0，避免把“未披露/未拿地”与“拿地弱”混同",
+              "原文为单家公司案例，本因子按研究约定把“权益拿地金额”标准化为强度，并保留城市能级与权益比例两个必要条件，属于对原文表述的量化抽象而非原文口径",
+              "拿地价格过高导致项目利润被地价侵蚀时，优质土储补充与后续利润改善的传导可能失效；本因子不区分地货比，仅保留原文强调的城市能级与权益比例"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "土地获取类公告（如竞得土地使用权、新增土地储备）的证券代码、首次披露日期、公告标题与摘要",
+                  "从公告中结构化抽取成交总价款（人民币元）、项目所在城市名称、公司权益比例；同一地块分次公告时按首次披露日去重"
+                ]
+              },
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "重大事件类型、事件发生日期与披露日期、事件内容摘要，用于补充公告表缺失的拿地事件日期与金额",
+                  "仅保留与土地获取直接相关的事件类型，不纳入并购、股权转让等其他事件"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "观察日个股总市值（人民币元，日频），用于把拿地金额标准化为强度",
+                  "停牌或市值缺失当日不输出因子值"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "e44132cf74128ff68172ef56893c387b9efabcd72a7f1725f67707abe76d1886"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "LAND_ACQ_TOTAL_PRICE：缺少结构化的土地获取成交总价款数值字段；AShareCompanyfilings 仅有公告标题(s_est_flstitle_inst)和摘要(s_est_flsabstract_inst)文本，AShareMajorEvent 仅有事件内容(s_event_content)文本，均无成交金额数值字段。",
+                "LAND_ACQ_EQUITY_RATIO：缺少结构化的权益比例数值字段；公告/事件文本中无权益比例数值字段。",
+                "LAND_ACQ_TIER12_FLAG：缺少项目所在城市名称及城市能级映射字段；公告/事件文本中无结构化城市字段，无法确定一二线城市标记。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：LAND_ACQ_TOTAL_PRICE：缺少结构化的土地获取成交总价款数值字段；AShareCompanyfilings 仅有公告标题(s_est_flstitle_inst)和摘要(s_est_flsabstract_inst)文本，AShareMajorEvent 仅有事件内容(s_event_content)文本，均无成交金额数值字段。；LAND_ACQ_EQUITY_RATIO：缺少结构化的权益比例数值字段；公告/事件文本中无权益比例数值字段。；LAND_ACQ_TIER12_FLAG：缺少项目所在城市名称及城市能级映射字段；公告/事件文本中无结构化城市字段，无法确定一二线城市标记。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareCompanyfilings",
+              "requirements": [
+                "土地获取类公告的证券代码、首次披露日期、公告标题与摘要文本，用于识别竞得土地使用权、新增土地储备等事件",
+                "从公告文本结构化抽取成交总价款（人民币元）、项目所在城市名称、公司权益比例；同一地块分次公告按首次披露日去重；无法抽取的笔事件不纳入"
+              ]
+            },
+            {
+              "table": "AShareAnnInf",
+              "requirements": [
+                "土地获取类公告的证券代码、公告标题、栏目、披露日期与公告链接，用于定位公告正文并抽取成交总价款、项目所在城市、权益比例",
+                "仅保留与竞得土地使用权、新增土地储备等土地获取直接相关的公告"
+              ]
+            },
+            {
+              "table": "AShareMajorEvent",
+              "requirements": [
+                "重大事件类型、事件内容摘要、事件发生日期与披露日期，用于补充公告表缺失的土地获取事件日期与金额线索",
+                "仅保留与土地获取直接相关的事件类型，不纳入并购、股权转让等其他事件"
+              ]
+            },
+            {
+              "table": "AShareEODDerivativeIndicator",
+              "requirements": [
+                "观察日个股总市值（人民币元，日频），用于将权益口径一二线城市拿地金额标准化为强度",
+                "停牌或总市值缺失当日不输出因子值"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "LAND_ACQ_TOTAL_PRICE：AShareCompanyfilings 仅有公告标题(s_est_flstitle_inst)和摘要(s_est_flsabstract_inst)文本，AShareAnnInf 仅有标题(n_info_title)和摘要(n_info_ftxt)文本，AShareMajorEvent 仅有事件内容(s_event_content)文本；候选表未提供结构化的土地获取成交总价款数值字段，无法按定义纳入每笔土地获取公告的成交总价。",
+              "LAND_ACQ_EQUITY_RATIO：候选公告/事件表未提供结构化的权益比例数值字段；公告标题、摘要或事件内容文本不能按定义直接作为0~1权益比例，且不能用1或其他默认值替代。",
+              "LAND_ACQ_TIER12_FLAG：候选表未提供项目所在城市名称或城市能级映射字段；无法按事件发生时点确定一二线城市标记。",
+              "TOTAL_MARKET_CAP：AShareEODDerivativeIndicator 提供观察日总市值(s_val_mv)、交易日期(trade_dt)和证券代码(s_info_windcode)，但上述土地获取事件必要字段缺失，整体无法按公式构建因子。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：LAND_ACQ_TOTAL_PRICE：AShareCompanyfilings 仅有公告标题(s_est_flstitle_inst)和摘要(s_est_flsabstract_inst)文本，AShareAnnInf 仅有标题(n_info_title)和摘要(n_info_ftxt)文本，AShareMajorEvent 仅有事件内容(s_event_content)文本；候选表未提供结构化的土地获取成交总价款数值字段，无法按定义纳入每笔土地获取公告的成交总价。；LAND_ACQ_EQUITY_RATIO：候选公告/事件表未提供结构化的权益比例数值字段；公告标题、摘要或事件内容文本不能按定义直接作为0~1权益比例，且不能用1或其他默认值替代。；LAND_ACQ_TIER12_FLAG：候选表未提供项目所在城市名称或城市能级映射字段；无法按事件发生时点确定一二线城市标记。；TOTAL_MARKET_CAP：AShareEODDerivativeIndicator 提供观察日总市值(s_val_mv)、交易日期(trade_dt)和证券代码(s_info_windcode)，但上述土地获取事件必要字段缺失，整体无法按公式构建因子。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的核心机制要求逐笔识别“新增土地获取事件”，并取得成交总价款、公司权益比例和项目所在城市能级；但是，在Wind A股表索引及其此前已核验的候选中，AShareCompanyfilings、AShareAnnInf、AShareMajorEvent只提供公告标题、摘要或事件内容文本，不提供结构化的土地获取成交金额、权益比例或项目城市字段；AShareEODDerivativeIndicator虽可提供观察日总市值，但没有前述事件字段，就无法构造公式分子。用财务报表存货、购建长期资产现金或资本运作金额替代，会丢失原文机制所必需的城市能级、权益比例和拿地事件，不属于同一经济机制；再次从公告文本抽取结构化字段，则重复此前两次Wind_Mapping失败路径，不能解决缺口。直接使用文本关键词计数或公告事件数，又缺少权益比例、金额和城市能级，无法验证“核心城市高权益拿地强度”机制，且不能形成具备所需数据的统一日频截面信号。因此没有合理替代方案，按规则拒绝，不虚构结构化土地获取数据，也不以无关变量凑造因子。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "de5a7394aef0e803307cd7b4480caf47a4b105b01303c1e2c4de5a2fa9aad8dc",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T113453_206729Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "de5a7394aef0e803307cd7b4480caf47a4b105b01303c1e2c4de5a2fa9aad8dc",
+    "source_line_count": 216,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 3,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "9_060f1dc819e120a07bf5b4b30f2a1171_4749935151238558884.md",
+  "source_index": 470
+}

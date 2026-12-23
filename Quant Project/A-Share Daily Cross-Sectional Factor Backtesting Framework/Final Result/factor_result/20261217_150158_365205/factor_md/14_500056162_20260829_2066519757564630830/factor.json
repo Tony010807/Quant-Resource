@@ -1,0 +1,511 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797500142.1228344,
+    "tokens": "输入 184,199  输出 184,194  合计 368,393"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "隧道股份（600820.SH）",
+      "mechanism": "非经常性损益与金融资产公允价值变动导致归母净利润与扣非净利润分化，投资收益成为扣非增长的重要支撑。",
+      "causal_chain": "报告维持“买入”评级；金融资产公允价值变动损失拖累归母净利润，而扣非净利润微增且投资收益同比大幅增加，形成经常性与非经常性项目的盈利分化。预期含义是：若金融资产公允价值损失不可持续，归母净利润可能修复；若投资收益不可持续，扣非盈利质量需重新评估。",
+      "observable_variables": [
+        "归母净利润",
+        "扣非净利润",
+        "非经常性损益",
+        "金融资产公允价值变动损益",
+        "投资收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s2"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：原文明确将金融资产公允价值变动损失与归母/扣非分化联系起来，并给出若损失不可持续则归母可能修复的条件判断，构成盈利质量/均值回复机制。日频上可用披露持仓的每日盯市损益代理公允价值变动部分；截面可按持仓敞口和暂时性损失大小比较。投资收入为低频辅助验证。",
+      "generalization": {
+        "core_mechanism": "金融资产公允价值变动等非经常性损失压低归母净利润，而扣非净利润受影响较小；若该损失是暂时性的，报告盈利可能均值回复，形成潜在错误定价。投资收益的可持续性则影响扣非盈利质量。",
+        "generalized_logic": "适用于持有以公允价值计量且其变动计入当期损益的金融资产、且持仓可披露的上市公司。用披露持仓的每日盯市损益代理非经常性公允价值变动压力，比较各股暂时性损失相对盈利的规模。机制不限于建筑行业；当持仓不可上市估值、以成本法计量或损失实为永久减值时失效。",
+        "removed_constraints": [
+          "解除案例公司隧道股份和建筑行业限制：机制来自公允价值会计与盈利质量，不依赖建筑业务。",
+          "解除仅用半年报频率的限制：披露持仓的每日盯市损益可作为公允价值部分的日频代理。",
+          "解除必须使用原文投资收益具体数值的限制：投资收益可作为低频辅助质量验证，而非日频主信号。"
+        ],
+        "retained_constraints": [
+          "必须存在重大以公允价值计量且其变动计入当期损益的金融资产；否则机制缺失。",
+          "公允价值损失需具有暂时性/非经常性，才支持均值回复；若为永久减值则信号失效。",
+          "需能观察到归母与扣非分化以验证机制；日频代理不能替代报告口径的最终确认。"
+        ],
+        "proxies": [
+          "披露金融资产持仓的每日盯市损益：捕捉暂时性公允价值损失；失效于持仓未上市、披露滞后或非每日估值。",
+          "报告非经常性损益和投资收益：低频验证盈利质量；更新频率低，仅作辅助。"
+        ],
+        "daily_driver": "公司披露金融资产持仓的每日价格变动所对应的盯市损益；新持仓披露和报告非经常性项目为低频更新。",
+        "cross_section": "各公司金融资产持仓规模、方向及相对盈利的敞口不同，导致同日暂时性公允价值损失压力不同；损失越大且越可能暂时，报告归母被压低的程度越大。"
+      }
+    },
+    {
+      "entity": "隧道股份（600820.SH）",
+      "mechanism": "新签订单总量收缩但结构分化，轨交/市政订单下降，能源/道路/环境工程订单增长。",
+      "causal_chain": "报告维持“买入”评级；新签合同总额同比下降，其中轨交和市政类订单收缩，能源、道路、环境工程订单增长。预期含义是：新签订单作为未来收入的先行变量，总量下滑压制收入增长，结构变化则决定业务重心和增长韧性。",
+      "observable_variables": [
+        "新签合同总额及同比",
+        "轨交类新签合同额及同比",
+        "市政类新签合同额及同比",
+        "能源工程新签合同额及同比",
+        "道路工程新签合同额及同比",
+        "环境工程新签合同额及同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：原文将新签订单作为未来收入先行变量，并指出总量收缩与结构分化对收入增长和业务重心的不同含义。日频上可用上市公司每日重大合同公告按业务分部聚合成订单流代理；截面可比较订单增速和结构。需保留订单披露和订单驱动收入这两个必要条件。",
+      "generalization": {
+        "core_mechanism": "新签订单是未来收入的先行变量。新签合同总量下降预示未来收入承压；订单向能源、环境等高增业务倾斜可部分对冲收缩并改善收入韧性。",
+        "generalized_logic": "适用于定期披露新签订单的建筑/工程类上市公司。用每日重大合同公告按业务分部聚合成订单流和结构信号，比较各股订单增速与结构。机制为行业专属，不要求跨行业覆盖；当公司不披露订单或收入不由订单驱动时失效。",
+        "removed_constraints": [
+          "解除案例公司隧道股份和2026H1特定期间限制：机制适用于有订单披露的建筑/工程公司。",
+          "解除仅用半年报汇总订单的限制：每日重大合同公告可聚合成日频订单流代理。",
+          "解除固定分部标签限制：使用公司自身披露的业务分部，只要保留增长/收缩的结构含义。"
+        ],
+        "retained_constraints": [
+          "公司必须披露新签订单，最好分业务分部；无订单披露则无法度量。",
+          "新签订单需是该公司未来收入的先行变量；若收入非订单驱动则失效。",
+          "分部结构需具有经济含义；随意重分类会破坏机制。"
+        ],
+        "proxies": [
+          "每日重大合同公告金额按分部聚合：代理新签订单流和结构；失效于公告不完整、滞后或不代表总订单。",
+          "半年/季度新签订单汇总：低频校准日频公告代理；更新频率低，仅作辅助。"
+        ],
+        "daily_driver": "每日新增重大合同公告，按业务分部聚合并与历史订单流比较；新订单披露是每日新增信息。",
+        "cross_section": "各建筑/工程公司每日公告订单金额、增速和分部结构不同；能源/环境订单增长强的公司未来收入韧性可能高于轨交/市政订单收缩的公司。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "施工主业毛利率下降拖累整体毛利率，盈利能力承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拒绝：施工毛利率是低频财报指标，原文未给出可日频观测的成本或价格驱动变量；每日商品价格等代理缺乏原文依据且间接。信号只能沿用上期毛利率，不满足日频新增观测。截面比较可行但不足以通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "期间费用率上升及资产/信用减值多计提进一步压制净利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拒绝：期间费用率和资产/信用减值为低频财报项目，无直接日频来源；每日观测无法刻画其变化，只能沿用旧值。截面比较可行但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "业务结构分化：施工业务营收下降，设计、基础设施运营、机械加工等业务营收高增。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拒绝：分部营收为低频披露，原文未提供日频分部收入来源；用订单公告代理会滑向候选0005的订单机制，而非分部收入实现。信号只能依赖旧值，不满足日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "回款及经营现金流改善，提升盈利质量和资金安全性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拒绝：经营性现金流和收现比为低频财报指标，无直接日频来源；每日观测无法刻画回款改善，只能沿用旧值。截面比较可行但日频条件不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "相对估值定价：盈利预测稳定下给予26年9倍PE，形成合理价值判断。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拒绝：该候选本质是研报目标价/评级算术（26E净利润×9倍PE=合理价值），9倍PE是分析师估值假设而非独立经济机制；预期收益只是目标价上行空间，属于评级输出。日频价格/PE虽可计算，但依赖陈旧盈利预测和任意目标倍数，且原文未论证估值倍数收敛机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "Q2单季营收和扣非净利润同比转正，叠加Q2经营现金流净流入，显示边际改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "拒绝：Q2单季营收、扣非和现金流改善为低频财报信息，无直接日频来源；若用财报公告日作为事件，会引入原文未论证的盈余公告后漂移机制。信号只能依赖季度旧值，不满足日频新增观测。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "非经常性损益与金融资产公允价值变动导致归母净利润与扣非净利润分化，投资收益成为扣非增长的重要支撑。",
+      "reason": "该机制需要每日观察公司持有的以公允价值计量金融资产的证券级持仓、数量和价格，才能计算暂时性公允价值变动对归母利润的日频压力。现有数据能力仅能提供定期报告中的汇总公允价值变动、非经常性损益和投资收益，缺少统一、及时、逐日的持仓明细；用公司自身股价或市场指数代替持仓盯市损益不能度量其金融资产敞口，会改变原文机制。因此无法构造真实日频截面信号，予以拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：原文明确将金融资产公允价值变动损失与归母/扣非分化联系起来，并给出若损失不可持续则归母可能修复的条件判断，构成盈利质量/均值回复机制。日频上可用披露持仓的每日盯市损益代理公允价值变动部分；截面可按持仓敞口和暂时性损失大小比较。投资收入为低频辅助验证。",
+          "generalization": {
+            "core_mechanism": "金融资产公允价值变动等非经常性损失压低归母净利润，而扣非净利润受影响较小；若该损失是暂时性的，报告盈利可能均值回复，形成潜在错误定价。投资收益的可持续性则影响扣非盈利质量。",
+            "generalized_logic": "适用于持有以公允价值计量且其变动计入当期损益的金融资产、且持仓可披露的上市公司。用披露持仓的每日盯市损益代理非经常性公允价值变动压力，比较各股暂时性损失相对盈利的规模。机制不限于建筑行业；当持仓不可上市估值、以成本法计量或损失实为永久减值时失效。",
+            "removed_constraints": [
+              "解除案例公司隧道股份和建筑行业限制：机制来自公允价值会计与盈利质量，不依赖建筑业务。",
+              "解除仅用半年报频率的限制：披露持仓的每日盯市损益可作为公允价值部分的日频代理。",
+              "解除必须使用原文投资收益具体数值的限制：投资收益可作为低频辅助质量验证，而非日频主信号。"
+            ],
+            "retained_constraints": [
+              "必须存在重大以公允价值计量且其变动计入当期损益的金融资产；否则机制缺失。",
+              "公允价值损失需具有暂时性/非经常性，才支持均值回复；若为永久减值则信号失效。",
+              "需能观察到归母与扣非分化以验证机制；日频代理不能替代报告口径的最终确认。"
+            ],
+            "proxies": [
+              "披露金融资产持仓的每日盯市损益：捕捉暂时性公允价值损失；失效于持仓未上市、披露滞后或非每日估值。",
+              "报告非经常性损益和投资收益：低频验证盈利质量；更新频率低，仅作辅助。"
+            ],
+            "daily_driver": "公司披露金融资产持仓的每日价格变动所对应的盯市损益；新持仓披露和报告非经常性项目为低频更新。",
+            "cross_section": "各公司金融资产持仓规模、方向及相对盈利的敞口不同，导致同日暂时性公允价值损失压力不同；损失越大且越可能暂时，报告归母被压低的程度越大。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "MajorContractOrderIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "quantify",
+          "response": [
+            {
+              "error": "ValueError: Missing evidence",
+              "definition": {
+                "name": "DisclosedContractOrderIntensity",
+                "candidate_ids": [
+                  "candidate_0005"
+                ],
+                "entity": "在最近252个A股交易日内至少有一笔可结构化识别的重大合同公告、且最近四个季度营业收入TTM为正的股票",
+                "family": "订单流与收入先行指标",
+                "logic": "原文将新签订单视为未来收入的先行变量：新签合同总量收缩意味着未来收入承压，而订单结构向增长业务倾斜可部分对冲收缩。对逐日公告重大合同的公司，用滚动252个交易日已公告重大合同金额合计与最近四个季度营业收入TTM之比，衡量相对现有收入规模的新增合同流入强度。该比值越高，未来收入增长韧性越强；比值越低，订单收缩对未来收入的压制越大。个股差异来自各公司自身重大合同公告金额、公告时点及收入规模，不使用行业或案例公司作为筛选条件。",
+                "formula": "sum_252(MAJOR_CONTRACT_AMOUNT) / REVENUE_TTM",
+                "operators": {
+                  "sum_252": "对每只股票、每个观察日，计算当前交易日及之前251个A股交易日内 MAJOR_CONTRACT_AMOUNT 的合计；公告在收盘后发布的计入下一交易日；无公告日记为0；min_periods=1；窗口按A股交易日滚动，缺少公告记录不插值。"
+                },
+                "inputs": {
+                  "MAJOR_CONTRACT_AMOUNT": "每只股票逐日重大合同公告金额，人民币元，日频事件序列；来源需求为 AShareMajorEvent/AShareCompanyfilings 等公告表中重大合同类公告的结构化金额与公告时间戳；同一公告若按业务分部披露则先按股票汇总；公告发布时间晚于当日收盘的计入下一交易日；无公告日记为0；无法结构化识别金额的公告剔除并保留缺失说明。",
+                  "REVENUE_TTM": "每只股票截至观察日最近一期已披露的过去四个季度营业收入合计，人民币元，低频财务字段；来源需求为定期报告利润表或TTM财务指标；按公告日实际可得快照对齐，不得用全样本最新修正值回填；最近四个季度数据不足、未披露或TTM小于等于0时该股当日因子缺失。"
+                },
+                "daily_update_variables": [
+                  "MAJOR_CONTRACT_AMOUNT",
+                  "REVENUE_TTM"
+                ],
+                "daily_change_mechanism": "每个交易日新增的重大合同公告会改变滚动252日合同金额合计；旧公告满252个交易日后滚出窗口也会改变合计；定期报告发布后 REVENUE_TTM 按公告日更新并改变分母。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；MAJOR_CONTRACT_AMOUNT 按公告日对齐到可交易观察日；滚动窗口为252个A股交易日；REVENUE_TTM 为最近四个已披露季度合计并按公告日快照；2020-01-01之前记录不读取，窗口或财报不足时保留缺失。",
+                "comparison": "观察日最近252个交易日已公告重大合同金额合计与最近四个季度营业收入TTM之比；截面比较各股相对收入规模的新增合同流入强度。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "原文证据来自建筑/工程公司的新签订单披露；本因子将适用范围推广为定期通过临时公告披露重大合同金额且收入受订单驱动的公司，不要求跨行业覆盖。",
+                  "重大合同公告通常只覆盖达到披露标准的合同，并非公司全部新签订单；因子度量的是可观测重大合同流入强度，公告不完整或选择性披露会使代理偏误。",
+                  "重大合同金额需从公告文本或公告事件表中结构化抽取；同一公告按业务分部披露时按股票汇总，无法识别金额或归属公司的公告不纳入计算。",
+                  "滚动252个交易日窗口是研究约定，用于近似与TTM收入分母匹配的年度订单流；原文半年度订单数据支持订单领先收入的方向，但未规定日频窗口。",
+                  "分部结构分化是原文机制的一部分，但缺少统一可结构化的分部标签时不强行纳入公式；本式量化总量订单强度，分部结构作为同一机制的解释性维度而非额外筛选条件。",
+                  "公告发布时间晚于收盘时延后至下一交易日使用，避免前视偏差；财务数据按公告日可得版本对齐。"
+                ]
+              }
+            }
+          ],
+          "error": "ValueError: Missing evidence"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "MajorContractOrderIntensity",
+            "entity": "具备最近四个已披露季度营业收入TTM为正、最近252个A股交易日窗口完整且窗口内至少有一笔可结构化识别重大合同公告的股票",
+            "family": "订单流与收入先行指标",
+            "logic": "原文将新签订单视为未来收入的先行变量：新签合同总量收缩意味着未来收入承压，而订单结构向增长业务倾斜可部分对冲收缩。对逐日公告重大合同的公司，用滚动252个交易日已公告重大合同金额合计与最近四个季度营业收入TTM之比，衡量相对现有收入规模的新增合同流入强度。该比值越高，未来收入增长韧性越强；比值越低，订单收缩对未来收入的压制越大。个股差异来自各公司自身重大合同公告金额、公告时点、窗口滚出及收入规模，不使用行业、指数成分或案例公司作为筛选条件。原文的分部结构维度因跨公司业务分部标签无法统一结构化，本主公式先量化可统一观测的订单流总量强度，分部结构仅作为同一机制的解释性维度，不进入公式。",
+            "formula": "sum_252(MAJOR_CONTRACT_AMOUNT) / REVENUE_TTM",
+            "operators": {
+              "SUM_252": "对每只股票、每个观察日，计算当前交易日及之前251个A股交易日内 MAJOR_CONTRACT_AMOUNT 的合计；公告在收盘后发布的计入下一交易日；无公告日记为0；min_periods=252，窗口不足时结果为缺失；窗口按A股交易日滚动，缺少公告记录不插值。"
+            },
+            "inputs": {
+              "MAJOR_CONTRACT_AMOUNT": "每只股票逐日重大合同公告金额，人民币元，日频事件序列；来源需求为 AShareMajorEvent/AShareCompanyfilings 等公告表中重大合同类公告的结构化金额与公告时间戳，或公告原文抽取；同一公告若按业务分部披露则先按股票汇总；公告发布时间晚于当日收盘的计入下一交易日；无公告日记为0；无法结构化识别金额的公告剔除并在上游保留缺失说明。",
+              "REVENUE_TTM": "每只股票截至观察日最近一期已披露的过去四个季度营业收入合计，人民币元，低频财务字段；来源需求为定期报告利润表或TTM财务指标；按公告日实际可得快照对齐，不得用全样本最新修正值回填；最近四个季度数据不足、未披露或TTM小于等于0时该股当日因子缺失。"
+            },
+            "daily_update_variables": [
+              "MAJOR_CONTRACT_AMOUNT"
+            ],
+            "daily_change_mechanism": "每个交易日新增的重大合同公告会改变滚动252日合同金额合计；旧公告满252个交易日后滚出窗口也会改变合计；定期报告发布后 REVENUE_TTM 按公告日更新并改变分母，但日频变化主要由 MAJOR_CONTRACT_AMOUNT 的新增和滚出驱动。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；MAJOR_CONTRACT_AMOUNT 按公告日对齐到可交易观察日；滚动窗口为当前交易日及之前251个A股交易日，min_periods=252；REVENUE_TTM 为最近四个已披露季度合计并按公告日快照；2020-01-01之前记录不读取，窗口或财报不足时保留缺失。",
+            "comparison": "观察日最近252个交易日已公告重大合同金额合计与最近四个季度营业收入TTM之比；不设行业基准，截面比较各股相对自身收入规模的新增合同流入强度，比值越高表示订单流入相对收入规模越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文证据来自建筑/工程公司的新签订单披露；本因子推广为定期通过临时公告披露重大合同金额且收入受订单驱动的公司，不要求跨行业覆盖。",
+              "重大合同公告通常只覆盖达到披露标准的合同，并非公司全部新签订单；因子度量的是可观测重大合同流入强度，公告不完整或选择性披露会使代理偏误。",
+              "重大合同金额需从公告事件表或公告原文结构化抽取；同一公告按业务分部披露时按股票汇总，无法识别金额或归属公司的公告不纳入计算。",
+              "滚动252个交易日窗口是研究约定，用于近似与TTM收入分母匹配的年度订单流；原文半年度订单数据支持订单领先收入的方向，但未规定日频窗口。",
+              "原文机制包含业务分部结构分化；由于跨公司分部标签无法统一结构化，主公式量化总量订单强度，分部结构作为解释性维度，不构造主观行业映射或分类。",
+              "公告发布时间晚于收盘时延后至下一交易日使用，避免前视偏差；财务数据按公告日可得版本对齐，不使用未来修正值。",
+              "窗口不足、收入TTM缺失或非正、窗口内无结构化重大合同公告时保留缺失或不在该日计算，不插值、不填充。",
+              "entity要求窗口内至少一笔可结构化重大合同公告，是为了使日频订单流代理与原文订单披露机制对应；若公司不披露或披露不可结构化，则该股当日不覆盖。",
+              "2020-01-01之前原始记录不读取；因此252交易日窗口和最近四个季度TTM可能因历史不足而缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "ec09b5a1dedca8d6416051ae763e9b1c9655a510be31b8a9abe868f52ba7f6f0"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_fcode",
+                  "n_info_title",
+                  "n_info_ftxt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "oper_rev_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MajorContractOrderIntensity",
+            "entity": "具备最近四个已披露季度营业收入TTM为正、最近252个A股交易日窗口完整且窗口内至少有一笔可结构化识别重大合同公告的股票",
+            "family": "OrderFlowLeadingIndicator",
+            "logic": "原文将新签订单视为未来收入的先行变量：新签合同总量收缩意味着未来收入承压，而订单结构向增长业务倾斜可部分对冲收缩。对逐日公告重大合同的公司，用滚动252个交易日已公告重大合同金额合计与最近四个季度营业收入TTM之比，衡量相对现有收入规模的新增合同流入强度。该比值越高，未来收入增长韧性越强；比值越低，订单收缩对未来收入的压制越大。个股差异来自各公司自身重大合同公告金额、公告时点、窗口滚出及收入规模，不使用行业、指数成分或案例公司作为筛选条件。原文的分部结构维度因跨公司业务分部标签无法统一结构化，本主公式先量化可统一观测的订单流总量强度，分部结构仅作为同一机制的解释性维度，不进入公式。",
+            "formula": "sum_252(MAJOR_CONTRACT_AMOUNT) / REVENUE_TTM",
+            "operators": {
+              "SUM_252": "对每只股票、每个观察日，计算当前交易日及之前251个A股交易日内 MAJOR_CONTRACT_AMOUNT 的合计；公告在收盘后发布的计入下一交易日；无公告日记为0；min_periods=252，窗口不足时结果为缺失；窗口按A股交易日滚动，缺少公告记录不插值。"
+            },
+            "inputs": {
+              "MAJOR_CONTRACT_AMOUNT": "每只股票逐日重大合同公告金额，人民币元，日频事件序列；来源需求为 AShareMajorEvent 的重大合同事件金额与公告时间戳，若事件表无结构化金额则用 AShareCompanyfilings 公告原文抽取；同一公告若按业务分部披露则先按股票汇总；公告发布时间晚于当日收盘的计入下一交易日；无公告日记为0；无法结构化识别金额的公告剔除并在上游保留缺失说明；不使用上一版预检失败的 AShareAnnInf 作为唯一物理路径。",
+              "REVENUE_TTM": "每只股票截至观察日最近一期已披露的过去四个季度营业收入合计，人民币元，低频财务字段；来源需求为 AShareTTMAndMRQ 的营业收入TTM，或由 AShareIncome 最近四个季度营业收入按公告日实际可得快照汇总；按公告日实际可得版本对齐，不得用全样本最新修正值回填；最近四个季度数据不足、未披露或TTM小于等于0时该股当日因子缺失；不使用上一版预检失败的 AShareTTMHistory 作为唯一物理路径。"
+            },
+            "daily_update_variables": [
+              "MAJOR_CONTRACT_AMOUNT"
+            ],
+            "daily_change_mechanism": "每个交易日新增的重大合同公告会改变滚动252日合同金额合计；旧公告满252个交易日后滚出窗口也会改变合计；定期报告发布后 REVENUE_TTM 按公告日更新并改变分母，但日频变化主要由 MAJOR_CONTRACT_AMOUNT 的新增和滚出驱动。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；MAJOR_CONTRACT_AMOUNT 按公告日对齐到可交易观察日；滚动窗口为当前交易日及之前251个A股交易日，min_periods=252；REVENUE_TTM 为最近四个已披露季度合计并按公告日快照；2020-01-01之前记录不读取，窗口或财报不足时保留缺失。",
+            "comparison": "观察日最近252个交易日已公告重大合同金额合计与最近四个季度营业收入TTM之比；不设行业基准，截面比较各股相对自身收入规模的新增合同流入强度，比值越高表示订单流入相对收入规模越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文证据来自建筑/工程公司的新签订单披露；本因子推广为定期通过临时公告披露重大合同金额且收入受订单驱动的公司，不要求跨行业覆盖。",
+              "重大合同公告通常只覆盖达到披露标准的合同，并非公司全部新签订单；因子度量的是可观测重大合同流入强度，公告不完整或选择性披露会使代理偏误。",
+              "重大合同金额需从 AShareMajorEvent 或 AShareCompanyfilings 公告原文结构化抽取；同一公告按业务分部披露时按股票汇总，无法识别金额或归属公司的公告不纳入计算。",
+              "滚动252个交易日窗口是研究约定，用于近似与TTM收入分母匹配的年度订单流；原文半年度订单数据支持订单领先收入的方向，但未规定日频窗口。",
+              "原文机制包含业务分部结构分化；由于跨公司分部标签无法统一结构化，主公式量化总量订单强度，分部结构作为解释性维度，不构造主观行业映射或分类。",
+              "公告发布时间晚于收盘时延后至下一交易日使用，避免前视偏差；财务数据按公告日可得版本对齐，不使用未来修正值。",
+              "窗口不足、收入TTM缺失或非正、窗口内无结构化重大合同公告时保留缺失或不在该日计算，不插值、不填充。",
+              "entity要求窗口内至少一笔可结构化重大合同公告，是为了使日频订单流代理与原文订单披露机制对应；若公司不披露或披露不可结构化，则该股当日不覆盖。",
+              "2020-01-01之前原始记录不读取；因此252交易日窗口和最近四个季度TTM可能因历史不足而缺失。",
+              "上一版 Oracle 预检因 AShareAnnInf/AShareTTMHistory 表或视图不存在而失败；本版将物理实现路径改为 AShareMajorEvent/AShareCompanyfilings 提取合同金额，并用 AShareTTMAndMRQ 或 AShareIncome 按公告日快照汇总营业收入TTM，保留原公式和经济机制不变。",
+              "上一版 Missing evidence 通过显式引用 candidate_0005 的 report_s6 证据解决；案例公司名称、证券代码和报告中的具体数值仅作证据，不作为股票池、计算常量、默认值或缺失替代值。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "将物理实现从上一版 AShareAnnInf + AShareTTMHistory 改为 AShareMajorEvent/AShareCompanyfilings 提取重大合同金额，并用 AShareTTMAndMRQ 或 AShareIncome 按公告日快照汇总最近四个季度营业收入TTM；保留原公式 sum_252(MAJOR_CONTRACT_AMOUNT)/REVENUE_TTM 和经济机制不变。证据引用 candidate_0005 的 report_s6，避免上一版 Missing evidence；不再依赖预检失败的 AShareTTMHistory 表。",
+            "definition_sha256": "df26d96118a13e7d68d4fffb5cb19adea7c59f08d6a63e9163e8ab144f2e318e"
+          },
+          "adjustment": "将物理实现从上一版 AShareAnnInf + AShareTTMHistory 改为 AShareMajorEvent/AShareCompanyfilings 提取重大合同金额，并用 AShareTTMAndMRQ 或 AShareIncome 按公告日快照汇总最近四个季度营业收入TTM；保留原公式 sum_252(MAJOR_CONTRACT_AMOUNT)/REVENUE_TTM 和经济机制不变。证据引用 candidate_0005 的 report_s6，避免上一版 Missing evidence；不再依赖预检失败的 AShareTTMHistory 表。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_categorycode",
+                  "s_event_content"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareTypeCode",
+                "columns": [
+                  "s_typcode",
+                  "s_typname",
+                  "s_classification",
+                  "s_origin_typcode"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "oper_rev",
+                  "crncy_code",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文将新签订单视为未来收入的先行变量：新签合同总量收缩意味着未来收入承压，而订单结构向增长业务倾斜可部分对冲收缩。对逐日公告重大合同的公司，用滚动252个交易日已公告重大合同金额合计与最近四个季度营业收入TTM之比，衡量相对现有收入规模的新增合同流入强度。该比值越高，未来收入增长韧性越强；比值越低，订单收缩对未来收入的压制越大。个股差异来自各公司自身重大合同公告金额、公告时点、窗口滚出及收入规模，不使用行业、指数成分或案例公司作为筛选条件。原文的分部结构维度因跨公司业务分部标签无法统一结构化，本主公式先量化可统一观测的订单流总量强度，分部结构仅作为同一机制的解释性维度，不进入公式。",
+      "formula": "sum_252(MAJOR_CONTRACT_AMOUNT) / REVENUE_TTM",
+      "daily_update_variables": [
+        "MAJOR_CONTRACT_AMOUNT"
+      ],
+      "daily_change_mechanism": "每个交易日新增的重大合同公告会改变滚动252日合同金额合计；旧公告满252个交易日后滚出窗口也会改变合计；定期报告发布后 REVENUE_TTM 按公告日更新并改变分母，但日频变化主要由 MAJOR_CONTRACT_AMOUNT 的新增和滚出驱动。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：原文将新签订单作为未来收入先行变量，并指出总量收缩与结构分化对收入增长和业务重心的不同含义。日频上可用上市公司每日重大合同公告按业务分部聚合成订单流代理；截面可比较订单增速和结构。需保留订单披露和订单驱动收入这两个必要条件。",
+          "generalization": {
+            "core_mechanism": "新签订单是未来收入的先行变量。新签合同总量下降预示未来收入承压；订单向能源、环境等高增业务倾斜可部分对冲收缩并改善收入韧性。",
+            "generalized_logic": "适用于定期披露新签订单的建筑/工程类上市公司。用每日重大合同公告按业务分部聚合成订单流和结构信号，比较各股订单增速与结构。机制为行业专属，不要求跨行业覆盖；当公司不披露订单或收入不由订单驱动时失效。",
+            "removed_constraints": [
+              "解除案例公司隧道股份和2026H1特定期间限制：机制适用于有订单披露的建筑/工程公司。",
+              "解除仅用半年报汇总订单的限制：每日重大合同公告可聚合成日频订单流代理。",
+              "解除固定分部标签限制：使用公司自身披露的业务分部，只要保留增长/收缩的结构含义。"
+            ],
+            "retained_constraints": [
+              "公司必须披露新签订单，最好分业务分部；无订单披露则无法度量。",
+              "新签订单需是该公司未来收入的先行变量；若收入非订单驱动则失效。",
+              "分部结构需具有经济含义；随意重分类会破坏机制。"
+            ],
+            "proxies": [
+              "每日重大合同公告金额按分部聚合：代理新签订单流和结构；失效于公告不完整、滞后或不代表总订单。",
+              "半年/季度新签订单汇总：低频校准日频公告代理；更新频率低，仅作辅助。"
+            ],
+            "daily_driver": "每日新增重大合同公告，按业务分部聚合并与历史订单流比较；新订单披露是每日新增信息。",
+            "cross_section": "各建筑/工程公司每日公告订单金额、增速和分部结构不同；能源/环境订单增长强的公司未来收入韧性可能高于轨交/市政订单收缩的公司。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"金额来源优先级错误：AShareMajorEvent 无结构化金额字段时，代码仍优先从 s_event_content 解析金额，并据此排除同日 AShareCompanyfilings；口径要求此时用 AShareCompanyfilings 公告原文抽取重大合同事件金额，AShareMajorEvent 仅用于识别事件与公告时间。应改为按重大合同事件公告匹配 filings 取金额，避免使用事件摘要中的不完整金额。；AShareCompanyfilings 回退范围过宽：代码把标题/摘要含“重大合同|合同金额|中标金额|合同总金额|合同额”的所有公告都作为日频重大合同事件，会纳入定期报告、普通合同等非重大合同公告，导致滚动252日金额虚增；且按股票+公告日排除会误删同日多笔独立重大合同公告。应仅对 AShareMajorEvent 识别出的重大合同公告（或明确重大合同公告类型）做 filings 金额回退，并按公告粒度去重/汇总。；REVENUE_TTM 的报表口径和币种筛选不可靠：代码用文本包含“合并/consolidated”“CNY/RMB/人民币”判断，未命中时保留全部记录并用 keep='last' 去重，可能选中母公司报表或非人民币记录，导致 TTM 错误。应使用 Wind 的 statement_type 和 crncy_code 代码映射选择合并报表、人民币口径；若映射不可得应报 [MAPPING]，不能任意保留最后一条。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"金额来源优先级错误：AShareMajorEvent 无结构化金额字段时，代码仍优先从 s_event_content 解析金额，并据此排除同日 AShareCompanyfilings；口径要求此时用 AShareCompanyfilings 公告原文抽取重大合同事件金额，AShareMajorEvent 仅用于识别事件与公告时间。应改为按重大合同事件公告匹配 filings 取金额，避免使用事件摘要中的不完整金额。\", \"AShareCompanyfilings 回退范围过宽：代码把标题/摘要含“重大合同|合同金额|中标金额|合同总金额|合同额”的所有公告都作为日频重大合同事件，会纳入定期报告、普通合同等非重大合同公告，导致滚动252日金额虚增；且按股票+公告日排除会误删同日多笔独立重大合同公告。应仅对 AShareMajorEvent 识别出的重大合同公告（或明确重大合同公告类型）做 filings 金额回退，并按公告粒度去重/汇总。\", \"REVENUE_TTM 的报表口径和币种筛选不可靠：代码用文本包含“合并/consolidated”“CNY/RMB/人民币”判断，未命中时保留全部记录并用 keep='last' 去重，可能选中母公司报表或非人民币记录，导致 TTM 错误。应使用 Wind 的 statement_type 和 crncy_code 代码映射选择合并报表、人民币口径；若映射不可得应报 [MAPPING]，不能任意保留最后一条。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 40 行 merge_asof 右表需要按 'trade_day' 全局升序。请在参数中显式使用 .sort_values('trade_day', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 同一 report_period 往往存在多条 statement_type（合并/母公司等）和不同 crncy_code 记录，当前用 latest_cum[q]=val 按排序任意覆盖，可能把母公司报表或非人民币口径混入 REVENUE_TTM，导致分母错误；应在构造 TTM 前按统一口径（合并报表、人民币）筛选或确定性地去重为每报告期唯一一条记录。；MAJOR_CONTRACT_AMOUNT 要求“同一公告按业务分部披露时先按股票汇总”，但 _extract_amount 对单条公告文本只用 re.search 返回第一个金额，未把同一公告内多个分部/多份合同金额相加，会系统性低估合同金额；应聚合同一公告内所有可结构化的分部金额后再按股票汇总。；公告原文（AShareCompanyfilings）被无条件并入并与事件表结果求和，仅在“同股票同公告日”去重；当同一合同在 AShareMajorEvent 已抽出金额、又在其后不同日期的公告摘要中再次被抽出时会重复计入。定义要求“事件表无结构化金额时才回退公告原文”，应改为仅在对应公告缺失结构化金额时使用公告原文，或对同一合同做去重。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "69844b39d425d3cd8cbf3568adf64b9114b7dd6163dc8bc063602c2e6c10b89a",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T094023_526572Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "69844b39d425d3cd8cbf3568adf64b9114b7dd6163dc8bc063602c2e6c10b89a",
+    "source_line_count": 319,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "14_500056162_20260829_2066519757564630830.md",
+  "source_index": 65
+}

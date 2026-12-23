@@ -1,0 +1,1419 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 6,
+    "sql": 5,
+    "first": 0,
+    "retried": 2,
+    "daily_rejected": 3,
+    "started": 1797566384.3297684,
+    "tokens": "输入 262,954  输出 421,681  合计 684,635"
+  },
+  "candidate_count": 5,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "龙虎榜资金与游资/机构活跃度",
+      "mechanism": "龙虎榜资金净流入较前周小幅回落但近1个月仍净流入，成交活跃度回落，游资和机构活跃度偏低；行业上交通运输、综合、商贸零售净流入居前，煤炭、电力设备、建筑装饰净流出居前。短期交易资金对流入行业有相对支撑，但活跃度回落意味着持续性弱。",
+      "causal_chain": "龙虎榜净流入行业 -> 短期交易资金流入 -> 相关行业相对收益；成交活跃度回落 -> 持续性弱 -> 预期脉冲式影响。",
+      "observable_variables": [
+        "龙虎榜资金净流入额",
+        "龙虎榜近1个月净流入额",
+        "龙虎榜成交活跃度",
+        "游资活跃度",
+        "机构活跃度",
+        "行业龙虎榜净流入额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s164"
+        },
+        {
+          "source_id": "report_s181"
+        },
+        {
+          "source_id": "report_s183"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确龙虎榜资金净流入行业、游资/机构活跃度回落，并指出短期交易资金对流入行业有相对支撑但持续性弱，有投资判断。龙虎榜个股净流入和活跃度是日频披露，可直接形成个股截面；短期交易资金流入个股/行业有相对收益含义，活跃度影响持续性。",
+      "generalization": {
+        "core_mechanism": "龙虎榜净流入（游资/机构席位）代表短期交易资金需求，流入个股/行业获得相对支撑；成交活跃度回落降低持续性。",
+        "generalized_logic": "对任何有龙虎榜披露的A股，按日计算净买入额/成交额/流通市值、席位类型和活跃度，形成同日截面排序；行业聚合可分解到个股。",
+        "removed_constraints": [
+          "解除特定周、特定行业和案例金额限制。",
+          "解除仅交通运输、综合、商贸零售等案例行业限制。"
+        ],
+        "retained_constraints": [
+          "保留龙虎榜披露事件和净流入方向。",
+          "保留游资/机构席位区分。",
+          "保留成交活跃度对持续性的条件。",
+          "保留短期脉冲属性。"
+        ],
+        "proxies": [
+          "龙虎榜净买入/流通市值、净买入/成交额、游资席位净买入、机构席位净买入、近20日累计净流入、龙虎榜成交活跃度；上榜样本有选择偏差，短期可能反转。"
+        ],
+        "daily_driver": "每日龙虎榜净买入额、买卖席位类型、成交活跃度。",
+        "cross_section": "个股是否上榜、净流入强度、席位结构、市值/流动性调整后的差异。"
+      }
+    },
+    {
+      "entity": "股票型ETF资金流与宽基/行业配置",
+      "mechanism": "股票型ETF总体净流入，但宽基ETF净流入95.78亿元、其他ETF净流出68.51亿元；宽基中创业板指、中证500、中证A500净流入居前，上证50、上证指数、科创100净流出；行业上电子、计算机通信、有色金属净流入，大金融、高端制造净流出。被动资金对宽基和科技/有色形成支撑，对大金融/高端制造形成压力。",
+      "causal_chain": "ETF净流入宽基和科技/有色 -> 被动资金增配 -> 相关指数/行业相对受益；其他ETF及大金融/高端制造流出 -> 相对压力。",
+      "observable_variables": [
+        "股票型ETF净流入额",
+        "宽基ETF净流入额",
+        "其他ETF净流入额",
+        "分指数ETF净流入额",
+        "分行业ETF净流入额",
+        "ETF资金流净流入3MA"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s220"
+        },
+        {
+          "source_id": "report_s239"
+        },
+        {
+          "source_id": "report_s241"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确ETF净流入宽基和科技/有色、流出大金融/高端制造，被动资金对相关指数/行业形成支撑或压力，有投资判断。ETF净流入/份额变化可日频观测，且可通过ETF持仓权重映射到成分股，形成个股被动资金需求截面。",
+      "generalization": {
+        "core_mechanism": "ETF净流入 -> 被动资金按权重增配成分股 -> 相关股票相对受益；ETF净流出 -> 相对压力。",
+        "generalized_logic": "对任何有ETF持仓/权重数据的股票，计算其被净流入ETF覆盖的加权敞口，形成同日截面；宽基/行业ETF流向可分解到个股。",
+        "removed_constraints": [
+          "解除特定周、特定宽基/行业列表和指数成分限制。",
+          "解除仅创业板指、中证500、中证A500等案例限制。"
+        ],
+        "retained_constraints": [
+          "保留ETF净流入方向和被动资金传导。",
+          "保留宽基/行业ETF分类。",
+          "保留ETF持仓权重作为分配依据。"
+        ],
+        "proxies": [
+          "个股ETF持有比例、ETF资金流加权暴露、行业ETF净流入/流通市值、ETF份额变化；持仓披露滞后，ETF流量可能含套利交易。"
+        ],
+        "daily_driver": "每日ETF净申购/赎回、份额变化、成交额。",
+        "cross_section": "个股被净流入ETF持有的权重和ETF资金流强度差异。"
+      }
+    },
+    {
+      "entity": "产业资本行为（重要股东净减持与回购）",
+      "mechanism": "重要股东净减持扩大至53.43亿元、近1个月188.26亿元，增加二级市场股票供给；回购金额66.57亿元、主动回购51.44亿元、回购预案81例/44.52亿元，提供估值支撑。净减持扩大对相关个股/行业形成供给压力，回购活跃对相关公司形成支撑。",
+      "causal_chain": "净减持扩大 -> 二级市场供给增加 -> 股价压力；回购/主动回购 -> 需求与估值支撑 -> 相对受益。",
+      "observable_variables": [
+        "重要股东净减持额",
+        "近1个月净减持额",
+        "本周解禁市值",
+        "回购金额",
+        "主动回购金额",
+        "回购预案数量",
+        "回购预案金额",
+        "行业回购/流通市值",
+        "行业增持额/流通市值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s306"
+        },
+        {
+          "source_id": "report_s321"
+        },
+        {
+          "source_id": "report_s330"
+        },
+        {
+          "source_id": "report_s337"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确重要股东净减持扩大增加二级市场供给、回购和主动回购提供估值支撑，有投资判断。增减持和回购是日频披露的个股事件，可按个股规模缩放形成截面。",
+      "generalization": {
+        "core_mechanism": "重要股东净减持增加可交易供给和负面信号 -> 股价压力；回购/主动回购减少供给并传递低估信号 -> 相对支撑。",
+        "generalized_logic": "对任何有披露的A股，按日计算净减持金额/流通市值、回购金额/市值、回购预案金额，形成同日截面；事件本身保留。",
+        "removed_constraints": [
+          "解除特定周、特定行业和案例金额限制。",
+          "解除仅原文公司/行业限制。"
+        ],
+        "retained_constraints": [
+          "保留重要股东实际增减持披露。",
+          "保留回购执行和回购预案披露。",
+          "保留主动回购区分。",
+          "保留按市值/流通市值缩放。"
+        ],
+        "proxies": [
+          "净减持/流通市值、回购金额/流通市值、回购预案金额/市值、增持金额/流通市值、解禁叠加；公告滞后、样本稀疏，可能与基本面混淆。"
+        ],
+        "daily_driver": "每日增减持公告、回购实施公告、回购预案公告。",
+        "cross_section": "个股净减持强度、回购强度、主动回购占比差异。"
+      }
+    },
+    {
+      "entity": "一级市场募资与解禁供给",
+      "mechanism": "上周一级市场募资87.81亿元，较前周183.20亿元回落；新增IPO 2家、定增7支、可转债3支。募资回落降低股权供给，本周解禁市值约101.84亿元增加潜在供给。一级募资回落对二级流动性压力减轻，解禁对相关标的形成供给压力。",
+      "causal_chain": "一级募资回落 -> 股权供给减少 -> 流动性压力缓解；解禁市值 -> 潜在减持/供给 -> 相关标的价格压力。",
+      "observable_variables": [
+        "一级市场募资额",
+        "IPO家数与募资额",
+        "定增家数与募资额",
+        "可转债家数与募资额",
+        "周度解禁市值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s306"
+        },
+        {
+          "source_id": "report_s362"
+        },
+        {
+          "source_id": "report_s315"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确一级募资回落降低股权供给、解禁增加潜在供给，有供给冲击投资判断。解禁、IPO/定增/可转债发行是日频披露的股票供给事件，可按个股解禁/发行规模相对流通市值形成截面；事件本身驱动收益，保留事件。",
+      "generalization": {
+        "core_mechanism": "一级发行/解禁增加股票供给 -> 流动性/减持压力；募资回落或回购减少供给 -> 压力缓解。",
+        "generalized_logic": "对任何有发行/解禁披露的股票，按日计算解禁市值/流通市值、定增/IPO/可转债募资/市值，形成同日截面；市场总募资仅作背景。",
+        "removed_constraints": [
+          "解除特定周、案例金额和市场总募资限制。",
+          "解除仅原文标的限制。"
+        ],
+        "retained_constraints": [
+          "保留解禁事件。",
+          "保留IPO/定增/可转债发行事件。",
+          "保留供给冲击方向。",
+          "保留按流通市值缩放。"
+        ],
+        "proxies": [
+          "解禁市值/流通市值、定增募资/市值、IPO募资/市值、可转债发行/市值、未来30日解禁占比；解禁不等于减持，发行有折价和事件窗口。"
+        ],
+        "daily_driver": "每日解禁公告/实际解禁、发行公告和募资进度。",
+        "cross_section": "个股解禁/发行供给强度差异。"
+      }
+    },
+    {
+      "entity": "散户资金行业配置",
+      "mechanism": "散户资金净流入非银金融、交通运输和银行，净流出电子、医药生物和机械设备；散户行业流向反映短期交易资金偏好，流入行业相对受益、流出行业承压。",
+      "causal_chain": "散户净流入行业 -> 短期资金需求增加 -> 相对收益；净流出行业 -> 资金撤离 -> 相对压力。",
+      "observable_variables": [
+        "散户行业净流入额",
+        "散户资金净流出总额",
+        "参与交易的投资者数量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s102"
+        },
+        {
+          "source_id": "report_s113"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确散户资金净流入非银金融、交通运输、银行，净流出电子、医药生物、机械设备，体现散户短期资金偏好对行业相对收益的影响。小单/散户资金流可按日计算，行业聚合可日频更新；可下沉到个股，按个股小单净流入/成交额/市值形成同日截面。",
+      "generalization": {
+        "core_mechanism": "散户净流入 -> 短期交易资金需求增加 -> 相对收益；净流出 -> 资金撤离和相对压力。",
+        "generalized_logic": "对任何有日频成交和小单分类的A股，计算散户净流入/成交额/流通市值，形成同日截面；行业配置是聚合特例。",
+        "removed_constraints": [
+          "解除特定行业列表和上周窗口。",
+          "解除行业聚合限制，允许下沉到个股。"
+        ],
+        "retained_constraints": [
+          "保留散户/小单资金流口径。",
+          "保留短期交易资金属性。",
+          "保留净流入方向。"
+        ],
+        "proxies": [
+          "小单净买入/成交额、小单净买入/流通市值、参与交易投资者数量变化、行业聚合；小单分类有误差，短期可能反转。"
+        ],
+        "daily_driver": "每日小单净流入、成交额、投资者参与度。",
+        "cross_section": "个股散户净流入强度和成交占比差异。"
+      }
+    },
+    {
+      "entity": "融资资金行业配置",
+      "mechanism": "融资资金主要净流入电力设备及新能源、通信和基础化工，主要净流出医药、非银行金融和交通运输；杠杆资金行业流向对流入行业形成短期需求支撑，对流出行业形成压力。",
+      "causal_chain": "融资净流入行业 -> 杠杆资金增配 -> 相对受益；融资净流出行业 -> 杠杆资金撤离 -> 相对压力。",
+      "observable_variables": [
+        "融资行业净流入额",
+        "融资资金净流出总额",
+        "融资交易活跃度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s130"
+        },
+        {
+          "source_id": "report_s160"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确融资资金净流入电力设备及新能源、通信、基础化工，净流出医药、非银金融、交通运输，体现杠杆资金行业配置对相对收益的影响。融资净买入、融资余额、融资交易活跃度可按日个股/行业计算，可形成同日截面。",
+      "generalization": {
+        "core_mechanism": "融资净流入 -> 杠杆资金增配 -> 相对受益；融资净流出 -> 杠杆资金撤离和相对压力。",
+        "generalized_logic": "对任何两融标的，按日计算融资净买入/成交额/流通市值、融资余额变化，形成同日截面；行业配置是聚合特例。",
+        "removed_constraints": [
+          "解除特定行业列表和上周窗口。",
+          "解除行业聚合限制，允许下沉到个股。"
+        ],
+        "retained_constraints": [
+          "保留两融标的资格。",
+          "保留融资净买入方向。",
+          "保留杠杆资金属性和活跃度条件。"
+        ],
+        "proxies": [
+          "融资净买入/流通市值、融资余额变化率、融资交易占比、行业聚合；仅覆盖两融标的，强平可能造成被动卖出。"
+        ],
+        "daily_driver": "每日融资净买入、融资余额、融资交易额。",
+        "cross_section": "个股融资净流入强度和杠杆活跃度差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0001",
+      "mechanism": "散户与融资净流出收窄、龙虎榜净流入回暖，表明前期资金负反馈和抛压缓解；但融资活跃度与杠杆未同步扩张，交易型资金修复斜率不稳定，因此对市场上行的支撑偏弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文明确把散户/融资/龙虎榜资金流出收窄与市场抛压缓解、上行弹性受限联系起来，属于市场资金面择时判断；融资余额、龙虎榜净流入、小单资金流有日频来源，可构造每日交易型资金修复指标。但机制和投资判断是市场整体负反馈与上行合力，不是个股相对差异，若仅用市场聚合值无法形成同日个股可比截面，不能在不改变原逻辑的情况下转为个股选择。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "配置型外资净流入扩大，但主要由被动配置型贡献，主动配置型仍净流出；在海外央行年会偏鹰背景下，外资流入持续性有待观察。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文将被动配置型外资流入、主动配置型流出与外资承接持续性联系起来，有投资判断。但EPFR配置型外资及主动/被动拆分是周度或更低频，无法用每日新增观测直接刻画；日频陆股通只能代理外资总量，不能保留主动/被动结构，替换会改变机制。机制是A股市场整体外资承接，不是个股截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "7-8月公募新发呈“数量收窄、结构转向”，红利价值主题新成立只数明显回升（24支，以广义价值因子和红利低波为主），科技硬件侧新发明显回落、软件侧小幅回暖，新能源/电池新发回暖；增量公募资金更偏向红利价值，科技硬件新增资金弱化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确新发基金结构转向红利价值、科技硬件回落、新能源/电池回暖，意味着增量公募资金风格配置变化，可影响风格相对收益。可将个股按红利/价值、科技硬件、新能源等风格暴露形成截面。但新成立基金数量/规模/主题是周度或月度发行统计，基金仓位也是低频，无法用每日新增观测直接刻画；日频行情不能替代新发结构。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "私募备案中A500、中证500指增相对占优，中证1000指增回落，小盘资金容量有所回落；对应中盘/大中盘指增获得增量，小盘风格增量资金减弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文指出A500、中证500指增备案相对占优、中证1000指增回落，对应小盘资金容量下降、中盘/大中盘获得增量，有风格相对投资含义。可按个股市值/指数暴露形成截面。但私募备案数量是周度统计，无每日新增；备案到建仓有时滞，不能日频直接观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "2026Q2长线险资入市比例持续位于高位，权益资产占资金运用余额比例较高，意味着长期资金对权益的配置需求稳定，对市场形成中长期资金支撑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅展示2026Q2险资权益配置比例高位，未给出资金流变化、传导机制或收益判断；仅指标和图表标题不足以构成投资逻辑。且季度低频，无日频新增；只有行业/市场整体比例，无个股截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0009",
+      "mechanism": "QDII ETF净流出收窄，主要净流出中国香港方向，美国、日本方向保持净流入；平均溢价率回升至2.11%。跨境资金偏好从香港转向美日，溢价回升反映局部需求/情绪回暖，但净流出下持续性待观察。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文报告QDII ETF净流出收窄、地区流向和溢价率回升，反映跨境资金偏好和局部需求，有ETF层面投资含义。QDII ETF份额/净流入和溢价率可日频观测。但标的为跨境ETF及海外市场，不是A股个股；无法在不改变机制的情况下映射为A股股票同日截面，若仅在QDII ETF之间比较也不属于target_universe股票截面。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "股票型ETF总体净流入，但宽基ETF净流入95.78亿元、其他ETF净流出68.51亿元；宽基中创业板指、中证500、中证A500净流入居前，上证50、上证指数、科创100净流出；行业上电子、计算机通信、有色金属净流入，大金融、高端制造净流出。被动资金对宽基和科技/有色形成支撑，对大金融/高端制造形成压力。",
+      "reason": "Wind索引没有ETF净申购/赎回、ETF份额、ETF持仓或ETF成分权重的逐股数值表，无法把宽基/行业ETF资金流按日映射到个股。若只使用市场或行业ETF净流入共同值，则所有股票共享同一信号，缺少可观测的个股敞口差异，违反日频截面因子要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确ETF净流入宽基和科技/有色、流出大金融/高端制造，被动资金对相关指数/行业形成支撑或压力，有投资判断。ETF净流入/份额变化可日频观测，且可通过ETF持仓权重映射到成分股，形成个股被动资金需求截面。",
+          "generalization": {
+            "core_mechanism": "ETF净流入 -> 被动资金按权重增配成分股 -> 相关股票相对受益；ETF净流出 -> 相对压力。",
+            "generalized_logic": "对任何有ETF持仓/权重数据的股票，计算其被净流入ETF覆盖的加权敞口，形成同日截面；宽基/行业ETF流向可分解到个股。",
+            "removed_constraints": [
+              "解除特定周、特定宽基/行业列表和指数成分限制。",
+              "解除仅创业板指、中证500、中证A500等案例限制。"
+            ],
+            "retained_constraints": [
+              "保留ETF净流入方向和被动资金传导。",
+              "保留宽基/行业ETF分类。",
+              "保留ETF持仓权重作为分配依据。"
+            ],
+            "proxies": [
+              "个股ETF持有比例、ETF资金流加权暴露、行业ETF净流入/流通市值、ETF份额变化；持仓披露滞后，ETF流量可能含套利交易。"
+            ],
+            "daily_driver": "每日ETF净申购/赎回、份额变化、成交额。",
+            "cross_section": "个股被净流入ETF持有的权重和ETF资金流强度差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "AbnormalTradeNetBuyIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AbnormalTradeNetBuyIntensity",
+            "entity": "当日有龙虎榜披露且成交额为正的A股",
+            "family": "短期交易资金流",
+            "logic": "原文判断龙虎榜资金净流入行业获得短期交易资金相对支撑，净流出行业承压。个股层面，龙虎榜净买入额代表当日异动交易资金的净需求；以当日成交额标准化后，可比较不同规模股票的净流入强度。净买入强度越高，短期交易资金相对支撑越强，预期相对收益越高；净卖出强度越高则相对承压。个股差异来自每只股票自身龙虎榜买卖金额和当日成交额。",
+            "formula": "sum(ABNORMAL_TRADE_BUY_AMOUNT - ABNORMAL_TRADE_SELL_AMOUNT) / TURNOVER_AMOUNT",
+            "operators": {
+              "SUM": "按证券代码和观察日分组，将观察日当日龙虎榜营业部明细中的买入金额减卖出金额求和；同一股票多营业部或多笔明细合并；若当日无有效龙虎榜披露则返回缺失，不填0；成交额必须为正，否则缺失。"
+            },
+            "inputs": {
+              "ABNORMAL_TRADE_BUY_AMOUNT": "个股龙虎榜/交易异动营业部买入金额，人民币元，逐笔披露，按观察日收盘前实际可得版本取当日明细。",
+              "ABNORMAL_TRADE_SELL_AMOUNT": "个股龙虎榜/交易异动营业部卖出金额，人民币元，逐笔披露，按观察日收盘前实际可得版本取当日明细。",
+              "TURNOVER_AMOUNT": "个股当日成交额，人民币元，日频，来自日行情，观察日收盘后可得并用于同日信号计算。"
+            },
+            "daily_update_variables": [
+              "ABNORMAL_TRADE_BUY_AMOUNT",
+              "ABNORMAL_TRADE_SELL_AMOUNT",
+              "TURNOVER_AMOUNT"
+            ],
+            "daily_change_mechanism": "每个交易日新增的龙虎榜营业部买卖明细和当日成交额进入公式；净买入额或成交额变化会直接改变个股信号值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；使用观察日当日龙虎榜披露明细和同日成交额；无披露日不生成该股票信号值。",
+            "comparison": "个股当日龙虎榜净买入额占当日成交额比例；数值越高表示短期异动资金净流入强度越大，同日截面排序比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "龙虎榜仅覆盖发生异动的股票，未上榜股票不填0而保留缺失，避免把无披露当成无资金流。",
+              "营业部买卖金额按披露明细求和，机构/游资席位标签未作为主公式输入，因为席位分类并非统一数值字段；主公式直接检验净流入强度这一原文核心机制。",
+              "市场整体龙虎榜成交活跃度是聚合指标，不进入个股公式；原文关于活跃度回落降低持续性的判断作为短期脉冲属性说明，不另造共同值。",
+              "成交额为0或停牌时视为缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareStrangeTrade",
+                "requirements": [
+                  "证券代码、交易日期、营业部名称、买入金额、卖出金额、披露时间戳；按个股和交易日汇总全部已披露营业部明细",
+                  "金额单位为人民币元；仅使用观察日收盘前已公开的披露版本"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "证券代码、交易日期、当日成交额；成交额单位为人民币元，用于将龙虎榜净买入额标准化为个股当日成交强度"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "ebe6905dbf8cea2c0473d0ada2c65045360a0f5f814ce3ccdf458a51d807e885"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareStrangeTrade 候选表缺少因子定义所需的披露时间戳/公告时点字段（仅有 opdate 更新日期），无法按观察日收盘前实际可得版本取当日龙虎榜明细并避免前视偏差。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareStrangeTrade 候选表缺少因子定义所需的披露时间戳/公告时点字段（仅有 opdate 更新日期），无法按观察日收盘前实际可得版本取当日龙虎榜明细并避免前视偏差。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareStrangeTrade",
+              "requirements": [
+                "证券代码、交易日期、营业部名称、买入金额、卖出金额及 opdate 更新日期；按个股和交易日汇总全部营业部明细",
+                "金额单位为人民币元；仅使用观察日收盘前已公开可得的披露版本，若表内缺少公告时点则需结合公告表核验"
+              ]
+            },
+            {
+              "table": "AShareAnnInf",
+              "requirements": [
+                "证券代码、公告日期、公告时间戳、公告标题/栏目及公告链接；用于匹配观察日龙虎榜/交易异动披露公告并判断收盘前可得性",
+                "提供与 AShareStrangeTrade 的证券代码和交易日期可关联的公告标识或标题信息，避免前视偏差"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "证券代码、交易日期、当日成交额；成交额单位为人民币元，用于将龙虎榜净买入额标准化",
+                "成交额必须为正，否则该股票当日信号缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareStrangeTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "s_strange_bgdate",
+                  "s_strange_enddate",
+                  "s_strange_tradername",
+                  "s_strange_buyamount",
+                  "s_strange_sellamount",
+                  "opdate"
+                ],
+                "date_filter_column": "s_strange_bgdate"
+              },
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_ftxt",
+                  "n_info_fcode",
+                  "n_info_annlink"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断龙虎榜资金净流入行业获得短期交易资金相对支撑，净流出行业承压。个股层面，龙虎榜净买入额代表当日异动交易资金的净需求；以当日成交额标准化后，可比较不同规模股票的净流入强度。净买入强度越高，短期交易资金相对支撑越强，预期相对收益越高；净卖出强度越高则相对承压。个股差异来自每只股票自身龙虎榜买卖金额和当日成交额。",
+      "formula": "sum(ABNORMAL_TRADE_BUY_AMOUNT - ABNORMAL_TRADE_SELL_AMOUNT) / TURNOVER_AMOUNT",
+      "daily_update_variables": [
+        "ABNORMAL_TRADE_BUY_AMOUNT",
+        "ABNORMAL_TRADE_SELL_AMOUNT",
+        "TURNOVER_AMOUNT"
+      ],
+      "daily_change_mechanism": "每个交易日新增的龙虎榜营业部买卖明细和当日成交额进入公式；净买入额或成交额变化会直接改变个股信号值。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确龙虎榜资金净流入行业、游资/机构活跃度回落，并指出短期交易资金对流入行业有相对支撑但持续性弱，有投资判断。龙虎榜个股净流入和活跃度是日频披露，可直接形成个股截面；短期交易资金流入个股/行业有相对收益含义，活跃度影响持续性。",
+          "generalization": {
+            "core_mechanism": "龙虎榜净流入（游资/机构席位）代表短期交易资金需求，流入个股/行业获得相对支撑；成交活跃度回落降低持续性。",
+            "generalized_logic": "对任何有龙虎榜披露的A股，按日计算净买入额/成交额/流通市值、席位类型和活跃度，形成同日截面排序；行业聚合可分解到个股。",
+            "removed_constraints": [
+              "解除特定周、特定行业和案例金额限制。",
+              "解除仅交通运输、综合、商贸零售等案例行业限制。"
+            ],
+            "retained_constraints": [
+              "保留龙虎榜披露事件和净流入方向。",
+              "保留游资/机构席位区分。",
+              "保留成交活跃度对持续性的条件。",
+              "保留短期脉冲属性。"
+            ],
+            "proxies": [
+              "龙虎榜净买入/流通市值、净买入/成交额、游资席位净买入、机构席位净买入、近20日累计净流入、龙虎榜成交活跃度；上榜样本有选择偏差，短期可能反转。"
+            ],
+            "daily_driver": "每日龙虎榜净买入额、买卖席位类型、成交活跃度。",
+            "cross_section": "个股是否上榜、净流入强度、席位结构、市值/流动性调整后的差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"以 s_strange_bgdate 为观察日却用 `opdate <= bgdate` 过滤当日明细会系统性丢数据：龙虎榜通常在异动当日盘后披露或次日入库，opdate 常等于或晚于 bgdate；多日异动（bgdate<enddate）更在期末之后才披露，会导致大量甚至全部当日记录被过滤、因子为空或大面积缺失。应按观察日实际可得的披露版本确定可得时点（允许盘后披露，必要时用 enddate 对齐披露日），仅剔除观察日之后才可得的历史修订，不得误删当日披露明细。；对 (date, instrument) 取 max(opdate) 只保留最新 opdate 批次的去重过于粗糙，会把同一股票当日 opdate 较早但仍属当日披露的其他营业部明细一并删除，导致净买入求和偏小。应仅对同一明细的修订版本去重（或汇总当日全部有效明细），不能按整日最大 opdate 截断明细批次。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"以 s_strange_bgdate 为观察日却用 `opdate <= bgdate` 过滤当日明细会系统性丢数据：龙虎榜通常在异动当日盘后披露或次日入库，opdate 常等于或晚于 bgdate；多日异动（bgdate<enddate）更在期末之后才披露，会导致大量甚至全部当日记录被过滤、因子为空或大面积缺失。应按观察日实际可得的披露版本确定可得时点（允许盘后披露，必要时用 enddate 对齐披露日），仅剔除观察日之后才可得的历史修订，不得误删当日披露明细。\", \"对 (date, instrument) 取 max(opdate) 只保留最新 opdate 批次的去重过于粗糙，会把同一股票当日 opdate 较早但仍属当日披露的其他营业部明细一并删除，导致净买入求和偏小。应仅对同一明细的修订版本去重（或汇总当日全部有效明细），不能按整日最大 opdate 截断明细批次。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码硬编码了 start_date=2020-01-01，并据此过滤交易日历、龙虎榜明细和行情数据，导致 2020 年以前的有效数据被无故丢弃；因子定义未限定起始日期，应使用全部可用交易日或按数据实际覆盖范围计算，不能引入案例专属时间限制。；龙虎榜明细未按观察日收盘前实际可得版本及历史修订进行筛选，代码虽然读取了 opdate 和 AShareAnnInf 的 ann_dt，但未用于选择 as-of 版本或去重，可能把未来修订版本和同一事件的多版本记录重复求和；应按公告/更新可得时间过滤到观察日已披露的最新版本后再汇总。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "去重键包含 s_strange_tradername，会把同一股票同日的多笔同名营业部明细（例如多个“机构专用”机构席位）折叠为一行，丢失其余席位金额，导致净买入额被系统性低估、因子值偏离。应移除以 tradername 为键的修订去重，直接按证券代码和观察日汇总全部营业部明细的（买入-卖出），或仅在有真正唯一行标识时做版本去重。；最终输出被硬编码限制为 date >= 2020-01-01，因子定义与期间并未要求该起点，会无依据截断早于 2020 的有效个股信号，与按每日有效数据确定计算对象、覆盖可随日期变化的要求冲突。应移除该日期下限过滤，按输入覆盖的全部交易日输出。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "RetailSmallOrderNetBuyIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RetailSmallOrderNetBuyIntensity",
+            "entity": "有有效小单买卖金额和正成交额的A股",
+            "family": "散户资金流",
+            "logic": "原文判断散户资金净流入行业获得短期交易资金偏好和相对支撑，净流出行业承压。个股层面，小单净买入额代表散户交易资金的净需求；以当日成交额标准化后，可比较不同股票的散户净流入强度。小单净买入强度越高，短期散户资金相对支撑越强，预期相对收益越高。个股差异来自每只股票自身小单买入、小单卖出和当日成交额。",
+            "formula": "(SMALL_ORDER_BUY_AMOUNT - SMALL_ORDER_SELL_AMOUNT) / TURNOVER_AMOUNT",
+            "operators": {},
+            "inputs": {
+              "SMALL_ORDER_BUY_AMOUNT": "个股当日小单买入金额，人民币元，日频，来自资金流向表，观察日收盘后可得。",
+              "SMALL_ORDER_SELL_AMOUNT": "个股当日小单卖出金额，人民币元，日频，来自资金流向表，观察日收盘后可得。",
+              "TURNOVER_AMOUNT": "个股当日成交额，人民币元，日频，来自日行情；必须为正，否则缺失。"
+            },
+            "daily_update_variables": [
+              "SMALL_ORDER_BUY_AMOUNT",
+              "SMALL_ORDER_SELL_AMOUNT",
+              "TURNOVER_AMOUNT"
+            ],
+            "daily_change_mechanism": "每日小单买入、小单卖出和成交额更新后直接计算净流入强度；任一字段变化会改变个股信号值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；使用观察日当日小单买卖金额和同日成交额。",
+            "comparison": "个股当日小单净买入额占当日成交额比例；数值越高表示散户小单资金净流入强度越大，同日截面排序比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以Wind资金流向表的小单买卖金额作为散户资金代理；小单分类可能存在拆单误差。",
+              "行业聚合不进入主公式，个股自身小单净流入强度形成截面差异。",
+              "成交额为0或停牌时缺失；未参与交易导致无有效资金流时保留缺失。",
+              "原文认为短期交易资金流入有相对支撑，但也提示持续性弱，因子按短期日频信号解释。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMoneyflow",
+                "requirements": [
+                  "证券代码、交易日期、小单买入金额、小单卖出金额；金额单位为人民币元，日频",
+                  "用于度量散户/小单资金的个股净流入强度"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "证券代码、交易日期、当日成交额；成交额单位为人民币元，用于标准化小单净买入额"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "2890ac6873712d3953916ce14ee545df42263e01c3ff41e20f73944a28c6821b"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMoneyflow",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "buy_value_small_order",
+                  "sell_value_small_order"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断散户资金净流入行业获得短期交易资金偏好和相对支撑，净流出行业承压。个股层面，小单净买入额代表散户交易资金的净需求；以当日成交额标准化后，可比较不同股票的散户净流入强度。小单净买入强度越高，短期散户资金相对支撑越强，预期相对收益越高。个股差异来自每只股票自身小单买入、小单卖出和当日成交额。",
+      "formula": "(SMALL_ORDER_BUY_AMOUNT - SMALL_ORDER_SELL_AMOUNT) / TURNOVER_AMOUNT",
+      "daily_update_variables": [
+        "SMALL_ORDER_BUY_AMOUNT",
+        "SMALL_ORDER_SELL_AMOUNT",
+        "TURNOVER_AMOUNT"
+      ],
+      "daily_change_mechanism": "每日小单买入、小单卖出和成交额更新后直接计算净流入强度；任一字段变化会改变个股信号值。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确散户资金净流入非银金融、交通运输、银行，净流出电子、医药生物、机械设备，体现散户短期资金偏好对行业相对收益的影响。小单/散户资金流可按日计算，行业聚合可日频更新；可下沉到个股，按个股小单净流入/成交额/市值形成同日截面。",
+          "generalization": {
+            "core_mechanism": "散户净流入 -> 短期交易资金需求增加 -> 相对收益；净流出 -> 资金撤离和相对压力。",
+            "generalized_logic": "对任何有日频成交和小单分类的A股，计算散户净流入/成交额/流通市值，形成同日截面；行业配置是聚合特例。",
+            "removed_constraints": [
+              "解除特定行业列表和上周窗口。",
+              "解除行业聚合限制，允许下沉到个股。"
+            ],
+            "retained_constraints": [
+              "保留散户/小单资金流口径。",
+              "保留短期交易资金属性。",
+              "保留净流入方向。"
+            ],
+            "proxies": [
+              "小单净买入/成交额、小单净买入/流通市值、参与交易投资者数量变化、行业聚合；小单分类有误差，短期可能反转。"
+            ],
+            "daily_driver": "每日小单净流入、成交额、投资者参与度。",
+            "cross_section": "个股散户净流入强度和成交占比差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码额外限定仅输出 2020-01-01 及之后的交易日，因子定义和输入口径未要求该起始日期，会误删 2020 年以前的有效小单买卖和成交额记录，导致历史因子缺失。应移除该起始日期过滤，按每日有效数据计算。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码额外限定仅输出 2020-01-01 及之后的交易日，因子定义和输入口径未要求该起始日期，会误删 2020 年以前的有效小单买卖和成交额记录，导致历史因子缺失。应移除该起始日期过滤，按每日有效数据计算。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码将输出起始日期硬编码为 2020-01-01，因子定义未要求该日期限制，会误删 2020 年以前的有效交易日和因子值。应移除该硬编码，直接使用输入表与交易日历中可得的完整日期范围；若确有起始日期要求，需在因子定义中明确。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "当前实现按全区间证券列表与交易日历构造笛卡尔面板，导致大量当日无有效小单买卖金额或正成交额的股票/日期也被输出（factor 为 NaN），未按“每日有效数据”和“有有效小单买卖金额且成交额为正的A股”确定计算对象；应改为按同日资金流与行情有效记录合并后计算，仅保留当日满足条件的股票，避免全区间无数据组合展开。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "UpcomingUnlockSupplyOverhang",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "UpcomingUnlockSupplyOverhang",
+            "entity": "有有效限售股解禁日历、收盘价和正成交额的A股",
+            "family": "股票供给冲击",
+            "logic": "原文判断解禁增加潜在股票供给并对相关标的价格形成压力，一级募资回落则降低股权供给和流动性压力。个股层面，未来30个自然日内即将解禁的股份数量按当日收盘价折算为解禁市值，再除以当日成交额，得到解禁供给相对交易流动性的吸收压力。数值越高，潜在供给相对流动性越大，预期相对收益越低；无未来30日解禁计划时记0。个股差异来自每只股票自身解禁日程、收盘价和成交额。",
+            "formula": "forward_sum(UNLOCK_SHARES, 30) * CLOSE_PRICE / TURNOVER_AMOUNT",
+            "operators": {
+              "FORWARD_SUM": "按证券代码分组；在观察日t，对限售股上市流通日期位于(t, t+30个自然日]内且观察日已公告可得的解禁数量求和；若未来30日无解禁计划返回0；min_periods=0；不shift；成交额必须为正，否则缺失。"
+            },
+            "inputs": {
+              "UNLOCK_SHARES": "个股单次限售股解禁数量，股，按观察日已公告的解禁计划版本对齐；同一股票未来30日内多次解禁合并求和。",
+              "CLOSE_PRICE": "个股观察日收盘价，人民币元/股，日频，来自日行情。",
+              "TURNOVER_AMOUNT": "个股观察日成交额，人民币元，日频，来自日行情，用于衡量解禁供给相对交易流动性的压力。"
+            },
+            "daily_update_variables": [
+              "UNLOCK_SHARES",
+              "CLOSE_PRICE",
+              "TURNOVER_AMOUNT"
+            ],
+            "daily_change_mechanism": "每日滚动未来30日窗口使限售解禁计划进入或退出；当日收盘价和成交额变化也会改变解禁供给相对流动性的压力值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；解禁计划窗口为未来30个自然日；当日收盘价和成交额按观察日取值。",
+            "comparison": "未来30日解禁市值占当日成交额倍数；数值越高表示潜在解禁供给相对流动性压力越大，同日截面排序比较。",
+            "expected_direction": -1,
+            "assumptions": [
+              "仅量化限售解禁供给，IPO、定增、可转债发行未纳入主公式：这些发行事件稀疏且缺少统一的逐股日频募资字段，主公式选择有明确个股解禁日历的供给分支。",
+              "解禁不等于实际减持，因子度量潜在供给而非已实现减持。",
+              "未来30日无解禁计划记0；成交额非正或停牌时保留缺失。",
+              "解禁计划使用观察日已公告可得版本，不使用未来修订值回填。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareFreeFloatCalendar",
+                "requirements": [
+                  "证券代码、限售股上市流通日期、解禁数量；按观察日已公告的解禁计划版本取值",
+                  "用于计算未来30个自然日内即将解禁股份数量"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "证券代码、交易日期、收盘价、当日成交额；收盘价单位为人民币元/股，成交额单位为人民币元",
+                  "用于将未来解禁股数估值为解禁市值，并以当日成交额衡量流动性吸收压力"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "c4bc8cbb68cb7d959807c9c2e69587fbc7b85fc6222adb4c8e62dc72d96d83ff"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareFreeFloatCalendar",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_info_listdate",
+                  "s_share_lst",
+                  "s_share_lst_is_ann"
+                ],
+                "date_filter_column": "s_info_listdate"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断解禁增加潜在股票供给并对相关标的价格形成压力，一级募资回落则降低股权供给和流动性压力。个股层面，未来30个自然日内即将解禁的股份数量按当日收盘价折算为解禁市值，再除以当日成交额，得到解禁供给相对交易流动性的吸收压力。数值越高，潜在供给相对流动性越大，预期相对收益越低；无未来30日解禁计划时记0。个股差异来自每只股票自身解禁日程、收盘价和成交额。",
+      "formula": "forward_sum(UNLOCK_SHARES, 30) * CLOSE_PRICE / TURNOVER_AMOUNT",
+      "daily_update_variables": [
+        "UNLOCK_SHARES",
+        "CLOSE_PRICE",
+        "TURNOVER_AMOUNT"
+      ],
+      "daily_change_mechanism": "每日滚动未来30日窗口使限售解禁计划进入或退出；当日收盘价和成交额变化也会改变解禁供给相对流动性的压力值。",
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确一级募资回落降低股权供给、解禁增加潜在供给，有供给冲击投资判断。解禁、IPO/定增/可转债发行是日频披露的股票供给事件，可按个股解禁/发行规模相对流通市值形成截面；事件本身驱动收益，保留事件。",
+          "generalization": {
+            "core_mechanism": "一级发行/解禁增加股票供给 -> 流动性/减持压力；募资回落或回购减少供给 -> 压力缓解。",
+            "generalized_logic": "对任何有发行/解禁披露的股票，按日计算解禁市值/流通市值、定增/IPO/可转债募资/市值，形成同日截面；市场总募资仅作背景。",
+            "removed_constraints": [
+              "解除特定周、案例金额和市场总募资限制。",
+              "解除仅原文标的限制。"
+            ],
+            "retained_constraints": [
+              "保留解禁事件。",
+              "保留IPO/定增/可转债发行事件。",
+              "保留供给冲击方向。",
+              "保留按流通市值缩放。"
+            ],
+            "proxies": [
+              "解禁市值/流通市值、定增募资/市值、IPO募资/市值、可转债发行/市值、未来30日解禁占比；解禁不等于减持，发行有折价和事件窗口。"
+            ],
+            "daily_driver": "每日解禁公告/实际解禁、发行公告和募资进度。",
+            "cross_section": "个股解禁/发行供给强度差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码在最终输出时无条件截取 date >= 2020-01-01，但因子定义未规定该起始日期，会误删 2020 年以前所有有效交易日记录；应移除该日期过滤，按完整交易日历输出。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码在最终输出时无条件截取 date >= 2020-01-01，但因子定义未规定该起始日期，会误删 2020 年以前所有有效交易日记录；应移除该日期过滤，按完整交易日历输出。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码硬编码仅保留 2020-01-01 及之后的交易日和输出，因子定义未限定该起始日期，会误删 2020 年前的有效记录；应移除该日期过滤，按完整 A 股交易日历计算并输出。；解禁数量缺失处理不符合 FORWARD_SUM 的 min_periods=0 口径：当前只要窗口内任一解禁事件数量缺失，就把整个未来 30 日解禁和置为 NaN；应仅对已公告可得的解禁数量求和，缺失值不参与求和，无任何可得解禁计划时记 0。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "未使用 s_share_lst_is_ann 判断解禁数量是否已公告，仅按 ann_dt 可能把未公告或预估的解禁数量纳入计算，造成未来数据；应依据 Wind 字段映射仅保留观察日已公告的解禁数量版本后再求和。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "ImportantHolderNetReductionSupplyPressure",
+      "entity": "流通市值为正且有重要股东增减持披露或过去20个交易日无披露的A股",
+      "family": "产业资本供给压力",
+      "logic": "原文判断重要股东净减持扩大增加二级市场股票供给并形成股价压力；回购和主动回购提供估值支撑。可日频量化且有个股差异的分支是重要股东净减持：过去20个交易日披露的净减持金额越高，相对流通市值的潜在供给压力越大，预期相对收益越低。个股差异来自每只股票自身重要股东净变动股数、成交均价和当日流通市值。若过去20个交易日无有效减持或增持披露，则供给压力记为0。",
+      "formula": "rolling_sum(-IMPORTANT_SHAREHOLDER_NET_CHANGE_SHARES * IMPORTANT_SHAREHOLDER_TRADE_AVG_PRICE, 20) / FLOAT_MARKET_CAP",
+      "operators": {
+        "ROLLING_SUM": "按证券代码分组；先对同一披露日的多笔事件表达式求和，再在观察日t对披露日期位于过去20个A股交易日（含t）的事件值求和；若窗口内无有效事件返回0；min_periods=0；平均成交价缺失的事件剔除；不shift；分母流通市值必须为正，否则缺失。"
+      },
+      "inputs": {
+        "IMPORTANT_SHAREHOLDER_NET_CHANGE_SHARES": "重要股东单次净变动股数，带符号，正为增持、负为减持，按公告披露日实际可得版本对齐；同一事件多股东明细由上游提供。",
+        "IMPORTANT_SHAREHOLDER_TRADE_AVG_PRICE": "重要股东该次增减持的成交均价，人民币元/股，按公告披露日实际可得版本对齐；缺失时该事件不进入求和。",
+        "FLOAT_MARKET_CAP": "个股观察日流通市值，人民币元，日频，来自日行情估值指标，观察日收盘后可得。"
+      },
+      "daily_update_variables": [
+        "IMPORTANT_SHAREHOLDER_NET_CHANGE_SHARES",
+        "IMPORTANT_SHAREHOLDER_TRADE_AVG_PRICE",
+        "FLOAT_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每日新披露的重要股东增减持事件进入20个交易日滚动窗口，旧事件随窗口滚出；同时当日流通市值变化会改变标准化后的供给压力值。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；事件窗口为过去20个A股交易日；事件按公告披露日对齐；当日流通市值按观察日取值。",
+      "comparison": "过去20个交易日重要股东净减持金额占当日流通市值比例；数值越高表示净减持供给压力越大，同日截面排序比较。",
+      "expected_direction": -1,
+      "assumptions": [
+        "回购侧未纳入主公式：Wind索引中没有可直接取用的逐股日频回购金额或回购预案金额数值表，因此本因子只量化重要股东净减持这一有明确数值披露的供给压力分支。",
+        "重要股东增持以负净减持进入公式，和减持方向相反；净减持金额用净变动股数乘以成交均价构造。",
+        "过去20个交易日无有效披露记0，表示无新增产业资本供给压力；流通市值缺失或非正时保留缺失。",
+        "公告披露存在滞后，减持计划不等于实际减持；因子按实际增减持披露而非计划披露计算。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareMjrHolderTrade",
+          "requirements": [
+            "证券代码、公告/披露日期、股东类型、变动方向、净变动股数、成交均价；净变动股数需带符号，正为增持、负为减持；按披露日可得版本对齐",
+            "同一股票同一披露日有多笔重要股东增减持时合并计算"
+          ]
+        },
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "证券代码、交易日期、流通市值；流通市值单位为人民币元，用于将净减持金额标准化为个股流通市值占比"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28",
+          "line_start": 55,
+          "line_end": 55,
+          "quote": "产业资本：上周二级市场重要股东净减持 53.43 亿元，近 1 个月净减持188.26 亿元。回购金额 66.57 亿元，其中主动回购 51.44 亿元；回购预案81 例，预案金额 44.52 亿元。 "
+        },
+        {
+          "source_id": "report_s306",
+          "line_start": 1436,
+          "line_end": 1436,
+          "quote": "上周二级市场重要股东净减持 53.43 亿元，较前周 0.74 亿元扩大；近 1 个月净减持 188.26亿元。本周解禁市值约 101.84 亿元。回购方面，上周股票回购金额 66.57 亿元，其中主动回购 51.44 亿元；回购预案 81 例，预案金额 44.52 亿元。 "
+        },
+        {
+          "source_id": "report_s321",
+          "line_start": 1525,
+          "line_end": 1526,
+          "quote": "#### 图表36： 上周回购金额约为 67 亿元 \n![图表36： 上周回购金额约为 67 亿元 ](report-parsed-markdown/research_parsed/20260901/00/cirs_new/figure/figure_4/16_4545536600_001_4393146483782868582_36.png, \"图中包含一个双Y轴的折线与柱状组合图表。左侧Y轴刻度范围从0到160，单位为“亿元”；右侧Y轴刻度范围从3,500到7,500。X轴显示时间序列，起始日期为2018-05-31，结束日期为2026-04-30，中间标注了多个时间节点如2018-10-31、2019-03-31等。图例位于图表上方，包含三项内容：第一项是灰色填充区域，标注为“回购金额（亿元）”；第二项是深蓝色实线，标注为“Wind全A（右轴）”；第三项是浅蓝色实线，标注为“10周期 移动平均 (回购金额（亿元）)”。图表中灰色柱状图对应左侧Y轴，深蓝色折线和浅蓝色折线对应右侧Y轴。\")"
+        },
+        {
+          "source_id": "report_s330",
+          "line_start": 1574,
+          "line_end": 1575,
+          "quote": "#### 图表38： 上周主动回购金额约为 51 亿元 \n![图表38： 上周主动回购金额约为 51 亿元 ](report-parsed-markdown/research_parsed/20260901/00/cirs_new/figure/figure_4/16_4545536600_001_4393146483782868582_38.png, \"这张图片展示了一个包含柱状图和折线图的金融数据图表。以下是图中所有可见的文字和数值信息："
+        },
+        {
+          "source_id": "report_s337",
+          "line_start": 1633,
+          "line_end": 1634,
+          "quote": "#### 图表39： 上周回购预案金额约为 45 亿元 \n![图表39： 上周回购预案金额约为 45 亿元 ](report-parsed-markdown/research_parsed/20260901/00/cirs_new/figure/figure_4/16_4545536600_001_4393146483782868582_39.png, \"这张图片展示了一个包含柱状图和双折线图的统计图表。以下是图中所有可见的文字和视觉元素信息："
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确重要股东净减持扩大增加二级市场供给、回购和主动回购提供估值支撑，有投资判断。增减持和回购是日频披露的个股事件，可按个股规模缩放形成截面。",
+          "generalization": {
+            "core_mechanism": "重要股东净减持增加可交易供给和负面信号 -> 股价压力；回购/主动回购减少供给并传递低估信号 -> 相对支撑。",
+            "generalized_logic": "对任何有披露的A股，按日计算净减持金额/流通市值、回购金额/市值、回购预案金额，形成同日截面；事件本身保留。",
+            "removed_constraints": [
+              "解除特定周、特定行业和案例金额限制。",
+              "解除仅原文公司/行业限制。"
+            ],
+            "retained_constraints": [
+              "保留重要股东实际增减持披露。",
+              "保留回购执行和回购预案披露。",
+              "保留主动回购区分。",
+              "保留按市值/流通市值缩放。"
+            ],
+            "proxies": [
+              "净减持/流通市值、回购金额/流通市值、回购预案金额/市值、增持金额/流通市值、解禁叠加；公告滞后、样本稀疏，可能与基本面混淆。"
+            ],
+            "daily_driver": "每日增减持公告、回购实施公告、回购预案公告。",
+            "cross_section": "个股净减持强度、回购强度、主动回购占比差异。"
+          }
+        }
+      ],
+      "definition_sha256": "7431d976f8492bef211d76ca945a1cc0143048ccd57c983329bae530f2d27489",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ImportantHolderNetReductionSupplyPressure",
+            "entity": "流通市值为正且有重要股东增减持披露或过去20个交易日无披露的A股",
+            "family": "产业资本供给压力",
+            "logic": "原文判断重要股东净减持扩大增加二级市场股票供给并形成股价压力；回购和主动回购提供估值支撑。可日频量化且有个股差异的分支是重要股东净减持：过去20个交易日披露的净减持金额越高，相对流通市值的潜在供给压力越大，预期相对收益越低。个股差异来自每只股票自身重要股东净变动股数、成交均价和当日流通市值。若过去20个交易日无有效减持或增持披露，则供给压力记为0。",
+            "formula": "rolling_sum(-IMPORTANT_SHAREHOLDER_NET_CHANGE_SHARES * IMPORTANT_SHAREHOLDER_TRADE_AVG_PRICE, 20) / FLOAT_MARKET_CAP",
+            "operators": {
+              "ROLLING_SUM": "按证券代码分组；先对同一披露日的多笔事件表达式求和，再在观察日t对披露日期位于过去20个A股交易日（含t）的事件值求和；若窗口内无有效事件返回0；min_periods=0；平均成交价缺失的事件剔除；不shift；分母流通市值必须为正，否则缺失。"
+            },
+            "inputs": {
+              "IMPORTANT_SHAREHOLDER_NET_CHANGE_SHARES": "重要股东单次净变动股数，带符号，正为增持、负为减持，按公告披露日实际可得版本对齐；同一事件多股东明细由上游提供。",
+              "IMPORTANT_SHAREHOLDER_TRADE_AVG_PRICE": "重要股东该次增减持的成交均价，人民币元/股，按公告披露日实际可得版本对齐；缺失时该事件不进入求和。",
+              "FLOAT_MARKET_CAP": "个股观察日流通市值，人民币元，日频，来自日行情估值指标，观察日收盘后可得。"
+            },
+            "daily_update_variables": [
+              "IMPORTANT_SHAREHOLDER_NET_CHANGE_SHARES",
+              "IMPORTANT_SHAREHOLDER_TRADE_AVG_PRICE",
+              "FLOAT_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新披露的重要股东增减持事件进入20个交易日滚动窗口，旧事件随窗口滚出；同时当日流通市值变化会改变标准化后的供给压力值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件窗口为过去20个A股交易日；事件按公告披露日对齐；当日流通市值按观察日取值。",
+            "comparison": "过去20个交易日重要股东净减持金额占当日流通市值比例；数值越高表示净减持供给压力越大，同日截面排序比较。",
+            "expected_direction": -1,
+            "assumptions": [
+              "回购侧未纳入主公式：Wind索引中没有可直接取用的逐股日频回购金额或回购预案金额数值表，因此本因子只量化重要股东净减持这一有明确数值披露的供给压力分支。",
+              "重要股东增持以负净减持进入公式，和减持方向相反；净减持金额用净变动股数乘以成交均价构造。",
+              "过去20个交易日无有效披露记0，表示无新增产业资本供给压力；流通市值缺失或非正时保留缺失。",
+              "公告披露存在滞后，减持计划不等于实际减持；因子按实际增减持披露而非计划披露计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMjrHolderTrade",
+                "requirements": [
+                  "证券代码、公告/披露日期、股东类型、变动方向、净变动股数、成交均价；净变动股数需带符号，正为增持、负为减持；按披露日可得版本对齐",
+                  "同一股票同一披露日有多笔重要股东增减持时合并计算"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "证券代码、交易日期、流通市值；流通市值单位为人民币元，用于将净减持金额标准化为个股流通市值占比"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "7431d976f8492bef211d76ca945a1cc0143048ccd57c983329bae530f2d27489"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMjrHolderTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "holder_type",
+                  "transact_type",
+                  "transact_quantity",
+                  "avg_price"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_ImportantHolderNetReductionSupplyPressure(df):\n    \"\"\"\n    计算重要股东净减持供给压力因子。\n\n    公式：\n        过去20个A股交易日重要股东净减持金额之和 / 当日流通市值\n\n    其中：\n        净减持金额 = -重要股东净变动股数 × 成交均价\n        IMPORTANT_SHAREHOLDER_NET_CHANGE_SHARES 按定义直接使用带符号的\n        transact_quantity，正为增持、负为减持，不做任何枚举推断或符号猜测。\n\n    事件处理：\n        1. 同一证券同一公告披露日的多笔事件先求和；\n        2. 公告披露日按实际可得时间对齐到下一可用A股交易日；\n        3. 在观察日t对交易日索引位于 [t-19, t] 的事件值求和；\n        4. 窗口内无有效事件时分子记为0；\n        5. 平均成交价缺失的事件剔除；\n        6. 流通市值缺失或非正时因子为NaN。\n\n    返回：\n        date、instrument、factor 三列日频数据，每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareMjrHolderTrade\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"holder_type\",\n            \"transact_type\",\n            \"transact_quantity\",\n            \"avg_price\",\n        ],\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_mv\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    # 检查表和列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列: {missing}\")\n\n    # 使用独立工作表，保持传入数据不变\n    trade_raw = df[\"AShareMjrHolderTrade\"].copy()\n    eod_raw = df[\"AShareEODDerivativeIndicator\"].copy()\n    cal_raw = df[\"AShareCalendar\"].copy()\n\n    # 建立交易日历及交易日索引\n    cal_raw[\"trade_days\"] = pd.to_datetime(\n        cal_raw[\"trade_days\"], errors=\"coerce\"\n    ).dt.normalize()\n    trade_days = (\n        cal_raw[\"trade_days\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if trade_days.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    trade_days_df = pd.DataFrame(\n        {\n            \"trade_dt\": trade_days,\n            \"trade_index\": pd.RangeIndex(len(trade_days)),\n        }\n    )\n    trade_index_map = trade_days_df.set_index(\"trade_dt\")[\"trade_index\"]\n\n    # 处理重要股东增减持事件\n    trade_df = trade_raw[\n        [\"s_info_windcode\", \"ann_dt\", \"transact_quantity\", \"avg_price\"]\n    ].copy()\n    trade_df[\"ann_dt\"] = pd.to_datetime(\n        trade_df[\"ann_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    trade_df[\"transact_quantity\"] = pd.to_numeric(\n        trade_df[\"transact_quantity\"], errors=\"coerce\"\n    )\n    trade_df[\"avg_price\"] = pd.to_numeric(\n        trade_df[\"avg_price\"], errors=\"coerce\"\n    )\n\n    # 平均成交价缺失的事件剔除；公告日、证券代码、净变动股数缺失也剔除\n    trade_df = trade_df.dropna(\n        subset=[\"s_info_windcode\", \"ann_dt\", \"transact_quantity\", \"avg_price\"]\n    ).copy()\n\n    # 严格按传入交易日历处理事件可得时间\n    first_trade_day = trade_days.iloc[0]\n    last_trade_day = trade_days.iloc[-1]\n    trade_df = trade_df[\n        (trade_df[\"ann_dt\"] >= first_trade_day)\n        & (trade_df[\"ann_dt\"] <= last_trade_day)\n    ].copy()\n\n    # 按字段定义，transact_quantity 即带符号净变动股数，正为增持、负为减持\n    trade_df[\"net_change_shares\"] = trade_df[\"transact_quantity\"]\n\n    # 事件值：-净变动股数 × 成交均价\n    trade_df[\"event_value\"] = (\n        -trade_df[\"net_change_shares\"] * trade_df[\"avg_price\"]\n    )\n    trade_df = trade_df.dropna(subset=[\"event_value\"]).copy()\n\n    # 同一证券同一公告披露日的多笔事件先求和\n    event_ann = (\n        trade_df.groupby([\"s_info_windcode\", \"ann_dt\"], as_index=False)[\n            \"event_value\"\n        ]\n        .sum()\n    )\n\n    # 将公告披露日按实际可得时间对齐到首个大于等于公告日的交易日\n    event_ann = event_ann.sort_values(\n        [\"ann_dt\", \"s_info_windcode\"]\n    ).reset_index(drop=True)\n    trade_days_sorted = trade_days_df.sort_values(\n        [\"trade_dt\"]\n    ).reset_index(drop=True)\n\n    mapped_event = pd.merge_asof(\n        event_ann,\n        trade_days_sorted,\n        left_on=\"ann_dt\",\n        right_on=\"trade_dt\",\n        direction=\"forward\",\n    )\n    mapped_event = mapped_event.dropna(subset=[\"trade_dt\"]).copy()\n\n    # 不同公告日若映射到同一可用交易日，再在该交易日汇总\n    event_daily = mapped_event.groupby(\n        [\"s_info_windcode\", \"trade_dt\"], as_index=False\n    )[\"event_value\"].sum()\n    event_daily = event_daily.rename(\n        columns={\"s_info_windcode\": \"instrument\", \"trade_dt\": \"event_date\"}\n    )\n    event_daily[\"trade_index\"] = event_daily[\"event_date\"].map(\n        trade_index_map\n    )\n    event_daily = event_daily.dropna(subset=[\"trade_index\"]).copy()\n    event_daily[\"trade_index\"] = event_daily[\"trade_index\"].astype(int)\n\n    # 按证券、交易日索引排序后计算累计事件金额，用于区间滚动求和\n    event_cum = event_daily.sort_values(\n        [\"instrument\", \"trade_index\"]\n    ).copy()\n    if not event_cum.empty:\n        event_cum[\"cum_event_value\"] = (\n            event_cum.groupby(\"instrument\", sort=False)[\"event_value\"].cumsum()\n        )\n    else:\n        event_cum[\"cum_event_value\"] = pd.Series(dtype=\"float64\")\n\n    # 当日累计事件金额：截至观察日 t 的事件金额累计\n    right_cur = event_cum.sort_values(\n        [\"trade_index\", \"instrument\"]\n    ).reset_index(drop=True)\n\n    # 处理日行情估值指标\n    eod_df = eod_raw[\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_mv\"]\n    ].copy()\n    eod_df[\"trade_dt\"] = pd.to_datetime(\n        eod_df[\"trade_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    eod_df[\"s_dq_mv\"] = pd.to_numeric(\n        eod_df[\"s_dq_mv\"], errors=\"coerce\"\n    )\n    eod_df = eod_df.dropna(\n        subset=[\"s_info_windcode\", \"trade_dt\"]\n    ).copy()\n\n    # 严格使用传入交易日历\n    eod_df = eod_df[eod_df[\"trade_dt\"].isin(trade_days)].copy()\n    eod_df[\"trade_index\"] = eod_df[\"trade_dt\"].map(trade_index_map)\n    eod_df = eod_df.dropna(subset=[\"trade_index\"]).copy()\n    eod_df[\"trade_index\"] = eod_df[\"trade_index\"].astype(int)\n\n    # 每个证券、交易日最多一行\n    eod_df = eod_df.sort_values(\n        [\"trade_dt\", \"s_info_windcode\"]\n    ).reset_index(drop=True)\n    eod_df = eod_df.drop_duplicates(\n        subset=[\"s_info_windcode\", \"trade_dt\"], keep=\"first\"\n    ).copy()\n\n    if eod_df.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    eod_panel = eod_df.rename(\n        columns={\"s_info_windcode\": \"instrument\"}\n    )[[\"instrument\", \"trade_dt\", \"trade_index\", \"s_dq_mv\"]].copy()\n    eod_panel[\"row_id\"] = pd.RangeIndex(len(eod_panel))\n\n    # 截至观察日 t 的累计事件金额\n    left_cur = eod_panel.sort_values(\n        [\"trade_index\", \"instrument\"]\n    ).reset_index(drop=True)\n    merged_cur = pd.merge_asof(\n        left_cur,\n        right_cur[[\"trade_index\", \"instrument\", \"cum_event_value\"]],\n        on=\"trade_index\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    # 截至 t-20 的累计事件金额：在 t 时窗口为 [t-19, t]\n    left_prev = eod_panel[\n        [\"row_id\", \"instrument\", \"trade_index\"]\n    ].copy()\n    left_prev[\"threshold_index\"] = left_prev[\"trade_index\"] - 20\n    left_prev = left_prev.sort_values(\n        [\"threshold_index\", \"instrument\"]\n    ).reset_index(drop=True)\n\n    right_prev = event_cum.rename(\n        columns={\"trade_index\": \"event_trade_index\"}\n    )\n    right_prev = right_prev.sort_values(\n        [\"event_trade_index\", \"instrument\"]\n    ).reset_index(drop=True)\n\n    merged_prev = pd.merge_asof(\n        left_prev,\n        right_prev[\n            [\"event_trade_index\", \"instrument\", \"cum_event_value\"]\n        ],\n        left_on=\"threshold_index\",\n        right_on=\"event_trade_index\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    cur = merged_cur[[\"row_id\", \"cum_event_value\"]].rename(\n        columns={\"cum_event_value\": \"cum_cur\"}\n    )\n    prev = merged_prev[[\"row_id\", \"cum_event_value\"]].rename(\n        columns={\"cum_event_value\": \"cum_prev\"}\n    )\n\n    rolling_df = cur.merge(prev, on=\"row_id\", how=\"left\")\n    rolling_df[\"cum_cur\"] = rolling_df[\"cum_cur\"].fillna(0.0)\n    rolling_df[\"cum_prev\"] = rolling_df[\"cum_prev\"].fillna(0.0)\n    rolling_df[\"rolling_event_sum\"] = (\n        rolling_df[\"cum_cur\"] - rolling_df[\"cum_prev\"]\n    )\n\n    panel = eod_panel.merge(\n        rolling_df[[\"row_id\", \"rolling_event_sum\"]],\n        on=\"row_id\",\n        how=\"left\",\n    )\n    panel[\"rolling_event_sum\"] = panel[\"rolling_event_sum\"].fillna(0.0)\n\n    # 分母流通市值必须为正，否则缺失\n    panel[\"factor\"] = float(\"nan\")\n    valid_mv = panel[\"s_dq_mv\"] > 0\n    panel.loc[valid_mv, \"factor\"] = (\n        panel.loc[valid_mv, \"rolling_event_sum\"]\n        / panel.loc[valid_mv, \"s_dq_mv\"]\n    )\n\n    # 非有限值转为 NaN\n    panel[\"factor\"] = panel[\"factor\"].where(\n        panel[\"factor\"].notna()\n        & (panel[\"factor\"] != float(\"inf\"))\n        & (panel[\"factor\"] != float(\"-inf\")),\n        float(\"nan\"),\n    )\n\n    # 统一输出格式\n    result = panel[[\"trade_dt\", \"instrument\", \"factor\"]].rename(\n        columns={\"trade_dt\": \"date\"}\n    )\n    result = result.sort_values(\n        [\"date\", \"instrument\"]\n    ).reset_index(drop=True)\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareMjrHolderTrade",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "holder_type",
+              "transact_type",
+              "transact_quantity",
+              "avg_price"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_mv"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.holder_type AS \"holder_type\",\n    w.transact_type AS \"transact_type\",\n    w.transact_quantity AS \"transact_quantity\",\n    w.avg_price AS \"avg_price\"\nFROM AShareMjrHolderTrade w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_mv AS \"s_dq_mv\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码将输出硬编码限制为 2020-01-01 及以后，因子定义未要求该日期范围，会误删更早交易日的有效记录；应移除该日期过滤，按日历和行情数据自然覆盖全部可用日期。；净变动股数符号处理使用“只要存在负值就整体视为已带符号，否则用中文‘增/减’推断”的全局启发式，遇到混合正负或非中文枚举会错误改变事件方向；应直接使用定义中带符号的净变动股数字段，或按明确、逐行的 transact_type 映射确定符号，不能猜测编码。"
+          }
+        ]
+      },
+      "source_report": "16_4545536600_001_4393146483782868582.md",
+      "code_file": "ImportantHolderNetReductionSupplyPressure.py",
+      "sql_file": "ImportantHolderNetReductionSupplyPressure.sql"
+    },
+    {
+      "name": "MarginNetBuyIntensity",
+      "entity": "两融标的且有有效融资买入额、融资偿还额和正成交额的A股",
+      "family": "杠杆资金流",
+      "logic": "原文判断融资资金净流入行业获得杠杆资金增配和短期需求支撑，净流出行业面临资金撤离压力。个股层面，融资净买入额等于融资买入减融资偿还，代表杠杆资金当日净增配强度；以成交额标准化后可横向比较。融资净买入强度越高，杠杆资金相对支撑越强，预期相对收益越高。个股差异来自每只两融标的自身融资买入、偿还和成交额。",
+      "formula": "(MARGIN_BUY_AMOUNT - MARGIN_REPAYMENT_AMOUNT) / TURNOVER_AMOUNT",
+      "operators": {},
+      "inputs": {
+        "MARGIN_BUY_AMOUNT": "个股当日融资买入额，人民币元，日频，来自融资融券交易明细，观察日收盘后可得。",
+        "MARGIN_REPAYMENT_AMOUNT": "个股当日融资偿还额，人民币元，日频，来自融资融券交易明细，观察日收盘后可得。",
+        "TURNOVER_AMOUNT": "个股当日成交额，人民币元，日频，来自日行情；必须为正，否则缺失。"
+      },
+      "daily_update_variables": [
+        "MARGIN_BUY_AMOUNT",
+        "MARGIN_REPAYMENT_AMOUNT",
+        "TURNOVER_AMOUNT"
+      ],
+      "daily_change_mechanism": "每日融资买入、融资偿还和成交额更新后直接计算融资净买入强度；任一字段变化会改变个股信号值。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；使用观察日当日融资买入额、融资偿还额和同日成交额。",
+      "comparison": "个股当日融资净买入额占当日成交额比例；数值越高表示杠杆资金净增配强度越大，同日截面排序比较。",
+      "expected_direction": 1,
+      "assumptions": [
+        "仅覆盖两融标的，非两融标的保留缺失；两融资格变化按观察日实际可得状态处理。",
+        "融资净买入定义为融资买入额减融资偿还额；融资余额变化不单独加入，避免同一机制重复计算。",
+        "成交额为0或停牌时缺失；强平可能导致被动卖出，属于杠杆资金机制的噪声。",
+        "市场整体融资交易活跃度和担保比例是聚合指标，不进入个股主公式。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareMarginTrade",
+          "requirements": [
+            "证券代码、交易日期、融资买入额、融资偿还额；金额单位为人民币元，日频",
+            "仅覆盖两融标的，按观察日实际可得版本对齐"
+          ]
+        },
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "证券代码、交易日期、当日成交额；成交额单位为人民币元，用于标准化融资净买入额"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25",
+          "line_start": 49,
+          "line_end": 49,
+          "quote": "杠杆资金：上周融资资金净流出 30.71 亿元，融资余额回落至 26302 亿元，融资交易活跃度降至 8.90%，市场平均担保比例升至 280.34%；电力设备及新能源、通信和基础化工净流入居前； "
+        },
+        {
+          "source_id": "report_s130",
+          "line_start": 405,
+          "line_end": 405,
+          "quote": "融资资金上周净流出 30.71 亿元，较前周 145.76 亿元明显收窄。①融资余额由 26333 亿元回落至 26302 亿元；②融资交易活跃度由 9.21%降至 8.90%；③市场平均担保比例由 278.19%升至 280.34%；④担保物中证券市值与现金比由 15.63 升至 16.96；⑤融资资金主要净流入电力设备及新能源、通信和基础化工，主要净流出医药、非银行金融和交通运输。 "
+        },
+        {
+          "source_id": "report_s160",
+          "line_start": 561,
+          "line_end": 590,
+          "quote": "1.  电力设备及新能源（数据条在0轴上方，高度约16-17）\n2.  通信（数据条在0轴上方，高度约15）\n3.  基础化工（数据条在0轴上方，高度约11）\n4.  有色金属（数据条在0轴上方，高度约10）\n5.  银行（数据条在0轴上方，高度约3）\n6.  传媒（数据条在0轴上方，高度约2-3）\n7.  商贸零售（数据条在0轴上方，高度约2）\n8.  汽车（数据条在0轴上方，高度约2）\n9.  计算机（数据条在0轴上方，高度约1）\n10. 煤炭（数据条在0轴上方，高度约1）\n11. 石油石化（数据条在0轴上方，高度约1）\n12. 轻工制造（数据条在0轴上方，高度约1）\n13. 农林牧渔（数据条在0轴上方，高度约1）\n14. 房地产（数据条在0轴上方，高度略低于1）\n15. 消费者服务（数据条在0轴上方，高度略低于1）\n16. 综合金融（数据条在0轴上方，高度极低）\n17. 综合（数据条在0轴上方，高度极低）\n18. 纺织服装（数据条在0轴下方，高度极低）\n19. 建材（数据条在0轴下方，高度极低）\n20. 钢铁（数据条在0轴下方，高度约-1）\n21. 建筑（数据条在0轴下方，高度约-2）\n22. 食品饮料（数据条在0轴下方，高度约-3）\n23. 电子（数据条在0轴下方，高度约-5）\n24. 机械（数据条在0轴下方，高度约-6）\n25. 家电（数据条在0轴下方，高度约-6）\n26. 电力及公用事业（数据条在0轴下方，高度约-7）\n27. 国防军工（数据条在0轴下方，高度约-9）\n28. 交通运输（数据条在0轴下方，高度约-14）\n29. 非银金融（数据条在0轴下方，高度约-18）\n30. 医药（数据条在0轴下方，高度约-28）\")"
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确融资资金净流入电力设备及新能源、通信、基础化工，净流出医药、非银金融、交通运输，体现杠杆资金行业配置对相对收益的影响。融资净买入、融资余额、融资交易活跃度可按日个股/行业计算，可形成同日截面。",
+          "generalization": {
+            "core_mechanism": "融资净流入 -> 杠杆资金增配 -> 相对受益；融资净流出 -> 杠杆资金撤离和相对压力。",
+            "generalized_logic": "对任何两融标的，按日计算融资净买入/成交额/流通市值、融资余额变化，形成同日截面；行业配置是聚合特例。",
+            "removed_constraints": [
+              "解除特定行业列表和上周窗口。",
+              "解除行业聚合限制，允许下沉到个股。"
+            ],
+            "retained_constraints": [
+              "保留两融标的资格。",
+              "保留融资净买入方向。",
+              "保留杠杆资金属性和活跃度条件。"
+            ],
+            "proxies": [
+              "融资净买入/流通市值、融资余额变化率、融资交易占比、行业聚合；仅覆盖两融标的，强平可能造成被动卖出。"
+            ],
+            "daily_driver": "每日融资净买入、融资余额、融资交易额。",
+            "cross_section": "个股融资净流入强度和杠杆活跃度差异。"
+          }
+        }
+      ],
+      "definition_sha256": "150aa8392f176a1bf00d41bebd8d3de8adf369a225a22da7a1b7eb75ddf380fa",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MarginNetBuyIntensity",
+            "entity": "两融标的且有有效融资买入额、融资偿还额和正成交额的A股",
+            "family": "杠杆资金流",
+            "logic": "原文判断融资资金净流入行业获得杠杆资金增配和短期需求支撑，净流出行业面临资金撤离压力。个股层面，融资净买入额等于融资买入减融资偿还，代表杠杆资金当日净增配强度；以成交额标准化后可横向比较。融资净买入强度越高，杠杆资金相对支撑越强，预期相对收益越高。个股差异来自每只两融标的自身融资买入、偿还和成交额。",
+            "formula": "(MARGIN_BUY_AMOUNT - MARGIN_REPAYMENT_AMOUNT) / TURNOVER_AMOUNT",
+            "operators": {},
+            "inputs": {
+              "MARGIN_BUY_AMOUNT": "个股当日融资买入额，人民币元，日频，来自融资融券交易明细，观察日收盘后可得。",
+              "MARGIN_REPAYMENT_AMOUNT": "个股当日融资偿还额，人民币元，日频，来自融资融券交易明细，观察日收盘后可得。",
+              "TURNOVER_AMOUNT": "个股当日成交额，人民币元，日频，来自日行情；必须为正，否则缺失。"
+            },
+            "daily_update_variables": [
+              "MARGIN_BUY_AMOUNT",
+              "MARGIN_REPAYMENT_AMOUNT",
+              "TURNOVER_AMOUNT"
+            ],
+            "daily_change_mechanism": "每日融资买入、融资偿还和成交额更新后直接计算融资净买入强度；任一字段变化会改变个股信号值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；使用观察日当日融资买入额、融资偿还额和同日成交额。",
+            "comparison": "个股当日融资净买入额占当日成交额比例；数值越高表示杠杆资金净增配强度越大，同日截面排序比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "仅覆盖两融标的，非两融标的保留缺失；两融资格变化按观察日实际可得状态处理。",
+              "融资净买入定义为融资买入额减融资偿还额；融资余额变化不单独加入，避免同一机制重复计算。",
+              "成交额为0或停牌时缺失；强平可能导致被动卖出，属于杠杆资金机制的噪声。",
+              "市场整体融资交易活跃度和担保比例是聚合指标，不进入个股主公式。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMarginTrade",
+                "requirements": [
+                  "证券代码、交易日期、融资买入额、融资偿还额；金额单位为人民币元，日频",
+                  "仅覆盖两融标的，按观察日实际可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "证券代码、交易日期、当日成交额；成交额单位为人民币元，用于标准化融资净买入额"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "150aa8392f176a1bf00d41bebd8d3de8adf369a225a22da7a1b7eb75ddf380fa"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMarginTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_margin_purchwithborrowmoney",
+                  "s_margin_repaymenttobroker"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_MarginNetBuyIntensity(df):\n    \"\"\"\n    计算融资净买入强度因子。\n\n    因子公式：\n        factor = (融资买入额 - 融资偿还额) / 成交额\n\n    口径说明：\n    - 使用观察日当日融资买入额、融资偿还额和同日成交额；\n    - 融资买入额、融资偿还额或成交额缺失时，因子记为缺失；\n    - 成交额小于等于零时，因子记为缺失；\n    - Wind 日行情 s_dq_amount 以千元计，转换为人民币元后参与计算；\n    - 使用 AShareCalendar 中实际可用的交易日，不额外增加固定起始日截断；\n    - 非两融标的或缺少融资交易数据的证券保留为缺失值，不虚构融资数据。\n    \"\"\"\n    required_columns = {\n        \"AShareMarginTrade\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_margin_purchwithborrowmoney\",\n            \"s_margin_repaymenttobroker\",\n        ],\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_amount\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    if not isinstance(df, dict):\n        raise TypeError(\"df 必须为字典，键为原始表名。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少原始表: {table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise KeyError(f\"表 {table} 缺少字段: {missing_cols}\")\n\n    def _to_datetime(series):\n        \"\"\"兼容 datetime、YYYYMMDD 数字/字符串以及常见日期字符串。\"\"\"\n        s = pd.Series(series)\n        if pd.api.types.is_datetime64_any_dtype(s):\n            return pd.to_datetime(s, errors=\"coerce\").dt.normalize()\n\n        if pd.api.types.is_numeric_dtype(s):\n            s2 = s.astype(\"Int64\").astype(\"string\")\n            return pd.to_datetime(\n                s2, format=\"%Y%m%d\", errors=\"coerce\"\n            ).dt.normalize()\n\n        s2 = s.astype(\"string\")\n        out = pd.to_datetime(s2, format=\"%Y%m%d\", errors=\"coerce\")\n        mask = out.isna() & s2.notna()\n        if mask.any():\n            out = out.copy()\n            out.loc[mask] = pd.to_datetime(s2.loc[mask], errors=\"coerce\")\n        return pd.to_datetime(out, errors=\"coerce\").dt.normalize()\n\n    empty_out = pd.DataFrame({\n        \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n        \"instrument\": pd.Series(dtype=\"object\"),\n        \"factor\": pd.Series(dtype=\"float64\"),\n    })\n\n    # 交易日历：保留原始全部可用交易日，不做固定起始日截断。\n    cal = df[\"AShareCalendar\"].copy()\n    cal[\"date\"] = _to_datetime(cal[\"trade_days\"])\n    trade_days = (\n        cal[\"date\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if trade_days.empty:\n        return empty_out\n\n    # 融资融券交易明细。\n    margin = df[\"AShareMarginTrade\"].copy()\n    margin[\"date\"] = _to_datetime(margin[\"trade_dt\"])\n    margin[\"instrument\"] = (\n        margin[\"s_info_windcode\"].astype(\"string\").str.strip().astype(\"object\")\n    )\n    margin[\"margin_buy\"] = pd.to_numeric(\n        margin[\"s_margin_purchwithborrowmoney\"], errors=\"coerce\"\n    )\n    margin[\"margin_repay\"] = pd.to_numeric(\n        margin[\"s_margin_repaymenttobroker\"], errors=\"coerce\"\n    )\n    margin = margin.loc[\n        margin[\"date\"].notna()\n        & margin[\"instrument\"].notna()\n        & margin[\"date\"].isin(trade_days)\n    ].copy()\n\n    # 日行情成交额。Wind 日行情成交额字段 s_dq_amount 以千元计，转换为人民币元。\n    eod = df[\"AShareEODPrices\"].copy()\n    eod[\"date\"] = _to_datetime(eod[\"trade_dt\"])\n    eod[\"instrument\"] = (\n        eod[\"s_info_windcode\"].astype(\"string\").str.strip().astype(\"object\")\n    )\n    eod[\"turnover\"] = pd.to_numeric(\n        eod[\"s_dq_amount\"], errors=\"coerce\"\n    ) * 1000.0\n    eod = eod.loc[\n        eod[\"date\"].notna()\n        & eod[\"instrument\"].notna()\n        & eod[\"date\"].isin(trade_days)\n    ].copy()\n\n    # 去除完全重复的原始记录，再按证券-交易日聚合，保证唯一粒度。\n    margin = margin.drop_duplicates(\n        subset=[\"date\", \"instrument\", \"margin_buy\", \"margin_repay\"]\n    )\n    eod = eod.drop_duplicates(subset=[\"date\", \"instrument\", \"turnover\"])\n\n    if margin.empty:\n        margin_agg = pd.DataFrame({\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"instrument\": pd.Series(dtype=\"object\"),\n            \"margin_buy\": pd.Series(dtype=\"float64\"),\n            \"margin_repay\": pd.Series(dtype=\"float64\"),\n        })\n    else:\n        margin_agg = (\n            margin.groupby([\"date\", \"instrument\"], as_index=False)[\n                [\"margin_buy\", \"margin_repay\"]\n            ]\n            .sum(min_count=1)\n        )\n\n    if eod.empty:\n        eod_agg = pd.DataFrame({\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"instrument\": pd.Series(dtype=\"object\"),\n            \"turnover\": pd.Series(dtype=\"float64\"),\n        })\n    else:\n        eod_agg = (\n            eod.groupby([\"date\", \"instrument\"], as_index=False)[[\"turnover\"]]\n            .sum(min_count=1)\n        )\n\n    if margin_agg.empty and eod_agg.empty:\n        return empty_out\n\n    # 以行情和融资融券明细中实际出现的证券-交易日为观察范围。\n    # 非两融标的会因缺少融资数据而保留为缺失值。\n    keys = pd.concat(\n        [\n            eod_agg[[\"date\", \"instrument\"]],\n            margin_agg[[\"date\", \"instrument\"]],\n        ],\n        ignore_index=True,\n    ).drop_duplicates()\n\n    panel = keys.merge(\n        eod_agg, on=[\"date\", \"instrument\"], how=\"left\", sort=False\n    )\n    panel = panel.merge(\n        margin_agg, on=[\"date\", \"instrument\"], how=\"left\", sort=False\n    )\n\n    panel[\"factor\"] = (\n        (panel[\"margin_buy\"] - panel[\"margin_repay\"]) / panel[\"turnover\"]\n    )\n    panel[\"factor\"] = pd.to_numeric(panel[\"factor\"], errors=\"coerce\")\n\n    invalid = (\n        panel[\"turnover\"].isna()\n        | (panel[\"turnover\"] <= 0)\n        | panel[\"margin_buy\"].isna()\n        | panel[\"margin_repay\"].isna()\n    )\n    panel.loc[invalid, \"factor\"] = float(\"nan\")\n    panel[\"factor\"] = panel[\"factor\"].where(\n        panel[\"factor\"].notna()\n        & (panel[\"factor\"].abs() != float(\"inf\")),\n        float(\"nan\"),\n    )\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    out[\"factor\"] = pd.to_numeric(out[\"factor\"], errors=\"coerce\")\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareMarginTrade",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_margin_purchwithborrowmoney",
+              "s_margin_repaymenttobroker"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_margin_purchwithborrowmoney AS \"s_margin_purchwithborrowmoney\",\n    w.s_margin_repaymenttobroker AS \"s_margin_repaymenttobroker\"\nFROM AShareMarginTrade w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "实现中将 AShareCalendar 截断为 2020-01-01 及以后，并用该日期范围过滤 AShareMarginTrade 和 AShareEODPrices，导致更早交易日的有效两融观测被删除；因子定义未包含该日期限制，应删除固定起始日期过滤，按原始表实际可用交易日计算。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码在最终输出处增加了 2020-01-01 的固定起始日期过滤，因子定义和周期未要求该时间截断，会删除 2020 年以前的有效观测并缩小日期覆盖；应移除该固定日期过滤，按交易日历和有效数据输出全部观察日。"
+          }
+        ]
+      },
+      "source_report": "16_4545536600_001_4393146483782868582.md",
+      "code_file": "MarginNetBuyIntensity.py",
+      "sql_file": "MarginNetBuyIntensity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "22b1b1f2b2cb686d81510860d99a404e649146ea3b88763bb976b5690bc2bef9",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T040442_421110Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "22b1b1f2b2cb686d81510860d99a404e649146ea3b88763bb976b5690bc2bef9",
+    "source_line_count": 2361,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 14,
+    "Semantic_Review": 14,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "16_4545536600_001_4393146483782868582.md",
+  "source_index": 138
+}

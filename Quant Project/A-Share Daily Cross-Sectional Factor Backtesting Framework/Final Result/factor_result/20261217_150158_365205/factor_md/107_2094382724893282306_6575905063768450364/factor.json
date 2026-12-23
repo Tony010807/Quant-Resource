@@ -1,0 +1,619 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 2,
+    "sql": 2,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 12,
+    "started": 1797490967.5863411,
+    "tokens": "输入 189,329  输出 457,834  合计 647,163"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "华峰测控归母净利润与扣非净利润的背离（盈利质量）",
+      "mechanism": "公司投资私募股权基金及芯联集成股票等，2026年上半年合计产生公允价值变动收益1.99亿元，增厚了利润；同期归母净利润4.2亿元、同比+112.6%，扣非净利2.4亿元、同比+39.1%，归母净利率56.4%（同比+19.7pct）而扣非净利率32.9%（同比+0.2pct）。",
+      "causal_chain": "原文明确指出公允价值变动收益增厚利润。传导路径是：非经常性公允价值变动收益计入利润→归母净利润增速被放大→归母净利率大幅抬升而扣非净利率基本持平→若以归母增速定价会高估主业景气度。预期投资含义是，归母与扣非增速差、归母净利率与扣非净利率之差扩大，意味着盈利质量下降、利润对投资资产价格敏感；扣非增速与扣非净利率才是主业景气的度量。",
+      "observable_variables": [
+        "公允价值变动收益（亿元）",
+        "归母净利润及同比增速",
+        "扣非净利润及同比增速",
+        "归母净利率及同比变化",
+        "扣非净利率及同比变化",
+        "归母与扣非净利润增速差"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确非经常性公允价值变动收益增厚归母利润，归母与扣非增速及净利率背离指向盈利质量下降，具备投资含义；上市股权持仓可按日市值重估，形成与机制直接相关的日频代理，故日频成立；各公司持仓相对利润的规模差异可做截面。需限制在可披露上市持仓，私募股权等非日频部分为代理局限。",
+      "generalization": {
+        "core_mechanism": "非经常性公允价值变动收益计入利润，放大归母净利润增速和归母净利率，而扣非净利润增速和扣非净利率更接近主业景气；两者背离越大，盈利质量越低。",
+        "generalized_logic": "适用于持有上市股权或其他可市值重估资产的公司；以每日市值变动/滚动扣非净利润衡量非经常性收益占比，高占比意味着归母利润对投资资产价格更敏感，主业景气应看扣非口径。",
+        "removed_constraints": [
+          "解除仅限华峰测控及芯联集成持仓的限制",
+          "解除仅限2026年上半年报告期的限制",
+          "允许将非经常性收益来源从私募股权和个股持仓推广至其他可日频重估的上市股权持仓"
+        ],
+        "retained_constraints": [
+          "必须保留非经常性公允价值变动收益增厚归母利润这一机制",
+          "需要区分归母与扣非口径，并披露可重估持仓",
+          "私募股权等非日频资产不能直接日频化，只能作为代理局限"
+        ],
+        "proxies": [
+          "以公司披露的上市股权持仓每日市值变动/滚动扣非净利润作为非经常性公允价值收益代理；捕捉非经常性收益对归母利润的增厚，失效于持仓未披露、私募股权等非日频资产占主导或市场已充分剔除时。"
+        ],
+        "daily_driver": "上市股权持仓每日市值变动，可结合滚动扣非净利润归一化。",
+        "cross_section": "各公司上市股权持仓相对扣非净利润的规模及每日公允价值变动差异。"
+      }
+    },
+    {
+      "entity": "华峰测控盈利预测上调（分析师预测修正）",
+      "mechanism": "当前行业景气度上行，公司8200/8300等产品快速放量，报告上调2026-2027年归母净利润至8.6/10.5亿元（原预测为7.2/8.6亿元），新增2028年归母净利润预测14.9亿元，分别对应PE为92/76/53倍，维持“买入”评级。",
+      "causal_chain": "原文投资判断为行业景气上行叠加产品放量，盈利预测上调并维持买入评级。传导路径是：行业景气与产品放量→盈利预测上调→每股收益预期提高→高估值被增长消化→股价相对基准上行。预期投资含义是，盈利预测上调幅度与上调方向可作为基本面超预期的修正信号，需与扣非口径及非经常性收益拆分后使用。",
+      "observable_variables": [
+        "归母净利润预测值（2026E/2027E/2028E）",
+        "盈利预测上调幅度",
+        "对应PE",
+        "投资评级",
+        "扣非口径利润预测（如有）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s21"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将行业景气与产品放量→盈利预测上调→EPS预期提高→股价相对基准上行联系，具备投资含义；分析师预测修正可按日新增，形成日频信号；各股修正方向与幅度可同日比较。需拆分扣非和非经常性收益，避免评级或目标价噪声。",
+      "generalization": {
+        "core_mechanism": "行业景气和产品放量推动盈利预测上调，每股收益预期提高，高估值被增长消化，进而驱动股价相对基准上行。",
+        "generalized_logic": "适用于有分析师覆盖的公司；盈利预测修正的方向和幅度可作为基本面超预期的日频信号，但需与扣非口径及非经常性收益拆分后使用。",
+        "removed_constraints": [
+          "解除仅限华峰测控的案例范围",
+          "解除仅限2026-2028年预测期的限制",
+          "允许将盈利预测修正推广至其他有分析师覆盖的股票"
+        ],
+        "retained_constraints": [
+          "必须保留盈利预测上调→EPS预期提高→股价相对基准上行的传导",
+          "需要分析师预测数据，并区分归母与扣非口径",
+          "评级本身不能单独作为信号，需使用预测修正幅度和方向"
+        ],
+        "proxies": [
+          "分析师一致预期或个股盈利预测的每日修正幅度与方向；需拆分扣非及非经常性收益，失效于覆盖不足、预测滞后或评级/目标价噪声。"
+        ],
+        "daily_driver": "每日新增或更新的分析师盈利预测及修正幅度。",
+        "cross_section": "同日各股盈利预测修正方向与幅度差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "AI产业快速发展使芯片测试复杂度显著提升，单颗器件的测试时长与测试成本随之增加，市场对高端SoC测试设备的需求持续释放；2026年上半年国内SoC测试机市场规模约42-44亿元，同比增加17%-19%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备AI产业→芯片测试复杂度提升→高端SoC测试设备需求→公司订单与收入增长的传导，但市场规模、测试时长和测试成本均为半年度或定性数据，缺乏与机制直接相关的每日新增观测；日频AI指数属于无关行情。可按公司SoC测试收入敞口做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "中国市场虽增长迅猛，但高端测试设备国产化率较低，为本土企业向SoC和存储测试拓展提供广阔空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备高端测试设备国产化率低→本土厂商产品成熟度提升→客户验证导入→国产份额提升→收入增长的传导，但国产化率和客户验证进度为低频或事件驱动数据，缺乏每日新增观测。可按公司高端产品敞口做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "公司8600机台面向高性能SoC芯片测试，拥有更多测试通道数和更高测试频率，完善产品线并拓宽可测试范围；2026年上半年持续推进客户端导入与验证，产品性能已获客户验证认可，目前已进入小批量装机阶段。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备8600面向高性能SoC→客户端验证通过→小批量装机→批量订单与收入增长的传导，但验证和装机进度为事件驱动或定期披露，缺乏每日新增观测。可推广至其他半导体设备公司的新品验证/装机节点做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司凭借8200、8300系列产品多年深耕积淀，与国内主流封装测试厂商、芯片设计企业搭建起成熟的产业协作生态，客户绑定程度高；两款平台获客户与行业认可，设备装机规模连年快速增长，全球装机量已突破9000台，预计年内有望跨越10000台关口。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备客户绑定与产业协作生态→产品迭代获认可→全球装机量连年增长→存量复购与新增订单→收入增长的传导，但累计装机量和年装机台数为年度/定期数据，缺乏每日新增观测。可按公司装机保有量和客户结构做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "据SEMI，2026年全球测试设备规模将达到153亿美元，同比增加31%，继续保持增长势头；国内测试设备市场2026年上半年整体规模约87-90亿元，同比增长14%-16%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备全球及国内测试设备市场规模扩张→设备采购上行→测试设备公司收入随行业β增长的传导，但市场规模为年度/半年度数据，缺乏每日新增观测。可按公司收入对行业景气的敏感度做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "2026年上半年国内存储测试机市场约24-26亿元，同比增加21%-24%，增速高于测试设备整体；高端测试设备国产化率较低，为本土企业向存储测试拓展提供空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备存储测试机市场高增+国产化率低→本土企业向存储测试拓展→新增可服务市场→收入增量的传导，但市场规模和国产化率为低频数据，缺乏每日新增观测。可按公司存储测试收入敞口做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "上半年公司营收快速增长，销售费用摊薄，销售费用率同比-3.3pct；但同时持续加大研发投入，研发费用率达25.6%，同比+4.9pct，综合来看期间费用率同比+4.0pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将收入快增、销售费用率下降与研发费用率上升联系到经营杠杆和利润率变化，具备投资含义；但费用率数据为半年度/季度披露，缺乏每日新增观测。可按公司费用结构和经营杠杆做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "2026年上半年毛利率74.7%、同比持平；2026Q2毛利率74.35%、同比+0.01pct、环比-0.95pct，高且稳定的毛利率伴随收入快增。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将高且稳定的毛利率与收入增长传导至利润、毛利率下行指向价格竞争或产品结构恶化，具备投资含义；但毛利率为季度/半年度数据，缺乏每日新增观测。可按公司毛利率稳定性做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "2026Q2收入4.7亿元、同比+38.6%、环比+71.7%；归母净利润3.2亿元、同比+140.6%、环比+241.8%；扣非净利1.7亿元、同比+37.7%、环比+135.7%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将单季收入与扣非利润环比加速联系到订单确认、景气上行和全年预期上修，具备投资含义；但单季环比数据为季度披露，缺乏每日新增观测。可按公司单季经营动能做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "报告风险提示“下游封测行业景气不及预期”，反向表明下游封测行业景气是公司测试设备需求的前置驱动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文以风险提示反向说明下游封测景气→封测厂产能扩张与设备采购→测试机订单→公司收入，具备投资含义；但景气、产能利用率和资本开支为月度/季度数据，缺乏每日新增观测。可按公司对封测资本开支的敞口做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "报告风险提示“海外订单拓展不及预期”；同时公司全球装机量已突破9000台，显示其客户基础覆盖全球市场。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将海外订单拓展与全球装机、海外收入增长联系，具备投资含义；但海外订单金额、客户验证进度和海外收入占比为事件驱动或定期披露数据，缺乏每日新增观测。可按公司海外收入敞口做截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "公司持续加大研发投入，2026年上半年研发费用率达25.6%、同比+4.9pct；同期8200/8300平台通过持续产品迭代与性能优化获得客户与行业认可，8600产品性能已得到客户验证认可并进入小批量装机阶段。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将研发投入→产品迭代与性能优化→新品客户验证→产品线拓宽→未来收入增长联系，具备投资含义；但研发费用率、新品验证和装机节点为定期或事件驱动数据，缺乏每日新增观测。可按公司研发强度和管线进度做截面，但日频信号不成立。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "ConsensusProfitRevisionIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ConsensusProfitRevisionIntensity",
+            "entity": "具备有效一致预期净利润当前值与同财年前期快照及当日总市值的股票",
+            "family": "分析师预期修正",
+            "logic": "原文判断为行业景气度上行叠加产品快速放量，公司上调2026-2027年归母净利润预测（7.2/8.6亿元上调至8.6/10.5亿元），并新增下一年预测，对应PE由高估值向增长消化方向回落，维持买入。传导路径是：行业景气与产品放量被分析师识别→盈利预测上调→每股收益预期提高→当前估值被增长消化→股价相对基准上行。推广到任意有分析师覆盖的个股：单位市值所获得的盈利预期上调幅度越大，说明基本面超预期越强、估值消化越快，预期收益越高。个股差异来自各公司自身一致预期净利润在最近窗口内的修正金额相对其市值的规模：景气上行、订单或产品放量的公司修正为正且强度高，景气下行公司为负。评级与目标价不进入公式，避免评级噪声。",
+            "formula": "safe_divide(CONSENSUS_NETPROFIT_FY1 - CONSENSUS_NETPROFIT_FY1_PRIOR60D, TOTAL_MARKET_CAP)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股逐日计算分子除以分母；分母（总市值）为空、为零或为负时返回缺失；分子可正可负，保留原符号，不做截断或缩尾"
+            },
+            "inputs": {
+              "CONSENSUS_NETPROFIT_FY1": "每只股票自身观察日实际可得的一致预期归母净利润，取与该日所跟踪财年标签一致的最新一致预测值，单位元，日频更新，无分析师覆盖或当日无有效预测时保留缺失",
+              "CONSENSUS_NETPROFIT_FY1_PRIOR60D": "每只股票自身在观察日前第60个A股交易日、与该日所跟踪财年标签完全一致的一致预期归母净利润快照，单位元，由上游按该历史时点实际可得版本提供，不得用最新值回填；财年标签发生滚动切换的观察日该股置为缺失",
+              "TOTAL_MARKET_CAP": "每只股票自身观察日收盘总市值，单位元，日频，来自A股日行情估值指标，取当日收盘可得值，停牌或无当日行情时保留缺失"
+            },
+            "daily_update_variables": [
+              "CONSENSUS_NETPROFIT_FY1",
+              "TOTAL_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新增或更新的分析师盈利预测直接改变一致预期当前值，使分子在研报发布日跳变；同时观察日收盘总市值每日变动进入分母，两者共同使信号在每个交易日按最新可得信息重新计算，无研报更新的股票分子不变但分母仍随当日市值变化，从而在同一观察日形成可排序的截面差异",
+            "low_frequency_dependency": false,
+            "period": "日频输出，以A股交易日为观察日；修正窗口为观察日与其前第60个交易日的一致预期快照之差，前瞻净利润取观察日可得的最新一致预测，市值取观察日收盘",
+            "comparison": "横截面比较各股近60个交易日一致预期净利润修正额占当日总市值的比例，以估值尺度归一化使不同规模公司可比；基准为自身60个交易日前的同财年一致预期快照，而非行业或指数均值",
+            "expected_direction": 1,
+            "assumptions": [
+              "60个交易日为研究约定窗口，用于度量近期修正方向与强度；原文只描述一次上调事件，未给出窗口，改换窗口不改变机制但会改变数值。",
+              "一致预期与其历史快照须由上游按观察日实际可得版本提供；若数据库仅保留最新一致预测而无历史时点快照，则该股当日缺失，不用价格变动或日历插值替代。",
+              "财年标签必须前后一致；当一致预期跟踪的财年随日历推进发生滚动切换时，为避免不同预测期相减造成口径断层，该股在切换日置为缺失。",
+              "以总市值作分母而不用预测净利润本身作基数，是为衡量上调幅度相对估值消化的强度，并使信号具备日频可更新的观测；该选择属研究约定。",
+              "隐含假设分析师预测上调包含行业景气与产品放量的真实信息而非评级噪声；原文要求评级本身不能单独作为信号，本因子未纳入评级与目标价。",
+              "无分析师覆盖、覆盖机构过少导致一致预期缺失或异常、上市不足60个交易日、当日停牌的股票保留缺失，不做行业填补。"
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "d4751b863815c5a10b090807a9bf173cfb74b6be802672e72807e9aedcc45841"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "s_est_yeartype",
+                  "net_profit_avg"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断为行业景气度上行叠加产品快速放量，公司上调2026-2027年归母净利润预测（7.2/8.6亿元上调至8.6/10.5亿元），并新增下一年预测，对应PE由高估值向增长消化方向回落，维持买入。传导路径是：行业景气与产品放量被分析师识别→盈利预测上调→每股收益预期提高→当前估值被增长消化→股价相对基准上行。推广到任意有分析师覆盖的个股：单位市值所获得的盈利预期上调幅度越大，说明基本面超预期越强、估值消化越快，预期收益越高。个股差异来自各公司自身一致预期净利润在最近窗口内的修正金额相对其市值的规模：景气上行、订单或产品放量的公司修正为正且强度高，景气下行公司为负。评级与目标价不进入公式，避免评级噪声。",
+      "formula": "safe_divide(CONSENSUS_NETPROFIT_FY1 - CONSENSUS_NETPROFIT_FY1_PRIOR60D, TOTAL_MARKET_CAP)",
+      "daily_update_variables": [
+        "CONSENSUS_NETPROFIT_FY1",
+        "TOTAL_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每日新增或更新的分析师盈利预测直接改变一致预期当前值，使分子在研报发布日跳变；同时观察日收盘总市值每日变动进入分母，两者共同使信号在每个交易日按最新可得信息重新计算，无研报更新的股票分子不变但分母仍随当日市值变化，从而在同一观察日形成可排序的截面差异",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将行业景气与产品放量→盈利预测上调→EPS预期提高→股价相对基准上行联系，具备投资含义；分析师预测修正可按日新增，形成日频信号；各股修正方向与幅度可同日比较。需拆分扣非和非经常性收益，避免评级或目标价噪声。",
+          "generalization": {
+            "core_mechanism": "行业景气和产品放量推动盈利预测上调，每股收益预期提高，高估值被增长消化，进而驱动股价相对基准上行。",
+            "generalized_logic": "适用于有分析师覆盖的公司；盈利预测修正的方向和幅度可作为基本面超预期的日频信号，但需与扣非口径及非经常性收益拆分后使用。",
+            "removed_constraints": [
+              "解除仅限华峰测控的案例范围",
+              "解除仅限2026-2028年预测期的限制",
+              "允许将盈利预测修正推广至其他有分析师覆盖的股票"
+            ],
+            "retained_constraints": [
+              "必须保留盈利预测上调→EPS预期提高→股价相对基准上行的传导",
+              "需要分析师预测数据，并区分归母与扣非口径",
+              "评级本身不能单独作为信号，需使用预测修正幅度和方向"
+            ],
+            "proxies": [
+              "分析师一致预期或个股盈利预测的每日修正幅度与方向；需拆分扣非及非经常性收益，失效于覆盖不足、预测滞后或评级/目标价噪声。"
+            ],
+            "daily_driver": "每日新增或更新的分析师盈利预测及修正幅度。",
+            "cross_section": "同日各股盈利预测修正方向与幅度差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"前60日快照的财年标签取的是 prior_date 当日的最小 s_est_yeartype（cons_tracked 的 min 标签），而不是观察日所跟踪财年标签在 prior_date 的对应值。这会导致财年标签滚动切换后 60 个交易日内，即使新财年在 prior_date 已有预测，也会因 current_fy_label != prior_fy_label 被错误置为缺失，与“与该日所跟踪财年标签完全一致”的口径不符。应按观察日跟踪标签在 prior_date 查找同标签快照，而非用 prior_date 的最小标签做相等校验。；面板日期范围以 mcap 的 first_date/last_date 为准（mcap 缺失时回退 cons 范围），会把“当日无行情但一致预期存在”的交易日整行剔除，而口径要求停牌或无当日行情时保留缺失（NaN 行）。应保证观察日按 A 股交易日完整展开，仅将缺失市值置为 NaN，而不是通过范围裁剪丢弃这些日期。\", \"evaluation\": {\"static_warnings\": [\"L146 PD015 Use `.merge` method instead of `pd.merge` function. They have equivalent functionality.\", \"L177 PD011 Use `.to_numpy()` instead of `.values`\"], \"attempts\": 3, \"review\": {\"errors\": [\"前60日快照的财年标签取的是 prior_date 当日的最小 s_est_yeartype（cons_tracked 的 min 标签），而不是观察日所跟踪财年标签在 prior_date 的对应值。这会导致财年标签滚动切换后 60 个交易日内，即使新财年在 prior_date 已有预测，也会因 current_fy_label != prior_fy_label 被错误置为缺失，与“与该日所跟踪财年标签完全一致”的口径不符。应按观察日跟踪标签在 prior_date 查找同标签快照，而非用 prior_date 的最小标签做相等校验。\", \"面板日期范围以 mcap 的 first_date/last_date 为准（mcap 缺失时回退 cons 范围），会把“当日无行情但一致预期存在”的交易日整行剔除，而口径要求停牌或无当日行情时保留缺失（NaN 行）。应保证观察日按 A 股交易日完整展开，仅将缺失市值置为 NaN，而不是通过范围裁剪丢弃这些日期。\"], \"warnings\": [\"逐股票 Python 循环构建面板（ranges.itertuples 内逐行生成子日期）在股票数量大时较慢，可考虑用向量化方式（如按股票范围与日历做区间展开）替代，减少循环开销。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码用 `report_date.dt.year` 派生财年标签，而原始表已提供 `s_est_yeartype` 字段，且因子定义要求“与该日所跟踪财年标签一致”。应直接使用 `s_est_yeartype` 作为财年标签，而非从报告日年份推断，否则在报告日年份与财年类型不一致的记录上会取错快照，导致分子口径错误。；财年标签滚动切换的判定用“日历年份变化”（`date.dt.year.ne(prev_date.dt.year)`）作为代理，但因子要求的是“所跟踪财年标签发生滚动切换的观察日置为缺失”。当一致预期跟踪的财年并非在每年首个交易日切换时，该判定会错误地将部分观察日置为缺失或漏置缺失，应基于实际财年标签的切换来判定。；总市值去重使用 `groupby([\"date\",\"instrument\"]).mean()` 对重复记录取均值，而因子要求“取当日收盘可得值”。若同一 (date, instrument) 存在多条记录，均值会引入非真实收盘值，应明确取当日唯一收盘值（如保留最后一条或按可得值规则选取），避免人为平均。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 231 行 merge_asof 右表需要按 'snap_date' 全局升序。请在参数中显式使用 .sort_values('snap_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "NonRecurringEarningsQualitySpread",
+      "entity": "同时具备归母与扣非净利润TTM及当日总市值有效数据的股票",
+      "family": "盈利质量与利润结构",
+      "logic": "原文明确指出公司投资私募股权基金及上市股权等产生公允价值变动收益，增厚了归母净利润，使归母净利率同比大幅抬升而扣非净利率基本持平，因此归母口径会高估主业景气度，扣非口径才反映主业。将该机制推广到任意个股：非经常性损益（归母净利润减扣非净利润）中包含了公允价值变动等可重估、非主业收益，其相对公司整体估值（总市值）的规模越大，说明投资者为每单位市值所获得的利润中越大比例来自非主业、对投资资产价格敏感的部分，盈利质量越低，主业景气越应看扣非口径。个股差异来自各公司自身非经常性损益金额与其市值的相对规模：持有大额可重估资产、非经常性收益占利润比重高的公司该值高，主业驱动型公司该值接近零或为负。预期投资含义是，该值越高，未来以归母口径定价被证伪、利润向扣非口径回归的风险越大，预期收益越低。",
+      "formula": "safe_divide(PARENT_NETPROFIT_TTM - DEDUCTED_NETPROFIT_TTM, TOTAL_MARKET_CAP)",
+      "operators": {
+        "SAFE_DIVIDE": "逐股逐日计算分子除以分母；分母（总市值）为空、为零或为负时返回缺失，不做截断、不填补、不使用行业或全样本均值替代；分子可正可负，保留原符号"
+      },
+      "inputs": {
+        "PARENT_NETPROFIT_TTM": "每只股票自身最近一期已公告财务报表的归属母公司股东净利润滚动12个月值，单位元，季度更新，按公告日与观察日对齐取观察日实际可得版本，不使用全样本最新修正值回填，缺失保留",
+        "DEDUCTED_NETPROFIT_TTM": "每只股票自身同一报告期的扣除非经常性损益后归属母公司股东净利润滚动12个月值，单位元，季度更新，与PARENT_NETPROFIT_TTM同口径同时点对齐，公司未披露扣非口径时保留缺失，不用归母值替代",
+        "TOTAL_MARKET_CAP": "每只股票自身观察日收盘总市值，单位元，日频，来自A股日行情估值指标，取当日收盘可得值，停牌或无当日行情时保留缺失"
+      },
+      "daily_update_variables": [
+        "TOTAL_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "TTM利润在财报公告日更新并在两次公告之间保持不变，观察日收盘总市值每日变动并直接进入分母，因此同一股票的信号值逐日随市值变化而变化；不同股票因非经常性损益金额与市值规模不同，在同一观察日形成可排序的截面差异",
+      "low_frequency_dependency": true,
+      "period": "日频输出，以A股交易日为观察日；利润分子取观察日实际可得的最新公告期TTM（基期为上年同期或最近四个季度，不足时缺失），市值取观察日收盘；不设额外回看窗口",
+      "comparison": "横截面比较各股非经常性损益TTM占总市值的比例，衡量非经常性利润相对整体估值的规模；无外部基准，值越高代表盈利质量越低、归母口径对主业景气的代表性越差",
+      "expected_direction": -1,
+      "assumptions": [
+        "原文仅给出单公司案例的非经常性公允价值变动收益金额，未定义TTM与市值归一化口径；本因子以（归母TTM－扣非TTM）/总市值作为可逐股逐日计算的统一代理，属研究约定。",
+        "以总市值而非营业收入或扣非利润作分母，是为使非经常性收益规模与投资者实际支付的估值尺度可比，并使信号具备日频可更新的观测；该归一化不改变原文盈利质量机制。",
+        "原文提及的私募股权基金等非上市资产重估无法日频化，本因子只度量非经常性损益在利润与估值中的存量占比，不度量其每日公允价值变动，属代理局限。",
+        "预期方向为负基于原文'若以归母增速定价会高估主业景气度'的判断；若市场已充分识别非经常性收益，则该信号失效，方向不确定时不应据此交易。",
+        "上市公司未披露扣非净利润、无TTM数据、无当日市值或上市不足一个完整报告期的，保留缺失，不做插值或行业填补。",
+        "非经常性损益还可能来自政府补助、资产处置等，本因子不做来源拆分，只要机制上属于归母与扣非背离即纳入度量。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26",
+          "line_start": 69,
+          "line_end": 69,
+          "quote": "上半年公司营收快速增长，销售费用摊薄，销售费用率同比-3.3pct；但同时公司持续加大研发投入，研发费用率达 25.6%，同比+4.9pct，综合来看公司期间费用率同比+4.0pct。此外公司投资私募股权基金及芯联集成股票等，合计产生公允价值变动收益 1.99 亿元，增厚了利润。"
+        },
+        {
+          "source_id": "report_s24",
+          "line_start": 65,
+          "line_end": 65,
+          "quote": "【26H1】收入 7.4 亿元，yoy+38.2%；归母净利润 4.2 亿元，yoy+112.6%；扣非净利 2.4亿元，yoy+39.1%；毛利率 74.7%，同比持平；归母净利率 56.4%，yoy+19.7pct；扣非净利率 32.9%，yoy+0.2pct。"
+        },
+        {
+          "source_id": "report_s40",
+          "line_start": 162,
+          "line_end": 216,
+          "quote": "| 利润表| | | | 单位:百万元 |\n| --- | --- | --- | --- | --- |\n| 会计年度| 2025A| 2026E| 2027E| 2028E |\n| 营业收入| 1,346| 1,839| 2,626| 3,609 |\n| 营业成本| 353| 498| 752| 1,058 |\n| 税金及附加| 14| 22| 31| 43 |\n| 销售费用| 157| 213| 289| 379 |\n| 管理费用| 65| 85| 118| 162 |\n| 研发费用| 266| 386| 491| 574 |\n| 财务费用| -35| -57| -58| -45 |\n| 信用减值损失| -12| -7| -9| -9 |\n| 资产减值损失| -2| -1| -1| -1 |\n| 公允价值变动收益| 46| 180| 50| 50 |\n| 投资收益| 0| 1| 0| 0 |\n| 其他收益| 23| 23| 43| 60 |\n| 营业利润| 583| 888| 1,086| 1,538 |\n| 营业外收入| 0| 0| 0| 0 |\n| 营业外支出| 0| 0| 0| 0 |\n| 利润总额| 583| 888| 1,086| 1,538 |\n| 所得税| 47| 27| 33| 47 |\n| 净利润| 536| 861| 1,053| 1,491 |\n| 少数股东损益| 0| 0| 0| 0 |\n| 归属母公司净利润| 536| 861| 1,053| 1,491 |\n| NOPLAT| 504| 806| 997| 1,448 |\n| EPS（摊薄）| 3.96| 4.29| 5.24| 7.43 |\n| 主要财务比率| | | |  |\n| --- | --- | --- | --- | --- |\n| 会计年度| 2025A| 2026E| 2027E| 2028E |\n| 成长能力| | | |  |\n| 营业收入增长率| 48.7%| 36.6%| 42.8%| 37.4% |\n| EBIT 增长率| 76.7%| 51.6%| 23.7%| 45.3% |\n| 归母公司净利润增长率| 60.5%| 60.6%| 22.3%| 41.6% |\n| 获利能力| | | |  |\n| 毛利率| 73.8%| 72.9%| 71.4%| 70.7% |\n| 净利率| 39.8%| 46.8%| 40.1%| 41.3% |\n| ROE| 13.1%| 17.7%| 17.9%| 20.4% |\n| ROIC| 16.2%| 18.8%| 18.7%| 21.3% |\n| 偿债能力| | | |  |\n| 资产负债率| 9.2%| 8.7%| 10.9%| 12.3% |\n| 债务权益比| 2.8%| 3.1%| 4.8%| 5.3% |\n| 流动比率| 11.2| 9.4| 7.1| 6.3 |\n| 速动比率| 10.2| 8.5| 6.2| 5.4 |\n| 营运能力| | | |  |\n| 总资产周转率| 0.3| 0.3| 0.4| 0.4 |\n| 应收账款周转天数| 118| 120| 115| 118 |\n| 应付账款周转天数| 70| 67| 60| 64 |\n| 存货周转天数| 243| 247| 232| 240 |\n| 每股指标（元）| | | |  |\n| 每股收益| 3.96| 4.29| 5.24| 7.43 |\n| 每股经营现金流| 1.51| 1.57| 2.11| 4.05 |\n| 每股净资产| 30.09| 24.13| 29.17| 36.40 |\n| 估值比率| | | |  |\n| P/E| 148| 92| 76| 53 |\n| P/B| 19| 16| 14| 11 |\n| EV/EBITDA| 40| 27| 21| 15 |"
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确非经常性公允价值变动收益增厚归母利润，归母与扣非增速及净利率背离指向盈利质量下降，具备投资含义；上市股权持仓可按日市值重估，形成与机制直接相关的日频代理，故日频成立；各公司持仓相对利润的规模差异可做截面。需限制在可披露上市持仓，私募股权等非日频部分为代理局限。",
+          "generalization": {
+            "core_mechanism": "非经常性公允价值变动收益计入利润，放大归母净利润增速和归母净利率，而扣非净利润增速和扣非净利率更接近主业景气；两者背离越大，盈利质量越低。",
+            "generalized_logic": "适用于持有上市股权或其他可市值重估资产的公司；以每日市值变动/滚动扣非净利润衡量非经常性收益占比，高占比意味着归母利润对投资资产价格更敏感，主业景气应看扣非口径。",
+            "removed_constraints": [
+              "解除仅限华峰测控及芯联集成持仓的限制",
+              "解除仅限2026年上半年报告期的限制",
+              "允许将非经常性收益来源从私募股权和个股持仓推广至其他可日频重估的上市股权持仓"
+            ],
+            "retained_constraints": [
+              "必须保留非经常性公允价值变动收益增厚归母利润这一机制",
+              "需要区分归母与扣非口径，并披露可重估持仓",
+              "私募股权等非日频资产不能直接日频化，只能作为代理局限"
+            ],
+            "proxies": [
+              "以公司披露的上市股权持仓每日市值变动/滚动扣非净利润作为非经常性公允价值收益代理；捕捉非经常性收益对归母利润的增厚，失效于持仓未披露、私募股权等非日频资产占主导或市场已充分剔除时。"
+            ],
+            "daily_driver": "上市股权持仓每日市值变动，可结合滚动扣非净利润归一化。",
+            "cross_section": "各公司上市股权持仓相对扣非净利润的规模及每日公允价值变动差异。"
+          }
+        }
+      ],
+      "definition_sha256": "0dc9c558187462b86affbc29ec764c3b096ff39b2e68ab16bf604ecb850ebe7e",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "NonRecurringEarningsQualitySpread",
+            "entity": "同时具备归母与扣非净利润TTM及当日总市值有效数据的股票",
+            "family": "盈利质量与利润结构",
+            "logic": "原文明确指出公司投资私募股权基金及上市股权等产生公允价值变动收益，增厚了归母净利润，使归母净利率同比大幅抬升而扣非净利率基本持平，因此归母口径会高估主业景气度，扣非口径才反映主业。将该机制推广到任意个股：非经常性损益（归母净利润减扣非净利润）中包含了公允价值变动等可重估、非主业收益，其相对公司整体估值（总市值）的规模越大，说明投资者为每单位市值所获得的利润中越大比例来自非主业、对投资资产价格敏感的部分，盈利质量越低，主业景气越应看扣非口径。个股差异来自各公司自身非经常性损益金额与其市值的相对规模：持有大额可重估资产、非经常性收益占利润比重高的公司该值高，主业驱动型公司该值接近零或为负。预期投资含义是，该值越高，未来以归母口径定价被证伪、利润向扣非口径回归的风险越大，预期收益越低。",
+            "formula": "safe_divide(PARENT_NETPROFIT_TTM - DEDUCTED_NETPROFIT_TTM, TOTAL_MARKET_CAP)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股逐日计算分子除以分母；分母（总市值）为空、为零或为负时返回缺失，不做截断、不填补、不使用行业或全样本均值替代；分子可正可负，保留原符号"
+            },
+            "inputs": {
+              "PARENT_NETPROFIT_TTM": "每只股票自身最近一期已公告财务报表的归属母公司股东净利润滚动12个月值，单位元，季度更新，按公告日与观察日对齐取观察日实际可得版本，不使用全样本最新修正值回填，缺失保留",
+              "DEDUCTED_NETPROFIT_TTM": "每只股票自身同一报告期的扣除非经常性损益后归属母公司股东净利润滚动12个月值，单位元，季度更新，与PARENT_NETPROFIT_TTM同口径同时点对齐，公司未披露扣非口径时保留缺失，不用归母值替代",
+              "TOTAL_MARKET_CAP": "每只股票自身观察日收盘总市值，单位元，日频，来自A股日行情估值指标，取当日收盘可得值，停牌或无当日行情时保留缺失"
+            },
+            "daily_update_variables": [
+              "TOTAL_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "TTM利润在财报公告日更新并在两次公告之间保持不变，观察日收盘总市值每日变动并直接进入分母，因此同一股票的信号值逐日随市值变化而变化；不同股票因非经常性损益金额与市值规模不同，在同一观察日形成可排序的截面差异",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；利润分子取观察日实际可得的最新公告期TTM（基期为上年同期或最近四个季度，不足时缺失），市值取观察日收盘；不设额外回看窗口",
+            "comparison": "横截面比较各股非经常性损益TTM占总市值的比例，衡量非经常性利润相对整体估值的规模；无外部基准，值越高代表盈利质量越低、归母口径对主业景气的代表性越差",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文仅给出单公司案例的非经常性公允价值变动收益金额，未定义TTM与市值归一化口径；本因子以（归母TTM－扣非TTM）/总市值作为可逐股逐日计算的统一代理，属研究约定。",
+              "以总市值而非营业收入或扣非利润作分母，是为使非经常性收益规模与投资者实际支付的估值尺度可比，并使信号具备日频可更新的观测；该归一化不改变原文盈利质量机制。",
+              "原文提及的私募股权基金等非上市资产重估无法日频化，本因子只度量非经常性损益在利润与估值中的存量占比，不度量其每日公允价值变动，属代理局限。",
+              "预期方向为负基于原文'若以归母增速定价会高估主业景气度'的判断；若市场已充分识别非经常性收益，则该信号失效，方向不确定时不应据此交易。",
+              "上市公司未披露扣非净利润、无TTM数据、无当日市值或上市不足一个完整报告期的，保留缺失，不做插值或行业填补。",
+              "非经常性损益还可能来自政府补助、资产处置等，本因子不做来源拆分，只要机制上属于归母与扣非背离即纳入度量。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "0dc9c558187462b86affbc29ec764c3b096ff39b2e68ab16bf604ecb850ebe7e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "net_profit_excl_min_int_inc",
+                  "net_profit_after_ded_nr_lp"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_NonRecurringEarningsQualitySpread(df):\n    \"\"\"\n    计算非经常性损益盈利质量价差因子。\n\n    因子定义：\n        factor = safe_divide(PARENT_NETPROFIT_TTM - DEDUCTED_NETPROFIT_TTM,\n                             TOTAL_MARKET_CAP)\n\n    其中：\n        PARENT_NETPROFIT_TTM     为观察日实际可得的最新公告期归母净利润TTM；\n        DEDUCTED_NETPROFIT_TTM   为同一证券、同一报告期、同一公告时点可得的\n                                 扣非归母净利润TTM；\n        TOTAL_MARKET_CAP         为观察日收盘总市值，Wind 市值字段按万元转元。\n\n    财务数据按实际公告日对齐，TTM 仅在所需报告期均已在观察时点公告时计算，\n    不使用未来数据回填。总市值非正或缺失时分母无效，因子保留 NaN。\n    \"\"\"\n    required_columns = {\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"statement_type\",\n            \"ann_dt\",\n            \"actual_ann_dt\",\n            \"net_profit_excl_min_int_inc\",\n            \"net_profit_after_ded_nr_lp\",\n        ],\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_val_mv\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    # 检查输入表和列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列: {missing}\")\n\n    def _empty_result():\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    def _unique_or_nan(s):\n        \"\"\"同一键下若值唯一则保留；含缺失混杂或多个不同值时返回 NaN。\"\"\"\n        return s.iloc[0] if s.drop_duplicates().size == 1 else float(\"nan\")\n\n    def _finalize(panel):\n        \"\"\"统一整理输出格式。\"\"\"\n        result = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n        result[\"date\"] = pd.to_datetime(result[\"date\"], errors=\"coerce\").dt.normalize()\n        result[\"instrument\"] = result[\"instrument\"].astype(str).str.strip()\n        result = result.dropna(subset=[\"date\", \"instrument\"])\n        result = result.drop_duplicates([\"date\", \"instrument\"])\n        result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        return result\n\n    # -------------------- 交易日历 --------------------\n    cal = df[\"AShareCalendar\"].copy()\n    cal[\"trade_days\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\").dt.normalize()\n    trade_days = (\n        cal[\"trade_days\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if trade_days.empty:\n        return _empty_result()\n\n    # -------------------- 日行情估值指标 --------------------\n    eod = df[\"AShareEODDerivativeIndicator\"].copy()\n    eod[\"trade_dt\"] = pd.to_datetime(eod[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    eod = eod.dropna(subset=[\"trade_dt\"])\n    eod[\"s_info_windcode\"] = eod[\"s_info_windcode\"].astype(str).str.strip()\n\n    # Wind 的 s_val_mv 为万元，公式单位为元，统一换算为元\n    eod[\"s_val_mv\"] = pd.to_numeric(eod[\"s_val_mv\"], errors=\"coerce\") * 10000.0\n\n    # 严格使用传入的 A 股交易日历\n    eod = eod[eod[\"trade_dt\"].isin(trade_days)]\n    eod = eod.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"trade_dt\": \"date\",\n            \"s_val_mv\": \"total_market_cap\",\n        }\n    )\n    eod = eod[[\"date\", \"instrument\", \"total_market_cap\"]]\n\n    if eod.empty:\n        return _empty_result()\n\n    # 同一证券同一交易日如有多行，值唯一则保留，否则置缺失\n    eod = eod.groupby([\"date\", \"instrument\"], as_index=False, sort=False).agg(\n        total_market_cap=(\"total_market_cap\", _unique_or_nan)\n    )\n\n    # 无当日总市值的记录不作为可计算对象\n    eod = eod.dropna(subset=[\"total_market_cap\"]).copy()\n    if eod.empty:\n        return _empty_result()\n\n    # -------------------- 财务利润表 --------------------\n    income = df[\"AShareIncome\"].copy()\n    income[\"s_info_windcode\"] = income[\"s_info_windcode\"].astype(str).str.strip()\n    income[\"report_period\"] = pd.to_datetime(\n        income[\"report_period\"], errors=\"coerce\"\n    ).dt.normalize()\n    income[\"actual_ann_dt\"] = pd.to_datetime(\n        income[\"actual_ann_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n\n    income = income.dropna(\n        subset=[\"s_info_windcode\", \"report_period\", \"actual_ann_dt\"]\n    )\n\n    if income.empty:\n        panel = eod.copy()\n        panel[\"factor\"] = float(\"nan\")\n        return _finalize(panel)\n\n    # 依据 statement_type 选取累计合并口径报表。\n    # Wind 常见累计合并报表代码为 408001000；同时兼容中文描述形式。\n    st = (\n        income[\"statement_type\"]\n        .astype(str)\n        .str.strip()\n        .str.replace(r\"\\.0$\", \"\", regex=True)\n    )\n    consolidated_mask = st.eq(\"408001000\") | (\n        st.str.contains(\"合并\", na=False)\n        & ~st.str.contains(\"单季|母公司\", na=False, regex=True)\n    )\n    selected = income.loc[consolidated_mask].copy()\n    if not selected.empty:\n        income = selected\n\n    income[\"parent_cum\"] = pd.to_numeric(\n        income[\"net_profit_excl_min_int_inc\"], errors=\"coerce\"\n    )\n    income[\"deducted_cum\"] = pd.to_numeric(\n        income[\"net_profit_after_ded_nr_lp\"], errors=\"coerce\"\n    )\n\n    income = income.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"actual_ann_dt\": \"avail_date\",\n        }\n    )\n\n    income_versions = income[\n        [\"instrument\", \"report_period\", \"avail_date\", \"parent_cum\", \"deducted_cum\"]\n    ].copy()\n\n    # 同一证券、报告期、公告日下若存在多行，值唯一则保留，否则置缺失\n    income_versions = income_versions.groupby(\n        [\"instrument\", \"report_period\", \"avail_date\"],\n        as_index=False,\n        sort=False,\n    ).agg(\n        parent_cum=(\"parent_cum\", _unique_or_nan),\n        deducted_cum=(\"deducted_cum\", _unique_or_nan),\n    )\n\n    if income_versions.empty:\n        panel = eod.copy()\n        panel[\"factor\"] = float(\"nan\")\n        return _finalize(panel)\n\n    # -------------------- 构造公告事件与当时最新报告期 --------------------\n    # 每个公告日可能披露一个或多个报告期，取该公告日已披露的最大报告期。\n    daily_is = income_versions.groupby(\n        [\"instrument\", \"avail_date\"], as_index=False, sort=False\n    )[\"report_period\"].max()\n\n    daily_is = daily_is.sort_values([\"instrument\", \"avail_date\"]).reset_index(drop=True)\n\n    # 在公告日序列上取截至当日已公告的最大报告期\n    daily_is[\"_report_int\"] = daily_is[\"report_period\"].astype(\"int64\")\n    daily_is[\"_current_int\"] = daily_is.groupby(\n        \"instrument\", sort=False\n    )[\"_report_int\"].cummax()\n    daily_is[\"current_report_period\"] = pd.to_datetime(daily_is[\"_current_int\"])\n\n    events = daily_is[\n        [\"instrument\", \"avail_date\", \"current_report_period\"]\n    ].rename(columns={\"avail_date\": \"event_date\"})\n    events = (\n        events.drop_duplicates([\"instrument\", \"event_date\"])\n        .sort_values([\"event_date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    base = events[\n        [\"instrument\", \"event_date\", \"current_report_period\"]\n    ].copy()\n    base[\"quarter\"] = base[\"current_report_period\"].dt.quarter\n    base[\"year\"] = base[\"current_report_period\"].dt.year\n\n    req_current = base[\n        [\"instrument\", \"event_date\", \"current_report_period\"]\n    ].rename(columns={\"current_report_period\": \"report_period\"})\n    req_current[\"role\"] = \"current\"\n\n    mask_q123 = base[\"quarter\"].isin([1, 2, 3])\n\n    # Q1-Q3 计算 TTM 时需要上一年度年报累计值\n    req_prior_annual = base.loc[\n        mask_q123, [\"instrument\", \"event_date\", \"year\"]\n    ].copy()\n    req_prior_annual[\"report_period\"] = pd.NaT\n    if not req_prior_annual.empty:\n        req_prior_annual[\"year\"] = req_prior_annual[\"year\"].astype(int)\n        req_prior_annual[\"report_period\"] = pd.to_datetime(\n            (req_prior_annual[\"year\"] - 1).astype(str) + \"-12-31\"\n        )\n    req_prior_annual[\"role\"] = \"prior_annual\"\n\n    # Q1-Q3 计算 TTM 时需要上年同期累计值\n    req_prior_same = base.loc[\n        mask_q123, [\"instrument\", \"event_date\", \"current_report_period\"]\n    ].copy()\n    req_prior_same[\"report_period\"] = pd.NaT\n    if not req_prior_same.empty:\n        req_prior_same[\"report_period\"] = (\n            req_prior_same[\"current_report_period\"] - pd.DateOffset(years=1)\n        )\n    req_prior_same[\"role\"] = \"prior_same\"\n\n    required = pd.concat(\n        [\n            req_current[[\"instrument\", \"event_date\", \"role\", \"report_period\"]],\n            req_prior_annual[[\"instrument\", \"event_date\", \"role\", \"report_period\"]],\n            req_prior_same[[\"instrument\", \"event_date\", \"role\", \"report_period\"]],\n        ],\n        ignore_index=True,\n    )\n\n    # -------------------- 按事件日取当时可得的最新组件版本 --------------------\n    merged = required.merge(\n        income_versions,\n        on=[\"instrument\", \"report_period\"],\n        how=\"left\",\n    )\n    merged = merged[merged[\"avail_date\"] <= merged[\"event_date\"]]\n\n    if merged.empty:\n        ttm_event = base[\n            [\"instrument\", \"event_date\", \"current_report_period\", \"quarter\"]\n        ].copy()\n        for col in [\n            \"current_parent\",\n            \"prior_annual_parent\",\n            \"prior_same_parent\",\n            \"current_deducted\",\n            \"prior_annual_deducted\",\n            \"prior_same_deducted\",\n        ]:\n            ttm_event[col] = float(\"nan\")\n    else:\n        merged = merged.sort_values(\n            [\"instrument\", \"event_date\", \"role\", \"avail_date\"]\n        ).reset_index(drop=True)\n\n        # 每个事件日、每个角色取当时已公告的最新版本\n        latest = merged.groupby(\n            [\"instrument\", \"event_date\", \"role\"], sort=False\n        ).tail(1)\n\n        def _pivot_metric(value_col, prefix):\n            p = latest.pivot_table(\n                index=[\"instrument\", \"event_date\"],\n                columns=\"role\",\n                values=value_col,\n                aggfunc=\"first\",\n            ).reset_index()\n            p.columns.name = None\n            p = p.rename(\n                columns={\n                    \"current\": f\"current_{prefix}\",\n                    \"prior_annual\": f\"prior_annual_{prefix}\",\n                    \"prior_same\": f\"prior_same_{prefix}\",\n                }\n            )\n            return p\n\n        parent_pivot = _pivot_metric(\"parent_cum\", \"parent\")\n        deducted_pivot = _pivot_metric(\"deducted_cum\", \"deducted\")\n\n        ttm_event = base[\n            [\"instrument\", \"event_date\", \"current_report_period\", \"quarter\"]\n        ].merge(\n            parent_pivot,\n            on=[\"instrument\", \"event_date\"],\n            how=\"left\",\n        ).merge(\n            deducted_pivot,\n            on=[\"instrument\", \"event_date\"],\n            how=\"left\",\n        )\n\n        for col in [\n            \"current_parent\",\n            \"prior_annual_parent\",\n            \"prior_same_parent\",\n            \"current_deducted\",\n            \"prior_annual_deducted\",\n            \"prior_same_deducted\",\n        ]:\n            if col not in ttm_event.columns:\n                ttm_event[col] = float(\"nan\")\n\n    # -------------------- 计算 TTM --------------------\n    ttm_event[\"parent_ttm\"] = float(\"nan\")\n    ttm_event[\"deducted_ttm\"] = float(\"nan\")\n\n    # Q4：年报累计值即 TTM\n    q4_mask = ttm_event[\"quarter\"].eq(4)\n    ttm_event.loc[q4_mask, \"parent_ttm\"] = ttm_event.loc[q4_mask, \"current_parent\"]\n    ttm_event.loc[q4_mask, \"deducted_ttm\"] = ttm_event.loc[\n        q4_mask, \"current_deducted\"\n    ]\n\n    # Q1-Q3：当前累计 + 上一年年报累计 - 上年同期累计\n    q123_mask = ttm_event[\"quarter\"].isin([1, 2, 3])\n    ttm_event.loc[q123_mask, \"parent_ttm\"] = (\n        ttm_event.loc[q123_mask, \"current_parent\"]\n        + ttm_event.loc[q123_mask, \"prior_annual_parent\"]\n        - ttm_event.loc[q123_mask, \"prior_same_parent\"]\n    )\n    ttm_event.loc[q123_mask, \"deducted_ttm\"] = (\n        ttm_event.loc[q123_mask, \"current_deducted\"]\n        + ttm_event.loc[q123_mask, \"prior_annual_deducted\"]\n        - ttm_event.loc[q123_mask, \"prior_same_deducted\"]\n    )\n\n    ttm_event = (\n        ttm_event[[\"instrument\", \"event_date\", \"parent_ttm\", \"deducted_ttm\"]]\n        .drop_duplicates([\"instrument\", \"event_date\"])\n        .sort_values([\"event_date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    # -------------------- 日频面板与因子计算 --------------------\n    panel = eod.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    panel = pd.merge_asof(\n        panel,\n        ttm_event,\n        left_on=\"date\",\n        right_on=\"event_date\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    numerator = panel[\"parent_ttm\"] - panel[\"deducted_ttm\"]\n    denominator = panel[\"total_market_cap\"]\n\n    factor = numerator.div(denominator)\n    factor = factor.where(denominator.notna() & (denominator > 0))\n    factor = factor.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n\n    panel[\"factor\"] = factor\n\n    return _finalize(panel)",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "statement_type",
+              "ann_dt",
+              "actual_ann_dt",
+              "net_profit_excl_min_int_inc",
+              "net_profit_after_ded_nr_lp"
+            ],
+            "date_filter_column": "actual_ann_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_mv"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.statement_type AS \"statement_type\",\n    w.ann_dt AS \"ann_dt\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.net_profit_excl_min_int_inc AS \"net_profit_excl_min_int_inc\",\n    w.net_profit_after_ded_nr_lp AS \"net_profit_after_ded_nr_lp\"\nFROM AShareIncome w\nWHERE w.actual_ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_mv AS \"s_val_mv\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "TTM 计算里“上年年报”的报告期用当前报告期年份拼出 12-31（应取上一年度 12-31）。对 Q1–Q3 报告，这会引用尚未公告的年报，经过 avail_date≤event_date 过滤后上年年报缺失，导致 TTM 变为缺失或错误。应按报告期年份减 1 构造年报报告期。；Wind 的 s_val_mv（总市值）通常以万元为单位，而归母/扣非净利润以元为单位；代码直接相除、未做单位统一，会使因子整体相差约 1 万倍。应把总市值换算为元后再参与 safe_divide。；AShareIncome 的 statement_type 被读入却未用于筛选。同一 report_period 下常并存合并累计、合并单季、母公司等多套报表且数值不同，按 (instrument, report_period, avail_date) 聚合时会被判为不唯一而置缺失，导致大量 TTM 缺失。应依据 statement_type 选取累计合并口径后再聚合和计算 TTM。；硬编码 2020-01-01 作为起始日并据此裁剪日历与输出，超出因子定义（定义未设起始日期，仅“不设额外回看窗口”），会丢弃更早日期的有效观测。应以数据中实际可用的 A 股交易日为准，去掉人为日期下限。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码在最终输出中无条件过滤 date >= 2020-01-01，因子定义未规定该日期下限，会误删 2020 年之前的有效交易日记录；应移除该固定日期截断，仅按 A 股交易日历和实际可得数据确定输出范围。"
+          }
+        ]
+      },
+      "source_report": "107_2094382724893282306_6575905063768450364.md",
+      "code_file": "NonRecurringEarningsQualitySpread.py",
+      "sql_file": "NonRecurringEarningsQualitySpread.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "47cd735119b7b3dd672f377359ebd797f982b0ae4fb6ae2f0d51cb6c2d928007",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T070657_078732Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "47cd735119b7b3dd672f377359ebd797f982b0ae4fb6ae2f0d51cb6c2d928007",
+    "source_line_count": 253,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 6,
+    "Semantic_Review": 5
+  },
+  "generation_completed": true,
+  "source_report": "107_2094382724893282306_6575905063768450364.md",
+  "source_index": 7
+}

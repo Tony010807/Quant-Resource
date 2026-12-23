@@ -1,0 +1,3512 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 23,
+    "reviewed": 21,
+    "sql": 12,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 1,
+    "started": 1797570902.5474954,
+    "tokens": "输入 577,759  输出 1,645,985  合计 2,223,744"
+  },
+  "candidate_count": 12,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "黄金（现货黄金/金价）",
+      "mechanism": "PCE高位粘性叠加沃什Jackson Hole偏鹰讲话，市场重新上调9月加息预期，美元与2年期/10年期美债收益率同步上行，黄金短期进入高位仓位消化；但央行购金稳定中期需求、美国YCC政策或导致利率下行，且2027年下半年存在降息窗口，黄金价格中枢或逐步抬升。",
+      "causal_chain": "通胀粘性与鹰派讲话→9月加息概率上升→美元反弹、美债收益率上行→黄金短期回调；中期央行购金与未来利率下行→黄金价格中枢上行。预期投资含义：金价回调盘整后或重新上涨，黄金相关资产受益。",
+      "observable_variables": [
+        "美国7月PCE同比",
+        "核心PCE同比",
+        "9月加息概率",
+        "12月前加息概率",
+        "美元指数",
+        "2年期美债收益率",
+        "10年期美债收益率",
+        "美元兑日元",
+        "现货黄金价格",
+        "央行购金",
+        "美国YCC政策",
+        "降息窗口预期"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s327"
+        },
+        {
+          "source_id": "report_s330"
+        },
+        {
+          "source_id": "report_s331"
+        },
+        {
+          "source_id": "report_s332"
+        },
+        {
+          "source_id": "report_s333"
+        },
+        {
+          "source_id": "report_s334"
+        },
+        {
+          "source_id": "report_s335"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出通胀与联储预期→美元和美债收益率→金价→黄金资产的传导，且可用日频金价、美元指数、美债收益率和加息预期刻画；个股可按黄金业务敞口或金价beta区分。",
+      "generalization": {
+        "core_mechanism": "通胀粘性与鹰派讲话推升加息预期和美元/美债收益率，短期压制金价；央行购金和未来利率下行支撑金价中枢，黄金相关资产受益。",
+        "generalized_logic": "解除案例中的具体时点和金价水平，保留“实际利率/美元→金价→黄金企业盈利与估值”的通用链条，适用于有黄金资源、产量或收入的上市股票。",
+        "removed_constraints": [
+          "解除报告具体日期、具体金价点位和点名公司",
+          "解除仅限现货黄金或特定黄金股的限制，允许黄金矿企、冶炼商等有经济敞口的股票"
+        ],
+        "retained_constraints": [
+          "必须存在黄金价格或实际利率/美元传导",
+          "个股需有可识别的黄金业务敞口"
+        ],
+        "proxies": [
+          "日频现货黄金/期货金价、美元指数、2年期和10年期美债收益率、联邦基金利率期货隐含加息概率",
+          "个股黄金收入占比、产量或金价历史beta作为敞口代理；当公司套保比例高或非黄金业务占比大时失效"
+        ],
+        "daily_driver": "每日金价、美元指数、美债收益率和加息预期变化",
+        "cross_section": "各股黄金业务敞口、产量、成本、套保和财务杠杆不同，导致对金价冲击的敏感度不同"
+      }
+    },
+    {
+      "entity": "黄金股/黄金企业",
+      "mechanism": "金价上行判断、业绩稳定性提升、估值合理性及黄金企业成长性对波动率的补偿，使黄金股投资优于黄金商品。",
+      "causal_chain": "金价上行→黄金企业盈利改善与业绩稳定性提升；估值合理与成长性提供波动率补偿→黄金股风险收益优于黄金商品。预期投资含义：配置黄金股优于黄金商品。",
+      "observable_variables": [
+        "金价",
+        "黄金企业业绩稳定性",
+        "估值",
+        "黄金企业成长性",
+        "波动率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确比较黄金股与黄金商品，机制是金价上行→金企业绩/估值改善及波动率补偿；可用日频金价和个股金价beta、估值、波动率构造，横截面可区分黄金矿企。",
+      "generalization": {
+        "core_mechanism": "金价上行改善黄金企业盈利与业绩稳定性，估值合理和成长性提供波动率补偿，使黄金股风险收益优于黄金商品。",
+        "generalized_logic": "解除具体黄金股名单，保留“金价→黄金企业盈利/估值→股票相对商品表现”的通用逻辑，适用于有黄金产量和收入的公司。",
+        "removed_constraints": [
+          "解除报告点名公司",
+          "解除仅比较某一黄金商品合约的限制，允许用黄金矿企股票组合与金价基准比较"
+        ],
+        "retained_constraints": [
+          "公司必须有黄金业务收入和产量敞口",
+          "需控制估值、成长和波动率等横截面差异"
+        ],
+        "proxies": [
+          "日频金价、个股金价beta、估值分位、已实现波动率",
+          "业绩稳定性可用盈利波动或成本曲线代理；当金价与股价脱钩或套保严重时失效"
+        ],
+        "daily_driver": "每日金价变化及个股价格、波动率、估值变化",
+        "cross_section": "黄金矿企的产量、成本、资源禀赋、成长性和估值不同，金价上行时业绩弹性和风险补偿不同"
+      }
+    },
+    {
+      "entity": "铜/铜价",
+      "mechanism": "铜精矿TC单周下降至-199.8美元/吨、Codelco上半年自产铜同比下降11%，矿端供给兑现偏弱，供给约束推动铜价中枢上移。",
+      "causal_chain": "铜矿产量下降、TC深度负值→铜精矿供给紧张→冶炼原料与现货价格获支撑→铜价高位偏强。预期投资含义：铜价中枢上移，铜矿及冶炼企业受益。",
+      "observable_variables": [
+        "铜精矿TC",
+        "Codelco自产铜产量",
+        "El Teniente产量",
+        "Chuquicamata产量",
+        "Ministro Hales产量",
+        "电解铜现价",
+        "SHFE铜价",
+        "LME铜价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s38"
+        },
+        {
+          "source_id": "report_s235"
+        },
+        {
+          "source_id": "report_s238"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "铜精矿TC深度负值和Codelco减产→矿端供给紧张→铜价中枢上移，链条清晰；日频铜价、周频TC和库存可构造，个股按铜矿或冶炼敞口区分。",
+      "generalization": {
+        "core_mechanism": "铜矿产量下降和TC深度负值反映铜精矿供给紧张，支撑铜价高位偏强，铜矿及冶炼企业受益。",
+        "generalized_logic": "解除Codelco和具体TC数值的案例限制，保留“矿端供给紧张→TC/库存→铜价→铜企盈利”的通用链条，适用于有铜资源或冶炼产能的股票。",
+        "removed_constraints": [
+          "解除Codelco单一公司案例",
+          "解除具体TC点位和铜价点位"
+        ],
+        "retained_constraints": [
+          "需有铜精矿供给或铜价传导的可观测变量",
+          "个股需有铜业务敞口"
+        ],
+        "proxies": [
+          "日频铜价、周频铜精矿TC、交易所和社会库存",
+          "Codelco产量可用其他矿企产量或矿端扰动事件代理；当需求崩塌主导价格时失效"
+        ],
+        "daily_driver": "每日铜价及库存、TC更新",
+        "cross_section": "铜矿自给率、冶炼加工费敞口、库存和成本不同，对铜价和TC变化的敏感度不同"
+      }
+    },
+    {
+      "entity": "电解铜/铜需求",
+      "mechanism": "铜杆开工率连续第三周修复至62.44%，电解铜社会库存单周下降2.49万吨至10.95万吨，SHFE与LME库存同步下降，显示高价对刚性需求的抑制减弱，供需偏紧信号强化。",
+      "causal_chain": "铜杆开工率回升→刚性需求改善；社会库存与交易所库存下降→现货偏紧→铜价支撑增强。预期投资含义：铜价高位偏强，回调空间有限。",
+      "observable_variables": [
+        "铜杆开工率",
+        "电解铜社会库存",
+        "SHFE铜库存",
+        "LME铜库存",
+        "COMEX铜库存",
+        "三大交易所铜库存",
+        "电解铜现价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s38"
+        },
+        {
+          "source_id": "report_s239"
+        },
+        {
+          "source_id": "report_s241"
+        },
+        {
+          "source_id": "report_s242"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "铜杆开工率回升和社会库存去化→需求改善、现货偏紧→铜价支撑，机制成立；日频铜价、周频开工率和库存可构造，个股按铜需求敞口区分。",
+      "generalization": {
+        "core_mechanism": "铜杆开工率回升与交易所、社会库存下降显示刚性需求改善和现货偏紧，支撑铜价。",
+        "generalized_logic": "解除具体周度数值和案例公司，保留“开工率+库存→供需偏紧→铜价→铜企”的通用逻辑，适用于铜产业链股票。",
+        "removed_constraints": [
+          "解除具体开工率和库存数值",
+          "解除报告点名公司"
+        ],
+        "retained_constraints": [
+          "需有铜需求或库存的可观测代理",
+          "个股需有铜业务敞口"
+        ],
+        "proxies": [
+          "日频铜价、周频铜杆开工率、SHFE/LME/COMEX库存",
+          "开工率可用下游铜材产量或表观需求代理；当库存变化由金融囤货而非需求驱动时失效"
+        ],
+        "daily_driver": "每日铜价及库存变化",
+        "cross_section": "铜矿、冶炼和加工企业的需求敞口、库存暴露和成本传导能力不同"
+      }
+    },
+    {
+      "entity": "LME铜/近月铜价",
+      "mechanism": "LME出现约6.54万吨注销仓单，可用库存一度仅剩约9万吨；若注销仓单继续增加、Cash-3M再次快速走阔，LME近月挤仓风险可能重新升温。",
+      "causal_chain": "注销仓单增加→可用库存下降→可交割资源收缩→Cash-3M走阔→近月挤仓风险→铜价上行弹性。预期投资含义：关注LME挤仓风险，铜价短期上行风险。",
+      "observable_variables": [
+        "LME注销仓单",
+        "LME可用库存",
+        "Cash-3M价差",
+        "LME铜库存",
+        "COMEX铜库存",
+        "中国铜库存"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s243"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "注销仓单增加→可用库存下降→Cash-3M走阔→近月挤仓风险→铜价上行弹性，链条明确；LME仓单和价差日频可观测，个股按铜敞口区分。",
+      "generalization": {
+        "core_mechanism": "LME注销仓单增加和可用库存下降收缩可交割资源，Cash-3M走阔反映近月挤仓风险，放大铜价上行弹性。",
+        "generalized_logic": "解除具体库存和价差数值，保留“可交割库存/现货升贴水→挤仓风险→铜价→铜企”的通用逻辑，适用于铜生产商和冶炼商。",
+        "removed_constraints": [
+          "解除具体注销仓单和可用库存数值",
+          "解除仅限LME某一时点的限制"
+        ],
+        "retained_constraints": [
+          "需有LME库存、注销仓单和Cash-3M等可观测变量",
+          "个股需有铜业务敞口"
+        ],
+        "proxies": [
+          "日频LME注销仓单、可用库存、Cash-3M价差、铜价",
+          "可用库存可用交易所总库存减注销仓单代理；当宏观需求冲击压倒挤仓时失效"
+        ],
+        "daily_driver": "每日LME仓单、可用库存和Cash-3M价差变化",
+        "cross_section": "铜企的现货销售敞口、库存和套保结构不同，对挤仓风险的受益程度不同"
+      }
+    },
+    {
+      "entity": "COMEX铜-LME铜价差/铜关税交易",
+      "mechanism": "美国232铜关税最终决定未公布，市场围绕2027年可能实施15%精炼铜关税交易；套利资金将铜运入美国使COMEX库存累积，LME和中国库存下降，CL价差收窄，关税交易从“COMEX高溢价”转向“非美市场缺货”。",
+      "causal_chain": "232关税预期→美国囤货→COMEX库存高企、非美库存下降→非美可流通库存减少→CL价差收窄→铜价弹性放大。预期投资含义：关税落地可能继续放大铜价弹性。",
+      "observable_variables": [
+        "美国232铜关税预期",
+        "精炼铜关税概率",
+        "COMEX铜库存",
+        "LME铜库存",
+        "中国铜库存",
+        "CL价差（COMEX铜-LME铜）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s244"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "232关税预期→美国囤货→COMEX累库、非美去库→CL价差收窄→非美铜紧张和铜价弹性，机制成立；CL价差和库存日频可观测，个股按美铜或非美铜敞口区分。",
+      "generalization": {
+        "core_mechanism": "美国232铜关税预期驱动套利囤货，COMEX库存累积而非美库存下降，CL价差收窄并放大非美铜价弹性。",
+        "generalized_logic": "解除具体关税概率和价差数值，保留“关税/套利→库存分布→CL价差→铜价→铜企”的通用逻辑，适用于有美铜或非美铜敞口的股票。",
+        "removed_constraints": [
+          "解除2027年15%关税的具体假设",
+          "解除具体CL价差和库存数值"
+        ],
+        "retained_constraints": [
+          "需有COMEX/LME库存和CL价差可观测",
+          "个股需有铜业务或地区敞口"
+        ],
+        "proxies": [
+          "日频COMEX/LME铜价与库存、CL价差、关税政策新闻",
+          "关税预期可用政策事件概率代理；当关税落地方式改变套利方向时失效"
+        ],
+        "daily_driver": "每日CL价差、COMEX/LME库存和关税政策信息",
+        "cross_section": "铜企的销售地区、COMEX可交割能力和库存敞口不同，受关税和价差影响不同"
+      }
+    },
+    {
+      "entity": "铜供给端扰动",
+      "mechanism": "展望下半年，硫磺硫酸、厄尔尼诺、南美劳工谈判等均会在供给端产生扰动；只要TC维持深度负值、库存继续下降，铜价仍有望维持偏强运行。",
+      "causal_chain": "硫磺硫酸/厄尔尼诺/南美劳工谈判→铜矿供给扰动→TC维持负值、库存下降→铜价偏强。预期投资含义：供给扰动为铜价提供上行风险。",
+      "observable_variables": [
+        "硫磺硫酸价格/供给",
+        "厄尔尼诺",
+        "南美劳工谈判",
+        "铜精矿TC",
+        "铜库存",
+        "铜价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s38"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "硫磺硫酸、厄尔尼诺、南美劳工谈判等供给扰动→TC负值和库存下降→铜价偏强，机制成立；可用日频铜价、周频TC和库存及事件代理，个股按铜供给敞口区分。",
+      "generalization": {
+        "core_mechanism": "铜矿供给端扰动导致TC维持负值和库存下降，支撑铜价偏强。",
+        "generalized_logic": "解除具体扰动事件和案例公司，保留“供给扰动→TC/库存→铜价→铜企”的通用逻辑，适用于铜矿和冶炼股票。",
+        "removed_constraints": [
+          "解除具体事件发生时间和地点",
+          "解除报告点名公司"
+        ],
+        "retained_constraints": [
+          "需有TC、库存或供给扰动事件的可观测代理",
+          "个股需有铜业务敞口"
+        ],
+        "proxies": [
+          "日频铜价、周频TC和库存、供给扰动新闻、天气和劳工事件",
+          "事件代理需避免仅用旧闻；当需求端主导价格时失效"
+        ],
+        "daily_driver": "每日铜价及供给扰动新闻、库存、TC更新",
+        "cross_section": "铜矿的供给暴露、地区分布和成本曲线不同，受供给扰动影响不同"
+      }
+    },
+    {
+      "entity": "铝/电解铝",
+      "mechanism": "国内电解铝开工率高位、产能规范化后增量空间有限；海外新增产能投产偏慢；中东卡塔尔铝业未复产、EGA电解槽修复进度慢，供给约束使铝价短期偏强震荡。",
+      "causal_chain": "国内产能天花板+海外投产/复产缓慢→供给增量有限→铝价获支撑→铝企盈利改善。预期投资含义：铝价短期偏强，铝板块受益。",
+      "observable_variables": [
+        "国内电解铝开工率",
+        "电解铝产能",
+        "海外新增产能投产进度",
+        "卡塔尔铝业复产进度",
+        "EGA电解槽修复数量",
+        "LME铝库存",
+        "国内铝库存",
+        "A00铝锭价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s40"
+        },
+        {
+          "source_id": "report_s173"
+        },
+        {
+          "source_id": "report_s174"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "国内产能天花板和海外复产偏慢→供给增量有限→铝价偏强→铝企盈利改善，链条清晰；日频铝价、周频库存和开工可构造，个股按铝业务敞口区分。",
+      "generalization": {
+        "core_mechanism": "国内电解铝产能约束和海外新增、复产偏慢限制供给增量，低库存支撑铝价，铝企盈利改善。",
+        "generalized_logic": "解除具体公司和产能数值，保留“供给约束→库存/价格→铝企利润”的通用逻辑，适用于电解铝及铝加工股票。",
+        "removed_constraints": [
+          "解除卡塔尔铝业、EGA等具体案例",
+          "解除具体开工率和库存数值"
+        ],
+        "retained_constraints": [
+          "需有铝价、库存和产能、开工可观测",
+          "个股需有铝业务敞口"
+        ],
+        "proxies": [
+          "日频铝价、周频LME和国内铝库存、电解铝开工率",
+          "海外复产进度可用产能新闻代理；当需求大幅走弱时失效"
+        ],
+        "daily_driver": "每日铝价及库存、开工率变化",
+        "cross_section": "铝企的产能、成本、自给率和库存敞口不同，铝价上行时盈利弹性不同"
+      }
+    },
+    {
+      "entity": "铝锭/铝需求",
+      "mechanism": "即将进入旺季，下游开工率小幅回升，铝材出口推动及精废价差收窄后原铝替代废铝，铝锭库存持续去化，铝价短期偏强。",
+      "causal_chain": "旺季需求+铝材出口+原铝替代废铝→铝锭库存去化→现货偏紧→铝价上行。预期投资含义：铝价短期偏强。",
+      "observable_variables": [
+        "铝型材开工率",
+        "铝板带开工率",
+        "铝箔开工率",
+        "铝线缆开工率",
+        "铝锭社会库存",
+        "铝棒库存",
+        "三大交易所铝库存",
+        "电解铝表观需求",
+        "铝材出口",
+        "精废价差"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s40"
+        },
+        {
+          "source_id": "report_s173"
+        },
+        {
+          "source_id": "report_s174"
+        },
+        {
+          "source_id": "report_s175"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "旺季需求、铝材出口和原铝替代废铝→铝锭库存去化→铝价偏强，机制成立；日频铝价、周频开工和库存可构造，个股按铝需求敞口区分。",
+      "generalization": {
+        "core_mechanism": "旺季需求、出口和精废价差收窄推动原铝替代，铝锭库存去化支撑铝价。",
+        "generalized_logic": "解除具体周度开工率和库存数值，保留“需求/替代→库存→铝价→铝企”的通用逻辑，适用于铝产业链股票。",
+        "removed_constraints": [
+          "解除具体开工率和库存数值",
+          "解除报告点名公司"
+        ],
+        "retained_constraints": [
+          "需有铝需求、库存或精废价差可观测",
+          "个股需有铝业务敞口"
+        ],
+        "proxies": [
+          "日频铝价、周频铝型材、板带、箔、线缆开工率、社会库存、精废价差",
+          "开工率可用下游产量代理；当出口或替代逻辑逆转时失效"
+        ],
+        "daily_driver": "每日铝价及库存、开工率变化",
+        "cross_section": "铝企的产品结构、出口敞口和成本传导能力不同，对需求改善的敏感度不同"
+      }
+    },
+    {
+      "entity": "铝企上市公司",
+      "mechanism": "铝价反弹叠加氧化铝价格回落，电解铝行业利润修复至6560/6561元/吨左右；铝企上市公司股价有望基于久期结构修复迎来反弹。",
+      "causal_chain": "铝价上涨/氧化铝成本下降→电解铝吨盈利修复→铝企业绩改善→股价反弹。预期投资含义：铝企股票基于久期结构修复迎来反弹。",
+      "observable_variables": [
+        "电解铝吨盈利",
+        "A00铝锭价格",
+        "氧化铝价格指数",
+        "预焙阳极价格",
+        "电解铝行业利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s40"
+        },
+        {
+          "source_id": "report_s173"
+        },
+        {
+          "source_id": "report_s174"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "铝价反弹和氧化铝价格回落→电解铝吨盈利修复→铝企股价反弹，机制成立；日频铝价、氧化铝价和个股盈利敞口可构造，横截面可区分铝企。",
+      "generalization": {
+        "core_mechanism": "铝价上涨与氧化铝成本下降修复电解铝吨盈利，改善铝企业绩并推动股价反弹。",
+        "generalized_logic": "解除具体吨盈利和公司名单，保留“铝价-氧化铝价→吨盈利→铝企股价”的通用逻辑，适用于电解铝股票。",
+        "removed_constraints": [
+          "解除具体6560/6561元吨盈利数值",
+          "解除报告点名公司"
+        ],
+        "retained_constraints": [
+          "需有铝价和氧化铝价格可观测",
+          "个股需有电解铝业务敞口"
+        ],
+        "proxies": [
+          "日频A00铝价、氧化铝价格、预焙阳极价格、个股价格",
+          "吨盈利可用铝价减成本代理；当成本传导滞后或套保严重时失效"
+        ],
+        "daily_driver": "每日铝价、氧化铝价格及个股价格变化",
+        "cross_section": "铝企的电力、氧化铝成本、产能和套保不同，吨盈利弹性不同"
+      }
+    },
+    {
+      "entity": "铝价与铜价联动",
+      "mechanism": "铜基本面强势、铜价高位，铝价短期有望跟随铜价保持强势。",
+      "causal_chain": "铜价强势→市场对基本金属情绪改善→铝价跟随铜价偏强。预期投资含义：铝价短期偏强，关注铜铝联动。",
+      "observable_variables": [
+        "铜价",
+        "铝价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "铜价强势→基本金属情绪改善→铝价跟随，属于可检验的跨品种联动；日频铜铝价格可构造，个股按铝价敞口区分。",
+      "generalization": {
+        "core_mechanism": "铜价强势改善基本金属市场情绪，铝价短期跟随铜价保持强势。",
+        "generalized_logic": "解除具体报告时点，保留“铜价→基本金属情绪/铝价→铝企”的通用联动逻辑，适用于铝产业链股票。",
+        "removed_constraints": [
+          "解除具体铜价目标",
+          "解除报告点名公司"
+        ],
+        "retained_constraints": [
+          "需有铜价和铝价日频观测",
+          "个股需有铝业务敞口"
+        ],
+        "proxies": [
+          "日频铜价、铝价、铜铝比价",
+          "情绪可用基本金属板块资金流代理；当铜铝基本面分化时失效"
+        ],
+        "daily_driver": "每日铜价和铝价变化",
+        "cross_section": "铝企的铝价敞口和成本结构不同，对铜铝联动的敏感度不同"
+      }
+    },
+    {
+      "entity": "锂/碳酸锂",
+      "mechanism": "电池级碳酸锂价格15.3万元/吨、周环比上涨0.49%；国内电碳产量2.31万吨、环比增加801吨；9月下游需求预计环比显著改善，碳酸锂库存6.16万吨、环比下降4745吨，供需两旺推动锂价持续上涨。",
+      "causal_chain": "供给增加但9月旺季需求更强+库存去化→供需偏紧→锂价上涨→锂矿/锂盐企业受益。预期投资含义：锂价短期上涨，关注中矿资源、赣锋锂业。",
+      "observable_variables": [
+        "电池级碳酸锂价格",
+        "国内电碳产量",
+        "碳酸锂库存",
+        "下游需求",
+        "9月旺季需求",
+        "碳酸锂开工率",
+        "氢氧化锂开工率",
+        "三元材料开工率",
+        "磷酸铁锂开工率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s41"
+        },
+        {
+          "source_id": "report_s42"
+        },
+        {
+          "source_id": "report_s374"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "碳酸锂供给增加但9月旺季需求更强、库存去化→供需偏紧→锂价上涨→锂矿和锂盐企业受益，机制成立；日频锂价、周频库存和产量可构造，个股按锂业务敞口区分。",
+      "generalization": {
+        "core_mechanism": "碳酸锂供需两旺且库存去化，旺季需求推动锂价上涨，锂矿和锂盐企业受益。",
+        "generalized_logic": "解除具体价格和公司名单，保留“供需/库存→锂价→锂企盈利”的通用逻辑，适用于锂资源及锂盐股票。",
+        "removed_constraints": [
+          "解除15.3万元/吨等具体价格",
+          "解除中矿资源、赣锋锂业等点名公司"
+        ],
+        "retained_constraints": [
+          "需有碳酸锂价格、产量和库存可观测",
+          "个股需有锂业务敞口"
+        ],
+        "proxies": [
+          "日频电池级碳酸锂价格、周频产量、库存、开工率",
+          "需求可用下游排产代理；当供给释放超预期时失效"
+        ],
+        "daily_driver": "每日碳酸锂价格及库存、产量更新",
+        "cross_section": "锂企的资源自给率、成本、产能和库存不同，锂价上涨时盈利弹性不同"
+      }
+    },
+    {
+      "entity": "锂/碳酸锂中长期",
+      "mechanism": "国内外储能需求持续增长，叠加资源端供给波动，预计碳酸锂供需总体偏紧，价格中枢仍有望维持在较高水平。",
+      "causal_chain": "储能需求增长→锂需求增加；资源端供给波动→供给不确定性→供需偏紧→锂价中枢高位。预期投资含义：长期配置锂资源企业。",
+      "observable_variables": [
+        "国内外储能需求",
+        "资源端供给",
+        "碳酸锂价格中枢",
+        "碳酸锂供需"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s42"
+        },
+        {
+          "source_id": "report_s374"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "储能需求增长和资源端供给波动→碳酸锂供需偏紧→价格中枢高位，长期逻辑成立；日频锂价可作核心信号，周频库存辅助，个股按锂资源敞口区分。",
+      "generalization": {
+        "core_mechanism": "国内外储能需求持续增长叠加资源端供给波动，使碳酸锂供需偏紧、价格中枢维持较高水平。",
+        "generalized_logic": "解除具体长期时点和公司名单，保留“储能需求/资源供给→锂价中枢→锂企价值”的通用逻辑，适用于锂资源股票。",
+        "removed_constraints": [
+          "解除2026/2027等具体时点",
+          "解除报告点名公司"
+        ],
+        "retained_constraints": [
+          "需有碳酸锂价格和供需、库存可观测",
+          "个股需有锂资源或锂盐业务敞口"
+        ],
+        "proxies": [
+          "日频碳酸锂价格、周频库存和产量、储能需求代理",
+          "储能需求可用招标、装机数据代理；当技术替代或供给大增时失效"
+        ],
+        "daily_driver": "每日碳酸锂价格及供需、库存信息",
+        "cross_section": "锂企的资源禀赋、成本曲线和产能扩张不同，价格中枢上移时受益程度不同"
+      }
+    },
+    {
+      "entity": "锡/锡价",
+      "mechanism": "缅甸7月进口锡精矿折金属量约1077吨、环比下降23%，佤邦审批复杂，印尼出口逐步恢复但供应仍有扰动，国内整治非法矿石，锡锭库存低位，供需紧平衡对锡价有较强支撑。",
+      "causal_chain": "缅甸/印尼供应扰动+低库存→锡矿供给偏紧→供需紧平衡→锡价支撑。预期投资含义：锡价紧平衡，关注锡业股份。",
+      "observable_variables": [
+        "缅甸锡精矿进口折金属量",
+        "印尼精炼锡出口量",
+        "云南个旧整治",
+        "锡锭社会库存",
+        "锡精矿加工费",
+        "SMM 1#锡价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s43"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s295"
+        }
+      ],
+      "candidate_id": "candidate_0014",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "缅甸、印尼供应扰动和低库存→锡矿供需紧平衡→锡价支撑，机制成立；日频锡价、周频库存和进口数据可构造，个股按锡业务敞口区分。",
+      "generalization": {
+        "core_mechanism": "缅甸、印尼等锡矿供应扰动叠加低库存，使锡供需紧平衡并支撑锡价。",
+        "generalized_logic": "解除具体进口量和公司名单，保留“供应扰动/库存→锡价→锡企”的通用逻辑，适用于锡矿及冶炼股票。",
+        "removed_constraints": [
+          "解除缅甸1077吨等具体数值",
+          "解除锡业股份等点名公司"
+        ],
+        "retained_constraints": [
+          "需有锡价、库存和供应扰动可观测",
+          "个股需有锡业务敞口"
+        ],
+        "proxies": [
+          "日频锡价、周频锡锭库存、缅甸和印尼出口及进口数据",
+          "供应扰动可用事件新闻代理；当需求走弱时失效"
+        ],
+        "daily_driver": "每日锡价及库存、供应扰动信息",
+        "cross_section": "锡企的资源自给率、库存和地区敞口不同，对供应扰动敏感度不同"
+      }
+    },
+    {
+      "entity": "锡/锡需求",
+      "mechanism": "锡当前供给及库存支撑价格强势，2026H2-2027年半导体扩产周期带来锡需求正向催化。",
+      "causal_chain": "半导体扩产→锡焊料需求增加→锡供需紧张→锡价上涨。预期投资含义：锡品种继续强势反弹。",
+      "observable_variables": [
+        "半导体扩产周期",
+        "半导体产量/资本开支",
+        "锡需求",
+        "锡价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0015",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "半导体扩产→锡焊料需求增加→锡供需紧张→锡价上涨，机制成立；日频锡价和半导体指数可作信号，个股按锡需求敞口区分。",
+      "generalization": {
+        "core_mechanism": "2026H2-2027年半导体扩产周期提升锡焊料需求，叠加供给和库存支撑，推动锡价强势。",
+        "generalized_logic": "解除具体年份和公司名单，保留“半导体周期→锡需求→锡价→锡企”的通用逻辑，适用于锡产业链股票。",
+        "removed_constraints": [
+          "解除2026H2-2027具体窗口",
+          "解除报告点名公司"
+        ],
+        "retained_constraints": [
+          "需有锡价和半导体需求代理",
+          "个股需有锡业务敞口"
+        ],
+        "proxies": [
+          "日频锡价、半导体指数或销售额、周频库存",
+          "半导体资本开支可用月度数据辅助；当电子周期证伪时失效"
+        ],
+        "daily_driver": "每日锡价及半导体需求、库存信息",
+        "cross_section": "锡企的下游电子敞口和资源自给率不同，对半导体周期敏感度不同"
+      }
+    },
+    {
+      "entity": "稀土/稀土价格",
+      "mechanism": "冶炼分离瓶颈推动稀土价值重估，氧化镨钕、氧化镝、氧化铽价格偏强，中重稀土价格走势强于轻稀土。",
+      "causal_chain": "冶炼分离瓶颈→稀土供给受限→稀土价格偏强→稀土企业价值重估。预期投资含义：关注具备中重稀土资源和分离能力的公司。",
+      "observable_variables": [
+        "氧化镨钕价格",
+        "镨钕金属价格",
+        "氧化镝价格",
+        "氧化铽价格",
+        "冶炼分离产能",
+        "稀土出口量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s45"
+        },
+        {
+          "source_id": "report_s46"
+        },
+        {
+          "source_id": "report_s482"
+        }
+      ],
+      "candidate_id": "candidate_0016",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "冶炼分离瓶颈→稀土供给受限→稀土价格偏强→稀土企业价值重估，机制成立；日频稀土价格、周频出口和分离数据可构造，个股按稀土资源或分离敞口区分。",
+      "generalization": {
+        "core_mechanism": "冶炼分离瓶颈限制稀土供给，氧化镨钕、镝、铽价格偏强，推动稀土企业价值重估。",
+        "generalized_logic": "解除具体价格和公司名单，保留“分离瓶颈→稀土价格→稀土企价值”的通用逻辑，适用于稀土资源和分离股票。",
+        "removed_constraints": [
+          "解除具体价格数值",
+          "解除中国稀土、北方稀土等点名公司"
+        ],
+        "retained_constraints": [
+          "需有稀土价格和分离、出口可观测",
+          "个股需有稀土资源或分离业务敞口"
+        ],
+        "proxies": [
+          "日频氧化镨钕、镝、铽价格、周频出口和分离产能",
+          "分离瓶颈可用开工率或政策代理；当需求走弱时失效"
+        ],
+        "daily_driver": "每日稀土价格及出口、分离信息",
+        "cross_section": "稀土企业的资源品种、分离配额和出口敞口不同，受益程度不同"
+      }
+    },
+    {
+      "entity": "中重稀土 vs 轻稀土",
+      "mechanism": "中重稀土价格走势强于轻稀土，氧化镝、氧化铽涨幅高于氧化镨钕，具备中重稀土资源和分离能力的公司受益。",
+      "causal_chain": "中重稀土供给更紧/分离瓶颈→氧化镝、氧化铽价格强于氧化镨钕→中重稀土企业价值重估。预期投资含义：关注中国稀土、中稀有色等具备中重稀土资源和分离能力的公司。",
+      "observable_variables": [
+        "氧化镝价格",
+        "氧化铽价格",
+        "氧化镨钕价格",
+        "中重稀土分离能力"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s46"
+        },
+        {
+          "source_id": "report_s482"
+        }
+      ],
+      "candidate_id": "candidate_0017",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "中重稀土价格强于轻稀土→具备中重稀土资源和分离能力的企业价值重估，机制成立；日频镝、铽、镨钕价格可构造，个股按中重稀土敞口区分。",
+      "generalization": {
+        "core_mechanism": "中重稀土供给更紧或分离瓶颈使氧化镝、氧化铽价格强于氧化镨钕，具备中重稀土资源的企业受益。",
+        "generalized_logic": "解除具体公司名单，保留“中重稀土/轻稀土价差→企业资源禀赋→价值重估”的通用逻辑，适用于稀土股票。",
+        "removed_constraints": [
+          "解除中国稀土、中稀有色等点名公司",
+          "解除具体涨幅数值"
+        ],
+        "retained_constraints": [
+          "需有中重稀土和轻稀土价格可观测",
+          "个股需有中重稀土资源或分离能力"
+        ],
+        "proxies": [
+          "日频氧化镝、氧化铽、氧化镨钕价格及价差",
+          "资源禀赋可用储量或配额代理；当分离技术或政策变化时失效"
+        ],
+        "daily_driver": "每日中重稀土与轻稀土价格及价差变化",
+        "cross_section": "稀土企业的中重稀土资源占比、分离能力和产品结构不同，受益于价差的程度不同"
+      }
+    },
+    {
+      "entity": "钨/钨价",
+      "mechanism": "钨价逐步企稳，当前弱稳、需求侧支撑不足；市场关注“金九旺季”原料库存消化、下游采购放量及头部钨企新一轮长单报价，看好钨价9月底部反弹上行。",
+      "causal_chain": "旺季库存消化+下游采购+长单报价→需求改善→钨价底部反弹。预期投资含义：关注钨板块。",
+      "observable_variables": [
+        "黑钨精矿价格",
+        "仲钨酸铵价格",
+        "氧化钨价格",
+        "碳化钨价格",
+        "原料库存",
+        "下游采购量",
+        "头部钨企长单报价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s49"
+        },
+        {
+          "source_id": "report_s50"
+        },
+        {
+          "source_id": "report_s515"
+        }
+      ],
+      "candidate_id": "candidate_0019",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "金九旺季库存消化、下游采购和长单报价→钨价底部反弹，机制成立；日频钨价、周频库存和采购可构造，个股按钨业务敞口区分。",
+      "generalization": {
+        "core_mechanism": "旺季原料库存消化、下游采购放量和头部钨企长单报价改善钨供需，推动钨价底部反弹。",
+        "generalized_logic": "解除具体公司名单和价格，保留“旺季需求/库存→钨价→钨企”的通用逻辑，适用于钨矿及加工股票。",
+        "removed_constraints": [
+          "解除中钨高新、厦门钨业等点名公司",
+          "解除具体价格和时点"
+        ],
+        "retained_constraints": [
+          "需有钨价、库存和下游采购可观测",
+          "个股需有钨业务敞口"
+        ],
+        "proxies": [
+          "日频黑钨精矿、仲钨酸铵、氧化钨价格、周频库存和采购",
+          "长单报价可用月度或周度数据辅助；当需求持续低迷时失效"
+        ],
+        "daily_driver": "每日钨价及库存、采购信息",
+        "cross_section": "钨企的资源自给率、加工环节和库存不同，钨价反弹时弹性不同"
+      }
+    },
+    {
+      "entity": "钽/钽价",
+      "mechanism": "钽价相对坚挺，国内收储及海外长协报销带来供给端进一步紧张，钽电容需求持续增长。",
+      "causal_chain": "国内收储+海外长协→供给紧张；钽电容需求增长→需求增加→钽价强势。预期投资含义：看好钽品种。",
+      "observable_variables": [
+        "钽价",
+        "国内收储",
+        "海外长协",
+        "钽电容需求"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0020",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "国内收储和海外长协→钽供给紧张，钽电容需求增长→钽价坚挺，机制成立；日频钽价可作核心信号，个股按钽资源或电容敞口区分。",
+      "generalization": {
+        "core_mechanism": "国内收储和海外长协收紧钽供给，钽电容需求增长，支撑钽价坚挺。",
+        "generalized_logic": "解除具体公司和时点，保留“收储/长协/电容需求→钽价→钽企”的通用逻辑，适用于钽资源及钽电容股票。",
+        "removed_constraints": [
+          "解除具体公司名单",
+          "解除具体收储和长协规模"
+        ],
+        "retained_constraints": [
+          "需有钽价和供需、库存可观测",
+          "个股需有钽业务敞口"
+        ],
+        "proxies": [
+          "日频钽价、周频库存和收储、长协信息、钽电容需求",
+          "钽价若只有周度评估，需用可得频率并避免插值；当电子需求走弱时失效"
+        ],
+        "daily_driver": "每日钽价及供需、库存信息",
+        "cross_section": "钽企的资源、加工和电容业务敞口不同，受益程度不同"
+      }
+    },
+    {
+      "entity": "铟/稀土磁材",
+      "mechanism": "短期受美国对华产业博弈催化，我国在磷化铟、高纯铟及稀土磁材材料端具有全球领先优势，相关品种继续强势反弹。",
+      "causal_chain": "中美产业博弈→中国在磷化铟、高纯铟、稀土磁材的全球优势凸显→相关品种价格强势。预期投资含义：关注铟及稀土磁材。",
+      "observable_variables": [
+        "美国对华产业博弈",
+        "磷化铟",
+        "高纯铟",
+        "稀土磁材",
+        "中国全球份额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0021",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "美国对华产业博弈→中国在磷化铟、高纯铟和稀土磁材的全球优势凸显→相关品种价格强势，机制可成立；日频铟、稀土价格可作信号，个股按相关材料敞口区分。",
+      "generalization": {
+        "core_mechanism": "中美产业博弈强化中国在磷化铟、高纯铟和稀土磁材的全球供给优势，相关品种价格和板块表现强势。",
+        "generalized_logic": "解除具体公司名单，保留“产业博弈/供给优势→相关材料价格→企业价值”的通用逻辑，适用于铟、磷化铟和稀土磁材股票。",
+        "removed_constraints": [
+          "解除报告点名公司",
+          "解除具体短期时点"
+        ],
+        "retained_constraints": [
+          "需有相关材料价格或供给优势可观测",
+          "个股需有铟或稀土磁材业务敞口"
+        ],
+        "proxies": [
+          "日频铟价、稀土磁材价格、产业政策新闻",
+          "全球份额可用出口或产能数据代理；当地缘事件缓和或需求走弱时失效"
+        ],
+        "daily_driver": "每日相关材料价格及产业政策信息",
+        "cross_section": "企业的铟、稀土磁材业务占比、资源和技术优势不同，受产业博弈影响不同"
+      }
+    },
+    {
+      "entity": "钼/钼价",
+      "mechanism": "本周国内钼价整体偏弱运行，主要由于原料价格小幅回落、贸易商进场操作情绪不高以及实际成交量有限。",
+      "causal_chain": "原料价格回落+贸易商情绪低+成交量有限→钼价偏弱。预期投资含义：钼价短期偏弱，关注金钼股份、盛龙股份。",
+      "observable_variables": [
+        "钼精矿（50%）价格",
+        "氧化钼价格",
+        "钼铁（60%）价格",
+        "四钼酸铵价格",
+        "原料价格",
+        "贸易商情绪",
+        "实际成交量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s52"
+        },
+        {
+          "source_id": "report_s526"
+        }
+      ],
+      "candidate_id": "candidate_0023",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原料价格回落、贸易商情绪低和成交量有限→钼价偏弱，机制成立；日频钼价可作信号，个股按钼业务敞口区分。",
+      "generalization": {
+        "core_mechanism": "原料价格回落、贸易商操作情绪不高和实际成交有限，使钼价整体偏弱。",
+        "generalized_logic": "解除具体公司和价格，保留“原料/成交/情绪→钼价→钼企”的通用逻辑，适用于钼资源及加工股票。",
+        "removed_constraints": [
+          "解除金钼股份、盛龙股份等点名公司",
+          "解除具体价格数值"
+        ],
+        "retained_constraints": [
+          "需有钼价、原料和成交可观测",
+          "个股需有钼业务敞口"
+        ],
+        "proxies": [
+          "日频钼精矿、氧化钼、钼铁价格、周频成交和库存",
+          "贸易商情绪可用成交或升贴水代理；当需求反转时失效"
+        ],
+        "daily_driver": "每日钼价及成交、库存信息",
+        "cross_section": "钼企的资源自给率、加工环节和库存不同，钼价偏弱时受损程度不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "2026年7月中国稀土永磁体出口量5375吨、环比下降4%、同比减少3.6%，受海外暑期休假和出口审批流程拉长影响，短期订单释放受抑制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "出口量下降→短期海外订单走弱→磁材需求承压，投资逻辑可成立；但核心观测是月度海关出口数据，缺乏与机制直接相关的日频新增观测，不能用日频磁材价格替代出口量。横截面上可按出口敞口区分，但日频项不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0022",
+      "mechanism": "小金属部分有业绩的标的已经出现超跌后中长期配置机会。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅泛泛称“小金属部分有业绩标的超跌后中长期配置”，没有具体商品、供需变量或可检验传导链，无法形成稳定因子；也不能据此构造日频信号或横截面规则。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "金价上行判断、业绩稳定性提升、估值合理性及黄金企业成长性对波动率的补偿，使黄金股投资优于黄金商品。",
+      "reason": "原文核心是黄金股相对于黄金商品的资产配置比较，而不是同一商品敞口下个股横截面差异；Wind A股表索引不提供黄金商品价格或收益序列，无法构造黄金股与黄金商品的相对强弱。若用黄金股同业收益替代，则变成股票动量或行业轮动，偏离原文机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确比较黄金股与黄金商品，机制是金价上行→金企业绩/估值改善及波动率补偿；可用日频金价和个股金价beta、估值、波动率构造，横截面可区分黄金矿企。",
+          "generalization": {
+            "core_mechanism": "金价上行改善黄金企业盈利与业绩稳定性，估值合理和成长性提供波动率补偿，使黄金股风险收益优于黄金商品。",
+            "generalized_logic": "解除具体黄金股名单，保留“金价→黄金企业盈利/估值→股票相对商品表现”的通用逻辑，适用于有黄金产量和收入的公司。",
+            "removed_constraints": [
+              "解除报告点名公司",
+              "解除仅比较某一黄金商品合约的限制，允许用黄金矿企股票组合与金价基准比较"
+            ],
+            "retained_constraints": [
+              "公司必须有黄金业务收入和产量敞口",
+              "需控制估值、成长和波动率等横截面差异"
+            ],
+            "proxies": [
+              "日频金价、个股金价beta、估值分位、已实现波动率",
+              "业绩稳定性可用盈利波动或成本曲线代理；当金价与股价脱钩或套保严重时失效"
+            ],
+            "daily_driver": "每日金价变化及个股价格、波动率、估值变化",
+            "cross_section": "黄金矿企的产量、成本、资源禀赋、成长性和估值不同，金价上行时业绩弹性和风险补偿不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "LithiumPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LithiumPriceExposure",
+            "entity": "具备正锂业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文短期认为碳酸锂供需两旺且库存去化，旺季需求推动锂价上涨；长期认为储能需求增长和资源端供给波动使锂价中枢维持较高水平。两者均通过锂价影响锂资源及锂盐企业盈利。量化以锂业务收入占营业收入比例作为个股敞口，以锂业务收入>0的A股同业组过去20日等权累计收益作为日频锂价变动代理；敞口越高、同业组锂价代理越强，因子值越高。个股差异来自锂业务收入占比。",
+            "formula": "(LITHIUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, LITHIUM_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "LITHIUM_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于锂资源、锂盐或锂产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入锂同业组。",
+              "TOTAL_REVENUE": "与锂分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变锂同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；锂业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股锂业务收入占营业收入比例与锂同业组过去20日等权累计收益的乘积；基准为锂业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文短期供需和长期储能需求均通过锂价影响锂企，量化合并为锂价敞口因子，不单独复刻产量、库存和储能需求。",
+              "Wind A股表索引未提供电池级碳酸锂价格、产量和库存；本因子用锂业务收入>0的A股同业组日收益作为锂价变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当供给释放超预期或锂价与锂股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无锂业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别锂资源、锂盐或锂产品业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算锂业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012",
+              "candidate_0013"
+            ],
+            "definition_sha256": "44205d983e4454f9d08cfc470e46517df57b8323d54bc540b7b2ee3deb938b5d"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文短期认为碳酸锂供需两旺且库存去化，旺季需求推动锂价上涨；长期认为储能需求增长和资源端供给波动使锂价中枢维持较高水平。两者均通过锂价影响锂资源及锂盐企业盈利。量化以锂业务收入占营业收入比例作为个股敞口，以锂业务收入>0的A股同业组过去20日等权累计收益作为日频锂价变动代理；敞口越高、同业组锂价代理越强，因子值越高。个股差异来自锂业务收入占比。",
+      "formula": "(LITHIUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, LITHIUM_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变锂同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0012",
+        "candidate_0013"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "碳酸锂供给增加但9月旺季需求更强、库存去化→供需偏紧→锂价上涨→锂矿和锂盐企业受益，机制成立；日频锂价、周频库存和产量可构造，个股按锂业务敞口区分。",
+          "generalization": {
+            "core_mechanism": "碳酸锂供需两旺且库存去化，旺季需求推动锂价上涨，锂矿和锂盐企业受益。",
+            "generalized_logic": "解除具体价格和公司名单，保留“供需/库存→锂价→锂企盈利”的通用逻辑，适用于锂资源及锂盐股票。",
+            "removed_constraints": [
+              "解除15.3万元/吨等具体价格",
+              "解除中矿资源、赣锋锂业等点名公司"
+            ],
+            "retained_constraints": [
+              "需有碳酸锂价格、产量和库存可观测",
+              "个股需有锂业务敞口"
+            ],
+            "proxies": [
+              "日频电池级碳酸锂价格、周频产量、库存、开工率",
+              "需求可用下游排产代理；当供给释放超预期时失效"
+            ],
+            "daily_driver": "每日碳酸锂价格及库存、产量更新",
+            "cross_section": "锂企的资源自给率、成本、产能和库存不同，锂价上涨时盈利弹性不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "储能需求增长和资源端供给波动→碳酸锂供需偏紧→价格中枢高位，长期逻辑成立；日频锂价可作核心信号，周频库存辅助，个股按锂资源敞口区分。",
+          "generalization": {
+            "core_mechanism": "国内外储能需求持续增长叠加资源端供给波动，使碳酸锂供需偏紧、价格中枢维持较高水平。",
+            "generalized_logic": "解除具体长期时点和公司名单，保留“储能需求/资源供给→锂价中枢→锂企价值”的通用逻辑，适用于锂资源股票。",
+            "removed_constraints": [
+              "解除2026/2027等具体时点",
+              "解除报告点名公司"
+            ],
+            "retained_constraints": [
+              "需有碳酸锂价格和供需、库存可观测",
+              "个股需有锂资源或锂盐业务敞口"
+            ],
+            "proxies": [
+              "日频碳酸锂价格、周频库存和产量、储能需求代理",
+              "储能需求可用招标、装机数据代理；当技术替代或供给大增时失效"
+            ],
+            "daily_driver": "每日碳酸锂价格及供需、库存信息",
+            "cross_section": "锂企的资源禀赋、成本曲线和产能扩张不同，价格中枢上移时受益程度不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"未使用 s_dq_tradestatus 处理停牌：停牌日若 s_dq_adjclose 非空会被当作有效价格参与20日收益和有效观测数，导致同业组收益与因子值偏差；应在计算收益及窗口有效性前按停牌状态将价格置为缺失。；锂分部收入合计使用 sum(min_count=1)，多个锂类别中只要有一个收入缺失仍会对其余项求和，未按“未披露或无法归类为缺失”保留缺失，可能低估敞口并错误纳入同业组；应在任一锂类别收入缺失时将该报告期锂分部收入合计置为缺失。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"未使用 s_dq_tradestatus 处理停牌：停牌日若 s_dq_adjclose 非空会被当作有效价格参与20日收益和有效观测数，导致同业组收益与因子值偏差；应在计算收益及窗口有效性前按停牌状态将价格置为缺失。\", \"锂分部收入合计使用 sum(min_count=1)，多个锂类别中只要有一个收入缺失仍会对其余项求和，未按“未披露或无法归类为缺失”保留缺失，可能低估敞口并错误纳入同业组；应在任一锂类别收入缺失时将该报告期锂分部收入合计置为缺失。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 162 行 merge_asof 右表需要按 'avail_date' 全局升序。请在参数中显式使用 .sort_values('avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 的 statement_type 未筛选，同一(证券、报告期、公告日)通常同时存在合并报表与母公司报表等类型，代码用“oper_rev 唯一否则置缺失”会把绝大多数 TOTAL_REVENUE 变成缺失，造成因子大面积缺失。应按因子口径（营业收入合计，一般取合并报表）固定选取对应报表类型；若无法确定该枚举编码含义，应按 [MAPPING] 处理，而不是多值即置空。；同业收益用 `~valid`（自身锂收入<=0 或自身 ret20 缺失）整体置为缺失，且用 `total_sum-自身ret20`、`total_count-1` 反推。当个股锂收入>0、营业收入有效但自身过去20日收益缺失（次新股、长期停牌等）时，按算子仍应由其余“锂收入>0 且收益有效”的同业(≥5 只)计算等权收益得到因子，当前却返回缺失；同时当前股票并非同业组成员时不应盲目减自身收益和减1，应改为对每只股票仅用其他符合条件的股票聚合。；代码强制要求 AShareIssuingDatePredict 存在却完全未使用（既未参与公告日对齐也未参与其他计算）；若该表用于补充财务报表实际公告/更正公告日期以做时点对齐，缺失使用会导致公告可得时间口径不一致，否则应移除该无用强依赖以免无谓报错。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "StrategicMaterialExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "StrategicMaterialExposure",
+            "entity": "具备正铟或稀土磁材业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "StrategicMaterialExposure",
+            "logic": "原文认为中美产业博弈强化中国在磷化铟、高纯铟和稀土磁材的全球供给优势，相关材料价格和板块表现强势。量化以铟与稀土磁材业务收入合计占营业收入比例作为个股敞口，以该合计>0的A股同业组过去20日等权累计收益作为日频战略材料价格变动代理；敞口越高、同业组代理越强，因子值越高。个股差异来自铟和稀土磁材业务收入占比。",
+            "formula": "((INDIUM_SEGMENT_REVENUE + RARE_EARTH_MAGNET_SEGMENT_REVENUE) / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, (INDIUM_SEGMENT_REVENUE + RARE_EARTH_MAGNET_SEGMENT_REVENUE))",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "INDIUM_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于磷化铟、高纯铟或铟材料类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0。",
+              "RARE_EARTH_MAGNET_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于稀土磁材类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0。",
+              "TOTAL_REVENUE": "与分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铟与稀土磁材合计收入>0的同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；铟与稀土磁材业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较（铟收入+稀土磁材收入）/营业收入与对应业务收入>0的A股同业组过去20日等权累计收益的乘积；基准为铟或稀土磁材业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文将铟和稀土磁材并列为中美产业博弈下中国具有全球优势的材料，量化按同一战略材料供给优势机制合并，不单独拆成两个因子。",
+              "Wind A股表索引未提供铟价、稀土磁材价格和全球份额；本因子用铟或稀土磁材业务收入>0的A股同业组日收益作为战略材料价格变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当地缘事件缓和、需求走弱或材料价格与股票走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；单项业务无收入按0，两项均无收入或无法归类则不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别磷化铟、高纯铟和稀土磁材业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算战略材料业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0021"
+            ],
+            "definition_sha256": "2e14b6ce4cd2655f17b35383d042ccc429b0560cb9e104ad02a093d2cc91f71c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为中美产业博弈强化中国在磷化铟、高纯铟和稀土磁材的全球供给优势，相关材料价格和板块表现强势。量化以铟与稀土磁材业务收入合计占营业收入比例作为个股敞口，以该合计>0的A股同业组过去20日等权累计收益作为日频战略材料价格变动代理；敞口越高、同业组代理越强，因子值越高。个股差异来自铟和稀土磁材业务收入占比。",
+      "formula": "((INDIUM_SEGMENT_REVENUE + RARE_EARTH_MAGNET_SEGMENT_REVENUE) / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, (INDIUM_SEGMENT_REVENUE + RARE_EARTH_MAGNET_SEGMENT_REVENUE))",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铟与稀土磁材合计收入>0的同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0021"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0021",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "美国对华产业博弈→中国在磷化铟、高纯铟和稀土磁材的全球优势凸显→相关品种价格强势，机制可成立；日频铟、稀土价格可作信号，个股按相关材料敞口区分。",
+          "generalization": {
+            "core_mechanism": "中美产业博弈强化中国在磷化铟、高纯铟和稀土磁材的全球供给优势，相关品种价格和板块表现强势。",
+            "generalized_logic": "解除具体公司名单，保留“产业博弈/供给优势→相关材料价格→企业价值”的通用逻辑，适用于铟、磷化铟和稀土磁材股票。",
+            "removed_constraints": [
+              "解除报告点名公司",
+              "解除具体短期时点"
+            ],
+            "retained_constraints": [
+              "需有相关材料价格或供给优势可观测",
+              "个股需有铟或稀土磁材业务敞口"
+            ],
+            "proxies": [
+              "日频铟价、稀土磁材价格、产业政策新闻",
+              "全球份额可用出口或产能数据代理；当地缘事件缓和或需求走弱时失效"
+            ],
+            "daily_driver": "每日相关材料价格及产业政策信息",
+            "cross_section": "企业的铟、稀土磁材业务占比、资源和技术优势不同，受产业博弈影响不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"未按 period 要求过滤 2020-01-01 前的低频原始记录：AShareSalesSegment 仍读取 report_period<2020 的记录，AShareIncome 仍读取 actual_ann_dt<2020 的记录，导致 2020 年观察日可能沿用 2019 及更早报告期/版本，违背“2020-01-01 前原始记录不读取”。应按各表 date_filter_column（分部收入 report_period、营业收入 actual_ann_dt）先做 >=2020-01-01 过滤，再做公告日对齐和后续计算。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"未按 period 要求过滤 2020-01-01 前的低频原始记录：AShareSalesSegment 仍读取 report_period<2020 的记录，AShareIncome 仍读取 actual_ann_dt<2020 的记录，导致 2020 年观察日可能沿用 2019 及更早报告期/版本，违背“2020-01-01 前原始记录不读取”。应按各表 date_filter_column（分部收入 report_period、营业收入 actual_ann_dt）先做 >=2020-01-01 过滤，再做公告日对齐和后续计算。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码声明并校验了 `s_dq_tradestatus` 却未在实际计算中使用（选取 eod 时只保留了三列）。按定义“停牌或缺失不插值/不作为有效价格”和“第一参数有效”，停牌日的结转复权价会被误当作有效观测，污染 `valid_count`、`ret20` 及同业组筛选。应依据交易状态剔除停牌/非正常交易日，仅以正常交易日价格参与窗口有效计数与收益计算。；营业收入版本逻辑把“同一报告期出现过多个 statement_type”当作口径冲突并永久置为缺失，会导致正常同时披露合并报表与母公司报表的公司整段财报被误删，营业收入大面积为空、因子覆盖严重偏低。应按公式选定的营业收入口径（如合并报表）取值，而不是一律置缺失。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "营业收入缺失版本被过滤，导致使用旧值而非最新可得版本；应保留缺失公告并让最新版本覆盖，缺失或<=0时因子缺失。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "TantalumPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TantalumPriceExposure",
+            "entity": "具备正钽业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文认为国内收储和海外长协收紧钽供给，钽电容需求增长支撑钽价坚挺；钽业务敞口越高，企业盈利和股价对钽价上行的弹性越大。量化以钽业务收入占营业收入比例作为个股敞口，以钽业务收入>0的A股同业组过去20日等权累计收益作为日频钽价变动代理；敞口越高、同业组钽价代理越强，因子值越高。个股差异来自钽业务收入占比。",
+            "formula": "(TANTALUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, TANTALUM_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "TANTALUM_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于钽资源、钽加工或钽电容类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入钽同业组。",
+              "TOTAL_REVENUE": "与钽分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变钽同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；钽业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股钽业务收入占营业收入比例与钽同业组过去20日等权累计收益的乘积；基准为钽业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出钽业务收入占比阈值，量化以连续占比作为敞口，不设股票池或行业限制。",
+              "Wind A股表索引未提供日频钽价、收储和长协规模；本因子用钽业务收入>0的A股同业组日收益作为钽价变动的日频市场代理，属于研究约定代理。",
+              "若钽价只有周度评估，本因子不使用插值，只通过每日A股同业组收益产生日频变化；当电子需求走弱或钽价与钽股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无钽业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别钽资源、钽加工或钽电容业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算钽业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0020"
+            ],
+            "definition_sha256": "560a30534b666663665f1d8a0fc877299b16da91be14ae85be8b37155210d168"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为国内收储和海外长协收紧钽供给，钽电容需求增长支撑钽价坚挺；钽业务敞口越高，企业盈利和股价对钽价上行的弹性越大。量化以钽业务收入占营业收入比例作为个股敞口，以钽业务收入>0的A股同业组过去20日等权累计收益作为日频钽价变动代理；敞口越高、同业组钽价代理越强，因子值越高。个股差异来自钽业务收入占比。",
+      "formula": "(TANTALUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, TANTALUM_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变钽同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0020"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0020",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "国内收储和海外长协→钽供给紧张，钽电容需求增长→钽价坚挺，机制成立；日频钽价可作核心信号，个股按钽资源或电容敞口区分。",
+          "generalization": {
+            "core_mechanism": "国内收储和海外长协收紧钽供给，钽电容需求增长，支撑钽价坚挺。",
+            "generalized_logic": "解除具体公司和时点，保留“收储/长协/电容需求→钽价→钽企”的通用逻辑，适用于钽资源及钽电容股票。",
+            "removed_constraints": [
+              "解除具体公司名单",
+              "解除具体收储和长协规模"
+            ],
+            "retained_constraints": [
+              "需有钽价和供需、库存可观测",
+              "个股需有钽业务敞口"
+            ],
+            "proxies": [
+              "日频钽价、周频库存和收储、长协信息、钽电容需求",
+              "钽价若只有周度评估，需用可得频率并避免插值；当电子需求走弱时失效"
+            ],
+            "daily_driver": "每日钽价及供需、库存信息",
+            "cross_section": "钽企的资源、加工和电容业务敞口不同，受益程度不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"AShareIncome 应按公告日 actual_ann_dt 过滤 2020-01-01 前记录，而不是按 report_period 过滤；当前实现会误删 2019 报告期但在 2020 年公告的营业收入，导致早期因子缺失。建议改为按 actual_ann_dt 过滤。；交易状态映射过于严格，遇到“未上市”“退市”等非交易状态会直接报错；应将非交易/未知状态视为无效价格并保留缺失，而不是中断计算。；代码基于未定义的 statement_type 枚举筛选合并报表并报 [MAPPING]；因子定义未要求该口径，且 Wind 中 statement_type 常为数值编码，会导致执行失败。应移除该筛选或按明确口径处理，不得因缺少枚举映射报错。；分部收入聚合时，只要报告期内存在任一分部项目缺失就将整个钽收入置为缺失，过于严格；应仅当钽相关分部收入缺失或无法归类时置缺失，避免误删有有效钽分部数据的股票。；对于无钽业务（TANTALUM_SEGMENT_REVENUE=0）的股票，代码将 exposure 置为缺失，但定义明确“无该业务为0”；若输出包含这些股票，应计算为0或按实体要求剔除，而不是置为缺失。；AShareIssuingDatePredict 未按 s_stm_actual_issuingdate >= 2020-01-01 过滤，可能引入 2020 年前的公告日期；应按该日期过滤辅助表。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"AShareIncome 应按公告日 actual_ann_dt 过滤 2020-01-01 前记录，而不是按 report_period 过滤；当前实现会误删 2019 报告期但在 2020 年公告的营业收入，导致早期因子缺失。建议改为按 actual_ann_dt 过滤。\", \"交易状态映射过于严格，遇到“未上市”“退市”等非交易状态会直接报错；应将非交易/未知状态视为无效价格并保留缺失，而不是中断计算。\", \"代码基于未定义的 statement_type 枚举筛选合并报表并报 [MAPPING]；因子定义未要求该口径，且 Wind 中 statement_type 常为数值编码，会导致执行失败。应移除该筛选或按明确口径处理，不得因缺少枚举映射报错。\", \"分部收入聚合时，只要报告期内存在任一分部项目缺失就将整个钽收入置为缺失，过于严格；应仅当钽相关分部收入缺失或无法归类时置缺失，避免误删有有效钽分部数据的股票。\", \"对于无钽业务（TANTALUM_SEGMENT_REVENUE=0）的股票，代码将 exposure 置为缺失，但定义明确“无该业务为0”；若输出包含这些股票，应计算为0或按实体要求剔除，而不是置为缺失。\", \"AShareIssuingDatePredict 未按 s_stm_actual_issuingdate >= 2020-01-01 过滤，可能引入 2020 年前的公告日期；应按该日期过滤辅助表。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 406 行 merge_asof 右表需要按 'inc_avail_date' 全局升序。请在参数中显式使用 .sort_values('inc_avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 未按 statement_type 筛选营业收入合计口径，同一报告期存在合并/母公司等多口径时被直接置为缺失，导致大量本应有效的 TOTAL_REVENUE 及因子缺失；应按明确的合并报表口径选取营业收入，若缺少枚举映射则报 [MAPPING]。；有效价格仅用 adj_close>0 判断，未按 s_dq_tradestatus 剔除停牌日；停牌日若仍有复权收盘价会被计入同业组和20日收益窗口，违反“停牌不插值”；应使用明确的交易状态映射过滤停牌，映射缺失则报 [MAPPING]。；分部收入在聚合前静默丢弃 avail_date 缺失的记录，可能将无法按公告日对齐的钽分部收入漏掉并误算为0或部分收入；应将无法确定公告日的记录标记为缺失，而不是删除后再聚合。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "TungstenPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TungstenPriceExposure",
+            "entity": "具备正钨业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文认为金九旺季原料库存消化、下游采购放量和头部钨企长单报价改善钨供需，推动钨价底部反弹；钨业务敞口越高，企业盈利和股价对钨价反弹的弹性越大。量化以钨业务收入占营业收入比例作为个股敞口，以钨业务收入>0的A股同业组过去20日等权累计收益作为日频钨价变动代理；敞口越高、同业组钨价代理越强，因子值越高。个股差异来自钨业务收入占比。",
+            "formula": "(TUNGSTEN_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, TUNGSTEN_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "TUNGSTEN_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于钨矿、钨冶炼或钨加工类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入钨同业组。",
+              "TOTAL_REVENUE": "与钨分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变钨同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；钨业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股钨业务收入占营业收入比例与钨同业组过去20日等权累计收益的乘积；基准为钨业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出钨业务收入占比阈值，量化以连续占比作为敞口，不设股票池或行业限制。",
+              "Wind A股表索引未提供黑钨精矿、仲钨酸铵、氧化钨价格和原料库存；本因子用钨业务收入>0的A股同业组日收益作为钨价变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当需求持续低迷或钨价与钨股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无钨业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别钨矿、钨冶炼或钨加工业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算钨业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0019"
+            ],
+            "definition_sha256": "121d727581ca013faf0398dab9e2b9e03a95241a097cc8bcca2813d92a1f7941"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为金九旺季原料库存消化、下游采购放量和头部钨企长单报价改善钨供需，推动钨价底部反弹；钨业务敞口越高，企业盈利和股价对钨价反弹的弹性越大。量化以钨业务收入占营业收入比例作为个股敞口，以钨业务收入>0的A股同业组过去20日等权累计收益作为日频钨价变动代理；敞口越高、同业组钨价代理越强，因子值越高。个股差异来自钨业务收入占比。",
+      "formula": "(TUNGSTEN_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, TUNGSTEN_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变钨同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0019"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0019",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "金九旺季库存消化、下游采购和长单报价→钨价底部反弹，机制成立；日频钨价、周频库存和采购可构造，个股按钨业务敞口区分。",
+          "generalization": {
+            "core_mechanism": "旺季原料库存消化、下游采购放量和头部钨企长单报价改善钨供需，推动钨价底部反弹。",
+            "generalized_logic": "解除具体公司名单和价格，保留“旺季需求/库存→钨价→钨企”的通用逻辑，适用于钨矿及加工股票。",
+            "removed_constraints": [
+              "解除中钨高新、厦门钨业等点名公司",
+              "解除具体价格和时点"
+            ],
+            "retained_constraints": [
+              "需有钨价、库存和下游采购可观测",
+              "个股需有钨业务敞口"
+            ],
+            "proxies": [
+              "日频黑钨精矿、仲钨酸铵、氧化钨价格、周频库存和采购",
+              "长单报价可用月度或周度数据辅助；当需求持续低迷时失效"
+            ],
+            "daily_driver": "每日钨价及库存、采购信息",
+            "cross_section": "钨企的资源自给率、加工环节和库存不同，钨价反弹时弹性不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"选择观察日“最新报告期”时按两表可得日期(common_avail)排序并用 merge_asof 取日期最近者，而非按报告期新旧取最新报告期；当较早报告期（如年报）晚于较新报告期（如次年一季报）披露时，会错误沿用旧报告期的钨分部/营业收入，导致占比与因子值出错。应改为在观察日已同时具备钨分部收入与营业收入的各报告期中，按 report_period 取最新者，再做版本回看匹配。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"选择观察日“最新报告期”时按两表可得日期(common_avail)排序并用 merge_asof 取日期最近者，而非按报告期新旧取最新报告期；当较早报告期（如年报）晚于较新报告期（如次年一季报）披露时，会错误沿用旧报告期的钨分部/营业收入，导致占比与因子值出错。应改为在观察日已同时具备钨分部收入与营业收入的各报告期中，按 report_period 取最新者，再做版本回看匹配。\"], \"warnings\": [\"通过全交易日历×全部证券构造完整面板（可达数百万行）并在 groupby 中逐组用 Python lambda 做 rolling 计数，内存与计算开销偏大；可改为在有效行情数据上按 instrument 向量化 groupby.rolling/groupby.shift，去掉 lambda 与不必要的全量笛卡尔展开。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "停牌日处理缺失：代码仅以 s_dq_adjclose 是否为空判断价格有效，未使用 s_dq_tradestatus 剔除停牌/非交易日。停牌日若保留了结转的复权收盘价，会被当作有效价格参与20日收益、有效观测计数与同业组，违背“停牌或缺失不插值、有效价格不足则同业收益缺失”的约定。应按交易状态将停牌日价格置为无效（不进入收益计算、有效观测计数和同业组）。；营业收入未按报表口径取舍：AShareIncome 含 statement_type（合并/母公司、累计/单季），代码仅按 opdate 取最新一条，可能混入母公司报表或单季度 oper_rev，使 TOTAL_REVENUE 及占比 ratio 失真。应筛选合并口径、报告期累计（非单季）的 oper_rev 作为与钨分部同一报告期的营业收入合计。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "利润表口径过滤硬编码了未在字段映射中给出的猜测编码 statement_type=408001000，字段映射未说明该编码含义；若实际存储值或类型（字符串/数值）与此不符会误删合并报表记录，导致 TOTAL_REVENUE 大面积缺失、因子失效。应按实际数据核对合并报表口径（含累计口径）后再筛选，避免猜测枚举值。；钨分部识别仅用 s_segment_item 是否包含\"钨\"字来筛选并求和，无法覆盖定义中\"钨加工\"类别里名称不含\"钨\"字的分部（如硬质合金等），会漏计或低估钨业务收入，使暴露比例与\"钨业务>0\"的同业组成员判定出错。应依据钨矿/钨冶炼/钨加工的分部类别映射来归集，而非简单子串匹配。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "AluminumCopperLinkageExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AluminumCopperLinkageExposure",
+            "entity": "具备正铝业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CrossCommodityLinkage",
+            "logic": "原文认为铜基本面强势、铜价高位会改善基本金属市场情绪，铝价短期有望跟随铜价保持强势。量化以铝业务收入占营业收入比例作为个股铝价敞口，以铜业务收入>0的A股同业组过去20日等权累计收益作为铜价联动的日频代理；铝敞口越高、铜同业组越强，因子值越高。个股差异来自铝业务收入占比，铜同业组收益只作为共同冲击代理。",
+            "formula": "(ALUMINUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, COPPER_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "ALUMINUM_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于电解铝、铝加工或铝产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才纳入实体。",
+              "COPPER_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于铜矿、铜冶炼或铜加工类别的收入合计，单位元，低频；用于定义铜同业组，无铜业务或未披露按0处理，不参与当前股票暴露分子。",
+              "TOTAL_REVENUE": "与铝分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铜同业组20日累计收益，从而改变铝敞口股票的因子值；铝收入占比和铜业务分组只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；铝业务收入占比使用观察日已公告最新报告期，按公告日对齐；铜同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股铝业务收入占营业收入比例与铜业务同业组过去20日等权累计收益的乘积；基准为铜业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出铜铝联动的稳定参数，量化以铜同业组收益作为铜价联动的日频市场代理，以铝业务收入占比作为铝价敞口。",
+              "Wind A股表索引未提供铜价和铝价日频序列；本因子用铜业务收入>0的A股同业组日收益代理铜价，属于研究约定代理。",
+              "当铜铝基本面分化、铝价主要由自身供需驱动或铜股收益与铜价脱钩时，因子有效性下降。",
+              "无铜业务股票的COPPER_SEGMENT_REVENUE按0处理，仅用于同业组定义；不改变其铝业务暴露计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别铝业务和铜业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算铝业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "90795102a87419133e71b131f013c2500a144db783a815ab0d7830afb4d3784c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为铜基本面强势、铜价高位会改善基本金属市场情绪，铝价短期有望跟随铜价保持强势。量化以铝业务收入占营业收入比例作为个股铝价敞口，以铜业务收入>0的A股同业组过去20日等权累计收益作为铜价联动的日频代理；铝敞口越高、铜同业组越强，因子值越高。个股差异来自铝业务收入占比，铜同业组收益只作为共同冲击代理。",
+      "formula": "(ALUMINUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, COPPER_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铜同业组20日累计收益，从而改变铝敞口股票的因子值；铝收入占比和铜业务分组只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "铜价强势→基本金属情绪改善→铝价跟随，属于可检验的跨品种联动；日频铜铝价格可构造，个股按铝价敞口区分。",
+          "generalization": {
+            "core_mechanism": "铜价强势改善基本金属市场情绪，铝价短期跟随铜价保持强势。",
+            "generalized_logic": "解除具体报告时点，保留“铜价→基本金属情绪/铝价→铝企”的通用联动逻辑，适用于铝产业链股票。",
+            "removed_constraints": [
+              "解除具体铜价目标",
+              "解除报告点名公司"
+            ],
+            "retained_constraints": [
+              "需有铜价和铝价日频观测",
+              "个股需有铝业务敞口"
+            ],
+            "proxies": [
+              "日频铜价、铝价、铜铝比价",
+              "情绪可用基本金属板块资金流代理；当铜铝基本面分化时失效"
+            ],
+            "daily_driver": "每日铜价和铝价变化",
+            "cross_section": "铝企的铝价敞口和成本结构不同，对铜铝联动的敏感度不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIncome 的 statement_type 是选择合并报表口径的必要映射，当前未使用而取 oper_rev 最大值，可能混用报表类型；需补充合并报表类型映射并据此筛选营业收入。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "AluminumPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AluminumPriceExposure",
+            "entity": "具备正铝业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文认为国内电解铝产能约束和海外新增、复产偏慢限制供给增量，旺季需求、出口和原铝替代推动库存去化，铝价反弹与氧化铝成本回落修复电解铝利润；铝业务敞口越高，企业盈利和股价对铝价上行的弹性越大。量化以铝业务收入占营业收入比例作为个股敞口，以铝业务收入>0的A股同业组过去20日等权累计收益作为日频铝价变动代理。个股差异来自铝业务收入占比和同业组铝价代理强度。",
+            "formula": "(ALUMINUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, ALUMINUM_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "ALUMINUM_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于电解铝、铝加工或铝产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入铝同业组。",
+              "TOTAL_REVENUE": "与铝分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铝同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；铝业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股铝业务收入占营业收入比例与铝同业组过去20日等权累计收益的乘积；基准为铝业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文分别讨论铝供给约束、旺季去库、铝价与氧化铝价差修复，这些均通过铝价或吨盈利影响铝企；量化合并为铝价敞口因子，未单独建模氧化铝成本。",
+              "Wind A股表索引未提供A00铝价、氧化铝价格、LME和国内铝库存、电解铝开工率；本因子用铝业务收入>0的A股同业组日收益作为铝价变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当成本传导逆转或铝价与铝股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无铝业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别电解铝、铝加工或铝产品业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算铝业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008",
+              "candidate_0009",
+              "candidate_0010"
+            ],
+            "definition_sha256": "0e233e48857b95595701f2a1189bdebde0d174bc2bf5deb459cf2a09be072fb0"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为国内电解铝产能约束和海外新增、复产偏慢限制供给增量，旺季需求、出口和原铝替代推动库存去化，铝价反弹与氧化铝成本回落修复电解铝利润；铝业务敞口越高，企业盈利和股价对铝价上行的弹性越大。量化以铝业务收入占营业收入比例作为个股敞口，以铝业务收入>0的A股同业组过去20日等权累计收益作为日频铝价变动代理。个股差异来自铝业务收入占比和同业组铝价代理强度。",
+      "formula": "(ALUMINUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, ALUMINUM_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铝同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0008",
+        "candidate_0009",
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "国内产能天花板和海外复产偏慢→供给增量有限→铝价偏强→铝企盈利改善，链条清晰；日频铝价、周频库存和开工可构造，个股按铝业务敞口区分。",
+          "generalization": {
+            "core_mechanism": "国内电解铝产能约束和海外新增、复产偏慢限制供给增量，低库存支撑铝价，铝企盈利改善。",
+            "generalized_logic": "解除具体公司和产能数值，保留“供给约束→库存/价格→铝企利润”的通用逻辑，适用于电解铝及铝加工股票。",
+            "removed_constraints": [
+              "解除卡塔尔铝业、EGA等具体案例",
+              "解除具体开工率和库存数值"
+            ],
+            "retained_constraints": [
+              "需有铝价、库存和产能、开工可观测",
+              "个股需有铝业务敞口"
+            ],
+            "proxies": [
+              "日频铝价、周频LME和国内铝库存、电解铝开工率",
+              "海外复产进度可用产能新闻代理；当需求大幅走弱时失效"
+            ],
+            "daily_driver": "每日铝价及库存、开工率变化",
+            "cross_section": "铝企的产能、成本、自给率和库存敞口不同，铝价上行时盈利弹性不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "旺季需求、铝材出口和原铝替代废铝→铝锭库存去化→铝价偏强，机制成立；日频铝价、周频开工和库存可构造，个股按铝需求敞口区分。",
+          "generalization": {
+            "core_mechanism": "旺季需求、出口和精废价差收窄推动原铝替代，铝锭库存去化支撑铝价。",
+            "generalized_logic": "解除具体周度开工率和库存数值，保留“需求/替代→库存→铝价→铝企”的通用逻辑，适用于铝产业链股票。",
+            "removed_constraints": [
+              "解除具体开工率和库存数值",
+              "解除报告点名公司"
+            ],
+            "retained_constraints": [
+              "需有铝需求、库存或精废价差可观测",
+              "个股需有铝业务敞口"
+            ],
+            "proxies": [
+              "日频铝价、周频铝型材、板带、箔、线缆开工率、社会库存、精废价差",
+              "开工率可用下游产量代理；当出口或替代逻辑逆转时失效"
+            ],
+            "daily_driver": "每日铝价及库存、开工率变化",
+            "cross_section": "铝企的产品结构、出口敞口和成本传导能力不同，对需求改善的敏感度不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "铝价反弹和氧化铝价格回落→电解铝吨盈利修复→铝企股价反弹，机制成立；日频铝价、氧化铝价和个股盈利敞口可构造，横截面可区分铝企。",
+          "generalization": {
+            "core_mechanism": "铝价上涨与氧化铝成本下降修复电解铝吨盈利，改善铝企业绩并推动股价反弹。",
+            "generalized_logic": "解除具体吨盈利和公司名单，保留“铝价-氧化铝价→吨盈利→铝企股价”的通用逻辑，适用于电解铝股票。",
+            "removed_constraints": [
+              "解除具体6560/6561元吨盈利数值",
+              "解除报告点名公司"
+            ],
+            "retained_constraints": [
+              "需有铝价和氧化铝价格可观测",
+              "个股需有电解铝业务敞口"
+            ],
+            "proxies": [
+              "日频A00铝价、氧化铝价格、预焙阳极价格、个股价格",
+              "吨盈利可用铝价减成本代理；当成本传导滞后或套保严重时失效"
+            ],
+            "daily_driver": "每日铝价、氧化铝价格及个股价格变化",
+            "cross_section": "铝企的电力、氧化铝成本、产能和套保不同，吨盈利弹性不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIncome.statement_type 的合并报表编码和 AShareEODPrices.s_dq_tradestatus 的正常交易编码未在口径中给出，代码硬编码 4080 与 1/1.0 并据此删除记录，可能误删有效数据；应使用实际枚举映射，无法确定则保留缺失或报 MAPPING，不能猜测编码。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "合并分部收入和营业收入时，sub 与 seg_sorted/inc_sorted 都带有同名列（aluminum_revenue、total_revenue），merge_asof 会把同名列改为 _x/_y 后缀，随后按原列名取值会触发 KeyError，导致因子无法生成；应在合并前去掉左侧占位列，或显式读取合并后右侧对应的列名。；营业收入仅按同一公告日各口径取最大值，未用 statement_type 识别合并报表和累计口径，可能取到母公司或单季数据，使 total_revenue 与分部收入口径不一致并扭曲敞口；应按合并报表（累计）口径筛选 statement_type 后再取值，若编码无依据应报告映射问题。；已加载 s_dq_tradestatus 却未参与任何条件判断，停牌日复权价可能被计入“有效价格观测”和20日累计收益，违反“停牌不插值”的口径；应依据停牌状态将停牌日价格视为缺失后再计算有效观测数与收益。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareSalesSegment 未按 raw_input_tables 指定的 report_period 过滤 2020-01-01 前记录，当前仅按 avail_date 过滤会把 2019 报告期但在 2020 年公告的分部收入纳入计算；应先按 report_period >= 2020-01-01 过滤原始分部表，再按公告日对齐。；铝业务分部收入归类过宽：仅凭 s_segment_item 包含“铝”会把氧化铝、铝土矿、铝用炭素等非电解铝/铝加工/铝产品类别计入，且把任意非空 item 当作有效产品行会在仅有合计/地区/其他或无法归类行时误将铝业务收入置 0；应使用明确的铝业务产品类别映射，只有完整产品披露且明确无铝业务时才置 0，否则保留缺失。；分部收入按 (证券, 报告期, 公告日) 整批取最新版本，若同一报告期不同分部行的 opdate 不一致（修订只更新部分行），会丢失未更新铝业务行甚至误判为 0；应按观察日对每个分部项目分别取最新可得版本后再汇总铝业务收入，以正确处理历史修订。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "GoldPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "GoldPriceExposure",
+            "entity": "具备正黄金业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文判断通胀粘性与鹰派讲话短期压制金价，但央行购金和未来利率下行支撑金价中枢；金价上行通过黄金资源或冶炼业务收入改善企业盈利和估值。量化以黄金业务收入占营业收入比例作为个股敞口，以黄金业务收入>0的A股同业组过去20日等权累计收益作为日频市场隐含金价变动代理；敞口越高、同业组金价代理越强，因子值越高。个股差异来自黄金业务收入占比和自身是否进入黄金同业组。",
+            "formula": "(GOLD_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, GOLD_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "GOLD_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于黄金资源、黄金冶炼或黄金产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入黄金同业组。",
+              "TOTAL_REVENUE": "与黄金分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变黄金同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；黄金业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股黄金业务收入占营业收入比例与黄金同业组过去20日等权累计收益的乘积；基准为黄金业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出黄金业务收入占比阈值，量化以连续占比作为敞口，不设股票池或行业限制。",
+              "Wind A股表索引未提供现货或期货金价、美元指数和美债收益率；本因子用黄金业务收入>0的A股同业组日收益作为金价变动的日频市场代理，属于研究约定代理，不能等同于实际金价。",
+              "同业组收益可能混入股票市场风险、流动性和风格影响；当金价与黄金股走势脱钩、公司套保比例高或非黄金业务占比大时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无黄金业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别黄金资源、黄金冶炼或黄金产品业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算黄金业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "8dec1184a06e46aa9b228e201eb2f15416cc447ce624c7633a458a1a1f09ea45"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断通胀粘性与鹰派讲话短期压制金价，但央行购金和未来利率下行支撑金价中枢；金价上行通过黄金资源或冶炼业务收入改善企业盈利和估值。量化以黄金业务收入占营业收入比例作为个股敞口，以黄金业务收入>0的A股同业组过去20日等权累计收益作为日频市场隐含金价变动代理；敞口越高、同业组金价代理越强，因子值越高。个股差异来自黄金业务收入占比和自身是否进入黄金同业组。",
+      "formula": "(GOLD_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, GOLD_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变黄金同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出通胀与联储预期→美元和美债收益率→金价→黄金资产的传导，且可用日频金价、美元指数、美债收益率和加息预期刻画；个股可按黄金业务敞口或金价beta区分。",
+          "generalization": {
+            "core_mechanism": "通胀粘性与鹰派讲话推升加息预期和美元/美债收益率，短期压制金价；央行购金和未来利率下行支撑金价中枢，黄金相关资产受益。",
+            "generalized_logic": "解除案例中的具体时点和金价水平，保留“实际利率/美元→金价→黄金企业盈利与估值”的通用链条，适用于有黄金资源、产量或收入的上市股票。",
+            "removed_constraints": [
+              "解除报告具体日期、具体金价点位和点名公司",
+              "解除仅限现货黄金或特定黄金股的限制，允许黄金矿企、冶炼商等有经济敞口的股票"
+            ],
+            "retained_constraints": [
+              "必须存在黄金价格或实际利率/美元传导",
+              "个股需有可识别的黄金业务敞口"
+            ],
+            "proxies": [
+              "日频现货黄金/期货金价、美元指数、2年期和10年期美债收益率、联邦基金利率期货隐含加息概率",
+              "个股黄金收入占比、产量或金价历史beta作为敞口代理；当公司套保比例高或非黄金业务占比大时失效"
+            ],
+            "daily_driver": "每日金价、美元指数、美债收益率和加息预期变化",
+            "cross_section": "各股黄金业务敞口、产量、成本、套保和财务杠杆不同，导致对金价冲击的敏感度不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 黄金分部收入用 `s_segment_item.str.contains(\"黄金\")` 做子串匹配，会把“黄金珠宝/黄金租赁”等非资源、冶炼、产品类科目一并计入，与定义中“黄金资源、黄金冶炼或黄金产品类别”不一致，且无法归类时应为缺失。应基于可确认的科目名称精确归类，无法确认的科目按缺失处理，避免口径污染。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "HeavyRareEarthSpreadExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "HeavyRareEarthSpreadExposure",
+            "entity": "具备中重稀土或轻稀土业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "RelativeCommodityExposure",
+            "logic": "原文认为中重稀土供给更紧或分离瓶颈使氧化镝、氧化铽价格强于氧化镨钕，具备中重稀土资源和分离能力的企业价值重估更明显。量化以（中重稀土收入-轻稀土收入）/营业收入作为相对敞口，以中重稀土同业组与轻稀土同业组过去20日等权累计收益差作为日频价差代理；相对敞口越高、中重稀土同业组越强于轻稀土同业组，因子值越高。个股差异来自中重稀土与轻稀土业务收入结构。",
+            "formula": "((HEAVY_RARE_EARTH_SEGMENT_REVENUE - LIGHT_RARE_EARTH_SEGMENT_REVENUE) / TOTAL_REVENUE) * (peer_return_20d(ADJ_CLOSE, HEAVY_RARE_EARTH_SEGMENT_REVENUE) - peer_return_20d(ADJ_CLOSE, LIGHT_RARE_EARTH_SEGMENT_REVENUE))",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "HEAVY_RARE_EARTH_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于中重稀土（如镝、铽）资源、分离或产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入中重稀土同业组。",
+              "LIGHT_RARE_EARTH_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于轻稀土（如镨钕）资源、分离或产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入轻稀土同业组。",
+              "TOTAL_REVENUE": "与稀土分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变中重稀土同业组和轻稀土同业组20日累计收益及其差值，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；中重稀土和轻稀土收入占比使用观察日已公告最新报告期，按公告日对齐；两个同业组收益窗口均为20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较（中重稀土收入-轻稀土收入）/营业收入与中重稀土同业组、轻稀土同业组过去20日等权累计收益差的乘积；基准为对应稀土业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出中重稀土与轻稀土业务的可比口径，量化以分产品名称归类，无法归类时按缺失处理，不强行拆分。",
+              "Wind A股表索引未提供氧化镝、氧化铽、氧化镨钕日频价格；本因子用中重稀土和轻稀土业务收入>0的A股同业组收益差作为日频价差代理，属于研究约定代理。",
+              "同业组收益差可能混入股票市场风险、风格和流动性影响；当分离技术、政策或需求变化使价差与股价脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无中重稀土或轻稀土业务按0暴露处理，但不纳入对应同业组。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于区分中重稀土（如镝、铽）和轻稀土（如镨钕）业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算稀土业务相对占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0017"
+            ],
+            "definition_sha256": "08b19e2c125b7a1d7b6dc016360fa6aed23488d01e1203674a2a2a7898c263ec"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为中重稀土供给更紧或分离瓶颈使氧化镝、氧化铽价格强于氧化镨钕，具备中重稀土资源和分离能力的企业价值重估更明显。量化以（中重稀土收入-轻稀土收入）/营业收入作为相对敞口，以中重稀土同业组与轻稀土同业组过去20日等权累计收益差作为日频价差代理；相对敞口越高、中重稀土同业组越强于轻稀土同业组，因子值越高。个股差异来自中重稀土与轻稀土业务收入结构。",
+      "formula": "((HEAVY_RARE_EARTH_SEGMENT_REVENUE - LIGHT_RARE_EARTH_SEGMENT_REVENUE) / TOTAL_REVENUE) * (peer_return_20d(ADJ_CLOSE, HEAVY_RARE_EARTH_SEGMENT_REVENUE) - peer_return_20d(ADJ_CLOSE, LIGHT_RARE_EARTH_SEGMENT_REVENUE))",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变中重稀土同业组和轻稀土同业组20日累计收益及其差值，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0017"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0017",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "中重稀土价格强于轻稀土→具备中重稀土资源和分离能力的企业价值重估，机制成立；日频镝、铽、镨钕价格可构造，个股按中重稀土敞口区分。",
+          "generalization": {
+            "core_mechanism": "中重稀土供给更紧或分离瓶颈使氧化镝、氧化铽价格强于氧化镨钕，具备中重稀土资源的企业受益。",
+            "generalized_logic": "解除具体公司名单，保留“中重稀土/轻稀土价差→企业资源禀赋→价值重估”的通用逻辑，适用于稀土股票。",
+            "removed_constraints": [
+              "解除中国稀土、中稀有色等点名公司",
+              "解除具体涨幅数值"
+            ],
+            "retained_constraints": [
+              "需有中重稀土和轻稀土价格可观测",
+              "个股需有中重稀土资源或分离能力"
+            ],
+            "proxies": [
+              "日频氧化镝、氧化铽、氧化镨钕价格及价差",
+              "资源禀赋可用储量或配额代理；当分离技术或政策变化时失效"
+            ],
+            "daily_driver": "每日中重稀土与轻稀土价格及价差变化",
+            "cross_section": "稀土企业的中重稀土资源占比、分离能力和产品结构不同，受益于价差的程度不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 未按 Wind statement_type 映射选择合并报表口径营业收入，多个口径并存且数值不同时直接置为缺失，会造成大量 total_rev 缺失；需补充 statement_type 的合并报表映射。；未使用 s_dq_tradestatus 排除停牌/非交易日，停牌日复权收盘价可能被计入有效价格和20日收益；需补充交易状态映射并将停牌日置为缺失。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "MolybdenumPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MolybdenumPriceExposure",
+            "entity": "具备正钼业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文认为钼价偏弱源于原料价格回落、贸易商操作情绪不高和实际成交有限；钼业务敞口越高，企业对钼价变化的盈利敏感度越大。量化以钼业务收入占营业收入比例作为个股敞口，以钼业务收入>0的A股同业组过去20日等权累计收益作为日频钼价变动代理；敞口越高、同业组钼价代理越强，因子值越高。个股差异来自钼业务收入占比。",
+            "formula": "(MOLYBDENUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, MOLYBDENUM_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "MOLYBDENUM_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于钼矿、钼冶炼或钼加工类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入钼同业组。",
+              "TOTAL_REVENUE": "与钼分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变钼同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；钼业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股钼业务收入占营业收入比例与钼同业组过去20日等权累计收益的乘积；基准为钼业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 0,
+            "assumptions": [
+              "原文判断钼价整体偏弱，但未给出明确的钼企股票收益方向；因子只度量钼价敞口，不额外加入空头方向，预期方向暂设为中性。",
+              "Wind A股表索引未提供钼精矿、氧化钼、钼铁价格和实际成交量；本因子用钼业务收入>0的A股同业组日收益作为钼价变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当需求反转或钼价与钼股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无钼业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别钼矿、钼冶炼或钼加工业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算钼业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0023"
+            ],
+            "definition_sha256": "a3baf0132650738319bab82ac8202313d6156b72a1913a5bc935aa018b3bf5d4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为钼价偏弱源于原料价格回落、贸易商操作情绪不高和实际成交有限；钼业务敞口越高，企业对钼价变化的盈利敏感度越大。量化以钼业务收入占营业收入比例作为个股敞口，以钼业务收入>0的A股同业组过去20日等权累计收益作为日频钼价变动代理；敞口越高、同业组钼价代理越强，因子值越高。个股差异来自钼业务收入占比。",
+      "formula": "(MOLYBDENUM_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, MOLYBDENUM_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变钼同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0023"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0023",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原料价格回落、贸易商情绪低和成交量有限→钼价偏弱，机制成立；日频钼价可作信号，个股按钼业务敞口区分。",
+          "generalization": {
+            "core_mechanism": "原料价格回落、贸易商操作情绪不高和实际成交有限，使钼价整体偏弱。",
+            "generalized_logic": "解除具体公司和价格，保留“原料/成交/情绪→钼价→钼企”的通用逻辑，适用于钼资源及加工股票。",
+            "removed_constraints": [
+              "解除金钼股份、盛龙股份等点名公司",
+              "解除具体价格数值"
+            ],
+            "retained_constraints": [
+              "需有钼价、原料和成交可观测",
+              "个股需有钼业务敞口"
+            ],
+            "proxies": [
+              "日频钼精矿、氧化钼、钼铁价格、周频成交和库存",
+              "贸易商情绪可用成交或升贴水代理；当需求反转时失效"
+            ],
+            "daily_driver": "每日钼价及成交、库存信息",
+            "cross_section": "钼企的资源自给率、加工环节和库存不同，钼价偏弱时受损程度不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIncome 的 statement_type 硬编码为 408001000，但提供的口径未给出该编码含义；若该编码不是合并报表营业收入，会错选或误删 total_rev。应使用有依据的合并报表标识，或报 [MAPPING] 而不猜测编码。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 的日期过滤使用了 report_period >= 2020-01-01，但该表 date_filter_column 为 actual_ann_dt，应改为 actual_ann_dt >= 2020-01-01，否则会漏掉 2019 年报在 2020 年公告的记录，导致 2020 年初因子缺失。；营业收入可得日期使用 actual_ann_dt.fillna(ann_dt) 回退到计划公告日，可能引入未来数据；应仅使用 actual_ann_dt 作为可得日期，缺失则视为不可得。；输出未按实体要求限制为具备正钼业务分部收入、有效营业收入和有效日频复权收盘价的股票；当前会输出 moly_rev<=0 或 adj_close 缺失的股票（因子为 0 或 NaN），应过滤 moly_rev>0、total_rev>0、inc_avail_date<=date 且当日 adj_close 有效的记录。；分部收入可得日期 seg_avail_date 取的是该报告期所有分部行的最大 opdate，而非钼业务分部行的最大 opdate；非钼分部后续修订会错误延迟钼收入可用时间，应仅用钼业务行的 opdate 确定钼收入可得日，无钼业务时再用全部行确定 0 暴露的可得日。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "RareEarthPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RareEarthPriceExposure",
+            "entity": "具备正稀土业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文认为冶炼分离瓶颈限制稀土供给，氧化镨钕、氧化镝、氧化铽价格偏强，推动稀土企业价值重估。量化以稀土业务收入占营业收入比例作为个股敞口，以稀土业务收入>0的A股同业组过去20日等权累计收益作为日频稀土价格变动代理；敞口越高、同业组稀土价格代理越强，因子值越高。个股差异来自稀土业务收入占比。",
+            "formula": "(RARE_EARTH_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, RARE_EARTH_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "RARE_EARTH_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于稀土资源、稀土分离或稀土产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入稀土同业组。",
+              "TOTAL_REVENUE": "与稀土分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变稀土同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；稀土业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股稀土业务收入占营业收入比例与稀土同业组过去20日等权累计收益的乘积；基准为稀土业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出稀土业务收入占比阈值，量化以连续占比作为敞口，不设股票池或行业限制。",
+              "Wind A股表索引未提供氧化镨钕、氧化镝、氧化铽价格和分离产能；本因子用稀土业务收入>0的A股同业组日收益作为稀土价格变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当需求走弱或稀土价格与稀土股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无稀土业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别稀土资源、稀土分离或稀土产品业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算稀土业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0016"
+            ],
+            "definition_sha256": "fd80329108c59033321576ede080421cf40de0f1d328200d6551e7e06126d784"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为冶炼分离瓶颈限制稀土供给，氧化镨钕、氧化镝、氧化铽价格偏强，推动稀土企业价值重估。量化以稀土业务收入占营业收入比例作为个股敞口，以稀土业务收入>0的A股同业组过去20日等权累计收益作为日频稀土价格变动代理；敞口越高、同业组稀土价格代理越强，因子值越高。个股差异来自稀土业务收入占比。",
+      "formula": "(RARE_EARTH_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, RARE_EARTH_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变稀土同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0016"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0016",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "冶炼分离瓶颈→稀土供给受限→稀土价格偏强→稀土企业价值重估，机制成立；日频稀土价格、周频出口和分离数据可构造，个股按稀土资源或分离敞口区分。",
+          "generalization": {
+            "core_mechanism": "冶炼分离瓶颈限制稀土供给，氧化镨钕、镝、铽价格偏强，推动稀土企业价值重估。",
+            "generalized_logic": "解除具体价格和公司名单，保留“分离瓶颈→稀土价格→稀土企价值”的通用逻辑，适用于稀土资源和分离股票。",
+            "removed_constraints": [
+              "解除具体价格数值",
+              "解除中国稀土、北方稀土等点名公司"
+            ],
+            "retained_constraints": [
+              "需有稀土价格和分离、出口可观测",
+              "个股需有稀土资源或分离业务敞口"
+            ],
+            "proxies": [
+              "日频氧化镨钕、镝、铽价格、周频出口和分离产能",
+              "分离瓶颈可用开工率或政策代理；当需求走弱时失效"
+            ],
+            "daily_driver": "每日稀土价格及出口、分离信息",
+            "cross_section": "稀土企业的资源品种、分离配额和出口敞口不同，受益程度不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 营业收入表按 statement_type 猜测合并报表编码 408001000、408003000，缺少依据，可能误删或误选记录；应仅使用有明确映射的合并报表标识，或避免使用未提供的编码猜测。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 的 statement_type 未参与筛选，导致同一报告期同一公告日存在多个报表口径时 total_revenue 被置为缺失，进而使大量股票因子缺失。应明确使用合并报表口径（如 statement_type 对应值）筛选后再聚合营业收入。；未使用 AShareIssuingDatePredict 的 s_stm_actual_issuingdate/s_stm_correct_issuingdate 确定公告可得时间，而是分别用 opdate 和 actual_ann_dt/ann_dt 对齐，可能造成分部收入与营业收入公告时点不一致或前视。应统一按 AShareIssuingDatePredict 的实际/更正公告日对齐低频数据。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "TinPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TinPriceExposure",
+            "entity": "具备正锡业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文认为缅甸、印尼等锡矿供应扰动叠加低库存使锡供需紧平衡并支撑锡价；同时半导体扩产周期将提升锡焊料需求。两者均通过锡价影响锡矿及冶炼企业盈利。量化以锡业务收入占营业收入比例作为个股敞口，以锡业务收入>0的A股同业组过去20日等权累计收益作为日频锡价变动代理；敞口越高、同业组锡价代理越强，因子值越高。个股差异来自锡业务收入占比。",
+            "formula": "(TIN_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, TIN_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "TIN_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于锡矿、锡冶炼或锡产品类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入锡同业组。",
+              "TOTAL_REVENUE": "与锡分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变锡同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；锡业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股锡业务收入占营业收入比例与锡同业组过去20日等权累计收益的乘积；基准为锡业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文供给扰动和半导体需求均通过锡价影响锡企，量化合并为锡价敞口因子，不单独复刻缅甸进口、印尼出口和半导体周期。",
+              "Wind A股表索引未提供锡价、锡锭库存和锡精矿加工费；本因子用锡业务收入>0的A股同业组日收益作为锡价变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当电子周期证伪或锡价与锡股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无锡业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别锡矿、锡冶炼或锡产品业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算锡业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0014",
+              "candidate_0015"
+            ],
+            "definition_sha256": "6c4777b9ff6ddc225dfcedc7ac73ba4c6fd69bb551d41dd681ca39462ddd43b4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为缅甸、印尼等锡矿供应扰动叠加低库存使锡供需紧平衡并支撑锡价；同时半导体扩产周期将提升锡焊料需求。两者均通过锡价影响锡矿及冶炼企业盈利。量化以锡业务收入占营业收入比例作为个股敞口，以锡业务收入>0的A股同业组过去20日等权累计收益作为日频锡价变动代理；敞口越高、同业组锡价代理越强，因子值越高。个股差异来自锡业务收入占比。",
+      "formula": "(TIN_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, TIN_SEGMENT_REVENUE)",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变锡同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "candidate_ids": [
+        "candidate_0014",
+        "candidate_0015"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0014",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "缅甸、印尼供应扰动和低库存→锡矿供需紧平衡→锡价支撑，机制成立；日频锡价、周频库存和进口数据可构造，个股按锡业务敞口区分。",
+          "generalization": {
+            "core_mechanism": "缅甸、印尼等锡矿供应扰动叠加低库存，使锡供需紧平衡并支撑锡价。",
+            "generalized_logic": "解除具体进口量和公司名单，保留“供应扰动/库存→锡价→锡企”的通用逻辑，适用于锡矿及冶炼股票。",
+            "removed_constraints": [
+              "解除缅甸1077吨等具体数值",
+              "解除锡业股份等点名公司"
+            ],
+            "retained_constraints": [
+              "需有锡价、库存和供应扰动可观测",
+              "个股需有锡业务敞口"
+            ],
+            "proxies": [
+              "日频锡价、周频锡锭库存、缅甸和印尼出口及进口数据",
+              "供应扰动可用事件新闻代理；当需求走弱时失效"
+            ],
+            "daily_driver": "每日锡价及库存、供应扰动信息",
+            "cross_section": "锡企的资源自给率、库存和地区敞口不同，对供应扰动敏感度不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0015",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "半导体扩产→锡焊料需求增加→锡供需紧张→锡价上涨，机制成立；日频锡价和半导体指数可作信号，个股按锡需求敞口区分。",
+          "generalization": {
+            "core_mechanism": "2026H2-2027年半导体扩产周期提升锡焊料需求，叠加供给和库存支撑，推动锡价强势。",
+            "generalized_logic": "解除具体年份和公司名单，保留“半导体周期→锡需求→锡价→锡企”的通用逻辑，适用于锡产业链股票。",
+            "removed_constraints": [
+              "解除2026H2-2027具体窗口",
+              "解除报告点名公司"
+            ],
+            "retained_constraints": [
+              "需有锡价和半导体需求代理",
+              "个股需有锡业务敞口"
+            ],
+            "proxies": [
+              "日频锡价、半导体指数或销售额、周频库存",
+              "半导体资本开支可用月度数据辅助；当电子周期证伪时失效"
+            ],
+            "daily_driver": "每日锡价及半导体需求、库存信息",
+            "cross_section": "锡企的下游电子敞口和资源自给率不同，对半导体周期敏感度不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 代码硬编码 statement_type == '408001000' 作为合并报表口径，但数据口径未提供该编码映射，属于猜测编码含义。应补充 Wind statement_type 映射依据，或按明确口径筛选营业收入。"
+    }
+  ],
+  "factors": [
+    {
+      "name": "CopperPriceExposure",
+      "entity": "具备正铜业务分部收入、有效营业收入和日频复权收盘价的股票",
+      "family": "CommodityExposure",
+      "logic": "原文多条铜链均指向矿端供给紧张、需求改善、LME挤仓和关税套利导致非美库存偏紧，最终支撑铜价中枢上移；铜价上行改善铜矿、冶炼或加工企业盈利。量化以铜业务收入占营业收入比例作为个股敞口，以铜业务收入>0的A股同业组过去20日等权累计收益作为日频铜价变动代理；敞口越高、同业组铜价代理越强，因子值越高。个股差异来自铜业务收入占比和自身是否进入铜同业组。",
+      "formula": "(COPPER_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, COPPER_SEGMENT_REVENUE)",
+      "operators": {
+        "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+      },
+      "inputs": {
+        "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+        "COPPER_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于铜矿、铜冶炼或铜加工类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入铜同业组。",
+        "TOTAL_REVENUE": "与铜分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+      },
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铜同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；铜业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+      "comparison": "横截面比较个股铜业务收入占营业收入比例与铜同业组过去20日等权累计收益的乘积；基准为铜业务收入>0的A股同业组（剔除自身）。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文分别讨论铜矿供给、铜杆开工与库存、LME挤仓、关税套利和非美库存紧张，这些均通过铜价影响铜企；量化合并为铜价敞口因子，不单独复刻TC、库存和价差指标。",
+        "Wind A股表索引未提供铜价、铜精矿TC、LME和SHFE库存及Cash-3M价差；本因子用铜业务收入>0的A股同业组日收益作为铜价变动的日频市场代理，属于研究约定代理。",
+        "同业组收益可能混入股票市场风险、风格和流动性影响；当需求崩塌主导价格或铜价与铜股走势脱钩时，因子有效性下降。",
+        "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无铜业务按0暴露处理，但不纳入实体。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+          ]
+        },
+        {
+          "table": "AShareSalesSegment",
+          "requirements": [
+            "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别铜矿、铜冶炼或铜加工业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+          ]
+        },
+        {
+          "table": "AShareIncome",
+          "requirements": [
+            "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算铜业务收入占比；营业收入<=0或缺失则因子缺失"
+          ]
+        },
+        {
+          "table": "AShareIssuingDatePredict",
+          "requirements": [
+            "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36",
+          "line_start": 71,
+          "line_end": 71,
+          "quote": "铜：铜价本周继续上涨，尽管美国加息预期重新升温，矿端极度紧张与国内库存快速下降仍推动价格中枢上移。本周电解铜现价升至  109595 元/吨，周环比上涨  1745 元/吨，涨幅 1.6%。产业端表现进一步偏强：铜精矿 TC 单周下降  17.7 美元/吨至  -199.8 美元/吨，逼近-200 美元/吨；SHFE 库存与国内社会库存继续下降。与此同时，Codelco 本周披露上半年自产铜同比下降 11%，矿端供给兑现继续偏弱。周五沃什 Jackson  Hole 讲话推动 9 月"
+        },
+        {
+          "source_id": "report_s239",
+          "line_start": 770,
+          "line_end": 770,
+          "quote": "需求端，铜杆开工率继续回升，叠加社会库存快速下降，国内现货需求较前几周明显改善。本周铜杆开工率回升至  62.44%，周环比提高  1.24 个百分点，连续第三周修复。更值得关注的是库存变化：电解铜社会库存下降  2.49 万吨至  10.95万吨，单周降幅达到  18.5%。在铜价已经接近 11 万元/吨的情况下，开工率继续修复并伴随库存大幅去化，说明高价对刚性需求的抑制有所减弱。需求端虽然尚"
+        },
+        {
+          "source_id": "report_s243",
+          "line_start": 784,
+          "line_end": 784,
+          "quote": "LME 现货结构，逼仓最激烈阶段有所缓和，但可交割资源再次收缩，现货挤压风险尚未解除。本周 LME 出现约  6.54 万吨注销仓单，可用库存一度仅剩约  9 万吨。上周集中交仓曾短暂缓解现货逼仓，但本周大量仓单再次申请提货，说明进入 LME 仓库的金属并没有形成稳定可交割供应。在美国持续吸收精炼铜、国内库存又快速下降的背景下，伦敦市场仍处于两端争夺现货资源的位置。后续如果注销仓单继续增加、Cash-3M 再次快速走阔，LME 近月挤仓风险仍可能重新升温。 "
+        },
+        {
+          "source_id": "report_s244",
+          "line_start": 786,
+          "line_end": 786,
+          "quote": "232 关税与 CL 结构，CL 价差大幅收窄，关税交易正在从“COMEX 高溢价”向“非美市场缺货”阶段演化。本周 CL 价差降至  148 美元/吨，周环比下降  164美元/吨，降幅达到  52.6%，但 COMEX 库存仍增加 1.09 万吨并刷新高位。美国232 铜关税最终决定仍未公布，当前市场预期仍围绕 2027 年可能实施 15%的精炼铜关税交易。此前套利资金持续将铜运入美国，COMEX 库存不断累积；随着LME 库存和中国库存持续下降，伦铜自身开始明显补涨，使 CL 价差快速收窄。当前关税交易的价格影响正在由“美国铜更贵”，逐步转向“美国囤货造成非美铜更紧”，如果最终关税落地，非美可流通库存进一步下降可能继续放大铜价弹性。 "
+        },
+        {
+          "source_id": "report_s38",
+          "line_start": 81,
+          "line_end": 81,
+          "quote": "加息概率明显上升，对铜价估值形成一定压力，但当前供给与低库存仍占据主导，维持铜价高位偏强判断。当前铜价仍处于宏观需求预期偏弱与矿端、低库存支撑之间的博弈，维持高位震荡偏强判断。展望下半年，硫磺硫酸、厄尔尼诺、南美劳工谈判等均会在供给端产生扰动，只要 TC 维持深度负值、库存继续下降，铜价仍有望维持偏强运行。建议关注紫金矿业、洛阳钼业、金诚信、西部矿业、江西铜业、铜陵有色、中国有色矿业等。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0003",
+        "candidate_0004",
+        "candidate_0005",
+        "candidate_0006",
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "铜精矿TC深度负值和Codelco减产→矿端供给紧张→铜价中枢上移，链条清晰；日频铜价、周频TC和库存可构造，个股按铜矿或冶炼敞口区分。",
+          "generalization": {
+            "core_mechanism": "铜矿产量下降和TC深度负值反映铜精矿供给紧张，支撑铜价高位偏强，铜矿及冶炼企业受益。",
+            "generalized_logic": "解除Codelco和具体TC数值的案例限制，保留“矿端供给紧张→TC/库存→铜价→铜企盈利”的通用链条，适用于有铜资源或冶炼产能的股票。",
+            "removed_constraints": [
+              "解除Codelco单一公司案例",
+              "解除具体TC点位和铜价点位"
+            ],
+            "retained_constraints": [
+              "需有铜精矿供给或铜价传导的可观测变量",
+              "个股需有铜业务敞口"
+            ],
+            "proxies": [
+              "日频铜价、周频铜精矿TC、交易所和社会库存",
+              "Codelco产量可用其他矿企产量或矿端扰动事件代理；当需求崩塌主导价格时失效"
+            ],
+            "daily_driver": "每日铜价及库存、TC更新",
+            "cross_section": "铜矿自给率、冶炼加工费敞口、库存和成本不同，对铜价和TC变化的敏感度不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "铜杆开工率回升和社会库存去化→需求改善、现货偏紧→铜价支撑，机制成立；日频铜价、周频开工率和库存可构造，个股按铜需求敞口区分。",
+          "generalization": {
+            "core_mechanism": "铜杆开工率回升与交易所、社会库存下降显示刚性需求改善和现货偏紧，支撑铜价。",
+            "generalized_logic": "解除具体周度数值和案例公司，保留“开工率+库存→供需偏紧→铜价→铜企”的通用逻辑，适用于铜产业链股票。",
+            "removed_constraints": [
+              "解除具体开工率和库存数值",
+              "解除报告点名公司"
+            ],
+            "retained_constraints": [
+              "需有铜需求或库存的可观测代理",
+              "个股需有铜业务敞口"
+            ],
+            "proxies": [
+              "日频铜价、周频铜杆开工率、SHFE/LME/COMEX库存",
+              "开工率可用下游铜材产量或表观需求代理；当库存变化由金融囤货而非需求驱动时失效"
+            ],
+            "daily_driver": "每日铜价及库存变化",
+            "cross_section": "铜矿、冶炼和加工企业的需求敞口、库存暴露和成本传导能力不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "注销仓单增加→可用库存下降→Cash-3M走阔→近月挤仓风险→铜价上行弹性，链条明确；LME仓单和价差日频可观测，个股按铜敞口区分。",
+          "generalization": {
+            "core_mechanism": "LME注销仓单增加和可用库存下降收缩可交割资源，Cash-3M走阔反映近月挤仓风险，放大铜价上行弹性。",
+            "generalized_logic": "解除具体库存和价差数值，保留“可交割库存/现货升贴水→挤仓风险→铜价→铜企”的通用逻辑，适用于铜生产商和冶炼商。",
+            "removed_constraints": [
+              "解除具体注销仓单和可用库存数值",
+              "解除仅限LME某一时点的限制"
+            ],
+            "retained_constraints": [
+              "需有LME库存、注销仓单和Cash-3M等可观测变量",
+              "个股需有铜业务敞口"
+            ],
+            "proxies": [
+              "日频LME注销仓单、可用库存、Cash-3M价差、铜价",
+              "可用库存可用交易所总库存减注销仓单代理；当宏观需求冲击压倒挤仓时失效"
+            ],
+            "daily_driver": "每日LME仓单、可用库存和Cash-3M价差变化",
+            "cross_section": "铜企的现货销售敞口、库存和套保结构不同，对挤仓风险的受益程度不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "232关税预期→美国囤货→COMEX累库、非美去库→CL价差收窄→非美铜紧张和铜价弹性，机制成立；CL价差和库存日频可观测，个股按美铜或非美铜敞口区分。",
+          "generalization": {
+            "core_mechanism": "美国232铜关税预期驱动套利囤货，COMEX库存累积而非美库存下降，CL价差收窄并放大非美铜价弹性。",
+            "generalized_logic": "解除具体关税概率和价差数值，保留“关税/套利→库存分布→CL价差→铜价→铜企”的通用逻辑，适用于有美铜或非美铜敞口的股票。",
+            "removed_constraints": [
+              "解除2027年15%关税的具体假设",
+              "解除具体CL价差和库存数值"
+            ],
+            "retained_constraints": [
+              "需有COMEX/LME库存和CL价差可观测",
+              "个股需有铜业务或地区敞口"
+            ],
+            "proxies": [
+              "日频COMEX/LME铜价与库存、CL价差、关税政策新闻",
+              "关税预期可用政策事件概率代理；当关税落地方式改变套利方向时失效"
+            ],
+            "daily_driver": "每日CL价差、COMEX/LME库存和关税政策信息",
+            "cross_section": "铜企的销售地区、COMEX可交割能力和库存敞口不同，受关税和价差影响不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "硫磺硫酸、厄尔尼诺、南美劳工谈判等供给扰动→TC负值和库存下降→铜价偏强，机制成立；可用日频铜价、周频TC和库存及事件代理，个股按铜供给敞口区分。",
+          "generalization": {
+            "core_mechanism": "铜矿供给端扰动导致TC维持负值和库存下降，支撑铜价偏强。",
+            "generalized_logic": "解除具体扰动事件和案例公司，保留“供给扰动→TC/库存→铜价→铜企”的通用逻辑，适用于铜矿和冶炼股票。",
+            "removed_constraints": [
+              "解除具体事件发生时间和地点",
+              "解除报告点名公司"
+            ],
+            "retained_constraints": [
+              "需有TC、库存或供给扰动事件的可观测代理",
+              "个股需有铜业务敞口"
+            ],
+            "proxies": [
+              "日频铜价、周频TC和库存、供给扰动新闻、天气和劳工事件",
+              "事件代理需避免仅用旧闻；当需求端主导价格时失效"
+            ],
+            "daily_driver": "每日铜价及供给扰动新闻、库存、TC更新",
+            "cross_section": "铜矿的供给暴露、地区分布和成本曲线不同，受供给扰动影响不同"
+          }
+        }
+      ],
+      "definition_sha256": "f46fb6b6fdd2805619a01f92ccc70aa5df3a598829c45a6da91fe7961eb77224",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CopperPriceExposure",
+            "entity": "具备正铜业务分部收入、有效营业收入和日频复权收盘价的股票",
+            "family": "CommodityExposure",
+            "logic": "原文多条铜链均指向矿端供给紧张、需求改善、LME挤仓和关税套利导致非美库存偏紧，最终支撑铜价中枢上移；铜价上行改善铜矿、冶炼或加工企业盈利。量化以铜业务收入占营业收入比例作为个股敞口，以铜业务收入>0的A股同业组过去20日等权累计收益作为日频铜价变动代理；敞口越高、同业组铜价代理越强，因子值越高。个股差异来自铜业务收入占比和自身是否进入铜同业组。",
+            "formula": "(COPPER_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, COPPER_SEGMENT_REVENUE)",
+            "operators": {
+              "PEER_RETURN_20D": "第一参数为个股复权收盘价，第二参数为分组变量。每个观察日，对当前股票，取同日横截面中第二参数>0且第一参数有效的股票作为同业组，剔除当前股票；对组内每只股票用复权收盘价计算过去20个交易日累计收益（当前收盘价/20个交易日前收盘价-1，至少15个有效价格观测），组内等权平均；组内有效股票少于5只时返回缺失；不插值、不前视；并列不影响。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只股票观察日复权收盘价，单位元，日频，收盘后可得；停牌或缺失不插值，窗口内有效价格不足则同业收益缺失。",
+              "COPPER_SEGMENT_REVENUE": "该股观察日已公告最新报告期主营业务分产品收入中属于铜矿、铜冶炼或铜加工类别的收入合计，单位元，低频；按公告日对齐，未披露或无法归类为缺失，无该业务为0；>0才进入铜同业组。",
+              "TOTAL_REVENUE": "与铜分部收入同一报告期的营业收入合计，单位元，低频；按公告日可得版本对齐；<=0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘后更新个股复权收盘价，改变铜同业组20日累计收益，从而改变每只股票因子值；分部收入和营业收入只在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；铜业务收入占比使用观察日已公告最新报告期，按公告日对齐；同业组收益窗口20个交易日，至少15个有效价格；2020-01-01前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股铜业务收入占营业收入比例与铜同业组过去20日等权累计收益的乘积；基准为铜业务收入>0的A股同业组（剔除自身）。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文分别讨论铜矿供给、铜杆开工与库存、LME挤仓、关税套利和非美库存紧张，这些均通过铜价影响铜企；量化合并为铜价敞口因子，不单独复刻TC、库存和价差指标。",
+              "Wind A股表索引未提供铜价、铜精矿TC、LME和SHFE库存及Cash-3M价差；本因子用铜业务收入>0的A股同业组日收益作为铜价变动的日频市场代理，属于研究约定代理。",
+              "同业组收益可能混入股票市场风险、风格和流动性影响；当需求崩塌主导价格或铜价与铜股走势脱钩时，因子有效性下降。",
+              "分部收入按公告日可得版本对齐，缺失或无法归类不填充；无铜业务按0暴露处理，但不纳入实体。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价，按A股交易日对齐，用于计算个股日收益和同业组20日累计收益；停牌或缺失日不插值"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按公告日可得的最新报告期主营业务分产品收入，产品名称用于识别铜矿、铜冶炼或铜加工业务；同一报告期分产品收入合计；未披露或无法归类按缺失，无该业务按0"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入合计，按公告日可得版本对齐，用于计算铜业务收入占比；营业收入<=0或缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期或更正披露日期，用于将分部收入和营业收入按观察日可得版本对齐；不使用未来披露信息"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003",
+              "candidate_0004",
+              "candidate_0005",
+              "candidate_0006",
+              "candidate_0007"
+            ],
+            "definition_sha256": "f46fb6b6fdd2805619a01f92ccc70aa5df3a598829c45a6da91fe7961eb77224"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_CopperPriceExposure(df):\n    \"\"\"\n    计算铜价敞口因子 CopperPriceExposure。\n\n    因子公式：\n        (COPPER_SEGMENT_REVENUE / TOTAL_REVENUE) * peer_return_20d(ADJ_CLOSE, COPPER_SEGMENT_REVENUE)\n\n    主要口径：\n    - COPPER_SEGMENT_REVENUE：观察日已公告最新报告期主营业务分产品收入中，\n      属于铜矿、铜冶炼或铜加工类别的收入合计。按公告/修订可得日对齐；\n      无铜业务为 0，铜业务收入 > 0 的股票进入铜同业组。\n    - TOTAL_REVENUE：与铜分部收入同一报告期的合并报表营业收入。\n      按 Wind 标准合并报表 statement_type 选择，并按公告/修订可得日做 point-in-time 对齐。\n    - peer_return_20d：同日横截面中铜业务收入 > 0 且复权收盘价有效的其他股票，\n      各自计算过去 20 个交易日累计收益后等权平均；剔除当前股票；\n      有效同业少于 5 只时缺失。\n\n    返回恰好包含 date、instrument、factor 三列的日频 DataFrame。\n    仅输出 2020-01-01 起的 A 股交易日，每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_adjclose\",\n            \"s_dq_tradestatus\",\n        ],\n        \"AShareSalesSegment\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"s_segment_item\",\n            \"s_segment_sales\",\n            \"opdate\",\n        ],\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"actual_ann_dt\",\n            \"statement_type\",\n            \"oper_rev\",\n            \"opdate\",\n        ],\n        \"AShareIssuingDatePredict\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"s_stm_actual_issuingdate\",\n            \"s_stm_correct_issuingdate\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    for table_name, cols in required_columns.items():\n        if table_name not in df:\n            raise KeyError(f\"缺少输入表: {table_name}\")\n        missing_cols = [c for c in cols if c not in df[table_name].columns]\n        if missing_cols:\n            raise KeyError(f\"表 {table_name} 缺少列: {missing_cols}\")\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # Wind 标准合并报表代码。若数据中没有该报表类型，则营业收入口径无法确定并保留缺失。\n    wind_merged_statement_types = {\"408001000\"}\n    # Wind 交易状态：1 表示正常交易。非正常交易或缺失状态视为不可用价格，不插值。\n    wind_trading_status = {\"1\"}\n\n    def _parse_dt(series):\n        \"\"\"兼容 datetime、YYYYMMDD、YYYY-MM-DD 等常见日期格式。\"\"\"\n        s = series.copy()\n        if pd.api.types.is_datetime64_any_dtype(s):\n            return pd.to_datetime(s, errors=\"coerce\")\n\n        s_str = s.astype(\"string\").str.strip()\n        s_str = s_str.str.replace(r\"\\.0$\", \"\", regex=True)\n        out = pd.Series(pd.NaT, index=s.index, dtype=\"datetime64[ns]\")\n\n        mask8 = s_str.str.fullmatch(r\"\\d{8}\", na=False)\n        if mask8.any():\n            out.loc[mask8] = pd.to_datetime(\n                s_str.loc[mask8], format=\"%Y%m%d\", errors=\"coerce\"\n            )\n\n        mask_rest = (~mask8) & s_str.notna()\n        mask_rest &= s_str.ne(\"\")\n        mask_rest &= ~s_str.str.lower().isin([\"nat\", \"nan\"]).fillna(False)\n        if mask_rest.any():\n            out.loc[mask_rest] = pd.to_datetime(\n                s_str.loc[mask_rest], format=\"mixed\", errors=\"coerce\"\n            )\n        return out\n\n    def _max_dates(a, b):\n        \"\"\"逐元素取两个日期序列中的较晚非空值。\"\"\"\n        a = pd.to_datetime(a, errors=\"coerce\")\n        b = pd.to_datetime(b, errors=\"coerce\")\n        out = a.copy()\n        mask = b.notna() & (out.isna() | (b > out))\n        out.loc[mask] = b.loc[mask]\n        return out\n\n    def _empty_out():\n        return pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"object\"),\n                \"factor\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    # ------------------------------------------------------------------\n    # 1. 交易日历\n    # ------------------------------------------------------------------\n    cal = df[\"AShareCalendar\"][required_columns[\"AShareCalendar\"]].copy()\n    cal[\"trade_days\"] = _parse_dt(cal[\"trade_days\"])\n    cal_dates = (\n        cal.dropna(subset=[\"trade_days\"])\n        .drop_duplicates()\n        .rename(columns={\"trade_days\": \"date\"})\n    )\n    cal_dates = (\n        cal_dates[cal_dates[\"date\"] >= start_date]\n        .sort_values(\"date\")\n        .reset_index(drop=True)\n    )\n    if cal_dates.empty:\n        return _empty_out()\n\n    # ------------------------------------------------------------------\n    # 2. 财务报告预计/实际披露日期，用于分部收入和营业收入公告日缺失时回退\n    # ------------------------------------------------------------------\n    iss = df[\"AShareIssuingDatePredict\"][\n        required_columns[\"AShareIssuingDatePredict\"]\n    ].copy()\n    iss[\"instrument\"] = iss[\"s_info_windcode\"].astype(\"string\").str.strip()\n    iss = iss.dropna(subset=[\"instrument\"])\n    iss[\"instrument\"] = iss[\"instrument\"].astype(str)\n    iss[\"report_period\"] = _parse_dt(iss[\"report_period\"])\n    iss[\"actual_date\"] = _parse_dt(iss[\"s_stm_actual_issuingdate\"])\n    iss[\"correct_date\"] = _parse_dt(iss[\"s_stm_correct_issuingdate\"])\n    iss[\"issue_date\"] = iss[\"actual_date\"].where(\n        iss[\"actual_date\"].notna(), iss[\"correct_date\"]\n    )\n    iss = iss.dropna(subset=[\"instrument\", \"report_period\", \"issue_date\"])\n    iss = iss[iss[\"report_period\"] >= start_date].copy()\n\n    if iss.empty:\n        issue_map = pd.DataFrame(\n            columns=[\"instrument\", \"report_period\", \"issue_date\"]\n        )\n    else:\n        issue_map = (\n            iss.groupby([\"instrument\", \"report_period\"], as_index=False)[\n                \"issue_date\"\n            ]\n            .min()\n            .reset_index(drop=True)\n        )\n\n    # ------------------------------------------------------------------\n    # 3. 营业收入：仅使用 Wind 标准合并报表，按公告日和修订可得日对齐版本\n    # ------------------------------------------------------------------\n    inc = df[\"AShareIncome\"][required_columns[\"AShareIncome\"]].copy()\n    inc[\"instrument\"] = inc[\"s_info_windcode\"].astype(\"string\").str.strip()\n    inc = inc.dropna(subset=[\"instrument\"])\n    inc[\"instrument\"] = inc[\"instrument\"].astype(str)\n    inc[\"report_period\"] = _parse_dt(inc[\"report_period\"])\n    inc[\"actual_ann_dt\"] = _parse_dt(inc[\"actual_ann_dt\"])\n    inc[\"ann_dt\"] = _parse_dt(inc[\"ann_dt\"])\n    inc[\"opdate\"] = _parse_dt(inc[\"opdate\"])\n    inc[\"oper_rev\"] = pd.to_numeric(inc[\"oper_rev\"], errors=\"coerce\")\n\n    statement_type = (\n        inc[\"statement_type\"]\n        .astype(\"string\")\n        .str.strip()\n        .str.replace(r\"\\.0$\", \"\", regex=True)\n    )\n    inc = inc[statement_type.isin(wind_merged_statement_types)].copy()\n    inc = inc[inc[\"report_period\"] >= start_date].copy()\n\n    inc = inc.merge(\n        issue_map, on=[\"instrument\", \"report_period\"], how=\"left\"\n    )\n    ann_available = inc[\"actual_ann_dt\"].where(\n        inc[\"actual_ann_dt\"].notna(), inc[\"ann_dt\"]\n    )\n    ann_available = ann_available.where(ann_available.notna(), inc[\"issue_date\"])\n    inc[\"avail_date_inc\"] = _max_dates(ann_available, inc[\"opdate\"])\n    inc = inc.dropna(subset=[\"instrument\", \"report_period\", \"avail_date_inc\"])\n    inc = inc[inc[\"avail_date_inc\"] >= start_date].copy()\n\n    if inc.empty:\n        inc_ver = pd.DataFrame(\n            columns=[\"instrument\", \"report_period\", \"avail_date_inc\", \"oper_rev\"]\n        )\n    else:\n        inc_g = (\n            inc.groupby(\n                [\"instrument\", \"report_period\", \"avail_date_inc\"], as_index=False\n            )\n            .agg(\n                oper_rev_min=(\"oper_rev\", \"min\"),\n                oper_rev_max=(\"oper_rev\", \"max\"),\n            )\n            .reset_index(drop=True)\n        )\n        # 同一证券、报告期和可得日内，若存在不同值则无法可靠确定版本，保留缺失。\n        inc_g[\"oper_rev\"] = inc_g[\"oper_rev_max\"]\n        inc_g.loc[\n            inc_g[\"oper_rev_min\"].ne(inc_g[\"oper_rev_max\"]), \"oper_rev\"\n        ] = float(\"nan\")\n        inc_ver = inc_g[\n            [\"instrument\", \"report_period\", \"avail_date_inc\", \"oper_rev\"]\n        ].copy()\n\n    # ------------------------------------------------------------------\n    # 4. 铜业务分部收入：严格限定铜矿、铜冶炼、铜加工类别，排除铜贸易等\n    # ------------------------------------------------------------------\n    seg = df[\"AShareSalesSegment\"][required_columns[\"AShareSalesSegment\"]].copy()\n    seg[\"instrument\"] = seg[\"s_info_windcode\"].astype(\"string\").str.strip()\n    seg = seg.dropna(subset=[\"instrument\"])\n    seg[\"instrument\"] = seg[\"instrument\"].astype(str)\n    seg[\"report_period\"] = _parse_dt(seg[\"report_period\"])\n    seg[\"opdate\"] = _parse_dt(seg[\"opdate\"])\n    seg[\"s_segment_sales\"] = pd.to_numeric(\n        seg[\"s_segment_sales\"], errors=\"coerce\"\n    )\n\n    seg = seg[seg[\"report_period\"] >= start_date].copy()\n    seg = seg.merge(\n        issue_map, on=[\"instrument\", \"report_period\"], how=\"left\"\n    )\n    seg[\"avail_date_seg\"] = _max_dates(seg[\"opdate\"], seg[\"issue_date\"])\n    seg = seg.dropna(subset=[\"instrument\", \"report_period\", \"avail_date_seg\"])\n    seg = seg[seg[\"avail_date_seg\"] >= start_date].copy()\n\n    if seg.empty:\n        return _empty_out()\n\n    item_text = seg[\"s_segment_item\"].fillna(\"\").astype(str)\n    copper_words = item_text.str.contains(\"铜\", regex=False)\n    copper_category = item_text.str.contains(\n        r\"铜矿|铜精矿|铜冶炼|铜加工|阴极铜|电解铜|精炼铜|铜材|铜管|铜杆|\"\n        r\"铜板|铜带|铜箔|铜线|铜棒|铜合金|铜产品\",\n        regex=True,\n    )\n    exclude_trade = item_text.str.contains(\n        r\"贸易|物流|金融|投资|回收|废旧\", regex=True\n    )\n    seg[\"is_copper\"] = copper_words & copper_category & (~exclude_trade)\n    seg[\"copper_sales\"] = seg[\"s_segment_sales\"].where(seg[\"is_copper\"])\n    seg[\"copper_missing\"] = seg[\"is_copper\"] & seg[\"s_segment_sales\"].isna()\n\n    seg_ver = (\n        seg.groupby(\n            [\"instrument\", \"report_period\", \"avail_date_seg\"], as_index=False\n        )\n        .agg(\n            copper_rev=(\"copper_sales\", lambda s: s.sum(min_count=1)),\n            copper_count=(\"is_copper\", \"sum\"),\n            copper_missing=(\"copper_missing\", \"sum\"),\n        )\n        .reset_index(drop=True)\n    )\n\n    # 无铜项目为 0；铜项目收入缺失导致合计不完整时为缺失。\n    seg_ver[\"copper_rev\"] = seg_ver[\"copper_rev\"].where(\n        seg_ver[\"copper_count\"] > 0, 0.0\n    )\n    seg_ver.loc[seg_ver[\"copper_missing\"] > 0, \"copper_rev\"] = float(\"nan\")\n    seg_ver = seg_ver[\n        [\"instrument\", \"report_period\", \"avail_date_seg\", \"copper_rev\"]\n    ].copy()\n\n    copper_instruments = seg_ver.loc[\n        seg_ver[\"copper_rev\"] > 0, \"instrument\"\n    ].unique()\n    if len(copper_instruments) == 0:\n        return _empty_out()\n\n    seg_ver = seg_ver[\n        seg_ver[\"instrument\"].isin(copper_instruments)\n    ].copy()\n    if seg_ver.empty:\n        return _empty_out()\n\n    # ------------------------------------------------------------------\n    # 5. 构造观察日已公告最新报告期状态：\n    #    每个观察日，在 avail_date_seg <= date 的报告期中取最大 report_period；\n    #    旧报告期晚公告时不得覆盖已公告的更新报告期。\n    # ------------------------------------------------------------------\n    seg_first = (\n        seg_ver.groupby([\"instrument\", \"report_period\"], as_index=False)[\n            \"avail_date_seg\"\n        ]\n        .min()\n        .reset_index(drop=True)\n    )\n    cand_day = (\n        seg_first.groupby(\n            [\"instrument\", \"avail_date_seg\"], as_index=False\n        )[\"report_period\"]\n        .max()\n        .reset_index(drop=True)\n    )\n    cand_day = (\n        cand_day.sort_values([\"instrument\", \"avail_date_seg\"])\n        .reset_index(drop=True)\n    )\n    cand_day[\"running_max\"] = cand_day.groupby(\n        \"instrument\", sort=False\n    )[\"report_period\"].cummax()\n    prev_max = cand_day.groupby(\"instrument\", sort=False)[\"running_max\"].shift(1)\n    change = cand_day[\n        prev_max.isna() | (cand_day[\"running_max\"] > prev_max)\n    ].copy()\n\n    state_changes = (\n        change.rename(\n            columns={\n                \"avail_date_seg\": \"state_date\",\n                \"running_max\": \"report_period\",\n            }\n        )[[\"instrument\", \"state_date\", \"report_period\"]]\n        .sort_values([\"state_date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    # ------------------------------------------------------------------\n    # 6. 日频复权收盘价：仅保留正常交易且价格有效的观测，停牌不插值\n    # ------------------------------------------------------------------\n    eod = df[\"AShareEODPrices\"][required_columns[\"AShareEODPrices\"]].copy()\n    eod[\"instrument\"] = eod[\"s_info_windcode\"].astype(\"string\").str.strip()\n    eod = eod.dropna(subset=[\"instrument\"])\n    eod[\"instrument\"] = eod[\"instrument\"].astype(str)\n    eod[\"trade_dt\"] = _parse_dt(eod[\"trade_dt\"])\n    eod[\"s_dq_adjclose\"] = pd.to_numeric(\n        eod[\"s_dq_adjclose\"], errors=\"coerce\"\n    )\n\n    status = (\n        eod[\"s_dq_tradestatus\"]\n        .astype(\"string\")\n        .str.strip()\n        .str.replace(r\"\\.0$\", \"\", regex=True)\n    )\n    valid_status = status.isin(wind_trading_status).fillna(False)\n    price_ok = (\n        eod[\"s_dq_adjclose\"].notna()\n        & (eod[\"s_dq_adjclose\"] > 0)\n        & valid_status\n    )\n    eod[\"adj_close\"] = eod[\"s_dq_adjclose\"].where(price_ok, float(\"nan\"))\n\n    eod = eod[eod[\"trade_dt\"] >= start_date].copy()\n    eod = eod[eod[\"instrument\"].isin(copper_instruments)].copy()\n    eod = eod.dropna(subset=[\"instrument\", \"trade_dt\"])\n    eod = eod[eod[\"adj_close\"].notna()].copy()\n    if eod.empty:\n        return _empty_out()\n\n    eod = (\n        eod.sort_values([\"instrument\", \"trade_dt\"])\n        .drop_duplicates(subset=[\"instrument\", \"trade_dt\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n    max_date = eod[\"trade_dt\"].max()\n    eod_instruments = eod[\"instrument\"].unique()\n\n    cal_dates = cal_dates[cal_dates[\"date\"] <= max_date].copy()\n    if cal_dates.empty:\n        return _empty_out()\n\n    # ------------------------------------------------------------------\n    # 7. 建立证券-交易日面板并计算个股 20 日累计收益\n    # ------------------------------------------------------------------\n    inst = pd.DataFrame({\"instrument\": eod_instruments})\n    panel = inst.merge(cal_dates, how=\"cross\")\n    panel = panel.merge(\n        eod[[\"instrument\", \"trade_dt\", \"adj_close\"]],\n        left_on=[\"instrument\", \"date\"],\n        right_on=[\"instrument\", \"trade_dt\"],\n        how=\"left\",\n    ).drop(columns=[\"trade_dt\"])\n\n    panel[\"valid_price\"] = panel[\"adj_close\"].notna() & (\n        panel[\"adj_close\"] > 0\n    )\n    panel = (\n        panel.sort_values([\"instrument\", \"date\"])\n        .reset_index(drop=True)\n    )\n\n    panel[\"valid_price_int\"] = panel[\"valid_price\"].astype(\"int64\")\n    panel[\"valid_count_20\"] = panel.groupby(\n        \"instrument\", sort=False\n    )[\"valid_price_int\"].transform(\n        lambda s: s.rolling(window=20, min_periods=1).sum()\n    )\n    panel[\"adj_close_lag20\"] = panel.groupby(\n        \"instrument\", sort=False\n    )[\"adj_close\"].shift(20)\n\n    panel[\"return_20d\"] = panel[\"adj_close\"] / panel[\"adj_close_lag20\"] - 1.0\n    ret_mask = (\n        panel[\"valid_price\"]\n        & panel[\"adj_close_lag20\"].notna()\n        & (panel[\"adj_close_lag20\"] > 0)\n        & (panel[\"valid_count_20\"] >= 15)\n    )\n    panel[\"return_20d\"] = panel[\"return_20d\"].where(ret_mask, float(\"nan\"))\n    panel[\"return_20d\"] = panel[\"return_20d\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # ------------------------------------------------------------------\n    # 8. 对齐观察日已公告最新报告期及该报告期的铜业务收入\n    # ------------------------------------------------------------------\n    panel = (\n        panel.sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    panel = pd.merge_asof(\n        panel,\n        state_changes,\n        left_on=\"date\",\n        right_on=\"state_date\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    panel_rp = panel[panel[\"report_period\"].notna()].copy()\n    panel_no_rp = panel[panel[\"report_period\"].isna()].copy()\n    panel_no_rp[\"copper_rev\"] = float(\"nan\")\n    panel_no_rp[\"seg_avail_date\"] = pd.NaT\n\n    if not panel_rp.empty:\n        panel_rp = (\n            panel_rp.sort_values([\"date\", \"instrument\", \"report_period\"])\n            .reset_index(drop=True)\n        )\n        seg_ver_sorted = (\n            seg_ver.rename(columns={\"avail_date_seg\": \"seg_avail_date\"})\n            .sort_values([\"seg_avail_date\", \"instrument\", \"report_period\"])\n            .reset_index(drop=True)\n        )\n        panel_rp = pd.merge_asof(\n            panel_rp,\n            seg_ver_sorted[\n                [\"instrument\", \"report_period\", \"seg_avail_date\", \"copper_rev\"]\n            ],\n            left_on=\"date\",\n            right_on=\"seg_avail_date\",\n            by=[\"instrument\", \"report_period\"],\n            direction=\"backward\",\n        )\n    else:\n        panel_rp[\"copper_rev\"] = float(\"nan\")\n        panel_rp[\"seg_avail_date\"] = pd.NaT\n\n    panel = pd.concat(\n        [panel_rp, panel_no_rp], ignore_index=True, sort=False\n    )\n\n    # ------------------------------------------------------------------\n    # 9. 对齐同一报告期的营业收入\n    # ------------------------------------------------------------------\n    panel = (\n        panel.sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    panel_rp2 = panel[panel[\"report_period\"].notna()].copy()\n    panel_no_rp2 = panel[panel[\"report_period\"].isna()].copy()\n    panel_no_rp2[\"oper_rev\"] = float(\"nan\")\n    panel_no_rp2[\"inc_avail_date\"] = pd.NaT\n\n    if not panel_rp2.empty and not inc_ver.empty:\n        panel_rp2 = (\n            panel_rp2.sort_values([\"date\", \"instrument\", \"report_period\"])\n            .reset_index(drop=True)\n        )\n        inc_ver_sorted = (\n            inc_ver.rename(columns={\"avail_date_inc\": \"inc_avail_date\"})\n            .sort_values([\"inc_avail_date\", \"instrument\", \"report_period\"])\n            .reset_index(drop=True)\n        )\n        panel_rp2 = pd.merge_asof(\n            panel_rp2,\n            inc_ver_sorted[\n                [\"instrument\", \"report_period\", \"inc_avail_date\", \"oper_rev\"]\n            ],\n            left_on=\"date\",\n            right_on=\"inc_avail_date\",\n            by=[\"instrument\", \"report_period\"],\n            direction=\"backward\",\n        )\n    else:\n        panel_rp2[\"oper_rev\"] = float(\"nan\")\n        panel_rp2[\"inc_avail_date\"] = pd.NaT\n\n    panel = pd.concat(\n        [panel_rp2, panel_no_rp2], ignore_index=True, sort=False\n    )\n\n    panel[\"copper_rev\"] = pd.to_numeric(\n        panel[\"copper_rev\"], errors=\"coerce\"\n    )\n    panel[\"oper_rev\"] = pd.to_numeric(panel[\"oper_rev\"], errors=\"coerce\")\n\n    # ------------------------------------------------------------------\n    # 10. 同日铜同业组 20 日等权收益，剔除当前股票\n    # ------------------------------------------------------------------\n    peer_pool = panel[\n        (panel[\"copper_rev\"] > 0)\n        & panel[\"return_20d\"].notna()\n        & panel[\"valid_price\"]\n    ].copy()\n\n    if peer_pool.empty:\n        panel[\"total_sum\"] = 0.0\n        panel[\"total_count\"] = 0\n    else:\n        daily_stats = (\n            peer_pool.groupby(\"date\", as_index=False)\n            .agg(\n                total_sum=(\"return_20d\", \"sum\"),\n                total_count=(\"return_20d\", \"size\"),\n            )\n            .reset_index(drop=True)\n        )\n        panel = panel.merge(daily_stats, on=\"date\", how=\"left\")\n\n    panel[\"total_sum\"] = panel[\"total_sum\"].fillna(0.0)\n    panel[\"total_count\"] = panel[\"total_count\"].fillna(0).astype(\"int64\")\n\n    row_in_pool = (\n        (panel[\"copper_rev\"] > 0)\n        & panel[\"return_20d\"].notna()\n        & panel[\"valid_price\"]\n    ).astype(\"int64\")\n    own_return = panel[\"return_20d\"].fillna(0.0)\n\n    peer_sum = panel[\"total_sum\"] - own_return * row_in_pool\n    peer_count = panel[\"total_count\"] - row_in_pool\n\n    panel[\"peer_return_20d\"] = float(\"nan\")\n    valid_peer = peer_count >= 5\n    panel.loc[valid_peer, \"peer_return_20d\"] = (\n        peer_sum.loc[valid_peer] / peer_count.loc[valid_peer]\n    )\n\n    # ------------------------------------------------------------------\n    # 11. 铜业务收入占比 * 同业组 20 日收益\n    # ------------------------------------------------------------------\n    panel[\"exposure\"] = float(\"nan\")\n    exp_mask = (panel[\"copper_rev\"] > 0) & (panel[\"oper_rev\"] > 0)\n    panel.loc[exp_mask, \"exposure\"] = (\n        panel.loc[exp_mask, \"copper_rev\"]\n        / panel.loc[exp_mask, \"oper_rev\"]\n    )\n\n    panel[\"factor\"] = panel[\"exposure\"] * panel[\"peer_return_20d\"]\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 实体要求：正铜业务收入、有效营业收入、观察日有效复权收盘价。\n    out = panel[\n        (panel[\"date\"] >= start_date)\n        & panel[\"valid_price\"]\n        & (panel[\"copper_rev\"] > 0)\n        & (panel[\"oper_rev\"] > 0)\n    ].copy()\n\n    out = (\n        out[[\"date\", \"instrument\", \"factor\"]]\n        .sort_values([\"date\", \"instrument\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose",
+              "s_dq_tradestatus"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareSalesSegment",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "s_segment_item",
+              "s_segment_sales",
+              "opdate"
+            ],
+            "date_filter_column": "report_period"
+          },
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "actual_ann_dt",
+              "statement_type",
+              "oper_rev",
+              "opdate"
+            ],
+            "date_filter_column": "actual_ann_dt"
+          },
+          {
+            "table": "AShareIssuingDatePredict",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "s_stm_actual_issuingdate",
+              "s_stm_correct_issuingdate"
+            ],
+            "date_filter_column": "s_stm_actual_issuingdate"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\",\n    w.s_dq_tradestatus AS \"s_dq_tradestatus\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.s_segment_item AS \"s_segment_item\",\n    w.s_segment_sales AS \"s_segment_sales\",\n    w.opdate AS \"opdate\"\nFROM AShareSalesSegment w\nWHERE w.report_period >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.oper_rev AS \"oper_rev\",\n    w.opdate AS \"opdate\"\nFROM AShareIncome w\nWHERE w.actual_ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.s_stm_actual_issuingdate AS \"s_stm_actual_issuingdate\",\n    w.s_stm_correct_issuingdate AS \"s_stm_correct_issuingdate\"\nFROM AShareIssuingDatePredict w\nWHERE w.s_stm_actual_issuingdate >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "最新报告期选择按公告日取最近一次公告，而非在已公告报告中取 report_period 最大者；当旧报告期（如年报）晚于新报告期（如一季报）公告时会回退到旧报告期，铜业务收入和营业收入口径错误。应在每个观察日先筛选 avail_date<=date 的报告期，再取最大 report_period，并在该报告期内取最新可得版本。；铜分部收入仅按 s_segment_item 包含“铜”识别，可能把铜贸易等非铜矿/铜冶炼/铜加工项目计入，改变铜业务收入和同业组。应严格限定为定义要求的铜矿、铜冶炼、铜加工类别，排除不符合的铜相关项目。；营业收入未按 statement_type 选择合并报表口径，且未按 opdate/修订可得日对齐；同一报告期多值直接置缺失会误删大量具备有效 TOTAL_REVENUE 的股票，并可能无法正确处理历史修订。需依据 Wind 映射选取正确报表类型并按实际可得日做 point-in-time 对齐。；未使用 s_dq_tradestatus 判断停牌，非空正价格即视为有效价格，可能把停牌日计入20日窗口和同业组。应按交易状态剔除停牌日（若状态编码未提供则报 MAPPING），仅用有效交易日价格计算。"
+          }
+        ]
+      },
+      "source_report": "24_2094470281715134465_4262565187484489249.md",
+      "code_file": "CopperPriceExposure.py",
+      "sql_file": "CopperPriceExposure.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "969b91c383519aa10c58e69afb7e484c20f7915cd512307c8167665a876b63c3",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T052234_798361Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "969b91c383519aa10c58e69afb7e484c20f7915cd512307c8167665a876b63c3",
+    "source_line_count": 2221,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 26,
+    "Semantic_Review": 23
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470281715134465_4262565187484489249.md",
+  "source_index": 166
+}

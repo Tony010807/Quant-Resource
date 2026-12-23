@@ -1,0 +1,235 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 11,
+    "started": 1797586303.030979,
+    "tokens": "输入 25,993  输出 26,392  合计 52,385"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "三一重工汇兑损益与利润弹性",
+      "mechanism": "汇兑损失推高财务费用率并压低净利率，但套期保值部分对冲且剔除汇兑后经营性利润高增；汇兑高基数消退后利润弹性释放。",
+      "causal_chain": "原文判断汇兑损失导致财务费用率同比+5pct、净利率同比-1.13pct；套期保值一定程度对冲高额汇兑损失，剔除汇兑后经营性归母净利大幅增长40%以上→报告净利润低估经营改善；展望下半年汇兑高基数压力消退→利润弹性逐步释放；预期汇兑扰动减弱时，归母净利润和净利率修复。",
+      "observable_variables": [
+        "汇兑损益",
+        "财务费用率",
+        "套期保值对冲效果",
+        "归母净利润同比",
+        "净利率同比",
+        "剔除汇兑后经营性归母净利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将汇兑损益和财务费用率变化与净利率、归母净利润及利润弹性相连，属于可检验的盈利传导机制。日频可用主要货币兑人民币汇率变动与公司外币敞口交互形成每日新增冲击，季度汇兑损益可作为低频校验。不同公司的海外收入占比、外币净敞口、币种结构和套保比例不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率变动通过折算海外收入、外币资产负债和汇兑损益影响财务费用与净利润；套期保值与自然对冲可部分削弱影响，汇兑高基数消退时盈利弹性释放。",
+        "generalized_logic": "适用于具有可披露外币收入、外币净敞口或汇兑敏感性的上市公司。用最新披露的外币敞口近似公司对每日汇率冲击的敏感度，比较同日汇率变动下预期汇兑损益和利润弹性的截面差异。",
+        "removed_constraints": [
+          "解除仅限三一重工及工程机械行业的案例限制，机制可迁移至任何具有外币敞口和可披露财务数据的公司。",
+          "解除仅使用半年报汇兑损益的限制，可用日频汇率变动与敞口代理形成每日观测，季度汇兑损益作为低频校验。"
+        ],
+        "retained_constraints": [
+          "必须能取得公司外币收入、外币资产负债或套保等敞口信息，否则无法把共同汇率冲击映射为个股差异。",
+          "必须保留汇兑损益影响净利润的传导口径，不能只用股价动量或无关汇率行情替代。",
+          "套保、自然对冲和折算时点会削弱代理有效性，需在解释中保留这些限制。"
+        ],
+        "proxies": [
+          "主要货币兑人民币日收益率与公司最新披露的外币收入占比或外币净敞口交互，作为汇兑损益冲击代理；捕捉折算和汇兑损益方向，失效于套保充分、敞口披露滞后或币种结构不明时。",
+          "用海外收入占比近似汇率折算敏感度；局限是海外收入可能以本币结算或存在自然对冲。"
+        ],
+        "daily_driver": "每日主要货币兑人民币汇率变动与个股外币敞口交互形成的新增汇兑损益冲击预期。",
+        "cross_section": "各公司海外收入占比、外币资产负债净额、币种结构和套保比例不同，导致同一汇率冲击下预期汇兑损益和利润弹性不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "挖机行业内外销景气与工程机械出口额增长构成行业β，公司作为挖机、出海龙头通过行业需求传导实现收入增长并提升份额。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“行业内外销景气→公司挖机/海外收入增长与份额提升”的投资传导。日频不成立：挖机总销量、内销、出口及公司收入均为月度或季度低频数据，无法形成每日新增观测；把月度数据日频延展只是重复旧值。截面可行：可按个股挖机收入占比、海外收入占比等敞口区分其对共同行业冲击的敏感度，但不能弥补日频缺失。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司单季收入连续多季度保持10%以上增长，体现收入表现领先和份额持续提升，是龙头经营韧性与份额扩张的观测信号。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将连续多季收入增长作为收入表现领先、份额提升和龙头韧性的观测，具备“增长持续性→相对收入优势延续”的投资判断。日频不成立：单季收入同比和连续增长季度数只能按财报季度更新，不能提供每日新增信息。截面可行：连续增长季度数等规则可按季度复用于具备财报数据的股票并形成同日可比差异，但不满足日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "多产品线收入增长且市场份额领先，通过产品结构升级和份额扩张驱动总收入增长与龙头地位强化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“产品线收入增长和份额领先→产品结构贡献总收入增长→龙头地位强化”的传导。日频不成立：分部收入、产品市场份额和排名均为季度或更低频披露，提价、产品升级也不是每日可观测。截面可行：可用各公司产品分部收入增速、分部占比和市占率差异构造截面比较，但无法形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "新兴市场景气、发达市场需求复苏叠加公司组织、研发、制造、渠道销售及服务等全球化战略推进，推动海外收入增长领跑和全球竞争力提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“海外需求景气与全球化能力→海外收入领跑→全球份额和竞争力提升”的投资逻辑。日频不成立：海外收入、区域收入和行业出口额多为季度或月度数据，全球化战略推进为定性信息，缺少每日新增观测。截面可行：可按公司海外收入占比、区域收入分布等差异刻画其对共同海外需求冲击的暴露，但日频不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "国内挖机销量增长和内外需求向好通过国内收入传导，支撑公司整体收入增长和份额提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“国内挖机需求复苏→公司国内收入增长→与海外增长共振”的投资传导。日频不成立：挖机内销为月度数据，公司国内收入为季度数据，无法形成每日新增信号。截面可行：可用国内收入占比、国内业务敞口等个股差异区分对共同国内需求冲击的敏感度，但日频不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "汇率波动背景下，公司通过提价、产品升级、成本规模化下效应对冲，海外毛利率逆势提升并支撑整体毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“提价、产品升级和成本规模化→海外毛利率逆势提升→整体毛利率韧性”的盈利传导。日频不成立：毛利率、海外毛利率、提价和产品升级均为季度或低频/定性信息，缺少每日新增观测。截面可行：可用海外收入占比、海外毛利率变化和成本暴露差异构造截面比较，但不能形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "销管研费用率下降和三费弹性显现，通过费用杠杆改善净利率和利润增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“销管研费用率下降和三费弹性→经营费用杠杆→净利率与利润增长”的传导。日频不成立：销售、管理、研发费用率只能按季度财报更新，无法形成每日新增观测。截面可行：可用各公司销管研费用率变化和收入增速差异构造截面比较，但日频不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "经营性现金流充裕、净现比高、应收账款低增长和表外担保压降共同体现经营质量优化与风险管控领先，支撑盈利质量和估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“现金流、净现比、应收账款和表外担保改善→经营质量与风险管控领先→盈利质量和估值受支撑”的投资逻辑。日频不成立：经营性现金流、应收账款、净现比和表外担保均为季度或半年度披露，无法形成每日新增信号。截面可行：可用各公司经营质量指标差异进行比较，但日频不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "领先的国际化、电动化布局提升全球竞争力和市场占有率，驱动2027-2028年业绩创新高并兑现龙头盈利能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有“国际化、电动化布局→全球竞争力和市占率提升→长期业绩增长”的战略传导，但可观测变量主要是定性布局、长期市占率和分析师收入利润预测、EPS、PE，缺少统一同口径的每日观测。截面也不成立：‘布局领先’依赖公司专属战略判断，原文未给出可复用于其他公司的同口径指标，不能用长期预测或评级替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "欧美市场需求升温时，基于公司业务收入结构，欧洲和美洲收入占比较高的暴露使公司有望突出受益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“欧美市场需求升温→区域收入传导→公司海外收入和整体收入增长”的投资逻辑。日频不成立：欧洲、美洲收入为季度披露，区域需求景气没有直接可用的日频同口径指标。截面可行：可用各公司欧洲、美洲收入占比等区域敞口差异区分对共同区域需求冲击的敏感度，但日频不足。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "汇兑损失推高财务费用率并压低净利率，但套期保值部分对冲且剔除汇兑后经营性利润高增；汇兑高基数消退后利润弹性释放。",
+      "reason": "该候选的核心机制是汇率冲击通过公司外币敞口形成汇兑损益，并进一步影响财务费用率、净利率和利润弹性。量化需要可得的日频汇率变动观测与可逐股计算的外币净敞口；Wind A 股表索引中没有可用于日频汇率冲击的汇率行情表，AShareFinancialExpense 仅提供低频汇兑损益/财务费用明细，AShareSalesSegment 仅提供低频海外收入或分部结构，二者都只能在报告期更新，无法由每日新增观测改变信号。若用个股日收益或资金流替代汇率冲击，会把价格动量或交易行为误当作汇兑机制，违反原文传导逻辑。因此缺少真实日频驱动和可观测的外币净敞口，不能构造满足日频截面要求的因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将汇兑损益和财务费用率变化与净利率、归母净利润及利润弹性相连，属于可检验的盈利传导机制。日频可用主要货币兑人民币汇率变动与公司外币敞口交互形成每日新增冲击，季度汇兑损益可作为低频校验。不同公司的海外收入占比、外币净敞口、币种结构和套保比例不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率变动通过折算海外收入、外币资产负债和汇兑损益影响财务费用与净利润；套期保值与自然对冲可部分削弱影响，汇兑高基数消退时盈利弹性释放。",
+            "generalized_logic": "适用于具有可披露外币收入、外币净敞口或汇兑敏感性的上市公司。用最新披露的外币敞口近似公司对每日汇率冲击的敏感度，比较同日汇率变动下预期汇兑损益和利润弹性的截面差异。",
+            "removed_constraints": [
+              "解除仅限三一重工及工程机械行业的案例限制，机制可迁移至任何具有外币敞口和可披露财务数据的公司。",
+              "解除仅使用半年报汇兑损益的限制，可用日频汇率变动与敞口代理形成每日观测，季度汇兑损益作为低频校验。"
+            ],
+            "retained_constraints": [
+              "必须能取得公司外币收入、外币资产负债或套保等敞口信息，否则无法把共同汇率冲击映射为个股差异。",
+              "必须保留汇兑损益影响净利润的传导口径，不能只用股价动量或无关汇率行情替代。",
+              "套保、自然对冲和折算时点会削弱代理有效性，需在解释中保留这些限制。"
+            ],
+            "proxies": [
+              "主要货币兑人民币日收益率与公司最新披露的外币收入占比或外币净敞口交互，作为汇兑损益冲击代理；捕捉折算和汇兑损益方向，失效于套保充分、敞口披露滞后或币种结构不明时。",
+              "用海外收入占比近似汇率折算敏感度；局限是海外收入可能以本币结算或存在自然对冲。"
+            ],
+            "daily_driver": "每日主要货币兑人民币汇率变动与个股外币敞口交互形成的新增汇兑损益冲击预期。",
+            "cross_section": "各公司海外收入占比、外币资产负债净额、币种结构和套保比例不同，导致同一汇率冲击下预期汇兑损益和利润弹性不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "4da62c8db0b3c1d289e2453ff1e19104637640170009068fd138d45a8f8a98a8",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T093442_716520Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4da62c8db0b3c1d289e2453ff1e19104637640170009068fd138d45a8f8a98a8",
+    "source_line_count": 273,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "4_84d8f379ffe74a6d94bcb515012ae842_7366975999431109756.md",
+  "source_index": 288
+}

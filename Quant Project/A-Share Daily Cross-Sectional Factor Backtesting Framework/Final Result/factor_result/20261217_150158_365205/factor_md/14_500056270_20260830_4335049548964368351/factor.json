@@ -1,0 +1,1480 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 16,
+    "reviewed": 6,
+    "sql": 2,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 9,
+    "started": 1797504627.5010967,
+    "tokens": "输入 443,124  输出 574,427  合计 1,017,551"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "火电燃料成本与年度长协电价",
+      "mechanism": "煤价上涨推升度电燃料成本，而年度长协电价锚定上年末低煤价，煤价高位维持将推动下一年度长协电价上调",
+      "causal_chain": "原文投资判断为“煤价大幅上涨之后明年年度长协电价提升概率较大”；传导路径是秦皇岛Q5500动力煤由2025年均价697元/吨升至2026年最新881元/吨，按300克/千瓦时标准煤耗计算度电燃料成本达0.337元/千瓦时、较2025年均值0.266元提高超7分，火电成本抬升后长协电价谈判上调，最终带来火电收入端修复",
+      "observable_variables": [
+        "秦皇岛动力煤Q5500价格",
+        "年度长协电价",
+        "标准煤耗",
+        "度电燃料成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s166"
+        },
+        {
+          "source_id": "report_s176"
+        },
+        {
+          "source_id": "report_s49"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出判断与机制：秦皇岛Q5500由2025年均价697元/吨升至最新881元/吨，按300克/千瓦时煤耗折度电燃料成本0.337元、较2025年均值0.266元提高超7分；年度长协电价锚定上年末低煤价，煤价高位维持将推动下一年度长协电价上调，修复火电收入端。秦皇岛动力煤价格存在真实日频报价，能构成与机制直接相关的每日新增观测；不同公司的供电煤耗、长协电量占比、长协煤与自有煤覆盖率不同，可用同一规则计算个股度电燃料成本冲击与定价敞口，形成同日可比差异。需注意煤价上行对近端毛利为负、对远端长协电价为正是两个不同持有期方向，属研究约定，不是原文事实。",
+      "generalization": {
+        "core_mechanism": "动力煤价格上涨推升火电度电燃料成本；年度长协或年度定价的电价以上一年末煤价为锚，煤价在高位维持会使下一轮年度电价谈判上调，从而修复火电单位售电收入与盈利。",
+        "generalized_logic": "解除具体年份、具体煤价电价数值与样本公司的限定，推广到任何燃料为动力煤、且售电价格存在以成本为锚的年度重定价机制的发电企业：当燃料成本相对上一轮定价基准显著上行并被判断为可持续时，预期下一订价窗口的单位售电收入上调。核心是成本滞后传导加定价窗口重估，而非煤价绝对水平。",
+        "removed_constraints": [
+          "解除具体案例年份与绝对值（697/881元/吨、0.266/0.337元/千瓦时），改为相对定价基准的燃料成本变动",
+          "解除对特定公司（华能国际、华电国际等）的限定，改为按具备动力煤机组与年度长协机制筛选",
+          "解除300克/千瓦时全行业常数，改为用公司披露的单位供电煤耗构造个股口径"
+        ],
+        "retained_constraints": [
+          "公司售电价格存在以燃料成本为锚的年度长协或年度竞价重定价机制——无此机制则传导链断裂",
+          "燃料以动力煤为主且燃料成本占营业成本比重高，成本冲击才具备盈利意义",
+          "必须保留成本到电价的年度时滞，近端燃料成本上升与远端电价上调方向相反，需按持有期区分"
+        ],
+        "proxies": [
+          "秦皇岛Q5500日频现货价格：捕捉燃料成本驱动，失效于长协煤占比极高、成本被锁定的公司",
+          "公司披露的单位供电煤耗（约280-320g/kWh）替代300克常数：捕捉个股度电燃料成本敏感度，失效于煤种结构与供电煤耗长期未披露的公司",
+          "长协电量占比、长协煤与自有煤覆盖率：刻画成本敞口与定价敞口的对冲程度，仅年报/半年报更新，视为静态敞口"
+        ],
+        "daily_driver": "动力煤（秦皇岛Q5500等）每日现货价格变动及港口煤炭库存日频数据。",
+        "cross_section": "个股当日煤价冲击敞口＝煤价日变动×单位供电煤耗，再由长协电量占比、长协煤与自有煤覆盖率调整；同一煤价冲击下，高煤耗、低长协煤覆盖、高长协电量占比的公司成本与收入弹性更大，形成同日排序差异。"
+      }
+    },
+    {
+      "entity": "火电企业月度竞价电价与年度长协电价价差",
+      "mechanism": "月度与现货电价上涨并反超年度长协电价，叠加火电调节能力，缓解长协电价下行压力，使火电在电价下行与煤价上涨中仍实现正利润",
+      "causal_chain": "原文投资判断为“火电盈利稳定性持续提升、中报业绩超预期”；传导路径是江苏月度长协电价连续5个月环比提升、6-9月反超年度长协，广东5月与7月电价0.4834元/千瓦时、9月0.4033元/千瓦时仍高于长协0.372元/千瓦时，月度与现货电量收入提升对冲年度长协下行，最终体现为火电利润韧性",
+      "observable_variables": [
+        "江苏月度竞价电价",
+        "广东月度竞价电价",
+        "电力现货价格",
+        "年度长协电价",
+        "月度电价与长协价差",
+        "燃煤基准价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s174"
+        },
+        {
+          "source_id": "report_s176"
+        },
+        {
+          "source_id": "report_s68"
+        },
+        {
+          "source_id": "report_s69"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文判断为火电盈利稳定性提升、中报业绩超预期，机制清晰：江苏月度长协电价连续5个月环比提升、广东5月和7月0.4834元/千瓦时、9月0.4033元/千瓦时均高于年度长协0.372元/千瓦时，月度与现货电量收入对冲年度长协下行。广东、山东、山西、蒙西等地存在日频现货出清价格，可与年度长协基准比较形成每日新增的价差观测；月度竞价电价可作为月频阶梯更新，低频数据辅助。个股可按分省装机或营收结构加权其区域价差暴露，并按市场化交易电量占比缩放，形成同日可比差异。局限是现货市场仅覆盖部分省份、分省结构多为年报频。",
+      "generalization": {
+        "core_mechanism": "年度长协电价下行周期中，月度竞价与现货电价相对长协的价差扩大，抬高火电边际电量收入，部分甚至全部对冲长协下行，体现为利润韧性。",
+        "generalized_logic": "解除江苏、广东两省案例与具体电价数值，推广到任何存在年度长协与月度竞价/现货多轨定价的电力市场：当日/当期市场化电价相对年度长协基准的溢价越高，市场化电量占比越高的发电企业单位收入改善越明显。",
+        "removed_constraints": [
+          "解除江苏、广东区域限定，改为按省份电力市场定价制度是否含现货/月度竞价筛选",
+          "解除原文具体电价数值与样本公司限定",
+          "解除只能用月度竞价电价的限制，允许用省域日频现货价格构造每日价差"
+        ],
+        "retained_constraints": [
+          "电价多轨定价制度（年度长协与月度/现货并存）是必要条件，单一电价机制下不存在该价差",
+          "公司须有可观测的分省装机或售电区域结构以及市场化交易电量占比",
+          "价差须为边际电量收入口径，不能等同于全部电量的平均售电价"
+        ],
+        "proxies": [
+          "省级电力现货日频出清价与年度长协基准价之差：直接刻画边际电量溢价，失效于无现货市场省份",
+          "月度竞价电价（月频阶梯更新）：现货缺失时的替代，更新频率低于日频",
+          "公司分省装机或营收结构、市场化交易电量占比：把省级价差映射为个股敞口，主要受年报更新频率限制"
+        ],
+        "daily_driver": "各省电力现货市场每日出清价格及其相对年度长协基准价的溢价变化。",
+        "cross_section": "个股敞口＝按分省装机（或售电区域）加权的省级价差×市场化交易电量占比；同日不同公司因所在省份价差与市场化程度不同而排序不同，纯长协、无现货区域敞口公司取低值。"
+      }
+    },
+    {
+      "entity": "水电企业（南方流域）",
+      "mechanism": "厄尔尼诺多雨效应使南方来水偏丰，水电发电量提升，叠加电价预期回升，水电进入量价齐升周期",
+      "causal_chain": "原文投资判断为“水电迎来量价齐升周期”；传导路径是厄尔尼诺持续、南方来水偏丰使三峡与锦屏一级入库流量提升，水电利用小时与发电量增长，最终带来业绩高增（桂冠电力、黔源电力），来水偏枯的雅砻江业绩也超预期",
+      "observable_variables": [
+        "三峡入库流量",
+        "锦屏一级入库流量",
+        "厄尔尼诺强度",
+        "南方流域降水量",
+        "水电发电量与利用小时",
+        "水电上网电价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s74"
+        },
+        {
+          "source_id": "report_s75"
+        },
+        {
+          "source_id": "report_s211"
+        },
+        {
+          "source_id": "report_s218"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文判断为水电迎来量价齐升周期，机制完整：厄尔尼诺持续、南方来水偏丰通过三峡与锦屏一级入库流量体现，水电发电量与利用小时提升，桂冠电力、黔源电力业绩高增，来水偏枯的雅砻江业绩也超预期。水文站入库流量（立方米/秒）是真实日频来源，与机制直接相关；不同公司水电资产分布在长江、雅砻江、红水河、北盘江等不同流域，可用同一规则把流域日度来水映射为个股来水敞口，形成同日可比差异。局限在于梯级调度、弃水与库容调节使流量到发电量非线性，单站点不能代表全流域。",
+      "generalization": {
+        "core_mechanism": "流域来水偏丰→水库入库流量与蓄能提升→水电机组发电量与利用小时增长→在电价企稳配合下形成量价齐升与业绩高增。",
+        "generalized_logic": "解除南方流域与厄尔尼诺这一特定气候判断的限定，推广到任何拥有可追踪水文观测流域的水电资产：以关键水文站入库流量相对历史同期的分位刻画来水丰枯，按公司流域装机分布加权得到个股来水敞口。气候事件只作为来水的成因，不作为必要条件。",
+        "removed_constraints": [
+          "解除桂冠电力、黔源电力、川投能源、长江电力等具体公司限定",
+          "解除南方流域与厄尔尼诺作为唯一判断依据的限定，改为通用流域水文观测",
+          "解除对具体季度与年份的限定，改为同期相对分位口径"
+        ],
+        "retained_constraints": [
+          "公司须拥有对应流域的水电资产，发电量对来水敏感；无水电资产或无流域观测者敞口为零，允许缺失",
+          "来水需经库容调节与梯级调度，流量与发电量之间存在时滞和非线性，须用历史同期而非跨期绝对值比较",
+          "丰枯期必须同期对齐，跨季节直接比较入库流量会引入季节性偏误"
+        ],
+        "proxies": [
+          "三峡、锦屏一级等水文站日频入库流量：直接捕捉来水驱动，失效于弃水严重或调度政策变化时段",
+          "相对历史同期均值或分位的标准化来水强度：消除季节性，失效于历史样本过短的新投产电站",
+          "公司水电装机流域分布权重：把流域来水映射为个股敞口，受年报更新频率限制"
+        ],
+        "daily_driver": "各流域关键水文站每日入库流量及其相对历史同期的标准化强度。",
+        "cross_section": "个股当日来水敞口＝所属流域日度来水强度×该流域装机权重；同日不同水电公司因流域分布不同而出现来水受益强弱差异，跨流域多资产公司为加权值。"
+      }
+    },
+    {
+      "entity": "燃气公司",
+      "mechanism": "毛差持续修复叠加销气量增长，气源多元化增强成本优势，顺周期属性与高分红提供股息价值",
+      "causal_chain": "原文投资判断为“燃气板块毛差持续修复，关注销气量增长，高股息价值突出”；传导路径是上游LNG与管道气采购成本相对终端售价的价差扩大带来毛差修复，气源多元化降低采购成本，销气量增长放大利润，最终体现为高分红与股息回报",
+      "observable_variables": [
+        "燃气购销毛差",
+        "销气量",
+        "LNG到岸价",
+        "NYMEX天然气期货价格",
+        "气源结构（长协与现货比例）",
+        "分红率与股息率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s76"
+        },
+        {
+          "source_id": "report_s77"
+        },
+        {
+          "source_id": "report_s225"
+        },
+        {
+          "source_id": "report_s228"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文对燃气板块给出完整判断与机制：毛差持续修复→盈利改善，销气量增长放大利润，顺周期属性更强，分红率高使股息价值突出，并列出气源多元化的九丰能源、佛燃能源。中国LNG到岸价、NYMEX天然气期货、国内LNG出厂价格指数均为真实日频数据，直接对应采购成本端，可构成每日新增观测；不同公司现货或进口气源占比、上下游结构不同，可用同一规则计算个股气价敞口，形成同日可比差异。主要局限是终端门站价与居民气价受管制、传导滞后，毛差的真实口径依赖季频财务数据，日频只能刻画成本侧冲击。",
+      "generalization": {
+        "core_mechanism": "上游采购成本（进口LNG、管道气）与下游终端售价之间的价差修复，叠加销气量增长，同时抬升单位毛利与利润规模，进而支撑分红与股息回报。",
+        "generalized_logic": "解除具体公司与A股限定，推广到任何以采购-分销价差为主要利润来源的燃气分销商：当国际与国内气源价格下行而终端售价调整滞后时，毛差阶段性扩大，现货或进口气源占比高者受益更明显；上游资源占比高的公司方向相反。",
+        "removed_constraints": [
+          "解除九丰能源、佛燃能源等具体公司限定，改为按气源结构与分销业务占比筛选",
+          "解除国别与交易所限定，允许用国际LNG价格与国内出厂价指数共同刻画成本",
+          "把原文公司标签“气源多元化”替换为可观测的现货或进口气源占比"
+        ],
+        "retained_constraints": [
+          "公司利润以购销价差为主，纯上游资源商或纯管输商不适用同一方向",
+          "终端售价受管制或合同约束、调整滞后于采购成本，是在位毛差修复的必要条件",
+          "居民与工商业销气结构差异会影响终端价格传导速度，需保留"
+        ],
+        "proxies": [
+          "中国LNG到岸价与NYMEX天然气期货日频价格：采购成本端代理，失效于长协气占比极高使成本锁定的公司",
+          "国内LNG出厂价格指数：销售端参考价，失效于居民气价严格管制、调价窗口未开启时段",
+          "公司进口或现货气源占比、上下游业务结构：映射个股敞口，主要受年报更新频率限制"
+        ],
+        "daily_driver": "国际LNG到岸价、NYMEX天然气期货与国内LNG出厂价的每日变动。",
+        "cross_section": "个股气价敞口＝现货或进口气源占比与下游分销占比的组合；纯分销商在气价下行时毛差改善更大，上游一体化占比高者方向相反，形成同日可比的成本冲击暴露差异。"
+      }
+    },
+    {
+      "entity": "动力煤价格与火电盈利",
+      "mechanism": "火电盈利对动力煤价格高度敏感，煤价再次大幅上涨将挤压火电盈利空间",
+      "causal_chain": "原文风险提示构成反向机制：煤价超预期上涨使度电燃料成本上升，火电毛利收窄，盈利波动加大",
+      "observable_variables": [
+        "秦皇岛动力煤Q5500价格",
+        "港口煤炭库存",
+        "度电燃料成本",
+        "火电毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s253"
+        },
+        {
+          "source_id": "report_s166"
+        },
+        {
+          "source_id": "report_s73"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文从风险角度给出完整传导：火电盈利水平受动力煤价格影响较大，煤价再次大幅上涨会挤压火电盈利空间、带来盈利波动，并给出2026年煤价由697元/吨均值升至最新881元/吨、度电燃料成本由0.266升至0.337元/千瓦时的量化证据。秦皇岛Q5500与港口煤炭库存存在真实日频数据，可作为与机制直接相关的每日新增观测；个股供电煤耗、燃料成本占营业成本比重、长协煤与自有煤覆盖率不同，可构造燃料成本敞口，在煤价上行日形成同日的高低敏感度差异。与candidate_0002共用煤价驱动但方向不同：本条为近端成本挤压，0002为远端长协电价重估，须按持有期区分，不能混为同一假设。",
+      "generalization": {
+        "core_mechanism": "动力煤价格上行→度电燃料成本上升→火电度电毛利收窄、盈利波动加大；若上网电价不能即时调整，成本冲击直接体现为利润下滑。",
+        "generalized_logic": "解除原文风险提示语境与“再次大幅上涨”的定性表述，推广为连续的成本冲击敏感度假设：任何以动力煤为主要燃料、电价存在调整时滞的发电企业，其相对表现与当日煤价变动和自身燃料成本敞口的乘积负相关。",
+        "removed_constraints": [
+          "解除原报告风险提示语境与特定年份限定，改为连续的日频煤价变动",
+          "解除对具体火电公司的限定，改为按燃料结构与成本占比筛选",
+          "解除“大幅上涨”的阈值表述，改为连续弹性口径"
+        ],
+        "retained_constraints": [
+          "公司火电燃料以动力煤为主且燃料成本占营业成本比重高，否则冲击不显著",
+          "上网电价存在调整时滞（年度长协或月度竞价），电价即时随煤价同步调整会削弱负向传导",
+          "必须剥离长协煤与自有煤矿的对冲，否则会把一体化公司误判为高敞口"
+        ],
+        "proxies": [
+          "秦皇岛Q5500日频现货价格与港口煤炭库存日频数据：直接驱动，失效于库存极低时价格对边际供需的非线性反应",
+          "公司单位供电煤耗与燃料成本占营业成本比重：刻画个股成本敏感度，财务口径仅年报/半年报更新",
+          "长协煤与自有煤覆盖率：对冲调整项，覆盖率高的公司敞口显著降低"
+        ],
+        "daily_driver": "动力煤现货价格与主要港口煤炭库存的每日变动。",
+        "cross_section": "个股燃料成本敞口＝单位供电煤耗×火电电量占比×(1-长协煤与自有煤覆盖率)；与当日煤价变动相乘，在同一煤价冲击日形成高低敏感度的可比分组。"
+      }
+    },
+    {
+      "entity": "区域电力供需与边际定价机组",
+      "mechanism": "高温、来水偏少、光伏出力下降造成区域供需阶段性偏紧，高成本气电成为边际定价机组，其燃料成本（受国际油价、气价影响）决定现货电价上限",
+      "causal_chain": "原文投资判断为“电价上涨有望由点及面全面铺开”；传导路径是广东提前入夏、负荷大增、西南少雨外送减少、本地阴天光伏出力下降造成供需阶段性偏紧，启用高成本气电边际定价，美伊冲突推升油价、气价与煤价使边际成本抬升，广东现货电价最高超1元/度，煤电享受高价电量收益",
+      "observable_variables": [
+        "区域气温",
+        "区域降雨与来水",
+        "光伏出力",
+        "跨省外送电量",
+        "气电燃料成本",
+        "国际油价",
+        "天然气价格",
+        "电力现货价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s174"
+        },
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s68"
+        },
+        {
+          "source_id": "report_s69"
+        }
+      ],
+      "candidate_id": "candidate_0014",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文判断为电价上涨有望由点及面全面铺开，机制完整：广东提前入夏、负荷大增，西南少雨使外送电量减少、本地阴天使光伏出力下降，区域供需阶段性偏紧，高成本气电成为边际定价机组，美伊冲突推升油价、气价与煤价抬高边际成本，广东现货电价最高超1元/度，5月和7月月度电价0.4834元/千瓦时、9月0.4033元/千瓦时远超年度长协0.372元/千瓦时，区域内煤电获得高价电量收益。省级现货电价、气温降水、气价油价均有日频数据，事件本身（供需偏紧）是收益驱动，必须保留；个股可按分省装机或售电区域加权区域电价暴露，并按区域内煤电与气电结构区分方向，形成同日可比差异。局限是现货市场仅覆盖部分省份，外送与新能源出力数据可得性有限。",
+      "generalization": {
+        "core_mechanism": "区域供需阶段性偏紧（高温负荷、外送减少、新能源出力下降）→启用高成本气电作为边际定价机组→边际燃料成本（油气价格）决定现货电价上限→区域内低成本机组获得高价电量收益。",
+        "generalized_logic": "解除广东、江苏个案与美伊冲突等具体事件限定，推广到任何存在边际定价机制的省级电力市场：以可观测的区域供需缺口与边际机组成本构造区域电价弹性，再把区域电价暴露映射到在该区域有装机的发电企业。供需偏紧这一事件本身是收益驱动，不得删除，只把其度量从定性描述改为日频气温、降水、出力与外送数据。",
+        "removed_constraints": [
+          "解除广东、江苏区域限定，改为按省级电力市场是否具有现货或月度竞价与边际定价机制筛选",
+          "解除美伊冲突等具体地缘事件限定，改为连续的油价、气价边际成本观测",
+          "解除“提前入夏”“本地阴天”等定性天气描述，改为日频气温、降水与新能源出力数据",
+          "解除对具体煤电公司的限定，改为按分省装机与电源结构筛选"
+        ],
+        "retained_constraints": [
+          "该区域必须存在边际定价机制（高成本气电或类似机组定价），否则成本冲击无法传导到电价",
+          "区域供需偏紧必须真实发生，事件是收益驱动，不能以平均供需状态替代",
+          "公司须在该区域有可观测的装机或售电敞口",
+          "须区分煤电与气电在电价上行中的方向差异：煤电受益、纯气电受成本挤压"
+        ],
+        "proxies": [
+          "省级日频现货出清电价：直接刻画区域电价，失效于无现货市场省份",
+          "区域日频气温、降水与新能源出力预测：刻画供需偏紧程度，失效于机组检修与跨区调度主导的时段",
+          "气价、油价日频数据：作为边际机组燃料成本代理，失效于边际机组为煤电或水电的区域",
+          "公司分省装机或售电区域结构：映射个股敞口，受年报更新频率限制"
+        ],
+        "daily_driver": "省级日频现货电价，以及区域气温、降水、新能源出力与气价油价的每日变动。",
+        "cross_section": "个股区域电价敞口＝按分省装机（或售电区域）加权的省级现货电价变动，并按区域内煤电与气电装机结构给出方向与强度差异；同日不同公司因所在区域供需紧张程度与电源结构不同而排序不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "新增装机（尤其风光）大幅下降、火电核准与开工容量收缩，预示未来火电投产下滑，电力供需逐步改善，推动电价企稳回升",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的投资判断与传导链成立：新增装机、风光装机、火电核准与开工容量收缩会导致未来火电投产下滑，供需改善，进而推动电价企稳、长协电价提升，最终带来盈利拐点。但驱动变量全部是月度累计或项目公告统计（1-7月新增装机、1-8月核准14GW、开工27.46GW，来自北极星项目披露），年内只在少数日期更新，无法提供与机制直接相关的每日新增观测；若改用日频现货电价，则等于用电价的实现值替代供给收缩这一驱动变量，机制被替换为电价-价差类逻辑（已由candidate_0003/0014承接）。同时，原文可观测变量均为全国加总口径（全国新增装机、全社会用电量增速、负荷峰值），供需缺口是市场共同值，个股层面没有同口径、每日更新的差异化观测，只能乘以静态装机权重，不能形成同日可比差异，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "火电收入由单一电量电价转向电量电价、容量电价、辅助服务电价共同定价，调节能力使火电在现货高价时段增发并获取辅助服务收益",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文确实支持一条收入机制：火电收入由单一电量电价变为电量电价、容量电价、辅助服务电价三者共同定价，调节能力可变现，收入多元化降低利润波动（风险提示段落明确这一转变会影响火电收入）。但可观测变量的更新方式不满足日频要求：容量电价政策与补偿标准是离散政策事件，辅助服务市场规则与费用规模为低频披露，火电深度调峰能力是机组改造后的静态技术属性，没有与机制直接相关的每日新增观测；日频现货价格只反映电量电价，不能刻画容量与辅助服务收入。截面方面，容量电价按机组容量统一补偿，个股差异仅来自静态容量结构，原文也未给出可复用的个股观测口径，无法形成同日更新的可比差异，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "电价下行风险消退后，核电装机投产确定性强，带来持续成长性",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文判断为核电电价风险消退后装机投产确定性强、成长性较好，并以2026M1-7新增3.6GW、中国广核中报业绩恢复高增长为证，投资逻辑成立。但驱动变量是年度级的核电机组投产与核准事件，以及省级核电上网电价和利用小时（月度运行数据），没有与机制直接相关的每日新增观测；机组投产是一次性离散事件，不能构成日频信号。截面方面，A股核电运营商仅少数几家，差异来自静态在建机组规划与投产时间表，缺乏同日更新的个股观测口径，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "绿电电价回升带来边际改善，补贴发放加速改善现金流，推动业绩反转",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文判断为关注绿电业绩反转，机制为电价回升带来边际改善、补贴发放加速改善现金流。截面上可用个股可再生能源补贴应收余额、装机区域与电价结构形成同日可比差异，具备构造空间。但信号频率不满足要求：补贴发放进度为离散政策与结算事件，电价调整为月度或年度，应收账款为季报口径，没有任何与机制直接相关的每日新增观测；绿电电价虽与省级现货电价相关，但那属于电价-价差机制（已由candidate_0003/0014承接），本候选的核心——补贴现金流修复——无法日频刻画，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "煤电一体化平滑煤价波动，高股息提供防御，在电价下行周期中维持盈利稳定与分红能力",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文对该候选只提供了一份推荐名单中的标签——“高股息及煤电一体化的火电：华能国际电力股份、华电国际电力股份、国电电力、申能股份、华能蒙电”，并未论证自有煤矿或长协煤如何平滑煤价波动、如何传导到分红可持续与股息回报；候选机制描述中的“煤电一体化平滑成本波动”属于自行补充，原文没有因果论证。按不得补造原文未论证机制的要求，投资逻辑不成立。相应地，也不存在由原文支持的日频观测与个股截面口径；股息率虽可由日频价格计算，但其分红依据是年度静态数据，煤价对冲敞口为年报静态属性，不能据此认定可构造。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "气温与来水短期扰动用电量增速，高基数下6-7月增速下降；高端制造、充换电、数据中心用电高增支撑气温扰动结束后的稳定增长",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文关于全社会用电量的内容止于需求指标本身的判断：厄尔尼诺多雨与高基数使6-7月增速下降，8月基数下降与高端制造、充换电、数据中心用电高增支撑用电量恢复稳定增长；传导链终点是“改善电力需求”这一中间变量，没有给出投资判断与盈利、估值或收益的传导，不满足“投资判断→传导机制→可观测变量→预期投资含义”的要求。此外，用电量与负荷数据为月度统计，部分省份日频负荷可得性有限且与本候选的增速结构口径不同；全国加总的用电量增速是市场共同值，个股层面没有同口径差异来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "用电量需求不足或电力供需宽松会降低发电利用小时，弃风弃光率提升降低风光利用小时，进而拖累业绩",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "该候选源自风险提示，构成一条反向可检验机制：用电量需求不足或供需宽松使火电利用小时下降，弃风弃光率提升使风光利用小时下降，单位固定成本上升且电量收入减少，拖累业绩。逻辑成立且可由个股机组所在区域的资源与需求差异形成同日可比差异。但利用小时与弃风弃光率为月度、季度统计，没有真实日频来源；以气象数据或出力预测作代理，捕捉的是资源条件，而不是原文的“用电量需求不足→利用小时下降→业绩下滑”链条，且噪声大、与业绩传导不直接，属于需要替换机制。因此判定不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "辅助服务政策进度或力度不及预期将影响火电收入，并影响绿电公司装机进度",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文给出条件性收入机制：火电收入由电量电价单一定价转为电量电价、容量电价、辅助服务电价共同定价，容量电价政策已出台、辅助服务市场正在推进，若进度或力度不及预期将影响火电收入，并影响绿电装机进度；机制本身成立。但可观测变量全部为政策与规则类离散事件（政策出台进度、辅助服务费用规模、补偿标准），没有与机制直接相关的每日新增观测。截面方面，政策推进是行业共同事件，容量电价按机组容量与类型统一补偿，个股差异仅为静态容量结构，不构成每日更新的可比差异，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "在年度长协电价下降与煤价上涨的双重压力下，火电公司仍普遍实现正利润且部分超预期，验证火电盈利稳定性提升，可能触发估值重估",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文判断为火电盈利稳定性持续提升，并以宝新能源Q2归母净利润同比增长25%、华电国际扣除绿电投资收益后火电仅小幅下滑、大唐发电正增长、国电电力与京能电力降幅好于预期为证，机制为月度与现货电价上涨叠加调节能力缓解长协下行压力；逻辑成立，且个股单季利润同比、扣非利润、度电毛利可在同日形成可比差异。但核心观测量是季度财报与业绩预告，属低频或离散事件，没有与机制直接相关的每日新增观测；用月度或现货电价日频数据作代理，实质已转为电价-价差机制（candidate_0003），用股价反应作代理则与原文机制无关。故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "电价企稳回升预期带来火电、水电、核电的盈利弹性，构成跨板块配置逻辑",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文确实给出配置建议“关注电价预期改善水火核盈利弹性”，并分别说明火电业绩改善、水电量价齐升、核电电价风险消退，投资判断成立。但核心变量是面向下一年的“电价预期”，属前瞻判断，没有与之直接对应的每日新增观测；其可观测替代（月度竞价、现货电价、来水）分别属于candidate_0003、0014、0005的独立机制。截面方面，该候选实为跨板块配置观点，水火核各自的传导机制、定价方式与驱动变量不同，无法用同一计算规则形成同日个股可比差异，强行合并会改变各板块机制。故不通过，其成分机制已由candidate_0002、0003、0005、0006分别审核。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "煤价上涨推升度电燃料成本，而年度长协电价锚定上年末低煤价，煤价高位维持将推动下一年度长协电价上调",
+      "reason": "原文机制为煤价高位维持推动下一年度长协电价上调，属于年度重定价，无法用日频截面信号刻画；公司长协电量占比、长协煤与自有煤覆盖率等必要条件缺乏结构化可得字段；仅用煤价日变动与火电收入占比构造的因子会退化为近端成本挤压（与candidate_0012同向），不能代表远端电价重估的独立逻辑。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出判断与机制：秦皇岛Q5500由2025年均价697元/吨升至最新881元/吨，按300克/千瓦时煤耗折度电燃料成本0.337元、较2025年均值0.266元提高超7分；年度长协电价锚定上年末低煤价，煤价高位维持将推动下一年度长协电价上调，修复火电收入端。秦皇岛动力煤价格存在真实日频报价，能构成与机制直接相关的每日新增观测；不同公司的供电煤耗、长协电量占比、长协煤与自有煤覆盖率不同，可用同一规则计算个股度电燃料成本冲击与定价敞口，形成同日可比差异。需注意煤价上行对近端毛利为负、对远端长协电价为正是两个不同持有期方向，属研究约定，不是原文事实。",
+          "generalization": {
+            "core_mechanism": "动力煤价格上涨推升火电度电燃料成本；年度长协或年度定价的电价以上一年末煤价为锚，煤价在高位维持会使下一轮年度电价谈判上调，从而修复火电单位售电收入与盈利。",
+            "generalized_logic": "解除具体年份、具体煤价电价数值与样本公司的限定，推广到任何燃料为动力煤、且售电价格存在以成本为锚的年度重定价机制的发电企业：当燃料成本相对上一轮定价基准显著上行并被判断为可持续时，预期下一订价窗口的单位售电收入上调。核心是成本滞后传导加定价窗口重估，而非煤价绝对水平。",
+            "removed_constraints": [
+              "解除具体案例年份与绝对值（697/881元/吨、0.266/0.337元/千瓦时），改为相对定价基准的燃料成本变动",
+              "解除对特定公司（华能国际、华电国际等）的限定，改为按具备动力煤机组与年度长协机制筛选",
+              "解除300克/千瓦时全行业常数，改为用公司披露的单位供电煤耗构造个股口径"
+            ],
+            "retained_constraints": [
+              "公司售电价格存在以燃料成本为锚的年度长协或年度竞价重定价机制——无此机制则传导链断裂",
+              "燃料以动力煤为主且燃料成本占营业成本比重高，成本冲击才具备盈利意义",
+              "必须保留成本到电价的年度时滞，近端燃料成本上升与远端电价上调方向相反，需按持有期区分"
+            ],
+            "proxies": [
+              "秦皇岛Q5500日频现货价格：捕捉燃料成本驱动，失效于长协煤占比极高、成本被锁定的公司",
+              "公司披露的单位供电煤耗（约280-320g/kWh）替代300克常数：捕捉个股度电燃料成本敏感度，失效于煤种结构与供电煤耗长期未披露的公司",
+              "长协电量占比、长协煤与自有煤覆盖率：刻画成本敞口与定价敞口的对冲程度，仅年报/半年报更新，视为静态敞口"
+            ],
+            "daily_driver": "动力煤（秦皇岛Q5500等）每日现货价格变动及港口煤炭库存日频数据。",
+            "cross_section": "个股当日煤价冲击敞口＝煤价日变动×单位供电煤耗，再由长协电量占比、长协煤与自有煤覆盖率调整；同一煤价冲击下，高煤耗、低长协煤覆盖、高长协电量占比的公司成本与收入弹性更大，形成同日排序差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "SpotElectricityPremiumExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "SpotElectricityPremiumExposure",
+            "entity": "个股需具备日频股票收益、可获取的省级电力现货价格与年度长协基准价日频/低频序列，以及最新可得的分业务收入构成中火电业务收入占比；不限定行业或股票池。",
+            "family": "ElectricityPrice",
+            "logic": "在存在年度长协与月度/现货多轨定价的电力市场，现货或月度电价高于年度长协时，火电边际电量收入改善；区域供需偏紧（高温、来水偏少、新能源出力下降）会推高现货电价，高成本气电成为边际机组，煤电享受高价电量收益。火电收入占比越高的公司，单位电价溢价对盈利的改善越大。个股差异来自火电收入占比；日频变化来自省级现货电价相对年度长协的溢价。",
+            "formula": "SPOT_PREMIUM_RMB_PER_MWH * THERMAL_POWER_REVENUE_SHARE",
+            "operators": {},
+            "inputs": {
+              "SPOT_PREMIUM_RMB_PER_MWH": "省级电力现货价格相对年度长协基准价的溢价，单位：人民币元/兆瓦时（RMB/MWh），日频；取有现货市场省份的算术平均，按观察日 t 可得的最新现货出清价减去该省年度长协基准价；缺失则因子缺失。",
+              "THERMAL_POWER_REVENUE_SHARE": "公司最新可得财报中火电业务收入占营业总收入的比例，单位：小数；低频，按公告日对齐，公告前使用上一期已披露值；缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "SPOT_PREMIUM_RMB_PER_MWH"
+            ],
+            "daily_change_mechanism": "每日省级现货电价更新，溢价每日变化，直接改变因子值；火电收入占比为低频静态敞口。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；现货溢价取观察日当天；火电收入占比取最新已披露财报。",
+            "comparison": "比较个股因子值，值越高表示当日现货电价相对长协溢价越大且公司火电收入占比越高，预期边际收入改善越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "将省级现货溢价取有现货市场省份的算术平均作为全国代理；未按公司分省装机加权，因分省装机数据不可得。",
+              "火电收入占比作为区域电价敞口的代理，假设公司火电装机所在区域与全国现货溢价同向变动。",
+              "年度长协基准价取各省已披露的年度长协电价，低频更新，按公告日对齐。",
+              "现货市场仅覆盖部分省份，未覆盖省份的公司敞口可能被低估，但因子不强制包含这些公司。"
+            ],
+            "candidate_ids": [
+              "candidate_0003",
+              "candidate_0014"
+            ],
+            "definition_sha256": "87ea3d5bbd2a433ded5674092c9e48b9d2c8f76fd71b9230946074205c833d95"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "SPOT_PREMIUM_RMB_PER_MWH：wind_catalog 未提供省级电力现货出清价与年度长协基准价日频/低频序列，无法计算现货溢价。",
+              "THERMAL_POWER_REVENUE_SHARE：wind_catalog 无直接火电业务收入占比字段；AShareSalesSegment 需按业务项目文本识别并匹配营业总收入，且因省级现货溢价缺失，整体因子无法实现。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：SPOT_PREMIUM_RMB_PER_MWH：wind_catalog 未提供省级电力现货出清价与年度长协基准价日频/低频序列，无法计算现货溢价。；THERMAL_POWER_REVENUE_SHARE：wind_catalog 无直接火电业务收入占比字段；AShareSalesSegment 需按业务项目文本识别并匹配营业总收入，且因省级现货溢价缺失，整体因子无法实现。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "SpotElectricityPremiumExposure",
+            "entity": "Stocks with valid daily returns, thermal power revenue share, and available industry classification for the coal supplier group.",
+            "family": "ElectricityPriceExposure",
+            "logic": "In a multi-track electricity pricing system, when spot or monthly electricity prices exceed annual long-term contract prices, thermal power marginal revenue improves. Regional supply-demand tightness and fuel costs drive the spot premium. Because direct provincial spot electricity prices and annual contract prices are not available in Wind, we use a daily market-implied thermal margin spread: the 20-trading-day cumulative return difference between an equal-weighted basket of thermal power generators and an equal-weighted basket of coal suppliers. This spread reflects investors' daily expectations of thermal power profitability, which is primarily driven by the spot electricity premium over long-term contracts and fuel costs. Stocks with higher thermal power revenue share have greater exposure to this margin spread. Cross-sectional differences come from each stock's thermal power revenue share; daily changes come from the rolling market-implied spread.",
+            "formula": "THERMAL_POWER_REVENUE_SHARE * (ROLLING_SUM(GROUP_MEAN_EXCLUDING_SELF(STOCK_DAILY_RETURN, THERMAL_POWER_GROUP_FLAG), 20) - ROLLING_SUM(GROUP_MEAN(STOCK_DAILY_RETURN, COAL_SUPPLIER_GROUP_FLAG), 20))",
+            "operators": {
+              "GROUP_MEAN": "For each trading day t, compute the equal-weighted arithmetic mean of STOCK_DAILY_RETURN over all stocks j with COAL_SUPPLIER_GROUP_FLAG_j,t = 1. Exclude stocks with missing STOCK_DAILY_RETURN. If no valid stock, return missing. min_periods=1.",
+              "GROUP_MEAN_EXCLUDING_SELF": "For each trading day t, compute the equal-weighted arithmetic mean of STOCK_DAILY_RETURN over all stocks j with THERMAL_POWER_GROUP_FLAG_j,t = 1 and j ≠ i. Exclude stocks with missing STOCK_DAILY_RETURN. If no valid other stock, return missing. min_periods=1.",
+              "ROLLING_SUM": "For each stock i and trading day t, compute the sum of the input series over the current day and the previous 19 trading days (20-day window). Require at least 20 valid daily observations; otherwise return missing. No additional weighting."
+            },
+            "inputs": {
+              "THERMAL_POWER_REVENUE_SHARE": "For each stock, ratio of revenue from thermal power generation business segments to total operating revenue, unit: decimal. Low frequency, from AShareSalesSegment and AShareIncome. Aligned by the announcement date of the financial report; use the latest disclosed value as of observation day t. Thermal power segments are those whose segment name contains '火电', '燃煤', '煤电', or '火力发电'. If the company has no such segment, set to 0. If it has such a segment but segment revenue or total operating revenue is missing, set to missing.",
+              "STOCK_DAILY_RETURN": "For each stock, daily close-to-close return adjusted for dividends and splits, unit: decimal. From AShareEODPrices. Available at the end of trading day t. If missing, exclude from group mean calculations.",
+              "THERMAL_POWER_GROUP_FLAG": "For each stock, 1 if THERMAL_POWER_REVENUE_SHARE > 0; else 0. Daily snapshot, updated when thermal revenue share updates. From AShareSalesSegment.",
+              "COAL_SUPPLIER_GROUP_FLAG": "For each stock, 1 if the stock is classified in the coal mining or coal supply industry (Wind industry classification); else 0. Daily snapshot, updated when industry classification updates. From AShareIndustriesClass."
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "Each trading day, new STOCK_DAILY_RETURN observations enter the 20-day rolling window and the oldest drop out, changing the group mean returns and the cumulative thermal margin spread; the factor value updates accordingly.",
+            "low_frequency_dependency": true,
+            "period": "Daily output; 20-trading-day rolling window for cumulative return spread; thermal revenue share and group flags from latest disclosed data as of observation day.",
+            "comparison": "Cross-sectional comparison on each trading day. Higher factor values indicate stocks with higher thermal power revenue share and a higher 20-day market-implied thermal margin spread (thermal power generator returns minus coal supplier returns).",
+            "expected_direction": 1,
+            "assumptions": [
+              "The provincial spot electricity price and annual long-term contract price are not available in Wind. We use a market-implied thermal margin spread as a daily proxy: the 20-trading-day cumulative return difference between an equal-weighted basket of thermal power generators and an equal-weighted basket of coal suppliers. This spread is assumed to reflect investors' daily expectations of thermal power profitability, which is primarily driven by the spot electricity premium over long-term contracts and fuel costs.",
+              "The 20-trading-day window is chosen to approximate the monthly bidding and spot price cycle discussed in the report. It is a research convention, not a value from the report.",
+              "Thermal power revenue share is derived from AShareSalesSegment by text matching segment names containing '火电', '燃煤', '煤电', or '火力发电'. This is a research convention. If a company has no such segment, thermal share is set to 0. If segment revenue or total revenue is missing, thermal share is missing.",
+              "The thermal power group includes all stocks with positive thermal revenue share. The coal supplier group includes stocks in the coal mining or coal supply industry. Industry classification is from AShareIndustriesClass. These groups are used only to construct the common market-implied spread, not to restrict the target universe.",
+              "The current stock's own return is excluded from the thermal power group mean to avoid mechanical self-inclusion. The coal supplier group mean includes all coal suppliers; if the current stock is a coal supplier, its own return is included in the coal group mean, but its thermal revenue share is typically zero, so the factor value is zero.",
+              "Missing daily returns are excluded from group means. If the 20-day window has fewer than 20 valid observations, the factor value is missing. If the thermal power group has no valid other stock on a day, the factor value is missing.",
+              "The factor is defined for all stocks with valid data. Non-thermal stocks have zero thermal revenue share and thus zero factor value. This is consistent with the mechanism that only thermal power revenue exposure benefits from the thermal margin spread.",
+              "No data before 2020-01-01 is used. If the financial report or industry classification is not available as of the observation day, the latest prior disclosed value is used; if none, the factor is missing."
+            ],
+            "candidate_ids": [
+              "candidate_0003",
+              "candidate_0014"
+            ],
+            "adjustment": "Replaced unavailable provincial spot electricity price and annual long-term contract price with a daily market-implied thermal margin spread: 20-trading-day cumulative return difference between thermal power generators and coal suppliers. Replaced direct thermal revenue share with a text-matched segment revenue ratio from AShareSalesSegment. This preserves the core mechanism that thermal power revenue exposure amplifies the impact of electricity price premium on earnings, while using only Wind-available daily market data and low-frequency business composition.",
+            "definition_sha256": "3b2cf2ca66d3a4317fbb909850a4993e1c12b48ae33a6c3bfa0989734253c7c6"
+          },
+          "adjustment": "Replaced unavailable provincial spot electricity price and annual long-term contract price with a daily market-implied thermal margin spread: 20-trading-day cumulative return difference between thermal power generators and coal suppliers. Replaced direct thermal revenue share with a text-matched segment revenue ratio from AShareSalesSegment. This preserves the core mechanism that thermal power revenue exposure amplifies the impact of electricity price premium on earnings, while using only Wind-available daily market data and low-frequency business composition.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "SpotElectricityPremiumExposure",
+            "entity": "Stocks with valid daily return and valid latest-disclosed thermal segment revenue, total operating revenue, thermal power flag, and coal supplier flag as of the observation date; no fixed industry or code list.",
+            "family": "ElectricityPriceExposure",
+            "logic": "In a multi-track electricity market, when monthly or spot electricity prices exceed annual long-term contract prices, thermal power marginal revenue improves; regional supply-demand tightness and high-cost gas marginal pricing can amplify this spot premium. Because direct provincial spot and annual contract electricity prices are unavailable in Wind, the daily proxy is a 20-trading-day market-implied thermal margin spread: the cumulative return of an equal-weighted thermal power generator group minus that of an equal-weighted coal supplier group. Coal supplier returns proxy fuel-cost and coal-price effects, so the thermal-minus-coal spread isolates the expected electricity-margin component that reflects spot premium and regional tightness. Each stock's exposure is its latest disclosed thermal segment revenue share: higher thermal revenue share means greater sensitivity to the spread. Daily changes come from new stock returns entering the rolling group-mean spread; cross-sectional differences come from each stock's own thermal revenue share, with non-thermal stocks receiving zero when a valid denominator exists.",
+            "formula": "(THERMAL_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE) * (ROLLING_SUM(GROUP_MEAN_EXCLUDING_SELF(STOCK_DAILY_RETURN, THERMAL_POWER_FLAG), 20) - ROLLING_SUM(GROUP_MEAN(STOCK_DAILY_RETURN, COAL_SUPPLIER_FLAG), 20))",
+            "operators": {
+              "GROUP_MEAN": "For each trading day t, compute the equal-weighted arithmetic mean of STOCK_DAILY_RETURN over all stocks j with COAL_SUPPLIER_FLAG_j,t = 1 and valid STOCK_DAILY_RETURN. If no valid stock exists, return missing. min_periods=1.",
+              "GROUP_MEAN_EXCLUDING_SELF": "For each stock i and trading day t, compute the equal-weighted arithmetic mean of STOCK_DAILY_RETURN over all stocks j with THERMAL_POWER_FLAG_j,t = 1, j != i, and valid STOCK_DAILY_RETURN. If no valid other stock exists, return missing. min_periods=1.",
+              "ROLLING_SUM": "For each stock i and trading day t, sum the input series over the current day and the previous 19 trading days (20-trading-day window). Require 20 valid daily observations; otherwise return missing. No additional weighting or lag."
+            },
+            "inputs": {
+              "THERMAL_SEGMENT_REVENUE": "For each stock, sum of revenue from latest disclosed business segments whose item name contains '火电', '燃煤', '煤电', or '火力发电', in RMB; low frequency from AShareSalesSegment, aligned by the latest report available as of observation day t. Set to 0 if no matching segment; set to missing if a matching segment exists but its revenue is missing.",
+              "TOTAL_OPERATING_REVENUE": "For each stock, total operating revenue in RMB from the latest disclosed income statement aligned by announcement date as of observation day t; low frequency from AShareIncome. Set to missing if missing or less than or equal to zero.",
+              "STOCK_DAILY_RETURN": "For each stock, daily close-to-close return adjusted for dividends and splits, unit: decimal; daily from AShareEODPrices, available at the end of trading day t. Missing returns are excluded from group means.",
+              "THERMAL_POWER_FLAG": "For each stock, 1 if THERMAL_SEGMENT_REVENUE > 0, 0 if THERMAL_SEGMENT_REVENUE = 0, and missing if THERMAL_SEGMENT_REVENUE is missing. Daily snapshot updated when the latest disclosed segment data changes; based on AShareSalesSegment.",
+              "COAL_SUPPLIER_FLAG": "For each stock, 1 if the latest disclosed business segment data contain a coal mining or coal supply segment whose item name contains '煤炭', '动力煤', '焦煤', or 'coal' and segment revenue > 0; 0 if no such segment; missing if such a segment exists but revenue is missing. Daily snapshot updated when segment data changes; based on AShareSalesSegment."
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "Each trading day, new STOCK_DAILY_RETURN observations enter the 20-trading-day rolling windows and the oldest drop out, changing the thermal and coal group mean returns and their cumulative spread. The low-frequency thermal revenue share scales this daily market-implied spread for each stock.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; 20-trading-day rolling window for cumulative group return spread; low-frequency segment and income fields use the latest disclosed report available as of the observation day. No data before 2020-01-01 is used; insufficient windows or missing group observations remain missing.",
+            "comparison": "Cross-sectional comparison on each trading day. Higher factor values indicate stocks with higher thermal segment revenue share and a higher 20-trading-day market-implied thermal margin spread (thermal generator group return minus coal supplier group return); expected direction is positive when the spot electricity premium persists.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Direct provincial spot electricity prices and annual long-term contract prices are unavailable in Wind; the 20-trading-day thermal-minus-coal group return spread is used as a daily market-implied proxy for expected thermal electricity margin, reflecting spot premium, regional supply-demand tightness, and fuel-cost effects.",
+              "The 20-trading-day window is a research convention chosen to approximate the monthly bidding and spot price cycle discussed in the report; it is not an original report parameter.",
+              "Thermal power and coal supplier groups are identified from latest disclosed business segment names and revenues, not from a fixed industry list or company code list. Text matching may misclassify diversified companies and may not cover all segment disclosures.",
+              "The coal supplier group is used as a fuel-cost benchmark. The thermal-minus-coal spread is assumed to isolate the electricity-margin component from coal-price moves; if the coal group has no valid stock on a day, the factor is missing.",
+              "Each stock's current return is excluded from the thermal group mean to avoid mechanical self-inclusion. Missing daily returns are excluded from group means.",
+              "Financial and segment inputs use the latest disclosed version available as of the observation day; no lookahead is used. If a required input is missing or a 20-day window has fewer than 20 valid observations, the factor is missing.",
+              "Non-thermal stocks with zero thermal segment revenue receive zero factor value when total operating revenue is valid; if total operating revenue is missing, the factor is missing.",
+              "No data before 2020-01-01 is used; IPO, suspension, or disclosure gaps may leave the factor missing rather than being filled or imputed."
+            ],
+            "candidate_ids": [
+              "candidate_0003",
+              "candidate_0014"
+            ],
+            "adjustment": "Kept the SpotElectricityPremiumExposure name, both candidate_ids, and the core mechanism. Because direct provincial spot and annual contract electricity prices are unavailable in Wind, and the previous plan's AShareIndustriesClassView dependency caused an Oracle table/view error, this version removes that industry-table dependency and uses only AShareEODPrices, AShareSalesSegment, and AShareIncome. Both thermal generator and coal supplier groups are now identified from latest disclosed business-segment names and revenues. The daily signal remains a 20-trading-day market-implied thermal margin spread multiplied by each stock's thermal segment revenue share, preserving the spot-premium-to-thermal-margin transmission while providing cross-sectional differences from thermal revenue exposure.",
+            "definition_sha256": "d81e5ce93bb4b1705d4b12e2cf7828f34870fc23e18f6ed95f636e58da080886"
+          },
+          "adjustment": "Kept the SpotElectricityPremiumExposure name, both candidate_ids, and the core mechanism. Because direct provincial spot and annual contract electricity prices are unavailable in Wind, and the previous plan's AShareIndustriesClassView dependency caused an Oracle table/view error, this version removes that industry-table dependency and uses only AShareEODPrices, AShareSalesSegment, and AShareIncome. Both thermal generator and coal supplier groups are now identified from latest disclosed business-segment names and revenues. The daily signal remains a 20-trading-day market-implied thermal margin spread multiplied by each stock's thermal segment revenue share, preserving the spot-premium-to-thermal-margin transmission while providing cross-sectional differences from thermal revenue exposure.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales",
+                  "opdate"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "In a multi-track electricity market, when monthly or spot electricity prices exceed annual long-term contract prices, thermal power marginal revenue improves; regional supply-demand tightness and high-cost gas marginal pricing can amplify this spot premium. Because direct provincial spot and annual contract electricity prices are unavailable in Wind, the daily proxy is a 20-trading-day market-implied thermal margin spread: the cumulative return of an equal-weighted thermal power generator group minus that of an equal-weighted coal supplier group. Coal supplier returns proxy fuel-cost and coal-price effects, so the thermal-minus-coal spread isolates the expected electricity-margin component that reflects spot premium and regional tightness. Each stock's exposure is its latest disclosed thermal segment revenue share: higher thermal revenue share means greater sensitivity to the spread. Daily changes come from new stock returns entering the rolling group-mean spread; cross-sectional differences come from each stock's own thermal revenue share, with non-thermal stocks receiving zero when a valid denominator exists.",
+      "formula": "(THERMAL_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE) * (ROLLING_SUM(GROUP_MEAN_EXCLUDING_SELF(STOCK_DAILY_RETURN, THERMAL_POWER_FLAG), 20) - ROLLING_SUM(GROUP_MEAN(STOCK_DAILY_RETURN, COAL_SUPPLIER_FLAG), 20))",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "Each trading day, new STOCK_DAILY_RETURN observations enter the 20-trading-day rolling windows and the oldest drop out, changing the thermal and coal group mean returns and their cumulative spread. The low-frequency thermal revenue share scales this daily market-implied spread for each stock.",
+      "candidate_ids": [
+        "candidate_0003",
+        "candidate_0014"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文判断为火电盈利稳定性提升、中报业绩超预期，机制清晰：江苏月度长协电价连续5个月环比提升、广东5月和7月0.4834元/千瓦时、9月0.4033元/千瓦时均高于年度长协0.372元/千瓦时，月度与现货电量收入对冲年度长协下行。广东、山东、山西、蒙西等地存在日频现货出清价格，可与年度长协基准比较形成每日新增的价差观测；月度竞价电价可作为月频阶梯更新，低频数据辅助。个股可按分省装机或营收结构加权其区域价差暴露，并按市场化交易电量占比缩放，形成同日可比差异。局限是现货市场仅覆盖部分省份、分省结构多为年报频。",
+          "generalization": {
+            "core_mechanism": "年度长协电价下行周期中，月度竞价与现货电价相对长协的价差扩大，抬高火电边际电量收入，部分甚至全部对冲长协下行，体现为利润韧性。",
+            "generalized_logic": "解除江苏、广东两省案例与具体电价数值，推广到任何存在年度长协与月度竞价/现货多轨定价的电力市场：当日/当期市场化电价相对年度长协基准的溢价越高，市场化电量占比越高的发电企业单位收入改善越明显。",
+            "removed_constraints": [
+              "解除江苏、广东区域限定，改为按省份电力市场定价制度是否含现货/月度竞价筛选",
+              "解除原文具体电价数值与样本公司限定",
+              "解除只能用月度竞价电价的限制，允许用省域日频现货价格构造每日价差"
+            ],
+            "retained_constraints": [
+              "电价多轨定价制度（年度长协与月度/现货并存）是必要条件，单一电价机制下不存在该价差",
+              "公司须有可观测的分省装机或售电区域结构以及市场化交易电量占比",
+              "价差须为边际电量收入口径，不能等同于全部电量的平均售电价"
+            ],
+            "proxies": [
+              "省级电力现货日频出清价与年度长协基准价之差：直接刻画边际电量溢价，失效于无现货市场省份",
+              "月度竞价电价（月频阶梯更新）：现货缺失时的替代，更新频率低于日频",
+              "公司分省装机或营收结构、市场化交易电量占比：把省级价差映射为个股敞口，主要受年报更新频率限制"
+            ],
+            "daily_driver": "各省电力现货市场每日出清价格及其相对年度长协基准价的溢价变化。",
+            "cross_section": "个股敞口＝按分省装机（或售电区域）加权的省级价差×市场化交易电量占比；同日不同公司因所在省份价差与市场化程度不同而排序不同，纯长协、无现货区域敞口公司取低值。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0014",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文判断为电价上涨有望由点及面全面铺开，机制完整：广东提前入夏、负荷大增，西南少雨使外送电量减少、本地阴天使光伏出力下降，区域供需阶段性偏紧，高成本气电成为边际定价机组，美伊冲突推升油价、气价与煤价抬高边际成本，广东现货电价最高超1元/度，5月和7月月度电价0.4834元/千瓦时、9月0.4033元/千瓦时远超年度长协0.372元/千瓦时，区域内煤电获得高价电量收益。省级现货电价、气温降水、气价油价均有日频数据，事件本身（供需偏紧）是收益驱动，必须保留；个股可按分省装机或售电区域加权区域电价暴露，并按区域内煤电与气电结构区分方向，形成同日可比差异。局限是现货市场仅覆盖部分省份，外送与新能源出力数据可得性有限。",
+          "generalization": {
+            "core_mechanism": "区域供需阶段性偏紧（高温负荷、外送减少、新能源出力下降）→启用高成本气电作为边际定价机组→边际燃料成本（油气价格）决定现货电价上限→区域内低成本机组获得高价电量收益。",
+            "generalized_logic": "解除广东、江苏个案与美伊冲突等具体事件限定，推广到任何存在边际定价机制的省级电力市场：以可观测的区域供需缺口与边际机组成本构造区域电价弹性，再把区域电价暴露映射到在该区域有装机的发电企业。供需偏紧这一事件本身是收益驱动，不得删除，只把其度量从定性描述改为日频气温、降水、出力与外送数据。",
+            "removed_constraints": [
+              "解除广东、江苏区域限定，改为按省级电力市场是否具有现货或月度竞价与边际定价机制筛选",
+              "解除美伊冲突等具体地缘事件限定，改为连续的油价、气价边际成本观测",
+              "解除“提前入夏”“本地阴天”等定性天气描述，改为日频气温、降水与新能源出力数据",
+              "解除对具体煤电公司的限定，改为按分省装机与电源结构筛选"
+            ],
+            "retained_constraints": [
+              "该区域必须存在边际定价机制（高成本气电或类似机组定价），否则成本冲击无法传导到电价",
+              "区域供需偏紧必须真实发生，事件是收益驱动，不能以平均供需状态替代",
+              "公司须在该区域有可观测的装机或售电敞口",
+              "须区分煤电与气电在电价上行中的方向差异：煤电受益、纯气电受成本挤压"
+            ],
+            "proxies": [
+              "省级日频现货出清电价：直接刻画区域电价，失效于无现货市场省份",
+              "区域日频气温、降水与新能源出力预测：刻画供需偏紧程度，失效于机组检修与跨区调度主导的时段",
+              "气价、油价日频数据：作为边际机组燃料成本代理，失效于边际机组为煤电或水电的区域",
+              "公司分省装机或售电区域结构：映射个股敞口，受年报更新频率限制"
+            ],
+            "daily_driver": "省级日频现货电价，以及区域气温、降水、新能源出力与气价油价的每日变动。",
+            "cross_section": "个股区域电价敞口＝按分省装机（或售电区域）加权的省级现货电价变动，并按区域内煤电与气电装机结构给出方向与强度差异；同日不同公司因所在区域供需紧张程度与电源结构不同而排序不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"第 510 行 merge_asof 左表需要按 'date' 全局升序。请在参数中显式使用 .sort_values('date', kind='stable')，证券、报告期等分组列不能排在时间键之前。\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "未按 statement_type 选择合并报表口径，导致同一报告期多报表类型时 total_rev 被置为缺失；应使用定义要求的报表类型（如合并报表）或明确统一口径，而不是要求所有类型数值一致。；收入表使用 opdate 在同一 ann_dt 内选择最新版本，若 opdate 晚于 ann_dt 会引入未来数据；应按公告日 ann_dt 对齐，仅使用公告日当时可得的版本，或过滤 opdate <= ann_dt。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "GasMarginSpreadExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在本次Wind能力范围内构造可检验的日频截面因子。原机制要求以日频国内LNG出厂价、进口LNG到岸价及汇率换算共同刻画燃气购销毛差，并以个股燃气分销收入占比形成敞口；但Wind能力清单仅提供A股公司、财务、行情、资金流等表，未提供天然气价格、LNG到岸价或汇率日频序列。AShareSalesSegment等低频财务数据只能提供滞后的业务结构，无法单独产生与原文机制直接相关的日频变化。若改用股价收益、行业收益、成交量、股息率或资金流等日频字段替代气价价差，会改变原文的毛差修复机制或引入无关变量，不符合约束。上一方案已因LNG价格与燃气分销收入占比字段不可映射失败，本次不再重复该不可实现路径，且无合理替代方案，故拒绝。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文对燃气板块给出完整判断与机制：毛差持续修复→盈利改善，销气量增长放大利润，顺周期属性更强，分红率高使股息价值突出，并列出气源多元化的九丰能源、佛燃能源。中国LNG到岸价、NYMEX天然气期货、国内LNG出厂价格指数均为真实日频数据，直接对应采购成本端，可构成每日新增观测；不同公司现货或进口气源占比、上下游结构不同，可用同一规则计算个股气价敞口，形成同日可比差异。主要局限是终端门站价与居民气价受管制、传导滞后，毛差的真实口径依赖季频财务数据，日频只能刻画成本侧冲击。",
+          "generalization": {
+            "core_mechanism": "上游采购成本（进口LNG、管道气）与下游终端售价之间的价差修复，叠加销气量增长，同时抬升单位毛利与利润规模，进而支撑分红与股息回报。",
+            "generalized_logic": "解除具体公司与A股限定，推广到任何以采购-分销价差为主要利润来源的燃气分销商：当国际与国内气源价格下行而终端售价调整滞后时，毛差阶段性扩大，现货或进口气源占比高者受益更明显；上游资源占比高的公司方向相反。",
+            "removed_constraints": [
+              "解除九丰能源、佛燃能源等具体公司限定，改为按气源结构与分销业务占比筛选",
+              "解除国别与交易所限定，允许用国际LNG价格与国内出厂价指数共同刻画成本",
+              "把原文公司标签“气源多元化”替换为可观测的现货或进口气源占比"
+            ],
+            "retained_constraints": [
+              "公司利润以购销价差为主，纯上游资源商或纯管输商不适用同一方向",
+              "终端售价受管制或合同约束、调整滞后于采购成本，是在位毛差修复的必要条件",
+              "居民与工商业销气结构差异会影响终端价格传导速度，需保留"
+            ],
+            "proxies": [
+              "中国LNG到岸价与NYMEX天然气期货日频价格：采购成本端代理，失效于长协气占比极高使成本锁定的公司",
+              "国内LNG出厂价格指数：销售端参考价，失效于居民气价严格管制、调价窗口未开启时段",
+              "公司进口或现货气源占比、上下游业务结构：映射个股敞口，主要受年报更新频率限制"
+            ],
+            "daily_driver": "国际LNG到岸价、NYMEX天然气期货与国内LNG出厂价的每日变动。",
+            "cross_section": "个股气价敞口＝现货或进口气源占比与下游分销占比的组合；纯分销商在气价下行时毛差改善更大，上游一体化占比高者方向相反，形成同日可比的成本冲击暴露差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "GasMarginSpreadExposure",
+            "entity": "个股需具备日频股票收益、可获取的国内LNG出厂价与进口LNG到岸价日频序列，以及最新可得的分业务收入构成中燃气分销收入占比；不限定行业或股票池。",
+            "family": "GasUtility",
+            "logic": "燃气分销商利润主要来自采购成本与终端售价的价差。当国内LNG出厂价（销售端参考）相对进口LNG到岸价（采购成本端）扩大时，单位毛差改善，分销业务收入占比高的公司利润弹性更大。个股差异来自燃气分销收入占比；日频变化来自LNG价差。",
+            "formula": "(DOMESTIC_LNG_PRICE_RMB_PER_MMBTU - IMPORTED_LNG_PRICE_RMB_PER_MMBTU) * GAS_DISTRIBUTION_REVENUE_SHARE",
+            "operators": {},
+            "inputs": {
+              "DOMESTIC_LNG_PRICE_RMB_PER_MMBTU": "国内LNG出厂价格全国指数，单位：人民币元/百万英热（RMB/MMBtu），日频；需外部天然气数据源提供，按观察日 t 可得的最新值对齐；缺失则因子缺失。",
+              "IMPORTED_LNG_PRICE_RMB_PER_MMBTU": "中国LNG到岸价，单位：人民币元/百万英热（RMB/MMbtu），日频；需外部天然气数据源提供，按观察日 t 可得的最新值对齐；缺失则因子缺失。上游需将美元/百万英热按当日汇率换算为人民币。",
+              "GAS_DISTRIBUTION_REVENUE_SHARE": "公司最新可得财报中燃气分销业务收入占营业总收入的比例，单位：小数；低频，按公告日对齐，公告前使用上一期已披露值；缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "DOMESTIC_LNG_PRICE_RMB_PER_MMBTU",
+              "IMPORTED_LNG_PRICE_RMB_PER_MMBTU"
+            ],
+            "daily_change_mechanism": "每日国内LNG出厂价与进口LNG到岸价更新，价差每日变化，直接改变因子值；燃气分销收入占比为低频静态敞口，不每日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；LNG价格取观察日最新值；收入占比取最新已披露财报，公告前使用上一期值。",
+            "comparison": "比较个股因子值，值越高表示当日LNG购销价差越大且公司燃气分销收入占比越高，预期毛差改善越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "国内LNG出厂价作为销售端参考价，进口LNG到岸价作为采购成本端代理；实际终端门站价受管制且调整滞后，本文假设价差方向与毛差方向一致。",
+              "上游需将进口LNG到岸价从美元/百万英热换算为人民币/百万英热，汇率取观察日可得值；若无法换算则缺失。",
+              "燃气分销收入占比来自主营业务构成，可能包含管道燃气、LNG分销等，统一视为分销业务。",
+              "气源结构（长协/现货）未单独刻画，收入占比为简化敞口。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "fd26a092eb586aea41646f41f907e0d98ea9ccaa9ff926b10c177b90c47e473f"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "DOMESTIC_LNG_PRICE_RMB_PER_MMBTU：wind_catalog 未提供国内LNG出厂价格全国指数日频序列。",
+              "IMPORTED_LNG_PRICE_RMB_PER_MMBTU：wind_catalog 未提供中国LNG到岸价日频序列及美元/人民币汇率换算字段。",
+              "GAS_DISTRIBUTION_REVENUE_SHARE：wind_catalog 无直接燃气分销业务收入占比字段；AShareSalesSegment 需按业务项目文本识别并匹配营业总收入，且因LNG日频价格缺失，整体因子无法实现。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：DOMESTIC_LNG_PRICE_RMB_PER_MMBTU：wind_catalog 未提供国内LNG出厂价格全国指数日频序列。；IMPORTED_LNG_PRICE_RMB_PER_MMBTU：wind_catalog 未提供中国LNG到岸价日频序列及美元/人民币汇率换算字段。；GAS_DISTRIBUTION_REVENUE_SHARE：wind_catalog 无直接燃气分销业务收入占比字段；AShareSalesSegment 需按业务项目文本识别并匹配营业总收入，且因LNG日频价格缺失，整体因子无法实现。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在本次Wind能力范围内构造可检验的日频截面因子。原机制要求以日频国内LNG出厂价、进口LNG到岸价及汇率换算共同刻画燃气购销毛差，并以个股燃气分销收入占比形成敞口；但Wind能力清单仅提供A股公司、财务、行情、资金流等表，未提供天然气价格、LNG到岸价或汇率日频序列。AShareSalesSegment等低频财务数据只能提供滞后的业务结构，无法单独产生与原文机制直接相关的日频变化。若改用股价收益、行业收益、成交量、股息率或资金流等日频字段替代气价价差，会改变原文的毛差修复机制或引入无关变量，不符合约束。上一方案已因LNG价格与燃气分销收入占比字段不可映射失败，本次不再重复该不可实现路径，且无合理替代方案，故拒绝。"
+        }
+      ]
+    },
+    {
+      "name": "HydropowerInflowExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 原文机制依赖三峡、锦屏一级等水文站日频入库流量，Wind 能力清单未提供该日频水文数据；用个股收益、资金流、水电收入占比或水电板块相对收益替代均不能观测来水本身，会改变“来水偏丰→发电量/利用小时提升→业绩改善”的机制，且无法满足日频截面计算要求。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文判断为水电迎来量价齐升周期，机制完整：厄尔尼诺持续、南方来水偏丰通过三峡与锦屏一级入库流量体现，水电发电量与利用小时提升，桂冠电力、黔源电力业绩高增，来水偏枯的雅砻江业绩也超预期。水文站入库流量（立方米/秒）是真实日频来源，与机制直接相关；不同公司水电资产分布在长江、雅砻江、红水河、北盘江等不同流域，可用同一规则把流域日度来水映射为个股来水敞口，形成同日可比差异。局限在于梯级调度、弃水与库容调节使流量到发电量非线性，单站点不能代表全流域。",
+          "generalization": {
+            "core_mechanism": "流域来水偏丰→水库入库流量与蓄能提升→水电机组发电量与利用小时增长→在电价企稳配合下形成量价齐升与业绩高增。",
+            "generalized_logic": "解除南方流域与厄尔尼诺这一特定气候判断的限定，推广到任何拥有可追踪水文观测流域的水电资产：以关键水文站入库流量相对历史同期的分位刻画来水丰枯，按公司流域装机分布加权得到个股来水敞口。气候事件只作为来水的成因，不作为必要条件。",
+            "removed_constraints": [
+              "解除桂冠电力、黔源电力、川投能源、长江电力等具体公司限定",
+              "解除南方流域与厄尔尼诺作为唯一判断依据的限定，改为通用流域水文观测",
+              "解除对具体季度与年份的限定，改为同期相对分位口径"
+            ],
+            "retained_constraints": [
+              "公司须拥有对应流域的水电资产，发电量对来水敏感；无水电资产或无流域观测者敞口为零，允许缺失",
+              "来水需经库容调节与梯级调度，流量与发电量之间存在时滞和非线性，须用历史同期而非跨期绝对值比较",
+              "丰枯期必须同期对齐，跨季节直接比较入库流量会引入季节性偏误"
+            ],
+            "proxies": [
+              "三峡、锦屏一级等水文站日频入库流量：直接捕捉来水驱动，失效于弃水严重或调度政策变化时段",
+              "相对历史同期均值或分位的标准化来水强度：消除季节性，失效于历史样本过短的新投产电站",
+              "公司水电装机流域分布权重：把流域来水映射为个股敞口，受年报更新频率限制"
+            ],
+            "daily_driver": "各流域关键水文站每日入库流量及其相对历史同期的标准化强度。",
+            "cross_section": "个股当日来水敞口＝所属流域日度来水强度×该流域装机权重；同日不同水电公司因流域分布不同而出现来水受益强弱差异，跨流域多资产公司为加权值。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HydropowerInflowExposure",
+            "entity": "个股需具备日频股票收益率、三峡与锦屏一级入库流量日频序列，且滚动回归窗口内数据完整；不限定行业或股票池。",
+            "family": "Hydropower",
+            "logic": "水电企业发电量对流域来水敏感。当三峡或锦屏一级入库流量相对历史同期偏丰时，位于相应流域的水电资产发电量与利用小时提升，在电价企稳下形成量价齐升。由于缺少公司分流域装机数据，使用个股收益率对流域入库流量异常的滚动回归系数作为其市场隐含的来水敞口；敞口越高，来水偏丰时预期收益越高。个股差异来自回归系数（对特定流域的敏感度）以及当日各流域来水异常的差异。",
+            "formula": "ROLLING_BETA(STOCK_DAILY_RETURN, SAME_DAY_OF_YEAR_ANOMALY(THREE_GORGES_INFLOW, 3, 1), 252, 120) * SAME_DAY_OF_YEAR_ANOMALY(THREE_GORGES_INFLOW, 3, 1) + ROLLING_BETA(STOCK_DAILY_RETURN, SAME_DAY_OF_YEAR_ANOMALY(JINPING_INFLOW, 3, 1), 252, 120) * SAME_DAY_OF_YEAR_ANOMALY(JINPING_INFLOW, 3, 1)",
+            "operators": {
+              "ROLLING_BETA": "输入因变量 y 和自变量 x 的日频序列，使用截至 t 日的最近 252 个交易日观测（要求至少 120 个有效观测）做无截距 OLS 回归，返回斜率系数；若有效观测不足则返回缺失。",
+              "SAME_DAY_OF_YEAR_ANOMALY": "输入日频序列 x，对每个观察日 t，取过去 lookback_years 个年度中同一日历日的 x 值（若该日无数据则取最近交易日的值）的算术平均作为历史同期基准；若可得年度数少于 min_years 则返回缺失；否则返回 x_t / 基准 - 1。lookback_years=3, min_years=1。"
+            },
+            "inputs": {
+              "STOCK_DAILY_RETURN": "个股日收益率，单位：小数，日频；取观察日 t 的当天收益率（基于前复权收盘价计算），由上游按交易日对齐。缺失则因子缺失。",
+              "THREE_GORGES_INFLOW": "三峡水文站日入库流量，单位：立方米/秒，日频；需外部水文数据源提供，按观察日 t 可得的最新值对齐；缺失则对应算子缺失。",
+              "JINPING_INFLOW": "锦屏一级水文站日入库流量，单位：立方米/秒，日频；需外部水文数据源提供，按观察日 t 可得的最新值对齐；缺失则对应算子缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN",
+              "THREE_GORGES_INFLOW",
+              "JINPING_INFLOW"
+            ],
+            "daily_change_mechanism": "每日更新的个股收益率和两个水文站入库流量进入滚动回归及同期异常计算。入库流量异常每日变化，改变因子值；滚动回归系数也随每日新观测更新。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；滚动回归窗口 252 个交易日，最少 120 个有效观测；同比异常回溯最多 3 个年度，最少 1 个年度。",
+            "comparison": "比较个股因子值，值越高表示该股对流域来水偏丰的市场隐含敏感度越高且当日来水越丰，预期收益越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未提供个股分流域装机权重，改用个股收益率对流域来水异常的滚动回归斜率作为市场隐含敞口；该斜率可能包含非来水因素，但作为可观测的日频代理。",
+              "水文站数据需外部日频来源；若数据缺失则因子缺失，不进行插值。",
+              "2020-01-01 之前数据不读取，同比异常和滚动回归在窗口不足时保留缺失。",
+              "同一日历日无数据时取最近交易日值，为研究约定。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "2a1936a1406a0b0cdf3a96ef58872d35961728a6bf656c36caed1af73ab240e6"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "THREE_GORGES_INFLOW：wind_catalog 未提供三峡水文站日入库流量日频序列。",
+              "JINPING_INFLOW：wind_catalog 未提供锦屏一级水文站日入库流量日频序列。",
+              "STOCK_DAILY_RETURN：可由 AShareEODPrices 的 s_dq_adjclose 按 s_info_windcode、trade_dt 重建，但缺少上述水文日频驱动，滚动回归与同期异常项无法完成。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：THREE_GORGES_INFLOW：wind_catalog 未提供三峡水文站日入库流量日频序列。；JINPING_INFLOW：wind_catalog 未提供锦屏一级水文站日入库流量日频序列。；STOCK_DAILY_RETURN：可由 AShareEODPrices 的 s_dq_adjclose 按 s_info_windcode、trade_dt 重建，但缺少上述水文日频驱动，滚动回归与同期异常项无法完成。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 原文机制依赖三峡、锦屏一级等水文站日频入库流量，Wind 能力清单未提供该日频水文数据；用个股收益、资金流、水电收入占比或水电板块相对收益替代均不能观测来水本身，会改变“来水偏丰→发电量/利用小时提升→业绩改善”的机制，且无法满足日频截面计算要求。"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "name": "CoalCostSqueezeExposure",
+      "entity": "具备日频股票收益、可判定煤炭开采行业标记，以及最新已公告主营业务构成中火电/燃煤发电/煤电分业务营业成本和同一报告期营业总成本有效数据的股票；不限定行业或股票池，所需数据缺失的股票当日不计算。",
+      "family": "ThermalPowerCostExposure",
+      "logic": "原文投资判断是动力煤价格超预期上涨会推升火电度电燃料成本，在电价调整滞后时挤压火电盈利。传导机制为煤价上行→度电燃料成本上升→火电毛利收窄→盈利波动加大。由于 Wind A 股表没有秦皇岛 Q5500 日频现货价格，本方案用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的日频市场隐含代理：煤炭股相对收益反映市场对煤价预期的边际修正，使用超额收益可剥离部分全市场共同波动。个股差异来自公司自身火电/燃煤发电/煤电分业务营业成本占营业总成本的比例，该比例越高，同一煤价上行代理日成本挤压越强、预期相对表现越差；反之煤价下行代理日高敞口公司相对受益。",
+      "formula": "-1 * (MEAN_BY_FLAG(DAILY_RETURN, COAL_MINING_FLAG) - MEAN_EXCLUDING_SELF(DAILY_RETURN)) * (SEGMENT_COST_SUM(SEGMENT_ITEM_NAME, SEGMENT_OPERATING_COST) / TOTAL_OPERATING_COST)",
+      "operators": {
+        "MEAN_BY_FLAG": "按观察日 t 在全体 A 股中取 COAL_MINING_FLAG=1 且 DAILY_RETURN 非缺失的股票，计算等权算术平均；若当前股票自身 COAL_MINING_FLAG=1，则从均值中剔除当前股票；有效股票数为 0 时结果缺失；不向前填充。",
+        "MEAN_EXCLUDING_SELF": "按观察日 t 在全体 A 股中取 DAILY_RETURN 非缺失的股票，计算等权算术平均并剔除当前股票；有效股票数为 0 时结果缺失；不向前填充。",
+        "SEGMENT_COST_SUM": "对每只股票，在观察日 t 已公告的最新一期主营业务构成中，将 SEGMENT_ITEM_NAME 包含“火电”“燃煤发电”或“煤电”（中文精确子串匹配）的 SEGMENT_OPERATING_COST 加总；同一项目多行按行加总；无匹配项目或匹配项目成本均缺失时返回缺失；不跨股票、不跨报告期混合。"
+      },
+      "inputs": {
+        "DAILY_RETURN": "每只 A 股个股日收益率，单位小数，日频，观察日 t 收盘后可得；由 AShareEODPrices 的 s_dq_adjclose 按 trade_dt 计算，需全样本统一复权或价格收益口径；缺失则不参与对应均值，不用旧值填充。",
+        "COAL_MINING_FLAG": "每只 A 股是否属于煤炭开采/煤炭行业，1=是，0=否；按观察日 t 可得的最新申万行业分类快照（AShareSWIndustriesClass）判定，行业名称含“煤炭”或“煤炭开采”为 1；行业分类缺失或无法判定时该股当日不参与煤炭行业均值。",
+        "SEGMENT_ITEM_NAME": "公司最新已公告主营业务构成的分业务项目名称，文本，低频；来自 AShareSalesSegment 的 s_segment_item；按公告日对齐，公告前使用上一期已披露值，无公告或未披露则缺失。",
+        "SEGMENT_OPERATING_COST": "与 SEGMENT_ITEM_NAME 同报告期、同项目的分业务营业成本，单位元，低频；来自 AShareSalesSegment 的 s_segment_cost；按公告日对齐，公告前使用上一期已披露值，缺失则不进入加总。",
+        "TOTAL_OPERATING_COST": "与分业务营业成本同一报告期的营业总成本，单位元，低频；来自 AShareIncome 的 tot_oper_cost；按公告日对齐，公告前使用上一期已披露值；缺失或为 0 时因子缺失。"
+      },
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每日新增的全市场个股日收益率改变煤炭开采行业等权平均收益与全市场等权平均收益之差，从而改变当日煤价冲击代理；个股火电分业务成本占比仅在低频报告公告后调整。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；DAILY_RETURN 取观察日 t；COAL_MINING_FLAG 取 t 日可得最新申万行业分类快照；SEGMENT_ITEM_NAME、SEGMENT_OPERATING_COST、TOTAL_OPERATING_COST 取 t 日已公告的最新报告期，按公告日对齐，公告前沿用上一期；同报告期匹配；缺失不填充；2020-01-01 之前原始记录不读取，窗口不足保留缺失。",
+      "comparison": "横截面比较因子值。煤炭行业等权收益高于全市场等权收益（煤价上行代理）时，火电/燃煤发电/煤电分业务成本占营业总成本比例越高的股票因子值越低，预期相对表现越差；煤价下行代理日则高成本占比股票因子值更高。因子值越高表示当日煤价冲击对成本的挤压越轻或为负，预期相对表现越好。",
+      "expected_direction": 1,
+      "assumptions": [
+        "Wind A 股表没有秦皇岛 Q5500 日频现货价格，本方案用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的市场隐含代理；这是原文未给出的研究约定，可能包含煤炭股情绪、流动性和其他非煤价因素，不能视为现货煤价的精确替代。",
+        "煤炭行业标识使用观察日可得的最新申万行业分类（AShareSWIndustriesClass），行业名称含“煤炭”或“煤炭开采”判定为 1；若行业分类不能可靠识别煤炭开采，则该日相关均值缺失，不做主观补全。",
+        "火电分业务成本仅识别项目名称含“火电”“燃煤发电”或“煤电”的项目；不使用泛化的“电力”项目，以避免把水电、核电、风电等非煤电业务误计为煤价敞口，因此覆盖公司数可能较低。",
+        "分业务营业成本和营业总成本必须来自同一报告期并按公告日对齐；若公司未单独披露火电分业务成本、或营业总成本缺失/为 0，则因子缺失。",
+        "行业均值和全市场均值均剔除当前股票自身，避免把个股自身收益机械带入市场基准；有效样本不足时保留缺失。",
+        "因子是日频挤压敞口/条件信号，不是对煤价的预测；预期方向为正属于未经验证的投资假设。",
+        "使用申万行业分类替代原方案中失败的 AShareIndustriesClassView，以解决 Oracle 表/视图不存在问题；若申万分类表字段不可用，则需上游提供等价的煤炭开采行业标记。",
+        "使用 AShareSalesSegment 和 AShareIncome 的公告日对齐快照；若表名或字段不可用，需上游提供同口径分业务成本和营业总成本快照。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s253",
+          "line_start": 1037,
+          "line_end": 1037,
+          "quote": "煤价超额上涨：由于火电公司盈利水平受动力煤价格影响较大，虽预计未来一段时间内，随着煤炭行业下游需求的放缓和新增产能的增加，我国煤炭市场供求整体形势将相对宽松，煤炭价格将处于平稳态势，但也不排除煤炭价格的再次大幅上涨挤压火电公司的盈利空间，带来盈利水平波动的风险。 "
+        },
+        {
+          "source_id": "report_s166",
+          "line_start": 678,
+          "line_end": 678,
+          "quote": "煤价持续上涨，电力成本提升。2026 年煤价持续提升，结束了 2022-2025 年的持续下降趋势，2022-2025 年秦皇岛动力煤 Q5500 价格均值分别为 1264、965、855、697 元/吨，2026 年至今均价 787 元/吨，最新值达到 881 元/吨，2026 年的年度长协电价是站在 2025 年 12 月时的低煤价基础之上，在煤价提升后，电价预期也将提升。以当前煤价和 300 克/千瓦时的标准煤耗计算，度电燃料成本已经达到 0.337 元/千瓦时，相比 2025年均值（0.266 元/千瓦时）提高超 7 分/千瓦时。 "
+        },
+        {
+          "source_id": "report_s73",
+          "line_start": 194,
+          "line_end": 194,
+          "quote": "图  17：全国主要港口煤炭库存量变动情况（万吨） ...................................................................................................................................... 9 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "adjustment": "原方案因 AShareIndustriesClassView 在 Oracle 中不存在而失败。本方案保留同一经济机制、因子名称和 candidate_0012，将煤炭行业标识改由 AShareSWIndustriesClass 的申万行业分类快照生成；继续使用 AShareEODPrices 日收益、AShareSalesSegment 分业务营业成本和 AShareIncome 营业总成本。公式和口径不变，仅更换行业分类物理实现路径，并明确分业务成本与营业总成本按公告日对齐、缺失不填充。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文从风险角度给出完整传导：火电盈利水平受动力煤价格影响较大，煤价再次大幅上涨会挤压火电盈利空间、带来盈利波动，并给出2026年煤价由697元/吨均值升至最新881元/吨、度电燃料成本由0.266升至0.337元/千瓦时的量化证据。秦皇岛Q5500与港口煤炭库存存在真实日频数据，可作为与机制直接相关的每日新增观测；个股供电煤耗、燃料成本占营业成本比重、长协煤与自有煤覆盖率不同，可构造燃料成本敞口，在煤价上行日形成同日的高低敏感度差异。与candidate_0002共用煤价驱动但方向不同：本条为近端成本挤压，0002为远端长协电价重估，须按持有期区分，不能混为同一假设。",
+          "generalization": {
+            "core_mechanism": "动力煤价格上行→度电燃料成本上升→火电度电毛利收窄、盈利波动加大；若上网电价不能即时调整，成本冲击直接体现为利润下滑。",
+            "generalized_logic": "解除原文风险提示语境与“再次大幅上涨”的定性表述，推广为连续的成本冲击敏感度假设：任何以动力煤为主要燃料、电价存在调整时滞的发电企业，其相对表现与当日煤价变动和自身燃料成本敞口的乘积负相关。",
+            "removed_constraints": [
+              "解除原报告风险提示语境与特定年份限定，改为连续的日频煤价变动",
+              "解除对具体火电公司的限定，改为按燃料结构与成本占比筛选",
+              "解除“大幅上涨”的阈值表述，改为连续弹性口径"
+            ],
+            "retained_constraints": [
+              "公司火电燃料以动力煤为主且燃料成本占营业成本比重高，否则冲击不显著",
+              "上网电价存在调整时滞（年度长协或月度竞价），电价即时随煤价同步调整会削弱负向传导",
+              "必须剥离长协煤与自有煤矿的对冲，否则会把一体化公司误判为高敞口"
+            ],
+            "proxies": [
+              "秦皇岛Q5500日频现货价格与港口煤炭库存日频数据：直接驱动，失效于库存极低时价格对边际供需的非线性反应",
+              "公司单位供电煤耗与燃料成本占营业成本比重：刻画个股成本敏感度，财务口径仅年报/半年报更新",
+              "长协煤与自有煤覆盖率：对冲调整项，覆盖率高的公司敞口显著降低"
+            ],
+            "daily_driver": "动力煤现货价格与主要港口煤炭库存的每日变动。",
+            "cross_section": "个股燃料成本敞口＝单位供电煤耗×火电电量占比×(1-长协煤与自有煤覆盖率)；与当日煤价变动相乘，在同一煤价冲击日形成高低敏感度的可比分组。"
+          }
+        }
+      ],
+      "definition_sha256": "72c68e798a04b2875bede4438f9d28a15d991e29606f05755ca4341fbdec6896",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CoalCostSqueezeExposure",
+            "entity": "个股需具备日频股票收益、可获取的动力煤日频价格序列，以及最新可得的分业务收入构成中火电业务收入占比；不限定行业或股票池。",
+            "family": "ThermalPower",
+            "logic": "火电企业燃料成本以动力煤为主，煤价上涨推升度电燃料成本，在电价调整滞后时挤压毛利。火电收入占比越高的公司，单位煤价冲击对整体盈利的负向影响越大。因公司单位煤耗与长协煤覆盖率数据不可得，使用火电收入占比作为成本敞口的一阶代理。个股差异来自火电收入占比；日频变化来自煤价收益率。",
+            "formula": "-1 * COAL_PRICE_DAILY_RETURN * THERMAL_POWER_REVENUE_SHARE",
+            "operators": {},
+            "inputs": {
+              "COAL_PRICE_DAILY_RETURN": "秦皇岛Q5500动力煤现货价格日收益率，单位：小数，日频；需外部煤炭数据源提供，按观察日 t 可得的最新价格计算日收益率；缺失则因子缺失。",
+              "THERMAL_POWER_REVENUE_SHARE": "公司最新可得财报中火电业务收入占营业总收入的比例，单位：小数；低频，按公告日对齐，公告前使用上一期已披露值；缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "COAL_PRICE_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每日动力煤价格更新并计算日收益率，直接改变因子值；火电收入占比为低频静态敞口。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；煤价收益率取观察日当天；火电收入占比取最新已披露财报。",
+            "comparison": "比较个股因子值，值越高表示当日煤价下跌或火电收入占比越低，预期成本压力越小、相对表现越好。",
+            "expected_direction": 1,
+            "assumptions": [
+              "使用火电收入占比替代单位供电煤耗与长协煤覆盖调整，忽略公司间煤耗差异和长协煤对冲，作为一阶近似。",
+              "煤价日收益率基于秦皇岛Q5500现货价格计算；若当日无报价，取最近可得价格计算收益率并保留缺失处理。",
+              "火电收入占比来自主营业务构成，可能包含火电与热力等，统一视为火电业务。"
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "da85dbd8b8a7a8fd3ed821537efd6010ebf12c128263f9b497665ba7d2a3f18b"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "COAL_PRICE_DAILY_RETURN：wind_catalog 未提供秦皇岛Q5500动力煤现货价格日频序列，无法计算煤价日收益率。",
+              "THERMAL_POWER_REVENUE_SHARE：wind_catalog 无直接火电业务收入占比字段；AShareSalesSegment 仅有分业务收入、成本和项目文本，需额外识别火电业务项目并匹配营业总收入，且因煤价日频驱动缺失，整体因子无法实现。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：COAL_PRICE_DAILY_RETURN：wind_catalog 未提供秦皇岛Q5500动力煤现货价格日频序列，无法计算煤价日收益率。；THERMAL_POWER_REVENUE_SHARE：wind_catalog 无直接火电业务收入占比字段；AShareSalesSegment 仅有分业务收入、成本和项目文本，需额外识别火电业务项目并匹配营业总收入，且因煤价日频驱动缺失，整体因子无法实现。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "CoalCostSqueezeExposure",
+            "entity": "具备日频股票收益、行业分类，以及最新已公告主营业务构成中火电/燃煤发电/煤电分业务营业成本和营业总成本有效数据的股票；不限定行业或股票池，所需数据缺失的股票当日不计算。",
+            "family": "ThermalPowerCostExposure",
+            "logic": "原文投资判断是动力煤价格超预期上涨会推升火电度电燃料成本，在电价调整滞后时挤压火电盈利。传导机制为煤价上行→度电燃料成本上升→火电毛利收窄→盈利波动加大。由于 Wind A 股表没有秦皇岛 Q5500 日频现货价格，本方案用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的日频市场隐含代理：煤炭股相对收益反映市场对煤价预期的边际修正，使用超额收益可剥离部分全市场共同波动。个股差异来自公司自身火电/燃煤发电/煤电分业务营业成本占营业总成本的比例，该比例越高，同一煤价上行代理日成本挤压越强、预期相对表现越差；反之煤价下行代理日高敞口公司相对受益。",
+            "formula": "-1 * (MEAN_BY_FLAG(DAILY_RETURN, COAL_MINING_FLAG) - MEAN_EXCLUDING_SELF(DAILY_RETURN)) * (SEGMENT_COST_SUM(SEGMENT_ITEM_NAME, SEGMENT_OPERATING_COST) / TOTAL_OPERATING_COST)",
+            "operators": {
+              "MEAN_BY_FLAG": "按观察日 t 在全体 A 股中取 COAL_MINING_FLAG=1 且 DAILY_RETURN 非缺失的股票，计算等权算术平均；若当前股票自身 COAL_MINING_FLAG=1，则从均值中剔除当前股票；有效股票数为 0 时结果缺失；不向前填充。",
+              "MEAN_EXCLUDING_SELF": "按观察日 t 在全体 A 股中取 DAILY_RETURN 非缺失的股票，计算等权算术平均并剔除当前股票；有效股票数为 0 时结果缺失；不向前填充。",
+              "SEGMENT_COST_SUM": "对每只股票，在观察日 t 已公告的最新一期主营业务构成中，将 SEGMENT_ITEM_NAME 包含“火电”“燃煤发电”或“煤电”（中文精确子串匹配）的 SEGMENT_OPERATING_COST 加总；同一项目多行按行加总；无匹配项目或匹配项目成本均缺失时返回缺失；不跨股票、不跨报告期混合。"
+            },
+            "inputs": {
+              "DAILY_RETURN": "每只 A 股个股日收益率，单位小数，日频，观察日 t 收盘后可得；来自 AShareEODPrices 日行情，需全样本统一复权或价格收益口径；缺失则不参与对应均值，不用旧值填充。",
+              "COAL_MINING_FLAG": "每只 A 股是否属于煤炭开采/煤炭行业，1=是，0=否；按观察日 t 可得的最新 Wind 或申万行业分类快照判定；行业分类缺失或无法判定时该股当日不参与煤炭行业均值。",
+              "SEGMENT_ITEM_NAME": "公司最新已公告主营业务构成的分业务项目名称，文本，低频；来自 AShareSalesSegment；按公告日对齐，公告前使用上一期已披露值，无公告或未披露则缺失。",
+              "SEGMENT_OPERATING_COST": "与 SEGMENT_ITEM_NAME 同报告期、同项目的分业务营业成本，单位元，低频；来自 AShareSalesSegment；按公告日对齐，公告前使用上一期已披露值，缺失则不进入加总。",
+              "TOTAL_OPERATING_COST": "与分业务营业成本同一报告期的营业总成本，单位元，低频；来自 AShareIncome；按公告日对齐，公告前使用上一期已披露值；缺失或为 0 时因子缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每日新增的全市场个股日收益率改变煤炭开采行业等权平均收益与全市场等权平均收益之差，从而改变当日煤价冲击代理；个股火电分业务成本占比仅在低频报告公告后调整。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；DAILY_RETURN 取观察日 t 的个股日收益；COAL_MINING_FLAG 取 t 日可得的行业分类快照；SEGMENT_ITEM_NAME、SEGMENT_OPERATING_COST 和 TOTAL_OPERATING_COST 取 t 日已公告的最新报告期，公告前沿用上一期；同报告期对齐；行情缺失不填充。",
+            "comparison": "横截面比较因子值。煤价上行代理日（煤炭行业等权收益高于全市场等权收益）时，火电/燃煤发电/煤电分业务成本占比越高的股票因子值越低，预期相对表现越差；煤价下行代理日则高成本占比股票因子值更高。因子值越高表示当日煤价冲击对成本的挤压越轻或为负，预期相对表现越好。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind A 股表没有秦皇岛 Q5500 日频现货价格，本方案用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的市场隐含代理；这是原文未给出的研究约定，可能包含煤炭股情绪、流动性和其他非煤价因素，不能视为现货煤价的精确替代。",
+              "煤炭行业标识使用观察日可得的最新 Wind 或申万行业分类；若行业分类不能可靠识别煤炭开采，则该日相关均值缺失，不做主观补全。",
+              "火电分业务成本仅识别项目名称含“火电”“燃煤发电”或“煤电”的项目；不使用泛化的“电力”项目，以避免把水电、核电、风电等非煤电业务误计为煤价敞口，因此覆盖公司数可能较低。",
+              "分业务营业成本和营业总成本必须来自同一报告期并按公告日对齐；若公司未单独披露火电分业务成本、或营业总成本缺失/为 0，则因子缺失。",
+              "行业均值和全市场均值均剔除当前股票自身，避免把个股自身收益机械带入市场基准；有效样本不足时保留缺失。",
+              "因子是日频挤压敞口/条件信号，不是对煤价的预测；预期方向为正属于未经验证的投资假设。"
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "adjustment": "原方案因 Wind 字典无秦皇岛 Q5500 日频煤价、且无直接火电收入占比字段而失败。本方案保留同一经济机制、因子名称和 candidate_0012，改为：用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的日频市场隐含代理；个股敞口由火电收入占比改为 AShareSalesSegment 中“火电/燃煤发电/煤电”分业务营业成本合计除以同一报告期 AShareIncome 营业总成本，以更直接对应燃料成本占营业成本渠道。新增假设为煤炭股相对收益可代理煤价预期变化，且分业务文本识别和公告日对齐由上游完成；无匹配或数据缺失时保留缺失。",
+            "definition_sha256": "531e14a13b5f0cfe82817a63b88f5fa30c6cc5db7917c5950cba583431457f8d"
+          },
+          "adjustment": "原方案因 Wind 字典无秦皇岛 Q5500 日频煤价、且无直接火电收入占比字段而失败。本方案保留同一经济机制、因子名称和 candidate_0012，改为：用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的日频市场隐含代理；个股敞口由火电收入占比改为 AShareSalesSegment 中“火电/燃煤发电/煤电”分业务营业成本合计除以同一报告期 AShareIncome 营业总成本，以更直接对应燃料成本占营业成本渠道。新增假设为煤炭股相对收益可代理煤价预期变化，且分业务文本识别和公告日对齐由上游完成；无匹配或数据缺失时保留缺失。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_cost",
+                  "opdate"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_oper_cost",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CoalCostSqueezeExposure",
+            "entity": "具备日频股票收益、可判定煤炭开采行业标记，以及最新已公告主营业务构成中火电/燃煤发电/煤电分业务营业成本和同一报告期营业总成本有效数据的股票；不限定行业或股票池，所需数据缺失的股票当日不计算。",
+            "family": "ThermalPowerCostExposure",
+            "logic": "原文投资判断是动力煤价格超预期上涨会推升火电度电燃料成本，在电价调整滞后时挤压火电盈利。传导机制为煤价上行→度电燃料成本上升→火电毛利收窄→盈利波动加大。由于 Wind A 股表没有秦皇岛 Q5500 日频现货价格，本方案用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的日频市场隐含代理：煤炭股相对收益反映市场对煤价预期的边际修正，使用超额收益可剥离部分全市场共同波动。个股差异来自公司自身火电/燃煤发电/煤电分业务营业成本占营业总成本的比例，该比例越高，同一煤价上行代理日成本挤压越强、预期相对表现越差；反之煤价下行代理日高敞口公司相对受益。",
+            "formula": "-1 * (MEAN_BY_FLAG(DAILY_RETURN, COAL_MINING_FLAG) - MEAN_EXCLUDING_SELF(DAILY_RETURN)) * (SEGMENT_COST_SUM(SEGMENT_ITEM_NAME, SEGMENT_OPERATING_COST) / TOTAL_OPERATING_COST)",
+            "operators": {
+              "MEAN_BY_FLAG": "按观察日 t 在全体 A 股中取 COAL_MINING_FLAG=1 且 DAILY_RETURN 非缺失的股票，计算等权算术平均；若当前股票自身 COAL_MINING_FLAG=1，则从均值中剔除当前股票；有效股票数为 0 时结果缺失；不向前填充。",
+              "MEAN_EXCLUDING_SELF": "按观察日 t 在全体 A 股中取 DAILY_RETURN 非缺失的股票，计算等权算术平均并剔除当前股票；有效股票数为 0 时结果缺失；不向前填充。",
+              "SEGMENT_COST_SUM": "对每只股票，在观察日 t 已公告的最新一期主营业务构成中，将 SEGMENT_ITEM_NAME 包含“火电”“燃煤发电”或“煤电”（中文精确子串匹配）的 SEGMENT_OPERATING_COST 加总；同一项目多行按行加总；无匹配项目或匹配项目成本均缺失时返回缺失；不跨股票、不跨报告期混合。"
+            },
+            "inputs": {
+              "DAILY_RETURN": "每只 A 股个股日收益率，单位小数，日频，观察日 t 收盘后可得；由 AShareEODPrices 的 s_dq_adjclose 按 trade_dt 计算，需全样本统一复权或价格收益口径；缺失则不参与对应均值，不用旧值填充。",
+              "COAL_MINING_FLAG": "每只 A 股是否属于煤炭开采/煤炭行业，1=是，0=否；按观察日 t 可得的最新申万行业分类快照（AShareSWIndustriesClass）判定，行业名称含“煤炭”或“煤炭开采”为 1；行业分类缺失或无法判定时该股当日不参与煤炭行业均值。",
+              "SEGMENT_ITEM_NAME": "公司最新已公告主营业务构成的分业务项目名称，文本，低频；来自 AShareSalesSegment 的 s_segment_item；按公告日对齐，公告前使用上一期已披露值，无公告或未披露则缺失。",
+              "SEGMENT_OPERATING_COST": "与 SEGMENT_ITEM_NAME 同报告期、同项目的分业务营业成本，单位元，低频；来自 AShareSalesSegment 的 s_segment_cost；按公告日对齐，公告前使用上一期已披露值，缺失则不进入加总。",
+              "TOTAL_OPERATING_COST": "与分业务营业成本同一报告期的营业总成本，单位元，低频；来自 AShareIncome 的 tot_oper_cost；按公告日对齐，公告前使用上一期已披露值；缺失或为 0 时因子缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每日新增的全市场个股日收益率改变煤炭开采行业等权平均收益与全市场等权平均收益之差，从而改变当日煤价冲击代理；个股火电分业务成本占比仅在低频报告公告后调整。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；DAILY_RETURN 取观察日 t；COAL_MINING_FLAG 取 t 日可得最新申万行业分类快照；SEGMENT_ITEM_NAME、SEGMENT_OPERATING_COST、TOTAL_OPERATING_COST 取 t 日已公告的最新报告期，按公告日对齐，公告前沿用上一期；同报告期匹配；缺失不填充；2020-01-01 之前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较因子值。煤炭行业等权收益高于全市场等权收益（煤价上行代理）时，火电/燃煤发电/煤电分业务成本占营业总成本比例越高的股票因子值越低，预期相对表现越差；煤价下行代理日则高成本占比股票因子值更高。因子值越高表示当日煤价冲击对成本的挤压越轻或为负，预期相对表现越好。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind A 股表没有秦皇岛 Q5500 日频现货价格，本方案用煤炭开采行业等权日收益减全市场等权日收益作为煤价冲击的市场隐含代理；这是原文未给出的研究约定，可能包含煤炭股情绪、流动性和其他非煤价因素，不能视为现货煤价的精确替代。",
+              "煤炭行业标识使用观察日可得的最新申万行业分类（AShareSWIndustriesClass），行业名称含“煤炭”或“煤炭开采”判定为 1；若行业分类不能可靠识别煤炭开采，则该日相关均值缺失，不做主观补全。",
+              "火电分业务成本仅识别项目名称含“火电”“燃煤发电”或“煤电”的项目；不使用泛化的“电力”项目，以避免把水电、核电、风电等非煤电业务误计为煤价敞口，因此覆盖公司数可能较低。",
+              "分业务营业成本和营业总成本必须来自同一报告期并按公告日对齐；若公司未单独披露火电分业务成本、或营业总成本缺失/为 0，则因子缺失。",
+              "行业均值和全市场均值均剔除当前股票自身，避免把个股自身收益机械带入市场基准；有效样本不足时保留缺失。",
+              "因子是日频挤压敞口/条件信号，不是对煤价的预测；预期方向为正属于未经验证的投资假设。",
+              "使用申万行业分类替代原方案中失败的 AShareIndustriesClassView，以解决 Oracle 表/视图不存在问题；若申万分类表字段不可用，则需上游提供等价的煤炭开采行业标记。",
+              "使用 AShareSalesSegment 和 AShareIncome 的公告日对齐快照；若表名或字段不可用，需上游提供同口径分业务成本和营业总成本快照。"
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "adjustment": "原方案因 AShareIndustriesClassView 在 Oracle 中不存在而失败。本方案保留同一经济机制、因子名称和 candidate_0012，将煤炭行业标识改由 AShareSWIndustriesClass 的申万行业分类快照生成；继续使用 AShareEODPrices 日收益、AShareSalesSegment 分业务营业成本和 AShareIncome 营业总成本。公式和口径不变，仅更换行业分类物理实现路径，并明确分业务成本与营业总成本按公告日对齐、缺失不填充。",
+            "definition_sha256": "72c68e798a04b2875bede4438f9d28a15d991e29606f05755ca4341fbdec6896"
+          },
+          "adjustment": "原方案因 AShareIndustriesClassView 在 Oracle 中不存在而失败。本方案保留同一经济机制、因子名称和 candidate_0012，将煤炭行业标识改由 AShareSWIndustriesClass 的申万行业分类快照生成；继续使用 AShareEODPrices 日收益、AShareSalesSegment 分业务营业成本和 AShareIncome 营业总成本。公式和口径不变，仅更换行业分类物理实现路径，并明确分业务成本与营业总成本按公告日对齐、缺失不填充。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "sw_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_cost",
+                  "opdate"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_oper_cost",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _to_datetime(s):\n    \"\"\"将日期列统一转换为 pandas 日期类型，兼容字符串、数值和日期类型。\"\"\"\n    if pd.api.types.is_numeric_dtype(s):\n        s = s.round().astype(\"Int64\").astype(str)\n    else:\n        s = s.astype(str)\n    return pd.to_datetime(s, errors=\"coerce\")\n\n\ndef _clean_code(s):\n    \"\"\"统一代码文本格式，去除数值转字符串可能产生的 .0 后缀。\"\"\"\n    s = s.astype(\"string\").str.strip()\n    return s.str.replace(r\"\\.0$\", \"\", regex=True)\n\n\ndef compute_CoalCostSqueezeExposure(df):\n    \"\"\"\n    计算 CoalCostSqueezeExposure 日频因子。\n\n    因子定义：\n        -1 * (煤炭开采行业等权日收益均值 - 全市场等权日收益均值)\n             * (火电/燃煤发电/煤电分业务营业成本之和 / 同报告期营业总成本)\n\n    其中：\n    - 煤炭开采行业均值按观察日 t 的申万行业分类快照判定，行业名称含“煤炭”或“煤炭开采”；\n    - 两个均值均剔除当前股票自身（若当前股票在对应集合中且日收益非缺失）；\n    - 分业务成本取观察日 t 已公告的最新报告期，项目名称含“火电”“燃煤发电”或“煤电”；\n    - 营业总成本取与分业务成本同一报告期、观察日 t 已公告的最新版本；\n    - 当前股票日收益缺失、行业标记无法判定、成本占比缺失时因子为 NaN。\n\n    参数\n    ----\n    df : dict\n        键为 Wind 原始表名，值为对应原始记录的 DataFrame。\n\n    返回\n    ----\n    pandas.DataFrame\n        恰好包含 date、instrument、factor 三列的日频 DataFrame。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_adjclose\"],\n        \"AShareSWIndustriesClass\": [\"s_info_windcode\", \"sw_ind_code\", \"entry_dt\", \"remove_dt\", \"cur_sign\"],\n        \"AShareIndustriesCode\": [\"industriescode\", \"industriesname\"],\n        \"AShareSalesSegment\": [\"s_info_windcode\", \"report_period\", \"s_segment_item\", \"s_segment_cost\", \"opdate\"],\n        \"AShareIncome\": [\"s_info_windcode\", \"report_period\", \"ann_dt\", \"statement_type\", \"tot_oper_cost\", \"opdate\"],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise ValueError(\"df 必须是字典，键为 Wind 原始表名。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少原始表：{table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少字段：{missing}\")\n\n    # 交易日历：仅保留 2020-01-01 起的 A 股交易日\n    cal = df[\"AShareCalendar\"][required_columns[\"AShareCalendar\"]].copy()\n    cal[\"date\"] = _to_datetime(cal[\"trade_days\"])\n    cal = cal.dropna(subset=[\"date\"])\n    cal = cal[cal[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    trade_dates = cal[\"date\"].drop_duplicates().sort_values().reset_index(drop=True)\n    if trade_dates.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 日频价格与日收益：2020-01-01 之前原始记录不读取\n    prices = df[\"AShareEODPrices\"][required_columns[\"AShareEODPrices\"]].copy()\n    prices[\"date\"] = _to_datetime(prices[\"trade_dt\"])\n    prices[\"instrument\"] = _clean_code(prices[\"s_info_windcode\"])\n    prices[\"adjclose\"] = pd.to_numeric(prices[\"s_dq_adjclose\"], errors=\"coerce\")\n    prices = prices.dropna(subset=[\"date\", \"instrument\"])\n    prices = prices[prices[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n\n    if not prices.empty:\n        # 同一证券同一交易日若存在重复价格，仅当价格唯一时保留，否则视为无法确定\n        prices_grp = prices.groupby([\"instrument\", \"date\"], as_index=False).agg(\n            adjclose_nunique=(\"adjclose\", \"nunique\"),\n            adjclose_first=(\"adjclose\", \"first\"),\n        )\n        prices2 = prices_grp[[\"instrument\", \"date\"]].copy()\n        prices2[\"adjclose\"] = prices_grp[\"adjclose_first\"].where(\n            prices_grp[\"adjclose_nunique\"] <= 1, pd.NA\n        )\n        prices2[\"adjclose\"] = pd.to_numeric(prices2[\"adjclose\"], errors=\"coerce\")\n        prices2 = prices2.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n        prices2[\"DAILY_RETURN\"] = prices2.groupby(\"instrument\")[\"adjclose\"].pct_change(\n            fill_method=None\n        )\n        prices2[\"DAILY_RETURN\"] = prices2[\"DAILY_RETURN\"].replace(\n            [float(\"inf\"), float(\"-inf\")], pd.NA\n        )\n        prices2[\"DAILY_RETURN\"] = pd.to_numeric(prices2[\"DAILY_RETURN\"], errors=\"coerce\")\n        prices_daily = prices2[[\"date\", \"instrument\", \"DAILY_RETURN\"]].copy()\n    else:\n        prices_daily = pd.DataFrame(columns=[\"date\", \"instrument\", \"DAILY_RETURN\"])\n\n    if prices_daily.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 以当日有价格记录的证券作为观察面板基础；停牌/无记录日不参与当日均值与因子输出\n    panel = prices_daily.copy()\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    # 申万行业分类：按观察日取 entry_dt <= t 的最新快照，并检查 remove_dt 是否仍有效\n    ind_class = df[\"AShareSWIndustriesClass\"][required_columns[\"AShareSWIndustriesClass\"]].copy()\n    ind_class[\"instrument\"] = _clean_code(ind_class[\"s_info_windcode\"])\n    ind_class[\"entry_dt\"] = _to_datetime(ind_class[\"entry_dt\"])\n    ind_class[\"remove_dt\"] = _to_datetime(ind_class[\"remove_dt\"])\n    ind_class[\"sw_ind_code\"] = _clean_code(ind_class[\"sw_ind_code\"])\n    ind_class = ind_class.dropna(subset=[\"instrument\", \"entry_dt\"])\n\n    if not ind_class.empty:\n        ind_class_grp = ind_class.groupby([\"instrument\", \"entry_dt\"], as_index=False).agg(\n            sw_ind_code_nunique=(\"sw_ind_code\", \"nunique\"),\n            sw_ind_code_first=(\"sw_ind_code\", \"first\"),\n            remove_dt=(\"remove_dt\", \"max\"),\n        )\n        ind_events = ind_class_grp[[\"instrument\", \"entry_dt\", \"remove_dt\"]].copy()\n        ind_events[\"sw_ind_code\"] = ind_class_grp[\"sw_ind_code_first\"].where(\n            ind_class_grp[\"sw_ind_code_nunique\"] <= 1, pd.NA\n        )\n\n        ind_code = df[\"AShareIndustriesCode\"][required_columns[\"AShareIndustriesCode\"]].copy()\n        ind_code[\"industriescode\"] = _clean_code(ind_code[\"industriescode\"])\n        ind_code[\"industriesname\"] = (\n            ind_code[\"industriesname\"].astype(\"string\").str.strip().replace(\"\", pd.NA)\n        )\n        ind_code = ind_code.dropna(subset=[\"industriescode\"])\n\n        if not ind_code.empty:\n            ind_code_grp = ind_code.groupby(\"industriescode\", as_index=False).agg(\n                industriesname_nunique=(\"industriesname\", \"nunique\"),\n                industriesname_first=(\"industriesname\", \"first\"),\n            )\n            ind_code_agg = ind_code_grp[[\"industriescode\"]].copy()\n            ind_code_agg[\"industriesname\"] = ind_code_grp[\"industriesname_first\"].where(\n                ind_code_grp[\"industriesname_nunique\"] <= 1, pd.NA\n            )\n        else:\n            ind_code_agg = pd.DataFrame(columns=[\"industriescode\", \"industriesname\"])\n\n        ind_events = ind_events.merge(\n            ind_code_agg, left_on=\"sw_ind_code\", right_on=\"industriescode\", how=\"left\"\n        )\n        ind_events = ind_events[[\"instrument\", \"entry_dt\", \"remove_dt\", \"industriesname\"]]\n\n        panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        ind_events = ind_events.sort_values([\"entry_dt\", \"instrument\"]).reset_index(drop=True)\n        panel = pd.merge_asof(\n            panel,\n            ind_events,\n            left_on=\"date\",\n            right_on=\"entry_dt\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n\n        valid_ind = (\n            panel[\"entry_dt\"].notna()\n            & (panel[\"remove_dt\"].isna() | (panel[\"remove_dt\"] > panel[\"date\"]))\n            & panel[\"industriesname\"].notna()\n        )\n        panel[\"COAL_MINING_FLAG\"] = float(\"nan\")\n        panel.loc[valid_ind, \"COAL_MINING_FLAG\"] = (\n            panel.loc[valid_ind, \"industriesname\"]\n            .str.contains(\"煤炭|煤炭开采\", regex=True, na=False)\n            .astype(float)\n        )\n    else:\n        panel[\"COAL_MINING_FLAG\"] = float(\"nan\")\n\n    # 分业务营业成本：按公告日 opdate 对齐，取观察日已公告的最新报告期\n    seg = df[\"AShareSalesSegment\"][required_columns[\"AShareSalesSegment\"]].copy()\n    seg[\"instrument\"] = _clean_code(seg[\"s_info_windcode\"])\n    seg[\"report_period\"] = _to_datetime(seg[\"report_period\"])\n    seg[\"opdate\"] = _to_datetime(seg[\"opdate\"])\n    seg[\"s_segment_cost\"] = pd.to_numeric(seg[\"s_segment_cost\"], errors=\"coerce\")\n    seg = seg.dropna(subset=[\"instrument\", \"report_period\", \"opdate\"])\n    seg = seg[seg[\"opdate\"] >= pd.Timestamp(\"2020-01-01\")]\n\n    if not seg.empty:\n        seg[\"is_match\"] = (\n            seg[\"s_segment_item\"]\n            .astype(\"string\")\n            .str.contains(\"火电|燃煤发电|煤电\", regex=True, na=False)\n        )\n        seg[\"seg_cost_match\"] = seg[\"s_segment_cost\"].where(seg[\"is_match\"])\n        seg_ver = seg.groupby(\n            [\"instrument\", \"report_period\", \"opdate\"], as_index=False\n        )[\"seg_cost_match\"].sum(min_count=1)\n        seg_ver = seg_ver.rename(columns={\"seg_cost_match\": \"seg_cost_sum\"})\n\n        # 每个报告期的首次可得公告日，用于确定观察日 t 的最新报告期\n        report_period_events = seg_ver.groupby(\n            [\"instrument\", \"report_period\"], as_index=False\n        )[\"opdate\"].min()\n        report_period_events = report_period_events.rename(columns={\"opdate\": \"first_opdate\"})\n        report_period_events = (\n            report_period_events.sort_values([\"instrument\", \"first_opdate\", \"report_period\"])\n            .drop_duplicates(subset=[\"instrument\", \"first_opdate\"], keep=\"last\")\n        )\n\n        panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n        report_period_events = report_period_events.sort_values(\n            [\"first_opdate\", \"instrument\"]\n        ).reset_index(drop=True)\n        panel = pd.merge_asof(\n            panel,\n            report_period_events,\n            left_on=\"date\",\n            right_on=\"first_opdate\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n\n        # 在已确定的最新报告期内，取观察日 t 已公告的最新版本\n        panel = panel.sort_values([\"date\", \"instrument\", \"report_period\"]).reset_index(drop=True)\n        seg_ver = seg_ver.sort_values([\"opdate\", \"instrument\", \"report_period\"]).reset_index(drop=True)\n        panel = pd.merge_asof(\n            panel,\n            seg_ver,\n            left_on=\"date\",\n            right_on=\"opdate\",\n            by=[\"instrument\", \"report_period\"],\n            direction=\"backward\",\n        )\n    else:\n        panel[\"report_period\"] = pd.NaT\n        panel[\"seg_cost_sum\"] = float(\"nan\")\n\n    # 营业总成本：与分业务成本同一报告期，按 ann_dt 对齐，取观察日已公告的最新版本\n    # 定义未指定 statement_type，为避免同一报告期多报表类型导致 nunique 检查误置缺失，\n    # 按公告日、证券、报告期、报表类型排序后保留首个非空营业总成本。\n    inc = df[\"AShareIncome\"][required_columns[\"AShareIncome\"]].copy()\n    inc[\"instrument\"] = _clean_code(inc[\"s_info_windcode\"])\n    inc[\"report_period\"] = _to_datetime(inc[\"report_period\"])\n    inc[\"ann_dt\"] = _to_datetime(inc[\"ann_dt\"])\n    inc[\"tot_oper_cost\"] = pd.to_numeric(inc[\"tot_oper_cost\"], errors=\"coerce\")\n    inc = inc.dropna(subset=[\"instrument\", \"report_period\", \"ann_dt\"])\n    inc = inc[inc[\"ann_dt\"] >= pd.Timestamp(\"2020-01-01\")]\n\n    if not inc.empty:\n        inc = inc.sort_values([\"ann_dt\", \"instrument\", \"report_period\", \"statement_type\"])\n        inc_agg = inc.groupby(\n            [\"instrument\", \"report_period\", \"ann_dt\"], as_index=False\n        ).agg(tot_oper_cost=(\"tot_oper_cost\", \"first\"))\n\n        panel = panel.sort_values([\"date\", \"instrument\", \"report_period\"]).reset_index(drop=True)\n        inc_agg = inc_agg.sort_values([\"ann_dt\", \"instrument\", \"report_period\"]).reset_index(drop=True)\n        panel = pd.merge_asof(\n            panel,\n            inc_agg,\n            left_on=\"date\",\n            right_on=\"ann_dt\",\n            by=[\"instrument\", \"report_period\"],\n            direction=\"backward\",\n        )\n    else:\n        panel[\"tot_oper_cost\"] = float(\"nan\")\n\n    # 成本占比：分业务成本之和 / 同报告期营业总成本\n    panel[\"seg_cost_sum\"] = pd.to_numeric(panel[\"seg_cost_sum\"], errors=\"coerce\")\n    panel[\"tot_oper_cost\"] = pd.to_numeric(panel[\"tot_oper_cost\"], errors=\"coerce\")\n    denom = panel[\"tot_oper_cost\"]\n    panel[\"cost_ratio\"] = panel[\"seg_cost_sum\"] / denom.where(denom != 0)\n    panel[\"cost_ratio\"] = panel[\"cost_ratio\"].replace(\n        [float(\"inf\"), float(\"-inf\")], pd.NA\n    )\n    panel[\"cost_ratio\"] = pd.to_numeric(panel[\"cost_ratio\"], errors=\"coerce\")\n\n    # 每日全市场等权均值（剔除当前股票自身）\n    panel[\"DAILY_RETURN\"] = pd.to_numeric(panel[\"DAILY_RETURN\"], errors=\"coerce\")\n    panel[\"COAL_MINING_FLAG\"] = pd.to_numeric(panel[\"COAL_MINING_FLAG\"], errors=\"coerce\")\n\n    daily_all = panel.groupby(\"date\", as_index=False).agg(\n        market_sum=(\"DAILY_RETURN\", \"sum\"),\n        market_count=(\"DAILY_RETURN\", \"count\"),\n    )\n    panel = panel.merge(daily_all, on=\"date\", how=\"left\")\n    panel[\"market_sum_ex_self\"] = panel[\"market_sum\"] - panel[\"DAILY_RETURN\"].fillna(0)\n    panel[\"market_count_ex_self\"] = panel[\"market_count\"] - panel[\"DAILY_RETURN\"].notna().astype(int)\n    panel[\"market_mean_ex_self\"] = panel[\"market_sum_ex_self\"] / panel[\n        \"market_count_ex_self\"\n    ].where(panel[\"market_count_ex_self\"] > 0)\n\n    # 每日煤炭开采行业等权均值（若当前股票属于煤炭行业且日收益非缺失，则剔除自身）\n    panel[\"coal_return\"] = panel[\"DAILY_RETURN\"].where(panel[\"COAL_MINING_FLAG\"] == 1)\n    daily_coal = panel.groupby(\"date\", as_index=False).agg(\n        coal_sum=(\"coal_return\", \"sum\"),\n        coal_count=(\"coal_return\", \"count\"),\n    )\n    panel = panel.merge(daily_coal, on=\"date\", how=\"left\")\n    panel[\"is_own_coal\"] = (panel[\"COAL_MINING_FLAG\"] == 1) & panel[\"DAILY_RETURN\"].notna()\n    panel[\"coal_sum_ex_self\"] = panel[\"coal_sum\"] - panel[\"DAILY_RETURN\"].where(\n        panel[\"is_own_coal\"], 0\n    ).fillna(0)\n    panel[\"coal_count_ex_self\"] = panel[\"coal_count\"] - panel[\"is_own_coal\"].astype(int)\n    panel[\"coal_mean_ex_self\"] = panel[\"coal_sum_ex_self\"] / panel[\n        \"coal_count_ex_self\"\n    ].where(panel[\"coal_count_ex_self\"] > 0)\n\n    # 因子计算\n    panel[\"spread\"] = panel[\"coal_mean_ex_self\"] - panel[\"market_mean_ex_self\"]\n    panel[\"factor\"] = -1.0 * panel[\"spread\"] * panel[\"cost_ratio\"]\n\n    # 当前股票日收益缺失、行业标记无法判定、成本占比缺失时因子为 NaN\n    valid = (\n        panel[\"DAILY_RETURN\"].notna()\n        & panel[\"COAL_MINING_FLAG\"].notna()\n        & panel[\"cost_ratio\"].notna()\n    )\n    panel[\"factor\"] = panel[\"factor\"].where(valid)\n    panel[\"factor\"] = panel[\"factor\"].replace([float(\"inf\"), float(\"-inf\")], pd.NA)\n    panel[\"factor\"] = pd.to_numeric(panel[\"factor\"], errors=\"coerce\")\n\n    result = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    result = result[result[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    result = result[result[\"date\"].isin(trade_dates)]\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareSWIndustriesClass",
+            "columns": [
+              "s_info_windcode",
+              "sw_ind_code",
+              "entry_dt",
+              "remove_dt",
+              "cur_sign"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareIndustriesCode",
+            "columns": [
+              "industriescode",
+              "industriesname"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareSalesSegment",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "s_segment_item",
+              "s_segment_cost",
+              "opdate"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "statement_type",
+              "tot_oper_cost",
+              "opdate"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.sw_ind_code AS \"sw_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\",\n    w.cur_sign AS \"cur_sign\"\nFROM AShareSWIndustriesClass w;\n\nSELECT\n    w.industriescode AS \"industriescode\",\n    w.industriesname AS \"industriesname\"\nFROM AShareIndustriesCode w;\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.s_segment_item AS \"s_segment_item\",\n    w.s_segment_cost AS \"s_segment_cost\",\n    w.opdate AS \"opdate\"\nFROM AShareSalesSegment w;\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.tot_oper_cost AS \"tot_oper_cost\",\n    w.opdate AS \"opdate\"\nFROM AShareIncome w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "分业务成本汇总列在 merge 后名为 seg_cost_match，但后续代码引用 seg_cost_sum，会触发 KeyError。应统一列名（将 seg_cost_match 重命名为 seg_cost_sum 或引用正确列名）。；AShareIncome 的 statement_type 未参与筛选，同一报告期存在多个报表类型时 tot_oper_cost 的 nunique 检查会将其置为缺失，可能导致大量因子缺失。应按因子定义处理报表类型或避免该 nunique 检查。"
+          }
+        ]
+      },
+      "source_report": "14_500056270_20260830_4335049548964368351.md",
+      "code_file": "CoalCostSqueezeExposure.py",
+      "sql_file": "CoalCostSqueezeExposure.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "9d42aa5487615d9a0071ea88bc906665e385131d58c6b886764b1bc77d6f5669",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T105622_533746Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "9d42aa5487615d9a0071ea88bc906665e385131d58c6b886764b1bc77d6f5669",
+    "source_line_count": 1183,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 7,
+    "Wind_Mapping": 3,
+    "Python_Generation": 5,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "14_500056270_20260830_4335049548964368351.md",
+  "source_index": 101
+}

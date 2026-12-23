@@ -1,0 +1,330 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797673949.9048657,
+    "tokens": "输入 49,359  输出 77,745  合计 127,104"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "上海医药股东回报",
+      "mechanism": "公司拟派发现金红利，叠加预测每股股利和股息收益率，形成可观测的股东现金回报；在盈利预测维持的前提下，分红收益对总回报有正贡献。",
+      "causal_chain": "1H26拟派发现金红利3.71亿元（含税）、占同期归母净利润10.58%→预测每股股利0.49/0.52元→预测股息收益率3.0%/3.2%→股东获得现金回报并影响总回报。",
+      "observable_variables": [
+        "现金分红金额",
+        "分红占归母净利润比例",
+        "每股股利",
+        "股息收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s42"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确现金分红/股息收益率对股东总回报的贡献；可用最新公告或预测每股股利与每日股价构造股息率，形成日频横截面信号。",
+      "generalization": {
+        "core_mechanism": "现金分红是股东总回报的组成部分；在盈利和分红预测可维持时，较高的股息收益率对预期总回报有正贡献。",
+        "generalized_logic": "可推广至具备稳定分红披露或可预测DPS的股票：用最新公告/预测每股股利与每日股价构造股息率，比较同日横截面股息率差异，假设其他条件相同下高股息率提供更高现金回报。",
+        "removed_constraints": [
+          "解除仅限上海医药的案例公司限制，允许其他有分红数据的股票。",
+          "解除A/H股特定市场限制，可在各市场分别或统一构造股息率。",
+          "解除研报评级和目标价限制，仅保留分红回报机制。"
+        ],
+        "retained_constraints": [
+          "必须有可获得的每股股利或分红公告/预测，且能对应到普通股。",
+          "股息率需用同一口径（税前/税后、年度化）计算。",
+          "需控制盈利预测下修、分红不可持续等风险；分红政策变化时信号失效。"
+        ],
+        "proxies": [
+          "最新公告DPS或预测DPS除以每日收盘价作为股息率代理；依据是原文直接给出每股股利和股息收益率；局限是DPS低频、预测可能偏差、特殊分红需剔除。",
+          "若DPS缺失，可用近12个月已实施现金分红/股价作为替代，但需注意分红季节性和口径一致性。"
+        ],
+        "daily_driver": "每日股价变化导致股息率变化；分红公告或预测更新时分子调整。",
+        "cross_section": "不同股票的DPS、分红政策和股价不同，导致同日股息率存在横截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "一次性特殊损益波动导致归母净利润同比下降，但扣非归母净利润同比增长，扣非指标更能反映公司持续经营业绩；业绩符合预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持扣非归母净利润与一次性损益的盈利质量机制，可推广到其他有财报数据的股票做横截面比较；但核心变量为半年/年度财务披露，缺乏与机制直接相关的每日新增观测，不能构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "医药工业收入与板块利润保持增长，公司聚焦健康消费和专业眼科，通过非药新品、海外差异化产品包装及玻璃酸钠干眼症基层市场拓展打造第二增长曲线。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持新品上市、海外差异化包装和眼科基层拓展驱动医药工业板块增长的机制，可推广到其他有产品与板块数据的药企做横截面比较；但产品上市、渠道覆盖和板块收入利润均为低频或事件数据，无直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "医药商业转型增效，进口总代、创新药业务和器械大健康等创新业务保持增长，部分对冲传统分销压力，公司预计创新业务有望持续拓展。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持进口总代、创新药和器械大健康等创新业务改善医药商业结构的机制，可推广到其他医药流通企业做横截面比较；但相关收入与品规数为低频披露，无直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "研发投入维持强度，多个创新药和仿制药管线处于临床后期或审批阶段，管线推进是未来产品获批和医药工业增长的前瞻变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持研发管线进展前瞻产品获批和医药工业增长的机制，可推广到其他有管线数据的药企做横截面比较；但临床节点、审批和一致性评价为离散事件，无每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "在维持26/27年归母净利润预测的前提下，当前A/H股市盈率低于目标价对应市盈率，若估值向目标倍数修复，则A/H股存在目标价上行空间；A/H股估值差异提供不同弹性。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是评级、目标价和目标市盈率，缺乏独立经济机制；目标价为该公司专属常数，不能形成通用日频横截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "药品集中采购压力可能压低药品价格和毛利率，对医药工业板块盈利形成下行风险。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持药品集中采购压力压低价格和毛利率、对医药工业盈利形成下行风险的机制，可推广到不同集采暴露的股票做横截面比较；但集采品种、降价幅度和毛利率影响为低频或事件数据，无直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "医药零售及医疗器械分销增长不及预期可能拖累医药商业板块收入和利润，影响商业转型成效。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持医药零售及医疗器械分销增长不及预期拖累医药商业板块的机制，可推广到不同业务暴露的股票做横截面比较；但相关收入与利润为低频披露，无直接日频观测。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "DividendYieldCashReturn",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DividendYieldCashReturn",
+            "entity": "A-share stocks with a valid observation-date close price and a determinable trailing-twelve-month cash dividend per share, including confirmed zero-dividend cases, on the observation date",
+            "family": "Shareholder cash return",
+            "logic": "Cash dividends are a direct component of shareholder total return. For each stock, the trailing-twelve-month cash dividend per share divided by its daily close price measures the cash return per unit of current price. Stocks with higher dividend yield offer more cash return for the same invested capital, all else equal, so they are expected to have higher total-return contribution. Cross-sectional differences arise because each stock has its own dividend policy, dividend per share and price; daily close changes and dividend window rollovers make the signal vary by stock and date.",
+            "formula": "CASH_DPS_TTM / CLOSE_PRICE",
+            "operators": {},
+            "inputs": {
+              "CASH_DPS_TTM": "Per stock, sum of regular cash dividends per ordinary share with ex-right/ex-dividend dates in the 365 calendar days ending on the observation date, pre-tax, in yuan per share, using only records available on or before the observation date; exclude stock dividends and separately flagged special/extraordinary cash dividends; set to 0 only when the security has at least 365 days of listing history and the upstream dividend data confirm no cash dividend in the window, otherwise leave missing.",
+              "CLOSE_PRICE": "Per stock, observation-date closing price per share in yuan, same share basis as CASH_DPS_TTM, using the daily A-share close; missing when the stock is suspended or has no valid quote."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's new close price changes the denominator and therefore changes the dividend yield for every stock with valid data. The numerator CASH_DPS_TTM also changes when a cash dividend enters or leaves the trailing 365-day window on its ex-date, but the everyday variation is driven by the stock's own daily close.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. Dividend numerator uses a trailing 365-calendar-day window ending on the observation date and ex-date alignment; no forecast data and no look-ahead. The close is the same-day close. If the stock has fewer than 365 days of listing history or the dividend window cannot be determined, the factor is missing.",
+            "comparison": "Same-day cross-sectional comparison of trailing cash dividend per share divided by close price; higher values indicate higher trailing cash dividend return per unit of price. Rank in descending order across stocks with valid values on the same observation date.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The original report discusses forecast dividend per share and dividend yield; this definition uses actual trailing cash dividends rather than analyst forecasts to avoid forecast bias, while preserving the same cash-return mechanism.",
+              "Regular cash dividends are treated as the relevant cash return; separately flagged special or extraordinary cash dividends should be excluded so the numerator reflects recurring payout capacity.",
+              "CASH_DPS_TTM is an upstream-prepared snapshot, not a factor value: it is computed by summing cash dividends per ordinary share with ex-dates in the trailing 365 days, using only information available by the observation date.",
+              "If a stock has no cash dividend in the trailing window, the numerator is set to zero only when dividend coverage is complete for that stock and period; otherwise the factor is missing rather than imputed.",
+              "Close price and dividend per share must be on the same share basis; if only adjusted prices are available, the dividend per share must be adjusted consistently.",
+              "Suspended stocks or stocks with no valid close are missing on those dates. Data before 2020 are not read, so windows or histories that cannot be completed remain missing.",
+              "Higher dividend yield may also reflect distress or unsustainable payout; the factor measures cash-return contribution, not risk-adjusted return or dividend sustainability."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Observation-date A-share closing price per share in yuan, with trading date and security identifier; use unadjusted close or a price adjusted consistently with the cash dividend per share so the dividend yield is not distorted; missing when suspended or no valid quote."
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Cash dividend per ordinary share, dividend type, announcement date, ex-right/ex-dividend date and share basis; used to identify regular cash dividends and avoid duplicate or non-cash distributions."
+                ]
+              },
+              {
+                "table": "AShareEXRightDividendRecord",
+                "requirements": [
+                  "Ex-right/ex-dividend date and cash dividend ratio per share for ordinary shares; used to determine when each cash dividend enters or leaves the trailing 365-day window and to align the dividend numerator with the observation-date close."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "dfc4f1a17c37cc97a2fcd31261b405bd269dda06294e7bfa629d86eaeeb05297"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_tradestatus",
+                  "crncy_code"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "dvd_ann_dt",
+                  "s_div_prelandate",
+                  "s_div_smtgdate",
+                  "report_period",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_bonusrate",
+                  "s_div_conversedrate",
+                  "stk_dvd_per_sh",
+                  "s_div_baseshare",
+                  "s_div_basedate",
+                  "s_div_progress",
+                  "is_changed",
+                  "s_div_change",
+                  "s_div_object",
+                  "crncy_code"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareEXRightDividendRecord",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_date",
+                  "cash_dividend_ratio",
+                  "ex_type",
+                  "ex_description",
+                  "bonus_share_ratio",
+                  "conversed_ratio",
+                  "consolidate_split_ratio"
+                ],
+                "date_filter_column": "ex_date"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "Cash dividends are a direct component of shareholder total return. For each stock, the trailing-twelve-month cash dividend per share divided by its daily close price measures the cash return per unit of current price. Stocks with higher dividend yield offer more cash return for the same invested capital, all else equal, so they are expected to have higher total-return contribution. Cross-sectional differences arise because each stock has its own dividend policy, dividend per share and price; daily close changes and dividend window rollovers make the signal vary by stock and date.",
+      "formula": "CASH_DPS_TTM / CLOSE_PRICE",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "Each trading day's new close price changes the denominator and therefore changes the dividend yield for every stock with valid data. The numerator CASH_DPS_TTM also changes when a cash dividend enters or leaves the trailing 365-day window on its ex-date, but the everyday variation is driven by the stock's own daily close.",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确现金分红/股息收益率对股东总回报的贡献；可用最新公告或预测每股股利与每日股价构造股息率，形成日频横截面信号。",
+          "generalization": {
+            "core_mechanism": "现金分红是股东总回报的组成部分；在盈利和分红预测可维持时，较高的股息收益率对预期总回报有正贡献。",
+            "generalized_logic": "可推广至具备稳定分红披露或可预测DPS的股票：用最新公告/预测每股股利与每日股价构造股息率，比较同日横截面股息率差异，假设其他条件相同下高股息率提供更高现金回报。",
+            "removed_constraints": [
+              "解除仅限上海医药的案例公司限制，允许其他有分红数据的股票。",
+              "解除A/H股特定市场限制，可在各市场分别或统一构造股息率。",
+              "解除研报评级和目标价限制，仅保留分红回报机制。"
+            ],
+            "retained_constraints": [
+              "必须有可获得的每股股利或分红公告/预测，且能对应到普通股。",
+              "股息率需用同一口径（税前/税后、年度化）计算。",
+              "需控制盈利预测下修、分红不可持续等风险；分红政策变化时信号失效。"
+            ],
+            "proxies": [
+              "最新公告DPS或预测DPS除以每日收盘价作为股息率代理；依据是原文直接给出每股股利和股息收益率；局限是DPS低频、预测可能偏差、特殊分红需剔除。",
+              "若DPS缺失，可用近12个月已实施现金分红/股价作为替代，但需注意分红季节性和口径一致性。"
+            ],
+            "daily_driver": "每日股价变化导致股息率变化；分红公告或预测更新时分子调整。",
+            "cross_section": "不同股票的DPS、分红政策和股价不同，导致同日股息率存在横截面差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 特别/特殊现金分红仅通过 ex_description 文本包含“特别|特殊|extraordinary|special”识别，属于对编码含义的猜测。应依据 Wind 字段映射使用明确的特别分红标识字段；若缺少该映射依据，应报告 [MAPPING] 而非自行文本匹配。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "ead1ea62dd161d939a37ffe5e743d8aaff3f82f26e36f2971b648362dfb5f53d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T095612_965759Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "ead1ea62dd161d939a37ffe5e743d8aaff3f82f26e36f2971b648362dfb5f53d",
+    "source_line_count": 536,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399794_1788240869000_2040563083856404817.md",
+  "source_index": 407
+}

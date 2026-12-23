@@ -1,0 +1,710 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 4,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797560957.1799378,
+    "tokens": "输入 121,770  输出 61,193  合计 182,963"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "锦江酒店境内有限服务型酒店直营店",
+      "mechanism": "境内直营店RevPAR改善主要由OCC提升驱动，存量门店改造及运营改革提高入住率，进而改善境内酒店盈利。",
+      "causal_chain": "原文判断境内外直营店经营改善显著、运营改革成效逐步释放；2Q26境内有限服务型酒店整体RevPAR同比-2.35%、ADR同比-2.60%、OCC同比+0.17pct，而直营店RevPAR同比+7.92%，主要受OCC同比+7.71pct带动。直营店量增抵消价格下行，1H26境内有限服务型酒店归母净利同比+25.22%，预期直营店经营改善继续提升公司盈利质量。",
+      "observable_variables": [
+        "境内有限服务型酒店直营店RevPAR",
+        "境内有限服务型酒店直营店OCC",
+        "境内有限服务型酒店直营店ADR",
+        "境内有限服务型酒店合并营收",
+        "境内有限服务型酒店归母净利",
+        "境内有限服务型酒店RevPAR",
+        "境内有限服务型酒店OCC",
+        "境内有限服务型酒店ADR"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出直营店RevPAR由OCC提升驱动、量增抵消价减并改善盈利的传导，属于投资逻辑；日频可用OTA房价、房态/售罄率、搜索预订热度等代理直营店OCC与ADR，形成每日需求观测；同一规则可用于其他拥有直营有限服务酒店的上市公司，按各自OCC驱动强度、直营占比和改造进度形成截面差异。",
+      "generalization": {
+        "core_mechanism": "直营有限服务酒店RevPAR改善主要由OCC提升驱动，存量改造和运营改革提高入住率；直营店成本相对固定，入住率增量更多转化为收入和利润。",
+        "generalized_logic": "适用于拥有直营有限服务酒店的酒店公司：拆分RevPAR的OCC与ADR贡献，识别量增驱动的RevPAR改善；OCC驱动更强、直营占比更高的公司应体现更高盈利弹性。",
+        "removed_constraints": [
+          "锦江酒店个体",
+          "2Q26/1H26具体时点",
+          "中国境内市场（可迁移至其他有直营有限服务酒店的市场）",
+          "具体RevPAR/OCC/ADR数值"
+        ],
+        "retained_constraints": [
+          "直营有限服务酒店",
+          "RevPAR=OCC×ADR的口径",
+          "量价拆分与经营杠杆传导",
+          "改造/运营改革事件作为OCC提升来源"
+        ],
+        "proxies": [
+          "日频OTA房价、可订房态/售罄率、搜索预订热度：捕捉直营店OCC和ADR变化；局限是OTA样本偏差、促销、直销渠道和加盟混入。"
+        ],
+        "daily_driver": "直营店所在城市/品牌的日频OTA房价、可订房态/售罄率、搜索预订热度，用于拆分OCC与ADR变化。",
+        "cross_section": "各酒店公司直营占比、OCC驱动强度、改造/运营改革进度和区域需求暴露不同。"
+      }
+    },
+    {
+      "entity": "锦江酒店境外有限服务型酒店直营店",
+      "mechanism": "境外直营店RevPAR显著改善，叠加存量酒店改造和运营改革，推动境外业务减亏。",
+      "causal_chain": "原文判断境外存量资产持续优化、存量门店改造及运营改革成效渐显；2Q26境外有限服务型酒店整体RevPAR同比-5.21%，但直营店RevPAR同比+11.03%，1H26境外归母净亏损0.38亿欧元、同比减亏0.07亿欧元。预期境外直营店RevPAR改善继续收窄亏损。",
+      "observable_variables": [
+        "境外有限服务型酒店直营店RevPAR",
+        "境外有限服务型酒店整体RevPAR",
+        "境外有限服务型酒店营收",
+        "境外有限服务型酒店归母净亏损",
+        "境外有限服务型酒店归母净亏损同比减亏额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确境外直营店RevPAR改善与境外业务减亏的传导；日频可用境外OTA房价/房态、预订节奏和航空客流代理境外直营店需求；可复用于其他有境外直营酒店的公司，按境外直营敞口和RevPAR恢复度形成截面差异。",
+      "generalization": {
+        "core_mechanism": "境外直营店RevPAR改善叠加存量改造和运营改革，提高境外直营资产收入覆盖固定成本的能力，推动境外业务减亏。",
+        "generalized_logic": "适用于拥有境外直营有限服务酒店的酒店公司：跟踪境外直营店RevPAR/OCC/ADR恢复和资产优化进度；境外直营敞口大、RevPAR恢复快的公司应更快收窄境外亏损。",
+        "removed_constraints": [
+          "锦江酒店个体",
+          "2Q26/1H26具体时点",
+          "特定境外区域（可迁移至其他有境外直营酒店的市场）",
+          "具体RevPAR和亏损数值"
+        ],
+        "retained_constraints": [
+          "境外直营有限服务酒店",
+          "境外分部亏损披露",
+          "RevPAR/OCC/ADR口径",
+          "汇率换算和境外资产优化事件"
+        ],
+        "proxies": [
+          "境外OTA房价/房态、预订节奏、航空客流、STR月度数据辅助；局限是数据覆盖、币种、季节性和OTA份额差异。"
+        ],
+        "daily_driver": "境外直营店所在市场/品牌的日频OTA房价、可订房态、预订节奏和航空客流。",
+        "cross_section": "各酒店公司境外直营敞口、境外RevPAR恢复度、存量改造和低效资产优化进度不同。"
+      }
+    },
+    {
+      "entity": "锦江酒店会员体系",
+      "mechanism": "有效会员数和会员贡献率提升，增强客源基础与品牌黏性，夯实增长基础。",
+      "causal_chain": "原文披露截至1H26末有效会员数22,714万人、同比+13%，1H26会员贡献率75.57%，并判断会员体系持续完善；会员规模和贡献率提升有望稳定客源、支撑入住率和加盟吸引力，预期巩固中长期增长基础。",
+      "observable_variables": [
+        "有效会员数",
+        "有效会员数同比",
+        "会员贡献率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s13"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "会员体系通过客源黏性支撑入住率和加盟吸引力的机制成立；日频可用App下载、活跃度和应用商店排名代理会员获取与互动；可复用于有会员体系的酒店公司，按会员动量与贡献率形成截面差异。代理失效于线下注册、促销冲量和App使用不转化为订房。",
+      "generalization": {
+        "core_mechanism": "会员规模和会员贡献率提升，增强客源基础和品牌黏性，支撑入住率与加盟吸引力。",
+        "generalized_logic": "适用于拥有会员体系和会员贡献披露的酒店公司：用日频App下载/活跃度代理会员获取与互动，结合季度会员贡献率判断会员体系强弱；会员动量更强的公司需求更稳、加盟吸引力更强。",
+        "removed_constraints": [
+          "锦江酒店个体",
+          "1H26具体时点",
+          "中国境内市场（可迁移至其他有会员体系的酒店公司）",
+          "具体会员数和贡献率数值"
+        ],
+        "retained_constraints": [
+          "酒店会员体系",
+          "有效会员数和会员贡献率口径",
+          "会员获取/活跃与订房转化传导",
+          "需区分自然增长与促销/补贴带来的短期下载"
+        ],
+        "proxies": [
+          "日频App下载量、MAU/DAU、应用商店排名、官网/App流量：捕捉会员获取与活跃；局限是线下注册、促销冲量、App使用不等于实际订房。"
+        ],
+        "daily_driver": "公司会员App的每日下载量、活跃用户变化或第三方日频流量。",
+        "cross_section": "各酒店公司会员规模增速、App活跃度、会员贡献率和品牌黏性不同。"
+      }
+    },
+    {
+      "entity": "锦江酒店境外有息负债",
+      "mechanism": "境外有息负债规模较大，财务费用率可能提升，对盈利预测形成下修压力。",
+      "causal_chain": "原文在调整盈利预测时明确考虑境外有息负债规模仍较大、财务费用率或有提升，将26-28年归母净利下调至11.40/13.14/14.70亿元，较前值分别-7.2%/-6.7%/-8.8%；预期境外负债规模和财务费用率上升会压制净利润及目标价。",
+      "observable_variables": [
+        "境外有息负债规模",
+        "财务费用率",
+        "归母净利预测",
+        "归母净利预测调整幅度",
+        "目标价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "境外有息负债通过财务费用率压制利润的机制成立；日频可用境外基准利率/信用利差变化与公司境外负债敞口交互，捕捉再融资成本冲击；可复用于有其他境外有息负债的公司，按境外负债占比、浮动利率和套保差异形成截面。代理失效于固定利率、已套保、期限错配和披露滞后。",
+      "generalization": {
+        "core_mechanism": "境外有息负债规模较大，境外利率或再融资成本上升会提高财务费用率，压制归母净利和目标价。",
+        "generalized_logic": "适用于任何有境外有息负债和财务费用敏感性的公司：用日频境外基准利率/信用利差与公司境外负债敞口交互，捕捉再融资成本冲击；境外负债占比高、浮动利率敞口大的公司承受更大盈利压力。",
+        "removed_constraints": [
+          "锦江酒店个体",
+          "酒店行业",
+          "2026-2028E具体预测期",
+          "目标价"
+        ],
+        "retained_constraints": [
+          "境外有息负债规模/占比",
+          "浮动利率与固定利率结构",
+          "财务费用率传导",
+          "汇率和套保"
+        ],
+        "proxies": [
+          "日频EURIBOR/SOFR/掉期利率、境外信用利差：捕捉再融资成本变化；局限是固定利率、已套保、期限错配和披露滞后会削弱敏感性。"
+        ],
+        "daily_driver": "每日境外基准利率和境外信用利差变化。",
+        "cross_section": "各公司境外有息负债占比、浮动利率敞口、套保比例和再融资期限不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "新开酒店以加盟为主、直营店净减少，轻资产扩张降低资本占用并支撑中长期盈利能力改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "轻资产扩张降低资本占用的机制成立，但净开店、退出和直营转加盟是季度披露的离散事件，缺乏与净开店直接相关的每日新增观测；日频只能得到稀疏公告，不能构成连续信号，故日频不通过。截面可按加盟占比和净开店速度比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "签约酒店和客房储备充足，为未来开店和加盟扩张提供项目来源，支撑轻资产扩张持续性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "签约储备转化为开业酒店的机制成立，但签约/开业储备为季度存量数据，无每日新增观测；不能用旧值插值成日频。截面可按储备/开业比和转化速度比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "有限服务酒店板块毛利率和经调整EBITDA率提升，降本增效兑现，推动盈利质量改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率/经调整EBITDA率是季度财务结果，降本增效兑现无法用每日新增观测直接刻画；日频能源/人工价格不能映射到公司板块利润率，且会引入无关成本冲击，故日频不通过。截面可按季度利润率比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "资本结构优化降低财务费用率，减少利息负担，增厚净利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "资本结构优化降低财务费用率的机制成立，但杠杆变化来自季度资产负债表，每日利率变化只反映再融资环境，不能观测公司债务压缩进度；用日频利率会变成利率贝塔而非原机制，故日频不通过。截面可按负债率和降杠杆进度比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "存量酒店调整成效较优、内部改革成果有望体现，支持相对可比公司的估值溢价。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "目标PE溢价是分析师估值约定，不是独立的‘改革→盈利→回报’传导；PE溢价日频变化本质是估值/价格信号，原文未论证其截面收益预测力，故投资逻辑不通过；也无法形成有经济依据的日频截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "营收温和增长而归母净利高增，运营改革释放利润弹性，盈利质量持续提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "营收温和增长、归母净利高增的机制成立，但营收/净利/净利率是定期报告指标，利润弹性来自季度经营杠杆；没有与归母净利直接对应的每日新增观测，日频收入代理无法刻画成本费用和利润率，故日频不通过。截面可按季度利润增长比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "推进“12+3+1”品牌战略，完善成熟品牌、核心中高端品牌及公寓度假赛道布局，夯实增长基础。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "‘12+3+1’是2028年前的战略目标，原文未给出品牌数量/推进进度到收入、利润率或份额的可检验传导，属于战略表述而非投资机制；品牌推进进度也不是每日截面观测，故三项均不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "境外低效门店退出、存量酒店翻新及管理模式优化，改善境外资产效率和盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "境外低效门店退出/翻新改善资产效率的机制成立，但退出和翻新是离散事件，事件本身驱动亏损收窄；没有每日事件数据，不能用日频RevPAR替代，否则删除事件，故日频不通过。截面可按境外资产优化进度比较。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "DomesticDirectHotelOccupancyRevPAR",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在Wind可得字段中构造与原文OCC驱动境内直营酒店RevPAR改善直接相关的日频截面信号。原文核心要求拆分直营有限服务酒店RevPAR为OCC与ADR，并识别OCC提升通过直营固定成本经营杠杆传导至盈利；Wind目录没有日频OTA已预订间夜、可售间夜、客房收入或酒店OCC/RevPAR数据，AShareSalesSegment亦不能可靠提供境内直营有限服务酒店收入占比及公告可得时点。若改用日线收益、成交、资金流或一致预期修正，只是动量、资金或分析师修正代理，无法区分OCC、ADR、直营与加盟，且会把机制替换为原文未论证的市场行为或预期修正，故不构造。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出直营店RevPAR由OCC提升驱动、量增抵消价减并改善盈利的传导，属于投资逻辑；日频可用OTA房价、房态/售罄率、搜索预订热度等代理直营店OCC与ADR，形成每日需求观测；同一规则可用于其他拥有直营有限服务酒店的上市公司，按各自OCC驱动强度、直营占比和改造进度形成截面差异。",
+          "generalization": {
+            "core_mechanism": "直营有限服务酒店RevPAR改善主要由OCC提升驱动，存量改造和运营改革提高入住率；直营店成本相对固定，入住率增量更多转化为收入和利润。",
+            "generalized_logic": "适用于拥有直营有限服务酒店的酒店公司：拆分RevPAR的OCC与ADR贡献，识别量增驱动的RevPAR改善；OCC驱动更强、直营占比更高的公司应体现更高盈利弹性。",
+            "removed_constraints": [
+              "锦江酒店个体",
+              "2Q26/1H26具体时点",
+              "中国境内市场（可迁移至其他有直营有限服务酒店的市场）",
+              "具体RevPAR/OCC/ADR数值"
+            ],
+            "retained_constraints": [
+              "直营有限服务酒店",
+              "RevPAR=OCC×ADR的口径",
+              "量价拆分与经营杠杆传导",
+              "改造/运营改革事件作为OCC提升来源"
+            ],
+            "proxies": [
+              "日频OTA房价、可订房态/售罄率、搜索预订热度：捕捉直营店OCC和ADR变化；局限是OTA样本偏差、促销、直销渠道和加盟混入。"
+            ],
+            "daily_driver": "直营店所在城市/品牌的日频OTA房价、可订房态/售罄率、搜索预订热度，用于拆分OCC与ADR变化。",
+            "cross_section": "各酒店公司直营占比、OCC驱动强度、改造/运营改革进度和区域需求暴露不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "DomesticDirectHotelOccupancyRevPAR",
+            "entity": "拥有可匹配的境内直营有限服务酒店日频OTA预订间夜、可售间夜和客房收入样本，并已披露境内直营酒店收入占比的股票",
+            "family": "HotelOperations",
+            "logic": "原文判断境内直营有限服务酒店RevPAR改善主要由OCC提升驱动，存量门店改造和运营改革提高入住率；直营店成本相对固定，OCC增量更多转化为收入和利润。个股差异来自各公司境内直营酒店日频OTA入住率变化、房价水平及直营收入占比不同：OCC贡献的RevPAR增长越强、直营收入暴露越高，预期境内酒店盈利弹性越大。",
+            "formula": "DOMESTIC_DIRECT_HOTEL_REVENUE_SHARE * (((SUM(DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7) / SUM(DOMESTIC_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS,7)) - LAG(SUM(DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7) / SUM(DOMESTIC_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS,7),1)) * (SUM(DOMESTIC_DIRECT_OTA_ROOM_REVENUE,7) / SUM(DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7))) / (LAG(SUM(DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7) / SUM(DOMESTIC_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS,7),1) * LAG(SUM(DOMESTIC_DIRECT_OTA_ROOM_REVENUE,7) / SUM(DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7),1))",
+            "operators": {
+              "LAG": "对每只股票按A股交易日取t-1日的值，n=1，不填充；若前一日缺失则结果缺失。",
+              "SUM": "对每只股票按A股交易日计算截至t的7个交易日滚动和，min_periods=5；窗口内缺失日不参与求和，有效观测不足5个时返回缺失；不跨股票分组。"
+            },
+            "inputs": {
+              "DOMESTIC_DIRECT_HOTEL_REVENUE_SHARE": "每只股票最近一期已披露的境内直营有限服务酒店收入占公司总营收比例，小数0-1，低频半年/年报，按公告可得日开始使用；缺失则因子缺失。",
+              "DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS": "每只股票匹配的境内直营有限服务酒店样本日频OTA已预订间夜数，间夜，日频，由外部OTA/酒店预订面板按公司直营门店名单汇总，使用观察日开盘前可得的最近一日快照；缺失日不填充。",
+              "DOMESTIC_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS": "每只股票匹配的境内直营有限服务酒店样本日频OTA可售间夜数，间夜，日频，来源同上并按门店名单汇总，使用观察日开盘前可得的最近一日快照；缺失日不填充。",
+              "DOMESTIC_DIRECT_OTA_ROOM_REVENUE": "每只股票匹配的境内直营有限服务酒店样本日频OTA客房收入，人民币元，日频，来源同上并按门店名单汇总，使用观察日开盘前可得的最近一日快照；缺失日不填充。"
+            },
+            "daily_update_variables": [
+              "DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS",
+              "DOMESTIC_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS",
+              "DOMESTIC_DIRECT_OTA_ROOM_REVENUE"
+            ],
+            "daily_change_mechanism": "每日新OTA已预订间夜、可售间夜和客房收入进入7日滚动窗口，改变OCC和ADR的当前值与滞后值，从而改变OCC贡献的RevPAR增长率。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，A股交易日；使用截至观察日的7个交易日滚动OTA数据与1个交易日滞后；直营收入占比按最近公告可得版本；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较每只股票当日OCC贡献的境内直营RevPAR增长率并乘以境内直营收入占比；值越高表示OCC驱动的境内直营RevPAR改善越强、预期盈利弹性越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "OTA样本需与公司披露的境内直营有限服务酒店门店名单匹配；OTA覆盖率、渠道结构和样本偏差会影响OCC和ADR代理精度。",
+              "以OTA已预订间夜/可售间夜近似OCC，以客房收入/已预订间夜近似ADR；促销、直销渠道和加盟混入可能造成偏差。",
+              "直营收入占比是低频披露值，不在两次披露之间机械变化；若公司未披露可分拆的境内直营收入占比，则因子缺失，不用总营收或行业均值替代。",
+              "日频OTA快照须在观察日开盘前可得，避免使用未来信息；缺失日不插值、不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "d00112c90c78b0ff2dfd8d1080f6eeebca3b9b8a964c64a0c65f59930f2b6ac3"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS：wind_catalog 中没有境内直营有限服务酒店的日频 OTA 已预订间夜数据（OTA/酒店预订面板属于外部数据源），无法映射个股层面的日频驱动变量。",
+              "缺少 DOMESTIC_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS：wind_catalog 中没有按直营门店名单汇总的日频 OTA 可售间夜字段，因此无法计算 OCC。",
+              "缺少 DOMESTIC_DIRECT_OTA_ROOM_REVENUE：wind_catalog 中没有日频 OTA 客房收入字段，因此无法计算 ADR 及 OCC 贡献的 RevPAR 增长率。",
+              "缺少 DOMESTIC_DIRECT_HOTEL_REVENUE_SHARE：AShareSalesSegment 只有主营业务收入与项目分类（s_segment_item、s_segment_sales），没有直营与加盟口径拆分，也没有公告可得日期（只有 report_period），不能确定境内直营有限服务酒店收入占比及其披露可得时点。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 DOMESTIC_DIRECT_OTA_BOOKED_ROOM_NIGHTS：wind_catalog 中没有境内直营有限服务酒店的日频 OTA 已预订间夜数据（OTA/酒店预订面板属于外部数据源），无法映射个股层面的日频驱动变量。；缺少 DOMESTIC_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS：wind_catalog 中没有按直营门店名单汇总的日频 OTA 可售间夜字段，因此无法计算 OCC。；缺少 DOMESTIC_DIRECT_OTA_ROOM_REVENUE：wind_catalog 中没有日频 OTA 客房收入字段，因此无法计算 ADR 及 OCC 贡献的 RevPAR 增长率。；缺少 DOMESTIC_DIRECT_HOTEL_REVENUE_SHARE：AShareSalesSegment 只有主营业务收入与项目分类（s_segment_item、s_segment_sales），没有直营与加盟口径拆分，也没有公告可得日期（只有 report_period），不能确定境内直营有限服务酒店收入占比及其披露可得时点。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在Wind可得字段中构造与原文OCC驱动境内直营酒店RevPAR改善直接相关的日频截面信号。原文核心要求拆分直营有限服务酒店RevPAR为OCC与ADR，并识别OCC提升通过直营固定成本经营杠杆传导至盈利；Wind目录没有日频OTA已预订间夜、可售间夜、客房收入或酒店OCC/RevPAR数据，AShareSalesSegment亦不能可靠提供境内直营有限服务酒店收入占比及公告可得时点。若改用日线收益、成交、资金流或一致预期修正，只是动量、资金或分析师修正代理，无法区分OCC、ADR、直营与加盟，且会把机制替换为原文未论证的市场行为或预期修正，故不构造。"
+        }
+      ]
+    },
+    {
+      "name": "HotelMembershipEngagementMomentum",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 原文机制要求观测会员规模、会员贡献率及会员获取/互动强度；但可用数据能力中没有公司酒店会员App的日活、下载量、应用商店排名等第三方日频监测数据，也没有可直接取用的有效会员数或会员贡献率字段。用股价、成交量、资金流、融资融券、评级或公告事件替代都不能度量会员体系互动，且会改变原文投资机制。若仅用低频会员披露并在两次披露间沿用旧值，也不满足必须有真实日频观测参与计算或触发判断的要求。因此该候选无法在不虚构数据、不把低频信息伪装成日频信号的前提下构造合格因子，予以拒绝。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "会员体系通过客源黏性支撑入住率和加盟吸引力的机制成立；日频可用App下载、活跃度和应用商店排名代理会员获取与互动；可复用于有会员体系的酒店公司，按会员动量与贡献率形成截面差异。代理失效于线下注册、促销冲量和App使用不转化为订房。",
+          "generalization": {
+            "core_mechanism": "会员规模和会员贡献率提升，增强客源基础和品牌黏性，支撑入住率与加盟吸引力。",
+            "generalized_logic": "适用于拥有会员体系和会员贡献披露的酒店公司：用日频App下载/活跃度代理会员获取与互动，结合季度会员贡献率判断会员体系强弱；会员动量更强的公司需求更稳、加盟吸引力更强。",
+            "removed_constraints": [
+              "锦江酒店个体",
+              "1H26具体时点",
+              "中国境内市场（可迁移至其他有会员体系的酒店公司）",
+              "具体会员数和贡献率数值"
+            ],
+            "retained_constraints": [
+              "酒店会员体系",
+              "有效会员数和会员贡献率口径",
+              "会员获取/活跃与订房转化传导",
+              "需区分自然增长与促销/补贴带来的短期下载"
+            ],
+            "proxies": [
+              "日频App下载量、MAU/DAU、应用商店排名、官网/App流量：捕捉会员获取与活跃；局限是线下注册、促销冲量、App使用不等于实际订房。"
+            ],
+            "daily_driver": "公司会员App的每日下载量、活跃用户变化或第三方日频流量。",
+            "cross_section": "各酒店公司会员规模增速、App活跃度、会员贡献率和品牌黏性不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HotelMembershipEngagementMomentum",
+            "entity": "拥有可匹配的公司酒店会员或预订App日频活跃/下载数据，并已披露会员贡献率的股票",
+            "family": "CustomerEcosystem",
+            "logic": "原文判断会员体系持续完善、有效会员数和会员贡献率提升，增强客源基础与品牌黏性，支撑入住率和加盟吸引力。个股差异来自各公司会员App日频活跃与下载动量和会员贡献率不同：会员获取和互动越强、会员贡献率越高，预期客源稳定性与加盟吸引力越强。",
+            "formula": "MEMBER_CONTRIBUTION_RATE * ((AVG(MEMBER_APP_DAILY_ACTIVE_USERS,7) / LAG(AVG(MEMBER_APP_DAILY_ACTIVE_USERS,7),7) - 1) + (AVG(MEMBER_APP_DAILY_DOWNLOADS,7) / LAG(AVG(MEMBER_APP_DAILY_DOWNLOADS,7),7) - 1))",
+            "operators": {
+              "AVG": "对每只股票按A股交易日计算截至t的7个交易日滚动均值，min_periods=5；窗口内缺失日不参与求均值，有效观测不足5个时返回缺失；不跨股票分组。",
+              "LAG": "对每只股票按A股交易日取t-7日的值，n=7，不填充；若t-7日缺失则结果缺失。"
+            },
+            "inputs": {
+              "MEMBER_CONTRIBUTION_RATE": "每只股票最近一期已披露的会员贡献率，小数0-1，低频半年/年报，按公告可得日开始使用；缺失则因子缺失。",
+              "MEMBER_APP_DAILY_ACTIVE_USERS": "每只股票对应公司酒店会员或预订App的日活跃用户数，人，日频，来自第三方App监测，使用观察日开盘前可得的最近一日快照；缺失日不填充。",
+              "MEMBER_APP_DAILY_DOWNLOADS": "每只股票对应公司酒店会员或预订App的日下载量，次，日频，来自第三方App监测，使用观察日开盘前可得的最近一日快照；缺失日不填充。"
+            },
+            "daily_update_variables": [
+              "MEMBER_APP_DAILY_ACTIVE_USERS",
+              "MEMBER_APP_DAILY_DOWNLOADS"
+            ],
+            "daily_change_mechanism": "每日新App活跃用户和下载量进入7日滚动均值，并与7个交易日前的滚动均值比较，改变会员获取与互动动量；再乘以低频会员贡献率得到每日因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，A股交易日；使用7个交易日滚动App活跃/下载数据及7个交易日滞后；会员贡献率按最近公告可得版本；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较会员App活跃与下载动量之和乘以会员贡献率；值越高表示会员获取与互动越强、会员体系对客源和加盟吸引力的支撑越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "第三方App监测数据需与公司酒店会员或预订主App准确匹配；多App、小程序、线下注册和集团共用入口会造成覆盖偏差。",
+              "日频App活跃和下载仅作为会员获取与互动的代理，不等同于有效会员数或订房转化；促销、补贴和事件性下载可能造成短期冲量。",
+              "会员贡献率为低频披露值，不在披露间机械变化；若公司未披露会员贡献率，则因子缺失，不用行业均值替代。",
+              "App日频快照须在观察日开盘前可得，避免使用未来信息；缺失日不插值、不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "333b7c5f395c2191772c791ca71f0e6c0f1462c2376b9595a7d39f9da81c9194"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 MEMBER_APP_DAILY_ACTIVE_USERS：wind_catalog 中没有公司酒店会员或预订 App 的第三方日频活跃用户数（日内/日频高频监测数据，禁止映射），无法得到会员互动动量。",
+              "缺少 MEMBER_APP_DAILY_DOWNLOADS：wind_catalog 中没有公司会员或预订 App 的日下载量字段，无法计算下载动量。",
+              "缺少 MEMBER_CONTRIBUTION_RATE：wind_catalog 中没有会员贡献率（会员渠道订房占比）披露字段，也无法用其他口径替代，因而不满足定义中的低频依赖项。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 MEMBER_APP_DAILY_ACTIVE_USERS：wind_catalog 中没有公司酒店会员或预订 App 的第三方日频活跃用户数（日内/日频高频监测数据，禁止映射），无法得到会员互动动量。；缺少 MEMBER_APP_DAILY_DOWNLOADS：wind_catalog 中没有公司会员或预订 App 的日下载量字段，无法计算下载动量。；缺少 MEMBER_CONTRIBUTION_RATE：wind_catalog 中没有会员贡献率（会员渠道订房占比）披露字段，也无法用其他口径替代，因而不满足定义中的低频依赖项。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 原文机制要求观测会员规模、会员贡献率及会员获取/互动强度；但可用数据能力中没有公司酒店会员App的日活、下载量、应用商店排名等第三方日频监测数据，也没有可直接取用的有效会员数或会员贡献率字段。用股价、成交量、资金流、融资融券、评级或公告事件替代都不能度量会员体系互动，且会改变原文投资机制。若仅用低频会员披露并在两次披露间沿用旧值，也不满足必须有真实日频观测参与计算或触发判断的要求。因此该候选无法在不虚构数据、不把低频信息伪装成日频信号的前提下构造合格因子，予以拒绝。"
+        }
+      ]
+    },
+    {
+      "name": "OverseasDirectHotelOccupancyRevPAR",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的核心日频驱动是境外直营有限服务酒店的OTA已预订间夜、可售间夜和客房收入，用以计算OCC/ADR/RevPAR；Wind目录没有这些字段，也没有按境外直营门店名单汇总的日频酒店经营数据。可得的AShareSalesSegment仅有主营业务收入项目分类，缺少直营与加盟拆分及公告可得时点；AShareIncome、AShareProfitNotice等为低频财务数据，无法提供每日变化且与境外直营RevPAR直接相关的截面观测。若改用股价、资金流或技术指标代理，会改变原文“境外直营RevPAR改善推动境外业务减亏”的经济机制，属于无依据替换。因此无法在满足日频和截面要求的前提下重构该因子，予以拒绝。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确境外直营店RevPAR改善与境外业务减亏的传导；日频可用境外OTA房价/房态、预订节奏和航空客流代理境外直营店需求；可复用于其他有境外直营酒店的公司，按境外直营敞口和RevPAR恢复度形成截面差异。",
+          "generalization": {
+            "core_mechanism": "境外直营店RevPAR改善叠加存量改造和运营改革，提高境外直营资产收入覆盖固定成本的能力，推动境外业务减亏。",
+            "generalized_logic": "适用于拥有境外直营有限服务酒店的酒店公司：跟踪境外直营店RevPAR/OCC/ADR恢复和资产优化进度；境外直营敞口大、RevPAR恢复快的公司应更快收窄境外亏损。",
+            "removed_constraints": [
+              "锦江酒店个体",
+              "2Q26/1H26具体时点",
+              "特定境外区域（可迁移至其他有境外直营酒店的市场）",
+              "具体RevPAR和亏损数值"
+            ],
+            "retained_constraints": [
+              "境外直营有限服务酒店",
+              "境外分部亏损披露",
+              "RevPAR/OCC/ADR口径",
+              "汇率换算和境外资产优化事件"
+            ],
+            "proxies": [
+              "境外OTA房价/房态、预订节奏、航空客流、STR月度数据辅助；局限是数据覆盖、币种、季节性和OTA份额差异。"
+            ],
+            "daily_driver": "境外直营店所在市场/品牌的日频OTA房价、可订房态、预订节奏和航空客流。",
+            "cross_section": "各酒店公司境外直营敞口、境外RevPAR恢复度、存量改造和低效资产优化进度不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "OverseasDirectHotelOccupancyRevPAR",
+            "entity": "拥有可匹配的境外直营有限服务酒店日频OTA预订间夜、可售间夜和客房收入样本，并已披露境外直营酒店收入占比的股票",
+            "family": "HotelOperations",
+            "logic": "原文判断境外直营店RevPAR显著改善，叠加存量酒店改造和运营改革，推动境外业务减亏；直营资产收入覆盖固定成本能力提升。个股差异来自各公司境外直营酒店日频OTA入住率变化、房价水平及境外直营收入占比不同：OCC贡献的境外直营RevPAR增长越强、境外直营收入暴露越高，预期境外亏损收窄越快。",
+            "formula": "OVERSEAS_DIRECT_HOTEL_REVENUE_SHARE * (((SUM(OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7) / SUM(OVERSEAS_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS,7)) - LAG(SUM(OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7) / SUM(OVERSEAS_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS,7),1)) * (SUM(OVERSEAS_DIRECT_OTA_ROOM_REVENUE,7) / SUM(OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7))) / (LAG(SUM(OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7) / SUM(OVERSEAS_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS,7),1) * LAG(SUM(OVERSEAS_DIRECT_OTA_ROOM_REVENUE,7) / SUM(OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS,7),1))",
+            "operators": {
+              "LAG": "对每只股票按A股交易日取t-1日的值，n=1，不填充；若前一日缺失则结果缺失。",
+              "SUM": "对每只股票按A股交易日计算截至t的7个交易日滚动和，min_periods=5；窗口内缺失日不参与求和，有效观测不足5个时返回缺失；不跨股票分组。"
+            },
+            "inputs": {
+              "OVERSEAS_DIRECT_HOTEL_REVENUE_SHARE": "每只股票最近一期已披露的境外直营有限服务酒店收入占公司总营收比例，小数0-1，低频半年/年报，按公告可得日开始使用；缺失则因子缺失。",
+              "OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS": "每只股票匹配的境外直营有限服务酒店样本日频OTA已预订间夜数，间夜，日频，由外部OTA/酒店预订面板按公司境外直营门店名单汇总，使用观察日开盘前可得的最近一日快照；缺失日不填充。",
+              "OVERSEAS_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS": "每只股票匹配的境外直营有限服务酒店样本日频OTA可售间夜数，间夜，日频，来源同上并按境外直营门店名单汇总，使用观察日开盘前可得的最近一日快照；缺失日不填充。",
+              "OVERSEAS_DIRECT_OTA_ROOM_REVENUE": "每只股票匹配的境外直营有限服务酒店样本日频OTA客房收入，按公司报表币种并以当日汇率折算，日频，来源同上并按境外直营门店名单汇总，使用观察日开盘前可得的最近一日快照；缺失日不填充。"
+            },
+            "daily_update_variables": [
+              "OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS",
+              "OVERSEAS_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS",
+              "OVERSEAS_DIRECT_OTA_ROOM_REVENUE"
+            ],
+            "daily_change_mechanism": "每日新OTA已预订间夜、可售间夜和客房收入进入7日滚动窗口，改变境外直营OCC和ADR的当前值与滞后值，从而改变OCC贡献的RevPAR增长率。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，A股交易日；使用截至观察日的7个交易日滚动OTA数据与1个交易日滞后；境外直营收入占比按最近公告可得版本；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较每只股票当日OCC贡献的境外直营RevPAR增长率并乘以境外直营收入占比；值越高表示OCC驱动的境外直营RevPAR改善越强、预期境外业务减亏越快。",
+            "expected_direction": 1,
+            "assumptions": [
+              "OTA样本需与公司披露的境外直营有限服务酒店门店名单匹配；不同国家OTA覆盖率、渠道结构和季节性差异会影响代理精度。",
+              "以OTA已预订间夜/可售间夜近似OCC，以客房收入/已预订间夜近似ADR；跨币种样本按观察日可得汇率折算为报表币种，汇率变动可能进入ADR但比率口径在一定程度上缓释量纲差异。",
+              "境外直营收入占比是低频披露值，不在两次披露之间机械变化；若公司未披露可分拆的境外直营收入占比，则因子缺失，不用总营收或行业均值替代。",
+              "日频OTA快照须在观察日开盘前可得，避免使用未来信息；缺失日不插值、不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "6473593801734b09f1c3a5bff748a8ea10e37b5887ba19ae26b2da8b81648082"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS：wind_catalog 中没有境外直营有限服务酒店的日频 OTA 已预订间夜数据，无法映射个股日频驱动变量。",
+              "缺少 OVERSEAS_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS：wind_catalog 中没有按境外直营门店名单汇总的日频 OTA 可售间夜字段，因此无法计算 OCC。",
+              "缺少 OVERSEAS_DIRECT_OTA_ROOM_REVENUE：wind_catalog 中没有日频 OTA 客房收入字段，也没有配套的观察日汇率数据，无法计算 ADR 及 OCC 贡献的境外直营 RevPAR 增长率。",
+              "缺少 OVERSEAS_DIRECT_HOTEL_REVENUE_SHARE：AShareSalesSegment 只有主营业务收入与项目分类，没有直营与加盟拆分，也没有公告可得日期（只有 report_period），不能确定境外直营有限服务酒店收入占比及其披露可得时点。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 OVERSEAS_DIRECT_OTA_BOOKED_ROOM_NIGHTS：wind_catalog 中没有境外直营有限服务酒店的日频 OTA 已预订间夜数据，无法映射个股日频驱动变量。；缺少 OVERSEAS_DIRECT_OTA_AVAILABLE_ROOM_NIGHTS：wind_catalog 中没有按境外直营门店名单汇总的日频 OTA 可售间夜字段，因此无法计算 OCC。；缺少 OVERSEAS_DIRECT_OTA_ROOM_REVENUE：wind_catalog 中没有日频 OTA 客房收入字段，也没有配套的观察日汇率数据，无法计算 ADR 及 OCC 贡献的境外直营 RevPAR 增长率。；缺少 OVERSEAS_DIRECT_HOTEL_REVENUE_SHARE：AShareSalesSegment 只有主营业务收入与项目分类，没有直营与加盟拆分，也没有公告可得日期（只有 report_period），不能确定境外直营有限服务酒店收入占比及其披露可得时点。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的核心日频驱动是境外直营有限服务酒店的OTA已预订间夜、可售间夜和客房收入，用以计算OCC/ADR/RevPAR；Wind目录没有这些字段，也没有按境外直营门店名单汇总的日频酒店经营数据。可得的AShareSalesSegment仅有主营业务收入项目分类，缺少直营与加盟拆分及公告可得时点；AShareIncome、AShareProfitNotice等为低频财务数据，无法提供每日变化且与境外直营RevPAR直接相关的截面观测。若改用股价、资金流或技术指标代理，会改变原文“境外直营RevPAR改善推动境外业务减亏”的经济机制，属于无依据替换。因此无法在满足日频和截面要求的前提下重构该因子，予以拒绝。"
+        }
+      ]
+    },
+    {
+      "name": "OverseasFloatingDebtRateShock",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 原文机制为：境外有息负债规模大，且境外基准利率/再融资成本上行，会抬高财务费用率，从而压制归母净利与目标价。量化需要两类个股级输入：一是每家公司境外、浮动利率、未套保的有息负债敞口；二是可按公司负债币种（或期限）匹配的日频境外基准利率与信用利差。方案1已因这两类输入不可得而被 WindFieldsUnmapped 拒绝，本次可用数据目录仍未提供替代路径：(1) AShareBalanceSheet、AShareFinancialIndicator 只有带息债务、短期借款、长期借款、应付债券等合并总额字段，没有境外/境内、浮动/固定、套保/未套保的拆分，也无按币种列示的借款明细，因此无法逐股构造'境外浮动利率未套保负债/总有息负债'这一敞口，任何用总带息债务占比替代的做法都会把境内固定利率负债混入，改变原文机制；(2) wind_capabilities 中没有 EURIBOR、SOFR、境外掉期利率或境外信用利差等日频市场序列，也没有汇率、境外利率互换或跨境融资成本数据，因此无法让'同一境外利率冲击×个股敞口'产生截面差异；上述市场利率即使外部存在，也无证券级映射字段可接入个股计算；(3) 唯一可得的日频数据（A股日行情、资金流、融资融券、估值与技术指标）与境外有息负债再融资成本之间没有原文论证的因果联系，用国内融资费率、股价波动率或汇率无关代理替换属于更换投资机制，不予采用；(4) 若退化为仅使用季度/半年度财务费用率或带息债务占比的水平值，则只在低频报告发布时更新、其余交易日沿用旧值，没有任何与机制直接相关的真实日频观测参与信号计算或触发判断，不符合日频输出要求。综上，本机制既缺少可观测的个股境外浮动债务敞口，也缺少日频境外利率/利差驱动变量，无法在保持名称、candidate_0008 及原经济机制不变的前提下给出可逐股计算、且日频观测能改变取值的定义，故如实拒绝，不以换窗口、换股票池或改用国内利率的方式强凑。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "境外有息负债通过财务费用率压制利润的机制成立；日频可用境外基准利率/信用利差变化与公司境外负债敞口交互，捕捉再融资成本冲击；可复用于有其他境外有息负债的公司，按境外负债占比、浮动利率和套保差异形成截面。代理失效于固定利率、已套保、期限错配和披露滞后。",
+          "generalization": {
+            "core_mechanism": "境外有息负债规模较大，境外利率或再融资成本上升会提高财务费用率，压制归母净利和目标价。",
+            "generalized_logic": "适用于任何有境外有息负债和财务费用敏感性的公司：用日频境外基准利率/信用利差与公司境外负债敞口交互，捕捉再融资成本冲击；境外负债占比高、浮动利率敞口大的公司承受更大盈利压力。",
+            "removed_constraints": [
+              "锦江酒店个体",
+              "酒店行业",
+              "2026-2028E具体预测期",
+              "目标价"
+            ],
+            "retained_constraints": [
+              "境外有息负债规模/占比",
+              "浮动利率与固定利率结构",
+              "财务费用率传导",
+              "汇率和套保"
+            ],
+            "proxies": [
+              "日频EURIBOR/SOFR/掉期利率、境外信用利差：捕捉再融资成本变化；局限是固定利率、已套保、期限错配和披露滞后会削弱敏感性。"
+            ],
+            "daily_driver": "每日境外基准利率和境外信用利差变化。",
+            "cross_section": "各公司境外有息负债占比、浮动利率敞口、套保比例和再融资期限不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "OverseasFloatingDebtRateShock",
+            "entity": "已披露境外浮动利率有息负债和总有息负债，并可匹配日频境外基准利率与信用利差的股票",
+            "family": "LiabilityExposure",
+            "logic": "原文判断境外有息负债规模较大、财务费用率可能提升，从而压制归母净利和目标价。个股差异来自各公司境外浮动利率未套保负债占全部有息负债的比例及境外负债币种/期限匹配的基准利率和信用利差变化不同：同一境外利率或信用利差上行对高敞口公司形成更大财务费用压力，预期收益更低。",
+            "formula": "(OVERSEAS_FLOATING_RATE_DEBT / TOTAL_INTEREST_BEARING_DEBT) * ((AVG(FOREIGN_BENCHMARK_RATE,20) - LAG(AVG(FOREIGN_BENCHMARK_RATE,20),20)) + (AVG(FOREIGN_CREDIT_SPREAD,20) - LAG(AVG(FOREIGN_CREDIT_SPREAD,20),20)))",
+            "operators": {
+              "AVG": "对每只股票按A股交易日计算截至t的20个交易日滚动均值，min_periods=15；窗口内缺失日不参与求均值，有效观测不足15个时返回缺失；不跨股票分组。",
+              "LAG": "对每只股票按A股交易日取t-20日的值，n=20，不填充；若t-20日缺失则结果缺失。"
+            },
+            "inputs": {
+              "OVERSEAS_FLOATING_RATE_DEBT": "每只股票最近一期已披露的境外浮动利率且未套保的有息负债余额，与TOTAL_INTEREST_BEARING_DEBT同币种，低频半年/年报，按公告可得日开始使用；缺失则因子缺失。",
+              "TOTAL_INTEREST_BEARING_DEBT": "每只股票最近一期已披露的有息负债总额，与OVERSEAS_FLOATING_RATE_DEBT同币种，低频半年/年报，按公告可得日开始使用；缺失则因子缺失。",
+              "FOREIGN_BENCHMARK_RATE": "每只股票按境外浮动利率负债币种权重加权的日频境外基准利率，如EURIBOR、SOFR等，小数，日频，来自市场利率数据，使用观察日前一交易日收盘可得版本；缺失则因子缺失。",
+              "FOREIGN_CREDIT_SPREAD": "与每只股票境外负债币种和期限匹配的日频境外信用利差，小数，日频，来自市场利差数据，使用观察日前一交易日收盘可得版本；缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "FOREIGN_BENCHMARK_RATE",
+              "FOREIGN_CREDIT_SPREAD"
+            ],
+            "daily_change_mechanism": "每日新境外基准利率和信用利差进入20日滚动均值，并与20个交易日前的滚动均值比较；变动幅度乘以个股境外浮动利率负债占比，形成每日再融资成本冲击。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，A股交易日；使用20个交易日滚动利率/利差数据及20个交易日滞后；境外浮动负债和总有息负债按最近公告可得版本；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较境外浮动利率未套保负债占比乘以20日境外基准利率与信用利差变动之和；值越高表示境外再融资成本压力越大，预期对盈利和收益越不利。",
+            "expected_direction": -1,
+            "assumptions": [
+              "只使用境外浮动利率且未套保的有息负债；若公司披露无法区分浮动/固定或套保状态，则因子缺失，不以全部境外有息负债替代。",
+              "FOREIGN_BENCHMARK_RATE按公司披露的境外负债币种权重构造，权重在最近公告期内固定；币种权重未披露时因子缺失。",
+              "信用利差需与公司境外负债币种和期限尽量匹配；若无法匹配则因子缺失，不用无关市场利差替代。",
+              "利率和利差快照须在观察日前一交易日收盘可得，避免未来信息；缺失日不插值、不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "b0dac04e9636c3647cdf284b1849baf772e11a9619d16d191e7d787420c6be7b"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 OVERSEAS_FLOATING_RATE_DEBT：AShareBalanceSheet 与 AShareFinancialIndicator 只有带息债务、短期借款、长期借款、应付债券等总额字段，没有按境外与境内、浮动与固定利率、套保与未套保拆分的明细，因此无法构成本因子的分子。",
+              "缺少 FOREIGN_BENCHMARK_RATE：wind_catalog 中没有按个股境外负债币种权重对应的日频境外基准利率（EURIBOR、SOFR 等）数据；这类市场利率即使存在也是市场层面汇总，无法关联 A 股证券标识。",
+              "缺少 FOREIGN_CREDIT_SPREAD：wind_catalog 中没有与个股境外负债币种、期限匹配的日频境外信用利差数据，也没有映射所需的证券标识关联。",
+              "TOTAL_INTEREST_BEARING_DEBT 可用 AShareFinancialIndicator.s_fa_interestdebt 尝试构造，但 OVERSEAS_FLOATING_RATE_DEBT 与两个日频市场输入均缺失，因此分子分母与利率冲击都无法按定义重建，映射返回空。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 OVERSEAS_FLOATING_RATE_DEBT：AShareBalanceSheet 与 AShareFinancialIndicator 只有带息债务、短期借款、长期借款、应付债券等总额字段，没有按境外与境内、浮动与固定利率、套保与未套保拆分的明细，因此无法构成本因子的分子。；缺少 FOREIGN_BENCHMARK_RATE：wind_catalog 中没有按个股境外负债币种权重对应的日频境外基准利率（EURIBOR、SOFR 等）数据；这类市场利率即使存在也是市场层面汇总，无法关联 A 股证券标识。；缺少 FOREIGN_CREDIT_SPREAD：wind_catalog 中没有与个股境外负债币种、期限匹配的日频境外信用利差数据，也没有映射所需的证券标识关联。；TOTAL_INTEREST_BEARING_DEBT 可用 AShareFinancialIndicator.s_fa_interestdebt 尝试构造，但 OVERSEAS_FLOATING_RATE_DEBT 与两个日频市场输入均缺失，因此分子分母与利率冲击都无法按定义重建，映射返回空。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 原文机制为：境外有息负债规模大，且境外基准利率/再融资成本上行，会抬高财务费用率，从而压制归母净利与目标价。量化需要两类个股级输入：一是每家公司境外、浮动利率、未套保的有息负债敞口；二是可按公司负债币种（或期限）匹配的日频境外基准利率与信用利差。方案1已因这两类输入不可得而被 WindFieldsUnmapped 拒绝，本次可用数据目录仍未提供替代路径：(1) AShareBalanceSheet、AShareFinancialIndicator 只有带息债务、短期借款、长期借款、应付债券等合并总额字段，没有境外/境内、浮动/固定、套保/未套保的拆分，也无按币种列示的借款明细，因此无法逐股构造'境外浮动利率未套保负债/总有息负债'这一敞口，任何用总带息债务占比替代的做法都会把境内固定利率负债混入，改变原文机制；(2) wind_capabilities 中没有 EURIBOR、SOFR、境外掉期利率或境外信用利差等日频市场序列，也没有汇率、境外利率互换或跨境融资成本数据，因此无法让'同一境外利率冲击×个股敞口'产生截面差异；上述市场利率即使外部存在，也无证券级映射字段可接入个股计算；(3) 唯一可得的日频数据（A股日行情、资金流、融资融券、估值与技术指标）与境外有息负债再融资成本之间没有原文论证的因果联系，用国内融资费率、股价波动率或汇率无关代理替换属于更换投资机制，不予采用；(4) 若退化为仅使用季度/半年度财务费用率或带息债务占比的水平值，则只在低频报告发布时更新、其余交易日沿用旧值，没有任何与机制直接相关的真实日频观测参与信号计算或触发判断，不符合日频输出要求。综上，本机制既缺少可观测的个股境外浮动债务敞口，也缺少日频境外利率/利差驱动变量，无法在保持名称、candidate_0008 及原经济机制不变的前提下给出可逐股计算、且日频观测能改变取值的定义，故如实拒绝，不以换窗口、换股票池或改用国内利率的方式强凑。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "dda4b0d2792a2535ceca80e319fb765742a74cff64f4f6d7fb0302cb26f33cda",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T023350_191526Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "dda4b0d2792a2535ceca80e319fb765742a74cff64f4f6d7fb0302cb26f33cda",
+    "source_line_count": 475,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 5,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "16_4545225766_001_8804574044219708210.md",
+  "source_index": 130
+}

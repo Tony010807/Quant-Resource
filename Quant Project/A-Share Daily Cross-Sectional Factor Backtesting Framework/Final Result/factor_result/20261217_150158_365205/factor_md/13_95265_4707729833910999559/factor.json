@@ -1,0 +1,420 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797498820.0405374,
+    "tokens": "输入 158,079  输出 193,293  合计 351,372"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "科沃斯毛利率与成本扰动",
+      "mechanism": "存储、大宗商品涨价与汇兑损失等扰动压缩毛利率，公司通过设计、采购、研发端举措抵消部分影响；成本上行的对冲能力决定毛利率降幅与盈利能力韧性。",
+      "causal_chain": "原文“26Q2毛利率47.53%，同比-2.2pct，主要系存储、大宗商品涨价，汇兑损失等扰动，公司通过设计、采购、研发端举措抵消部分影响”→上游成本与汇率上行→毛利率同比下行→若公司设计/采购/研发端对冲有效，则毛利率降幅收窄→预期毛利率同比变化可观测成本压力与成本管控能力，并传导至净利率。",
+      "observable_variables": [
+        "毛利率",
+        "毛利率同比变化（pct）",
+        "存储价格",
+        "大宗商品价格",
+        "汇兑损益",
+        "财务费用率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有成本上行压缩毛利率、公司通过设计、采购、研发对冲、毛利率变化传导至盈利能力的机制；存储、大宗商品价格和汇率存在日频观测，可按公司成本与汇兑敞口构造日频冲击。不同公司敞口和对冲能力不同，可形成横截面。",
+      "generalization": {
+        "core_mechanism": "上游存储、大宗商品涨价与汇兑损失压缩毛利率，公司设计、采购、研发端对冲能力决定毛利率降幅和盈利韧性。",
+        "generalized_logic": "可推广至有原材料成本、存储等投入品价格和外汇敞口的制造或消费电子公司，以日频投入品价格与汇率变动乘以公司成本或海外收入敞口，衡量成本冲击和毛利率压力；对冲能力用历史毛利率稳定性或费用投入代理。",
+        "removed_constraints": [
+          "解除科沃斯单一公司限制",
+          "解除消费电器行业限制，但需有投入品成本和外汇敞口"
+        ],
+        "retained_constraints": [
+          "需有可观测的投入品价格或汇率变动",
+          "需有公司成本结构或海外收入敞口以映射冲击",
+          "毛利率传导至盈利能力的机制需保留"
+        ],
+        "proxies": [
+          "存储价格可用DRAM或NAND现货、合约价，大宗商品用期货或现货指数，汇兑用人民币汇率；公司敞口用营业成本构成、海外收入占比、外币负债等代理。局限：敞口披露频率低、对冲行为不可直接观测、价格传导有时滞。"
+        ],
+        "daily_driver": "每日存储、大宗商品价格变动和人民币汇率变动，按公司敞口加权形成成本冲击。",
+        "cross_section": "各公司投入品成本占比、海外收入或外币敞口、定价与对冲能力不同，导致同日成本冲击的盈利影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文判断海外自主品牌高增是整体收入增长的主要驱动：科沃斯品牌与添可品牌海外收入增速显著高于公司整体收入增速，海外业务收入占全部品牌收入的比重提升，因此海外自主品牌扩张通过收入结构由内销转向外销来拉动整体收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有海外自主品牌收入增速与占比提升拉动整体收入的传导，属于投资逻辑；但品牌海外收入、海外收入占比和整体收入均为定期披露，缺乏与机制直接相关的每日新增观测，不能构造日频信号。该机制可按公司海外收入敞口做横截面比较，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司扫地机线上销售额增速持续高于行业线上销售额增速，意味着逆势提升线上市场份额，体现产品竞争力与渠道运营能力，份额提升支撑该品类收入跑赢行业。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有公司线上销售额增速高于行业、份额提升并支撑品类收入的机制；但奥维云网线上销售额为月度或季度数据，缺乏直接日频新增观测。公司相对行业的增速差可形成个股横截面，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "添可洗地机线上销售额降幅大于行业降幅，相对增速为负意味着份额流失，该品类收入承压并对整体增长形成拖累，需要靠海外与其他品类对冲。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有添可洗地机线上销售额降幅大于行业、份额流失并拖累品类收入的机制；但线上销售监测为月度或季度，缺乏直接日频新增观测。相对行业增速差可形成个股横截面，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "擦窗与割草机器人契合垂直场景需求，泳池机器人上市丰富户外水域清洁场景，品类扩展成为海外增长的重要支点；新品类海外收入高增通过增量品类贡献拉动海外收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有新品类海外收入高增、品类扩展成为海外增长支点的机制；但新品类收入、上市节奏和新品数量为定期披露或事件数据，缺乏直接日频新增观测。可按公司新品类海外收入披露做横截面，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "前期投资的仙工智能、睿尔曼带来公允价值变动损益，大幅增厚归母净利润，而扣非归母净利润下滑；归母与扣非增速差反映非经常性收益驱动的利润质量问题。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有公允价值变动损益增厚归母净利润、扣非下滑、利润质量下降的机制；但具体投资标的的公允价值变动和扣非增速差为定期披露，且案例标的多为未上市或非每日报价，缺乏稳定日频来源。可按公司非经常性损益占比做横截面，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "销售、管理、研发费用率整体稳定，收入增长而费用率不上升意味着经营杠杆释放；财务费用率受汇兑影响出现波动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有费用率稳定、收入增长释放经营杠杆的机制；但销售、管理、研发、财务费用率均为定期报告数据，缺乏直接日频新增观测。可按公司费用率与收入增速做横截面，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "双品牌龙头地位稳固，科沃斯品牌服务机器人与添可品牌高端智能生活电器分别增长，多品类运营能力分散单一品类竞争风险，支撑长期国内外增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有双品牌收入结构分散风险、支撑增长稳定性的机制；但分品牌收入为定期披露，缺乏直接日频新增观测。可按公司品牌或品类收入集中度做横截面，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "扫地机产品价格带补齐，覆盖更多价格区间与需求层次，配合海外市场拓展和泳池机器人等新品类发力，扩大可触达客户并推动收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有价格带补齐、海外拓展和新品发力推动收入增长的机制；但价格带覆盖、新品发布和海外市场覆盖为事件或定期数据，缺乏稳定日频新增观测。可按公司产品价格带和新品强度做横截面，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "分析师上调2026-2028年归母净利润预测，盈利上修使当前市值对应的前瞻PE下移，盈利增长消化估值，提升估值性价比。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是分析师上调盈利预测、给出PE和维持买入评级，属于预测与评级信息；未独立论证盈利预测上修通过何种经济机制预测未来收益，不能仅凭评级和估值数字构造因子。且预测上修为事件或定期信息，缺乏日频来源。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "InputCostShockResilience",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "InputCostShockResilience",
+            "entity": "具备公式所需有效日频商品/汇率序列，以及按公告日对齐的经营成本、营业收入、海外收入、总收入和季度毛利率数据的股票",
+            "family": "成本冲击与毛利率韧性",
+            "logic": "原文机制是存储、大宗商品涨价和汇兑损失会压缩毛利率，而公司通过设计、采购、研发等端举措可部分对冲，因此成本冲击对不同敞口公司的盈利韧性影响不同。量化上，用日频存储价格指数、大宗商品价格指数和人民币汇率的20交易日变动，分别乘以公司自身经营成本率和海外收入占比，形成个股层面的成本与汇兑压力；再用过去已公告季度毛利率的波动率衡量公司毛利率稳定性/对冲能力。成本压力越大且历史毛利率越不稳定，因子值越低；成本压力越小或毛利率越稳定，因子值越高。个股差异来自各股经营成本率、海外收入占比和毛利率历史波动率，而不是使用共同市场值直接作为信号。",
+            "formula": "-(((OPERATING_COST/OPERATING_REVENUE)*((pct_change(MEMORY_PRICE_INDEX,20)+pct_change(COMMODITY_PRICE_INDEX,20))/2)-(FOREIGN_REVENUE/TOTAL_REVENUE)*pct_change(USDCNY_RATE,20))*(1+std8q(GROSS_MARGIN_QUARTERLY)))",
+            "operators": {
+              "PCT_CHANGE": "对每个日频价格或汇率序列计算20个A股交易日简单收益率：value_t/value_{t-20}-1；不分组；min_periods=15个有效日频观测；不足15个则缺失；不填充。",
+              "STD8Q": "对每只股票在每个观察日，取公告时间不晚于该观察日的最近8个季度毛利率观测，计算样本标准差，ddof=1；min_periods=4；少于4个季度观测则缺失；使用当时可得版本，不用后续修正值回填。"
+            },
+            "inputs": {
+              "MEMORY_PRICE_INDEX": "存储（DRAM/NAND等）价格指数日收盘值，指数点，日频，来自外部市场数据供应商；收盘后可得；用于计算20交易日收益率；缺失则该股票当日因子缺失。",
+              "COMMODITY_PRICE_INDEX": "大宗商品投入品价格指数日收盘值，指数点，日频，来自外部市场数据供应商；收盘后可得；用于计算20交易日收益率；缺失则该股票当日因子缺失。",
+              "USDCNY_RATE": "美元兑人民币即期汇率日收盘值，人民币/美元，日频，来自外部市场数据供应商；收盘后可得；用于计算20交易日收益率；缺失则该股票当日因子缺失。",
+              "OPERATING_COST": "最新已公告合并利润表营业成本，人民币元，季度频，来自AShareIncome；按公告日对齐到观察日；缺失则该股票当日因子缺失。",
+              "OPERATING_REVENUE": "最新已公告合并利润表营业收入，人民币元，季度频，来自AShareIncome；按公告日对齐到观察日；缺失则该股票当日因子缺失。",
+              "FOREIGN_REVENUE": "最新已公告海外收入，人民币元，年度/半年度频，来自AShareSalesSegment或等价分部披露；按披露日对齐到观察日；缺失则该股票当日因子缺失。",
+              "TOTAL_REVENUE": "与FOREIGN_REVENUE同一报告期的营业收入总额，人民币元，年度/半年度频；按同一披露日对齐到观察日；缺失则该股票当日因子缺失。",
+              "GROSS_MARGIN_QUARTERLY": "季度毛利率，小数比例，按（营业收入-营业成本）/营业收入计算，来自AShareIncome各报告期；按公告日对齐到观察日并保留当时可得版本；用于计算最近8个季度毛利率标准差；缺失则该股票当日因子缺失。"
+            },
+            "daily_update_variables": [
+              "MEMORY_PRICE_INDEX",
+              "COMMODITY_PRICE_INDEX",
+              "USDCNY_RATE"
+            ],
+            "daily_change_mechanism": "每个交易日更新存储价格指数、大宗商品价格指数和美元兑人民币汇率收盘值，重新计算各自20交易日收益率，从而改变个股成本压力项和因子值；低频财务比例与毛利率波动率仅在公告日更新，其余交易日沿用当时可得快照，但日频价格与汇率的新观测仍会改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；日频价格与汇率使用20交易日窗口；低频财务与分部数据使用观察日当时最新已公告报告期；2020-01-01之前记录不读取，窗口或报告期不足时保留缺失。",
+            "comparison": "横截面比较个股成本冲击韧性：以负的敞口加权20日投入品成本压力与汇兑压力，再乘以历史毛利率波动率调整项；数值越高表示成本压力越小或毛利率越稳定，数值越低表示成本压力越大且历史毛利率越不稳定。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只给出存储、大宗商品和汇兑扰动方向，未给出各成本项权重；公式对存储和大宗商品价格收益率采用等权平均，作为最简可解释研究约定。",
+              "公司经营成本率用最新已公告营业成本/营业收入代理投入成本敞口；海外收入占比用最新已公告海外收入/总收入代理净汇兑敞口，并假设海外收入成本主要在国内、人民币升值对这类收入形成负向汇兑/折算压力。",
+              "季度毛利率过去8个季度标准差代理公司设计、采购、研发等端对冲能力；波动率越高视为毛利率越不稳定、对冲能力越弱，但该代理不能直接观测具体对冲行为。",
+              "日频存储价格指数、大宗商品价格指数和美元兑人民币汇率需由上游提供可追溯的外部市场数据序列；若无法提供，则相关股票因子缺失，不用其他无关变量替代。",
+              "财务与分部数据按公告日或披露日对齐，使用观察日当时可得的版本；缺失、未上市或历史季度不足4期时保留缺失，不做插值或回填。",
+              "20交易日窗口用于平滑日频噪声并近似成本压力向季度毛利率传导的短期尺度，该窗口不是原文给定参数。",
+              "不设置行业、公司或固定代码筛选；所有满足数据条件的股票按同一公式逐日计算，行业仅可作为事后基准，不参与筛选。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "a9834a6ebcda289533ee867f3b77a8c2aa8c3bf096dcbaf934338371a5ddaddf"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "MEMORY_PRICE_INDEX：wind_catalog 未提供日频存储（DRAM/NAND 等）价格指数收盘值字段，无法计算20个A股交易日收益率；该变量为外部市场数据，不能用行情或财务字段替代。",
+              "COMMODITY_PRICE_INDEX：wind_catalog 未提供日频大宗商品投入品价格指数收盘值字段，无法计算20个A股交易日收益率。",
+              "USDCNY_RATE：wind_catalog 未提供美元兑人民币即期汇率日收盘值字段，无法计算20个A股交易日收益率。",
+              "FOREIGN_REVENUE：AShareSalesSegment 仅提供 s_segment_sales、s_segment_item、s_segment_itemcode、report_period 等分部信息，缺少公告日或披露日字段，无法按公式要求按披露日对齐到观察日。",
+              "TOTAL_REVENUE：需与 FOREIGN_REVENUE 在同一报告期并对齐同一披露时点；由于 AShareSalesSegment 缺少可表达的披露日期，无法完成与海外收入同一报告期的时点对齐。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：MEMORY_PRICE_INDEX：wind_catalog 未提供日频存储（DRAM/NAND 等）价格指数收盘值字段，无法计算20个A股交易日收益率；该变量为外部市场数据，不能用行情或财务字段替代。；COMMODITY_PRICE_INDEX：wind_catalog 未提供日频大宗商品投入品价格指数收盘值字段，无法计算20个A股交易日收益率。；USDCNY_RATE：wind_catalog 未提供美元兑人民币即期汇率日收盘值字段，无法计算20个A股交易日收益率。；FOREIGN_REVENUE：AShareSalesSegment 仅提供 s_segment_sales、s_segment_item、s_segment_itemcode、report_period 等分部信息，缺少公告日或披露日字段，无法按公式要求按披露日对齐到观察日。；TOTAL_REVENUE：需与 FOREIGN_REVENUE 在同一报告期并对齐同一披露时点；由于 AShareSalesSegment 缺少可表达的披露日期，无法完成与海外收入同一报告期的时点对齐。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InputCostShockResilience",
+            "entity": "A-share stocks with valid daily returns, industry classification, latest disclosed operating cost/revenue, foreign revenue/total revenue, and at least 4 quarterly gross margin observations.",
+            "family": "Cost shock and margin resilience",
+            "logic": "The original report argues that memory and commodity price increases and FX losses compress gross margins, while company design, procurement, and R&D measures can partially offset the impact. Companies with higher operating cost exposure and foreign revenue exposure are more sensitive to these shocks. Companies with more stable historical gross margins are better at offsetting cost shocks. The factor uses daily A-share upstream industry returns as a proxy for input cost pressure and a high-foreign-revenue basket return as a proxy for FX pressure. It multiplies these common shocks by each stock's own cost and foreign revenue exposures, then adjusts by gross margin volatility. Higher factor values indicate greater resilience (lower cost pressure, favorable FX, or more stable margins).",
+            "formula": "-((OPERATING_COST/OPERATING_REVENUE)*UPSTREAM_SHOCK(DAILY_RETURN,INDUSTRY_CODE,20)-(FOREIGN_REVENUE/TOTAL_REVENUE)*FX_SHOCK(DAILY_RETURN,FOREIGN_REVENUE,TOTAL_REVENUE,20))*(1+STD8Q(GROSS_MARGIN_QUARTERLY))",
+            "operators": {
+              "FX_SHOCK": "On each A-share trading day, take all stocks with valid DAILY_RETURN and valid latest disclosed FOREIGN_REVENUE and TOTAL_REVENUE. Compute foreign revenue ratio = FOREIGN_REVENUE / TOTAL_REVENUE. Rank stocks cross-sectionally into quintiles; select the top quintile (highest ratio). Compute the equal-weighted average daily return of this basket. Form a basket index by cumulating these daily returns from a base of 1.0. Compute the 20-trading-day simple return: index_t / index_{t-20} - 1. min_periods=15 valid daily observations; if fewer than 15, return missing. No filling. The basket composition is updated at each disclosure date using point-in-time data; no look-ahead.",
+              "STD8Q": "For each stock on each observation day, take the most recent 8 quarterly GROSS_MARGIN_QUARTERLY observations whose disclosure date is on or before the observation day. Compute the sample standard deviation with ddof=1. min_periods=4; if fewer than 4 valid quarterly observations, return missing. Use point-in-time data; no restatement or backfilling.",
+              "UPSTREAM_SHOCK": "On each A-share trading day, take all stocks with valid DAILY_RETURN and INDUSTRY_CODE. Select stocks whose INDUSTRY_CODE belongs to the upstream cost-pressure set {半导体, 煤炭, 石油石化, 基础化工, 有色金属} under Wind industry classification. Compute the equal-weighted average daily return of this basket. Form a basket index by cumulating these daily returns from a base of 1.0. Compute the 20-trading-day simple return: index_t / index_{t-20} - 1. min_periods=15 valid daily observations; if fewer than 15, return missing. No filling. The basket composition is updated daily based on available stocks; no fixed stock list."
+            },
+            "inputs": {
+              "OPERATING_COST": "Latest disclosed consolidated income statement operating cost, RMB, quarterly, from AShareIncome; aligned to observation day by announcement date; missing -> stock-day missing.",
+              "OPERATING_REVENUE": "Latest disclosed consolidated income statement operating revenue, RMB, quarterly, from AShareIncome; aligned by announcement date; missing -> stock-day missing.",
+              "FOREIGN_REVENUE": "Latest disclosed overseas revenue, RMB, semi-annual/annual, from AShareSalesSegment; aligned to observation day by actual report disclosure date from AShareIssuingDatePredict; missing -> stock-day missing.",
+              "TOTAL_REVENUE": "Total revenue for the same report period as FOREIGN_REVENUE, RMB, from AShareIncome or AShareSalesSegment; aligned to the same disclosure date; missing -> stock-day missing.",
+              "GROSS_MARGIN_QUARTERLY": "Quarterly gross margin, decimal, computed as (OPERATING_REVENUE - OPERATING_COST)/OPERATING_REVENUE for each report period, from AShareIncome; point-in-time, aligned by announcement date; missing -> stock-day missing.",
+              "DAILY_RETURN": "Daily simple return of each A-share stock, decimal, from AShareEODPrices, close-to-close, adjusted for dividends/splits; available after market close; missing -> stock-day missing.",
+              "INDUSTRY_CODE": "Wind industry classification code for each stock, from AShareIndustriesClass, point-in-time; missing -> stock-day missing."
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "Each trading day, new DAILY_RETURN observations update the equal-weighted upstream cost-pressure index and the high-foreign-revenue basket index; their 20-day returns change, which changes the common cost and FX shock terms. The stock-specific exposures and gross margin stability are updated only on disclosure dates, but the daily shock terms ensure the factor changes daily.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. Daily returns use 20-trading-day windows. Financial and segment data use the latest disclosed report period as of the observation day, aligned by actual disclosure date. Records before 2020-01-01 are not read; insufficient windows or report history -> missing.",
+            "comparison": "Cross-sectional comparison of input cost shock resilience: negative of exposure-weighted 20-day upstream cost shock minus foreign-revenue-weighted 20-day FX pressure proxy, multiplied by (1 + historical gross margin volatility). Higher values indicate lower cost pressure, more favorable FX exposure, or more stable gross margins.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The original report mentions memory, commodity, and FX shocks. Because Wind does not provide daily external memory price, commodity price, or USDCNY series, the factor uses A-share equity-based daily proxies: an equal-weighted upstream cost-pressure industry index and a high-foreign-revenue basket index. These proxies are noisy and may reflect other equity market factors; they are research conventions, not direct input prices.",
+              "The upstream cost-pressure industry set {半导体, 煤炭, 石油石化, 基础化工, 有色金属} is a research convention based on Wind industry classification. It is used only to construct the common shock benchmark, not to filter the target universe.",
+              "FOREIGN_REVENUE and TOTAL_REVENUE are aligned to the observation day using the actual report disclosure date from AShareIssuingDatePredict. If the disclosure date is unavailable, the stock-day is missing. This is an upstream data preparation condition.",
+              "Gross margin volatility over the most recent 8 quarters (min 4) proxies the company's design, procurement, and R&D offset capability. It cannot directly observe hedging actions.",
+              "The 20-trading-day window is a research convention to smooth daily noise and approximate the short-term transmission of input cost and FX shocks to gross margins; it is not given in the original report.",
+              "If OPERATING_REVENUE or TOTAL_REVENUE is zero or negative, the corresponding ratio is treated as missing.",
+              "No industry, company, or fixed code filter is applied to the target universe; all stocks with valid data are included. Missing data are not interpolated or backfilled.",
+              "The factor is a common-shock times individual-exposure model. Cross-sectional variation comes from each stock's operating cost ratio, foreign revenue ratio, and gross margin volatility."
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "Plan 2 replaces the unavailable external daily memory price, commodity price, and USDCNY series with A-share equity-based daily proxies: an equal-weighted upstream cost-pressure industry index and a high-foreign-revenue basket index. It also resolves the segment disclosure date gap by aligning FOREIGN_REVENUE and TOTAL_REVENUE to the actual report disclosure date from AShareIssuingDatePredict. The core mechanism (input cost/FX shock exposure and gross margin resilience) is retained; the proxies are explicitly stated as research conventions.",
+            "definition_sha256": "b145fd7d33dc4d954dfa803e3834b17ec5327354758a016f33b9b8cce1e76c8d"
+          },
+          "adjustment": "Plan 2 replaces the unavailable external daily memory price, commodity price, and USDCNY series with A-share equity-based daily proxies: an equal-weighted upstream cost-pressure industry index and a high-foreign-revenue basket index. It also resolves the segment disclosure date gap by aligning FOREIGN_REVENUE and TOTAL_REVENUE to the actual report disclosure date from AShareIssuingDatePredict. The core mechanism (input cost/FX shock exposure and gross margin resilience) is retained; the proxies are explicitly stated as research conventions.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate",
+                  "statement_type",
+                  "oper_rev",
+                  "less_oper_cost",
+                  "tot_oper_rev",
+                  "crncy_code"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "opdate",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "opdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "The original report argues that memory and commodity price increases and FX losses compress gross margins, while company design, procurement, and R&D measures can partially offset the impact. Companies with higher operating cost exposure and foreign revenue exposure are more sensitive to these shocks. Companies with more stable historical gross margins are better at offsetting cost shocks. The factor uses daily A-share upstream industry returns as a proxy for input cost pressure and a high-foreign-revenue basket return as a proxy for FX pressure. It multiplies these common shocks by each stock's own cost and foreign revenue exposures, then adjusts by gross margin volatility. Higher factor values indicate greater resilience (lower cost pressure, favorable FX, or more stable margins).",
+      "formula": "-((OPERATING_COST/OPERATING_REVENUE)*UPSTREAM_SHOCK(DAILY_RETURN,INDUSTRY_CODE,20)-(FOREIGN_REVENUE/TOTAL_REVENUE)*FX_SHOCK(DAILY_RETURN,FOREIGN_REVENUE,TOTAL_REVENUE,20))*(1+STD8Q(GROSS_MARGIN_QUARTERLY))",
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "Each trading day, new DAILY_RETURN observations update the equal-weighted upstream cost-pressure index and the high-foreign-revenue basket index; their 20-day returns change, which changes the common cost and FX shock terms. The stock-specific exposures and gross margin stability are updated only on disclosure dates, but the daily shock terms ensure the factor changes daily.",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有成本上行压缩毛利率、公司通过设计、采购、研发对冲、毛利率变化传导至盈利能力的机制；存储、大宗商品价格和汇率存在日频观测，可按公司成本与汇兑敞口构造日频冲击。不同公司敞口和对冲能力不同，可形成横截面。",
+          "generalization": {
+            "core_mechanism": "上游存储、大宗商品涨价与汇兑损失压缩毛利率，公司设计、采购、研发端对冲能力决定毛利率降幅和盈利韧性。",
+            "generalized_logic": "可推广至有原材料成本、存储等投入品价格和外汇敞口的制造或消费电子公司，以日频投入品价格与汇率变动乘以公司成本或海外收入敞口，衡量成本冲击和毛利率压力；对冲能力用历史毛利率稳定性或费用投入代理。",
+            "removed_constraints": [
+              "解除科沃斯单一公司限制",
+              "解除消费电器行业限制，但需有投入品成本和外汇敞口"
+            ],
+            "retained_constraints": [
+              "需有可观测的投入品价格或汇率变动",
+              "需有公司成本结构或海外收入敞口以映射冲击",
+              "毛利率传导至盈利能力的机制需保留"
+            ],
+            "proxies": [
+              "存储价格可用DRAM或NAND现货、合约价，大宗商品用期货或现货指数，汇兑用人民币汇率；公司敞口用营业成本构成、海外收入占比、外币负债等代理。局限：敞口披露频率低、对冲行为不可直接观测、价格传导有时滞。"
+            ],
+            "daily_driver": "每日存储、大宗商品价格变动和人民币汇率变动，按公司敞口加权形成成本冲击。",
+            "cross_section": "各公司投入品成本占比、海外收入或外币敞口、定价与对冲能力不同，导致同日成本冲击的盈利影响不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"第 422 行 merge_asof 右表需要按 'foreign_avail_date' 全局升序。请在参数中显式使用 .sort_values('foreign_avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "代码额外加入未在公式中定义的排名：InputCostShockResilience"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "4c2c815016dde9e88c6b5191205f5f0dad402e288e43a8fdefb5a65ea3365d8c",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261217T091700_753065Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4c2c815016dde9e88c6b5191205f5f0dad402e288e43a8fdefb5a65ea3365d8c",
+    "source_line_count": 295,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "13_95265_4707729833910999559.md",
+  "source_index": 51
+}

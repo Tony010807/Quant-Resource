@@ -1,0 +1,1075 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 28,
+    "reviewed": 7,
+    "sql": 1,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 24,
+    "started": 1797583745.5606632,
+    "tokens": "输入 74,085  输出 132,949  合计 207,034"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "海外国债利率上行对股票市场的扰动条件",
+      "mechanism": "原文提示，海外国债利率上行对股票产生扰动的核心取决于四点：一是通胀担忧升温，指“短端利率上行+期限溢价下行”的组合；二是利率上行的速度；三是股票本身的估值和拥挤度位置；四是利率上行是否引发广泛的信用风险扩散。目前权益市场更多担忧短端上行持续压制估值，对信用风险广泛扩散引发盈利下修的担忧尚未出现。",
+      "causal_chain": "投资判断：利率上行本身不足以判定股票承压，需看其结构与速度；传导路径：短端上行叠加期限溢价下行→通胀担忧升温→估值压缩；若伴随信用风险扩散→盈利预期下修→形成盈利与估值双杀；预期投资含义：在“短端上行+期限溢价下行、信用利差未走阔”的组合下，承压主要集中在高估值高拥挤股票；一旦信用风险扩散，则转为全市场盈利下修风险。",
+      "observable_variables": [
+        "2Y美债收益率",
+        "期限溢价",
+        "10Y-2Y期限利差",
+        "利率上行速度（变化率）",
+        "股票估值分位数",
+        "交易拥挤度",
+        "信用利差"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s35"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确利率上行对股票扰动取决于短端与期限溢价组合、利率上行速度、股票估值与拥挤度、信用风险是否扩散，具备条件化传导；2Y/10Y收益率、期限利差、信用利差、估值与换手可日频更新；个股估值、拥挤度、久期差异可形成同日截面比较。",
+      "generalization": {
+        "core_mechanism": "短端利率上行叠加期限溢价下行→通胀担忧升温→高估值高拥挤股票估值压缩；若信用利差走阔并引发信用风险扩散→盈利预期下修→全市场压力上升。",
+        "generalized_logic": "对任何具备主权利率、信用利差和股票估值/拥挤度数据的市场，可构建“利率冲击×估值/拥挤度”的条件因子；信用未扩散时主要压估值，信用扩散时转向盈利风险。",
+        "removed_constraints": [
+          "美国或海外市场限制",
+          "标普500成分限制",
+          "特定报告时点限制"
+        ],
+        "retained_constraints": [
+          "需区分短端利率与期限溢价",
+          "需保留利率上行速度条件",
+          "需保留信用利差是否扩散条件",
+          "估值与拥挤度需同口径"
+        ],
+        "proxies": [
+          "2Y美债收益率变化",
+          "10Y-2Y期限利差",
+          "高收益/投资级信用利差",
+          "个股PE/PB历史分位",
+          "换手率或成交额拥挤度",
+          "个股利率beta或久期代理"
+        ],
+        "daily_driver": "每日2Y/10Y收益率、期限利差、信用利差、个股估值与换手变化。",
+        "cross_section": "个股估值分位、交易拥挤度、久期或利率beta差异。"
+      }
+    },
+    {
+      "entity": "桐昆股份（长丝、PTA与浙石化）",
+      "mechanism": "长丝及PTA行业格局优化、新增产能受限，盈利预计实现长周期提升；参股的浙石化盈利改善带来价值重估；下游需求回暖叠加旺季催化，带来业绩弹性。",
+      "causal_chain": "投资判断：供给端新增产能受限叠加格局优化，使盈利中枢上移；传导路径：新增产能受限→行业开工与价差改善→长周期盈利提升；浙石化盈利改善→投资收益与资产重估；下游需求回暖与旺季→业绩弹性释放；预期投资含义：供给约束与旺季叠加的时点对应盈利与估值双升。",
+      "observable_variables": [
+        "长丝价差",
+        "PTA价差",
+        "行业新增产能投放",
+        "浙石化盈利",
+        "下游需求与旺季景气"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s68"
+        },
+        {
+          "source_id": "report_s69"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有新增产能受限、行业格局优化→长丝/PTA价差与盈利中枢提升的传导；长丝、PTA价格与价差、开工率、库存可日频或高频更新；可按个股产品结构、产能弹性和一体化程度形成截面差异。",
+      "generalization": {
+        "core_mechanism": "长丝及PTA新增产能受限、行业格局优化→产品价差与开工改善→盈利中枢上移；下游需求回暖与旺季放大业绩弹性。",
+        "generalized_logic": "对化纤/PTA链公司，按产品价差暴露和产能约束构建盈利弹性因子；不限定桐昆股份，参股浙石化收益可移除或作为非必要项。",
+        "removed_constraints": [
+          "桐昆股份单一公司限制",
+          "浙石化参股收益限制",
+          "特定旺季时点限制"
+        ],
+        "retained_constraints": [
+          "需有长丝/PTA产品价差数据",
+          "需有产能投放与开工数据",
+          "供给约束是必要条件"
+        ],
+        "proxies": [
+          "长丝-PTA价差",
+          "PTA加工费",
+          "行业开工率",
+          "库存天数",
+          "个股长丝/PTA收入占比与产能弹性"
+        ],
+        "daily_driver": "每日或高频产品价格、价差、开工与库存变化。",
+        "cross_section": "个股长丝/PTA收入占比、产能弹性、一体化程度差异。"
+      }
+    },
+    {
+      "entity": "贝壳-W（存量房与新房平台）",
+      "mechanism": "二手房市场交易活跃度提升，公司作为平台充分受益；存量房平台货币化率稳中有升；新房在行业调整中保持份额，贡献利润率持续修复。",
+      "causal_chain": "投资判断：平台型经纪商受益于交易活跃度而非房价方向；传导路径：二手房交易活跃度提升→平台成交额增长；货币化率稳中有升→收入弹性放大；新房份额保持与贡献利润率修复→盈利质量改善；预期投资含义：交易活跃度上行期平台盈利与估值同步修复。",
+      "observable_variables": [
+        "二手房市场交易活跃度",
+        "存量房平台货币化率",
+        "新房业务市场份额",
+        "新房贡献利润率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s72"
+        },
+        {
+          "source_id": "report_s73"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "二手房交易活跃度提升→平台成交额增长，货币化率稳中有升放大收入，新房份额与贡献利润率修复改善盈利质量；城市二手房/新房成交可日频更新；可按个股存量房/新房业务暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "二手房交易活跃度提升→平台成交额增长；货币化率稳中有升放大收入弹性；新房份额保持与贡献利润率修复改善盈利质量。",
+        "generalized_logic": "对房地产经纪、交易平台及交易服务商，按存量房与新房成交暴露构建交易活跃度敏感度；不限定贝壳-W。",
+        "removed_constraints": [
+          "贝壳-W单一公司限制",
+          "港股上市地限制",
+          "特定报告时点限制"
+        ],
+        "retained_constraints": [
+          "需有同口径二手房/新房成交数据",
+          "平台货币化率与业务结构是必要条件"
+        ],
+        "proxies": [
+          "城市二手房成交套数或面积",
+          "新房成交套数或面积",
+          "经纪业务收入占比",
+          "货币化率",
+          "新房贡献利润率"
+        ],
+        "daily_driver": "每日城市二手房/新房成交套数或面积，带看、挂牌等高频指标可辅助。",
+        "cross_section": "个股存量房/新房业务收入占比、区域布局、货币化率差异。"
+      }
+    },
+    {
+      "entity": "全球与跨境资金流向",
+      "mechanism": "全球资金流入货币市场基金，新兴股市与发达股市均获流入；固收基金方面美国债市流入明显，本周流入117.8亿美元；权益基金方面中国股市流入2.1亿美元。截至2026/8/26，外资持续流入而内资整体流出中国股市；海外主动基金过去一周流入0.4亿美元，海外被动基金流入14.2亿美元；外资流入13.7亿美元、内资流出12.8亿美元。美股资金大幅流入科技、材料和基建，金融板块较大流出；中国股市资金流入科技、房地产和基建。",
+      "causal_chain": "投资判断：跨境资金流向反映不同市场与行业间的边际配置意愿；传导路径：外资与被动资金流入→中国股市边际增量资金；内资流出→对冲部分增量；行业层面资金流方向→对应行业相对表现；预期投资含义：外资与被动资金流的方向与规模，可作为市场与行业相对配置的同步观测信号。",
+      "observable_variables": [
+        "全球货币市场基金资金流",
+        "美国债市资金流",
+        "中国股市权益基金资金流",
+        "外资流入/内资流出规模",
+        "海外主动基金与被动基金资金流",
+        "美股分行业资金流",
+        "中国股市分行业资金流"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s43"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0024",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "外资/被动资金流入→边际增量资金，内资流出形成对冲，行业资金流方向→行业相对表现的传导成立；个股北向持股变化、ETF份额变化可日频更新；可按个股外资与被动资金暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "外资与被动资金流入提供边际增量资金，内资流出形成对冲；行业或个股资金流方向影响相对表现。",
+        "generalized_logic": "对任何具备日频个股资金流、北向持股或ETF份额变化的市场，可按外资与被动资金净流入强度构建资金流因子；不限定中国股市或特定周度跟踪。",
+        "removed_constraints": [
+          "周度跟踪限制",
+          "全球货币市场基金与美国债市流向前置条件",
+          "特定报告日限制"
+        ],
+        "retained_constraints": [
+          "需区分外资/内资与主动/被动资金",
+          "资金流方向与规模需同口径",
+          "需避免与价格动量混淆"
+        ],
+        "proxies": [
+          "个股北向持股变化",
+          "ETF份额变化",
+          "行业ETF资金流",
+          "成交额中主动买卖差"
+        ],
+        "daily_driver": "每日个股北向净买入或持股变化、ETF申赎、行业ETF资金流。",
+        "cross_section": "个股外资持股比例变化、被动资金暴露、行业资金流暴露差异。"
+      }
+    },
+    {
+      "entity": "全球资产估值分位与ERP（股债性价比）",
+      "mechanism": "市盈率分位数角度，上证指数估值分位数低于标普500和法国CAC40，高于德国DAX和沪深300，达到过去10年的78.3%，但从PE绝对水平看，上证指数、沪深300和恒生国企的估值依旧大幅低于美股；ERP角度，巴西圣保罗、沪深300和上证指数的ERP分位数仍然较高，从股债性价比角度中国股市相比全球仍有较好配置价值。标普500、道琼斯、纳斯达克和欧洲斯托克600的ERP分位数分别为2%、12%、16%、2%。",
+      "causal_chain": "投资判断：估值分位与ERP分位共同刻画股债性价比；传导路径：ERP分位高→相对债券的预期回报补偿更充分→吸引配置资金；PE绝对水平低→估值下行风险较小；预期投资含义：ERP分位与PE绝对水平的组合，可用于跨市场相对配置与估值修复空间的判断。",
+      "observable_variables": [
+        "各指数PE分位数",
+        "各指数PE绝对水平",
+        "各指数ERP分位数",
+        "动态风险调整后收益分位数"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s45"
+        },
+        {
+          "source_id": "report_s46"
+        }
+      ],
+      "candidate_id": "candidate_0025",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "估值分位与ERP分位→股债性价比→配置资金→相对收益与估值修复的传导成立；价格、估值和利率可日频更新；可按个股估值分位与ERP形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "估值分位与ERP分位刻画股债性价比；ERP分位高、PE绝对水平低→配置资金吸引力上升→相对收益与估值修复空间。",
+        "generalized_logic": "对任何有盈利、价格和利率数据的股票，可按PE/PB历史分位与ERP分位构建跨市场或跨股估值性价比因子；不限定标普500、沪深300等指数。",
+        "removed_constraints": [
+          "指数成分限制",
+          "特定全球指数比较限制",
+          "特定报告日限制"
+        ],
+        "retained_constraints": [
+          "需有同口径盈利与无风险利率",
+          "ERP需用一致盈利收益率计算",
+          "行业可比性需保留"
+        ],
+        "proxies": [
+          "个股PE/PB历史分位",
+          "ERP=1/PE-10Y国债收益率",
+          "动态风险调整后收益分位"
+        ],
+        "daily_driver": "每日价格、估值分位、国债收益率变化。",
+        "cross_section": "个股估值分位与ERP差异。"
+      }
+    },
+    {
+      "entity": "全球资产风险情绪与期权情绪指标",
+      "mechanism": "美股方面，标普500位于20日均线下方，本周认沽认购比例较上周下降，美国散户看涨比例为32.92%、环比下降2.55%；A股期权持仓层面，截至2026/8/28沪深300 10月看涨期权持仓增量全线放大，呈平值与虚值多点集中特征，相关合约活跃度明显提升；隐含波动率层面，平值隐波稳中微降、高行权价隐波仍处相对高位，曲线结构趋于平缓，短期波动预期持续降温。",
+      "causal_chain": "投资判断：情绪与期权结构指标刻画短期风险偏好与波动预期；传导路径：认沽认购比例下降、散户看涨比例回落→风险偏好降温；看涨期权持仓集中放大与隐波曲线趋平→短期波动预期降温；预期投资含义：情绪指标与隐波结构可用于判断短期市场波动与风险偏好的方向。",
+      "observable_variables": [
+        "标普500相对20日均线位置",
+        "认沽认购比例",
+        "美国散户看涨比例",
+        "沪深300看涨期权持仓增量",
+        "平值隐含波动率",
+        "高行权价隐含波动率",
+        "隐含波动率曲线结构"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s47"
+        },
+        {
+          "source_id": "report_s48"
+        }
+      ],
+      "candidate_id": "candidate_0026",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "认沽认购比例、散户看涨比例、期权持仓与隐含波动率结构→风险偏好与短期波动预期的传导成立；期权持仓、隐波、偏斜可日频更新；可按个股期权情绪与风险偏好敏感度形成截面差异。",
+      "generalization": {
+        "core_mechanism": "认沽认购比例、看涨比例、期权持仓与隐含波动率结构变化→风险偏好与短期波动预期变化。",
+        "generalized_logic": "对任何有期权或高频情绪数据的股票，可按个股期权偏斜、隐含波动率、持仓变化构建情绪因子；不限定标普500或沪深300。",
+        "removed_constraints": [
+          "美股/A股指数限制",
+          "特定周度时点限制",
+          "20日均线等具体技术条件"
+        ],
+        "retained_constraints": [
+          "需有可比的期权或情绪指标",
+          "隐含波动率曲线结构需同口径"
+        ],
+        "proxies": [
+          "个股期权认沽认购比",
+          "隐含波动率与偏斜",
+          "期权持仓量变化",
+          "换手率与散户情绪代理"
+        ],
+        "daily_driver": "每日期权持仓、认沽认购比、隐含波动率与偏斜变化。",
+        "cross_section": "个股期权情绪与风险偏好敏感度差异。"
+      }
+    },
+    {
+      "entity": "大宗商品期限结构与现货紧缺度",
+      "mechanism": "本周大宗商品期限结构延续现货偏紧特征：原油价格宽幅震荡，近远月价差维持在常态区间，期限结构整体保持清晰的Backwardation形态，地缘扰动下现货溢价特征延续；沪铜价格创阶段新高，近月升水再度走阔，期限结构曲线全线显著上移，陡峭的Backwardation结构进一步巩固，现货端紧缺格局持续深化。",
+      "causal_chain": "投资判断：期限结构形态反映现货紧缺程度；传导路径：近月升水走阔、Backwardation陡峭化→现货紧缺深化→商品价格获得支撑；原油现货溢价延续→地缘扰动下的风险溢价维持；预期投资含义：近远月价差与期限结构斜率可作为商品价格方向与紧缺程度的观测变量。",
+      "observable_variables": [
+        "原油近远月价差",
+        "原油期限结构形态",
+        "沪铜近月升水",
+        "沪铜期限结构斜率",
+        "现货溢价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s48"
+        }
+      ],
+      "candidate_id": "candidate_0027",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "近远月价差与Backwardation陡峭化→现货紧缺深化→商品价格支撑→商品生产商盈利的传导成立；期货近远月价差与期限结构斜率可日频更新；可按个股商品收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "近月升水走阔、Backwardation陡峭化→现货紧缺深化→商品价格获得支撑→商品生产商盈利改善。",
+        "generalized_logic": "对任何有期货期限结构的商品，可按个股商品收入暴露×期限结构斜率构建现货紧缺敏感度；不限定原油或沪铜。",
+        "removed_constraints": [
+          "原油与沪铜特定品种限制",
+          "本周时点限制"
+        ],
+        "retained_constraints": [
+          "需有同品种期货近远月价格",
+          "需有个股商品收入暴露",
+          "期限结构形态是必要条件"
+        ],
+        "proxies": [
+          "近远月价差",
+          "期限结构斜率",
+          "现货升水",
+          "库存水平",
+          "个股商品收入占比"
+        ],
+        "daily_driver": "每日期货近远月价差与期限结构斜率变化。",
+        "cross_section": "个股商品收入暴露与套保差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "复盘美国过去几轮投资浪潮可见，美债利率的周期性高点往往稍滞后于投资增速的二阶导拐点，并大幅领先于一阶导拐点（互联网投资期1999Q4、基建地产投资期2006Q2）。本轮AI投资浪潮自2023H2启动，根据Factset预测，北美4家CSP资本开支增速二阶导预计2026Q4出现，2027年增速回落但仍维持40%以上；自下而上的费城联储与CBO预测也显示美国国内固定资产投资增速在2026Q4见顶。因此中性假设下，美债利率年内在投资内生需求驱动下仍易上难下，明年存在下行空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有“资本开支增速二阶导拐点→融资需求边际变化→美债利率周期性高点”的宏观择时判断，但核心驱动是季度资本开支及预测的二阶导，日频只有10Y收益率本身，无法每日新增刻画二阶导拐点；用日收益率变化替代会变成利率动量，不是原文机制。原文落脚于美债利率宏观共同值，未给出个股对资本开支二阶导的差异化敞口。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "如果AI投资的ROI受制于现金流出现明显下修，那么利率上行的内生驱动力将受到挑战；反之，如果AI投资向更广泛行业扩散导致融资需求进一步上升，利率上行周期的持续性可能仍强。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "ROI或经营性现金流恶化→资本开支与融资需求下降→利率上行驱动减弱的传导成立，但ROI、CSP经营现金流、资本开支指引均为季度或事件披露，日频股价不能直接刻画；原文落脚于利率上行驱动，CSP样本仅作宏观证据，未形成个股相对收益规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "截至2026Q2，标普500中与AI高相关的信息技术、电信行业capex增速领涨（60%+），处于2010年以来100%分位；可选消费capex增速接近50%，处于97%分位；工业capex增速提升明显，最新值5.9%，处于53%分位；更上游原材料仍处下行周期。原文把它们作为AI投资是否向更广泛行业扩散、进而决定利率上行周期持续性的证据。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "行业扩散度→总融资需求→利率周期持续性的逻辑成立，但分行业capex增速及历史分位为季度数据，不能日频更新；扩散度是行业共同值，若按行业映射到股票，同行业股票取值相同，不能形成个股同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "会议前市场对美联储主席的抗通胀立场表示怀疑，并对其市场沟通模糊的不确定性要求更高的利率溢价；本次讲话对通胀的重视在一定程度上打消了市场对其独立性的担忧。往后看，真正决定货币政策立场的是AI对经济影响的结论更清晰，通胀预期的节奏以及未来AI需求的增速变化可能是领先于货币政策周期的变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "政策沟通清晰度→独立性溢价→短端利率与期限结构的传导成立，但沟通事件稀疏，独立性溢价不可直接日频观测；2Y收益率和期限利差日频变化只是市场结果，不能每日新增刻画沟通清晰度。原文为宏观政策共同冲击，未给出个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "近期美债利率波动一方面受美国财政问题以及AI长期贡献的结构性扰动，另一方面受经济数据和货币政策预期变化的周期性扰动；本轮美债长端利率上行背后的财政持续性是主要矛盾，财政问题难以解决同样构成美债对大类资产的灰犀牛风险。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "将利率波动拆分为财政/AI结构性成分与经济数据/政策预期周期性成分具有投资判断，但财政、AI长期贡献、经济数据均非日频，日频收益率无法直接完成该分解；原文为宏观共同值，无个股截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "预计9月市场反弹延续：短期AI链产业仍有积极催化，推动超跌反弹延续，但远期产业景气有波折的担忧未有效缓解，科技板块或进入季度级震荡调整；行情风格从科技单边领涨转向更加均衡，非科技方向跑赢窗口拉长，有景气改善线索的方向有望获取超额收益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "科技单边领涨转向均衡、非科技景气改善方向跑赢的风格轮动具备截面比较基础，但短期产业催化与远期景气担忧并非日频可观测，日频相对收益只是结果，不能直接刻画原文机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "配置建议（1）：AI链内部更加关注国产算力链、非机构重仓方向；原文同时以浪潮信息为例，指出国内CSP大厂资本开支上行、公司市占率高带来确定性受益，超节点整机柜交付提升利润率，国产芯片超节点Q3落地在即。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "国内CSP资本开支上行→国产算力链订单→收入与利润率改善，以及机构低配方向弹性更大的传导成立，个股可按国产算力暴露和机构持仓形成截面差异；但CSP资本开支、订单、超节点落地、机构持仓均为季度或事件数据，日频股价不能直接刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "配置建议（2）：关注创新药、化工等景气改善赛道；并指出有景气改善线索的方向有望获取超额收益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "景气边际改善→盈利预期上修→相对收益的传导成立，行业与个股可形成截面差异；但创新药景气无日频口径，化工产品价格虽可日频但只覆盖部分，原文未给出可日频更新的综合景气指标。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "配置建议（3）：布局出海制造、消费盈利拐点、地产后周期等方向，关注低估值央企及非银金融的估值修复机会。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "出海制造、消费盈利拐点、地产后周期、低估值央企与非银估值修复各自具备投资逻辑，但多为季度或事件驱动；日频估值只覆盖低估值央企/非银部分，不能完整刻画原文多条修复线索。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "国内CSP大厂资本开支上行，公司市占率高，确定性受益；超节点整机柜交付提升利润率，国产芯片超节点Q3落地在即。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "CSP资本开支上行→服务器订单放量→收入增长，超节点整机柜交付→产品结构改善→利润率上行的传导成立，服务器公司可按CSP暴露和市占率形成截面差异；但资本开支、订单、超节点落地均为季度或事件数据，日频股价不能直接刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "订单端提速，全球客户份额持续提升；口服GLP-1产业趋势强化，小分子规模化生产平台优势迎来重估；新兴业务增长及中后期管线转化带来额外弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "订单提速与全球客户份额提升→收入确定性，口服GLP-1产业趋势→小分子产能重估，中后期管线转化→新兴业务增量的传导成立，CDMO公司可按订单与管线暴露形成截面差异；但在手订单、客户份额、管线转化为季度或事件数据，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "高附加值船型占比提升，利润率趋势向上；全球造船产能刚性紧张，公司订单有望快速放量；产能扩张及低速机外销构成第二成长曲线。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "全球造船产能刚性紧张→新船订单与船价上行，高附加值船型占比提升→利润率上行，产能扩张与低速机外销→第二成长曲线的传导成立，造船公司可按船型结构与订单弹性形成截面差异；但新船订单、船价、产能扩张为月度或事件数据，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "出海为核心驱动力，海外水泥量价齐升；产能密集投放，全球化布局加速推进，成长路径清晰。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外产能密集投放→海外销量增长，海外水泥价格上行→单位盈利提升的传导成立，水泥公司可按海外收入与产能暴露形成截面差异；但海外水泥量价多为月度或周度数据，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "盈利进入上行通道，竞争格局优化；扫地机海内外份额领先，洗地机与割草机新业务加速放量，海外成长空间广阔。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "竞争格局优化→费用率与价格压力缓解→盈利上行，新业务放量与海外扩张→收入增速抬升的传导成立，公司可按份额与新业务暴露形成截面差异；但份额、新业务放量、毛利率多为季度或月度数据，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "负债成本与利差表现优于同业；OPAT改善趋势明确，中期视角下银保渠道的相对优势依然显著；高股息特征获市场广泛认可，兼具防御性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "负债成本与利差优势→盈利与内含价值稳定，银保渠道优势→新业务价值贡献，高股息→防御属性的传导成立，保险公司可按利差与股息率形成截面差异；但负债成本、利差、OPAT、银保占比为季度数据，股息率虽日频但非核心利差机制，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "化学工程领域竞争力突出，经营质量行业领先；煤化工支撑公司工程业务体量；化工实业产品陆续投产，增加公司利润弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "煤化工项目订单→工程业务收入稳定，化工实业产品投产→新增利润弹性的传导成立，公司可按订单与实业投产暴露形成截面差异；但煤化工订单、实业投产为季度或事件数据，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0020",
+      "mechanism": "基本面预期的正向修复可见度提升，手机高端化持续推进，盈利质量改善；IoT出海加速，汽车新车型蓄势，且具有AI与芯片全栈优势。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "手机高端化→ASP与毛利率提升，IoT出海→收入增量，汽车新车型→第二增长曲线的传导成立，公司可按高端化与新业务暴露形成截面差异；但手机销量、IoT收入、汽车交付为季度或月度数据，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "8月制造业PMI 49.8%、环比上行0.6个百分点，仍处荣枯线以下，反映极端天气扰动仍在，但未出现更低读数；新订单指数回升2.1个百分点至50.6%，内需订单上行2.3个百分点至50.7%，新出口订单上行0.5个百分点至50.1%；采购量指数回升1.1个百分点至50.5%，上行幅度大于生产指数的0.5个百分点至50.4%，指向企业经营情况边际好转。展望9月后，伴随天气扰动趋弱、存量政策落地、项目下达加快、前期企业盈利改善的滞后传导，经济有望延续边际修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "PMI分项中内需订单与采购量相对生产的修复→企业经营边际好转→经济边际修复的传导成立，但PMI为月度调查数据，日频高指标不能直接替代；PMI为宏观共同值，不能形成个股同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0022",
+      "mechanism": "8月消费品行业PMI仍位于收缩区间（49%），但边际上景气回升幅度最大、较前月上行1.2个百分点，或反映内需积极改善的影响；高技术制造业景气下行0.4个百分点至52.9%，装备制造业PMI持平51.4%，或与AI景气阶段性调整有关；高耗能行业PMI回升0.9个百分点至47.9%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "消费品行业PMI回升与高技术制造业PMI走平或回落→内需相对AI景气的剪刀差→相对收益的传导成立，行业间可形成截面比较；但行业PMI为月度调查数据，日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0023",
+      "mechanism": "8月部分地区受暴雨台风等极端天气影响，建筑业施工进度放缓，建筑业PMI进一步回落0.1个百分点至46.9%；服务业PMI在低基数上未反弹，稳定在49.3%；结构上批发、零售、资本市场服务等行业商务活动指数低于临界点，行业景气度偏弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "极端天气扰动→建筑业施工放缓、服务业低基数未反弹的传导成立，但建筑业与服务业PMI为月度数据，日频信号不成立；非制造业PMI为宏观共同值，不能形成个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0028",
+      "mechanism": "中国1-7月工业企业利润累计同比稳健扩张，增速为+17.6%，但7月单月边际放缓。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "累计利润稳健与单月利润边际放缓→盈利动能变化的传导成立，但工业企业利润为月度数据，日频信号不成立；该指标为总量或行业层面，不能直接形成个股同日截面差异。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文提示，海外国债利率上行对股票产生扰动的核心取决于四点：一是通胀担忧升温，指“短端利率上行+期限溢价下行”的组合；二是利率上行的速度；三是股票本身的估值和拥挤度位置；四是利率上行是否引发广泛的信用风险扩散。目前权益市场更多担忧短端上行持续压制估值，对信用风险广泛扩散引发盈利下修的担忧尚未出现。",
+      "reason": "The core mechanism requires daily overseas short-end rates, term premium, rate-change speed, and credit spreads. The provided Wind A-share table index contains no US Treasury yield, term-premium, or credit-spread series, so the common rate shock cannot be measured. Using only A-share valuation and turnover would drop the rate-shock mechanism and no longer test the original condition.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确利率上行对股票扰动取决于短端与期限溢价组合、利率上行速度、股票估值与拥挤度、信用风险是否扩散，具备条件化传导；2Y/10Y收益率、期限利差、信用利差、估值与换手可日频更新；个股估值、拥挤度、久期差异可形成同日截面比较。",
+          "generalization": {
+            "core_mechanism": "短端利率上行叠加期限溢价下行→通胀担忧升温→高估值高拥挤股票估值压缩；若信用利差走阔并引发信用风险扩散→盈利预期下修→全市场压力上升。",
+            "generalized_logic": "对任何具备主权利率、信用利差和股票估值/拥挤度数据的市场，可构建“利率冲击×估值/拥挤度”的条件因子；信用未扩散时主要压估值，信用扩散时转向盈利风险。",
+            "removed_constraints": [
+              "美国或海外市场限制",
+              "标普500成分限制",
+              "特定报告时点限制"
+            ],
+            "retained_constraints": [
+              "需区分短端利率与期限溢价",
+              "需保留利率上行速度条件",
+              "需保留信用利差是否扩散条件",
+              "估值与拥挤度需同口径"
+            ],
+            "proxies": [
+              "2Y美债收益率变化",
+              "10Y-2Y期限利差",
+              "高收益/投资级信用利差",
+              "个股PE/PB历史分位",
+              "换手率或成交额拥挤度",
+              "个股利率beta或久期代理"
+            ],
+            "daily_driver": "每日2Y/10Y收益率、期限利差、信用利差、个股估值与换手变化。",
+            "cross_section": "个股估值分位、交易拥挤度、久期或利率beta差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "长丝及PTA行业格局优化、新增产能受限，盈利预计实现长周期提升；参股的浙石化盈利改善带来价值重估；下游需求回暖叠加旺季催化，带来业绩弹性。",
+      "reason": "The mechanism requires daily long-fiber/PTA spreads, PTA processing fees, industry capacity additions, and inventory conditions. These commodity and operating data are not available in the provided Wind A-share table index. Financial statement product mix is low-frequency and cannot provide the daily product-spread trigger required by the mechanism.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有新增产能受限、行业格局优化→长丝/PTA价差与盈利中枢提升的传导；长丝、PTA价格与价差、开工率、库存可日频或高频更新；可按个股产品结构、产能弹性和一体化程度形成截面差异。",
+          "generalization": {
+            "core_mechanism": "长丝及PTA新增产能受限、行业格局优化→产品价差与开工改善→盈利中枢上移；下游需求回暖与旺季放大业绩弹性。",
+            "generalized_logic": "对化纤/PTA链公司，按产品价差暴露和产能约束构建盈利弹性因子；不限定桐昆股份，参股浙石化收益可移除或作为非必要项。",
+            "removed_constraints": [
+              "桐昆股份单一公司限制",
+              "浙石化参股收益限制",
+              "特定旺季时点限制"
+            ],
+            "retained_constraints": [
+              "需有长丝/PTA产品价差数据",
+              "需有产能投放与开工数据",
+              "供给约束是必要条件"
+            ],
+            "proxies": [
+              "长丝-PTA价差",
+              "PTA加工费",
+              "行业开工率",
+              "库存天数",
+              "个股长丝/PTA收入占比与产能弹性"
+            ],
+            "daily_driver": "每日或高频产品价格、价差、开工与库存变化。",
+            "cross_section": "个股长丝/PTA收入占比、产能弹性、一体化程度差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "二手房市场交易活跃度提升，公司作为平台充分受益；存量房平台货币化率稳中有升；新房在行业调整中保持份额，贡献利润率持续修复。",
+      "reason": "The mechanism requires daily city-level second-hand and new-home transaction activity, platform monetization, and contribution-margin data. The provided Wind A-share table index contains no daily housing transaction or brokerage-platform operating data, and low-frequency financial statements cannot provide the required daily transaction-activity signal.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "二手房交易活跃度提升→平台成交额增长，货币化率稳中有升放大收入，新房份额与贡献利润率修复改善盈利质量；城市二手房/新房成交可日频更新；可按个股存量房/新房业务暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "二手房交易活跃度提升→平台成交额增长；货币化率稳中有升放大收入弹性；新房份额保持与贡献利润率修复改善盈利质量。",
+            "generalized_logic": "对房地产经纪、交易平台及交易服务商，按存量房与新房成交暴露构建交易活跃度敏感度；不限定贝壳-W。",
+            "removed_constraints": [
+              "贝壳-W单一公司限制",
+              "港股上市地限制",
+              "特定报告时点限制"
+            ],
+            "retained_constraints": [
+              "需有同口径二手房/新房成交数据",
+              "平台货币化率与业务结构是必要条件"
+            ],
+            "proxies": [
+              "城市二手房成交套数或面积",
+              "新房成交套数或面积",
+              "经纪业务收入占比",
+              "货币化率",
+              "新房贡献利润率"
+            ],
+            "daily_driver": "每日城市二手房/新房成交套数或面积，带看、挂牌等高频指标可辅助。",
+            "cross_section": "个股存量房/新房业务收入占比、区域布局、货币化率差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0024",
+      "mechanism": "全球资金流入货币市场基金，新兴股市与发达股市均获流入；固收基金方面美国债市流入明显，本周流入117.8亿美元；权益基金方面中国股市流入2.1亿美元。截至2026/8/26，外资持续流入而内资整体流出中国股市；海外主动基金过去一周流入0.4亿美元，海外被动基金流入14.2亿美元；外资流入13.7亿美元、内资流出12.8亿美元。美股资金大幅流入科技、材料和基建，金融板块较大流出；中国股市资金流入科技、房地产和基建。",
+      "reason": "The mechanism requires distinguishing foreign versus domestic and active versus passive fund flows. The provided Wind A-share table index contains no northbound holdings, ETF creation/redemption, or foreign-flow table. AShareMoneyflow order-size categories do not identify foreign or passive flows and cannot satisfy the retained constraints.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0024",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "外资/被动资金流入→边际增量资金，内资流出形成对冲，行业资金流方向→行业相对表现的传导成立；个股北向持股变化、ETF份额变化可日频更新；可按个股外资与被动资金暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "外资与被动资金流入提供边际增量资金，内资流出形成对冲；行业或个股资金流方向影响相对表现。",
+            "generalized_logic": "对任何具备日频个股资金流、北向持股或ETF份额变化的市场，可按外资与被动资金净流入强度构建资金流因子；不限定中国股市或特定周度跟踪。",
+            "removed_constraints": [
+              "周度跟踪限制",
+              "全球货币市场基金与美国债市流向前置条件",
+              "特定报告日限制"
+            ],
+            "retained_constraints": [
+              "需区分外资/内资与主动/被动资金",
+              "资金流方向与规模需同口径",
+              "需避免与价格动量混淆"
+            ],
+            "proxies": [
+              "个股北向持股变化",
+              "ETF份额变化",
+              "行业ETF资金流",
+              "成交额中主动买卖差"
+            ],
+            "daily_driver": "每日个股北向净买入或持股变化、ETF申赎、行业ETF资金流。",
+            "cross_section": "个股外资持股比例变化、被动资金暴露、行业资金流暴露差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0026",
+      "mechanism": "美股方面，标普500位于20日均线下方，本周认沽认购比例较上周下降，美国散户看涨比例为32.92%、环比下降2.55%；A股期权持仓层面，截至2026/8/28沪深300 10月看涨期权持仓增量全线放大，呈平值与虚值多点集中特征，相关合约活跃度明显提升；隐含波动率层面，平值隐波稳中微降、高行权价隐波仍处相对高位，曲线结构趋于平缓，短期波动预期持续降温。",
+      "reason": "The mechanism relies on option put-call ratios, retail bullishness, option open interest, implied volatility, and volatility skew. No A-share option-chain or implied-volatility table is present in the provided Wind table index. Substituting turnover or moving-average technical indicators would change the mechanism rather than quantify the original option-sentiment logic.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0026",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "认沽认购比例、散户看涨比例、期权持仓与隐含波动率结构→风险偏好与短期波动预期的传导成立；期权持仓、隐波、偏斜可日频更新；可按个股期权情绪与风险偏好敏感度形成截面差异。",
+          "generalization": {
+            "core_mechanism": "认沽认购比例、看涨比例、期权持仓与隐含波动率结构变化→风险偏好与短期波动预期变化。",
+            "generalized_logic": "对任何有期权或高频情绪数据的股票，可按个股期权偏斜、隐含波动率、持仓变化构建情绪因子；不限定标普500或沪深300。",
+            "removed_constraints": [
+              "美股/A股指数限制",
+              "特定周度时点限制",
+              "20日均线等具体技术条件"
+            ],
+            "retained_constraints": [
+              "需有可比的期权或情绪指标",
+              "隐含波动率曲线结构需同口径"
+            ],
+            "proxies": [
+              "个股期权认沽认购比",
+              "隐含波动率与偏斜",
+              "期权持仓量变化",
+              "换手率与散户情绪代理"
+            ],
+            "daily_driver": "每日期权持仓、认沽认购比、隐含波动率与偏斜变化。",
+            "cross_section": "个股期权情绪与风险偏好敏感度差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0027",
+      "mechanism": "本周大宗商品期限结构延续现货偏紧特征：原油价格宽幅震荡，近远月价差维持在常态区间，期限结构整体保持清晰的Backwardation形态，地缘扰动下现货溢价特征延续；沪铜价格创阶段新高，近月升水再度走阔，期限结构曲线全线显著上移，陡峭的Backwardation结构进一步巩固，现货端紧缺格局持续深化。",
+      "reason": "The mechanism requires daily futures near-month versus far-month spreads and term-structure slopes for commodities. The provided Wind A-share table index contains no commodity futures term-structure table. Low-frequency revenue exposure alone cannot generate a daily commodity-scarcity signal and would not preserve the original mechanism.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0027",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "近远月价差与Backwardation陡峭化→现货紧缺深化→商品价格支撑→商品生产商盈利的传导成立；期货近远月价差与期限结构斜率可日频更新；可按个股商品收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "近月升水走阔、Backwardation陡峭化→现货紧缺深化→商品价格获得支撑→商品生产商盈利改善。",
+            "generalized_logic": "对任何有期货期限结构的商品，可按个股商品收入暴露×期限结构斜率构建现货紧缺敏感度；不限定原油或沪铜。",
+            "removed_constraints": [
+              "原油与沪铜特定品种限制",
+              "本周时点限制"
+            ],
+            "retained_constraints": [
+              "需有同品种期货近远月价格",
+              "需有个股商品收入暴露",
+              "期限结构形态是必要条件"
+            ],
+            "proxies": [
+              "近远月价差",
+              "期限结构斜率",
+              "现货升水",
+              "库存水平",
+              "个股商品收入占比"
+            ],
+            "daily_driver": "每日期货近远月价差与期限结构斜率变化。",
+            "cross_section": "个股商品收入暴露与套保差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "IndustryRelativeHistoricalValuationPercentile",
+      "entity": "A-share stocks with valid daily PE(TTM), PB(MRQ), point-in-time industry classification, and at least 250 valid observations in the trailing 750 trading-day window",
+      "family": "Valuation",
+      "logic": "The report argues that low valuation percentiles and low absolute PE levels indicate more valuation-repair space and better stock-bond relative value. At the stock level, a stock whose PE and PB are low relative to its own recent history and also cheap versus its industry peers has more room for valuation repair. Daily PE and PB updates create stock-specific historical percentiles, while point-in-time industry classification is used to remove cross-industry valuation-level differences. The factor therefore measures relative valuation cheapness, not a market-wide timing signal.",
+      "formula": "group_demean(-0.5 * (percent_rank(PE_TTM, 750) + percent_rank(PB_MRQ, 750)), INDUSTRY_CODE)",
+      "operators": {
+        "GROUP_DEMEAN": "On each observation date, subtract the cross-sectional mean of the first argument within each INDUSTRY_CODE group. Groups are formed from the point-in-time industry classification on that date. Require at least 5 stocks with non-missing first argument in the group; otherwise output missing. No lookahead and no forward filling.",
+        "PERCENT_RANK": "For each stock, compute the percentile rank of the current daily value within its own trailing 750-trading-day window including the current day. Use min_periods=250; ascending order so larger PE/PB values receive higher ranks; ties receive average rank; output in [0,1]. Missing or non-positive PE/PB are excluded from the window and make the current value missing."
+      },
+      "inputs": {
+        "PE_TTM": "Per stock daily trailing twelve-month price-to-earnings ratio from AShareEODDerivativeIndicator, unit x, observed at close on each A-share trading day; non-positive or missing values treated as missing.",
+        "PB_MRQ": "Per stock daily most-recent-quarter price-to-book ratio from AShareEODDerivativeIndicator, unit x, observed at close on each A-share trading day; non-positive or missing values treated as missing.",
+        "INDUSTRY_CODE": "Per stock Wind industry classification code effective on the observation date from AShareIndustriesClass, categorical; point-in-time assignment, missing when no effective classification exists."
+      },
+      "daily_update_variables": [
+        "PE_TTM",
+        "PB_MRQ"
+      ],
+      "daily_change_mechanism": "Each trading day, new PE(TTM) and PB(MRQ) observations update each stock's historical percentile ranks and therefore change the industry-demeaned valuation cheapness score. Industry classification is applied as of the observation date when an effective record exists.",
+      "low_frequency_dependency": false,
+      "period": "Daily output on A-share trading days. The percentile window is the trailing 750 trading days including the current day, with min_periods=250. No pre-2020 records are used, so early observations with insufficient history remain missing.",
+      "comparison": "Higher factor values mean lower average historical PE/PB percentile and cheaper valuation relative to the stock's own history and its industry peers on the same date. The final comparison is cross-sectional after industry demeaning.",
+      "expected_direction": 1,
+      "assumptions": [
+        "The original evidence reports index-level 10-year PE percentiles and ERP percentiles. This factor implements the directly observable stock-level valuation-percentile component using PE and PB history; it does not claim to replicate the bond-relative ERP because the provided Wind A-share table index contains no risk-free yield table.",
+        "A 750-trading-day window with min_periods=250 is used because the task only reads data from 2020 onward, making a full 10-year stock-level history unavailable for most of the sample.",
+        "PE and PB are used together as valuation proxies; non-positive or missing PE/PB are treated as missing rather than winsorized or imputed.",
+        "Industry demeaning is used to preserve cross-industry comparability. Industry groups with fewer than 5 valid stocks on an observation date are set missing to avoid unstable group means.",
+        "Industry classification is aligned point-in-time using effective dates; no future industry assignment is used.",
+        "The factor applies uniformly to all stocks with valid data and does not restrict the universe by index membership, industry, company name, or fixed code list."
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "Per-stock daily PE(TTM) and PB(MRQ) with trade date and Wind code",
+            "Close-of-day point-in-time values; non-positive or missing values must be flagged as invalid"
+          ]
+        },
+        {
+          "table": "AShareIndustriesClass",
+          "requirements": [
+            "Per-stock Wind industry code with effective start and end dates",
+            "Point-in-time industry assignment for each observation date without lookahead"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s45",
+          "line_start": 134,
+          "line_end": 134,
+          "quote": "全球资产性价比指标：截至 2026/8/29，市盈率分位数角度上看，上证指数的估值分位数低于标普 500 和法国 CAC40， ◼ "
+        },
+        {
+          "source_id": "report_s46",
+          "line_start": 136,
+          "line_end": 136,
+          "quote": "高于德国 DAX 和沪深 300，达到过去 10 年来的 78.3%，但是从 PE 的绝对水平来看，上证指数、沪深 300 和恒生国企的估值依旧大幅低于美股。ERP 角度上来看，巴西圣保罗、沪深 300 和上证指数的 ERP 分位数仍然较高，从股债性价比的角度来说，中国股市相比全球仍有较好的配置价值。截至 2026/8/28，标普 500、道琼斯指数、纳斯达克指数和欧洲斯托克 600 指数的 ERP 分位数分别为 2%、12%、16%、2%。标普 500 与纳斯达克 100 的动态风险调整后收益分位数分别回升至 67%和 62%，欧洲 Stoxx600 同步升至 70%；沪深 300、恒生指数与日经 225 分位数则分别回落至 65%、35%和 61%；商品类资产分位数普遍下行，中国国债分位数升至 71%。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0025"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0025",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "估值分位与ERP分位→股债性价比→配置资金→相对收益与估值修复的传导成立；价格、估值和利率可日频更新；可按个股估值分位与ERP形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "估值分位与ERP分位刻画股债性价比；ERP分位高、PE绝对水平低→配置资金吸引力上升→相对收益与估值修复空间。",
+            "generalized_logic": "对任何有盈利、价格和利率数据的股票，可按PE/PB历史分位与ERP分位构建跨市场或跨股估值性价比因子；不限定标普500、沪深300等指数。",
+            "removed_constraints": [
+              "指数成分限制",
+              "特定全球指数比较限制",
+              "特定报告日限制"
+            ],
+            "retained_constraints": [
+              "需有同口径盈利与无风险利率",
+              "ERP需用一致盈利收益率计算",
+              "行业可比性需保留"
+            ],
+            "proxies": [
+              "个股PE/PB历史分位",
+              "ERP=1/PE-10Y国债收益率",
+              "动态风险调整后收益分位"
+            ],
+            "daily_driver": "每日价格、估值分位、国债收益率变化。",
+            "cross_section": "个股估值分位与ERP差异。"
+          }
+        }
+      ],
+      "definition_sha256": "d6c597521f455443808f87d40370f0e09290955b18fc4f7572531547ee669041",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "IndustryRelativeHistoricalValuationPercentile",
+            "entity": "A-share stocks with valid daily PE(TTM), PB(MRQ), point-in-time industry classification, and at least 250 valid observations in the trailing 750 trading-day window",
+            "family": "Valuation",
+            "logic": "The report argues that low valuation percentiles and low absolute PE levels indicate more valuation-repair space and better stock-bond relative value. At the stock level, a stock whose PE and PB are low relative to its own recent history and also cheap versus its industry peers has more room for valuation repair. Daily PE and PB updates create stock-specific historical percentiles, while point-in-time industry classification is used to remove cross-industry valuation-level differences. The factor therefore measures relative valuation cheapness, not a market-wide timing signal.",
+            "formula": "group_demean(-0.5 * (percent_rank(PE_TTM, 750) + percent_rank(PB_MRQ, 750)), INDUSTRY_CODE)",
+            "operators": {
+              "GROUP_DEMEAN": "On each observation date, subtract the cross-sectional mean of the first argument within each INDUSTRY_CODE group. Groups are formed from the point-in-time industry classification on that date. Require at least 5 stocks with non-missing first argument in the group; otherwise output missing. No lookahead and no forward filling.",
+              "PERCENT_RANK": "For each stock, compute the percentile rank of the current daily value within its own trailing 750-trading-day window including the current day. Use min_periods=250; ascending order so larger PE/PB values receive higher ranks; ties receive average rank; output in [0,1]. Missing or non-positive PE/PB are excluded from the window and make the current value missing."
+            },
+            "inputs": {
+              "PE_TTM": "Per stock daily trailing twelve-month price-to-earnings ratio from AShareEODDerivativeIndicator, unit x, observed at close on each A-share trading day; non-positive or missing values treated as missing.",
+              "PB_MRQ": "Per stock daily most-recent-quarter price-to-book ratio from AShareEODDerivativeIndicator, unit x, observed at close on each A-share trading day; non-positive or missing values treated as missing.",
+              "INDUSTRY_CODE": "Per stock Wind industry classification code effective on the observation date from AShareIndustriesClass, categorical; point-in-time assignment, missing when no effective classification exists."
+            },
+            "daily_update_variables": [
+              "PE_TTM",
+              "PB_MRQ"
+            ],
+            "daily_change_mechanism": "Each trading day, new PE(TTM) and PB(MRQ) observations update each stock's historical percentile ranks and therefore change the industry-demeaned valuation cheapness score. Industry classification is applied as of the observation date when an effective record exists.",
+            "low_frequency_dependency": false,
+            "period": "Daily output on A-share trading days. The percentile window is the trailing 750 trading days including the current day, with min_periods=250. No pre-2020 records are used, so early observations with insufficient history remain missing.",
+            "comparison": "Higher factor values mean lower average historical PE/PB percentile and cheaper valuation relative to the stock's own history and its industry peers on the same date. The final comparison is cross-sectional after industry demeaning.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The original evidence reports index-level 10-year PE percentiles and ERP percentiles. This factor implements the directly observable stock-level valuation-percentile component using PE and PB history; it does not claim to replicate the bond-relative ERP because the provided Wind A-share table index contains no risk-free yield table.",
+              "A 750-trading-day window with min_periods=250 is used because the task only reads data from 2020 onward, making a full 10-year stock-level history unavailable for most of the sample.",
+              "PE and PB are used together as valuation proxies; non-positive or missing PE/PB are treated as missing rather than winsorized or imputed.",
+              "Industry demeaning is used to preserve cross-industry comparability. Industry groups with fewer than 5 valid stocks on an observation date are set missing to avoid unstable group means.",
+              "Industry classification is aligned point-in-time using effective dates; no future industry assignment is used.",
+              "The factor applies uniformly to all stocks with valid data and does not restrict the universe by index membership, industry, company name, or fixed code list."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "Per-stock daily PE(TTM) and PB(MRQ) with trade date and Wind code",
+                  "Close-of-day point-in-time values; non-positive or missing values must be flagged as invalid"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Per-stock Wind industry code with effective start and end dates",
+                  "Point-in-time industry assignment for each observation date without lookahead"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0025"
+            ],
+            "definition_sha256": "d6c597521f455443808f87d40370f0e09290955b18fc4f7572531547ee669041"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_IndustryRelativeHistoricalValuationPercentile(df):\n    \"\"\"\n    计算行业相对历史估值分位因子。\n\n    因子定义：\n        group_demean(\n            -0.5 * (percent_rank(PE_TTM, 750) + percent_rank(PB_MRQ, 750)),\n            INDUSTRY_CODE\n        )\n\n    其中：\n        - PE_TTM、PB_MRQ 为每日收盘估值指标，非正或缺失视为缺失；\n        - percent_rank 为个股自身 trailing 750 个交易日窗口内的百分位排名，\n          含当前日，min_periods=250，升序，较大值排名更高，并列取平均排名；\n        - 行业去均值按观察日 point-in-time 行业分类分组，组内有效股票数少于 5 时输出缺失；\n        - 仅使用 2020-01-01 及之后的 A 股交易日数据，不向前回填。\n\n    参数：\n        df: dict，键为 Wind 原始表名，值为对应原始记录的 DataFrame。\n\n    返回：\n        DataFrame，恰好包含 date、instrument、factor 三列，日频。\n    \"\"\"\n    required_columns = {\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_val_pe_ttm\",\n            \"s_val_pb_new\",\n        ],\n        \"AShareIndustriesClass\": [\n            \"s_info_windcode\",\n            \"wind_ind_code\",\n            \"entry_dt\",\n            \"remove_dt\",\n            \"cur_sign\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表和列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表: {table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少列: {missing_cols}\")\n\n    # 独立工作表，避免修改传入数据\n    eod = df[\"AShareEODDerivativeIndicator\"].copy()\n    industry = df[\"AShareIndustriesClass\"].copy()\n    calendar = df[\"AShareCalendar\"].copy()\n\n    # 交易日历：仅保留 2020-01-01 及之后的 A 股交易日\n    calendar[\"trade_days\"] = pd.to_datetime(\n        calendar[\"trade_days\"], errors=\"coerce\"\n    ).dt.normalize()\n    trade_days = (\n        calendar[\"trade_days\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    trade_days = trade_days[trade_days >= pd.Timestamp(\"2020-01-01\")].reset_index(\n        drop=True\n    )\n    if trade_days.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 日频估值数据\n    eod[\"trade_dt\"] = pd.to_datetime(eod[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    # 先剔除缺失键，再转字符串，避免缺失值变成字符串 'nan'\n    eod = eod.dropna(subset=[\"s_info_windcode\", \"trade_dt\"]).copy()\n    eod[\"s_info_windcode\"] = eod[\"s_info_windcode\"].astype(str)\n    eod.loc[eod[\"s_info_windcode\"] == \"nan\", \"s_info_windcode\"] = pd.NA\n    eod = eod.dropna(subset=[\"s_info_windcode\"])\n    eod = eod[eod[\"trade_dt\"] >= pd.Timestamp(\"2020-01-01\")].copy()\n\n    eod[\"s_val_pe_ttm\"] = pd.to_numeric(eod[\"s_val_pe_ttm\"], errors=\"coerce\")\n    eod[\"s_val_pb_new\"] = pd.to_numeric(eod[\"s_val_pb_new\"], errors=\"coerce\")\n\n    # 非正估值视为缺失\n    eod.loc[eod[\"s_val_pe_ttm\"] <= 0, \"s_val_pe_ttm\"] = float(\"nan\")\n    eod.loc[eod[\"s_val_pb_new\"] <= 0, \"s_val_pb_new\"] = float(\"nan\")\n\n    # 同一证券同一交易日保留唯一记录\n    eod = (\n        eod.sort_values([\"s_info_windcode\", \"trade_dt\"])\n        .drop_duplicates(subset=[\"s_info_windcode\", \"trade_dt\"], keep=\"last\")\n        .rename(columns={\"s_info_windcode\": \"instrument\", \"trade_dt\": \"date\"})\n    )\n\n    instruments = eod[\"instrument\"].dropna().unique()\n    if len(instruments) == 0:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 构建日频面板：每个交易日 × 每只证券\n    panel = pd.MultiIndex.from_product(\n        [trade_days, instruments], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n    panel = panel.merge(\n        eod[[\"date\", \"instrument\", \"s_val_pe_ttm\", \"s_val_pb_new\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n\n    # 计算个股自身 trailing 750 交易日窗口内的百分位排名\n    pe_rank = (\n        panel.groupby(\"instrument\")[\"s_val_pe_ttm\"]\n        .rolling(window=750, min_periods=250)\n        .rank(method=\"average\", ascending=True)\n        .reset_index(level=0, drop=True)\n    )\n    pe_count = (\n        panel.groupby(\"instrument\")[\"s_val_pe_ttm\"]\n        .rolling(window=750, min_periods=1)\n        .count()\n        .reset_index(level=0, drop=True)\n    )\n    pb_rank = (\n        panel.groupby(\"instrument\")[\"s_val_pb_new\"]\n        .rolling(window=750, min_periods=250)\n        .rank(method=\"average\", ascending=True)\n        .reset_index(level=0, drop=True)\n    )\n    pb_count = (\n        panel.groupby(\"instrument\")[\"s_val_pb_new\"]\n        .rolling(window=750, min_periods=1)\n        .count()\n        .reset_index(level=0, drop=True)\n    )\n\n    # percent_rank = (average_rank - 1) / (有效观测数 - 1)\n    panel[\"pe_pct\"] = (pe_rank - 1.0) / (pe_count - 1.0)\n    panel[\"pb_pct\"] = (pb_rank - 1.0) / (pb_count - 1.0)\n\n    # 有效观测数不足 250 时保持缺失\n    panel.loc[pe_count < 250, \"pe_pct\"] = float(\"nan\")\n    panel.loc[pb_count < 250, \"pb_pct\"] = float(\"nan\")\n\n    # 合成估值分位\n    panel[\"combined\"] = -0.5 * (panel[\"pe_pct\"] + panel[\"pb_pct\"])\n\n    # 行业分类 point-in-time 处理\n    # 先剔除缺失键，再转字符串\n    industry = industry.dropna(\n        subset=[\"s_info_windcode\", \"wind_ind_code\", \"entry_dt\"]\n    ).copy()\n    industry[\"s_info_windcode\"] = industry[\"s_info_windcode\"].astype(str)\n    industry[\"wind_ind_code\"] = industry[\"wind_ind_code\"].astype(str)\n    industry.loc[industry[\"s_info_windcode\"] == \"nan\", \"s_info_windcode\"] = pd.NA\n    industry.loc[industry[\"wind_ind_code\"] == \"nan\", \"wind_ind_code\"] = pd.NA\n    industry = industry.dropna(subset=[\"s_info_windcode\", \"wind_ind_code\"]).copy()\n\n    industry[\"entry_dt\"] = pd.to_datetime(\n        industry[\"entry_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    industry[\"remove_dt\"] = pd.to_datetime(\n        industry[\"remove_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    industry = industry.dropna(subset=[\"entry_dt\"]).copy()\n\n    # Wind 常见未移除哨兵日期 1900-01-01 视为无移除日期\n    industry.loc[\n        industry[\"remove_dt\"] <= pd.Timestamp(\"1900-01-01\"), \"remove_dt\"\n    ] = pd.NaT\n\n    # 按 (instrument, entry_dt) 聚合，检测同一生效日多条记录（如不同行业层级）\n    # 若同一证券同一生效日存在多条记录，则无法确定 INDUSTRY_CODE，置为缺失\n    industry_agg = (\n        industry.groupby([\"s_info_windcode\", \"entry_dt\"], as_index=False)\n        .agg(\n            n=(\"wind_ind_code\", \"size\"),\n            wind_ind_code=(\"wind_ind_code\", \"first\"),\n            remove_dt=(\"remove_dt\", \"first\"),\n        )\n    )\n    industry_agg.loc[industry_agg[\"n\"] > 1, \"wind_ind_code\"] = pd.NA\n    industry_agg = industry_agg.rename(columns={\"s_info_windcode\": \"instrument\"})\n\n    # 按观察日匹配最近一次生效的行业分类\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    industry_agg = industry_agg.sort_values([\"entry_dt\", \"instrument\"]).reset_index(\n        drop=True\n    )\n\n    panel = pd.merge_asof(\n        panel,\n        industry_agg,\n        left_on=\"date\",\n        right_on=\"entry_dt\",\n        by=\"instrument\",\n        direction=\"backward\",\n        allow_exact_matches=True,\n    )\n\n    # 仅当观察日处于 [entry_dt, remove_dt) 内时行业有效\n    valid_ind = panel[\"remove_dt\"].isna() | (panel[\"date\"] < panel[\"remove_dt\"])\n    panel.loc[~valid_ind, \"wind_ind_code\"] = pd.NA\n    panel.loc[panel[\"entry_dt\"].isna(), \"wind_ind_code\"] = pd.NA\n    # 同一生效日多条记录的歧义情况，在有效期内也输出缺失\n    panel.loc[panel[\"n\"] > 1, \"wind_ind_code\"] = pd.NA\n\n    # 行业去均值：每个观察日、每个行业组内减去 combined 的截面均值\n    group_stats = (\n        panel.dropna(subset=[\"wind_ind_code\"])\n        .groupby([\"date\", \"wind_ind_code\"])[\"combined\"]\n        .agg([\"mean\", \"count\"])\n        .reset_index()\n        .rename(columns={\"mean\": \"ind_mean\", \"count\": \"ind_count\"})\n    )\n    panel = panel.merge(group_stats, on=[\"date\", \"wind_ind_code\"], how=\"left\")\n\n    panel[\"factor\"] = panel[\"combined\"] - panel[\"ind_mean\"]\n\n    # 组内有效股票数少于 5 或行业缺失时输出缺失\n    panel.loc[panel[\"ind_count\"] < 5, \"factor\"] = float(\"nan\")\n    panel.loc[panel[\"wind_ind_code\"].isna(), \"factor\"] = float(\"nan\")\n\n    # 非有限值转为 NaN\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 输出统一日频结果\n    result = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n\n    # 仅保留有 EOD 记录的 (date, instrument) 行，以确定当时可得的证券范围\n    result = result.merge(\n        eod[[\"date\", \"instrument\"]].drop_duplicates(),\n        on=[\"date\", \"instrument\"],\n        how=\"inner\",\n    )\n\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    result = result[result[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n\n    return result[[\"date\", \"instrument\", \"factor\"]]",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_pe_ttm",
+              "s_val_pb_new"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIndustriesClass",
+            "columns": [
+              "s_info_windcode",
+              "wind_ind_code",
+              "entry_dt",
+              "remove_dt",
+              "cur_sign"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_pe_ttm AS \"s_val_pe_ttm\",\n    w.s_val_pb_new AS \"s_val_pb_new\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.wind_ind_code AS \"wind_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\",\n    w.cur_sign AS \"cur_sign\"\nFROM AShareIndustriesClass w;\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "在将 s_info_windcode 和 wind_ind_code 转为字符串之前未先剔除缺失值，导致缺失值被转成字符串 'nan' 而未被 dropna 删除；这会使缺失行业分类的股票被归入 'nan' 行业组，若组内有效股票数≥5 还会得到非缺失因子值，违反“无有效行业分类时输出缺失”的定义。应先剔除缺失值或转换后将 'nan' 还原为缺失值，并确保最终按缺失行业置空。；对行业表按 s_info_windcode 和 entry_dt 去重并保留最后一条，会在同一股票同一生效日存在多条行业分类记录（如不同行业层级）时任意删除有效记录，导致 point-in-time 行业匹配错误。应避免无依据的 entry_dt 去重，或按定义明确选择所需行业层级/唯一记录。"
+          }
+        ]
+      },
+      "source_report": "3_533453_20260901082200_7877752692059425985.md",
+      "code_file": "IndustryRelativeHistoricalValuationPercentile.py",
+      "sql_file": "IndustryRelativeHistoricalValuationPercentile.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "2e35c3ba1252d91d14e52d605ffd2e48a7a2f06fc422f01cc4746a0b850a7e51",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261218T085432_196983Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "2e35c3ba1252d91d14e52d605ffd2e48a7a2f06fc422f01cc4746a0b850a7e51",
+    "source_line_count": 391,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 2,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "3_533453_20260901082200_7877752692059425985.md",
+  "source_index": 273
+}

@@ -1,0 +1,233 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 3,
+    "started": 1797676076.313764,
+    "tokens": "输入 93,502  输出 80,458  合计 173,960"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "美联储9月加息预期与全球风险资产重定价",
+      "mechanism": "超预期美国整体PCE与沃什偏鹰表态先后推升美联储9月加息概率，带动美债收益率和美元走强，压制黄金及美股小盘股等风险资产。",
+      "causal_chain": "美国整体PCE超预期或美联储官员偏鹰→CME FedWatch显示的9月加息概率上升→美债收益率与美元指数上行→黄金和美股小盘股承压，风险资产整体受压制。",
+      "observable_variables": [
+        "美国整体PCE同比/环比",
+        "美联储官员讲话/沃什表态",
+        "CME FedWatch 9月加息概率",
+        "美债2年期收益率",
+        "美债10年期收益率",
+        "美元指数",
+        "COMEX黄金价格",
+        "罗素2000指数"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s156"
+        },
+        {
+          "source_id": "report_s202"
+        },
+        {
+          "source_id": "report_s204"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出“美国PCE/联储鹰派→9月加息概率上升→美债收益率与美元上行→黄金和美股小盘股承压”的完整传导，并明确区分小盘股与其他资产相对受压，具备投资判断与可观测变量；CME FedWatch概率、2Y/10Y美债收益率、美元指数均有日频更新；可按个股对利率冲击的敞口（规模、久期/估值、利率beta）形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "美国通胀或联储鹰派信号推升市场隐含加息概率，短端利率与美元走强，压制对贴现率和融资成本更敏感的资产。",
+        "generalized_logic": "将原案例的“9月会议”和“黄金/罗素2000”扩展为任意交易日：以市场隐含政策利率概率变化和短端美债收益率变化作为共同冲击，按个股利率敏感度（小市值、高久期、高杠杆等）构造股票横截面暴露。",
+        "removed_constraints": [
+          "解除2026年9月单次会议和8/21-8/28单周窗口，改用每日更新的FedWatch概率和收益率变化。",
+          "解除仅限黄金和罗素2000的资产范围，允许覆盖具备日频价格和利率敏感度代理的股票。",
+          "解除“沃什”个人讲话的特定事件依赖，保留一般化的联储鹰派信息冲击。"
+        ],
+        "retained_constraints": [
+          "必须保留“加息预期/短端利率上行→贴现率与美元走强→风险资产承压”的传导。",
+          "必须使用每日可更新的隐含加息概率或短端收益率变化作为冲击变量。",
+          "个股需有可构造的利率敏感度代理；缺失时该股当日不进入横截面。"
+        ],
+        "proxies": [
+          "规模因子（小市值更敏感）作为利率冲击敞口代理，依据原文小盘股受压；局限是规模也承载其他风险。",
+          "久期/估值代理（高PE、长久期现金流）作为贴现率敏感度代理；局限是成长股还受盈利预期影响。",
+          "个股对2Y美债收益率或FedWatch概率变化的滚动beta；局限是估计窗口和结构变化。"
+        ],
+        "daily_driver": "每日更新的CME FedWatch 9月/近端会议加息概率、2年期美债收益率、美元指数及个股价格。",
+        "cross_section": "各股对利率冲击的敏感度不同：小市值、高估值/长久期、高杠杆或融资依赖度高的股票在同一加息预期冲击下承压更大；差异来自个股特征或滚动利率beta。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "英伟达业绩及AWS部署计划确认AI资本开支景气，推动海外科技股相对占优。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的驱动是英伟达季度业绩和AWS部署计划，属于低频事件，不是每日新增观测；日频股价只是结果，不能用价格动量替代AI资本开支景气机制。且原文只给出“海外科技股/信息技术板块”相对占优的行业层面判断，未给出个股AI收入敞口差异，不能直接形成同日个股横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "霍尔木兹复航预期降低原油运输与供给风险，原油价格回落。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文机制是“霍尔木兹复航预期→地缘供应风险溢价下降→原油价格回落”，核心驱动是离散地缘事件/复航预期，证据中未提供日频通航状态或运输量观测；直接使用油价变化会变成价格动量，而非事件机制。且原文是原油商品价格层面的共同值，未讨论个股差异，映射到股票需额外构造油价beta。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0004",
+      "mechanism": "VIX与MOVE边际回落，风险偏好边际改善，全球权益表现优于商品。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "VIX/MOVE回落→风险偏好改善→权益相对商品占优的传导成立，且VIX、MOVE有日频观测。但原文是权益与商品的资产类比较，未给出股票横截面差异来源；“分化明显”未指向具体个股方向。若用个股对VIX的beta构造横截面，会引入原文未论证的风险-on beta机制，不能作为原文机制的推广。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0005",
+      "mechanism": "沪深300相对10Y中债风险溢价上涨至5.55%，处于2010年以来60.1%分位，提升A股相对债券的配置吸引力；标普500相对10Y美债风险溢价为-0.73%，分位6.6%，显示美股相对美债估值偏高。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文给出沪深300相对10Y中债风险溢价上升→股票相对债券预期回报补偿提高→A股相对债券占优的资产配置逻辑，指数PE和国债收益率均可日频更新。但原文是沪深300/标普500的指数层面比较，未论证高ERP个股相对低ERP个股占优；下沉到个股ERP会变成原文未论证的价值选股机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0006",
+      "mechanism": "沪深300相对南华商品风险溢价边际上涨至2.3%，股票相对商品的风险补偿上升，A股相对商品吸引力提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有股票风险溢价与商品风险溢价差值扩大→A股相对商品预期回报改善的资产类相对价值机制，股票和商品价格可日频更新，PPI为低频辅助。但原文是沪深300与南华商品的指数层面比较；下沉到个股需要个股商品敞口或个股相对商品估值，原文未论证，不能直接形成同日个股横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0007",
+      "mechanism": "加息预期与短端利率上行推动中债、美债收益率曲线整体上移、10Y-2Y期限利差收窄，呈“熊平”，债券久期风险上升。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文完整说明加息预期/资金面收紧→短端收益率上行快于长端→10Y-2Y利差收窄→债券价格下跌、长久期债券承压，收益率曲线数据可日频更新。但原文投资标的是债券，横截面差异来自债券久期，不是股票；下沉到股票需构造权益久期，属于资产类迁移和额外假设，原文未论证。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0008",
+      "mechanism": "美联储加息预期推升美元指数，欧元、英镑、日元兑美元贬值，非美货币承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文给出美联储加息预期→美元资产收益率优势上升→美元指数上涨→欧元、英镑、日元兑美元贬值的汇率传导，汇率有日频观测。但原文标的为货币对，未讨论股票横截面；映射到跨国企业外币收入损益需额外构造个股汇率beta，属于原文未论证的暴露。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "A股与国债负相关程度不足0.1，A股与港股、南华商品正相关，与中国国债、信用债、沪金、REITs负相关，为跨资产配置提供相关性依据。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的配置逻辑是A股与国债低/负相关→股债组合波动率下降→风险预算可向权益倾斜，属于组合分散判断。但所用变量是1年52周滚动相关系数，更新缓慢，主要反映旧窗口，不是每日新增驱动；且原文是资产类层面的共同值，不是个股同日可比差异，不能直接形成股票横截面因子。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "超预期美国整体PCE与沃什偏鹰表态先后推升美联储9月加息概率，带动美债收益率和美元走强，压制黄金及美股小盘股等风险资产。",
+      "reason": "该候选的核心机制依赖每日可观测的美国政策利率预期冲击（CME FedWatch 9月/近端会议加息概率）和/或短端美债收益率、美元指数变化，再按个股利率敏感度形成横截面差异。本次 Wind 表索引仅提供中国 A 股行情、估值、财务和股东等表，未提供 CME FedWatch、美债收益率、美元指数或可替代的美国政策利率预期日频数据；AShareEODDerivativeIndicator 等表虽有市值、PE 等个股特征，但没有与原文机制一致的共同冲击变量。若仅用市值、估值或杠杆构造静态敏感度得分，将退化为规模/估值/杠杆因子，无法体现“加息预期上升→贴现率与美元走强→利率敏感资产承压”的原文传导，违反共同冲击与个股敞口需同时可观测的要求。因此不构造因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出“美国PCE/联储鹰派→9月加息概率上升→美债收益率与美元上行→黄金和美股小盘股承压”的完整传导，并明确区分小盘股与其他资产相对受压，具备投资判断与可观测变量；CME FedWatch概率、2Y/10Y美债收益率、美元指数均有日频更新；可按个股对利率冲击的敞口（规模、久期/估值、利率beta）形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "美国通胀或联储鹰派信号推升市场隐含加息概率，短端利率与美元走强，压制对贴现率和融资成本更敏感的资产。",
+            "generalized_logic": "将原案例的“9月会议”和“黄金/罗素2000”扩展为任意交易日：以市场隐含政策利率概率变化和短端美债收益率变化作为共同冲击，按个股利率敏感度（小市值、高久期、高杠杆等）构造股票横截面暴露。",
+            "removed_constraints": [
+              "解除2026年9月单次会议和8/21-8/28单周窗口，改用每日更新的FedWatch概率和收益率变化。",
+              "解除仅限黄金和罗素2000的资产范围，允许覆盖具备日频价格和利率敏感度代理的股票。",
+              "解除“沃什”个人讲话的特定事件依赖，保留一般化的联储鹰派信息冲击。"
+            ],
+            "retained_constraints": [
+              "必须保留“加息预期/短端利率上行→贴现率与美元走强→风险资产承压”的传导。",
+              "必须使用每日可更新的隐含加息概率或短端收益率变化作为冲击变量。",
+              "个股需有可构造的利率敏感度代理；缺失时该股当日不进入横截面。"
+            ],
+            "proxies": [
+              "规模因子（小市值更敏感）作为利率冲击敞口代理，依据原文小盘股受压；局限是规模也承载其他风险。",
+              "久期/估值代理（高PE、长久期现金流）作为贴现率敏感度代理；局限是成长股还受盈利预期影响。",
+              "个股对2Y美债收益率或FedWatch概率变化的滚动beta；局限是估计窗口和结构变化。"
+            ],
+            "daily_driver": "每日更新的CME FedWatch 9月/近端会议加息概率、2年期美债收益率、美元指数及个股价格。",
+            "cross_section": "各股对利率冲击的敏感度不同：小市值、高估值/长久期、高杠杆或融资依赖度高的股票在同一加息预期冲击下承压更大；差异来自个股特征或滚动利率beta。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "6082c8b48420f9b9d2bbe6806278d7356cac7a702faaac044d5152206f10dd57",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "https://msgs.chinaamc.com/v1",
+    "definitions_reused": false,
+    "definition_version": "20261219T103635_633689Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "6082c8b48420f9b9d2bbe6806278d7356cac7a702faaac044d5152206f10dd57",
+    "source_line_count": 1481,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "7_999112664_6813995415705315907.md",
+  "source_index": 443
+}
