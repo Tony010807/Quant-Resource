@@ -1,0 +1,97 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  4_ad9e1181ebfe4a6c956f89dc2ace7fa0_5754428496683317536.md
+研报编号  295 / 500
+开始时间  2026-12-19 13:46:43
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:46:43] 原文读取完成  8,881 字符（全文读取）
+[13:47:59] Discover  进入审核 10 个
+[13:48:45] Generalize_Review  审核通过 1 个
+[13:49:32] Quantify  完成量化 1 个
+
+最终因子
+  01. DownstreamCapexDemandExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  168.76 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，4 张表，53 个字段
+[Wind 字段目录] 1 个因子，7 张表，82 个字段
+[Wind 字段目录] 1 个因子，3 张表，43 个字段
+[Wind 字段目录] 1 个因子，4 张表，53 个字段
+
+  [通过] DownstreamCapexDemandExposure
+         → AShareConseption、AShareEODPrices、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  DownstreamCapexDemandExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIssuingDatePredict、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少下游行业分类名称字段：AShareIndustriesClass 仅提供 wind_ind_code，无法识别储能、功率半导体/IGBT、新能源设备等下游行业成分股，无法构建下游需求代理篮子。
+      补选后：AShareSalesSegment、AShareIssuingDatePredict、AShareEODPrices、AShareIndustriesClassView、AShareIndustriesCode、AShareIndustriesClass、AShareConseption
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1失败于AShareIndustriesClassView/AShareIndustriesCode不可解析且行业名称无法映射。Plan 2移除View和代码对照表，改用AShareConseption的概念板块名称与成分区间识别储能、功率半导体/IGBT、新能源设备等下游篮子；主营业务构成直接使用AShareSalesSegment的公告日期字段做可得时点对齐，不再依赖AShareIssuingDatePredict。公式、机制、方向与candidate_0001保持不变。
+      候选表：AShareSalesSegment、AShareConseption、AShareEODPrices
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少主营业务构成的公告日或实际可得时点字段：AShareSalesSegment 当前仅提供 report_period（报告期）和 opdate（更新日期），无法按定义用公告日可得版本对齐并避免使用未来修订数据；候选表及目录中也未提供可用于该对齐的披露日期表或字段。；因此无法重建按公告日对齐的 DOWNSTREAM_SEGMENT_REVENUE、TOTAL_SEGMENT_REVENUE；概念板块与行情表虽可用于构建下游篮子，但财务敞口可得时点缺口使整个因子映射不可完成。
+      补选后：AShareSalesSegment、AShareIssuingDatePredict、AShareConseption、AShareEODPrices
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 236.78 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] DownstreamCapexDemandExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] DownstreamCapexDemandExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  998.19 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  998.25 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 1  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 140,686  输出 247,991  合计 388,677
+  总耗时      1403.79 秒
+================================================================

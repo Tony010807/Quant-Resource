@@ -1,0 +1,82 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  13_95265_4707729833910999559.md
+研报编号  51 / 500
+开始时间  2026-12-17 17:13:40
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[17:13:40] 原文读取完成  9,312 字符（全文读取）
+[17:14:10] Discover  进入审核 10 个
+[17:15:57] Generalize_Review  审核通过 1 个
+[17:17:00] Quantify  完成量化 1 个
+
+最终因子
+  01. InputCostShockResilience
+
+  [阶段耗时] 一、投资逻辑挖掘  200.72 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+
+  [通过] InputCostShockResilience
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  InputCostShockResilience
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：MEMORY_PRICE_INDEX：wind_catalog 未提供日频存储（DRAM/NAND 等）价格指数收盘值字段，无法计算20个A股交易日收益率；该变量为外部市场数据，不能用行情或财务字段替代。；COMMODITY_PRICE_INDEX：wind_catalog 未提供日频大宗商品投入品价格指数收盘值字段，无法计算20个A股交易日收益率。；USDCNY_RATE：wind_catalog 未提供美元兑人民币即期汇率日收盘值字段，无法计算20个A股交易日收益率。；FOREIGN_REVENUE：AShareSalesSegment 仅提供 s_segment_sales、s_segment_item、s_segment_itemcode、report_period 等分部信息，缺少公告日或披露日字段，无法按公式要求按披露日对齐到观察日。；TOTAL_REVENUE：需与 FOREIGN_REVENUE 在同一报告期并对齐同一披露时点；由于 AShareSalesSegment 缺少可表达的披露日期，无法完成与海外收入同一报告期的时点对齐。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 replaces the unavailable external daily memory price, commodity price, and USDCNY series with A-share equity-based daily proxies: an equal-weighted upstream cost-pressure industry index and a high-foreign-revenue basket index. It also resolves the segment disclosure date gap by aligning FOREIGN_REVENUE and TOTAL_REVENUE to the actual report disclosure date from AShareIssuingDatePredict. The core mechanism (input cost/FX shock exposure and gross margin resilience) is retained; the proxies …
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 289.20 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] InputCostShockResilience
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] InputCostShockResilience  Python 生成  静态校验，详见 factor.json
+  因子耗时  558.25 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  558.29 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 1  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 158,079  输出 193,293  合计 351,372
+  总耗时      1048.21 秒
+================================================================

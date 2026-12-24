@@ -1,0 +1,577 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 2,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797575718.0384622,
+    "tokens": "输入 115,412  输出 251,025  合计 366,437"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "天坛生物研发管线与新产品获批",
+      "mechanism": "研发费用化投入持续增长推动产品升级，新产品获批、新增适应症与新增规格扩大可及市场，形成长期收入增量。",
+      "causal_chain": "研发费用化投入7191.86万元、同比+26.31%→成都蓉生皮丙成为国内首家获批产品，重组Ⅷ因子新增儿童适应症完成临床试验并通过现场核查、新增250IU/瓶与500IU/瓶规格，天坛贵州PCC上市申请获受理→产品结构与适用人群扩展→长期收入与竞争力提升。预期含义：研发投入与获批进度是产品收入放量的前瞻变量。",
+      "observable_variables": [
+        "研发费用化投入金额及同比",
+        "获批产品数量",
+        "新增适应症数量",
+        "新增产品规格数量",
+        "上市申请受理数量",
+        "临床试验与现场核查进度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将研发投入、管线推进、新产品/新增适应症/新增规格获批与长期收入增量相连，机制成立；每日新增的药监获批、受理、新增适应症或规格公告可直接刻画管线进展，并可按公司形成同日截面差异。需保留审批事件本身，不能只用研发费用旧值外推。",
+      "generalization": {
+        "core_mechanism": "研发投入与管线推进→新产品/新增适应症/新增规格获批或受理→可及市场扩大→长期收入与竞争力提升",
+        "generalized_logic": "可推广至有药品注册审批披露的上市药企/生物制品企业；以每日新增获批、受理、新增适应症或规格公告作为管线进展事件，比较同日不同公司的审批进展和商业化潜力。",
+        "removed_constraints": [
+          "天坛生物单一公司及皮丙、重组Ⅷ、PCC等具体产品名称",
+          "具体获批数量、规格和适应症常数",
+          "仅限血液制品子行业；可放宽至有药品注册审批披露的药企，但行业专属指标只覆盖有数据的股票"
+        ],
+        "retained_constraints": [
+          "必须有药品注册审批、受理、新增适应症或规格变更的公开披露",
+          "事件需对应可商业化产品，不能仅以研发费用或临床前进度替代",
+          "需保留审批事件本身，不能用旧值机械外推"
+        ],
+        "proxies": [
+          "每日新增NMPA/CDE获批、受理、新增适应症或规格公告计数，或按产品重要性加权",
+          "研发费用化投入增速作为低频辅助，不作为日频信号",
+          "局限：公告稀疏、审批到销售转化有时滞、事件重要性难标准化"
+        ],
+        "daily_driver": "每日新增药品获批、上市申请受理、新增适应症或新增规格公告",
+        "cross_section": "各药企当日或近期管线审批事件数量、类型、目标适应症市场规模与商业化能力差异；无事件公司记为0"
+      }
+    },
+    {
+      "entity": "天坛生物海外注册与出口销售",
+      "mechanism": "获得海外注册证书与上市许可打开境外市场，出口销售带来增量收入并部分对冲国内价格下行。",
+      "causal_chain": "累计获得3个海外注册证书、完成PCC在中国澳门上市备案、获得静丙在土耳其与中国香港上市许可、累计海外上市许可证10余个→层析静丙、破伤风人免疫球蛋白等产品实现出口销售→海外收入增量→分散国内降价与政策风险。预期含义：海外注册证书与上市许可数量是出口收入的前瞻观测变量。",
+      "observable_variables": [
+        "海外注册证书数量",
+        "海外上市许可证数量",
+        "出口销售产品品种",
+        "分地区收入（境内/境外）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "海外注册证书与上市许可打开境外市场，出口销售带来增量收入并分散国内降价风险，机制成立；每日新增海外注册证、上市许可或出口销售公告可作为海外拓展事件信号，并按公司形成截面差异。需保留海外准入事件，不能仅用累计证书数外推。",
+      "generalization": {
+        "core_mechanism": "海外注册证书/上市许可→境外市场准入→出口销售→海外收入增量并分散国内降价风险",
+        "generalized_logic": "可推广至有海外注册和出口披露的药品/生物制品企业；以每日新增海外注册证、上市许可或出口销售公告作为海外拓展事件，比较各公司目标市场与出口收入弹性。",
+        "removed_constraints": [
+          "天坛生物及具体国家、产品规格",
+          "累计证书数量常数",
+          "仅限血液制品行业"
+        ],
+        "retained_constraints": [
+          "必须有海外注册、上市许可或出口销售披露",
+          "产品需取得目标市场准入资质",
+          "海外收入或出口订单可观测或可估计"
+        ],
+        "proxies": [
+          "每日新增海外注册证、上市许可、出口订单或出口销售公告",
+          "境外收入占比作为低频辅助",
+          "局限：注册到销售转化慢、海外收入占比可能很小、公告口径不统一"
+        ],
+        "daily_driver": "每日新增海外注册证书、上市许可、出口订单或出口销售公告",
+        "cross_section": "各公司海外注册或许可事件数量、目标市场、产品竞争力与出口收入弹性差异；无事件公司记为0"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "医保控费与DRG支付方式改革压缩下游需求与支付能力，行业竞争加剧，血制品销售价格进入下行通道，公司随市场调整产品价格，导致收入与毛利率同时承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有明确链条：医保控费/DRG改革→下游支付能力与需求下降、竞争加剧→血制品价格下行→收入与毛利率承压→盈利下修。但产品销售价格、调价时点、分产品收入与毛利率均为季度/半年度或非公开日频数据，无法用每日新增观测直接刻画；截面可用血制品收入占比、毛利率敏感度等构造行业价格冲击暴露，但日频源不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "自2026年1月1日起实施的生物制品增值税政策调整改变税负或收入计价口径，与产品价格下行叠加，进一步压低毛利率与净利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "增值税政策调整通过税负或收入计价口径影响毛利率和利润，链条成立；但政策生效是单次事件，税金及附加、毛利率、净利润等为定期报告数据，不能形成每日新增观测。截面可按生物制品收入占比、税率与税负敏感度区分受影响股票。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "血浆是血制品企业唯一的原料来源，采浆规模增长决定未来可投产的血浆量与产品供给，是收入增长的供给端领先变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "采浆量是血制品企业原料供给和中期收入潜力的领先变量，投资逻辑成立；但采浆量、在营浆站数等为半年度/事件披露，缺少与机制直接相关的每日新增观测，新建浆站审批也非稳定日频核心变量。截面可在血制品公司间比较采浆增速和单站采浆效率。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "在价格下行期，采浆量增长带来的供给增加不足以对冲降价，收入变化由价格主导而非由浆量主导。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "量价关系说明价格下行期采浆量增长不足以对冲降价，应以吨浆收入和价格企稳判断收入拐点，机制成立；但产品价格、吨浆收入和采浆量不是日频数据，无法形成每日新增信号。截面可比较各血制品公司的吨浆收入与量价敏感度。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "撤销原血源管理中心、设立覆盖16省107家浆站的六个血源管理大区，形成“本部-血源大区-浆站”格局，管理贴近一线，提升浆站运营与采浆效率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "组织架构调整到单站采浆效率再到采浆量的链条有经济含义，但核心依赖天坛生物特定六血源大区重组和107家浆站结构，其他公司难以按同口径复用；且组织调整、单站采浆效率均为低频或公司专属事件，缺少每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "产业化基地建设扩大血浆处理能力至5000吨以上，形成规模效应并打开收入天花板；建设期资本开支与后续折旧摊销上升则对短期毛利率与利润形成压制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产能扩张打开中期收入空间，同时资本开支和折旧摊销压制短期毛利率，传导机制成立；但在建进度、设计产能、资本支出、折旧摊销均为定期报告或项目事件数据，不能每日更新。截面可比较各生物制品公司的产能扩张强度与折旧压力。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "经营活动现金流由负转正若主要来自低息票据贴现而非销售回款改善，则不代表经营质量实质性好转，需与收入、应收账款交叉验证。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选主要提示经营现金流由负转正可能来自低息票据贴现而非销售回款改善，属于会计质量校验和避免误判，并未形成明确的投资判断到预期收益的传导机制；现金流、应收账款等为定期报告数据，不能日频更新，也缺少可复用的截面因子规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "高毛利血制品价格下行直接压缩毛利，而费用相对刚性，使净利润降幅显著大于收入降幅。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率下行通过费用刚性放大为净利润更大幅度下滑，毛利率企稳是利润修复前提，机制成立；但毛利率、收入、净利润和费用均为季度/半年度数据，不能形成每日新增观测。截面可按毛利率水平、费用率和经营杠杆比较各股对价格冲击的利润敏感度。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "盈利预测大幅下修与评级下调使市盈率被动抬升，估值消化期内股价相对基准持续走弱。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "核心证据是盈利预测、评级下调、PE抬升及已实现的相对沪深300走势，属于评级、估值和回测/图表结果，原文未给出独立于分析师观点和已实现价格的经济传导机制；不能作为合格投资逻辑，也无法据此构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "单季数据用于判断政策与价格冲击的持续性与边际变化，而非仅看累计同比。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "单季收入与利润降幅扩大说明冲击在加深、盈利下修未结束，具备投资判断含义；但单季业绩只在季报披露时更新，不能提供每日新增观测。截面可比较各公司单季收入、利润和毛利率的边际变化，但日频不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原材料（血浆）价格上涨、单采血浆站监管收紧、下游需求与产品销售不及预期、研发进度不及预期，分别通过成本、采浆供给、销量与管线进度压制毛利率与收入。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选是原材料价格、浆站监管、需求、销售和研发进度等风险清单，虽各自可影响毛利率或收入，但缺少明确的投资判断、统一可观测变量和可检验传导方向，属于泛化风险提示而非因子机制；相关数据也非日频，无法形成可复用截面规则。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "DrugPipelineApprovalEventIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DrugPipelineApprovalEventIntensity",
+            "entity": "具有药品注册审批、上市申请受理、新增适应症或新增规格公告日频记录的股票",
+            "family": "PipelineApprovalEvents",
+            "logic": "药品和生物制品企业的研发投入与管线推进最终通过获批、受理、新增适应症或新增规格扩大可及市场，形成长期收入增量。每日公告中的药品审批类事件是管线进展的可观测代理；同日不同公司因近期审批事件数量、类型和密度不同而产生截面差异，无事件公司记为0。预期近期管线审批事件越密集，未来产品放量和竞争力提升越强。",
+            "formula": "SUM(DAILY_DRUG_APPROVAL_EVENT_COUNT, 60)",
+            "operators": {
+              "SUM": "按股票分组，窗口为60个A股交易日，min_periods=1，对窗口内每日药品审批类事件计数求和；无事件日记0；不设滞后；并列值保留原值，不排名。"
+            },
+            "inputs": {
+              "DAILY_DRUG_APPROVAL_EVENT_COUNT": "每只股票每个A股交易日的药品注册审批类公告事件计数，单位：件/日；由公告标题、摘要或重大事件类型识别药品获批、上市申请受理、新增适应症、新增规格等事件，按公告实际可得日对齐；无匹配事件记0，公告源缺失保留缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_DRUG_APPROVAL_EVENT_COUNT"
+            ],
+            "daily_change_mechanism": "每个交易日新增的药品审批、受理、新增适应症或新增规格公告使当日事件计数增加，并进入60个交易日滚动和；60个交易日前的事件退出窗口，因此信号随新公告和事件到期逐日变化。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；60个A股交易日滚动窗口；公告按实际可得日对齐，不使用未来信息；2020-01-01之前记录不读取，窗口不足保留缺失。",
+            "comparison": "同日横截面比较60个交易日窗口内药品审批类事件累计数量；数值越高表示近期管线审批进展越密集，预期长期收入增量越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "公告文本关键词识别药品审批事件存在口径误差，事件重要性未加权。",
+              "审批到销售转化存在时滞，近期事件数量仅作为管线进展的前瞻代理。",
+              "无匹配事件记0，公告源缺失保留缺失。",
+              "60个交易日窗口为研究约定，用于刻画近期管线进展。",
+              "研发费用为低频辅助信息，未进入日频公式；因子仅覆盖有公告事件数据的药企。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "公告日期、证券代码、公告标题与正文摘要，用于识别药品获批、上市申请受理、新增适应症或新增规格等管线审批事件",
+                  "按公告实际可得日对齐到A股交易日；无匹配事件记0，公告源缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "公告标题、摘要、公告日期与证券标识，用于补充识别药品注册审批类公告事件",
+                  "按公告实际可得日对齐；同一事件在多表重复出现时按证券代码和公告日去重"
+                ]
+              },
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "事件类型、事件内容、发生日与披露日，用于识别药品注册审批、受理、新增适应症或规格变更类重大事件",
+                  "按披露日判断信息可得性；无匹配事件记0"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "caa999eae9402ae693cd43892fd9c245a92b963fa0662abc3f1b2d1204216cd5"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "object_id",
+                  "n_info_title",
+                  "n_info_ftxt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "object_id",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_content",
+                  "object_id"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "药品和生物制品企业的研发投入与管线推进最终通过获批、受理、新增适应症或新增规格扩大可及市场，形成长期收入增量。每日公告中的药品审批类事件是管线进展的可观测代理；同日不同公司因近期审批事件数量、类型和密度不同而产生截面差异，无事件公司记为0。预期近期管线审批事件越密集，未来产品放量和竞争力提升越强。",
+      "formula": "SUM(DAILY_DRUG_APPROVAL_EVENT_COUNT, 60)",
+      "daily_update_variables": [
+        "DAILY_DRUG_APPROVAL_EVENT_COUNT"
+      ],
+      "daily_change_mechanism": "每个交易日新增的药品审批、受理、新增适应症或新增规格公告使当日事件计数增加，并进入60个交易日滚动和；60个交易日前的事件退出窗口，因此信号随新公告和事件到期逐日变化。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将研发投入、管线推进、新产品/新增适应症/新增规格获批与长期收入增量相连，机制成立；每日新增的药监获批、受理、新增适应症或规格公告可直接刻画管线进展，并可按公司形成同日截面差异。需保留审批事件本身，不能只用研发费用旧值外推。",
+          "generalization": {
+            "core_mechanism": "研发投入与管线推进→新产品/新增适应症/新增规格获批或受理→可及市场扩大→长期收入与竞争力提升",
+            "generalized_logic": "可推广至有药品注册审批披露的上市药企/生物制品企业；以每日新增获批、受理、新增适应症或规格公告作为管线进展事件，比较同日不同公司的审批进展和商业化潜力。",
+            "removed_constraints": [
+              "天坛生物单一公司及皮丙、重组Ⅷ、PCC等具体产品名称",
+              "具体获批数量、规格和适应症常数",
+              "仅限血液制品子行业；可放宽至有药品注册审批披露的药企，但行业专属指标只覆盖有数据的股票"
+            ],
+            "retained_constraints": [
+              "必须有药品注册审批、受理、新增适应症或规格变更的公开披露",
+              "事件需对应可商业化产品，不能仅以研发费用或临床前进度替代",
+              "需保留审批事件本身，不能用旧值机械外推"
+            ],
+            "proxies": [
+              "每日新增NMPA/CDE获批、受理、新增适应症或规格公告计数，或按产品重要性加权",
+              "研发费用化投入增速作为低频辅助，不作为日频信号",
+              "局限：公告稀疏、审批到销售转化有时滞、事件重要性难标准化"
+            ],
+            "daily_driver": "每日新增药品获批、上市申请受理、新增适应症或新增规格公告",
+            "cross_section": "各药企当日或近期管线审批事件数量、类型、目标适应症市场规模与商业化能力差异；无事件公司记为0"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"计算对象用三张公告表的“全部公告记录”来确定覆盖（all_ann/all_cf/all_me），把没有任何药品审批事件的非药企也纳入并给其每日常量 0，与实体“具有药品注册审批…公告日频记录的股票”以及“按每日有效数据确定计算对象”不符，会向截面注入大量无意义的 0 值。应以识别出的药品审批事件对应的证券作为覆盖起点，或至少要求该证券存在药品审批事件。；排除词（临床试验/临床研究/IND/II期/III期/BE试验/生物等效性等）对“标题+全文”整体做 AND NOT 判断，而获批上市、获得注册证书类公告正文常提到“完成 III 期临床试验”“生物等效性”等，会把合法商业化审批公告误排除导致少计。应仅在能区分研发阶段的位置（如标题/摘要开头）判断排除，或只有当缺少明确商业化审批动作时才排除。\", \"evaluation\": {\"static_warnings\": [\"L2 F401 `re` imported but unused\"], \"attempts\": 3, \"review\": {\"errors\": [\"计算对象用三张公告表的“全部公告记录”来确定覆盖（all_ann/all_cf/all_me），把没有任何药品审批事件的非药企也纳入并给其每日常量 0，与实体“具有药品注册审批…公告日频记录的股票”以及“按每日有效数据确定计算对象”不符，会向截面注入大量无意义的 0 值。应以识别出的药品审批事件对应的证券作为覆盖起点，或至少要求该证券存在药品审批事件。\", \"排除词（临床试验/临床研究/IND/II期/III期/BE试验/生物等效性等）对“标题+全文”整体做 AND NOT 判断，而获批上市、获得注册证书类公告正文常提到“完成 III 期临床试验”“生物等效性”等，会把合法商业化审批公告误排除导致少计。应仅在能区分研发阶段的位置（如标题/摘要开头）判断排除，或只有当缺少明确商业化审批动作时才排除。\"], \"warnings\": [\"以 securities 与完整交易日历 cross merge 后再按 start_trade_date 过滤，会生成“证券×全部交易日”的巨大中间表，内存和耗时开销大；应按每个证券的起止交易日区间展开面板（或先按区间裁剪日历）再拼接，避免全量笛卡尔积。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码在确定证券覆盖起点时使用了2020-01-01之前的公告记录：对仅含2020年前公告的股票，将 start_trade_date 设为2020-01-02并输出全0，违反“2020-01-01之前记录不读取”和“公告源缺失保留缺失”。应在计算 min_dates 前先将 all_records 过滤为 date >= 2020-01-01，仅保留窗口内存在公告源覆盖的股票。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "关键词识别过宽：approval_pat 中的“获批/批准/受理/注册申请/补充申请”会同时命中“药物临床试验获批、临床申请受理、临床前进展”等研发/临床阶段公告，而这些不属于商业化审批事件，违反 retained_constraint（事件须为可商业化产品的获批上市/上市申请受理/新增适应症/新增规格，不能以临床前进度替代）。应在文本判定时排除“临床/试验/研发/临床前/IND/Ⅰ期/Ⅱ期/Ⅲ期”等研发阶段表述，仅保留商业化审批动作（如批准上市、注册证书、生产批件、上市申请受理、新增适应症/规格获批）后再计数。；三张公告表直接 concat 后仅按 object_id 去重；当同一审批事件在 AShareAnnInf、AShareCompanyfilings、AShareMajorEvent 中以不同 object_id 出现时不会被合并，导致 DAILY_DRUG_APPROVAL_EVENT_COUNT 重复计数、滚动和人为放大。应按证券+事件日+标题/正文（或产品标识）做跨表语义去重后再按日计数，避免同一事件多表重复计入。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "OverseasRegistrationExportEventIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "OverseasRegistrationExportEventIntensity",
+            "entity": "具有海外注册证书、海外上市许可、出口订单或出口销售公告日频记录的股票",
+            "family": "OverseasExpansionEvents",
+            "logic": "获得海外注册证书与上市许可打开境外市场，出口销售带来增量收入并部分对冲国内价格下行风险。每日海外注册、上市许可或出口销售公告是海外拓展的可观测代理；同日不同公司因近期海外准入事件数量、目标市场和出口弹性不同而产生截面差异，无事件公司记为0。预期近期海外拓展事件越密集，海外收入增量与风险分散能力越强。",
+            "formula": "SUM(DAILY_OVERSEAS_REGISTRATION_OR_EXPORT_EVENT_COUNT, 60)",
+            "operators": {
+              "SUM": "按股票分组，窗口为60个A股交易日，min_periods=1，对窗口内每日海外注册、上市许可或出口销售类事件计数求和；无事件日记0；不设滞后；并列值保留原值，不排名。"
+            },
+            "inputs": {
+              "DAILY_OVERSEAS_REGISTRATION_OR_EXPORT_EVENT_COUNT": "每只股票每个A股交易日的海外注册证书、海外上市许可、出口订单或出口销售类公告事件计数，单位：件/日；由公告标题、摘要或重大事件类型识别，按公告实际可得日对齐；无匹配事件记0，公告源缺失保留缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_OVERSEAS_REGISTRATION_OR_EXPORT_EVENT_COUNT"
+            ],
+            "daily_change_mechanism": "每个交易日新增的海外注册、上市许可、出口订单或出口销售公告使当日事件计数增加，并进入60个交易日滚动和；60个交易日前的事件退出窗口，因此信号随新公告和事件到期逐日变化。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；60个A股交易日滚动窗口；公告按实际可得日对齐，不使用未来信息；2020-01-01之前记录不读取，窗口不足保留缺失。",
+            "comparison": "同日横截面比较60个交易日窗口内海外注册、上市许可或出口销售类事件累计数量；数值越高表示近期海外拓展进展越密集，预期海外收入增量越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "公告文本关键词识别海外注册、上市许可或出口销售事件存在口径误差，事件重要性未加权。",
+              "海外注册到销售转化存在时滞，近期事件数量仅作为海外收入拓展的前瞻代理。",
+              "无匹配事件记0，公告源缺失保留缺失。",
+              "60个交易日窗口为研究约定，用于刻画近期海外拓展进展。",
+              "境外收入占比为低频辅助信息，未进入日频公式；因子仅覆盖有公告事件数据的公司。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "公告日期、证券代码、公告标题与正文摘要，用于识别海外注册证书、海外上市许可、出口订单或出口销售公告事件",
+                  "按公告实际可得日对齐到A股交易日；无匹配事件记0，公告源缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "公告标题、摘要、公告日期与证券标识，用于补充识别海外注册、上市许可或出口销售类公告",
+                  "按公告实际可得日对齐；同一事件在多表重复出现时按证券代码和公告日去重"
+                ]
+              },
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "事件类型、事件内容、发生日与披露日，用于识别海外注册、海外上市许可或出口销售类重大事件",
+                  "按披露日判断信息可得性；无匹配事件记0"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "1b0c47c526806b75571bc552105a9903a7387092e1d5212c8b5e1df812c583f8"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "object_id",
+                  "n_info_title",
+                  "n_info_ftxt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "object_id",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_content",
+                  "object_id"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "获得海外注册证书与上市许可打开境外市场，出口销售带来增量收入并部分对冲国内价格下行风险。每日海外注册、上市许可或出口销售公告是海外拓展的可观测代理；同日不同公司因近期海外准入事件数量、目标市场和出口弹性不同而产生截面差异，无事件公司记为0。预期近期海外拓展事件越密集，海外收入增量与风险分散能力越强。",
+      "formula": "SUM(DAILY_OVERSEAS_REGISTRATION_OR_EXPORT_EVENT_COUNT, 60)",
+      "daily_update_variables": [
+        "DAILY_OVERSEAS_REGISTRATION_OR_EXPORT_EVENT_COUNT"
+      ],
+      "daily_change_mechanism": "每个交易日新增的海外注册、上市许可、出口订单或出口销售公告使当日事件计数增加，并进入60个交易日滚动和；60个交易日前的事件退出窗口，因此信号随新公告和事件到期逐日变化。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "海外注册证书与上市许可打开境外市场，出口销售带来增量收入并分散国内降价风险，机制成立；每日新增海外注册证、上市许可或出口销售公告可作为海外拓展事件信号，并按公司形成截面差异。需保留海外准入事件，不能仅用累计证书数外推。",
+          "generalization": {
+            "core_mechanism": "海外注册证书/上市许可→境外市场准入→出口销售→海外收入增量并分散国内降价风险",
+            "generalized_logic": "可推广至有海外注册和出口披露的药品/生物制品企业；以每日新增海外注册证、上市许可或出口销售公告作为海外拓展事件，比较各公司目标市场与出口收入弹性。",
+            "removed_constraints": [
+              "天坛生物及具体国家、产品规格",
+              "累计证书数量常数",
+              "仅限血液制品行业"
+            ],
+            "retained_constraints": [
+              "必须有海外注册、上市许可或出口销售披露",
+              "产品需取得目标市场准入资质",
+              "海外收入或出口订单可观测或可估计"
+            ],
+            "proxies": [
+              "每日新增海外注册证、上市许可、出口订单或出口销售公告",
+              "境外收入占比作为低频辅助",
+              "局限：注册到销售转化慢、海外收入占比可能很小、公告口径不统一"
+            ],
+            "daily_driver": "每日新增海外注册证书、上市许可、出口订单或出口销售公告",
+            "cross_section": "各公司海外注册或许可事件数量、目标市场、产品竞争力与出口收入弹性差异；无事件公司记为0"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 声明用“重大事件类型”（AShareMajorEvent.s_event_categorycode）作为海外事件识别来源，但实现完全未使用该列，仅凭 s_event_content 文本匹配，导致只能由事件类型代码判定的重大事件被漏计、日频事件计数偏低；需提供该类别代码枚举映射后按类型识别，若映射不可得应明确标注无法实现。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "证券范围过宽。当前 `instruments` 取自 `all_raw`（即所有出现过任意公告的证券，含年报、股东大会等常规公告），会把大量从未有海外注册证书、上市许可、出口订单或出口销售事件的证券纳入面板并长期赋 0。因子应只对\"具备所需数据的股票\"计算（即实际命中海外注册/许可/出口/销售类公告的证券），这些证券在其 60 日窗口内无事件的日子再记 0；请将证券集合限定为命中海外事件的股票集合（而非任意公告股票），否则会给无相关数据的证券伪造 0 因子值、把同日截面稀释成近乎全市场，与实体口径和\"仅覆盖有相关公告事件数据的公司\"不一致。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "1a7d6515e7d5508bda4bc938819b3f79e20587a33e7d414b04485a1c9737769b",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T063910_186807Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "1a7d6515e7d5508bda4bc938819b3f79e20587a33e7d414b04485a1c9737769b",
+    "source_line_count": 308,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 5,
+    "Semantic_Review": 5
+  },
+  "generation_completed": true,
+  "source_report": "25_17944074003353600_8261400340682092537.md",
+  "source_index": 210
+}

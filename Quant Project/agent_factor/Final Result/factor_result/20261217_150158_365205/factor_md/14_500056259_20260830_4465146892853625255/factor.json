@@ -1,0 +1,804 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 4,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797503462.7128632,
+    "tokens": "输入 304,773  输出 617,936  合计 922,709"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "建投能源火电业务的燃料成本（标煤单价）",
+      "mechanism": "原文指出燃料成本是火电利润的核心压制项：2026H1标煤单价702元/吨（同比降低2.2%），但Q1煤价同比下降9.7%、Q2煤价同比大幅提升，导致Q2业绩同比环比大幅下降，火电利润承压；反之煤价下行则盈利改善（历史研究标题“煤价下降盈利高增”）。",
+      "causal_chain": "投资判断：煤价上涨压制火电利润、煤价回落释放利润弹性→传导机制：标煤单价变动改变度电燃料成本，进而改变火电营业成本、毛利率与归母净利润→预期含义：标煤单价同比上行阶段火电公司盈利下修，同比下行阶段盈利上修，煤价是火电股盈利与股价的核心驱动变量。",
+      "observable_variables": [
+        "标煤单价（元/吨）",
+        "标煤单价同比增速",
+        "煤炭市场价格同比变化",
+        "营业成本",
+        "火电毛利率",
+        "归母净利润及同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确煤价/标煤单价通过燃料成本影响火电营业成本、毛利率和归母净利润，构成投资判断与传导机制；日频可用动力煤现货/期货价格或煤炭价格指数作为燃料成本代理，个股按火电收入占比、煤耗、长协比例等形成敞口差异。",
+      "generalization": {
+        "core_mechanism": "煤价变动→标煤单价/度电燃料成本→火电营业成本与毛利率→归母净利润。",
+        "generalized_logic": "适用于以煤电为主、燃料成本占比高的火电公司；用每日动力煤价格变化作为燃料成本冲击，按个股火电业务敞口构造截面信号。",
+        "removed_constraints": [
+          "解除仅限建投能源的案例限制，因机制适用于具备火电燃料成本数据的公司",
+          "解除河北省地域限制，煤价是全国性/区域市场变量",
+          "解除单一年度/季度窗口限制，可用滚动窗口"
+        ],
+        "retained_constraints": [
+          "必须保留煤价→燃料成本→火电利润的传导链",
+          "需有火电业务或煤电燃料成本敞口",
+          "需能获得每日煤价观测"
+        ],
+        "proxies": [
+          "动力煤现货价/期货价或煤炭价格指数作为标煤单价代理；捕捉燃料成本冲击，失效于长协煤占比高、煤价与标煤单价滞后或电价管制完全对冲时",
+          "火电收入占比、煤耗、长协比例等作为个股敞口代理；失效于业务结构快速变化或数据缺失"
+        ],
+        "daily_driver": "每日动力煤价格/煤炭指数变化及其同比、环比。",
+        "cross_section": "各火电公司对煤价的敞口不同（火电收入占比、煤耗、长协比例、所在区域煤价），形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "煤价同比方向与季度业绩同比拐点（建投能源单季利润）",
+      "mechanism": "原文以季度维度论证：Q1煤价同比下降9.7%，Q1归母净利润同比+35.08%；Q2煤价同比大幅提升，Q2归母净利润同比-60.89%，即煤价同比方向的变化驱动单季利润同比由正转负。",
+      "causal_chain": "投资判断：季度煤价同比拐点领先季度业绩同比拐点→传导机制：燃料成本同比变化在单季度损益中集中体现，叠加电量与电价变化放大利润同比波动→预期含义：可通过跟踪季度煤价同比的转向，预判火电公司单季利润同比的方向性反转，捕捉业绩拐点型机会。",
+      "observable_variables": [
+        "单季度煤价同比变化",
+        "单季度标煤单价",
+        "单季度归母净利润",
+        "单季度归母净利润同比增速",
+        "Q1/Q2分季度电价与发电量同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以Q1/Q2煤价同比方向与单季归母净利润同比由正转负为例，说明煤价同比拐点影响季度业绩同比拐点；日频可用每日煤价滚动同比作为信号，个股按火电燃料成本敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "煤价同比方向变化→单季度燃料成本同比变化→单季归母净利润同比方向变化。",
+        "generalized_logic": "对火电公司，用每日煤价计算的滚动同比变化预判季度利润同比拐点；按个股煤耗和火电利润占比调整敏感度。",
+        "removed_constraints": [
+          "解除仅限建投能源单季利润的案例限制",
+          "解除特定Q1/Q2窗口限制，可用任意滚动季度"
+        ],
+        "retained_constraints": [
+          "必须保留煤价同比→季度燃料成本同比→季度利润同比的链条",
+          "需有季度利润和火电业务数据",
+          "需每日煤价观测"
+        ],
+        "proxies": [
+          "每日动力煤价格滚动同比作为季度煤价同比代理；失效于长协煤价调整滞后、季度内煤价路径与均值差异大时",
+          "火电利润占比/煤耗作为个股敏感度代理；失效于非火电业务占比高或数据缺失"
+        ],
+        "daily_driver": "每日煤价及其滚动同比变化。",
+        "cross_section": "各火电公司燃料成本敏感度、火电利润占比和季度基期不同，形成截面差异。"
+      }
+    },
+    {
+      "entity": "建投能源平均上网电价",
+      "mechanism": "原文论证电价对收入的直接传导：2026H1平均上网电价0.422元/千瓦时（同比-3.89%，降低1.7分/千瓦时），其中Q1电价同比下降2.3分、Q2电价环比有所回升；标题判断“煤价上涨火电利润承压，期待电价回升贡献利润弹性”。",
+      "causal_chain": "投资判断：电价回升将带来火电利润弹性→传导机制：上网电价变动直接改变度电收入，在燃料成本相对刚性时对度电毛利形成放大效应→预期含义：电价同比由降转升或环比回升阶段，火电公司收入与利润弹性上行，是独立于煤价的收入端驱动变量。",
+      "observable_variables": [
+        "平均上网电价（元/千瓦时）",
+        "上网电价同比变化（分/千瓦时）",
+        "上网电价环比变化",
+        "分季度电价同比",
+        "营业收入及同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确平均上网电价通过度电收入影响火电收入与利润弹性；日频可用省级电力现货价格/电力市场交易均价作为电价代理，个股按所在省份和市场化电量占比形成敞口差异。",
+      "generalization": {
+        "core_mechanism": "上网电价变动→度电收入→火电营业收入与毛利→利润弹性。",
+        "generalized_logic": "适用于有市场化电价或现货电价数据的火电公司；用每日省级电力现货价格/交易均价变化作为电价冲击代理，按个股所在省份和市场化电量占比构造截面信号。",
+        "removed_constraints": [
+          "解除仅限建投能源的案例限制",
+          "解除河北省地域限制，可按省份电力市场推广",
+          "解除半年度披露窗口限制，可用日频现货价格"
+        ],
+        "retained_constraints": [
+          "必须保留电价→度电收入→火电利润的传导链",
+          "需有火电业务和电价暴露",
+          "需有每日电价观测或可代理的省级现货价格"
+        ],
+        "proxies": [
+          "省级电力现货价格/电力市场交易均价作为平均上网电价代理；捕捉市场化电价边际变化，失效于电价完全管制、长协占比高或现货市场不活跃时",
+          "市场化电量占比、所在省份作为个股敞口代理；失效于跨省交易结构复杂或数据缺失"
+        ],
+        "daily_driver": "每日省级电力现货价格或电力市场交易均价变化。",
+        "cross_section": "各火电公司所在省份电价、市场化电量占比和电价敏感度不同，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "建投能源PB估值与合理价值（相对同业估值）",
+      "mechanism": "原文投资判断：公司是河北省火力发电龙头、盈利稳定性提升，参考同业估值给予2026年1.5倍PB，对应合理价值10.69元/股，维持“买入”；最新收盘价对应2026~2028年PB分别为1.1、1.0、0.9倍。",
+      "causal_chain": "投资判断：盈利稳定性提升支撑估值修复至1.5倍PB→传导机制：PB相对同业或相对自身合理中枢的折价，叠加ROE与盈利稳定性改善，形成估值修复空间→预期含义：PB低于可比公司或低于合理PB中枢、且盈利稳定性改善的火电公司具备估值修复收益。",
+      "observable_variables": [
+        "PB（市净率）",
+        "每股净资产",
+        "同业可比公司PB",
+        "ROE",
+        "归母净利润预测",
+        "合理价值（元/股）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以PB相对同业估值和盈利稳定性提升论证估值修复；日频可用每日PB及同业PB中位数构造相对估值信号，个股ROE/盈利稳定性作为低频质量辅助。",
+      "generalization": {
+        "core_mechanism": "盈利稳定性提升/ROE改善→相对同业PB折价修复→估值回归。",
+        "generalized_logic": "适用于有稳定盈利的火电/公用事业公司；用每日PB相对同业中位数或自身历史中枢的折价，结合季度ROE稳定性，构造截面估值修复信号。",
+        "removed_constraints": [
+          "解除仅限建投能源的案例限制",
+          "解除单一目标价10.69元和1.5倍PB的特定数字限制",
+          "解除河北省地域限制"
+        ],
+        "retained_constraints": [
+          "必须保留PB相对估值与盈利稳定性/ROE的传导链",
+          "需有每日PB和同业PB数据",
+          "需有季度ROE或盈利稳定性数据"
+        ],
+        "proxies": [
+          "每日PB/同业PB中位数作为相对估值代理；捕捉估值折价，失效于同业样本不可比或会计口径差异时",
+          "ROE波动率/盈利稳定性作为质量代理；失效于盈利受非经常性损益主导时"
+        ],
+        "daily_driver": "每日PB、同业PB中位数及相对PB变化。",
+        "cross_section": "各公司PB、ROE稳定性和同业可比组不同，形成同日截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文指出Q2火电量价下降导致收入降低：2026H1完成发电量229.68亿千瓦时（同比-6.53%），其中26Q2发电量同比下降11.11%，降幅较一季度进一步扩大；并将“火电利用小时数不及预期”列为风险。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立，但发电量/利用小时数无真实日频公司级来源，只能依赖月度/季度披露或行业总量，无法构造每日新增个股信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文指出容量电费为火电带来稳定收入：2026H1取得容量电费7.96亿元（同比增加3.19亿元），折火电度电3.53分/千瓦时，主要系河北省煤电容量电价年度标准由100元/千瓦上调至165元/千瓦；两个细则和辅助服务收入1.46亿元，同比基本持平。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "容量电价标准为年度政策变量，容量电费按季度/半年度披露，无每日新增观测，不能构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文论证在建机组陆续投产带来成长性：控股西柏坡电厂四期2×66万千瓦、任丘热电二期2×35万千瓦项目计划下半年投产，新能源在建项目容量83.65万千瓦，火风光装机仍有成长性；同时“项目建设不及预期”为风险。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "在建机组投产为离散事件，项目进度和投产时间表非日频，无法用每日新增观测刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文指出参股项目投产带动投资收益增长：上半年参股秦电2×35万千瓦项目以及沧东电厂三期2×66万千瓦、定州电厂三期2×66万千瓦项目已建成投产，参股两个海上风电预计年内并网，带动投资收益增长；2026H1投资收益2.90亿元（同比增加0.7亿元），主要系参股秦电公司利润提升较多。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资收益按季度披露，参股项目投产为事件，无每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文指出上半年管理费用、研发费用提升，并计提信用减值损失0.45亿元（同比增加0.35亿元），与煤价上升共同导致Q2业绩同比环比大幅下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "期间费用和信用减值损失按季度/半年度披露，无每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文相关研究记录列出“三季度分红彰显股东回报诚意，市值管理落地后续可期”，构成分红与市值管理举措提升股东回报、进而影响估值的投资判断线索。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅有相关研究标题，未展开分红/市值管理如何改变现金流、折现率或估值的传导机制，不足以构成可检验投资逻辑；且分红与市值管理为离散事件，无每日新增观测，也无可复用的通用计算规则。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "CoalCostYoYExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "CoalCostYoYExposure",
+            "entity": "披露电力业务分部收入、且存在可用日频动力煤价格序列与有效日行情记录的股票",
+            "family": "成本冲击×业务敞口",
+            "logic": "原文判断：燃料成本是火电利润的核心压制项，标煤单价同比上行阶段盈利下修、同比下行阶段盈利上修（2026H1标煤单价702元/吨同比-2.2%，Q1煤价同比-9.7%对应Q1归母净利同比+35.08%，Q2煤价同比大幅提升对应Q2归母净利同比-60.89%）。传导机制：动力煤价格同比变化→度电燃料成本同比变化→火电营业成本、毛利率与单季净利润同比方向。个股差异来源：同一全国性煤价冲击下，各公司电力业务收入占营业总收入比重不同（煤电燃料成本敞口的可观测代理），敞口越高，煤价同比上行对其利润的压制越强、煤价同比回落时利润弹性越大。该因子同时覆盖candidate_0001（煤价水平变动→燃料成本→利润）与candidate_0002（煤价同比方向→季度利润同比拐点），二者为同一因果链的时间尺度变体，统一用滚动250交易日同比口径表达。预期含义：信号值越高（煤价同比回落×高电力业务敞口），预期盈利上修与股价相对收益越强。",
+            "formula": "-1 * pct_change(THERMAL_COAL_PRICE, 250) * SEGMENT_POWER_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "PCT_CHANGE": "对公共日频序列THERMAL_COAL_PRICE按A股交易日升序计算 x_t / x_{t-250} - 1，窗口固定250个交易日（近似一年同比），min_periods=251，不足251个交易日则当日该值缺失，不做插值、不做前值填充；不做行业分组，全市场同一交易日取同一数值。"
+            },
+            "inputs": {
+              "THERMAL_COAL_PRICE": "动力煤价格日频序列（元/吨），取当日收盘后已发布的动力煤现货价格指数或动力煤期货主力合约结算价，T日数值自T+1交易日观察时点起使用；由上游作为数据准备条件提供，序列缺失时当日全部股票该因子缺失。",
+              "SEGMENT_POWER_REVENUE": "每只股票最近一期已公告财报中电力（含火电）业务分部营业收入，单位元，低频（报告期）数据，按公告日时间戳对齐，观察日只使用当日已公告版本，未公告或未披露分部则不参与计算。",
+              "TOTAL_REVENUE": "与该分部收入同一报告期、同口径的营业总收入，单位元，按同一公告日时间戳对齐，须与SEGMENT_POWER_REVENUE取自同一期报表快照。"
+            },
+            "daily_update_variables": [
+              "THERMAL_COAL_PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的动力煤价格观测进入250交易日同比窗口，使pct_change(THERMAL_COAL_PRICE,250)逐日变化，从而改变每只股票的燃料成本冲击项；电力业务收入占比仅在财报公告日更新并重新缩放同一冲击，不改变日频驱动性质。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；煤价同比窗口为滚动250个A股交易日；分部收入为观察日最新已公告报告期快照，无滞后填充，窗口不足或未披露则当日缺失。",
+            "comparison": "截面比较口径：同一交易日对全部具备所需数据的股票计算「负的煤价250交易日同比×电力业务收入占比」，按数值升序排名，值越高的股票表示煤价回落对其利润释放弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只给出建投能源的标煤单价与季度利润数据，未给出跨公司煤耗、长协比例，故以电力业务收入占营业总收入比重作为煤电燃料成本敞口代理，假设其与标煤成本敏感度同向。",
+              "动力煤价格指数或期货结算价作为标煤单价变动的代理，假设其同比方向与公司实际标煤单价同比方向一致；若长协煤占比极高或煤电联动电价完全对冲，则代理失效。",
+              "滚动250交易日同比近似原文的年度/季度同比口径，未采用自然年或季度端点对齐，属研究约定。",
+              "动力煤价格序列不属于A股财务与行情表的字段，需上游额外提供；无法获得该日频序列时不计算该因子，不虚构数据。",
+              "分部收入口径在各公司披露颗粒度不同，未披露电力分部的公司当日缺失，不做行业默认值替代。",
+              "电力业务收入占比按营业收入而非利润口径计算，未考虑非火电业务毛利率差异。"
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0002"
+            ],
+            "definition_sha256": "1689b2e9bc1c82f38c21d9f3a94110aec3f3d41d849c12c702e136ff8f547b12"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少动力煤价格日频序列 THERMAL_COAL_PRICE 的映射字段，无法计算250交易日同比。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少动力煤价格日频序列 THERMAL_COAL_PRICE 的映射字段，无法计算250交易日同比。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CoalCostYoYExposure",
+            "entity": "披露电力（含火电）业务分部收入且具备有效日行情与行业分类数据的股票；煤炭开采行业仅用于构造共同煤价代理基准，不构成目标股票池筛选条件。",
+            "family": "煤价成本冲击×电力业务敞口",
+            "logic": "原文判断：燃料成本是火电利润的核心压制项，煤价/标煤单价同比上行阶段火电盈利承压，同比下行阶段盈利释放弹性；2026Q1煤价同比下降对应Q1归母净利同比正增长，Q2煤价同比大幅提升对应Q2归母净利同比转负。传导机制：煤炭价格变化→度电燃料成本变化→火电营业成本、毛利率与归母净利润方向变化。个股差异来源：同一煤炭价格冲击下，各公司电力业务收入占营业总收入比重不同，该占比作为煤电燃料成本敞口的可观测代理；敞口越高，煤价上行对利润的压制越强，煤价回落时利润弹性越大。candidate_0001与candidate_0002是同一煤价→燃料成本→火电利润因果链在年度/季度时间尺度上的变体，合并为一条主定义，用滚动250个A股交易日同比口径表达。由于Wind能力清单中没有可直接映射的动力煤日频价格字段，改用A股煤炭开采行业等权股票收益指数作为煤价同比变化的日频代理，再乘以各股电力业务收入占比，保留原机制中的煤价方向与个股敞口。预期含义：信号值越高表示煤炭成本冲击越有利且电力业务敞口越大，预期火电盈利弹性越强、相对收益越强。",
+            "formula": "-1 * COAL_PROXY_PCT_CHANGE(CLOSE_PRICE, INDUSTRY_CODE, 250) * POWER_SEGMENT_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "COAL_PROXY_PCT_CHANGE": "输入为全A股个股日频复权收盘价CLOSE_PRICE和观察日行业分类代码INDUSTRY_CODE。每个交易日t：先按INDUSTRY_CODE识别属于煤炭开采行业的股票，采用观察日Wind/申万/中信行业分类中的煤炭开采行业代码，不固定成分股名单；要求该股票在t和t-1均有非缺失CLOSE_PRICE无缺失。对每只入选股票计算r_i,t=CLOSE_PRICE_i,t/CLOSE_PRICE_i,t-1-1；取等权平均R_t=mean_i(r_i,t)；若当日入选股票少于2只，则R_t缺失。将R_t按交易日链式累乘为煤炭行业等权指数I_t=prod_{s<=t}(1+R_s)，基期I_0=1；最后计算I_t/I_{t-250}-1，窗口250个交易日，min_periods=251，不足251个交易日则缺失。不做插值、不做前值填充；不分组排名；同一交易日全市场取同一煤炭代理值。"
+            },
+            "inputs": {
+              "CLOSE_PRICE": "每只A股股票的日频复权收盘价，单位元/股，来自A股日行情表；T日收盘后可得，T+1交易日观察时点起使用。用于计算煤炭开采行业成分股的日收益并链式构造行业等权指数；若个股在t或t-1缺失，则该股当日不进入煤炭行业指数计算。",
+              "INDUSTRY_CODE": "每只A股股票观察日所属行业分类代码，日频分类快照，来自A股Wind/申万/中信行业分类表；T日盘后或最近公告分类在T+1观察时点可用。用于识别煤炭开采行业作为共同基准；行业分类缺失的股票不参与煤炭行业指数构造。该字段不用于筛选目标股票池。",
+              "POWER_SEGMENT_REVENUE": "每只股票最近一期已公告财报中电力（含火电）业务分部营业收入，单位元，低频报告期数据，来自主营业务构成表；按公告日时间戳对齐，观察日只使用当日已公告版本，未公告或未披露电力分部则当日该股不参与计算。",
+              "TOTAL_REVENUE": "与POWER_SEGMENT_REVENUE同一报告期、同口径的营业总收入，单位元，来自利润表；按同一公告日时间戳对齐，须与POWER_SEGMENT_REVENUE取自同一期报表快照，缺失则该股当日不参与计算。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE",
+              "INDUSTRY_CODE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股复权收盘价进入煤炭开采行业等权日收益计算，并链式累乘为煤炭行业指数；该指数再进入250交易日同比窗口，使COAL_PROXY_PCT_CHANGE逐日变化，从而改变每只股票的燃料成本冲击项。行业分类更新会改变煤炭行业指数的当日成分构成。电力业务收入占比仅在财报公告日更新并重新缩放同一冲击，不改变日频驱动性质。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；煤炭行业等权指数按A股交易日逐日计算日收益并链式累乘；同比窗口为滚动250个A股交易日，min_periods=251；电力分部收入为观察日最新已公告报告期快照，无滞后填充；窗口不足、行业分类缺失或未披露电力分部则当日缺失。2020-01-01之前的原始记录不读取。",
+            "comparison": "截面比较口径：同一交易日对全部具备所需数据的股票计算 -1×煤炭行业等权指数250交易日收益率×电力业务收入占营业总收入比重；按数值升序排名。值越高表示煤炭成本冲击越有利且电力业务敞口越大，预期火电燃料成本压力越小、盈利弹性越强。煤炭行业仅作为共同基准，不是目标股票池筛选条件。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只给出建投能源的标煤单价与季度利润数据，未给出跨公司煤耗、长协比例，故以电力业务收入占营业总收入比重作为煤电燃料成本敞口代理，假设其与标煤成本敏感度同向。",
+              "因Wind能力清单中没有可直接映射的动力煤日频价格字段，使用A股煤炭开采行业等权股票收益指数作为煤价同比变化的日频代理；该代理还受股票市场风险偏好、估值和煤炭公司经营影响，存在基差风险，若煤炭股价格与煤价长期脱钩则代理失效。",
+              "煤炭行业定义采用观察日Wind/申万/中信行业分类中的煤炭开采行业代码，不固定成分股名单；行业分类变化会改变基准构成，属于必要基准构造而非目标股票池筛选。",
+              "使用复权收盘价计算收益，避免除权除息造成的价格跳变；若上游只有未复权收盘价，须先按除权除息记录调整后再使用。",
+              "滚动250交易日同比近似原文的年度/季度同比口径，未采用自然年或季度端点对齐，属研究约定。",
+              "电力业务收入占比按营业收入而非利润口径计算，未考虑非火电业务毛利率差异。",
+              "分部收入口径在各公司披露颗粒度不同，未披露电力分部的公司当日缺失，不做行业默认值替代。",
+              "财务分部收入与营业总收入均按观察日实际可得版本对齐，不使用全样本最新修正值回填；行业分类和行情数据按交易时点与发布时间区分。",
+              "窗口不足、行业分类缺失、煤价代理指数当日入选股票少于2只或财务分部缺失时保留缺失，不插值、不前值填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0002"
+            ],
+            "adjustment": "上一轮失败原因是Wind字典无法映射动力煤日频价格序列THERMAL_COAL_PRICE。本轮不再依赖该字段，改用可直接映射的A股日行情CLOSE_PRICE与行业分类INDUSTRY_CODE构造煤炭开采行业等权收益指数，作为煤价同比变化的日频代理；继续保留250交易日同比、电力业务收入占营业总收入比重敞口和负号方向。该调整解决了字段不可映射缺口，同时保留煤价→燃料成本→火电利润的核心机制。新增假设是煤炭开采行业股票收益可作为煤价日频代理，并存在基差风险。",
+            "definition_sha256": "9cdfbee28b912156a09da525d630e5d7f9d9c1aa1f4ddcb6785524a4f21c3e03"
+          },
+          "adjustment": "上一轮失败原因是Wind字典无法映射动力煤日频价格序列THERMAL_COAL_PRICE。本轮不再依赖该字段，改用可直接映射的A股日行情CLOSE_PRICE与行业分类INDUSTRY_CODE构造煤炭开采行业等权收益指数，作为煤价同比变化的日频代理；继续保留250交易日同比、电力业务收入占营业总收入比重敞口和负号方向。该调整解决了字段不可映射缺口，同时保留煤价→燃料成本→火电利润的核心机制。新增假设是煤炭开采行业股票收益可作为煤价日频代理，并存在基差风险。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "crncy_code"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断：燃料成本是火电利润的核心压制项，煤价/标煤单价同比上行阶段火电盈利承压，同比下行阶段盈利释放弹性；2026Q1煤价同比下降对应Q1归母净利同比正增长，Q2煤价同比大幅提升对应Q2归母净利同比转负。传导机制：煤炭价格变化→度电燃料成本变化→火电营业成本、毛利率与归母净利润方向变化。个股差异来源：同一煤炭价格冲击下，各公司电力业务收入占营业总收入比重不同，该占比作为煤电燃料成本敞口的可观测代理；敞口越高，煤价上行对利润的压制越强，煤价回落时利润弹性越大。candidate_0001与candidate_0002是同一煤价→燃料成本→火电利润因果链在年度/季度时间尺度上的变体，合并为一条主定义，用滚动250个A股交易日同比口径表达。由于Wind能力清单中没有可直接映射的动力煤日频价格字段，改用A股煤炭开采行业等权股票收益指数作为煤价同比变化的日频代理，再乘以各股电力业务收入占比，保留原机制中的煤价方向与个股敞口。预期含义：信号值越高表示煤炭成本冲击越有利且电力业务敞口越大，预期火电盈利弹性越强、相对收益越强。",
+      "formula": "-1 * COAL_PROXY_PCT_CHANGE(CLOSE_PRICE, INDUSTRY_CODE, 250) * POWER_SEGMENT_REVENUE / TOTAL_REVENUE",
+      "daily_update_variables": [
+        "CLOSE_PRICE",
+        "INDUSTRY_CODE"
+      ],
+      "daily_change_mechanism": "每个交易日新增的个股复权收盘价进入煤炭开采行业等权日收益计算，并链式累乘为煤炭行业指数；该指数再进入250交易日同比窗口，使COAL_PROXY_PCT_CHANGE逐日变化，从而改变每只股票的燃料成本冲击项。行业分类更新会改变煤炭行业指数的当日成分构成。电力业务收入占比仅在财报公告日更新并重新缩放同一冲击，不改变日频驱动性质。",
+      "candidate_ids": [
+        "candidate_0001",
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确煤价/标煤单价通过燃料成本影响火电营业成本、毛利率和归母净利润，构成投资判断与传导机制；日频可用动力煤现货/期货价格或煤炭价格指数作为燃料成本代理，个股按火电收入占比、煤耗、长协比例等形成敞口差异。",
+          "generalization": {
+            "core_mechanism": "煤价变动→标煤单价/度电燃料成本→火电营业成本与毛利率→归母净利润。",
+            "generalized_logic": "适用于以煤电为主、燃料成本占比高的火电公司；用每日动力煤价格变化作为燃料成本冲击，按个股火电业务敞口构造截面信号。",
+            "removed_constraints": [
+              "解除仅限建投能源的案例限制，因机制适用于具备火电燃料成本数据的公司",
+              "解除河北省地域限制，煤价是全国性/区域市场变量",
+              "解除单一年度/季度窗口限制，可用滚动窗口"
+            ],
+            "retained_constraints": [
+              "必须保留煤价→燃料成本→火电利润的传导链",
+              "需有火电业务或煤电燃料成本敞口",
+              "需能获得每日煤价观测"
+            ],
+            "proxies": [
+              "动力煤现货价/期货价或煤炭价格指数作为标煤单价代理；捕捉燃料成本冲击，失效于长协煤占比高、煤价与标煤单价滞后或电价管制完全对冲时",
+              "火电收入占比、煤耗、长协比例等作为个股敞口代理；失效于业务结构快速变化或数据缺失"
+            ],
+            "daily_driver": "每日动力煤价格/煤炭指数变化及其同比、环比。",
+            "cross_section": "各火电公司对煤价的敞口不同（火电收入占比、煤耗、长协比例、所在区域煤价），形成同日可比差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以Q1/Q2煤价同比方向与单季归母净利润同比由正转负为例，说明煤价同比拐点影响季度业绩同比拐点；日频可用每日煤价滚动同比作为信号，个股按火电燃料成本敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "煤价同比方向变化→单季度燃料成本同比变化→单季归母净利润同比方向变化。",
+            "generalized_logic": "对火电公司，用每日煤价计算的滚动同比变化预判季度利润同比拐点；按个股煤耗和火电利润占比调整敏感度。",
+            "removed_constraints": [
+              "解除仅限建投能源单季利润的案例限制",
+              "解除特定Q1/Q2窗口限制，可用任意滚动季度"
+            ],
+            "retained_constraints": [
+              "必须保留煤价同比→季度燃料成本同比→季度利润同比的链条",
+              "需有季度利润和火电业务数据",
+              "需每日煤价观测"
+            ],
+            "proxies": [
+              "每日动力煤价格滚动同比作为季度煤价同比代理；失效于长协煤价调整滞后、季度内煤价路径与均值差异大时",
+              "火电利润占比/煤耗作为个股敏感度代理；失效于非火电业务占比高或数据缺失"
+            ],
+            "daily_driver": "每日煤价及其滚动同比变化。",
+            "cross_section": "各火电公司燃料成本敏感度、火电利润占比和季度基期不同，形成截面差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"未使用 AShareIncome.statement_type：按 (instrument, report_period, avail_date) 分组并以“唯一值否则置空”的方式聚合 tot_oper_rev，当同一报告期/公告日同时存在合并报表、母公司报表、单季等多口径记录（数值不同）时，营业总收入会被整体置空，进而使 ratio 与 factor 在大量股票上缺失，且可能选到单季而非累计口径。应按 statement_type 选取与电力分部收入同口径的合并（累计）当期营业总收入，而不是在多值出现时置空。；计算 ratio 时强制要求 inc_crncy 与 seg_crncy 均非空且相等，这一条件定义中并未要求；当分部表或利润表币种字段缺失或编码表示不一致时会误删有效记录并使 ratio 缺失。应仅在双方均有值且确实不一致时剔除，A 股可视为统一人民币；不应把币种非空作为参与计算的前提。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"未使用 AShareIncome.statement_type：按 (instrument, report_period, avail_date) 分组并以“唯一值否则置空”的方式聚合 tot_oper_rev，当同一报告期/公告日同时存在合并报表、母公司报表、单季等多口径记录（数值不同）时，营业总收入会被整体置空，进而使 ratio 与 factor 在大量股票上缺失，且可能选到单季而非累计口径。应按 statement_type 选取与电力分部收入同口径的合并（累计）当期营业总收入，而不是在多值出现时置空。\", \"计算 ratio 时强制要求 inc_crncy 与 seg_crncy 均非空且相等，这一条件定义中并未要求；当分部表或利润表币种字段缺失或编码表示不一致时会误删有效记录并使 ratio 缺失。应仅在双方均有值且确实不一致时剔除，A 股可视为统一人民币；不应把币种非空作为参与计算的前提。\"], \"warnings\": [\"先用全市场行情自连接计算每一只股票的 t/t-1 日收益、再筛出煤炭股，产生了全市场量级的中间表，内存与耗时较大。可先按“曾属于煤炭行业”的股票集合（coal_stocks）缩小行情范围后再计算日收益，再做逐日行业匹配。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "未按 period 要求排除 2020-01-01 之前的原始行情、交易日历和利润表公告记录，导致 2020 年初的煤炭代理指数和财务占比使用超范围历史数据。应在读取后先按 trade_dt/actual_ann_dt 过滤到 2020-01-01 起再计算，窗口不足保留缺失。；煤炭行业日收益用 groupby shift(1) 取上一可用收盘价，而不是严格取上一 A 股交易日收盘价；若 t-1 缺失但更早日期有价格，会错误计算多日收益并纳入等权平均。应按交易日历对齐 t 和 t-1，t-1 缺失则该股当日不进入行业收益。；煤炭行业日收益 R_t 缺失时用 0 填充后继续链式累乘，违反不插值、不前值填充和缺失保留要求，导致指数及 250 日同比在缺失日仍被计算。应保留缺失，不得用 0 收益替代。；电力分部收入用 s_segment_item 包含“电力|火电”的宽泛匹配并求和，可能把“电力设备”等非发电业务或父子层级重复分部计入，导致 POWER_SEGMENT_REVENUE 口径错误。应使用明确的电力/火电分部名称或分部代码映射，避免包含无关或重复分部。；利润表同一证券、报告期、公告日存在多条 statement_type 时，按 total_revenue 升序保留第一条，会任意选择最小营业总收入，可能取到非目标报表口径，导致占比分母错误。应使用明确的报表类型/合并口径映射；若无法确定，应报 [MAPPING] 而不是用收入大小去重。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 370 行 merge_asof 右表需要按 'avail_date' 全局升序。请在参数中显式使用 .sort_values('avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    },
+    {
+      "stage": "review_format",
+      "name": "RelativePBValuationRepair",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RelativePBValuationRepair",
+            "entity": "具有有效日频市净率、行业分类与已公告TTM ROE的股票",
+            "family": "相对估值修复×盈利质量",
+            "logic": "原文判断：公司盈利稳定性提升，参考同业估值给予2026年1.5倍PB、对应合理价值10.69元/股，维持买入；最新收盘价对应2026~2028年PB为1.1、1.0、0.9倍，存在向同业估值中枢修复的空间。传导机制：PB相对同业中位数的折价代表市场对同等净资产盈利能力定价偏低，当ROE等盈利质量指标支撑时，折价存在向同业中枢收敛的修复收益。个股差异来源：每只股票自身日频PB相对其所属行业同日PB中位数的折价幅度不同，乘以该股自身TTM ROE形成截面排序差异；行业仅作为可比基准。预期含义：信号值越高（相对同业折价越深且ROE越高），预期估值修复收益越强。",
+            "formula": "(ind_median(PB, INDUSTRY_CODE) - PB) / ind_median(PB, INDUSTRY_CODE) * ROE_TTM",
+            "operators": {
+              "IND_MEDIAN": "按同一交易日、同一INDUSTRY_CODE横截面分组，对组内全部有效PB（要求PB>0）取中位数，组内有效样本少于5只时该组中位数视为缺失，不做填充；并列不影响中位数计算；行业分组仅作可比基准，不构成股票池筛选。"
+            },
+            "inputs": {
+              "PB": "每只股票当日市净率（总市值/归母净资产，倍），日频行情估值指标，按当日收盘价与最新已公告净资产计算，收盘后可得，T日数值用于T+1交易日观察时点或按调用方约定时点使用；PB<=0视为无效。",
+              "INDUSTRY_CODE": "每只股票观察时点生效的中信/申万一级行业分类代码，低频分类数据，按分类生效日期对齐，用于同日同业中位数分组。",
+              "ROE_TTM": "每只股票最近一期已公告的滚动十二个月净资产收益率（小数），低频财务指标，按公告日时间戳对齐，观察日只使用当日已公告版本，未公告则不参与计算。"
+            },
+            "daily_update_variables": [
+              "PB"
+            ],
+            "daily_change_mechanism": "每个交易日个股PB及其所属行业全部成分股PB随收盘价更新，使相对行业中位数的折价幅度逐日变化，直接改变信号值；ROE_TTM仅在财报公告日更新，起质量缩放作用。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB取当日日频估值快照，行业中位数按同日横截面计算；ROE_TTM与行业分类为观察日最新已公告/已生效快照，无回溯填充。",
+            "comparison": "截面比较口径：个股PB相对同日同行业中位数的折价率（行业中位数减个股PB，除以行业中位数）乘以该股TTM ROE，按数值升序排名，值越高表示相对同业越被低估且盈利质量越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文的同业估值参照为火电同业与1.5倍PB目标值，本研究将其一般化为按所属行业同日PB中位数作为可比中枢，不使用原文的目标价与特定倍数作为常量。",
+              "ROE_TTM作为原文「盈利稳定性提升」的可观测质量代理，仅取水平值，未构造ROE波动率，属简化研究约定；若盈利主要由非经常性损益驱动则代理失效。",
+              "行业内有效样本少于5只时中位数缺失，该股当日不参与计算，不做跨行业替代。",
+              "折价率与ROE相乘构成排序信号，未做量纲标准化，排序结果不受常数缩放影响。",
+              "行业分类口径变化或个股行业调整时按生效日期对齐，可能造成分组成员短期变动。"
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "a74ecbbb666f0e1c7132add83c627533d3449602f4e7012dbb3dc54880556c88"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassCITICS",
+                "columns": [
+                  "s_info_windcode",
+                  "citics_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_roe_ttm"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断：公司盈利稳定性提升，参考同业估值给予2026年1.5倍PB、对应合理价值10.69元/股，维持买入；最新收盘价对应2026~2028年PB为1.1、1.0、0.9倍，存在向同业估值中枢修复的空间。传导机制：PB相对同业中位数的折价代表市场对同等净资产盈利能力定价偏低，当ROE等盈利质量指标支撑时，折价存在向同业中枢收敛的修复收益。个股差异来源：每只股票自身日频PB相对其所属行业同日PB中位数的折价幅度不同，乘以该股自身TTM ROE形成截面排序差异；行业仅作为可比基准。预期含义：信号值越高（相对同业折价越深且ROE越高），预期估值修复收益越强。",
+      "formula": "(ind_median(PB, INDUSTRY_CODE) - PB) / ind_median(PB, INDUSTRY_CODE) * ROE_TTM",
+      "daily_update_variables": [
+        "PB"
+      ],
+      "daily_change_mechanism": "每个交易日个股PB及其所属行业全部成分股PB随收盘价更新，使相对行业中位数的折价幅度逐日变化，直接改变信号值；ROE_TTM仅在财报公告日更新，起质量缩放作用。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以PB相对同业估值和盈利稳定性提升论证估值修复；日频可用每日PB及同业PB中位数构造相对估值信号，个股ROE/盈利稳定性作为低频质量辅助。",
+          "generalization": {
+            "core_mechanism": "盈利稳定性提升/ROE改善→相对同业PB折价修复→估值回归。",
+            "generalized_logic": "适用于有稳定盈利的火电/公用事业公司；用每日PB相对同业中位数或自身历史中枢的折价，结合季度ROE稳定性，构造截面估值修复信号。",
+            "removed_constraints": [
+              "解除仅限建投能源的案例限制",
+              "解除单一目标价10.69元和1.5倍PB的特定数字限制",
+              "解除河北省地域限制"
+            ],
+            "retained_constraints": [
+              "必须保留PB相对估值与盈利稳定性/ROE的传导链",
+              "需有每日PB和同业PB数据",
+              "需有季度ROE或盈利稳定性数据"
+            ],
+            "proxies": [
+              "每日PB/同业PB中位数作为相对估值代理；捕捉估值折价，失效于同业样本不可比或会计口径差异时",
+              "ROE波动率/盈利稳定性作为质量代理；失效于盈利受非经常性损益主导时"
+            ],
+            "daily_driver": "每日PB、同业PB中位数及相对PB变化。",
+            "cross_section": "各公司PB、ROE稳定性和同业可比组不同，形成同日截面差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: RD-Agent 审核回复为空",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码把交易日历和 PB 数据强制过滤为 >=2020-01-01，但因子定义没有规定起始日期，这会直接丢掉 2020 年之前的全部有效交易日和对应股票，属于人为缩小输出范围；应改用日历中全部交易日、不设起始日期，仅依靠有效数据自然覆盖。；结果只按“有效 PB”筛行，导致行业内有效样本<5（中位数缺失）或 ROE_TTM 尚未公告的股票仍以 NaN 因子的形式出现在输出中；定义明确这两类情况“不参与计算/未公告不参与计算”，应仅输出同时具备有效 PB、有效行业中位数（组内≥5）和已公告 ROE 的股票日，剔除因子缺失行。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "OnGridTariffYoYExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 原文机制要求以日频上网电价（或省级电力现货价格）变化乘以电力业务收入占比来度量电价回升的利润弹性。Wind 能力清单中没有省级/全国电力现货价格、上网电价或电力市场交易均价的日频字段，也没有股票与主要火电资产所在省份的映射字段；上一方案已因 SPOT_ELECTRICITY_PRICE 和省份映射缺失失败。若改用个股或电力板块日收益率作为电价代理，则信号变为市场动量/行业轮动，不再是原文论证的电价→度电收入→火电利润机制；若仅用低频分部收入占比，则没有真实日频观测驱动信号，不符合日频要求。因此无合理替代方案，如实拒绝。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确平均上网电价通过度电收入影响火电收入与利润弹性；日频可用省级电力现货价格/电力市场交易均价作为电价代理，个股按所在省份和市场化电量占比形成敞口差异。",
+          "generalization": {
+            "core_mechanism": "上网电价变动→度电收入→火电营业收入与毛利→利润弹性。",
+            "generalized_logic": "适用于有市场化电价或现货电价数据的火电公司；用每日省级电力现货价格/交易均价变化作为电价冲击代理，按个股所在省份和市场化电量占比构造截面信号。",
+            "removed_constraints": [
+              "解除仅限建投能源的案例限制",
+              "解除河北省地域限制，可按省份电力市场推广",
+              "解除半年度披露窗口限制，可用日频现货价格"
+            ],
+            "retained_constraints": [
+              "必须保留电价→度电收入→火电利润的传导链",
+              "需有火电业务和电价暴露",
+              "需有每日电价观测或可代理的省级现货价格"
+            ],
+            "proxies": [
+              "省级电力现货价格/电力市场交易均价作为平均上网电价代理；捕捉市场化电价边际变化，失效于电价完全管制、长协占比高或现货市场不活跃时",
+              "市场化电量占比、所在省份作为个股敞口代理；失效于跨省交易结构复杂或数据缺失"
+            ],
+            "daily_driver": "每日省级电力现货价格或电力市场交易均价变化。",
+            "cross_section": "各火电公司所在省份电价、市场化电量占比和电价敏感度不同，形成同日可比差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "OnGridTariffYoYExposure",
+            "entity": "披露电力业务分部收入、且具有可映射的省级电力现货价格与有效日行情记录的股票",
+            "family": "收入端价格冲击×业务敞口",
+            "logic": "原文判断：电价回升将贡献火电利润弹性（2026H1平均上网电价0.422元/千瓦时，同比-3.89%、降1.7分；Q1同比下降2.3分，Q2环比回升）。传导机制：上网电价变动直接改变度电收入，在燃料成本相对刚性时对度电毛利形成放大效应，从而影响营业收入与利润弹性。该机制独立于煤价的成本端传导，属收入端价格变量。个股差异来源：同一电价环境变化下，各公司电力业务收入占营业总收入比重不同，电价上行对高敞口公司的收入与毛利弹性更大；同时每只股票按其主要火电资产所在省份取对应的省级现货电价序列，省份电价走势差异进一步形成截面差异。预期含义：信号值越高（电价同比回升×高电力业务敞口），预期收入与利润弹性越强。",
+            "formula": "pct_change(SPOT_ELECTRICITY_PRICE, 250) * SEGMENT_POWER_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "PCT_CHANGE": "对逐股取值的日频序列SPOT_ELECTRICITY_PRICE按A股交易日升序计算 x_t / x_{t-250} - 1，窗口固定250个交易日，min_periods=251，不足则当日缺失，不插值、不前值填充；不做行业分组，取值由该股所属省份价格序列决定。"
+            },
+            "inputs": {
+              "SPOT_ELECTRICITY_PRICE": "每只股票按其最新披露的主要火电资产所在省份映射得到的省级电力现货市场日前加权均价（元/兆瓦时），日频，T日交易时段/收盘后发布，自T+1交易日观察时点起使用；省份映射由上游按公司公告的资产分布提供，映射缺失或该省无现货价格则该股当日缺失。",
+              "SEGMENT_POWER_REVENUE": "每只股票最近一期已公告财报中电力（含火电）业务分部营业收入，单位元，低频（报告期）数据，按公告日时间戳对齐，观察日只使用当日已公告版本。",
+              "TOTAL_REVENUE": "与该分部收入同一报告期、同口径的营业总收入，单位元，按同一公告日时间戳对齐。"
+            },
+            "daily_update_variables": [
+              "SPOT_ELECTRICITY_PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的省级现货电价观测进入250交易日同比窗口，使电价同比逐日变化，进而改变每只股票的收入端价格冲击项；电力业务收入占比仅在公告日更新并缩放该冲击。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；电价同比窗口为滚动250个A股交易日；分部收入为观察日最新已公告报告期快照，窗口不足或无省级现货价格则当日缺失。",
+            "comparison": "截面比较口径：同一交易日对全部具备所需数据的股票计算「省级现货电价250交易日同比×电力业务收入占比」，按数值升序排名，值越高表示电价回升对该股收入与毛利的弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只披露公司整体平均上网电价，未披露省级现货价格与公司电量的映射关系；本研究以主要火电资产所在省份的现货日前均价作为上网电价的日频代理，属研究约定。",
+              "省级电力现货价格不属于A股财务与行情表字段，需上游额外提供并维护股票—省份映射；无法获得时不计算，不虚构数据。",
+              "假设市场化电量占比在各公司间差异不改变电价冲击的方向，仅在幅度上影响，未单独建模。",
+              "容量电价、辅助服务收入等非电量电价部分未纳入，原文显示其为稳定收入项。",
+              "滚动250交易日同比近似年度同比口径，与原文半年度/季度电价同比披露频率存在粒度差异。",
+              "分部收入口径未披露的公司当日缺失，不做行业默认值或案例值替代。"
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "93df187fc40a7c029a8a31da64a3aa91c53ebcbaa3b405349552eb0c17565209"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少省级电力现货价格日频序列 SPOT_ELECTRICITY_PRICE 的映射字段，无法计算250交易日同比。",
+              "缺少股票与主要火电资产所在省份的映射关系，无法按股票取对应省级电价序列。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少省级电力现货价格日频序列 SPOT_ELECTRICITY_PRICE 的映射字段，无法计算250交易日同比。；缺少股票与主要火电资产所在省份的映射关系，无法按股票取对应省级电价序列。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 原文机制要求以日频上网电价（或省级电力现货价格）变化乘以电力业务收入占比来度量电价回升的利润弹性。Wind 能力清单中没有省级/全国电力现货价格、上网电价或电力市场交易均价的日频字段，也没有股票与主要火电资产所在省份的映射字段；上一方案已因 SPOT_ELECTRICITY_PRICE 和省份映射缺失失败。若改用个股或电力板块日收益率作为电价代理，则信号变为市场动量/行业轮动，不再是原文论证的电价→度电收入→火电利润机制；若仅用低频分部收入占比，则没有真实日频观测驱动信号，不符合日频要求。因此无合理替代方案，如实拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "f73cf78696b7e2c9fe9f54079ccb1ee71cc74c8bcbc63c0cbf934198e09a4f8c",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T103619_904575Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "f73cf78696b7e2c9fe9f54079ccb1ee71cc74c8bcbc63c0cbf934198e09a4f8c",
+    "source_line_count": 335,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 5,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "14_500056259_20260830_4465146892853625255.md",
+  "source_index": 94
+}

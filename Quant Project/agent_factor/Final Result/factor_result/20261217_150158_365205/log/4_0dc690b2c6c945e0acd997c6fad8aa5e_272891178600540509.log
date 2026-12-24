@@ -1,0 +1,84 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  4_0dc690b2c6c945e0acd997c6fad8aa5e_272891178600540509.md
+研报编号  275 / 500
+开始时间  2026-12-18 16:58:29
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[16:58:29] 原文读取完成  8,909 字符（全文读取）
+[16:59:32] Discover  进入审核 11 个
+[17:01:45] Generalize_Review  审核通过 1 个
+[17:02:53] Quantify  完成量化 1 个
+
+最终因子
+  01. FXLossAdjustedEarningsYield
+
+  [阶段耗时] 一、投资逻辑挖掘  263.77 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，4 张表，108 个字段
+[Wind 字段目录] 1 个因子，4 张表，250 个字段
+
+  [通过] FXLossAdjustedEarningsYield
+         → AShareCapitalization、AShareEODPrices、AShareIncome、AShareTTMAndMRQ
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  FXLossAdjustedEarningsYield
+    [方案 1/3] Quantify ✓
+      候选表：AShareFinancialExpense、AShareTTMHistory、AShareEODPrices、AShareCapitalization
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：Plan 1失败于AShareFinancialExpense/AShareTTMHistory物理表不可用（ORA-00942）；Plan 2改用AShareTTMAndMRQ与AShareFinancialIndicator但未提供具体adjustment依据。本Plan 3保留FXLossAdjustedEarningsYield名称、candidate_0008和经济机制，明确TTM归母净利润取自AShareTTMAndMRQ，TTM财务费用与TTM利息费用取自利润表AShareIncome，再用财务费用减利息费用构造非利息财务费用作为汇兑损失的可得代理；每日信号仍由DAILY_CLOSE和有效TOTAL_SHARES驱动。
+      候选表：AShareTTMAndMRQ、AShareIncome、AShareEODPrices、AShareCapitalization
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 228.10 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] FXLossAdjustedEarningsYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] FXLossAdjustedEarningsYield  字段映射  ReviewBlocked: AShareCapitalization 的 is_valid/cur_sign 未参与有效总股本筛选，且未给出编码含义；需补充 Wind 字段映射以确定有效股本记录，避免纳入无效/非当前版本导致总股本错误。
+  因子耗时  312.17 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  312.21 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 1  量化 1
+  代码生成    保存 0  跳过 1  失败 0
+  因子计算    无已保存因子
+  Token用量   输入 83,648  输出 147,013  合计 230,661
+  总耗时      804.10 秒
+================================================================

@@ -1,0 +1,190 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399556_1788168419000_6675289695171997213.md
+研报编号  330 / 500
+开始时间  2026-12-19 15:14:50
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:14:50] 原文读取完成  20,392 字符（全文读取）
+[15:15:37] Discover  进入审核 11 个
+[15:17:30] Generalize_Review  审核通过 6 个
+[15:19:48] Quantify  完成量化 5 个
+
+最终因子
+  01. ConsensusEarningsRevision
+  02. DataCenterCapexExposure
+  03. OverseasNewEnergyDemandExposure
+  04. RawMaterialCostShockExposure
+  05. SolarStorageDemandExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  298.68 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 5 个因子
+[Wind 字段目录] 5 个因子，8 张表，307 个字段
+
+  [通过] ConsensusEarningsRevision
+         → AShareConsensusData
+
+  [通过] DataCenterCapexExposure
+         → AShareConseption、AShareEODPrices、AShareSalesSegment
+
+  [通过] OverseasNewEnergyDemandExposure
+         → AShareConseption、AShareEODPrices、AShareSalesSegment
+
+  [通过] RawMaterialCostShockExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass
+
+  [通过] SolarStorageDemandExposure
+         → AShareConseption、AShareEODPrices、AShareSalesSegment
+
+[自动分组] 5 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  ConsensusEarningsRevision
+    [方案 1/3] Quantify ✓
+      候选表：AShareConsensusData、AShareConsensusRollingData、AShareEarningEst
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 3 个因子
+
+  DataCenterCapexExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareEODPrices、AShareConseption
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  OverseasNewEnergyDemandExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareEODPrices、AShareConseption
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  SolarStorageDemandExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareEODPrices、AShareConseption
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  RawMaterialCostShockExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareIncome、AShareEODPrices、AShareIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 5 个因子｜首方案通过 5｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 101.06 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/5] ConsensusEarningsRevision
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] ConsensusEarningsRevision  Python 生成  语义评价，详见 factor.json
+  因子耗时  549.74 秒
+
+[因子 2/5] DataCenterCapexExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  366.45 秒
+
+[因子 3/5] OverseasNewEnergyDemandExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] OverseasNewEnergyDemandExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  684.28 秒
+
+[因子 4/5] RawMaterialCostShockExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+  [跳过] RawMaterialCostShockExposure  字段映射  ReviewBlocked: 缺少 wind_ind_code 到“上游原材料行业”的明确映射，无法构造公共基准 RAW_MATERIAL_SECTOR_DAILY_RETURN；应提供并使用该行业映射，按 entry_dt/remove_dt/cur_sign 确定每日行业成分。
+  因子耗时  483.70 秒
+
+[因子 5/5] SolarStorageDemandExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+  [跳过] SolarStorageDemandExposure  字段映射  ReviewBlocked: 分母直接汇总同一报告期全部分部销售额，未按 s_segment_itemcode 区分分部口径或剔除合计行，可能重复计算主营业务收入并严重低估占比；需明确 s_segment_itemcode 的业务映射以选取一套分部口径作为分母，或改用利润表营业收入。
+  因子耗时  331.90 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2416.13 秒
+
+── 计算层 · 进程异常 ──
+研报取数或计算失败：6_399556_1788168419000_6675289695171997213.md：A child process terminated abruptly, the process pool is not usable anymore
+
+四、全量因子计算
+================================================================
+[21:20:09] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] DataCenterCapexExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareSalesSegment__opdate，155327 行
+    [缓存] AShareEODPrices__trade_dt
+    [Wind 全量取数] AShareConseption__entry_dt，1202349 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  29 个证券代码  有效 44,494 行  缺失率 0.00%  最高同值占比 0.00%
+  数据读取  50.98 秒（含缓存）
+  输出文件  DataCenterCapexExposure_factor_values.parquet  44,494 行
+  Python 计算  50.029 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  101.30 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 6  量化 5
+  代码生成    保存 1  跳过 2  失败 2
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 191,266  输出 502,514  合计 693,780
+  总耗时      101.32 秒
+================================================================

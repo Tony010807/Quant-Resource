@@ -1,0 +1,133 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  3_533376_20260831172700_5219747238736619146.md
+研报编号  265 / 500
+开始时间  2026-12-19 13:37:20
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:37:20] 原文读取完成  6,671 字符（全文读取）
+[13:39:23] Discover  进入审核 11 个
+[13:41:06] Generalize_Review  审核通过 4 个
+[13:42:59] Quantify  完成量化 3 个
+
+最终因子
+  01. ConsensusEarningsRevision
+  02. ExpansionAnnouncementIntensity
+  03. TaxIncentiveLossImpact
+
+  [阶段耗时] 一、投资逻辑挖掘  339.18 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+[Wind 字段目录] 3 个因子，11 张表，670 个字段
+
+  [通过] ConsensusEarningsRevision
+         → AShareConsensusData
+
+  [通过] ExpansionAnnouncementIntensity
+         → AShareBalanceSheet、AShareCapitalOperation、AShareMergersAcquisitions、AShareRestructuringEvents
+
+  [通过] TaxIncentiveLossImpact
+         → AShareAnnInf、AShareCompanyfilings、AShareIncome、AShareMajorEvent
+
+[自动分组] 3 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  ConsensusEarningsRevision
+    [方案 1/3] Quantify ✓
+      候选表：AShareConsensusData、AShareEarningEst
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  ExpansionAnnouncementIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareMergersAcquisitions、AShareRestructuringEvents、AShareCapitalOperation、AShareMajorEvent、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  TaxIncentiveLossImpact
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareAnnInf、AShareCompanyfilings、AShareIncome、AShareFinancialIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 3｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 51.55 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] ConsensusEarningsRevision
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] ConsensusEarningsRevision  Python 生成  语义评价，详见 factor.json
+  因子耗时  1450.60 秒
+
+[因子 2/3] ExpansionAnnouncementIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] ExpansionAnnouncementIntensity  Python 生成  语义评价，详见 factor.json
+  因子耗时  1627.65 秒
+
+[因子 3/3] TaxIncentiveLossImpact
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] TaxIncentiveLossImpact  字段映射  ReviewBlocked: AShareIncome 的 statement_type 缺少必要枚举映射，当前用字符串排序任意保留一条记录，可能混入母公司报表、调整报表等非目标口径；需按合并报表等定义明确筛选，若无法确定映射应报 [MAPPING]。
+  因子耗时  289.50 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3367.81 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 4  量化 3
+  代码生成    保存 0  跳过 1  失败 2
+  因子计算    无已保存因子
+  Token用量   输入 171,185  输出 538,070  合计 709,255
+  总耗时      3758.55 秒
+================================================================

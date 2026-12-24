@@ -1,0 +1,166 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  2_0FDC5271D131407A943E4E7C6F45A9B6_636389465115476621.md
+研报编号  239 / 500
+开始时间  2026-12-18 15:45:04
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:45:04] 原文读取完成  42,116 字符（全文读取）
+[15:46:57] Discover  进入审核 12 个
+[15:49:27] Generalize_Review  审核通过 1 个
+[15:51:17] Quantify  完成量化 1 个
+
+最终因子
+  01. CrossBorderLicenseNetCashValue
+
+  [阶段耗时] 一、投资逻辑挖掘  373.15 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，3 张表，57 个字段
+[Wind 字段目录] 1 个因子，4 张表，67 个字段
+[Wind 字段目录] 1 个因子，4 张表，51 个字段
+
+  [通过] CrossBorderLicenseNetCashValue
+         → AShareAnnInf、AShareCompanyfilings、AShareEODPrices、AShareMajorEvent
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  CrossBorderLicenseNetCashValue
+    [方案 1/3] Quantify ✓
+      候选表：AShareAnnInf、AShareCompanyfilings、AShareEODDerivativeIndicator
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少 UPFRONT_PAYMENT 对应的结构化首付款金额字段；候选公告表仅提供标题、摘要或公告链接，无法按公式可靠取得首付款金额。；缺少 MILESTONE_PAYMENT 对应的结构化里程碑付款金额字段；候选公告表未提供可直接使用的里程碑付款金额。；缺少 LICENSE_DIRECTION 对应的交易方向代码字段；无法从候选表字段中可靠区分 License-out 与 License-in。；缺少可表达公告首次可交易日的字段；ann_dt 为公告日期，未提供公告时点或盘后标志，无法按定义判断盘后披露并顺延至下一交易日。
+      补选后：AShareAnnInf、AShareCompanyfilings、AShareMajorEvent、AShareEODDerivativeIndicator
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少 UPFRONT_PAYMENT 对应的结构化首付款金额字段；候选公告表仅提供标题、摘要、正文或公告链接，无法按公式可靠取得首付款金额。；缺少 MILESTONE_PAYMENT 对应的结构化里程碑付款金额字段；候选公告表未提供可直接使用的里程碑付款金额。；缺少 LICENSE_DIRECTION 对应的交易方向代码字段；无法从候选表字段中可靠区分 License-out 与 License-in。；缺少可表达公告首次可交易日的字段；ann_dt、s_event_anncedate 等仅为公告/披露日期，未提供公告时点或盘后标志，无法按定义判断盘后披露并顺延至下一交易日。
+
+    [方案 2/3] Quantify ✗
+      原因：ValueError: All raw inputs must appear in the formula; missing references: MARKET_CAP
+
+    [方案 3/3] Quantify ✓
+      调整：方案1因缺少UPFRONT_PAYMENT、MILESTONE_PAYMENT、LICENSE_DIRECTION及可靠公告时点字段而Wind映射失败。方案2不再要求结构化付款金额或方向代码，改用公告标题/摘要关键词识别事件，并以事件后累计个股日收益作为市场隐含净验证价值；但方案2在inputs中列示MARKET_CAP却未使其出现在formula中，触发校验错误。方案3保留方案2的事件关键词与累计收益代理，完全移除MARKET_CAP输入、日更新变量及公式引用，确保所有inputs均逐字出现在formula中。该调整解决校验缺口并保留“公告事件→外部验证/现金流定价→议价力”的经济机制；累计收益近似事件窗口市值变化/起点市值，作为市场隐含净现金/验证价值的单位化代理，但不直接度量合同现金金额。
+      候选表：AShareAnnInf、AShareCompanyfilings、AShareMajorEvent、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 185.95 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] CrossBorderLicenseNetCashValue
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  894.37 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  894.69 秒
+
+四、全量因子计算
+================================================================
+[16:09:19] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CrossBorderLicenseNetCashValue
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] CrossBorderLicenseNetCashValue  MemoryError: Unable to allocate 63.8 MiB for an array with shape (1, 8359713) and data type float64
+
+  [阶段耗时] 四、全量因子计算  42.36 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 1  量化 1
+  代码生成    保存 1  跳过 0  失败 0
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 146,976  输出 240,034  合计 387,010
+  总耗时      1497.37 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[14:00:57] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CrossBorderLicenseNetCashValue
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareAnnInf__ann_dt
+
+四、全量因子计算
+================================================================
+[18:20:17] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CrossBorderLicenseNetCashValue
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 8,362,473 行  缺失率 0.00%  最高同值占比 99.02%
+  数据读取  7.75 秒（含缓存）
+
+── 计算层 · 进程异常 ──
+研报取数或计算失败：2_0FDC5271D131407A943E4E7C6F45A9B6_636389465115476621.md：A process in the process pool was terminated abruptly while the future was running or pending.
+
+四、全量因子计算
+================================================================
+[18:47:14] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CrossBorderLicenseNetCashValue
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareAnnInf__ann_dt
+
+四、全量因子计算
+================================================================
+[20:39:19] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CrossBorderLicenseNetCashValue
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 8,362,473 行  缺失率 0.00%  最高同值占比 99.02%
+  数据读取  8.70 秒（含缓存）
+  输出文件  CrossBorderLicenseNetCashValue_factor_values.parquet  8,362,585 行
+  Python 计算  70.125 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  96.43 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 1  量化 1
+  代码生成    保存 1  跳过 0  失败 0
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 146,976  输出 240,034  合计 387,010
+  总耗时      96.48 秒
+================================================================

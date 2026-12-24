@@ -1,0 +1,94 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  9_e571e3f4a1f04a2a743163ce4f4ef58d_8954724404779351291.md
+研报编号  497 / 500
+开始时间  2026-12-19 21:03:36
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[21:03:36] 原文读取完成  10,460 字符（全文读取）
+[21:04:42] Discover  进入审核 11 个
+[21:05:51] Generalize_Review  审核通过 7 个
+[21:10:20] Quantify  完成量化 2 个
+
+最终因子
+  01. AluminumPriceExposure
+  02. ThermalCoalCostExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  404.61 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+
+[未通过] 2 个因子 · 5 张表
+  因子：AluminumPriceExposure, ThermalCoalCostExposure
+  表名：AShareEODPrices, AShareIncome, AShareIndustriesClassView,
+        AShareIssuingDatePredict, AShareSalesSegment
+
+[自动分组] 0 个因子 → 0 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 2 个因子
+
+  AluminumPriceExposure
+    [方案 1/3] Quantify ✗
+      原因：invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1)；SyntaxError: invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1)
+
+    [方案 2/3] Quantify ✗
+      原因：Formula constants must be numerical；ValueError: Formula constants must be numerical
+
+    [方案 3/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日/实际可得日期字段，无法满足“取观察日已公告最近一期分部收入”的时点要求；AShareIndustriesClass 缺少 Wind 行业名称字段，仅有 wind_ind_code，无法按 INDUSTRY_NAME 包含“铝”识别铝行业并构造行业等权收益；AShareIncome 可提供营业总收入及公告日，但分部收入可得时点与行业名称缺口导致因子无法完整重建
+      补选后：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict、AShareEODPrices、AShareIndustriesClassView
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+    [失败] 详见 factor.json
+
+  ThermalCoalCostExposure
+    [方案 1/3] Quantify ✗
+      原因：invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1)；SyntaxError: invalid syntax. Perhaps you forgot a comma? (<unknown>, line 1)
+
+    [方案 2/3] Quantify ✗
+      原因：Formula constants must be numerical；ValueError: Formula constants must be numerical
+
+    [方案 3/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日/实际可得日期字段，无法满足“取观察日已公告最近一期分部收入”的时点要求；AShareIndustriesClass 缺少 Wind 行业名称字段，仅有 wind_ind_code，无法按 INDUSTRY_NAME 包含“煤炭”识别煤炭行业并构造行业等权收益；AShareIncome 可提供营业总收入及公告日，但分部收入可得时点与行业名称缺口导致因子无法完整重建
+      补选后：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict、AShareEODPrices、AShareIndustriesClassView
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+    [失败] 详见 factor.json
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 0｜跳过 0｜失败 2
+[阶段耗时] 424.77 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+  [跳过] 无可用定义
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  0.02 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 7  量化 2
+  代码生成    保存 0  跳过 0  失败 2
+  因子计算    无已保存因子
+  Token用量   输入 149,850  输出 135,213  合计 285,063
+  总耗时      829.40 秒
+================================================================

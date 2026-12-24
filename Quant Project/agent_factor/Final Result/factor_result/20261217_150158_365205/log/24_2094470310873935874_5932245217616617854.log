@@ -1,0 +1,191 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  24_2094470310873935874_5932245217616617854.md
+研报编号  183 / 500
+开始时间  2026-12-18 13:39:53
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:39:53] 原文读取完成  4,687 字符（全文读取）
+[13:41:08] Discover  进入审核 15 个
+[13:43:10] Generalize_Review  审核通过 7 个
+[13:44:56] Quantify  完成量化 4 个
+
+最终因子
+  01. BrokerMarketActivityRevenueElasticity
+  02. BrokerStarMarketInvestmentExposure
+  03. BrokerValuationProfitDivergence
+  04. QualityAdjustedDividendYield
+
+  [阶段耗时] 一、投资逻辑挖掘  302.64 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 4 个因子
+[Wind 字段目录] 4 个因子，8 张表，563 个字段
+[Wind 字段目录] 2 个因子，8 张表，365 个字段
+[Wind 字段目录] 2 个因子，5 张表，311 个字段
+[Wind 字段目录] 1 个因子，7 张表，342 个字段
+[Wind 字段目录] 1 个因子，3 张表，205 个字段
+
+  [通过] BrokerMarketActivityRevenueElasticity
+         → AShareEODPrices、AShareIncome、AShareMarginTradeSum
+
+  [通过] BrokerStarMarketInvestmentExposure
+         → AShareBalanceSheet、AShareDescription、AShareEODPrices
+
+  [通过] BrokerValuationProfitDivergence
+         → AShareEODDerivativeIndicator、AShareFinancialIndicator
+
+  [通过] QualityAdjustedDividendYield
+         → AShareBalanceSheet、AShareDividend、AShareEODPrices
+
+[自动分组] 4 个因子 → 4 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/4 组] 1 个因子
+
+  BrokerMarketActivityRevenueElasticity
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareMarginTradeSum、AShareIBrokerIndicator、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：BROKERAGE_FEE_REVENUE：候选表 AShareIBrokerIndicator 无“经纪业务手续费净收入”金额字段；其 fee_business_ratio 为营业费用率，并非经纪业务手续费收入，无法映射。；MARGIN_INTEREST_REVENUE：AShareIBrokerIndicator 与 AShareIncome 均无“融资融券利息收入”字段；AShareIncome 的 net_int_inc 为利息净收入，口径不一致，不能替代，必需业务字段缺失。
+      补选后：AShareEODPrices、AShareMarginTradeSum、AShareIBrokerIndicator、AShareIncome、AShareSalesSegment
+    补选表 ✓ → Wind_Mapping ✗
+      原因：MARGIN_INTEREST_REVENUE：重新逐表核对候选表后，仍无“融资融券利息收入”口径字段。AShareIBrokerIndicator 无经纪业务或两融利息收入的金额字段；AShareIncome 的 int_inc 为利息收入总额（含同业存放、买入返售等），net_int_inc 为利息净收入，且定义明确禁止以利息净收入替代；AShareSalesSegment 只有 report_period 与 opdate（入库更新日期），缺少公告日期，无法按公告日对齐到与营业收入同报告期的两融利息收入，因此不能用入库时间替代可得时点。这属于必需业务字段缺失。；BROKERAGE_FEE_REVENUE：AShareIncome.net_inc_sec_trading_brok_bus（代理买卖证券业务净收入）与经纪业务手续费净收入口径接近，可随 s_info_windcode、report_period、statement_type、ann_dt 对齐；但因 MARGIN_INTEREST_REVENUE 无法映射，公式无法完整实现，故不输出仅覆盖部分的 mapping，以免改…
+
+    [方案 2/3] Quantify ✓
+      调整：针对plan 1在Wind_Mapping中因缺少独立“融资融券利息收入”字段而失败：将原MARGIN_INTEREST_REVENUE替换为候选已列示的NET_INTEREST_INCOME（利息净收入）作为利息收入敞口，并将BROKERAGE_FEE_REVENUE明确为AShareIncome中可实现的代理买卖证券业务净收入；保留成交额与两融余额的日频共同冲击及收入占比的个股截面差异，不再要求独立两融利息收入字段。该替代口径更宽，已在assumptions中说明。
+      候选表：AShareEODPrices、AShareMarginTradeSum、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/4 组] 1 个因子
+
+  BrokerStarMarketInvestmentExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareIBrokerIndicator、AShareBalanceSheet
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：FOLLOW_ON_INVESTMENT_AMOUNT：候选表 AShareIBrokerIndicator 无“跟投或股权投资金额”字段（investment_funds 为投资基金、prop_securities 为自营证券、longterm_invest_ratio 为比例），均非跟投或股权投资金额；AShareBalanceSheet 仅有 long_term_eqy_invest（长期股权投资），与科创板跟投敞口业务口径不一致，按约束不得以该代理替代，必需敞口字段缺失。
+      补选后：AShareEODPrices、AShareIBrokerIndicator、AShareBalanceSheet、AShareCapitalOperation、AShareCompanyHoldShares
+    补选表 ✓ → Wind_Mapping ✗
+      原因：FOLLOW_ON_INVESTMENT_AMOUNT：重新核对全部候选表后，仍无券商的“跟投或股权投资金额”字段。AShareIBrokerIndicator 的 investment_funds（投资基金）、prop_securities（自营证券）、longterm_invest_ratio（长期投资比例）均不是跟投或股权投资金额；AShareBalanceSheet.long_term_eqy_invest 是长期股权投资账面余额，上一轮已判定其与科创板跟投敞口口径不一致；AShareCapitalOperation 与 AShareCompanyHoldShares 的 s_capitaloperation_amount（投资金额）是按被参控公司逐笔登记的事件型数据（带 ann_dt 与截止日期，无科创板跟投标识），无法保证与最新报告期净资产同口径，也无法识别战略配售跟投敞口，不能重建定义要求的“最新报告期跟投或股权投资金额”。这属于必需敞口字段缺失。；STAR_MKT_RETURN 与 TOTAL_EQUITY 本身可映射（由 AShareEODPrices 的 s_inf…
+
+    [方案 2/3] Quantify ✓
+      调整：上一版因 Wind 字典无券商跟投/股权投资金额字段而失败。本版改用资产负债表中的其他非流动金融资产（或可明确对应按公允价值计量的跟投/股权投资资产）期末余额作为敞口代理，并要求 Wind_Mapping 核实该字段；该科目比长期股权投资更直接对应公允价值变动。科创板基准识别增加 AShareDescription 的板块标识要求。机制、名称和 candidate_ids 保持不变。
+      候选表：AShareEODPrices、AShareDescription、AShareBalanceSheet
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：STAR_EQUITY_INVESTMENT：本轮调整要求以资产负债表“其他非流动金融资产（或可明确对应按公允价值计量的跟投/股权投资资产）期末余额”作为跟投/股权投资敞口代理，但 AShareBalanceSheet 中没有“其他非流动金融资产”科目；其他非流动资产(oth_non_cur_assets)、交易性金融资产(tradable_fin_assets)、可供出售金融资产(fin_assets_avail_for_sale)、长期股权投资(long_term_eqy_invest)与该口径不一致，其中长期股权投资已在上轮判定不符合科创板跟投敞口语义，并且 adjustment 未授权改用其他科目替代。该字段是公式必需变量，缺失导致无法完整重建公式。；STAR_MKT_RETURN：本身可由 AShareEODPrices(s_info_windcode、trade_dt、s_dq_adjclose、s_dq_adjpreclose) 及 AShareDescription(s_info_windcode、s_in…
+      补选后：AShareEODPrices、AShareDescription、AShareBalanceSheet、AShareTTMAndMRQ、AShareIBrokerIndicator、AShareCapitalOperation、AShareCompanyHoldShares
+    补选表 ✓ → Wind_Mapping ✗
+      原因：STAR_EQUITY_INVESTMENT：公式要求使用观察日已披露最新报告期的“其他非流动金融资产（或可明确对应按公允价值计量的跟投/股权投资资产）”期末余额，但本批 candidate_tables 的 AShareBalanceSheet 字段中未提供“其他非流动金融资产”科目；oth_non_cur_assets（其他非流动资产）、tradable_fin_assets（交易性金融资产）、fin_assets_avail_for_sale（可供出售金融资产）、long_term_eqy_invest（长期股权投资）与该代理口径不一致，且 adjustment 未授权改用其他科目替代，故不能重建 STAR_EQUITY_INVESTMENT。；STAR_MKT_RETURN 与 TOTAL_EQUITY 本身可由候选表字段构造，但因必需的 STAR_EQUITY_INVESTMENT 敞口字段无法按已审核定义映射，公式不完整，按规则不输出仅覆盖部分的 mapping。
+
+    [方案 3/3] Quantify ✓
+      调整：前两版因无法映射券商跟投/股权投资金额或其他非流动金融资产而失败。本版改用资产负债表中的交易性金融资产期末余额作为按公允价值计量且其变动计入当期损益的股权投资敞口代理，并保留科创板等权日收益作为日频冲击、净资产作为分母；机制、名称和candidate_ids保持不变。
+      候选表：AShareEODPrices、AShareDescription、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/4 组] 1 个因子
+
+  BrokerValuationProfitDivergence
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODDerivativeIndicator、AShareFinancialIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/4 组] 1 个因子
+
+  QualityAdjustedDividendYield
+    [方案 1/3] Quantify ✓
+      候选表：AShareDividend、AShareEODPrices、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 4 个因子｜首方案通过 2｜重构通过 2｜跳过 0｜失败 0
+[阶段耗时] 342.39 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/4] BrokerMarketActivityRevenueElasticity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] BrokerMarketActivityRevenueElasticity  Python 生成  语义评价，详见 factor.json
+  因子耗时  590.60 秒
+
+[因子 2/4] BrokerStarMarketInvestmentExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] BrokerStarMarketInvestmentExposure  字段映射  ReviewBlocked: AShareBalanceSheet 的 statement_type 存在多个枚举值时直接报错，缺少合并报表枚举映射；需明确并应用合并报表口径，否则无法生成因子。
+  因子耗时  635.62 秒
+
+[因子 3/4] BrokerValuationProfitDivergence
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] BrokerValuationProfitDivergence  Python 生成  静态校验，详见 factor.json
+  因子耗时  461.23 秒
+
+[因子 4/4] QualityAdjustedDividendYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] QualityAdjustedDividendYield  字段映射  ReviewBlocked: 资产负债表未按 Wind 映射确定 statement_type 的合并/母公司口径，代码按覆盖数任意选择并删除缺失 statement_type 的记录，可能取错总负债/总资产口径或误删有效记录；应使用定义指定的报表类型，无法确定则报映射缺失。
+  因子耗时  577.48 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2264.99 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 15  审核通过 7  量化 4
+  代码生成    保存 0  跳过 2  失败 2
+  因子计算    无已保存因子
+  Token用量   输入 286,221  输出 510,383  合计 796,604
+  总耗时      2910.04 秒
+================================================================

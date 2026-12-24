@@ -1,0 +1,339 @@
+研报因子处理流程与并发调度
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+看板入口 agent_factor_main.py
+├─ 研报因子挖掘  report_to_factor/factor_panel.py
+│  ├─ 行情更新    market_data/market_panel.py → market_data/refresh_market_data.py，自选查询截止日
+│  ├─ 新建批次、断点续跑、更新已有因子值 → report_to_factor/main.py
+│  └─ 运行记录    统一查看行情与因子任务
+└─ 因子回测      backtest/factor_report.py → backtest/factor_backtest.py
+
+第一次运行或需要较新行情时，在“行情更新”中手动提交一次，所有批次共享结果。
+全局行情截止日取个股与沪深 300 行情最新交易日中较早的一天。新建和更新已有因子值以此为目标。
+断点续跑保留原批次的初始观察截止日。看板和命令行的因子任务都不会刷新共享行情。
+
+新运行和 --resume 由一个主进程调度两组子进程池，按待处理任务数启用。
+生成和计算的进程数上限分别由 --generation-workers、--calculation-workers 指定，范围均为 1 至 10，默认均为 10。
+
+主进程（1 个）
+    核对全局行情，确定研报范围、输出目录和截止日，检查已有结果，调度生成与计算任务，最后汇总成功和失败情况。
+    仅在有研报待生成时读取一次 config/config.ini 的 [LLM]，检查 url、key 和 ds_flash_model。
+    生成池启动时向每个生成进程传入同一份配置。纯复用续跑、--recalc 不读取模型配置。
+    各工作进程按需创建并复用自己的 Oracle Wind 引擎。
+
+生成组（最多 10 个子进程）
+    每个子进程一次接一篇研报，批量量化、候选表字段映射、逐因子校验 SQL 并完成 Oracle 预检，
+    生成 Python 并完成静态校验和语义审核后，按研报保存配套文件。生成完成后可继续接下一篇。
+
+取数计算组（最多 10 个子进程）
+    每个子进程一次接一篇已生成的研报，逐因子从共享缓存取数，必要时访问 Oracle。
+    原始数据保存在共享 Final Result/wind_cache/ 中，正式计算结果按因子写成 Parquet 文件。
+
+比如，第 1 篇先生成完，生成组空出的进程可以马上接第 11 篇，同时主进程把第 1 篇
+交给取数计算组。如果第 3 篇比第 2 篇先生成完，而且取数计算组还有空位，第 3 篇
+就能和第 1 篇同时取数、算因子。单篇内部按顺序走，多篇之间可以并行，各自完成。
+每篇的生成和计算记录先后写入同一份独立日志 log/<研报名>.log。
+
+续跑时，可复用生成结果的研报可以直接进入计算判断。--recalc 不启动生成池，
+只调度已有因子的重算，见第 07 节。回测由用户在看板中单独发起。
+
+│ report_to_factor/main.py → main()                          【研报任务入口】
+│        → 解析参数（--recalc 进入第 07 节）、确定待处理研报及输出目录
+│        → 核对全局行情并确定观察截止日，行情未就绪时停止
+│        → 生成并保存各篇的因子代码和说明
+│        → 对有 SQL 的待算因子取数、计算、导出 Parquet
+│        → 汇总处理结果和 Token 用量，返回退出码
+│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│ 01  初始化（initiate）
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│ ├─ report_to_factor/main.py → main() → run_pipeline()                    【确定整次运行的输入、输出和续跑范围】
+│ │  ├─ argparse                                         【解析研报范围、运行方式、全局行情截止日和并发数】
+│ │  ├─ market_data/availability.py                       【检查两份全局行情，缺失或不可读时停止】
+│ │  ├─ 默认处理 pdf_markdown/ 下的研报，也可通过 --md 或 --report-list 指定一篇或多篇，重复路径只处理一次
+│ │  ├─ initiate/resume_state.py                           【记录原文指纹，锁定结果目录】
+│ │  │  └─ 新运行写入 Final Result/factor_result/<运行时间>/；续跑校验研报范围和原文指纹，
+│ │  │     兼容旧记录中的 markdown/ 路径
+│ │  └─ run.json                                         【记录本次计算的观察截止日】
+│ │     ├─ 新建批次使用全局行情截止日。
+│ │     └─ --resume 沿用初始观察截止日，保留已有结果。
+│
+│ └─ report_to_factor/factor_extraction/extract_factors.py → worker_runner()
+│    └─ initiate/runtime.py → open_pipeline()             【初始化模型和因子定义流程】
+│       ├─ llm_config.py → get_llm_config()                【复用主进程传入的 [LLM]，独立提取时自行读取】
+│       ├─ load_dotenv()                                  【从 initiate/.env 加载流式输出、重试、温度和 Token 上限】
+│       ├─ network_runtime.py → configure_network()        【启用本地模型信息和分词缓存】
+│       ├─ workspace/temporary.py → minimal_runtime()      【准备临时工作区、关闭中间缓存】
+│       ├─ rd_bridge.py → RDService.__init__()            【初始化模型服务】
+│       │  ├─ create_gateway_client()                     【创建网关客户端】
+│       │  │  └─ IP 地址直接连接，只有域名网关连接失败时才回退到公共 DNS
+│       │  ├─ APIBackend()                                【生成与语义审核使用同一网关和模型，自动补齐 openai/ 前缀】
+│       │  └─ FactorExperimentLoaderFromDict()            【RD-Agent 因子任务加载器】
+│       └─ Pipeline.__init__()                            【初始化分析流水线，设置定义缓存目录】
+│
+│ --resume 在核对观察截止日后按篇检查生成完成标记和配套文件。
+│   1. 生成已完成且没有缺失因子值 → 跳过该篇。
+│   2. 生成已完成但因子值缺失或为空 → 只提交待计算因子。
+│   3. 生成中断、额度失败或配套文件缺失 → 从 Discover 重挖，保留完整配对及非空计算结果。
+│ 生成是否完成以 generation_completed 和配套文件等为准，partial 本身不会触发重挖。
+│ 若已有因子的 Wind 方案无法通过校验，续跑停止，需要新建批次。
+│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│ 02  每篇 Markdown 处理（pdf_markdown）
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│ report_to_factor/factor_extraction/extract_factors.py → generate_report_in_worker() → generate_report()
+│ ├─ load_markdown_text(path)                             【读取研报全文】
+│ │  ├─ 读取 pdf_markdown/ 中的研报或 --md 指定文件，按 UTF-8 解码并统一换行
+│ │  ├─ 检查正文是否为空
+│ │  └─ 返回 text, snapshot                              【正文、文件指纹、总行数和证据位置类型】
+│ └─ 【调用 ReportRunner.run(text)】先准备因子定义，再生成代码并汇总结果
+│
+│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│ 03  提取并校验因子定义（report_to_factor/factor_extraction/factor_reproducer）
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│               pipeline.py → Pipeline.prepare_definitions(text)
+│                          │
+│                          ├─ build_evidence_catalog(text) → catalog
+│                          │  【程序处理】按空行分段编号，保留原文和行号，建立全篇证据目录。
+│                          │  发现阶段整篇提交，不自动分块。
+│                          │
+│                          └─ 普通运行调用 Pipeline.load(context)，续跑重挖直接走 No。
+│                          │
+│     ┌────────────────────┴────────────────────┐
+│     │ Yes                                     │ No
+│     ▼                                         ▼
+│     复用已有定义（不调用模型）                Pipeline.discover(catalog) → candidates, errors
+│     │  读取文件名最新的一版。                 ├─ 【大模型调用】按篇调用 ask_checked()，phase="discover"，按原文发现机制，暂不筛选频率和截面适用性。
+│     │  核对上下文、定义、公式、               └─ 【程序校验】parse_discover() 检查必填信息，补回原文和行号。
+│     │  定义指纹和证据编号。                   ▼
+│     │  最新版本损坏时报错。                   Pipeline.Generalize_Review(candidates) → kept, rejected
+│     │                                         ├─ 【大模型调用】Generalize_Review，phase="generalize_review"。提炼核心机制，检查规则能否复用并产生个股差异。
+│     │                                         └─ 【程序校验】核对候选编号、三项审核结论和理由。通过项须说明泛化范围、代理依据、日频驱动和个股差异。
+│     │                                            禁止使用高频输入及其聚合，允许低频辅助。三项均通过才量化，可整篇无因子。
+│     │                                         ▼
+│     │                                         Pipeline.quantify(kept, catalog) → definitions, rejected, errors, reviewed_candidates
+│     │                                         ├─ 【程序处理】将候选引文精简为证据编号，原文集中放入 evidence_catalog。
+│     │                                         ├─ 【大模型调用】Quantify 读取 wind_table_index.md 选择候选表，合并重复逻辑，设计日频代理和个股敞口，记录新增假设。
+│     │                                         │  初次量化及重构用 entity 描述数据条件，inputs 区分个股数据和公共基准。
+│     │                                         │  换股后若必须改公式、改参数或借用案例公司专属数值，则拒绝候选。
+│     │                                         ├─ 【程序校验】parse_quantify() 核对日频驱动字段、变化机制、低频依赖声明、公式、证据和候选去向，回填审核记录。
+│     │                                         └─ 保留有效定义。遗漏或无效项只用剩余轮次补跑，进入映射时沿用已消耗的次数。
+│     │                                         ▼
+│     │                                         Pipeline.save(context, definitions, rejected, reviewed)
+│     │                                         │  └─ 定义阶段无错误时保存定义和审核记录。当前版本 markdown_investment_logic_v5，旧版缓存保留但不复用。
+│     │                                         │
+│     └────────────────────┬────────────────────┘
+│                          ▼
+│                          definitions, metadata  【本次使用的因子定义与阶段信息】
+│
+│ 缓存按正文、discover / generalize_review / quantify 提示词、Wind 表索引全文、方案上限、模型、温度、网关和版本定位。
+│ 进入定义流程时，以上信息变化会使用不同的缓存目录。
+│ Discover 和 Generalize_Review 各最多尝试 3 次，合理的空结果或拒绝直接接受。
+│ 缓存命中复用初始量化结果及已消耗的轮次。有因子定义时仍需执行 Wind_Mapping。
+│ 模型请求输出上限配置为 50000 Token，实际受网关和模型限制。
+│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│ 04  生成 Wind 取数 SQL 和 Python 代码（report_to_factor/factor_extraction/generate_code）
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│                        ▼
+│ prepare_wind_queries() 为待处理因子准备取数方案。重构期间沿用原生成进程，不另开进程池。
+│
+│ ┌─ 1. 每因子最多 3 轮，含首次 Quantify
+│ │
+│ ├─ Quantify 量化或重构。首次定义已在上一节生成，同一轮不会再次量化。
+│ │  单轮最多调用一次 Quantify。量化未通过时，本轮不再请求 Wind_Mapping。
+│ │
+│ ├─ 【大模型调用】Wind_Mapping，stage="wind_mapping"，按批次映射。
+│ │  Python 合并候选表，从 wind_table_fields.md 提取每张候选表的全部字段说明。
+│ │  模型仅在各因子的候选表内选择字段、关联键和日期列，按 factor_id 返回。
+│ │  【按需调用模型】每轮首次字段映射出现可修正的单项错误时，仅对失败项调用一次 Wind_Reselect，
+│ │  保留原公式，补选表后再请求一次 Wind_Mapping。
+│ │
+│ ├─ 【本地校验】核对 ID、映射结构、物理表及字段归属。程序补入 AShareCalendar.trade_days，
+│ │  校验重复项、标识符和日期类型，逐表编译 SELECT。主入口还调用 Oracle 解析预检，不取数据。
+│ │
+│ ├─ 【重构】保留成功项。将失败项的原始证据、泛化依据、历次方案和失败原因反馈给 Quantify。
+│ │  保留因子名称、来源候选及核心机制，说明调整内容。重复方案消耗一轮。补选表不另占量化轮次。
+│ │  数据缺口耗尽机会或无合理替代时记入 skipped_factors。校验错误耗尽机会或连接故障记入 errors。
+│ │
+│ └─ 【本地汇总】[批量选表] 显示待处理因子数，[自动分组] 按表集合分组，不增加模型调用。
+│    [Wind 汇总] 因子总数、首方案通过、重构通过、跳过、失败。
+│
+│ RDService.make_experiment() 只用通过的最终定义创建任务。取数和共享缓存刷新由计算进程负责。
+│
+│ ┌─ 2. 生成并校验 Python → card
+│ │
+│ ├─ 【大模型调用】ask_checked(stage="generate_code")
+│ │  将最终通过的公式、具备所需数据的股票、泛化依据和 Wind 映射交给模型，
+│ │  生成 compute_<因子名>(df)。函数约定如下。
+│ │    输入  {Wind 表名: DataFrame}
+│ │    处理  数据对齐、字段派生和因子计算
+│ │    返回  date、instrument、factor 三列
+│ │
+│ └─ parse_python()
+│    ├─ static_check()                                    【静态校验】
+│    │  检查语法、入口、导入、required_columns、原始字段和 Wind 方案，
+│    │  检查 Pandas 弃用写法、merge_asof 排序，并执行 Ruff 和性能检查。
+│    ├─ review_code() → FactorCodeEvaluator.evaluate()     【大模型调用】RD-Agent 语义审核
+│    │  核对公式、计算口径、数据可得时间和个股差异来源。
+│    │  结合 generalizations 理解已解除的限制，按最终公式核对代理、证券筛选和输出 instrument。
+│    │  担任基准的行业或指数不能限制输出。擅自缩小股票池报 [ERROR]，客观缺数或窗口不足允许缺失。
+│    └─ decide()                                          【程序判断】通过、退回重写或跳过
+│       通过后将 python_validation 写入 card。
+│
+│    Python 各项校验共用最多 3 次生成机会，含首次生成。重写后从静态校验开始，
+│    性能建议不阻断保存。因子函数在第 05 节首次执行并检查数值。
+│    Wind 映射缺口（wind_mapping）记入 skipped_factors。
+│    其他生成错误记入 errors，继续处理其余因子。
+│    退回原因摘要写入 factor.json。静态及语义错误通过 retry() 反馈时最多保留 1500 个字符。
+│    通过的因子见 python_validation.rejections，失败的因子见 errors 对应项的 rejections。
+│    日志显示退回环节和下一次尝试序号。
+│
+│ ┌─ 3. 保存配套文件                              → 单篇研报结果
+│ │
+│ ├─ factor_writer.py
+│ │  publish_report() → save_report_result() → validate_result()
+│ │  汇总通过校验的因子，对整篇列表再检查一次，包括因子名是否重复，
+│ │  然后暂存并发布。续跑补生成时，已有可复用的同名 SQL、Python 配对优先保留。
+│ │
+│ ├─ factor_code/<研报名>/
+│ │  ├─ <因子名>.py        Python 计算代码
+│ │  └─ <因子名>.sql       配套 Wind 取数 SQL
+│ │
+│ └─ factor_md/<研报名>/
+│    ├─ factor.json        记录 generalization、plan_history、successful_plan 和按篇统计的 model_calls（补选时含 Wind_Reselect）
+│    └─ factor_notes.md    逻辑、公式、字段、泛化条件、方案调整及原文依据
+│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│ 05  Oracle 取数和因子计算（report_to_factor/factor_query_calculation）
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│ report_to_factor/main.py → queue_calculation()
+│ 对第 04 节已保存配套代码的因子，检查是否已有可用结果。
+│
+│               已有非空因子值 Parquet 文件？
+│                          │
+│     ┌────────────────────┴────────────────────┐
+│     │ Yes                                     │ No
+│     ▼                                         ▼
+│     登记复用已有结果                          按研报提交待算因子
+│     本因子处理结束                            ▼ 进入下方计算流程
+│
+│ calculate_report_in_worker() → calculate_factor()
+│
+│ 1. 【Oracle 取数】load_raw_wind_data()
+│    核对字段映射、配套 SQL 和交易日历。正式计算读取项目根目录
+│    Final Result/wind_cache/ 的 Parquet 缓存，按 Wind 表和日期筛选列区分。
+│        已刷新到观察截止日且无需全量更新？
+│                          │
+│     ┌────────────────────┴────────────────────┐
+│     │ Yes                                     │ No
+│     ▼                                         ▼
+│     直接读取 Parquet 缓存                     在 Oracle 只读事务中取数并更新缓存
+│     │                                         ├─ 首次使用、缺字段、距上次全量刷新满 7 天，
+│     │                                         │  或需补拉但缺少增量时间戳时，全量取数。
+│     │                                         └─ 否则按 opdate 增量取数，以 object_id 覆盖旧行。
+│     │                                         │
+│     └────────────────────┬────────────────────┘
+│                          ▼
+│                   {Wind 表名: DataFrame}
+│                          ▼
+│
+│ 2. 【Python 因子计算】compute_<因子名>(df)
+│    ├─ 将 A 股交易日历限制在 2020-01-01 至观察截止日，包含首尾两日。
+│    ├─ 执行因子函数，返回 date、instrument、factor 三列。
+│    ├─ 核对返回列、有效交易日、首末观察日之间的交易日完整性、
+│    │  日期与证券组合的唯一性，以及因子值可转为数值且不含无穷值。
+│    └─ 行情对齐在第 06 节回测时处理。
+│
+│ 3. 【程序校验】检查最终结果并导出
+│                    有非空因子值？
+│                          │
+│     ┌────────────────────┴────────────────────┐
+│     │ Yes                                     │ No
+│     ▼                                         ▼
+│     日志显示缺失率和最高同值占比。            记录计算失败，继续处理其余因子。
+│     停更、疑似极端值等告警不逐条打印，
+│     也不阻止保存。
+│     ▼
+│     按日期和证券排序，保存到批次目录下的
+│     factor_data/<研报名>/factor_data/<因子名>_factor_values.parquet
+│     列名为 TRADE_DT、S_INFO_CODE、factor。
+│
+│ Run completed                                    【全部报告处理完成】
+│ ├─ 汇总生成、取数、计算和错误，按研报记录已完成且非额度失败的生成用量，汇总到 run_summary_and_token_usage.md。
+│ ├─ RDService.close()                             【关闭模型网关连接】
+│ └─ Exit status
+│    ├─ 参数、结果目录或续跑记录错误，或全局行情未就绪 → 返回 2
+│    ├─ --resume 没有已保存的因子代码 → 直接返回生成阶段退出码（0 或 1）
+│    ├─ 其他情况下，生成阶段报失败，或没有新生成或复用的因子值文件 → 返回 1
+│    └─ 其余情况 → 返回 0。部分因子计算失败仍可能返回 0，需核对汇总中的未完成数量。
+│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│ 06  因子回测（Streamlit 看板发起）
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│ report_to_factor/main.py 在因子计算后结束。用户在“因子回测”页面提交回测。
+│ 若参数、输入和回测代码签名匹配已有成功实验，直接复用。新实验调用下方引擎。
+│
+│ backtest/factor_report.py → backtest/factor_backtest.py → main() → run_batch()
+│ │
+│ ├─ 1. 确定回测范围，加载输入
+│ │  ├─ 从研报任务进入时预选该批次，新会话直接进入时默认选择最新批次。因子留空时运行该批次全部 *_factor_values.parquet。
+│ │  ├─ 单独运行引擎时，默认递归扫描 Final Result/factor_result/ 下的全部批次。
+│ │  ├─ --factor-dir 指定输入目录，--workers 指定回测并行进程数（默认 10）。
+│ │  ├─ 从 Final Result/market_data/basic_data.parquet 读取复权收盘价、交易状态及所需市值和行业。
+│ │  └─ 默认基准为 Final Result/market_data/csi300.parquet，--benchmark 可指定其他单指数行情。
+│ │
+│ ├─ 2. 对齐因子与行情
+│ │  └─ run_factor() → prepare_signal()                     【按交易日和证券代码对齐】
+│ │     ├─ 排除无有效报价、停牌或交易状态未知的股票，涨跌停股票仍可参与信号排序。
+│ │     ├─ 逐日缩尾、中性化和标准化。默认采用市值与行业联合中性化，可关闭中性化。
+│ │     ├─ 组合净值从首个有效信号日开始，最远延伸至末个有效信号后的第二个交易日。
+│ │     └─ 划分样本内外时，用样本内已实现的 Rank IC 均值确定全程方向，负值时反转。
+│ │
+│ ├─ 3. 分层调仓并计算净值
+│ │  └─ group_nav()                                        【默认分 5 组，组内目标等权】
+│ │     ├─ T 日按方向调整后的因子值从低到高分组，T+1 日收盘按当日交易状态执行。
+│ │     ├─ 到期时有效股票不足或截面因子值全相同，沿用原持仓，等下个有效信号再安排调仓。
+│ │     ├─ 涨停不能买入，跌停不能卖出。停牌或缺报价时不交易，持仓按最近可用价格估值。
+│ │     └─ 计入单边滑点和手续费，计算各组净值及最高组做多、最低组做空的净值。
+│ │
+│ ├─ 4. 计算指标并生成图表
+│ │  ├─ 【收益】累计收益、年化收益、年化波动率、最大回撤、Sharpe、Calmar。
+│ │  ├─ 【IC】T 日信号与 T+1 收盘至 T+N+1 收盘的累计收益计算日度 Rank IC。
+│ │  │  N 为 --position-time，默认 1 个交易日。非调仓日也计算 IC。
+│ │  ├─ return_curve.png                                  【分组净值、多空净值与分组相对基准表现】
+│ │  └─ ic_analysis.png                                   【Rank IC 分析图】
+│ │
+│ └─ 5. 汇总并发布回测结果
+│    ├─ 看板新实验保存在 Final Result/backtest_experiments/<实验时间>/。
+│    │  ├─ config.json、backtest.log、console.log          【实验配置与日志】
+│    │  ├─ 因子汇总.csv、batch_summary.csv、batch_status.csv 【因子概览、指标及运行状态】
+│    │  └─ <因子名>/                                      【同名时追加 _02、_03 等编号】
+│    │     └─ metric_summary.csv、ic_summary.csv 和上述两张图。
+│    ├─ 单独运行引擎默认输出到 Final Result/backtest_output/<批次>/<研报名>/<因子名>/。
+│    └─ 成功因子逐个保留结果，跳过或失败的因子只记录状态及原因。
+│
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│ 07  更新已有因子值（report_to_factor/main.py --recalc，不调用模型）
+│ ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+│
+│ 看板“更新已有因子值” → 选择时间戳批次 → 更新选中批次
+│ ├─ 看板读取每个可读因子值文件的最后一个交易日，取其中最早的一天，再结合预期因子数量判断状态。
+│ ├─ “全选待更新批次”会选中可重试的部分更新批次。“取消全选”只清除选择。
+│ └─ 同一次提交的批次按顺序执行，每批独立记录进度和日志，可在“运行记录”查看。
+│
+│ report_to_factor/main.py → recalc_run(<Final Result/factor_result/运行时间>)
+│ ├─ 核对本地全局行情截止日，作为本次更新目标。
+│ ├─ 检查 factor.json 和 .py/.sql 配对，记录缺失项。配对完整的因子可继续重算。
+│ ├─ 读取因子值文件的最后一个交易日，跳过已达到或超过目标日的因子。
+│ ├─ 其余因子按第 05 节取数并重算。成功后覆盖旧结果，失败时保留旧文件。
+│ └─ 重算中断后继续使用 --recalc。--resume 会复用旧的非空结果，适合补做初始任务。
+│
+│ --recalc 不能与 --md、--report-list、--resume 同用。目录无效或全局行情未就绪时返回 2。
+│ 有重算失败或没有可用结果时返回 1，全部成功时返回 0。

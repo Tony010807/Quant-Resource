@@ -1,0 +1,93 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399738_1788220103000_9141375632272587471.md
+研报编号  379 / 500
+开始时间  2026-12-19 16:44:24
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[16:44:24] 原文读取完成  15,180 字符（全文读取）
+[16:45:36] Discover  进入审核 11 个
+[16:47:44] Generalize_Review  审核通过 5 个
+[16:48:56] Quantify  完成量化 1 个
+
+最终因子
+  01. ListedAssociateProfitTransmission
+
+  [阶段耗时] 一、投资逻辑挖掘  272.63 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，3 张表，136 个字段
+[Wind 字段目录] 1 个因子，4 张表，155 个字段
+[Wind 字段目录] 1 个因子，4 张表，155 个字段
+
+  [通过] ListedAssociateProfitTransmission
+         → AShareCompanyHoldShares、AShareDescription、AShareEODPrices、AShareIncome
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  ListedAssociateProfitTransmission
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareCompanyHoldShares、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareCompanyHoldShares 的候选字段缺少被投资联营企业的证券代码/Wind 代码（仅有 s_capitaloperation_companyid、s_capitaloperation_companyname），无法可靠关联 AShareEODPrices 的 s_info_windcode 以计算 ASSOCIATE_DAILY_RETURN；缺少该关联键时不能按定义完成上市联营企业日收益映射。
+      补选后：AShareEODPrices、AShareCompanyHoldShares、AShareDescription、AShareIncome
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：方案2针对方案1的Wind字段映射失败进行修正：删除无效字段AShareDescription.s_info_compcod，改用AShareDescription.s_info_compname与AShareCompanyHoldShares.s_capitaloperation_companyname进行唯一精确名称匹配，再关联AShareEODPrices.s_info_windcode获取上市联营企业日行情；保留原经济机制、公式结构、候选编号和财务口径，仅调整被投资联营企业到上市证券的映射路径，并明确无法唯一匹配时按缺失处理。
+      候选表：AShareEODPrices、AShareCompanyHoldShares、AShareDescription、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 158.15 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] ListedAssociateProfitTransmission
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] ListedAssociateProfitTransmission  字段映射  ReviewBlocked: 未提供 statement_type 的合并报表映射，代码用中文“合并”字符串猜测；若实际为编码会误删全部利润表记录，需按实际枚举映射选择合并报表。；未使用 relations_code 筛选联营/参股关系，可能将非联营持股纳入加权；需按定义确认关系类型映射并过滤。；仅用 ann_dt 判断公告可得时间，未核对 actual_ann_dt/opdate 与 ann_dt 的关系，可能引入未来数据；需按实际字段含义确认公告日。
+  因子耗时  1717.51 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1717.54 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 5  量化 1
+  代码生成    保存 0  跳过 1  失败 0
+  因子计算    无已保存因子
+  Token用量   输入 151,173  输出 331,096  合计 482,269
+  总耗时      2148.34 秒
+================================================================

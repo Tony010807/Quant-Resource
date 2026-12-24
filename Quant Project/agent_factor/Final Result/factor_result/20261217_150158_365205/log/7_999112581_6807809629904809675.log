@@ -1,0 +1,98 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  7_999112581_6807809629904809675.md
+研报编号  431 / 500
+开始时间  2026-12-19 18:01:35
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[18:01:35] 原文读取完成  8,949 字符（全文读取）
+[18:02:51] Discover  进入审核 11 个
+[18:04:36] Generalize_Review  审核通过 2 个
+[18:06:21] Quantify  完成量化 2 个
+
+最终因子
+  01. AluminumCostMarginSensitivity
+  02. FXExchangeGainSensitivity
+
+  [阶段耗时] 一、投资逻辑挖掘  285.67 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+[Wind 字段目录] 2 个因子，3 张表，119 个字段
+[Wind 字段目录] 2 个因子，3 张表，119 个字段
+[Wind 字段目录] 1 个因子，4 张表，138 个字段
+
+  [未通过] AluminumCostMarginSensitivity
+         → 未匹配到表
+
+  [未通过] FXExchangeGainSensitivity
+         → 未匹配到表
+
+[自动分组] 2 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 2 个因子
+
+  AluminumCostMarginSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareIncome、AShareIssuingDatePredict
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少季度铝价变量 QUARTERLY_ALUMINUM_PRICE：candidate_tables（AShareIncome、AShareIssuingDatePredict）中均无SHFE铝期货主力合约收盘价或现货铝均价字段，该变量属外部市场数据，无法从A股财务/披露表获得；缺少观察日铝价对数收益变量 ALUMINUM_LOG_RET：无铝价日频行情字段可映射，日频驱动无法构建（assumptions 亦注明铝价日收益为外部市场数据，无法取得则因子缺失）；财务侧 AShareIncome 含 oper_rev、less_oper_cost，AShareIssuingDatePredict 含 s_stm_actual_issuingdate、report_period 可用作 point-in-time 对齐，但因铝价输入缺失，公式无法重建，mapping 返回空数组
+      补选后：AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少 QUARTERLY_ALUMINUM_PRICE：给定 wind_catalog 的候选表 AShareIncome、AShareIssuingDatePredict 中没有 SHFE 铝期货主力合约收盘价或现货铝均价字段，无法估计季度毛利率对铝价的敏感度。；缺少 ALUMINUM_LOG_RET：候选表中没有观察日铝价日频行情或铝价对数收益字段，日频驱动无法构建。；财务侧 AShareIncome 的 oper_rev、less_oper_cost、report_period、actual_ann_dt 及 AShareIssuingDatePredict 的 report_period、s_stm_actual_issuingdate 可用于财务数据对齐，但因铝价输入缺失，公式无法重建，故 mapping 为空。
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案因Wind A股索引缺少SHFE/LME铝期货或现货价格而映射失败；本方案不重复外部铝价输入，改用AShareEODPrices与AShareIndustriesClassView按观察日point-in-time铝行业成分等权构造的A股铝行业指数作为铝价冲击日频代理。保留“毛利率对铝价敏感度×铝价日冲击”的核心机制和全部candidate_ids，新增指数构造所需候选表；铝行业仅用于共同基准，不筛选目标股票池，不固定成分或代码。
+      候选表：AShareIncome、AShareIssuingDatePredict、AShareEODPrices、AShareIndustriesClassView
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+    [失败] 详见 factor.json
+
+  FXExchangeGainSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少季度美元兑人民币汇率变量 QUARTERLY_USDCNY：candidate_tables（AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict）中均无汇率均价字段，该变量属外部市场数据，无法从A股财务/披露表获得；缺少观察日汇率对数收益变量 USDCNY_LOG_RET：无USDCNY中间价或收盘价日频行情字段可映射，日频驱动无法构建（assumptions 亦注明汇率日收益为外部市场数据，无法取得则因子缺失）；财务侧 AShareFinancialExpense 含 s_stmnote_exch（汇兑损益）、AShareIncome 含 oper_rev（营业收入）、AShareIssuingDatePredict 含实际披露日，但因汇率输入缺失，公式无法重建，mapping 返回空数组
+      补选后：AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少 QUARTERLY_USDCNY：给定 wind_catalog 的候选表 AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict 中没有季度美元兑人民币平均汇率字段，无法估计汇兑损益对汇率变动的敏感度。；缺少 USDCNY_LOG_RET：候选表中没有观察日 USDCNY 中间价或收盘价的日频行情及对数收益字段，日频驱动无法构建。；财务侧 AShareFinancialExpense 的 s_stmnote_exch、report_period、ann_dt，AShareIncome 的 oper_rev、report_period、actual_ann_dt，以及 AShareIssuingDatePredict 的 report_period、s_stm_actual_issuingdate 可用于财务数据对齐，但因汇率输入缺失，公式无法重建，故 mapping 为空。
+
+    [方案 2/3] Quantify ✗
+      原因：前次方案依赖季度美元兑人民币均价与观察日美元兑人民币对数收益，但 Wind A 股表索引及候选表均无汇率行情或汇率均价字段，无法完成 Wind 字段映射。若改用个股日收益、行业收益、资金流或市场收益作为汇率冲击代理，会改变原文“汇率变动→汇兑损益→财务费用→净利率/归母净利润”的经济机制，且原文没有支持这些替代代理的证据；仅使用汇兑损益/营业收入只能形成低频截面暴露，缺少与机制直接相关的日频观测实际参与信号计算。按“没有合理替代方案时如实拒绝、不强凑”的要求，拒绝该候选。
+    [跳过] 2 个量化方案均无法匹配
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 0｜跳过 1｜失败 1
+[阶段耗时] 231.69 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+  [跳过] 无可用定义
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  0.01 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 2  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 100,351  输出 74,999  合计 175,350
+  总耗时      517.36 秒
+================================================================

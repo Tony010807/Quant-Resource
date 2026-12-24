@@ -1,0 +1,141 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399658_1788169865000_2209497836128192064.md
+研报编号  343 / 500
+开始时间  2026-12-19 15:39:19
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:39:19] 原文读取完成  15,626 字符（全文读取）
+[15:40:18] Discover  进入审核 10 个
+[15:41:11] Generalize_Review  审核通过 3 个
+[15:42:49] Quantify  完成量化 3 个
+
+最终因子
+  01. DryBulkFreightExposure
+  02. OilTankerFreightExposure
+  03. ShippingOperatingLeverage
+
+  [阶段耗时] 一、投资逻辑挖掘  210.02 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+[Wind 字段目录] 3 个因子，4 张表，138 个字段
+[Wind 字段目录] 3 个因子，5 张表，148 个字段
+
+  [通过] DryBulkFreightExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIssuingDatePredict、AShareSalesSegment
+
+  [通过] OilTankerFreightExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIssuingDatePredict、AShareSalesSegment
+
+  [通过] ShippingOperatingLeverage
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 3 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 3 个因子
+
+  DryBulkFreightExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日（ann_dt/actual_ann_dt）字段，无法按公告日对齐干散货运输分部收入（DRY_BULK_SEGMENT_REVENUE），定义所需的可得时点无法表达；仅有 report_period 与 opdate（入库更新日期），不得以入库时间替代业务日期
+      补选后：AShareSalesSegment、AShareIssuingDatePredict、AShareIncome、AShareEODPrices、AShareIndustriesClass
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  OilTankerFreightExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日（ann_dt/actual_ann_dt）字段，无法按公告日对齐油轮运输分部收入（OIL_TANKER_SEGMENT_REVENUE），定义所需的可得时点无法表达；仅有 report_period 与 opdate（入库更新日期），不得以入库时间替代业务日期
+      补选后：AShareSalesSegment、AShareIssuingDatePredict、AShareIncome、AShareEODPrices、AShareIndustriesClass
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  ShippingOperatingLeverage
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日（ann_dt/actual_ann_dt）字段，无法按公告日对齐航运各分部收入汇总（TOTAL_SHIPPING_SEGMENT_REVENUE），定义所需的可得时点无法表达；仅有 report_period 与 opdate（入库更新日期），不得以入库时间替代业务日期
+      补选后：AShareSalesSegment、AShareIssuingDatePredict、AShareIncome、AShareEODPrices、AShareIndustriesClass
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 3｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 196.05 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] DryBulkFreightExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  689.54 秒
+
+[因子 2/3] OilTankerFreightExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] OilTankerFreightExposure  字段映射  ReviewBlocked: 航运行业与合并报表枚举硬编码为 430330、408001000，但提供的数据中没有对应的行业名称/报表类型映射依据；若这些代码并非航运行业或合并报表口径，行业等权收益和营业总收入都会错误。应使用有依据的 Wind 行业及报表类型映射，或从可用分类字段确认后再使用。
+  因子耗时  567.84 秒
+
+[因子 3/3] ShippingOperatingLeverage
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] ShippingOperatingLeverage  字段映射  ReviewBlocked: 航运行业成分识别依赖对 wind_ind_code 的文本匹配或从分部披露股票反推，Wind 行业代码为数值编码，文本匹配无效，反推可能纳入非航运行业；需提供明确的航运行业代码/成分表，不能猜测编码。；航运分部识别依赖对 s_segment_item/s_segment_itemcode 的关键词匹配，未提供航运分部项目编码映射，可能漏计或多计分部收入；需明确航运分部项目代码或映射规则。
+  因子耗时  698.27 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1955.70 秒
+
+── 计算层 · 进程异常 ──
+研报取数或计算失败：6_399658_1788169865000_2209497836128192064.md：A child process terminated abruptly, the process pool is not usable anymore
+
+四、全量因子计算
+================================================================
+[21:33:54] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] DryBulkFreightExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareSalesSegment，1413208 行
+    [缓存] AShareIssuingDatePredict__s_stm_actual_issuingdate
+    [Wind 全量取数] AShareIncome__ann_dt，608055 行
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] DryBulkFreightExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  90.07 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 3  量化 3
+  代码生成    保存 1  跳过 2  失败 0
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 174,656  输出 385,564  合计 560,220
+  总耗时      90.07 秒
+================================================================

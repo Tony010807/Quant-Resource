@@ -1,0 +1,1349 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 5,
+    "sql": 3,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 4,
+    "started": 1797570651.2391968,
+    "tokens": "输入 256,424  输出 725,150  合计 981,574"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国内地房地产行业销售景气（30大中城市月度累计销售面积及其同比）",
+      "mechanism": "报告披露30大中城市8月累计销售面积527万平米，较上年同期减少5.9%，同期给出销售面积累计值与同比走势；报告把销售表现强劲作为推荐房企（市场赢家、香港开发商）的重要依据之一。",
+      "causal_chain": "投资判断：行业销售景气决定房企回款与结算基础；销售面积同比走弱意味着行业整体去化与现金流改善受限，销售表现强劲的个体则相对受益。传导路径：行业销售面积与同比变化→房企销售回款→现金流与拿地能力→盈利兑现。预期投资含义：行业销售同比走势可作为地产板块景气判断与个股相对强弱的观测维度，销售跑赢行业的房企更契合原文推荐逻辑。",
+      "observable_variables": [
+        "30大中城市月度累计销售面积",
+        "30大中城市月度累计销售面积同比（YOY）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s90"
+        },
+        {
+          "source_id": "report_s93"
+        },
+        {
+          "source_id": "report_s96"
+        },
+        {
+          "source_id": "report_s97"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“行业销售景气→房企回款→现金流与拿地能力→盈利兑现”的传导，销售同比走弱会限制行业去化与现金流改善，销售跑赢行业的房企相对受益。30大中城市月度累计销售可用日频城市成交面积及同比作直接代理；截面可用房企销售额相对行业增速或城市布局暴露区分。三项均成立。",
+      "generalization": {
+        "core_mechanism": "行业销售面积与同比变化→房企销售回款→现金流与拿地能力→盈利兑现；销售跑赢行业的房企相对占优",
+        "generalized_logic": "将行业销售景气从30大中城市月度累计口径推广到可获取日频城市成交数据的房地产市场，并以个股销售相对行业强弱形成截面比较。",
+        "removed_constraints": [
+          "解除仅限30大中城市和月度累计口径的限制，日频城市成交面积可直接代理",
+          "解除仅限内地房企推荐名单的限制"
+        ],
+        "retained_constraints": [
+          "保留销售景气→回款→现金流→拿地的传导",
+          "保留销售同比/相对行业强弱作为必要条件"
+        ],
+        "proxies": [
+          "每日30大中城市商品房成交面积及同比/环比",
+          "房企月度销售额及增速",
+          "房企城市土储与可售货值暴露"
+        ],
+        "daily_driver": "每日城市新房成交面积及其同比/环比；月度累计销售作低频校验",
+        "cross_section": "房企销售额增速相对行业、城市布局和可售货值暴露差异"
+      }
+    },
+    {
+      "entity": "中国香港楼市与港资开发商（新鸿基地产、恒基地产、嘉里建设等）",
+      "mechanism": "报告判断中国香港楼市率先止跌回稳，建议关注港资开发商的β机会，并指出推货积极、销售表现强劲的香港开发龙头值得关注。",
+      "causal_chain": "投资判断：香港楼市止跌回稳带来板块性β机会；其中推货积极、销售表现强劲的开发商能更快把楼市回暖转化为销售与回款。传导路径：香港楼价指数企稳回升→购房预期改善→开发商推货去化提升→销售与结算改善。预期投资含义：香港楼价指数同比/环比与个股推货销售强度共同决定港资开发商的弹性，二者共振时配置价值更高。",
+      "observable_variables": [
+        "中国香港中原城市领先指数点位",
+        "中原城市领先指数环比、同比与YTD涨幅",
+        "香港开发商推货量/新盘推售节奏",
+        "香港开发商销售表现"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s100"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“香港楼价企稳→购房预期改善→开发商推货去化提升→销售与结算改善”的传导，并指出推货积极、销售强劲的港资开发商弹性更大。可用香港每日物业成交/价格或新盘推售数据作日频/准日频驱动，周度中原城市领先指数作辅助；截面按港资住宅敞口、推货节奏和销售强度区分。三项均成立。",
+      "generalization": {
+        "core_mechanism": "楼市价格企稳/成交改善→购房预期改善→开发商推货去化提升→销售与结算改善",
+        "generalized_logic": "将香港楼市β机会推广到具备住宅开发敞口的上市房企，使用当地日频成交/价格指标与个股住宅收入暴露、推货销售强度形成截面差异。",
+        "removed_constraints": [
+          "解除仅限所列港资开发商的限制",
+          "解除仅使用周度中原城市领先指数的限制"
+        ],
+        "retained_constraints": [
+          "保留楼市价格企稳/成交改善→开发商销售结算的传导",
+          "保留住宅开发敞口和推货销售强度差异"
+        ],
+        "proxies": [
+          "香港每日物业成交登记/价格指数、新盘推售数据",
+          "周度中原城市领先指数",
+          "房企香港住宅收入占比与NAV对楼价敏感度"
+        ],
+        "daily_driver": "每日香港物业成交/价格及新盘推售信息；周度中原城市领先指数作辅助",
+        "cross_section": "港资住宅收入占比、NAV对楼价敏感度、推货节奏与销售强度差异"
+      }
+    },
+    {
+      "entity": "商业运营能力突出、现金流稳健的高股息商业地产龙头（太古地产、恒隆地产）",
+      "mechanism": "报告建议关注商业运营能力突出、现金流稳健的高股息商业地产龙头，其逻辑是香港楼市止跌回稳下的红利配置价值。",
+      "causal_chain": "投资判断：商业地产龙头的租金型现金流稳定、商业运营能力强，在高股息配置中具备防御与红利价值。传导路径：商业运营能力→租金收入与出租率稳定→经营性现金流稳健→持续分红能力→红利配置吸引力。预期投资含义：商业运营效率与现金流稳定性高、股息率高的商业地产标的在红利配置中相对占优。",
+      "observable_variables": [
+        "商业物业运营收入与出租率",
+        "经营性现金流",
+        "股息率与派息率",
+        "商业地产公司的股价与市值表现"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“商业运营能力→租金收入与出租率稳定→经营性现金流稳健→持续分红→红利配置吸引力”的传导。股息率可随价格每日更新，现金流、派息率和出租率在公告日更新并作低频过滤；截面可比较股息率、派息率、现金流稳定性和运营质量。三项均成立。",
+      "generalization": {
+        "core_mechanism": "商业运营能力→租金收入与出租率稳定→经营性现金流稳健→持续分红→红利配置吸引力",
+        "generalized_logic": "将高股息商业地产龙头逻辑推广到具备租金型现金流和分红数据的上市商业地产公司，以股息率日更、运营和现金流指标低频过滤形成截面比较。",
+        "removed_constraints": [
+          "解除仅限太古地产、恒隆地产的限制",
+          "解除仅限香港市场的限制"
+        ],
+        "retained_constraints": [
+          "保留商业地产租金型现金流和高股息配置机制",
+          "保留现金流稳健、派息可持续的必要条件"
+        ],
+        "proxies": [
+          "股息率、派息率",
+          "经营性现金流/净利润",
+          "出租率与商业运营收入"
+        ],
+        "daily_driver": "股息率随收盘价每日更新；派息率、现金流和出租率在公告日更新并作过滤",
+        "cross_section": "股息率、派息率、现金流稳定性、出租率和运营效率差异"
+      }
+    },
+    {
+      "entity": "头部物业管理公司（华润万象生活、绿城服务）",
+      "mechanism": "报告基于物管行业的净现金属性，指出物管公司普遍保持较高派息率；认为现金流健康、归母净利润能够维持双位数增长、股息收益率维持5%以上的标的仍具备配置吸引力。",
+      "causal_chain": "投资判断：物管行业现金流属性好，因而高派息可持续；现金流健康+归母净利润双位数增长+股息收益率5%以上三个条件同时满足的物管公司具备配置吸引力。传导路径：净现金属性→现金流健康→高派息率可持续→股息收益率维持5%以上；同时净利润双位数增长提供分红增长基础。预期投资含义：高股息率、高派息率且盈利与现金流同步增长的物管标的相对占优。",
+      "observable_variables": [
+        "物管公司派息率",
+        "经营性现金流/净利润（净现金属性）",
+        "归母净利润增速",
+        "股息收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s35"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“物管净现金属性→现金流健康→高派息可持续→股息收益率维持5%以上；净利润双位数增长提供分红增长基础”的传导。股息率可日更，利润增速、OCF/净利润和派息率作低频条件；截面可比较派息率、现金流质量、利润增速和股息率。三项均成立。",
+      "generalization": {
+        "core_mechanism": "物管净现金属性→现金流健康→高派息可持续→股息收益率维持较高水平；净利润增长提供分红增长基础",
+        "generalized_logic": "将头部物管高分红逻辑推广到具备现金流和派息数据的上市物管公司，以股息率日更、财务和派息指标低频过滤形成截面比较。",
+        "removed_constraints": [
+          "解除仅限华润万象生活、绿城服务的限制",
+          "解除仅限头部公司名单的限制"
+        ],
+        "retained_constraints": [
+          "保留物管净现金属性和高派息可持续机制",
+          "保留现金流健康、利润增长、股息收益率条件的必要性"
+        ],
+        "proxies": [
+          "股息率、派息率",
+          "经营性现金流/净利润",
+          "归母净利润增速"
+        ],
+        "daily_driver": "股息率随价格每日更新；财报和派息公告更新派息率、OCF/净利润、利润增速",
+        "cross_section": "派息率、现金流/利润、利润增速和股息率差异"
+      }
+    },
+    {
+      "entity": "港股地产与物管公司的派息率提升/中期派息超预期事件（含九龙仓置业等）",
+      "mechanism": "报告在相关研究中持续跟踪中期派息超预期的公司，并记录九龙仓置业大幅提升派息率，把派息能力与股东回报作为地产及物管标的的配置看点。",
+      "causal_chain": "投资判断：派息率提升或中期派息超预期，意味着公司现金流与股东回报意愿改善，是红利配置价值的直接体现。传导路径：派息率提升/派息超预期→股息收益率上升→红利资金配置需求增加→估值获得支撑。预期投资含义：派息率上调、派息超预期的港股地产/物管公司在红利配置框架下相对占优。",
+      "observable_variables": [
+        "公司派息率变动",
+        "中期派息是否超预期",
+        "股息收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s35"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“派息率提升或中期派息超预期→股息收益率上升→红利资金配置需求增加→估值获得支撑”的传导，并以九龙仓置业提升派息率作为案例。派息公告日提供新增观测，事件本身保留；截面可按公告DPS或派息率相对上年同期/市场预期的surprise区分。三项均成立。",
+      "generalization": {
+        "core_mechanism": "派息率提升/中期派息超预期→股息收益率上升→红利资金配置需求增加→估值获得支撑",
+        "generalized_logic": "将中期派息超预期事件推广到有派息公告的上市地产及物管公司，甚至更广泛的高分红股票，以公告日DPS/派息率surprise形成截面事件信号。",
+        "removed_constraints": [
+          "解除仅限九龙仓置业和港股地产物管的限制",
+          "解除仅限中期派息的限制，可推广到其他定期派息公告"
+        ],
+        "retained_constraints": [
+          "保留派息公告事件及派息率变化/超预期的必要条件",
+          "保留股息收益率上升→红利配置需求的传导"
+        ],
+        "proxies": [
+          "公告DPS相对上年同期或市场预期的surprise",
+          "派息率变化",
+          "公告后股息率变化"
+        ],
+        "daily_driver": "派息公告日的DPS/派息率surprise；无公告日不产生新个股观测，但事件本身保留",
+        "cross_section": "各公司派息公告surprise幅度、派息率变化和股息率变化差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "中央多部门在2026年8月28日密集出台房地产政策：三部委发布销售制度改革通知，确立现房销售制度，并配套调整信贷与按揭制度；央行与金融监管总局发布信贷管理意见，证监会发布资本市场支持意见，金融监管总局同日印发5项配套贷款和信托管理办法。报告判断，最大的变化是现房销售制度的确立以及配套的信贷按揭制度；短期对房企销售回款及现金流有冲击，房企将调整销售、拿地、融资及现金流管理等经营策略；中长期推动行业向新发展模式转变。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有清晰的“现房销售及配套信贷制度落地→预售回款和现金流承压→房企经营策略调整→现金流稳健、融资畅通的房企相对占优”传导，属于投资逻辑。但核心观测是2026-08-28的一次性政策及后续落地执行，落地进度缺乏稳定的每日个股观测；销售回款、经营现金流、拿地融资均为月/季频。截面可按预售依赖度、杠杆和融资能力区分，但日频项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "报告认为市场供需进入新的平衡，并伴有进一步改善政策，因此建议从财务实力、销售和土储、盈利能力以及股东回报4个方面布局止跌回稳后的市场赢家。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“财务实力、销售土储、盈利能力、股东回报四维占优→融资拿地、回款、利润修复和估值支撑占优→市场赢家”的投资逻辑。但四维主要是低频基本面综合评分：销售为月度、财务为季度，仅股息率可随价格日更，无法用每日新增观测完整刻画四维机制，故日频项不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "报告披露30大中城市8月累计销售面积527万平米，较上年同期减少5.9%，同期给出销售面积累计值与同比走势；报告把销售表现强劲作为推荐房企（市场赢家、香港开发商）的重要依据之一。",
+      "reason": "The mechanism requires daily city-level new-home transaction area or company monthly sales to measure industry sales momentum and each developer's sales relative to the industry. The Wind A-share table index provides stock prices, financial statements and segment revenue, but not daily 30-city transaction data or developer monthly sales. Using stock returns or industry index momentum instead would replace the sales-to-cash-flow mechanism with a price-based signal, so the candidate cannot be quantified without changing the original investment logic.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“行业销售景气→房企回款→现金流与拿地能力→盈利兑现”的传导，销售同比走弱会限制行业去化与现金流改善，销售跑赢行业的房企相对受益。30大中城市月度累计销售可用日频城市成交面积及同比作直接代理；截面可用房企销售额相对行业增速或城市布局暴露区分。三项均成立。",
+          "generalization": {
+            "core_mechanism": "行业销售面积与同比变化→房企销售回款→现金流与拿地能力→盈利兑现；销售跑赢行业的房企相对占优",
+            "generalized_logic": "将行业销售景气从30大中城市月度累计口径推广到可获取日频城市成交数据的房地产市场，并以个股销售相对行业强弱形成截面比较。",
+            "removed_constraints": [
+              "解除仅限30大中城市和月度累计口径的限制，日频城市成交面积可直接代理",
+              "解除仅限内地房企推荐名单的限制"
+            ],
+            "retained_constraints": [
+              "保留销售景气→回款→现金流→拿地的传导",
+              "保留销售同比/相对行业强弱作为必要条件"
+            ],
+            "proxies": [
+              "每日30大中城市商品房成交面积及同比/环比",
+              "房企月度销售额及增速",
+              "房企城市土储与可售货值暴露"
+            ],
+            "daily_driver": "每日城市新房成交面积及其同比/环比；月度累计销售作低频校验",
+            "cross_section": "房企销售额增速相对行业、城市布局和可售货值暴露差异"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "报告判断中国香港楼市率先止跌回稳，建议关注港资开发商的β机会，并指出推货积极、销售表现强劲的香港开发龙头值得关注。",
+      "reason": "The mechanism requires Hong Kong property price, transaction or new-launch data plus each developer's Hong Kong residential exposure and sales push intensity. These Hong Kong property-market and project-level data are not available in the A-share Wind tables. A-share price momentum or generic real estate industry exposure would not implement the Hong Kong property beta and sales-push mechanism, so the candidate is rejected.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“香港楼价企稳→购房预期改善→开发商推货去化提升→销售与结算改善”的传导，并指出推货积极、销售强劲的港资开发商弹性更大。可用香港每日物业成交/价格或新盘推售数据作日频/准日频驱动，周度中原城市领先指数作辅助；截面按港资住宅敞口、推货节奏和销售强度区分。三项均成立。",
+          "generalization": {
+            "core_mechanism": "楼市价格企稳/成交改善→购房预期改善→开发商推货去化提升→销售与结算改善",
+            "generalized_logic": "将香港楼市β机会推广到具备住宅开发敞口的上市房企，使用当地日频成交/价格指标与个股住宅收入暴露、推货销售强度形成截面差异。",
+            "removed_constraints": [
+              "解除仅限所列港资开发商的限制",
+              "解除仅使用周度中原城市领先指数的限制"
+            ],
+            "retained_constraints": [
+              "保留楼市价格企稳/成交改善→开发商销售结算的传导",
+              "保留住宅开发敞口和推货销售强度差异"
+            ],
+            "proxies": [
+              "香港每日物业成交登记/价格指数、新盘推售数据",
+              "周度中原城市领先指数",
+              "房企香港住宅收入占比与NAV对楼价敏感度"
+            ],
+            "daily_driver": "每日香港物业成交/价格及新盘推售信息；周度中原城市领先指数作辅助",
+            "cross_section": "港资住宅收入占比、NAV对楼价敏感度、推货节奏与销售强度差异"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "DividendIncreasePerPrice",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DividendIncreasePerPrice",
+            "entity": "A-share stocks with valid announced cash dividend per share for the most recent completed fiscal period, valid prior-year same-period cash dividend per share adjusted to the current share basis, and valid close price.",
+            "family": "DividendEvent",
+            "logic": "The original argument treats a payout-ratio increase or an interim dividend surprise as a positive shareholder-return event: a higher dividend per share raises the dividend yield at a given price, attracting dividend-oriented demand and supporting valuation. The announced increase in cash dividend per share relative to the same fiscal period one year earlier, divided by the current close price, measures the incremental dividend yield created by the payout increase. Firms with larger positive increments have a stronger observable dividend-yield improvement, while price changes make the signal update daily. Cross-sectional differences come from each stock's own announced dividend increase, prior-year baseline and daily price.",
+            "formula": "(DIVIDEND_PER_SHARE_CURRENT - DIVIDEND_PER_SHARE_PRIOR_SAME_PERIOD_ADJUSTED) / CLOSE_PRICE",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE_CURRENT": "Cash dividend per share in CNY per share for the most recent completed fiscal period announced by the observation date, using the announcement-date timestamp to determine availability; missing if no announced cash dividend.",
+              "DIVIDEND_PER_SHARE_PRIOR_SAME_PERIOD_ADJUSTED": "Cash dividend per share in CNY per share for the same fiscal period one year earlier, converted to the current share basis using share capital changes and using the snapshot available at the observation date; missing if unavailable.",
+              "CLOSE_PRICE": "Observation-date closing price in CNY per share for the stock, daily frequency, adjusted to the same share basis as the dividend per share inputs; missing if no trading price."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's CLOSE_PRICE changes the denominator of the incremental dividend yield, so the signal changes daily after a dividend announcement. A new dividend announcement changes DIVIDEND_PER_SHARE_CURRENT and its prior-year same-period baseline on the availability date.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward where data are available; current dividend is the latest announced cash dividend for the most recent completed fiscal period; prior dividend is the same fiscal period one year earlier, not a shifted price window; the signal persists until the next dividend update and is revalued daily by close price; missing when current or adjusted prior dividend is unavailable.",
+            "comparison": "Cross-sectional incremental dividend yield from a dividend increase. Positive values mean the announced cash dividend per share is above the prior-year same-period adjusted dividend; larger positive values indicate a larger dividend increase per unit of current price. No market or industry benchmark is subtracted.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The dividend table's announced cash dividend per share is used as the dividend event observation; interim and regular dividends are treated as separate announcements when they correspond to different fiscal periods.",
+              "Prior-year same-period dividend per share must be adjusted to the current share basis using AShareCapitalization; if adjustment is not possible, the observation is treated as missing.",
+              "The factor uses the absolute dividend-per-share increment divided by price rather than a percentage surprise, because a prior-year zero dividend would make percentage surprise undefined.",
+              "No mechanical time decay or fixed event window is imposed; the economic state is the announced dividend increment, and daily price changes revalue the incremental yield.",
+              "The signal is applicable only to stocks with announced cash dividends and valid prior-year comparables; no synthetic dividend is created for non-payers."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Observation-date closing price per share for the stock, daily frequency, same share basis as cash dividend per share"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Announced cash dividend per share for the most recent completed fiscal period and for the same fiscal period one year earlier, with announcement dates used to determine availability"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "Share capital change dates and ratios needed to convert prior-period cash dividend per share to the current share basis"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "6ccedc71eece47d77598f4e3ef9a77df081d4c068d348edd675462fd69ae79e4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "change_dt",
+                  "tot_shr",
+                  "is_valid"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "The original argument treats a payout-ratio increase or an interim dividend surprise as a positive shareholder-return event: a higher dividend per share raises the dividend yield at a given price, attracting dividend-oriented demand and supporting valuation. The announced increase in cash dividend per share relative to the same fiscal period one year earlier, divided by the current close price, measures the incremental dividend yield created by the payout increase. Firms with larger positive increments have a stronger observable dividend-yield improvement, while price changes make the signal update daily. Cross-sectional differences come from each stock's own announced dividend increase, prior-year baseline and daily price.",
+      "formula": "(DIVIDEND_PER_SHARE_CURRENT - DIVIDEND_PER_SHARE_PRIOR_SAME_PERIOD_ADJUSTED) / CLOSE_PRICE",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "Each trading day's CLOSE_PRICE changes the denominator of the incremental dividend yield, so the signal changes daily after a dividend announcement. A new dividend announcement changes DIVIDEND_PER_SHARE_CURRENT and its prior-year same-period baseline on the availability date.",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“派息率提升或中期派息超预期→股息收益率上升→红利资金配置需求增加→估值获得支撑”的传导，并以九龙仓置业提升派息率作为案例。派息公告日提供新增观测，事件本身保留；截面可按公告DPS或派息率相对上年同期/市场预期的surprise区分。三项均成立。",
+          "generalization": {
+            "core_mechanism": "派息率提升/中期派息超预期→股息收益率上升→红利资金配置需求增加→估值获得支撑",
+            "generalized_logic": "将中期派息超预期事件推广到有派息公告的上市地产及物管公司，甚至更广泛的高分红股票，以公告日DPS/派息率surprise形成截面事件信号。",
+            "removed_constraints": [
+              "解除仅限九龙仓置业和港股地产物管的限制",
+              "解除仅限中期派息的限制，可推广到其他定期派息公告"
+            ],
+            "retained_constraints": [
+              "保留派息公告事件及派息率变化/超预期的必要条件",
+              "保留股息收益率上升→红利配置需求的传导"
+            ],
+            "proxies": [
+              "公告DPS相对上年同期或市场预期的surprise",
+              "派息率变化",
+              "公告后股息率变化"
+            ],
+            "daily_driver": "派息公告日的DPS/派息率surprise；无公告日不产生新个股观测，但事件本身保留",
+            "cross_section": "各公司派息公告surprise幅度、派息率变化和股息率变化差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码对 AShareCapitalization.is_valid 假设 0 为无效并据此过滤，但未提供该字段的枚举映射，属于猜测编码含义，可能误删有效股本记录；应移除该过滤或明确映射依据，否则报 [MAPPING]。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码对 AShareCapitalization.is_valid 假设 0 为无效并据此过滤，但未提供该字段的枚举映射，属于猜测编码含义，可能误删有效股本记录；应移除该过滤或明确映射依据，否则报 [MAPPING]。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "股息表声明的 s_div_progress 与 is_changed 完全未参与计算或条件判断，仅按 (instrument, report_period, ann_dt) 以最大 dps 去重保留，导致已取消、未实施或修订前后的公告都可能被当作当期/上年同期股息，可能选错 current_dps 或 prior_dps。应按 Wind 的派息进度与是否变更语义筛选出有效公告并正确处理修订记录，再确定当期与上年同期 DPS。；股本表声明的 is_valid 未参与筛选，且按 (instrument, change_dt) 以最大 tot_shr 去重，无效或重复股本记录会污染 S_obs、S_current_ann、S_prior_ann，进而扭曲股本基准换算与总股息、总市值的分子分母。应仅保留有效股本记录（按 Wind is_valid 语义）后再做 as-of 关联。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "通过 str.contains(\"取消|否决|终止|失败|未实施\") 判断 s_div_progress 是否为无效公告属于猜测字段编码含义；若该字段为数字枚举或文本不含这些词，将无法剔除已取消/终止/未实施的派息公告，导致继续使用作废版本、因子值失真（或误删有效记录）。应按该字段有明确依据的枚举映射判断有效性，不得基于猜测的中文关键字过滤，也不应将 is_changed/dps 数值大小臆断为修订后版本。；对 AShareCapitalization.is_valid 先 to_numeric 再以 fillna(0)!=0 判定有效股本，属猜测编码；若 is_valid 为文本或空值代表有效，则全部股本记录被删除，S_obs/S_current_ann/S_prior_ann 全空、因子整体缺失。应按该字段明确语义过滤有效股本记录，避免用猜测规则误删记录。；取观察日及派息公告日总股本时先按 change_dt merge_asof 命中最近生效记录，再对 ann_dt>参考日者将 S_obs/S_current_ann/S_prior_ann 置空，未回退到“change_dt 与 ann_dt 均不晚于参考日”的最近一条已公告记录；当存在较新但尚未公告的股本变动时会错误产生缺失、丢失本可计算股票的因子。应在同时满足 change_dt<=参考日 且 ann_dt<=参考日 的记录中取最近一条。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "PropertyManagementSustainableDividend",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "PropertyManagementSustainableDividend",
+            "entity": "A-share stocks with positive property management service segment revenue, valid TTM operating cash flow, positive TTM net profit attributable to parent, positive prior-year same TTM net profit attributable to parent, positive total operating revenue, and valid announced cash dividend per share and close price.",
+            "family": "DividendQuality",
+            "logic": "The original argument favors property management companies because their net-cash-flow business supports high payout ratios; among them, healthy cash flow, continued double-digit profit growth and a dividend yield above 5% are attractive. Property management revenue share proxies the degree of exposure to this business. Operating cash flow divided by net profit measures cash conversion and dividend-paying capacity. Current TTM net profit divided by prior-year same TTM net profit measures profit growth. Cash dividend per share divided by close price measures daily dividend yield. Higher combined values indicate stronger exposure to property management cash flows, better cash conversion, profit growth and higher dividend yield; these stocks should better fit the sustainable high-dividend property management allocation logic. Cross-sectional differences come from each stock's own segment mix, cash conversion, profit growth, dividend per share and daily price.",
+            "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM) * (NET_PROFIT_TTM / NET_PROFIT_TTM_PRIOR_YEAR) * (PROPERTY_MANAGEMENT_REVENUE / TOTAL_OPERATING_REVENUE)",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "Cash dividend per share in CNY per share, latest announced regular cash dividend for the most recent completed fiscal period, available only on or after the announcement date; missing if no announced cash dividend.",
+              "CLOSE_PRICE": "Observation-date closing price in CNY per share for the stock, daily frequency, adjusted to the same share basis as DIVIDEND_PER_SHARE; missing if no trading price.",
+              "OPERATING_CASH_FLOW_TTM": "TTM operating cash flow in CNY from the latest report available as of the observation date; missing if unavailable.",
+              "NET_PROFIT_TTM": "TTM net profit attributable to parent in CNY from the latest report available as of the observation date; used only when positive, otherwise missing.",
+              "NET_PROFIT_TTM_PRIOR_YEAR": "TTM net profit attributable to parent in CNY for the same TTM period one year earlier, using the snapshot available as of the observation date, not the latest full-sample restated value; missing if non-positive.",
+              "PROPERTY_MANAGEMENT_REVENUE": "Revenue in CNY from property management service main-business segment for the latest reported period, identified by main-business classification; missing if no such segment revenue is reported.",
+              "TOTAL_OPERATING_REVENUE": "Total operating revenue in CNY for the same reporting period as PROPERTY_MANAGEMENT_REVENUE, latest reported version available as of the observation date; missing if non-positive."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's CLOSE_PRICE updates the dividend-yield term, so the signal changes with price even when financial statements are unchanged. New dividend announcements or periodic reports update the low-frequency inputs when they become available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward where data are available; TTM window is four quarters; prior-year TTM net profit is the same fiscal-period snapshot one year earlier; segment and total revenue use the latest reported period available at the observation date; missing when data or window are insufficient.",
+            "comparison": "Cross-sectional level of sustainable property-management dividend quality. Higher product means higher dividend yield combined with stronger cash conversion, higher TTM profit growth and greater property management revenue exposure; no external market or industry benchmark is subtracted.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Property management service revenue from AShareSalesSegment is a feasible proxy for exposure to property management cash flows; pure-play classification is not assumed and diversified firms receive a revenue-share-weighted exposure.",
+              "Cash dividend per share divided by close price already reflects payout and price valuation; an explicit payout ratio is not multiplied again to avoid double counting the same dividend information.",
+              "TTM net profit growth is measured by NET_PROFIT_TTM divided by NET_PROFIT_TTM_PRIOR_YEAR, a growth ratio rather than a fitted threshold; the original double-digit growth condition is represented monotonically.",
+              "If TTM net profit, prior-year TTM net profit or total operating revenue is non-positive, the corresponding ratio is treated as missing.",
+              "Dividend per share and close price must be on the same share basis; if share-capital changes prevent alignment, the observation is treated as missing.",
+              "The product form is a research convention for ranking the joint condition of cash-flow health, profit growth and dividend yield; no fitted weights or backtest-based parameters are used."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Observation-date closing price per share for the stock, daily frequency, same share basis as cash dividend per share"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Latest announced cash dividend per share for the most recent completed fiscal period, with announcement date used to determine availability"
+                ]
+              },
+              {
+                "table": "AShareTTMHistory",
+                "requirements": [
+                  "TTM operating cash flow, TTM net profit attributable to parent, and prior-year same TTM net profit attributable to parent, each as the latest snapshot available at the observation date"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "Revenue of property management service main-business segment for the latest reported period, with segment classification used to identify property management revenue"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "Total operating revenue for the same reporting period as the segment revenue, latest reported version available as of the observation date"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "552ba7e009ebab624d3156aa748fa0114484be5bc1b8cb2f281b3f89266a7598"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "net_cash_flows_oper_act_ttm",
+                  "net_profit_parent_comp_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PropertyManagementSustainableDividend",
+            "entity": "A-share stocks with positive property management service segment revenue, positive TTM operating cash flow, positive current and prior-year TTM net profit attributable to parent, positive total operating revenue, valid announced cash dividend per share, and valid close price.",
+            "family": "DividendQuality",
+            "logic": "The original argument favors property management companies because their net-cash-flow business supports high payout ratios; among them, healthy cash flow, continued double-digit profit growth and a dividend yield above 5% are attractive. Property management revenue share proxies exposure to this business. Operating cash flow divided by net profit measures cash conversion and dividend-paying capacity. Current TTM net profit divided by prior-year same TTM net profit measures profit growth and the dividend growth base. Cash dividend per share divided by close price measures daily dividend yield. Higher combined values indicate stronger exposure to property management cash flows, better cash conversion, higher TTM profit growth and higher dividend yield; these stocks should better fit the sustainable high-dividend property management allocation logic. Cross-sectional differences come from each stock's own segment mix, cash conversion, profit growth, dividend per share and daily price.",
+            "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM) * (NET_PROFIT_TTM / NET_PROFIT_TTM_PRIOR_YEAR) * (PROPERTY_MANAGEMENT_REVENUE / TOTAL_OPERATING_REVENUE)",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "Cash dividend per share in CNY per share, latest announced regular cash dividend for the most recent completed fiscal period, available only on or after the announcement date; missing if no announced cash dividend.",
+              "CLOSE_PRICE": "Observation-date closing price in CNY per share for the stock, daily frequency, adjusted to the same share basis as DIVIDEND_PER_SHARE; missing if no trading price.",
+              "OPERATING_CASH_FLOW_TTM": "TTM operating cash flow in CNY from the latest report available as of the observation date; used only when positive, otherwise missing.",
+              "NET_PROFIT_TTM": "TTM net profit attributable to parent in CNY from the latest report available as of the observation date; used only when positive, otherwise missing.",
+              "NET_PROFIT_TTM_PRIOR_YEAR": "TTM net profit attributable to parent in CNY for the same TTM period one year earlier, using the snapshot available as of the observation date, not the latest full-sample restated value; used only when positive, otherwise missing.",
+              "PROPERTY_MANAGEMENT_REVENUE": "Revenue in CNY from property management service main-business segment for the latest reported period, identified by main-business classification; missing if no such segment revenue is reported.",
+              "TOTAL_OPERATING_REVENUE": "Total operating revenue in CNY for the same reporting period as PROPERTY_MANAGEMENT_REVENUE, latest reported version available as of the observation date; missing if non-positive."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's CLOSE_PRICE updates the dividend-yield term, so the signal changes with price even when financial statements are unchanged. New dividend announcements or periodic reports update the low-frequency inputs when they become available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward where data are available; TTM window is four quarters; prior-year TTM net profit is the same fiscal-period snapshot one year earlier; segment and total revenue use the latest reported period available at the observation date; missing when data or window are insufficient.",
+            "comparison": "Cross-sectional level of sustainable property-management dividend quality. Higher product means higher dividend yield combined with stronger cash conversion, higher TTM profit growth and greater property management revenue exposure; no external market or industry benchmark is subtracted.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Property management service revenue from AShareSalesSegment is a feasible proxy for exposure to property management cash flows; pure-play classification is not assumed and diversified firms receive a revenue-share-weighted exposure.",
+              "Cash dividend per share divided by close price already reflects payout and price valuation; an explicit payout ratio is not multiplied again to avoid double counting the same dividend information.",
+              "TTM net profit growth is measured by NET_PROFIT_TTM divided by NET_PROFIT_TTM_PRIOR_YEAR, a growth ratio rather than a fitted threshold; the original double-digit growth condition is represented monotonically rather than as a hard screen.",
+              "If TTM operating cash flow, TTM net profit, prior-year TTM net profit or total operating revenue is non-positive, the corresponding ratio is treated as missing.",
+              "Dividend per share and close price must be on the same share basis; if share-capital changes prevent alignment, the observation is treated as missing.",
+              "The product form is a research convention for ranking the joint condition of cash-flow health, profit growth and dividend yield; no fitted weights or backtest-based parameters are used.",
+              "AShareTTMAndMRQ replaces AShareTTMHistory as the TTM source to address the prior Oracle ORA-00942 missing-table error; if current or prior-year TTM fields cannot be obtained from that table, the observation is missing rather than backfilled from another version."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Observation-date closing price per share in CNY, daily frequency, adjusted to the same share basis as cash dividend per share"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Latest announced regular cash dividend per share before tax for the most recent completed fiscal period, with report period, announcement date, progress and change flag used to determine the version available at the observation date"
+                ]
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "requirements": [
+                  "TTM operating cash flow, TTM net profit attributable to parent, and prior-year same-period TTM net profit attributable to parent, each from report-period rows with announcement dates used to select the latest snapshot available at the observation date"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "Revenue from property management service main-business segment for the latest reported period, using segment item name or code and report period to identify property management revenue"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "Total operating revenue in CNY for the same reporting period as the property management segment revenue, using the latest reported version available at the observation date"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "adjustment": "Plan 2 replaces AShareTTMHistory with AShareTTMAndMRQ because the previous Oracle precheck failed with ORA-00942: table or view does not exist. The factor name, candidate_id, economic mechanism and formula are unchanged. TTM operating cash flow, current TTM net profit and prior-year same-period TTM net profit are now sourced from AShareTTMAndMRQ report-period snapshots available as of each observation date; AShareIncome remains only for total operating revenue aligned to the segment reporting period. No company list, index membership or industry classification filter is added.",
+            "definition_sha256": "512acb2fede213b0e788be05ae8b255917254ae3a27c8b941b38f4df2e76c87e"
+          },
+          "adjustment": "Plan 2 replaces AShareTTMHistory with AShareTTMAndMRQ because the previous Oracle precheck failed with ORA-00942: table or view does not exist. The factor name, candidate_id, economic mechanism and formula are unchanged. TTM operating cash flow, current TTM net profit and prior-year same-period TTM net profit are now sourced from AShareTTMAndMRQ report-period snapshots available as of each observation date; AShareIncome remains only for total operating revenue aligned to the segment reporting period. No company list, index membership or industry classification filter is added.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "opdate",
+                  "s_fa_operatecashflow_ttm",
+                  "s_fa_netprofit_ttm"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "opdate",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "The original argument favors property management companies because their net-cash-flow business supports high payout ratios; among them, healthy cash flow, continued double-digit profit growth and a dividend yield above 5% are attractive. Property management revenue share proxies exposure to this business. Operating cash flow divided by net profit measures cash conversion and dividend-paying capacity. Current TTM net profit divided by prior-year same TTM net profit measures profit growth and the dividend growth base. Cash dividend per share divided by close price measures daily dividend yield. Higher combined values indicate stronger exposure to property management cash flows, better cash conversion, higher TTM profit growth and higher dividend yield; these stocks should better fit the sustainable high-dividend property management allocation logic. Cross-sectional differences come from each stock's own segment mix, cash conversion, profit growth, dividend per share and daily price.",
+      "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM) * (NET_PROFIT_TTM / NET_PROFIT_TTM_PRIOR_YEAR) * (PROPERTY_MANAGEMENT_REVENUE / TOTAL_OPERATING_REVENUE)",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "Each trading day's CLOSE_PRICE updates the dividend-yield term, so the signal changes with price even when financial statements are unchanged. New dividend announcements or periodic reports update the low-frequency inputs when they become available.",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“物管净现金属性→现金流健康→高派息可持续→股息收益率维持5%以上；净利润双位数增长提供分红增长基础”的传导。股息率可日更，利润增速、OCF/净利润和派息率作低频条件；截面可比较派息率、现金流质量、利润增速和股息率。三项均成立。",
+          "generalization": {
+            "core_mechanism": "物管净现金属性→现金流健康→高派息可持续→股息收益率维持较高水平；净利润增长提供分红增长基础",
+            "generalized_logic": "将头部物管高分红逻辑推广到具备现金流和派息数据的上市物管公司，以股息率日更、财务和派息指标低频过滤形成截面比较。",
+            "removed_constraints": [
+              "解除仅限华润万象生活、绿城服务的限制",
+              "解除仅限头部公司名单的限制"
+            ],
+            "retained_constraints": [
+              "保留物管净现金属性和高派息可持续机制",
+              "保留现金流健康、利润增长、股息收益率条件的必要性"
+            ],
+            "proxies": [
+              "股息率、派息率",
+              "经营性现金流/净利润",
+              "归母净利润增速"
+            ],
+            "daily_driver": "股息率随价格每日更新；财报和派息公告更新派息率、OCF/净利润、利润增速",
+            "cross_section": "派息率、现金流/利润、利润增速和股息率差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"对 statement_type 硬编码过滤为 \\\"408001000\\\"（推断为合并报表口径）并同时作用于 AShareTTMAndMRQ 与 AShareIncome，但数据口径并未给出该枚举值的含义依据，属猜测编码含义。若两表报表类型编码与此不一致，会误删全部记录使因子恒为缺失。应按可核实的报表口径一致筛选（或不在未证实前提下用硬编码枚举剔除记录）。；物业管理分部收入仅用中文自由文本关键词（物业管理|物业服务|物管）匹配 s_segment_item，未与定义要求的“主营业务分类”口径保持一致，且完全忽略了同表的分类字段 s_segment_itemcode；这会漏掉以其他命名披露的物管分部或误配相近分部，使物管收入占比（PROPERTY_MANAGEMENT_REVENUE / TOTAL_OPERATING_REVENUE）的个股截面差异偏离定义。应保证物管分部识别口径稳定且与主营业务分类一致，避免因命名差异漏配/错配。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"对 statement_type 硬编码过滤为 \\\"408001000\\\"（推断为合并报表口径）并同时作用于 AShareTTMAndMRQ 与 AShareIncome，但数据口径并未给出该枚举值的含义依据，属猜测编码含义。若两表报表类型编码与此不一致，会误删全部记录使因子恒为缺失。应按可核实的报表口径一致筛选（或不在未证实前提下用硬编码枚举剔除记录）。\", \"物业管理分部收入仅用中文自由文本关键词（物业管理|物业服务|物管）匹配 s_segment_item，未与定义要求的“主营业务分类”口径保持一致，且完全忽略了同表的分类字段 s_segment_itemcode；这会漏掉以其他命名披露的物管分部或误配相近分部，使物管收入占比（PROPERTY_MANAGEMENT_REVENUE / TOTAL_OPERATING_REVENUE）的个股截面差异偏离定义。应保证物管分部识别口径稳定且与主营业务分类一致，避免因命名差异漏配/错配。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分红口径未按 s_div_progress、is_changed 和 report_period 过滤，当前只取 ann_dt 最新且每股分红为正的记录，会把非最终/取消/修订或非“最近一个已完成财年”的现金分红纳入；需按 Wind 枚举映射筛选有效常规现金分红，并以最近已完成报告期确定 DIVIDEND_PER_SHARE。；TTM 当前值和营业总收入均直接按 opdate/公告日 merge_asof 取最后一条，未先确定每个观察日可用的最新 report_period；旧报告期的后续修订会覆盖更新报告期，导致当前 TTM 和同比错位。营业总收入还应按映射指定的 actual_ann_dt 判断可得，而不是 opdate。；物业分部收入被强制匹配到 income_report_period，即先由营业总收入选定最新报告期再找物管收入；当物管分部数据滞后于利润表时，会丢弃仍可用的较新物管分部及同期营业总收入。应以最新可用物管分部报告期为锚，再取同一报告期的营业总收入。；遇到同一证券、报告期、公告日存在多个 statement_type 时直接把 OCF、净利润和营业总收入置为缺失，会丢弃标准的合并报表有效值；需按 Wind 文档的合并报表 statement_type 映射选择对应口径，而不是遇多类型全部置缺失。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "物管收入先筛正值并绑定利润表可得日后再选最新报告期，最新报告期无/非正物管收入或缺少对应利润表时会回退到旧期；应先按可得时间确定最新报告期，再取该期物管收入，缺失或非正则因子缺失。；营业总收入版本选择只用 actual_ann_dt，忽略 opdate，可能把观察日之后才修订的报表值提前使用；应按版本可得时间选择观察日之前最新版本，避免未来数据。；分红筛选强制 s_div_progress=3 且 is_changed=0，并依赖未给出的枚举映射，会漏掉已公告但未实施/有变更的常规分红或引入未来最终状态；应按 ann_dt 取最近一期已完成财年的已公告常规现金分红，进度/变更状态仅在有点时点映射时使用。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "CommercialRentalDividendQuality",
+      "entity": "A-share stocks with positive reported annual commercial property rental or leasing segment revenue, positive annual net profit attributable to parent, positive annual total operating revenue, a valid announced cash dividend per share, and a valid observation-date close price.",
+      "family": "DividendQuality",
+      "logic": "The report argues that commercial property landlords with strong commercial operation and stable rental cash flow have more robust operating cash flow and therefore stronger dividend sustainability, making them attractive in a high-dividend allocation. For each stock, commercial property rental/leasing segment revenue divided by total operating revenue measures its exposure to rental-type cash flow; annual operating cash flow divided by annual net profit attributable to parent measures how well accounting profit is backed by cash generation; announced cash dividend per share divided by daily close price measures the observable dividend yield. Multiplying these three terms ranks stocks jointly by rental exposure, cash-flow support for dividends and dividend yield. Cross-sectional differences come from each stock's own rental revenue share, cash conversion, dividend per share and daily price, not from a common market or industry signal.",
+      "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (OPERATING_CASH_FLOW / NET_PROFIT) * (COMMERCIAL_RENTAL_REVENUE / TOTAL_OPERATING_REVENUE)",
+      "operators": {},
+      "inputs": {
+        "DIVIDEND_PER_SHARE": "Cash dividend per share pre-tax in CNY per share for the most recent completed fiscal year, latest announced regular cash dividend available as of the observation date; missing if no announced cash dividend or if announcement date is after the observation date.",
+        "CLOSE_PRICE": "Observation-date closing price in CNY per share, daily frequency, adjusted to the same share basis as DIVIDEND_PER_SHARE; missing if no valid trading price.",
+        "OPERATING_CASH_FLOW": "Net cash flow from operating activities in CNY from the latest consolidated annual report available as of the observation date; missing if unavailable.",
+        "NET_PROFIT": "Net profit attributable to parent in CNY from the same latest consolidated annual report as OPERATING_CASH_FLOW; used only when positive, otherwise missing.",
+        "COMMERCIAL_RENTAL_REVENUE": "Sum of sales revenue in CNY of main-business segment items classified as commercial property rental or leasing for the latest annual report period available as of the observation date; missing if no such segment revenue is reported.",
+        "TOTAL_OPERATING_REVENUE": "Total operating revenue in CNY for the same annual report period as COMMERCIAL_RENTAL_REVENUE, latest reported consolidated version available as of the observation date; missing if non-positive."
+      },
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "Each trading day's CLOSE_PRICE updates the dividend-yield term, so the signal changes with price even when annual report and dividend inputs are unchanged. New dividend announcements or annual reports update the low-frequency inputs only when they become available.",
+      "low_frequency_dependency": true,
+      "period": "Daily output from 2020-01-01 onward where data are available; operating cash flow, net profit, segment revenue and total operating revenue use the latest consolidated annual report whose announcement date is on or before the observation date; dividend uses the latest announced regular cash dividend for the most recent completed fiscal year available as of the observation date; no forward fill beyond the latest actually available annual report or dividend; missing when any required report, segment, dividend or price is unavailable.",
+      "comparison": "Cross-sectional level of cash-flow-supported commercial rental dividend yield. Higher product means higher dividend yield combined with stronger cash conversion and greater commercial rental revenue exposure; no external market or industry benchmark is subtracted.",
+      "expected_direction": 1,
+      "assumptions": [
+        "Commercial property rental/leasing segment revenue from AShareSalesSegment is a feasible proxy for rental-type cash-flow exposure; occupancy and tenant sales data are not assumed available in Wind A-share tables.",
+        "Annual report values are used instead of a TTM source because the previous TTM physical path failed Oracle precheck; the latest consolidated annual report available at the observation date is used to avoid look-ahead.",
+        "If net profit attributable to parent or total operating revenue is non-positive, the ratio is treated as missing rather than assigned an artificial value.",
+        "Dividend per share and close price must be on the same share basis; if share-capital changes prevent that alignment, the observation is treated as missing.",
+        "The product form is a research convention for ranking the joint condition of high dividend yield, cash-flow support and commercial rental exposure; no fitted weights or backtest-based parameters are used.",
+        "Segment classification must identify rental or leasing main-business items from reported segment data; company names, fixed security codes, industry membership and case values are not used as filters or constants.",
+        "Operating cash flow may be negative; the cash-conversion ratio then lowers the signal, while missing operating cash flow makes the factor missing.",
+        "Report period, announcement date and statement type are used only for availability alignment upstream; they are not additional economic signals."
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "Observation-date close price per share, daily frequency, same share basis as cash dividend per share"
+          ]
+        },
+        {
+          "table": "AShareDividend",
+          "requirements": [
+            "Cash dividend per share pre-tax for the most recent completed fiscal year, with announcement date, ex-date, progress and change status used to select the latest announced regular cash dividend available as of the observation date"
+          ]
+        },
+        {
+          "table": "AShareCashFlow",
+          "requirements": [
+            "Net cash flow from operating activities for the latest consolidated annual report available as of the observation date, with report period, statement type and announcement date used for availability alignment"
+          ]
+        },
+        {
+          "table": "AShareIncome",
+          "requirements": [
+            "Net profit attributable to parent and total operating revenue for the same latest consolidated annual report period available as of the observation date, with announcement date used for availability alignment"
+          ]
+        },
+        {
+          "table": "AShareSalesSegment",
+          "requirements": [
+            "Sales revenue of main-business segment items classified as commercial property rental or leasing for the same latest annual report period available as of the observation date, with segment classification used to identify rental-type revenue"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s34",
+          "line_start": 67,
+          "line_end": 67,
+          "quote": "⚫  关注港资开发商的β机会和红利配置价值：中国香港楼市率先止跌回稳，建议关注 1）商业运营能力突出、现金流稳健的高股息商业地产龙头太古地产、恒隆地产；2）推货积极、销售表现强劲的香港开发龙头新鸿基地产、恒基地产、嘉里建设。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "adjustment": "Plan 2 replaces the failed previous physical path through AShareTTMHistory, which could not pass Oracle precheck (ORA-00942), with latest consolidated annual operating cash flow from AShareCashFlow and latest consolidated annual net profit and total operating revenue from AShareIncome. The commercial rental revenue share still uses AShareSalesSegment, and dividend yield still uses AShareDividend and AShareEODPrices. This preserves the original economic mechanism—rental exposure, cash conversion and dividend yield—while changing the physical implementation to available annual-report tables and avoiding the unavailable TTM table.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“商业运营能力→租金收入与出租率稳定→经营性现金流稳健→持续分红→红利配置吸引力”的传导。股息率可随价格每日更新，现金流、派息率和出租率在公告日更新并作低频过滤；截面可比较股息率、派息率、现金流稳定性和运营质量。三项均成立。",
+          "generalization": {
+            "core_mechanism": "商业运营能力→租金收入与出租率稳定→经营性现金流稳健→持续分红→红利配置吸引力",
+            "generalized_logic": "将高股息商业地产龙头逻辑推广到具备租金型现金流和分红数据的上市商业地产公司，以股息率日更、运营和现金流指标低频过滤形成截面比较。",
+            "removed_constraints": [
+              "解除仅限太古地产、恒隆地产的限制",
+              "解除仅限香港市场的限制"
+            ],
+            "retained_constraints": [
+              "保留商业地产租金型现金流和高股息配置机制",
+              "保留现金流稳健、派息可持续的必要条件"
+            ],
+            "proxies": [
+              "股息率、派息率",
+              "经营性现金流/净利润",
+              "出租率与商业运营收入"
+            ],
+            "daily_driver": "股息率随收盘价每日更新；派息率、现金流和出租率在公告日更新并作过滤",
+            "cross_section": "股息率、派息率、现金流稳定性、出租率和运营效率差异"
+          }
+        }
+      ],
+      "definition_sha256": "5876ef4a5eab8a9489a3b87176fac525b867050f88f2ac8e406dff0e0cde4d66",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "CommercialRentalDividendQuality",
+            "entity": "A-share stocks with positive commercial property rental or leasing segment revenue, valid TTM operating cash flow and positive TTM net profit attributable to parent, positive total operating revenue, and valid announced cash dividend per share and close price.",
+            "family": "DividendQuality",
+            "logic": "The original recommendation favors commercial property landlords with strong commercial operation, stable cash flow and high dividend payout. A company's commercial property rental revenue share proxies its exposure to rental-type cash flows; TTM operating cash flow relative to TTM net profit measures cash-flow support for dividends; cash dividend per share divided by close price measures the daily observable dividend yield. Firms with higher values combine greater commercial rental exposure, healthier cash conversion and higher dividend yield, and should be more consistent with the defensive high-dividend commercial property allocation logic. Cross-sectional differences come from each stock's own rental revenue share, cash-flow conversion, dividend per share and daily price.",
+            "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM) * (COMMERCIAL_RENTAL_REVENUE / TOTAL_OPERATING_REVENUE)",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "Cash dividend per share in CNY per share, latest announced regular cash dividend for the most recent completed fiscal period, available only on or after the announcement date; missing if no announced cash dividend.",
+              "CLOSE_PRICE": "Observation-date closing price in CNY per share for the stock, daily frequency, adjusted to the same share basis as DIVIDEND_PER_SHARE; missing if no trading price.",
+              "OPERATING_CASH_FLOW_TTM": "TTM operating cash flow in CNY for the consolidated entity from the latest report available as of the observation date; missing if unavailable.",
+              "NET_PROFIT_TTM": "TTM net profit attributable to parent in CNY from the latest report available as of the observation date; used only when positive, otherwise missing.",
+              "COMMERCIAL_RENTAL_REVENUE": "Revenue in CNY from commercial property rental or leasing main-business segment for the latest reported period, identified by main-business classification; missing if no such segment revenue is reported.",
+              "TOTAL_OPERATING_REVENUE": "Total operating revenue in CNY for the same reporting period as COMMERCIAL_RENTAL_REVENUE, latest reported version available as of the observation date; missing if non-positive."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's CLOSE_PRICE updates the dividend-yield term, so the signal changes with price even when financial statements are unchanged. New dividend announcements or periodic reports update the low-frequency inputs when they become available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward where data are available; TTM window is four quarters; segment and total revenue use the latest reported period available at the observation date; no forward fill beyond the latest actually available report; missing when window or report is insufficient.",
+            "comparison": "Cross-sectional level of cash-flow-supported commercial rental dividend yield. Higher product means higher dividend yield combined with stronger cash-flow conversion and greater commercial rental revenue exposure; no external market or industry benchmark is subtracted.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Commercial property rental/leasing segment revenue from AShareSalesSegment is a feasible proxy for commercial property exposure; occupancy and tenant sales data are not assumed available in Wind A-share tables.",
+              "Operating cash flow and net profit are used on a TTM basis to reduce seasonality; the latest reported version available at the observation date is used to avoid look-ahead.",
+              "If TTM net profit attributable to parent or total operating revenue is non-positive, the ratio is treated as missing rather than assigned an artificial value.",
+              "Dividend per share and close price must be on the same share basis; if share-capital changes prevent that alignment, the observation is treated as missing.",
+              "The product form is a research convention for ranking the joint condition of high dividend yield, cash-flow support and commercial rental exposure; no fitted weights or backtest-based parameters are used."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Observation-date closing price per share for the stock, daily frequency, same share basis as cash dividend per share"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Latest announced cash dividend per share for the most recent completed fiscal period, with announcement date and ex-date used to determine availability"
+                ]
+              },
+              {
+                "table": "AShareTTMHistory",
+                "requirements": [
+                  "TTM operating cash flow and TTM net profit attributable to parent, latest reported version available as of the observation date"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "Revenue of commercial property rental/leasing main-business segment for the latest reported period, with segment classification used to identify rental revenue"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "Total operating revenue for the same reporting period as the segment revenue, latest reported version available as of the observation date"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "2667be9c56580cb490afad915077dc1e71232efeadbcc13ecb1677a7b5955597"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "net_cash_flows_oper_act_ttm",
+                  "net_profit_parent_comp_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CommercialRentalDividendQuality",
+            "entity": "A-share stocks with positive reported annual commercial property rental or leasing segment revenue, positive annual net profit attributable to parent, positive annual total operating revenue, a valid announced cash dividend per share, and a valid observation-date close price.",
+            "family": "DividendQuality",
+            "logic": "The report argues that commercial property landlords with strong commercial operation and stable rental cash flow have more robust operating cash flow and therefore stronger dividend sustainability, making them attractive in a high-dividend allocation. For each stock, commercial property rental/leasing segment revenue divided by total operating revenue measures its exposure to rental-type cash flow; annual operating cash flow divided by annual net profit attributable to parent measures how well accounting profit is backed by cash generation; announced cash dividend per share divided by daily close price measures the observable dividend yield. Multiplying these three terms ranks stocks jointly by rental exposure, cash-flow support for dividends and dividend yield. Cross-sectional differences come from each stock's own rental revenue share, cash conversion, dividend per share and daily price, not from a common market or industry signal.",
+            "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (OPERATING_CASH_FLOW / NET_PROFIT) * (COMMERCIAL_RENTAL_REVENUE / TOTAL_OPERATING_REVENUE)",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "Cash dividend per share pre-tax in CNY per share for the most recent completed fiscal year, latest announced regular cash dividend available as of the observation date; missing if no announced cash dividend or if announcement date is after the observation date.",
+              "CLOSE_PRICE": "Observation-date closing price in CNY per share, daily frequency, adjusted to the same share basis as DIVIDEND_PER_SHARE; missing if no valid trading price.",
+              "OPERATING_CASH_FLOW": "Net cash flow from operating activities in CNY from the latest consolidated annual report available as of the observation date; missing if unavailable.",
+              "NET_PROFIT": "Net profit attributable to parent in CNY from the same latest consolidated annual report as OPERATING_CASH_FLOW; used only when positive, otherwise missing.",
+              "COMMERCIAL_RENTAL_REVENUE": "Sum of sales revenue in CNY of main-business segment items classified as commercial property rental or leasing for the latest annual report period available as of the observation date; missing if no such segment revenue is reported.",
+              "TOTAL_OPERATING_REVENUE": "Total operating revenue in CNY for the same annual report period as COMMERCIAL_RENTAL_REVENUE, latest reported consolidated version available as of the observation date; missing if non-positive."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Each trading day's CLOSE_PRICE updates the dividend-yield term, so the signal changes with price even when annual report and dividend inputs are unchanged. New dividend announcements or annual reports update the low-frequency inputs only when they become available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output from 2020-01-01 onward where data are available; operating cash flow, net profit, segment revenue and total operating revenue use the latest consolidated annual report whose announcement date is on or before the observation date; dividend uses the latest announced regular cash dividend for the most recent completed fiscal year available as of the observation date; no forward fill beyond the latest actually available annual report or dividend; missing when any required report, segment, dividend or price is unavailable.",
+            "comparison": "Cross-sectional level of cash-flow-supported commercial rental dividend yield. Higher product means higher dividend yield combined with stronger cash conversion and greater commercial rental revenue exposure; no external market or industry benchmark is subtracted.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Commercial property rental/leasing segment revenue from AShareSalesSegment is a feasible proxy for rental-type cash-flow exposure; occupancy and tenant sales data are not assumed available in Wind A-share tables.",
+              "Annual report values are used instead of a TTM source because the previous TTM physical path failed Oracle precheck; the latest consolidated annual report available at the observation date is used to avoid look-ahead.",
+              "If net profit attributable to parent or total operating revenue is non-positive, the ratio is treated as missing rather than assigned an artificial value.",
+              "Dividend per share and close price must be on the same share basis; if share-capital changes prevent that alignment, the observation is treated as missing.",
+              "The product form is a research convention for ranking the joint condition of high dividend yield, cash-flow support and commercial rental exposure; no fitted weights or backtest-based parameters are used.",
+              "Segment classification must identify rental or leasing main-business items from reported segment data; company names, fixed security codes, industry membership and case values are not used as filters or constants.",
+              "Operating cash flow may be negative; the cash-conversion ratio then lowers the signal, while missing operating cash flow makes the factor missing.",
+              "Report period, announcement date and statement type are used only for availability alignment upstream; they are not additional economic signals."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Observation-date close price per share, daily frequency, same share basis as cash dividend per share"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "Cash dividend per share pre-tax for the most recent completed fiscal year, with announcement date, ex-date, progress and change status used to select the latest announced regular cash dividend available as of the observation date"
+                ]
+              },
+              {
+                "table": "AShareCashFlow",
+                "requirements": [
+                  "Net cash flow from operating activities for the latest consolidated annual report available as of the observation date, with report period, statement type and announcement date used for availability alignment"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "Net profit attributable to parent and total operating revenue for the same latest consolidated annual report period available as of the observation date, with announcement date used for availability alignment"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "Sales revenue of main-business segment items classified as commercial property rental or leasing for the same latest annual report period available as of the observation date, with segment classification used to identify rental-type revenue"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "Plan 2 replaces the failed previous physical path through AShareTTMHistory, which could not pass Oracle precheck (ORA-00942), with latest consolidated annual operating cash flow from AShareCashFlow and latest consolidated annual net profit and total operating revenue from AShareIncome. The commercial rental revenue share still uses AShareSalesSegment, and dividend yield still uses AShareDividend and AShareEODPrices. This preserves the original economic mechanism—rental exposure, cash conversion and dividend yield—while changing the physical implementation to available annual-report tables and avoiding the unavailable TTM table.",
+            "definition_sha256": "5876ef4a5eab8a9489a3b87176fac525b867050f88f2ac8e406dff0e0cde4d66"
+          },
+          "adjustment": "Plan 2 replaces the failed previous physical path through AShareTTMHistory, which could not pass Oracle precheck (ORA-00942), with latest consolidated annual operating cash flow from AShareCashFlow and latest consolidated annual net profit and total operating revenue from AShareIncome. The commercial rental revenue share still uses AShareSalesSegment, and dividend yield still uses AShareDividend and AShareEODPrices. This preserves the original economic mechanism—rental exposure, cash conversion and dividend yield—while changing the physical implementation to available annual-report tables and avoiding the unavailable TTM table.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "opdate",
+                  "net_cash_flows_oper_act"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "opdate",
+                  "net_profit_excl_min_int_inc",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _to_date(series):\n    \"\"\"把 Wind 日期字段统一转换为规范化的 pandas Timestamp。\"\"\"\n    s = series.astype(\"string\").str.strip().str.replace(r\"\\.0$\", \"\", regex=True)\n    return pd.to_datetime(s, errors=\"coerce\").dt.normalize()\n\n\ndef _norm_enum(series):\n    \"\"\"枚举/代码字段仅做字符串规范化，不把文字状态转成数字。\"\"\"\n    s = series.astype(\"string\").str.strip().str.lower()\n    return s.str.replace(r\"\\.0$\", \"\", regex=True)\n\n\ndef _is_consolidated(series):\n    \"\"\"筛选合并报表口径；兼容代码与中文文本两种表达。\"\"\"\n    s = _norm_enum(series)\n    return s.eq(\"408001000\") | s.str.contains(\"合并\", regex=False, na=False)\n\n\ndef _commercial_rental_mask(item, itemcode):\n    \"\"\"\n    识别商业物业租赁/出租类主营分部。\n\n    同时结合分部项目名称与分部项目代码，并要求出现商业物业语境和租赁语境；\n    排除融资租赁、设备租赁、车辆/船舶/飞机等非商业物业租赁。\n    \"\"\"\n    item_s = item.astype(\"string\").fillna(\"\").str.lower()\n    code_s = itemcode.astype(\"string\").fillna(\"\").str.lower()\n    combined = item_s.str.cat(code_s, sep=\" \")\n\n    rental_terms = r\"租赁|出租|租金|经营租赁|租\"\n    commercial_terms = (\n        r\"商业|物业|地产|购物中心|商场|写字楼|商铺|\"\n        r\"投资性房地产|投资物业|房屋|租赁物业\"\n    )\n    exclude_terms = (\n        r\"融资租赁|设备租赁|机器|机械|车辆|汽车|船舶|飞机|\"\n        r\"器械|通讯|软件|技术|售后回租|经营租入\"\n    )\n\n    return (\n        combined.str.contains(rental_terms, regex=True, na=False)\n        & combined.str.contains(commercial_terms, regex=True, na=False)\n        & ~combined.str.contains(exclude_terms, regex=True, na=False)\n    )\n\n\ndef compute_CommercialRentalDividendQuality(df):\n    \"\"\"\n    计算 CommercialRentalDividendQuality 因子。\n\n    因子公式：\n        (DIVIDEND_PER_SHARE / CLOSE_PRICE)\n        * (OPERATING_CASH_FLOW / NET_PROFIT)\n        * (COMMERCIAL_RENTAL_REVENUE / TOTAL_OPERATING_REVENUE)\n\n    变量口径：\n    - DIVIDEND_PER_SHARE：\n      观察日可得的、最近已完成财年的最新公告每股税前现金分红。\n    - CLOSE_PRICE：\n      观察日收盘价，日频。\n    - OPERATING_CASH_FLOW：\n      观察日可得的最新年度合并报告经营活动现金流量净额。\n    - NET_PROFIT：\n      与 OPERATING_CASH_FLOW 同一报告期的归母净利润，且观察日已公告；\n      仅当为正数时参与计算。\n    - COMMERCIAL_RENTAL_REVENUE：\n      观察日可得的最新年度报告中，商业物业租赁/出租类主营分部收入合计。\n    - TOTAL_OPERATING_REVENUE：\n      与 COMMERCIAL_RENTAL_REVENUE 同一报告期的营业总收入，\n      取观察日可得的最新合并报表版本；仅当为正数时参与计算。\n\n    输出仅包含 date、instrument、factor 三列，日频，2020-01-01 起。\n    \"\"\"\n\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_close\"],\n        \"AShareDividend\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"ex_dt\",\n            \"cash_dvd_per_sh_pre_tax\",\n            \"s_div_progress\",\n            \"is_changed\",\n        ],\n        \"AShareCashFlow\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"statement_type\",\n            \"actual_ann_dt\",\n            \"opdate\",\n            \"net_cash_flows_oper_act\",\n        ],\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"statement_type\",\n            \"actual_ann_dt\",\n            \"opdate\",\n            \"net_profit_excl_min_int_inc\",\n            \"tot_oper_rev\",\n        ],\n        \"AShareSalesSegment\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"s_segment_item\",\n            \"s_segment_itemcode\",\n            \"s_segment_sales\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少原始表：{table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少字段：{missing_cols}\")\n\n    prices = df[\"AShareEODPrices\"][\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_close\"]\n    ].copy()\n    dividends = df[\"AShareDividend\"][\n        [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"ex_dt\",\n            \"cash_dvd_per_sh_pre_tax\",\n            \"s_div_progress\",\n            \"is_changed\",\n        ]\n    ].copy()\n    cashflow = df[\"AShareCashFlow\"][\n        [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"statement_type\",\n            \"actual_ann_dt\",\n            \"opdate\",\n            \"net_cash_flows_oper_act\",\n        ]\n    ].copy()\n    income = df[\"AShareIncome\"][\n        [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"statement_type\",\n            \"actual_ann_dt\",\n            \"opdate\",\n            \"net_profit_excl_min_int_inc\",\n            \"tot_oper_rev\",\n        ]\n    ].copy()\n    segments = df[\"AShareSalesSegment\"][\n        [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"s_segment_item\",\n            \"s_segment_itemcode\",\n            \"s_segment_sales\",\n        ]\n    ].copy()\n    calendar = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n\n    prices[\"trade_dt\"] = _to_date(prices[\"trade_dt\"])\n    dividends[\"report_period\"] = _to_date(dividends[\"report_period\"])\n    dividends[\"ann_dt\"] = _to_date(dividends[\"ann_dt\"])\n    dividends[\"ex_dt\"] = _to_date(dividends[\"ex_dt\"])\n    cashflow[\"report_period\"] = _to_date(cashflow[\"report_period\"])\n    cashflow[\"actual_ann_dt\"] = _to_date(cashflow[\"actual_ann_dt\"])\n    cashflow[\"opdate\"] = _to_date(cashflow[\"opdate\"])\n    income[\"report_period\"] = _to_date(income[\"report_period\"])\n    income[\"actual_ann_dt\"] = _to_date(income[\"actual_ann_dt\"])\n    income[\"opdate\"] = _to_date(income[\"opdate\"])\n    segments[\"report_period\"] = _to_date(segments[\"report_period\"])\n    calendar[\"trade_days\"] = _to_date(calendar[\"trade_days\"])\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n    prices_valid = prices.dropna(subset=[\"s_info_windcode\", \"trade_dt\"]).copy()\n    if prices_valid.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    end_date = prices_valid[\"trade_dt\"].max()\n    if pd.isna(end_date) or end_date < start_date:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    trade_days = (\n        calendar.loc[\n            (calendar[\"trade_days\"] >= start_date)\n            & (calendar[\"trade_days\"] <= end_date),\n            \"trade_days\",\n        ]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if trade_days.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    instruments = (\n        prices_valid.loc[\n            prices_valid[\"trade_dt\"] >= start_date, \"s_info_windcode\"\n        ]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if instruments.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    panel = pd.MultiIndex.from_product(\n        [trade_days, instruments], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n\n    # 收盘价对齐\n    prices_dedup = prices_valid[\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_close\"]\n    ].rename(columns={\"s_info_windcode\": \"instrument\", \"trade_dt\": \"date\"})\n    prices_dedup[\"CLOSE_PRICE\"] = pd.to_numeric(\n        prices_dedup[\"s_dq_close\"], errors=\"coerce\"\n    )\n    prices_dedup = (\n        prices_dedup.sort_values([\"date\", \"instrument\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n    )\n    panel = panel.merge(\n        prices_dedup[[\"date\", \"instrument\", \"CLOSE_PRICE\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n\n    # 股息：最近已完成财年的最新公告常规现金分红\n    div = dividends.dropna(\n        subset=[\"s_info_windcode\", \"report_period\", \"ann_dt\"]\n    ).copy()\n    div = div[\n        (div[\"report_period\"].dt.month == 12)\n        & (div[\"report_period\"].dt.day == 31)\n    ].copy()\n    div[\"cash_dvd_per_sh_pre_tax\"] = pd.to_numeric(\n        div[\"cash_dvd_per_sh_pre_tax\"], errors=\"coerce\"\n    )\n    div = div.dropna(subset=[\"cash_dvd_per_sh_pre_tax\"]).copy()\n    div = div[div[\"cash_dvd_per_sh_pre_tax\"] >= 0].copy()\n\n    progress_norm = _norm_enum(div[\"s_div_progress\"])\n    changed_norm = _norm_enum(div[\"is_changed\"])\n    invalid_text = (\n        progress_norm.str.contains(\n            \"取消|终止|停止|失效|否决|未通过|不实施|不分配|特别|特殊\",\n            regex=True,\n            na=False,\n        )\n        | changed_norm.str.contains(\n            \"取消|终止|停止|失效|否决|未通过|不实施|不分配|特别|特殊\",\n            regex=True,\n            na=False,\n        )\n    )\n    div = div.loc[~invalid_text].copy()\n\n    div[\"progress_norm\"] = _norm_enum(div[\"s_div_progress\"])\n    div[\"changed_norm\"] = _norm_enum(div[\"is_changed\"])\n    div[\"changed_priority\"] = (\n        div[\"changed_norm\"]\n        .map(lambda x: 0 if x in (\"0\", \"否\", \"false\", \"no\", \"n\") else 1)\n        .fillna(1)\n    )\n    div = div.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"cash_dvd_per_sh_pre_tax\": \"DIVIDEND_PER_SHARE\",\n        }\n    )\n    div = div[\n        [\n            \"instrument\",\n            \"report_period\",\n            \"ann_dt\",\n            \"DIVIDEND_PER_SHARE\",\n            \"changed_priority\",\n        ]\n    ].copy()\n    div = (\n        div.sort_values(\n            [\"instrument\", \"report_period\", \"ann_dt\", \"changed_priority\"]\n        )\n        .drop_duplicates(\n            subset=[\"instrument\", \"report_period\", \"ann_dt\"], keep=\"first\"\n        )\n    )\n\n    panel[\"target_report_period\"] = pd.to_datetime(\n        (panel[\"date\"].dt.year - 1).astype(str) + \"-12-31\",\n        errors=\"coerce\",\n    )\n    panel_div = panel[\n        [\"date\", \"instrument\", \"target_report_period\"]\n    ].merge(\n        div,\n        left_on=[\"instrument\", \"target_report_period\"],\n        right_on=[\"instrument\", \"report_period\"],\n        how=\"left\",\n    )\n    panel_div = panel_div[\n        panel_div[\"ann_dt\"].isna() | (panel_div[\"ann_dt\"] <= panel_div[\"date\"])\n    ].copy()\n    panel_div = (\n        panel_div.sort_values(\n            [\"date\", \"instrument\", \"ann_dt\", \"changed_priority\"]\n        )\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n    )\n    panel = panel.merge(\n        panel_div[[\"date\", \"instrument\", \"DIVIDEND_PER_SHARE\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n\n    # 现金流：只看年度合并报表；先确定观察日可得的最新报告期，再取该报告期截至观察日的最新版本\n    cf = cashflow.dropna(\n        subset=[\"s_info_windcode\", \"report_period\", \"actual_ann_dt\"]\n    ).copy()\n    cf = cf[\n        (cf[\"report_period\"].dt.month == 12)\n        & (cf[\"report_period\"].dt.day == 31)\n    ].copy()\n    cf = cf.loc[_is_consolidated(cf[\"statement_type\"])].copy()\n    cf[\"net_cash_flows_oper_act\"] = pd.to_numeric(\n        cf[\"net_cash_flows_oper_act\"], errors=\"coerce\"\n    )\n    cf = cf.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"actual_ann_dt\": \"cf_ann_dt\",\n            \"net_cash_flows_oper_act\": \"OPERATING_CASH_FLOW\",\n        }\n    )\n    cf_versions = cf[\n        [\"instrument\", \"report_period\", \"cf_ann_dt\", \"OPERATING_CASH_FLOW\"]\n    ].copy()\n\n    if cf_versions.empty:\n        cf_period = pd.DataFrame(\n            columns=[\"instrument\", \"report_period\", \"cf_period_avail_dt\"]\n        )\n    else:\n        cf_period = (\n            cf_versions.groupby([\"instrument\", \"report_period\"], as_index=False)[\n                \"cf_ann_dt\"\n            ]\n            .min()\n            .rename(columns={\"cf_ann_dt\": \"cf_period_avail_dt\"})\n        )\n\n    cf_period_sorted = cf_period.sort_values(\n        [\"cf_period_avail_dt\", \"instrument\", \"report_period\"]\n    ).reset_index(drop=True)\n    panel_cf = (\n        panel[[\"date\", \"instrument\"]]\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    panel_cf = pd.merge_asof(\n        panel_cf,\n        cf_period_sorted,\n        left_on=\"date\",\n        right_on=\"cf_period_avail_dt\",\n        by=\"instrument\",\n        direction=\"backward\",\n        allow_exact_matches=True,\n    )\n    panel_cf = panel_cf.merge(\n        cf_versions, on=[\"instrument\", \"report_period\"], how=\"left\"\n    )\n    panel_cf = panel_cf[\n        panel_cf[\"cf_ann_dt\"].isna()\n        | (panel_cf[\"cf_ann_dt\"] <= panel_cf[\"date\"])\n    ].copy()\n    panel_cf = (\n        panel_cf.sort_values([\"date\", \"instrument\", \"cf_ann_dt\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n        .rename(columns={\"report_period\": \"cf_report_period\"})\n    )\n    panel = panel.merge(\n        panel_cf[\n            [\n                \"date\",\n                \"instrument\",\n                \"cf_report_period\",\n                \"OPERATING_CASH_FLOW\",\n            ]\n        ],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n\n    # 利润表：用于同一报告期归母净利润，以及分部报告期对应的营业总收入\n    inc = income.dropna(\n        subset=[\"s_info_windcode\", \"report_period\", \"actual_ann_dt\"]\n    ).copy()\n    inc = inc[\n        (inc[\"report_period\"].dt.month == 12)\n        & (inc[\"report_period\"].dt.day == 31)\n    ].copy()\n    inc = inc.loc[_is_consolidated(inc[\"statement_type\"])].copy()\n    inc[\"net_profit_excl_min_int_inc\"] = pd.to_numeric(\n        inc[\"net_profit_excl_min_int_inc\"], errors=\"coerce\"\n    )\n    inc[\"tot_oper_rev\"] = pd.to_numeric(inc[\"tot_oper_rev\"], errors=\"coerce\")\n    inc = inc.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"actual_ann_dt\": \"inc_ann_dt\",\n            \"net_profit_excl_min_int_inc\": \"NET_PROFIT\",\n            \"tot_oper_rev\": \"TOTAL_OPERATING_REVENUE\",\n        }\n    )\n    inc_versions = inc[\n        [\n            \"instrument\",\n            \"report_period\",\n            \"inc_ann_dt\",\n            \"NET_PROFIT\",\n            \"TOTAL_OPERATING_REVENUE\",\n        ]\n    ].copy()\n\n    # 归母净利润：与现金流报告期相同，取观察日可得的最新合并报表版本\n    panel_np = panel[\n        [\"date\", \"instrument\", \"cf_report_period\"]\n    ].rename(columns={\"cf_report_period\": \"report_period\"})\n    panel_np = panel_np.merge(\n        inc_versions, on=[\"instrument\", \"report_period\"], how=\"left\"\n    )\n    panel_np = panel_np[\n        panel_np[\"inc_ann_dt\"].isna()\n        | (panel_np[\"inc_ann_dt\"] <= panel_np[\"date\"])\n    ].copy()\n    panel_np = (\n        panel_np.sort_values([\"date\", \"instrument\", \"inc_ann_dt\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n    )\n    panel = panel.merge(\n        panel_np[[\"date\", \"instrument\", \"NET_PROFIT\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n\n    # 分部收入：先确定观察日可得的最新年度分部报告期，再取该报告期商业物业租赁收入\n    seg = segments.dropna(\n        subset=[\"s_info_windcode\", \"report_period\"]\n    ).copy()\n    seg = seg[\n        (seg[\"report_period\"].dt.month == 12)\n        & (seg[\"report_period\"].dt.day == 31)\n    ].copy()\n    seg[\"s_segment_sales\"] = pd.to_numeric(\n        seg[\"s_segment_sales\"], errors=\"coerce\"\n    )\n    seg = seg.rename(columns={\"s_info_windcode\": \"instrument\"})\n\n    seg_periods = seg[[\"instrument\", \"report_period\"]].drop_duplicates().copy()\n\n    rental_mask = _commercial_rental_mask(\n        seg[\"s_segment_item\"], seg[\"s_segment_itemcode\"]\n    )\n    seg_rental = seg.loc[rental_mask & seg[\"s_segment_sales\"].notna()].copy()\n    if seg_rental.empty:\n        rental_agg = pd.DataFrame(\n            columns=[\n                \"instrument\",\n                \"report_period\",\n                \"COMMERCIAL_RENTAL_REVENUE\",\n            ]\n        )\n    else:\n        rental_agg = (\n            seg_rental.groupby([\"instrument\", \"report_period\"], as_index=False)[\n                \"s_segment_sales\"\n            ]\n            .sum()\n            .rename(columns={\"s_segment_sales\": \"COMMERCIAL_RENTAL_REVENUE\"})\n        )\n\n    seg_periods = seg_periods.merge(\n        rental_agg, on=[\"instrument\", \"report_period\"], how=\"left\"\n    )\n\n    if inc_versions.empty:\n        inc_period = pd.DataFrame(\n            columns=[\"instrument\", \"report_period\", \"seg_avail_dt\"]\n        )\n    else:\n        inc_period = (\n            inc_versions.groupby([\"instrument\", \"report_period\"], as_index=False)[\n                \"inc_ann_dt\"\n            ]\n            .min()\n            .rename(columns={\"inc_ann_dt\": \"seg_avail_dt\"})\n        )\n\n    seg_periods = seg_periods.merge(\n        inc_period, on=[\"instrument\", \"report_period\"], how=\"left\"\n    )\n    seg_avail = (\n        seg_periods.dropna(subset=[\"seg_avail_dt\"])\n        .sort_values([\"seg_avail_dt\", \"instrument\", \"report_period\"])\n        .reset_index(drop=True)\n    )\n\n    panel_seg = (\n        panel[[\"date\", \"instrument\"]]\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    panel_seg = pd.merge_asof(\n        panel_seg,\n        seg_avail,\n        left_on=\"date\",\n        right_on=\"seg_avail_dt\",\n        by=\"instrument\",\n        direction=\"backward\",\n        allow_exact_matches=True,\n    )\n\n    # 同一分部报告期的营业总收入：取观察日可得的最新合并报表版本；\n    # 若该报告期营业总收入缺失，则保留缺失，不回退到更早报告期。\n    panel_seg = panel_seg.merge(\n        inc_versions[\n            [\n                \"instrument\",\n                \"report_period\",\n                \"inc_ann_dt\",\n                \"TOTAL_OPERATING_REVENUE\",\n            ]\n        ],\n        on=[\"instrument\", \"report_period\"],\n        how=\"left\",\n    )\n    panel_seg = panel_seg[\n        panel_seg[\"inc_ann_dt\"].isna()\n        | (panel_seg[\"inc_ann_dt\"] <= panel_seg[\"date\"])\n    ].copy()\n    panel_seg = (\n        panel_seg.sort_values([\"date\", \"instrument\", \"inc_ann_dt\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n    )\n    panel = panel.merge(\n        panel_seg[\n            [\n                \"date\",\n                \"instrument\",\n                \"COMMERCIAL_RENTAL_REVENUE\",\n                \"TOTAL_OPERATING_REVENUE\",\n            ]\n        ],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n\n    # 因子计算\n    close_price = pd.to_numeric(panel[\"CLOSE_PRICE\"], errors=\"coerce\")\n    dividend_per_share = pd.to_numeric(\n        panel[\"DIVIDEND_PER_SHARE\"], errors=\"coerce\"\n    )\n    operating_cash_flow = pd.to_numeric(\n        panel[\"OPERATING_CASH_FLOW\"], errors=\"coerce\"\n    )\n    net_profit = pd.to_numeric(panel[\"NET_PROFIT\"], errors=\"coerce\")\n    commercial_rental_revenue = pd.to_numeric(\n        panel[\"COMMERCIAL_RENTAL_REVENUE\"], errors=\"coerce\"\n    )\n    total_operating_revenue = pd.to_numeric(\n        panel[\"TOTAL_OPERATING_REVENUE\"], errors=\"coerce\"\n    )\n\n    close_price = close_price.where(close_price > 0)\n    net_profit = net_profit.where(net_profit > 0)\n    total_operating_revenue = total_operating_revenue.where(\n        total_operating_revenue > 0\n    )\n    commercial_rental_revenue = commercial_rental_revenue.where(\n        commercial_rental_revenue > 0\n    )\n\n    factor = (\n        (dividend_per_share / close_price)\n        * (operating_cash_flow / net_profit)\n        * (commercial_rental_revenue / total_operating_revenue)\n    )\n    factor = factor.replace([float(\"inf\"), float(\"-inf\")], pd.NA)\n    factor = pd.to_numeric(factor, errors=\"coerce\")\n\n    result = panel[[\"date\", \"instrument\"]].copy()\n    result[\"factor\"] = factor\n    result = result.dropna(subset=[\"date\", \"instrument\"])\n    result = (\n        result.sort_values([\"date\", \"instrument\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n    result = result[[\"date\", \"instrument\", \"factor\"]]\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_close"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareDividend",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "ex_dt",
+              "cash_dvd_per_sh_pre_tax",
+              "s_div_progress",
+              "is_changed"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCashFlow",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "statement_type",
+              "actual_ann_dt",
+              "opdate",
+              "net_cash_flows_oper_act"
+            ],
+            "date_filter_column": "actual_ann_dt"
+          },
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "statement_type",
+              "actual_ann_dt",
+              "opdate",
+              "net_profit_excl_min_int_inc",
+              "tot_oper_rev"
+            ],
+            "date_filter_column": "actual_ann_dt"
+          },
+          {
+            "table": "AShareSalesSegment",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "s_segment_item",
+              "s_segment_itemcode",
+              "s_segment_sales"
+            ],
+            "date_filter_column": "report_period"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_close AS \"s_dq_close\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.ex_dt AS \"ex_dt\",\n    w.cash_dvd_per_sh_pre_tax AS \"cash_dvd_per_sh_pre_tax\",\n    w.s_div_progress AS \"s_div_progress\",\n    w.is_changed AS \"is_changed\"\nFROM AShareDividend w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.statement_type AS \"statement_type\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.opdate AS \"opdate\",\n    w.net_cash_flows_oper_act AS \"net_cash_flows_oper_act\"\nFROM AShareCashFlow w\nWHERE w.actual_ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.statement_type AS \"statement_type\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.opdate AS \"opdate\",\n    w.net_profit_excl_min_int_inc AS \"net_profit_excl_min_int_inc\",\n    w.tot_oper_rev AS \"tot_oper_rev\"\nFROM AShareIncome w\nWHERE w.actual_ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.s_segment_item AS \"s_segment_item\",\n    w.s_segment_itemcode AS \"s_segment_itemcode\",\n    w.s_segment_sales AS \"s_segment_sales\"\nFROM AShareSalesSegment w\nWHERE w.report_period >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "merge_asof 的左右表排序不符合 by 键要求。代码按 date/ann_dt 优先排序，而 merge_asof 指定 by=[\"instrument\", ...] 时，左右表必须先按 by 键再按 on 键排序，否则会错误匹配公告日或报告期，导致股息、现金流、净利润、分部收入取数错位。应改为先按 instrument 和 report_period（或 by 键）排序，再按日期排序。；未按定义筛选合并报表（statement_type）。AShareCashFlow 和 AShareIncome 包含 statement_type，但代码未过滤，可能混入母公司报表或重复报告期，导致 OPERATING_CASH_FLOW、NET_PROFIT、TOTAL_OPERATING_REVENUE 取数错误。应仅保留合并报表口径，并在去重前完成筛选。；股息取数未筛选“regular cash dividend”。AShareDividend 包含 s_div_progress 和 is_changed，但代码未使用，可能将特别股息、非正常进度或重复公告纳入，导致 DIVIDEND_PER_SHARE 不符合定义。应按公告进度和变更标识筛选常规现金分红，并取观察日可得的最新公告。；分部收入筛选仅用“租赁|出租”文本，未限定商业物业，可能纳入融资租赁、设备租赁等非商业地产租赁收入，且可能漏掉未含该关键词的商业物业租赁分部。应结合 s_segment_item 和 s_segment_itemcode 更精确地识别商业物业租赁/出租类主营分部收入。；分部收入与营业总收入合并使用 inner join 并 dropna，会在最新分部报告期缺少同报告期营业总收入时丢弃该期，并回退到更早报告期，导致 COMMERCIAL_RENTAL_REVENUE 和 TOTAL_OPERATING_REVENUE 使用了非最新可得年度报告，违反“最新年度报告期”定义。应保留最新分部报告期，若同报告期营业总收入缺失则因子置为缺失，而不是回退。"
+          }
+        ]
+      },
+      "source_report": "24_2094470276505808897_2052677471746814060.md",
+      "code_file": "CommercialRentalDividendQuality.py",
+      "sql_file": "CommercialRentalDividendQuality.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "d747bc4a5a225e1b9e76b88546ec2cdd400b2d5f519c6410b30feb11311c5355",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T051428_177098Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "d747bc4a5a225e1b9e76b88546ec2cdd400b2d5f519c6410b30feb11311c5355",
+    "source_line_count": 691,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 8,
+    "Semantic_Review": 8
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470276505808897_2052677471746814060.md",
+  "source_index": 163
+}

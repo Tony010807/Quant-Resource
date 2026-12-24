@@ -1,0 +1,1234 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 6,
+    "sql": 3,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797491391.993369,
+    "tokens": "输入 246,339  输出 284,691  合计 531,030"
+  },
+  "candidate_count": 6,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "温氏股份生猪养殖业务",
+      "mechanism": "猪价周期下行是公司2026年上半年经营亏损且二季度增亏的主要原因；生猪售价同比下跌直接导致养猪业务亏损扩大。",
+      "causal_chain": "生猪价格下跌→公司生猪销售均价下降→头均亏损扩大→养猪业务亏损增加→归母净利润转亏或增亏；猪价反弹则盈利修复。",
+      "observable_variables": [
+        "生猪销售价格（元/公斤）",
+        "生猪销售均价同比变化",
+        "生猪出栏量或销量",
+        "养猪业务头均亏损（元/头）",
+        "养猪业务亏损额",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s6"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出猪价下跌→公司生猪销售均价下降→头均亏损扩大→养猪业务亏损增加→归母净利润转亏或增亏的传导链，属于可检验的投资逻辑。日频可用生猪现货/期货价格作为共同冲击，截面可用个股生猪收入占比、出栏量、成本等构造敞口，不限于温氏。",
+      "generalization": {
+        "core_mechanism": "生猪价格下行→销售均价下降→头均亏损扩大→养猪业务利润和归母净利润恶化；猪价反弹则盈利修复。",
+        "generalized_logic": "适用于有生猪养殖业务且披露销量、收入或成本数据的上市公司。用日度行业猪价作为共同冲击，用个股生猪收入占比、出栏量、完全成本等构造利润弹性敞口，解除温氏和2026H1案例限制。",
+        "removed_constraints": [
+          "温氏单一公司限制",
+          "2026H1/Q2特定窗口",
+          "案例中的具体亏损额和头均亏损常数"
+        ],
+        "retained_constraints": [
+          "必须有生猪养殖业务和可比的销量、收入或成本数据",
+          "猪价是核心驱动变量",
+          "头均利润还受成本、销量、减值准备影响"
+        ],
+        "proxies": [
+          "日度生猪现货或期货价格，捕捉猪价共同冲击；局限是期货基差、套保和区域价差",
+          "个股生猪收入占比或出栏量，捕捉猪价敞口；局限是业务结构变化和披露频率",
+          "公司完全成本或头均成本，捕捉利润弹性；局限是成本口径和减值影响"
+        ],
+        "daily_driver": "每日生猪现货或期货价格变动及同比变化。",
+        "cross_section": "各股生猪收入占比、出栏量、完全成本、套保比例和财务杠杆不同，导致对同一猪价冲击的利润弹性不同。"
+      }
+    },
+    {
+      "entity": "生猪养殖行业周期位置",
+      "mechanism": "历史上周期底部亏损期多在半年左右，最长7.5个月；当前行业已连续亏损7个月，亏损持续时间接近历史底部，后续可能出现短期盈利或周期反转。",
+      "causal_chain": "行业连续亏损月数达到历史底部区间→养殖户现金流压力加大或产能去化→供给收缩→猪价反弹→养殖端盈利修复。",
+      "observable_variables": [
+        "行业连续亏损月数",
+        "行业生猪养殖利润",
+        "能繁母猪存栏"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出行业连续亏损月数接近历史底部→现金流压力或产能去化→供给收缩→猪价反弹→盈利修复的周期逻辑。日度猪价与饲料成本可合成行业日度养殖利润，并更新连续亏损状态，属于与机制直接相关的日频观测。截面可用个股生猪收入占比、成本、现金流等构造差异。",
+      "generalization": {
+        "core_mechanism": "行业连续亏损月数接近历史底部→养殖户现金流压力加大或产能去化→供给收缩→猪价反弹→养殖盈利修复。",
+        "generalized_logic": "适用于生猪养殖股票池。用日度猪价与玉米、豆粕等饲料成本计算行业日度养殖利润，累计亏损时长作为周期位置信号；用个股生猪收入占比、完全成本、现金流和负债构造敞口。解除温氏和具体7个月案例限制。",
+        "removed_constraints": [
+          "温氏单一公司限制",
+          "2026年已连续亏损7个月的具体读数",
+          "历史最长7.5个月常数"
+        ],
+        "retained_constraints": [
+          "必须能计算行业养殖利润或亏损时长",
+          "亏损持续是产能去化压力的必要条件",
+          "猪价反弹是盈利修复的传导变量"
+        ],
+        "proxies": [
+          "日度生猪价格与玉米、豆粕价格合成日度养殖利润；局限是行业利润口径和区域成本差异",
+          "月度能繁母猪存栏辅助验证产能去化；局限是频率低",
+          "个股生猪收入占比、完全成本、现金流和负债，用于构造截面弹性"
+        ],
+        "daily_driver": "每日生猪价格与饲料成本变化，更新行业养殖利润和连续亏损状态。",
+        "cross_section": "各股生猪收入占比、完全成本、现金流和负债、产能弹性不同，对周期反转的盈利弹性不同。"
+      }
+    },
+    {
+      "entity": "生猪短期需求、短期供给与猪价",
+      "mechanism": "猪肉消费修复、月底缩量，叠加前期能繁母猪存栏下降，预计短期猪价有望重归反弹。",
+      "causal_chain": "猪肉消费修复或月底供给缩量→短期供需边际改善→猪价反弹→养殖端盈利改善。",
+      "observable_variables": [
+        "猪肉消费修复情况",
+        "月底生猪供给缩量",
+        "猪价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出猪肉消费修复或月底供给缩量→短期供需边际改善→猪价反弹→养殖盈利改善的短期供需逻辑。日度屠宰量、猪肉批发成交量和生猪价格可直接刻画短期供需与价格变化，属于日频新增观测。截面可用个股生猪收入占比等构造猪价敞口。",
+      "generalization": {
+        "core_mechanism": "猪肉消费修复或月底供给缩量→短期供需边际改善→猪价反弹→养殖盈利改善。",
+        "generalized_logic": "适用于生猪养殖股票池。用日度屠宰量、猪肉批发市场成交量、生猪现货或期货价格构造短期供需和猪价信号；用个股生猪收入占比、出栏节奏和区域暴露构造截面敞口。解除温氏和具体月份限制。",
+        "removed_constraints": [
+          "温氏单一公司限制",
+          "2026年9月具体时点",
+          "月底缩量的案例描述"
+        ],
+        "retained_constraints": [
+          "必须有可观测的短期猪肉需求或供给指标",
+          "猪价是供需改善向盈利传导的中间变量",
+          "养殖盈利对猪价敏感"
+        ],
+        "proxies": [
+          "日度生猪屠宰量，捕捉短期供给；局限是口径和区域差异",
+          "日度猪肉批发市场成交量，捕捉短期需求；局限是消费数据频率和库存影响",
+          "日度生猪现货或期货价格，捕捉价格结果；局限是预期和基差影响",
+          "个股生猪收入占比，用于构造截面敞口"
+        ],
+        "daily_driver": "每日屠宰量、猪肉批发成交量、生猪价格变化。",
+        "cross_section": "各股生猪收入占比、出栏量、成本、区域供需暴露不同，对短期猪价反弹的盈利弹性不同。"
+      }
+    },
+    {
+      "entity": "节假日备货与生猪养殖短期盈利",
+      "mechanism": "中秋国庆双节备货拉动需求，养殖端或出现短期盈利。",
+      "causal_chain": "中秋国庆双节备货→短期猪肉需求增加→猪价反弹→养殖端短期盈利。",
+      "observable_variables": [
+        "中秋国庆等节假日备货",
+        "猪肉消费量",
+        "猪价",
+        "养殖利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出中秋国庆双节备货→短期猪肉需求增加→猪价反弹→养殖端短期盈利的事件驱动逻辑。节假日事件本身必须保留，但可用节前日度猪肉批发成交量、屠宰量和生猪价格观察备货强度，属于日频新增观测。截面可用个股生猪收入占比等构造敞口。",
+      "generalization": {
+        "core_mechanism": "中秋国庆等节假日备货→短期猪肉需求增加→猪价反弹→养殖端短期盈利。",
+        "generalized_logic": "适用于生猪养殖股票池。保留节假日备货事件，用节前日度猪肉批发成交量、屠宰量和生猪价格观察备货强度；用个股生猪收入占比、出栏节奏和区域消费暴露构造截面敞口。解除温氏和2026年具体节日限制，但不得删除节假日事件。",
+        "removed_constraints": [
+          "温氏单一公司限制",
+          "2026年中秋国庆具体日期",
+          "案例中的短期盈利读数"
+        ],
+        "retained_constraints": [
+          "节假日备货事件必须保留",
+          "必须有日度需求或价格观测",
+          "猪价是需求增加向盈利传导的中间变量"
+        ],
+        "proxies": [
+          "节假日日历，保留事件驱动；局限是节日效应可能被提前预期",
+          "日度猪肉批发市场成交量、屠宰量，捕捉备货强度；局限是消费习惯和供给同时变化",
+          "日度生猪现货或期货价格，捕捉价格结果；局限是预期和基差影响",
+          "个股生猪收入占比，用于构造截面敞口"
+        ],
+        "daily_driver": "节前每日猪肉批发成交量、屠宰量和生猪价格变化。",
+        "cross_section": "各股生猪收入占比、出栏节奏、区域消费暴露不同，对节假日备货拉动的盈利弹性不同。"
+      }
+    },
+    {
+      "entity": "温氏股份肉鸡养殖业务",
+      "mechanism": "肉鸡养殖业务亏损较去年同期减亏，只均亏损仅0.16元；猪鸡周期反转叠加公司经营改善，黄鸡价格表现影响肉鸡业务盈利。",
+      "causal_chain": "黄鸡价格或肉鸡周期反转→肉鸡销售均价提升→肉鸡业务减亏或盈利→公司整体利润改善。",
+      "observable_variables": [
+        "黄鸡价格",
+        "肉鸡销量",
+        "肉鸡只均亏损或肉鸡业务亏损额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持黄鸡价格或肉鸡周期反转→肉鸡销售均价提升→肉鸡业务减亏或盈利→公司整体利润改善的逻辑。日度黄鸡或肉鸡现货价格可作为共同冲击，截面可用个股肉鸡收入占比、销量和成本构造敞口，不限于温氏。",
+      "generalization": {
+        "core_mechanism": "黄鸡价格或肉鸡周期反转→肉鸡销售均价提升→肉鸡业务减亏或盈利→公司整体利润改善。",
+        "generalized_logic": "适用于有肉鸡或黄鸡养殖业务的上市公司。用日度黄鸡或肉鸡价格作为共同冲击，用个股肉鸡收入占比、销量、完全成本构造利润弹性敞口。解除温氏和2026H1案例限制，保留价格→只均利润→利润链条。",
+        "removed_constraints": [
+          "温氏单一公司限制",
+          "2026H1具体只均亏损0.16元",
+          "肉鸡业务亏损1亿元常数"
+        ],
+        "retained_constraints": [
+          "必须有肉鸡或黄鸡养殖业务和销量、收入披露",
+          "黄鸡价格是核心驱动变量",
+          "饲料成本影响利润弹性"
+        ],
+        "proxies": [
+          "日度黄鸡或肉鸡现货价格、禽类期货，捕捉价格冲击；局限是区域价差和品种差异",
+          "个股肉鸡收入占比或销量，捕捉敞口；局限是披露频率",
+          "公司完全成本，捕捉利润弹性；局限是成本口径和饲料成本传导"
+        ],
+        "daily_driver": "每日黄鸡或肉鸡现货、期货价格变动。",
+        "cross_section": "各股肉鸡收入占比、销量、成本、区域价格暴露不同，对黄鸡价格反弹的盈利弹性不同。"
+      }
+    },
+    {
+      "entity": "温氏股份饲料成本与现金流",
+      "mechanism": "玉米涨价带动饲料原料成本承压；玉米、豆粕等原料涨价过快会导致公司成本及现金流承压，压制盈利。",
+      "causal_chain": "玉米或豆粕价格上涨→饲料原料成本上升→生猪养殖成本上升或现金流承压→盈利下行。",
+      "observable_variables": [
+        "玉米价格",
+        "豆粕价格",
+        "饲料原料成本",
+        "生猪养殖成本",
+        "经营活动现金流"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持玉米或豆粕价格上涨→饲料原料成本上升→生猪养殖成本上升或现金流承压→盈利下行的成本冲击逻辑。日度玉米、豆粕期货或现货价格可直接刻画原料成本变化，截面可用个股饲料成本占比、套保比例和成本传导能力构造差异。",
+      "generalization": {
+        "core_mechanism": "玉米或豆粕价格上涨→饲料原料成本上升→生猪养殖成本上升或现金流承压→盈利下行。",
+        "generalized_logic": "适用于饲料成本占比较高的养殖或饲料上市公司。用日度玉米、豆粕期货或现货价格作为成本冲击，用个股饲料成本占比、套保比例、配方调整和下游提价能力构造敞口。解除温氏和生猪单一案例限制，保留原料价格→成本→利润链条。",
+        "removed_constraints": [
+          "温氏单一公司限制",
+          "2026H1玉米涨价具体案例",
+          "生猪单一行业限制"
+        ],
+        "retained_constraints": [
+          "必须有饲料原料成本暴露",
+          "玉米和豆粕是主要饲料原料",
+          "成本传导和套保影响利润弹性"
+        ],
+        "proxies": [
+          "日度玉米、豆粕期货或现货价格，捕捉原料成本冲击；局限是基差和采购锁价",
+          "个股饲料成本占营业成本比例，捕捉成本暴露；局限是披露频率和口径",
+          "套保比例、配方替代和毛利率，捕捉传导能力；局限是策略不透明"
+        ],
+        "daily_driver": "每日玉米、豆粕期货或现货价格变动。",
+        "cross_section": "各公司饲料成本占比、套保比例、配方调整能力、库存周期和下游议价能力不同，利润受原料涨价的冲击不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "全国能繁母猪存栏单月环比下降，约10个月后在商品猪环节兑现，供给收缩推动猪价反弹。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持能繁母猪存栏下降→约10个月后商品猪供给收缩→猪价反弹→养殖盈利改善的供给周期逻辑。但核心驱动能繁母猪存栏是月度低频数据，没有直接日频新增观测；日度猪价只是传导结果或预期，不能替代存栏冲击，若日频化只能沿用旧值或插值。截面可用个股生猪收入占比等构造猪价敞口，故截面可行。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "母猪去化更取决于现金流而非养殖盈利；即使短期盈利，行业现金流难以明显改善，母猪产能或加速去化，从而支撑2027年猪价反转向上。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持行业现金流紧张且未因短期盈利改善→养殖主体被动去产能→能繁母猪存栏加速下降→2027年生猪供给收缩→猪价反转向上的逻辑。但核心驱动是行业现金流和母猪去化速度，均为低频或季度/月度数据；日度猪价和饲料成本只能代理短期盈利，不能直接刻画原文强调的现金流，故日频信号不成立。截面可用公司现金流、负债和生猪敞口构造差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "在玉米涨价带动饲料原料成本承压的背景下，公司通过疾病净化和种源优化等降本增效手段，实现生猪养殖成本同比明显改善（不考虑减值计提影响的口径约从12.5元/公斤下降至12.0元/公斤），成本下降提升盈利弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持疾病净化、种源优化→养殖效率提升→生猪养殖成本下降→相同猪价下头均盈利改善→利润弹性释放的逻辑。但公司养殖成本为半年度或季度披露，疾病净化和种源优化进展也不是日频数据；日度玉米价格只能辅助成本压力，不能直接刻画公司降本进展，故日频信号不成立。截面可用各公司完全成本/公斤构造成本优势差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "第5期股权激励覆盖6432名核心业务骨干，考核目标锚定ROE相比行业的超额收益，或对基层员工形成较强正向激励，进一步带动公司成本改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持股权激励覆盖核心骨干→考核锚定ROE相对行业超额收益→员工利益与盈利绑定→降本增效→养殖成本改善→盈利改善的治理逻辑。但股权激励是事件或定期披露，激励效果没有日频新增观测，故日频信号不成立。截面可用各公司激励覆盖、考核目标等构造治理差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "公司海外业务架构已搭建完成，越南等东南亚中亚国家陆续推进养殖业务拓展，出海布局加速或贡献新增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持海外业务架构搭建完成→越南等东南亚中亚国家养殖业务拓展→海外出栏或收入增加→成长空间扩大的逻辑。但海外扩张是项目公告和低频经营数据，没有日频新增观测，故日频信号不成立。截面可用各公司海外收入占比、项目进度和资本开支构造成长差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "公司联合华为、中国农业科学院及软通动力搭建AI4S科创平台，或为育种、养殖及饲料营养三方面打造智能体应用，推动效率提升和成本改善。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅描述公司联合华为、中国农业科学院及软通动力搭建AI4S科创平台，或为育种、养殖及饲料营养打造智能体应用，未给出效率提升、成本下降或盈利改善的可验证传导和明确投资判断，属于主题性数字化描述，不能形成投资逻辑因子。也没有日频新增观测，且依赖温氏专属合作事项，无法形成通用截面规则。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "HogCycleLossDurationExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在给定 Wind 数据能力中构造原文机制所需的真实日频行业养殖利润/亏损持续期。候选核心要求使用日频生猪价格与玉米、豆粕等饲料成本合成行业日度养殖利润，并据此更新连续亏损天数；当前可用表仅为 A 股股票、财务、公告、资金流等数据，没有日频生猪价格、饲料成本或行业养殖利润字段。AShareEODPrices、AShareMoneyflow、AShareTechIndicators 等日频股票市场数据不能等价代理养殖户现金流压力、产能去化和养殖利润修复，使用它们会改变原文经济机制。AShareSalesSegment、AShareIncome 等低频财务数据只能提供生猪收入占比或成本暴露，且仅随报告期更新，不能驱动日频连续亏损状态。上一方案中的 HOG_FARMING_PROFIT 字段已确认无法映射，且不存在合理替代物理实现路径，因此如实拒绝而非强凑。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出行业连续亏损月数接近历史底部→现金流压力或产能去化→供给收缩→猪价反弹→盈利修复的周期逻辑。日度猪价与饲料成本可合成行业日度养殖利润，并更新连续亏损状态，属于与机制直接相关的日频观测。截面可用个股生猪收入占比、成本、现金流等构造差异。",
+          "generalization": {
+            "core_mechanism": "行业连续亏损月数接近历史底部→养殖户现金流压力加大或产能去化→供给收缩→猪价反弹→养殖盈利修复。",
+            "generalized_logic": "适用于生猪养殖股票池。用日度猪价与玉米、豆粕等饲料成本计算行业日度养殖利润，累计亏损时长作为周期位置信号；用个股生猪收入占比、完全成本、现金流和负债构造敞口。解除温氏和具体7个月案例限制。",
+            "removed_constraints": [
+              "温氏单一公司限制",
+              "2026年已连续亏损7个月的具体读数",
+              "历史最长7.5个月常数"
+            ],
+            "retained_constraints": [
+              "必须能计算行业养殖利润或亏损时长",
+              "亏损持续是产能去化压力的必要条件",
+              "猪价反弹是盈利修复的传导变量"
+            ],
+            "proxies": [
+              "日度生猪价格与玉米、豆粕价格合成日度养殖利润；局限是行业利润口径和区域成本差异",
+              "月度能繁母猪存栏辅助验证产能去化；局限是频率低",
+              "个股生猪收入占比、完全成本、现金流和负债，用于构造截面弹性"
+            ],
+            "daily_driver": "每日生猪价格与饲料成本变化，更新行业养殖利润和连续亏损状态。",
+            "cross_section": "各股生猪收入占比、完全成本、现金流和负债、产能弹性不同，对周期反转的盈利弹性不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HogCycleLossDurationExposure",
+            "entity": "具备日度行业生猪养殖利润、最新可得生猪养殖收入与营业收入数据的股票",
+            "family": "Cycle position",
+            "logic": "行业连续亏损时间接近历史底部时，养殖户现金流压力加大、产能去化，供给收缩支撑后续猪价反弹和盈利修复。用日度行业养殖利润的连续为负天数作为亏损持续期的日频代理；个股生猪收入占比越高，对周期反转的盈利弹性越大。",
+            "formula": "consecutive_negative_days(HOG_FARMING_PROFIT) * HOG_SEGMENT_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "CONSECUTIVE_NEGATIVE_DAYS": "对日频序列从当前日向前数连续为负的交易日数，最大回溯252个交易日，超过则截断为252；当前日值<0则计数加1，否则重置为0；当前日缺失返回缺失；min_periods=1；不填充。"
+            },
+            "inputs": {
+              "HOG_FARMING_PROFIT": "行业生猪养殖日度利润指标，元/头，日频；来自农业数据供应商；观察日收盘后可得；缺失则当日因子缺失。",
+              "HOG_SEGMENT_REVENUE": "个股最新可得定期报告或主营业务构成中生猪养殖业务收入，元，低频；按公告日或披露日对齐，观察日仅使用此前已披露的最新值；缺失则排除该股。",
+              "TOTAL_REVENUE": "与HOG_SEGMENT_REVENUE同一报告期的营业收入，元，低频；按公告日对齐；缺失或为0则排除。"
+            },
+            "daily_update_variables": [
+              "HOG_FARMING_PROFIT"
+            ],
+            "daily_change_mechanism": "每日行业养殖利润更新，连续为负天数可能增加或重置，从而改变因子值；收入占比低频但个股截面差异持续存在。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；连续亏损天数按交易日累计并最大回溯252日；财务收入占比按观察日之前最新可得报告期；2020-01-01前数据不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较亏损持续期暴露：连续亏损天数越长且生猪收入占比越高的股票，周期反转期权价值越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "日度行业养殖利润的符号变化近似月度行业亏损状态，连续亏损交易日数作为连续亏损月数的日频代理。",
+              "历史周期底部长度不是固定常数，因子不设硬阈值，仅用连续亏损天数与暴露的乘积。",
+              "未直接使用能繁母猪存栏，因其频率低且披露滞后；本因子仅用日度利润和低频收入占比。",
+              "财务数据点对点对齐，缺失不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "189d6e9cdd7d9a9ff17b2bc8bbecd4b7ceb8e5413fbbddb77ba6e7ebfc44b56e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频行业生猪养殖利润字段 HOG_FARMING_PROFIT；给定 wind_catalog 中未找到可映射的日度行业养殖利润数据，无法计算连续为负天数。AShareSalesSegment/AShareIncome 可提供收入与营业成本，但不能替代该日频驱动。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频行业生猪养殖利润字段 HOG_FARMING_PROFIT；给定 wind_catalog 中未找到可映射的日度行业养殖利润数据，无法计算连续为负天数。AShareSalesSegment/AShareIncome 可提供收入与营业成本，但不能替代该日频驱动。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在给定 Wind 数据能力中构造原文机制所需的真实日频行业养殖利润/亏损持续期。候选核心要求使用日频生猪价格与玉米、豆粕等饲料成本合成行业日度养殖利润，并据此更新连续亏损天数；当前可用表仅为 A 股股票、财务、公告、资金流等数据，没有日频生猪价格、饲料成本或行业养殖利润字段。AShareEODPrices、AShareMoneyflow、AShareTechIndicators 等日频股票市场数据不能等价代理养殖户现金流压力、产能去化和养殖利润修复，使用它们会改变原文经济机制。AShareSalesSegment、AShareIncome 等低频财务数据只能提供生猪收入占比或成本暴露，且仅随报告期更新，不能驱动日频连续亏损状态。上一方案中的 HOG_FARMING_PROFIT 字段已确认无法映射，且不存在合理替代物理实现路径，因此如实拒绝而非强凑。"
+        }
+      ]
+    },
+    {
+      "name": "HogShortTermDemandSupplyTightness",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 前次方案缺口未能在给定 Wind 能力范围内解决：缺少可映射的日频猪肉批发成交量、生猪屠宰量、生猪现货或期货价格数据。财务口径的生猪养殖收入占比虽可用于构造个股敞口，但仅为低频输入，无法单独产生日频信号；使用 A 股生猪养殖股票日收益替代猪价会把原文的猪肉供需—猪价—养殖盈利机制改成股票动量或行业轮动，原文未论证该机制，不能作为合规代理。因此该候选没有不改变经济机制且可观测的日频实现，依据 report_s7 也无法在不虚构数据的情况下完成日频截面因子，予以拒绝。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出猪肉消费修复或月底供给缩量→短期供需边际改善→猪价反弹→养殖盈利改善的短期供需逻辑。日度屠宰量、猪肉批发成交量和生猪价格可直接刻画短期供需与价格变化，属于日频新增观测。截面可用个股生猪收入占比等构造猪价敞口。",
+          "generalization": {
+            "core_mechanism": "猪肉消费修复或月底供给缩量→短期供需边际改善→猪价反弹→养殖盈利改善。",
+            "generalized_logic": "适用于生猪养殖股票池。用日度屠宰量、猪肉批发市场成交量、生猪现货或期货价格构造短期供需和猪价信号；用个股生猪收入占比、出栏节奏和区域暴露构造截面敞口。解除温氏和具体月份限制。",
+            "removed_constraints": [
+              "温氏单一公司限制",
+              "2026年9月具体时点",
+              "月底缩量的案例描述"
+            ],
+            "retained_constraints": [
+              "必须有可观测的短期猪肉需求或供给指标",
+              "猪价是供需改善向盈利传导的中间变量",
+              "养殖盈利对猪价敏感"
+            ],
+            "proxies": [
+              "日度生猪屠宰量，捕捉短期供给；局限是口径和区域差异",
+              "日度猪肉批发市场成交量，捕捉短期需求；局限是消费数据频率和库存影响",
+              "日度生猪现货或期货价格，捕捉价格结果；局限是预期和基差影响",
+              "个股生猪收入占比，用于构造截面敞口"
+            ],
+            "daily_driver": "每日屠宰量、猪肉批发成交量、生猪价格变化。",
+            "cross_section": "各股生猪收入占比、出栏量、成本、区域供需暴露不同，对短期猪价反弹的盈利弹性不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HogShortTermDemandSupplyTightness",
+            "entity": "具备日度猪肉批发成交量、生猪屠宰量、最新可得生猪养殖收入与营业收入数据的股票",
+            "family": "Supply-demand",
+            "logic": "猪肉消费修复或供给缩量导致短期供需边际改善，推动猪价反弹和养殖盈利改善。用日度猪肉批发成交量增速减生猪屠宰量增速衡量需求相对供给的边际改善；个股生猪收入占比越高，对短期猪价反弹的盈利弹性越大。",
+            "formula": "(pct_change(PORK_WHOLESALE_VOLUME, 20) - pct_change(HOG_SLAUGHTER_VOLUME, 20)) * HOG_SEGMENT_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "PCT_CHANGE": "对日频序列取N个交易日百分比变化：(X_t - X_{t-N}) / |X_{t-N}|；N=20；min_periods=21；缺失或分母为0返回缺失；不填充。"
+            },
+            "inputs": {
+              "PORK_WHOLESALE_VOLUME": "日度猪肉批发市场成交量，吨或指数，日频；来自农业或商务数据供应商；观察日收盘后可得；缺失则当日因子缺失。",
+              "HOG_SLAUGHTER_VOLUME": "日度生猪屠宰量，吨或指数，日频；来自农业数据供应商；观察日收盘后可得；缺失则当日因子缺失。",
+              "HOG_SEGMENT_REVENUE": "个股最新可得定期报告或主营业务构成中生猪养殖业务收入，元，低频；按公告日或披露日对齐，观察日仅使用此前已披露的最新值；缺失则排除该股。",
+              "TOTAL_REVENUE": "与HOG_SEGMENT_REVENUE同一报告期的营业收入，元，低频；按公告日对齐；缺失或为0则排除。"
+            },
+            "daily_update_variables": [
+              "PORK_WHOLESALE_VOLUME",
+              "HOG_SLAUGHTER_VOLUME"
+            ],
+            "daily_change_mechanism": "每日批发成交量和屠宰量更新，20日增速差变化，从而改变因子值；个股收入占比提供截面暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；供需窗口20个交易日；财务收入占比按观察日之前最新可得报告期；2020-01-01前数据不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较近20日需求增速相对供给增速的强弱，并乘以生猪收入占比；数值越高表示短期供需改善下受益弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "猪肉批发成交量作为消费需求代理，屠宰量作为短期供给代理；库存、进口和区域调运未单独控制。",
+              "20日窗口用于平滑周内季节性，但可能滞后于快速供需变化。",
+              "财务数据点对点对齐，缺失不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "bf50c5d3c92510b5331346943ca7e4072f45fa29710b67d8d393828b5e069756"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频猪肉批发市场成交量字段 PORK_WHOLESALE_VOLUME；缺少日频生猪屠宰量字段 HOG_SLAUGHTER_VOLUME；给定 wind_catalog 中未找到可映射的农业供需日频数据，无法计算20日增速差。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频猪肉批发市场成交量字段 PORK_WHOLESALE_VOLUME；缺少日频生猪屠宰量字段 HOG_SLAUGHTER_VOLUME；给定 wind_catalog 中未找到可映射的农业供需日频数据，无法计算20日增速差。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 前次方案缺口未能在给定 Wind 能力范围内解决：缺少可映射的日频猪肉批发成交量、生猪屠宰量、生猪现货或期货价格数据。财务口径的生猪养殖收入占比虽可用于构造个股敞口，但仅为低频输入，无法单独产生日频信号；使用 A 股生猪养殖股票日收益替代猪价会把原文的猪肉供需—猪价—养殖盈利机制改成股票动量或行业轮动，原文未论证该机制，不能作为合规代理。因此该候选没有不改变经济机制且可观测的日频实现，依据 report_s7 也无法在不虚构数据的情况下完成日频截面因子，予以拒绝。"
+        }
+      ]
+    },
+    {
+      "name": "HolidayStockingDemandExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 原机制要求保留节假日备货事件，并以节前日度猪肉批发成交量、屠宰量或生猪价格等真实日频需求/价格观测触发信号，再用个股生猪收入占比构造截面敞口。现有 Wind 能力清单没有可直接映射的日度猪肉批发量、屠宰量或生猪现货/期货价格字段；仅用 A 股日行情、资金流或技术指标替代猪价/猪肉需求会改变原文机制，变成行业动量或交易情绪因子。节假日窗口依赖日历触发，而用日历制造信号变化不符合日频机制要求；AShareSalesSegment 与 AShareIncome 只能提供低频生猪收入占比。因此缺少与原文机制直接相关的真实日频观测实际参与计算或触发判断，不能在不虚构数据、不更换经济机制的前提下构造合格的日频截面因子。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出中秋国庆双节备货→短期猪肉需求增加→猪价反弹→养殖端短期盈利的事件驱动逻辑。节假日事件本身必须保留，但可用节前日度猪肉批发成交量、屠宰量和生猪价格观察备货强度，属于日频新增观测。截面可用个股生猪收入占比等构造敞口。",
+          "generalization": {
+            "core_mechanism": "中秋国庆等节假日备货→短期猪肉需求增加→猪价反弹→养殖端短期盈利。",
+            "generalized_logic": "适用于生猪养殖股票池。保留节假日备货事件，用节前日度猪肉批发成交量、屠宰量和生猪价格观察备货强度；用个股生猪收入占比、出栏节奏和区域消费暴露构造截面敞口。解除温氏和2026年具体节日限制，但不得删除节假日事件。",
+            "removed_constraints": [
+              "温氏单一公司限制",
+              "2026年中秋国庆具体日期",
+              "案例中的短期盈利读数"
+            ],
+            "retained_constraints": [
+              "节假日备货事件必须保留",
+              "必须有日度需求或价格观测",
+              "猪价是需求增加向盈利传导的中间变量"
+            ],
+            "proxies": [
+              "节假日日历，保留事件驱动；局限是节日效应可能被提前预期",
+              "日度猪肉批发市场成交量、屠宰量，捕捉备货强度；局限是消费习惯和供给同时变化",
+              "日度生猪现货或期货价格，捕捉价格结果；局限是预期和基差影响",
+              "个股生猪收入占比，用于构造截面敞口"
+            ],
+            "daily_driver": "节前每日猪肉批发成交量、屠宰量和生猪价格变化。",
+            "cross_section": "各股生猪收入占比、出栏节奏、区域消费暴露不同，对节假日备货拉动的盈利弹性不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HolidayStockingDemandExposure",
+            "entity": "具备日度节假日窗口标记、猪肉批发成交量、最新可得生猪养殖收入与营业收入数据的股票",
+            "family": "Event-driven demand",
+            "logic": "中秋国庆等节假日备货拉动短期猪肉需求，推动猪价反弹和养殖端短期盈利。用节前窗口内猪肉批发成交量增速衡量备货强度；个股生猪收入占比越高，对节假日需求拉动的盈利弹性越大。",
+            "formula": "HOLIDAY_WINDOW * pct_change(PORK_WHOLESALE_VOLUME, 10) * HOG_SEGMENT_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "PCT_CHANGE": "对日频序列取N个交易日百分比变化：(X_t - X_{t-N}) / |X_{t-N}|；N=10；min_periods=11；缺失或分母为0返回缺失；不填充。"
+            },
+            "inputs": {
+              "HOLIDAY_WINDOW": "日频0/1标记；若观察日处于春节、劳动节、国庆节、中秋节等法定节假日前30个自然日内则为1，否则为0；来自交易日历或法定节假日日历；日频，观察日可得。",
+              "PORK_WHOLESALE_VOLUME": "日度猪肉批发市场成交量，吨或指数，日频；来自农业或商务数据供应商；观察日收盘后可得；缺失则当日因子缺失。",
+              "HOG_SEGMENT_REVENUE": "个股最新可得定期报告或主营业务构成中生猪养殖业务收入，元，低频；按公告日或披露日对齐，观察日仅使用此前已披露的最新值；缺失则排除该股。",
+              "TOTAL_REVENUE": "与HOG_SEGMENT_REVENUE同一报告期的营业收入，元，低频；按公告日对齐；缺失或为0则排除。"
+            },
+            "daily_update_variables": [
+              "HOLIDAY_WINDOW",
+              "PORK_WHOLESALE_VOLUME"
+            ],
+            "daily_change_mechanism": "每日节假日窗口标记切换以及猪肉批发成交量更新，使10日成交量增速在节前窗口内被激活；非窗口日因子为0，窗口日由个股收入占比产生截面差异。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；需求窗口10个交易日；节假日窗口为节前30个自然日；财务收入占比按观察日之前最新可得报告期；2020-01-01前数据不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较节前窗口内猪肉批发成交量增速乘以生猪收入占比；数值越高表示节假日备货拉动下受益弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "节假日窗口用0/1条件保留原文事件驱动机制，不使用连续时间衰减。",
+              "猪肉批发成交量作为备货强度代理，未控制供给和库存变化。",
+              "非节假日窗口日因子为0，属于条件触发型信号；在窗口日进行横截面比较。",
+              "财务数据点对点对齐，缺失不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "cf1153a165ec2be57dd62757d7c2513680454a8f65b4d3385df3a414184dcfef"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频节假日窗口标记字段 HOLIDAY_WINDOW；缺少日频猪肉批发市场成交量字段 PORK_WHOLESALE_VOLUME。AShareCalendar 被禁止且仅提供交易日历，不能提供法定节假日窗口；给定 wind_catalog 中也未找到可映射的猪肉批发成交量日频数据。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频节假日窗口标记字段 HOLIDAY_WINDOW；缺少日频猪肉批发市场成交量字段 PORK_WHOLESALE_VOLUME。AShareCalendar 被禁止且仅提供交易日历，不能提供法定节假日窗口；给定 wind_catalog 中也未找到可映射的猪肉批发成交量日频数据。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 原机制要求保留节假日备货事件，并以节前日度猪肉批发成交量、屠宰量或生猪价格等真实日频需求/价格观测触发信号，再用个股生猪收入占比构造截面敞口。现有 Wind 能力清单没有可直接映射的日度猪肉批发量、屠宰量或生猪现货/期货价格字段；仅用 A 股日行情、资金流或技术指标替代猪价/猪肉需求会改变原文机制，变成行业动量或交易情绪因子。节假日窗口依赖日历触发，而用日历制造信号变化不符合日频机制要求；AShareSalesSegment 与 AShareIncome 只能提供低频生猪收入占比。因此缺少与原文机制直接相关的真实日频观测实际参与计算或触发判断，不能在不虚构数据、不更换经济机制的前提下构造合格的日频截面因子。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "FeedCostPressureExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FeedCostPressureExposure",
+            "entity": "具备日度玉米和豆粕期货价格、最新可得饲料成本与营业成本数据的股票",
+            "family": "Cost shock",
+            "logic": "玉米、豆粕等饲料原料价格上涨推升养殖成本并挤压现金流，导致盈利下行。个股饲料成本占营业成本比例越高，对原料涨价的利润冲击越大。用日度玉米和豆粕期货收益率之和的负值乘以饲料成本占比，构造成本压力暴露因子；因子越高表示成本压力越小或暴露越低，预期收益越好。",
+            "formula": "(-1) * (pct_change(CORN_FUTURES_PRICE, 20) + pct_change(SOYBEAN_MEAL_FUTURES_PRICE, 20)) * FEED_COST / OPERATING_COST",
+            "operators": {
+              "PCT_CHANGE": "对日频序列取N个交易日百分比变化：(X_t - X_{t-N}) / |X_{t-N}|；N=20；min_periods=21；缺失或分母为0返回缺失；不填充。"
+            },
+            "inputs": {
+              "CORN_FUTURES_PRICE": "大连商品交易所玉米期货连续合约日收盘价，元/吨，日频；使用前复权连续合约；观察日收盘后可得；缺失则当日因子缺失。",
+              "SOYBEAN_MEAL_FUTURES_PRICE": "大连商品交易所豆粕期货连续合约日收盘价，元/吨，日频；使用前复权连续合约；观察日收盘后可得；缺失则当日因子缺失。",
+              "FEED_COST": "个股最新可得定期报告或财务附注中饲料原料成本，元，低频；按公告日对齐；缺失则排除。",
+              "OPERATING_COST": "与FEED_COST同一报告期的营业成本，元，低频；按公告日对齐；缺失或为0则排除。"
+            },
+            "daily_update_variables": [
+              "CORN_FUTURES_PRICE",
+              "SOYBEAN_MEAL_FUTURES_PRICE"
+            ],
+            "daily_change_mechanism": "每日玉米和豆粕期货价格更新，20日收益率变化，从而改变成本压力项；饲料成本占比提供个股截面暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；原料价格窗口20个交易日；财务成本占比按观察日之前最新可得报告期；2020-01-01前数据不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较近20日玉米和豆粕期货价格上涨带来的负向成本冲击乘以饲料成本占比；数值越高表示成本压力越小或暴露越低，预期相对收益越好。",
+            "expected_direction": 1,
+            "assumptions": [
+              "玉米和豆粕期货价格作为饲料原料成本的日频代理，基差、采购锁价和配方调整可能削弱传导。",
+              "饲料成本占营业成本比例用财务附注近似，若公司未披露则排除。",
+              "等权相加玉米和豆粕百分比变化，未按实际配方比例加权。",
+              "财务数据点对点对齐，缺失不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "594d7f17324a69942e0e9f0540d4e0ed86f5dedd329f11fca6c9b05efb6d997d"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频玉米期货连续合约收盘价字段 CORN_FUTURES_PRICE；缺少日频豆粕期货连续合约收盘价字段 SOYBEAN_MEAL_FUTURES_PRICE；缺少饲料原料成本字段 FEED_COST。给定 wind_catalog 中未找到可映射的商品期货行情或饲料成本明细，无法重建公式。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频玉米期货连续合约收盘价字段 CORN_FUTURES_PRICE；缺少日频豆粕期货连续合约收盘价字段 SOYBEAN_MEAL_FUTURES_PRICE；缺少饲料原料成本字段 FEED_COST。给定 wind_catalog 中未找到可映射的商品期货行情或饲料成本明细，无法重建公式。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FeedCostPressureExposure",
+            "entity": "具备日度股票收益及申万行业归属标记的 A 股股票",
+            "family": "Cost shock exposure",
+            "logic": "玉米、豆粕等饲料原料涨价会抬升养殖或饲料企业的饲料成本并挤压利润。本文用申万饲料行业股票的等权日收益作为饲料成本压力的日频代理：该组合上涨被假设为饲料价格或成本压力上升。个股对该共同冲击的滚动 beta 衡量其历史揭示的饲料成本敏感度；取负 beta 的正部作为成本受损敞口。因子为负的成本冲击乘以该敞口，因此饲料成本上升时高敞口股票因子更低，成本回落时高敞口股票因子更高。个股差异来自各股对饲料行业共同冲击的 beta，而非共同冲击本身。",
+            "formula": "(-1) * CUM_RETURN(GROUP_MEAN_EXCLUDING_SELF(STOCK_DAILY_RETURN, FEED_INDUSTRY_MEMBER_FLAG), 20) * POSITIVE_PART((-1) * BETA(STOCK_DAILY_RETURN, GROUP_MEAN_EXCLUDING_SELF(STOCK_DAILY_RETURN, FEED_INDUSTRY_MEMBER_FLAG), 60))",
+            "operators": {
+              "BETA": "对股票 i 的日频简单收益 X 与共同冲击日频收益 Y 计算截至 t 的 60 个交易日滚动 OLS 斜率 Cov(X,Y)/Var(Y)；window=60；min_periods=40；仅使用两者同日均有效的观测；Y 方差为 0 或观测不足返回缺失；不填充。",
+              "CUM_RETURN": "对日频简单收益序列 X 计算截至 t 的 N 日累计收益：prod_{k=0}^{N-1}(1+X_{t-k})-1；N=20；min_periods=20；窗口内任一有效收益缺失或不足 20 个观测则返回缺失；不填充。",
+              "GROUP_MEAN_EXCLUDING_SELF": "按交易日横截面计算：对股票 i 在 t 日，取所有满足 FEED_INDUSTRY_MEMBER_FLAG=1 且股票代码不等于 i 的股票的 STOCK_DAILY_RETURN 等权算术平均；若 i 本身 flag=0，则等价于全部 flag=1 股票的等权平均；若有效成员为空则返回缺失；不填充、不前视。",
+              "POSITIVE_PART": "返回 max(x,0)；x 为缺失时返回缺失。"
+            },
+            "inputs": {
+              "STOCK_DAILY_RETURN": "每只 A 股股票的日频简单收益率，小数，日频；由 AShareYield 或 AShareEODPrices 的可得日度收益字段在观察日收盘后形成；停牌、缺失或涨跌幅不可计算时当日该股收益缺失，不填充。",
+              "FEED_INDUSTRY_MEMBER_FLAG": "每只股票在观察日按申万行业分类（AShareSWIndustriesClass）判定的饲料行业成员标记，1=属于饲料行业，0=不属于；日频按观察日实际可得分类快照对齐；分类缺失的股票当日不进入分组，且该股因子保留缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股日收益进入横截面等权饲料行业组合，改变 20 日累计共同成本冲击；同一日收益序列更新 60 日滚动 beta，改变个股成本敏感度敞口，从而每日重算因子。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；共同冲击为 20 个交易日累计收益；敏感度为 60 个交易日滚动 beta，最少 40 个有效观测；仅使用 A 股交易日；2020-01-01 前记录不读取，窗口不足保留缺失。",
+            "comparison": "同一交易日横截面比较：因子越高表示饲料成本压力带来的预期负向冲击越小（成本受损敞口越低或成本冲击越小）；共同冲击对所有股票相同，排序差异来自各股自身滚动 beta 和其负部敞口。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind 目录没有可直接映射的玉米或豆粕期货连续合约和饲料原料成本明细，因此本次改用申万饲料行业等权日收益作为饲料成本压力的日频代理；该代理上涨被假设为饲料价格或成本压力上升。",
+              "股票对饲料行业收益的滚动 beta 被解释为历史揭示的饲料成本敏感度，综合了饲料成本占比、套保、配方替代和下游议价能力；负 beta 的正部代表成本受损敞口，正 beta 股票敞口记为 0，不把受益型暴露纳入本成本压力因子。",
+              "共同冲击按等权而非市值加权构造，且对饲料行业股票使用剔除自身的横截面均值以避免机械自相关；非饲料行业股票不剔除自身。",
+              "行业分类按观察日实际可得快照对齐；分类缺失或饲料行业有效成员不足时因子缺失。",
+              "日收益使用简单收益，停牌和缺失不填充；beta 最少 40 个有效观测，累计收益最少 20 个有效观测，窗口不足保留缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "adjustment": "Plan 1 使用 CORN_FUTURES_PRICE、SOYBEAN_MEAL_FUTURES_PRICE 和 FEED_COST，因 Wind 目录缺少商品期货连续合约和饲料成本明细而失败。Plan 2 保留“饲料原料成本冲击 × 个股成本暴露”的经济机制，改用可得的日频 A 股收益：以申万饲料行业等权收益构造共同成本冲击，以个股对该冲击的 60 日滚动 beta 的负部构造成本受损敞口，避免依赖不可得期货和饲料成本字段，同时保持日频驱动和横截面差异。",
+            "definition_sha256": "08db526aba99b14829a6e5081df070657d2e8cabaae80eab258baf27576f7352"
+          },
+          "adjustment": "Plan 1 使用 CORN_FUTURES_PRICE、SOYBEAN_MEAL_FUTURES_PRICE 和 FEED_COST，因 Wind 目录缺少商品期货连续合约和饲料成本明细而失败。Plan 2 保留“饲料原料成本冲击 × 个股成本暴露”的经济机制，改用可得的日频 A 股收益：以申万饲料行业等权收益构造共同成本冲击，以个股对该冲击的 60 日滚动 beta 的负部构造成本受损敞口，避免依赖不可得期货和饲料成本字段，同时保持日频驱动和横截面差异。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "sw_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "玉米、豆粕等饲料原料涨价会抬升养殖或饲料企业的饲料成本并挤压利润。本文用申万饲料行业股票的等权日收益作为饲料成本压力的日频代理：该组合上涨被假设为饲料价格或成本压力上升。个股对该共同冲击的滚动 beta 衡量其历史揭示的饲料成本敏感度；取负 beta 的正部作为成本受损敞口。因子为负的成本冲击乘以该敞口，因此饲料成本上升时高敞口股票因子更低，成本回落时高敞口股票因子更高。个股差异来自各股对饲料行业共同冲击的 beta，而非共同冲击本身。",
+      "formula": "(-1) * CUM_RETURN(GROUP_MEAN_EXCLUDING_SELF(STOCK_DAILY_RETURN, FEED_INDUSTRY_MEMBER_FLAG), 20) * POSITIVE_PART((-1) * BETA(STOCK_DAILY_RETURN, GROUP_MEAN_EXCLUDING_SELF(STOCK_DAILY_RETURN, FEED_INDUSTRY_MEMBER_FLAG), 60))",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的个股日收益进入横截面等权饲料行业组合，改变 20 日累计共同成本冲击；同一日收益序列更新 60 日滚动 beta，改变个股成本敏感度敞口，从而每日重算因子。",
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持玉米或豆粕价格上涨→饲料原料成本上升→生猪养殖成本上升或现金流承压→盈利下行的成本冲击逻辑。日度玉米、豆粕期货或现货价格可直接刻画原料成本变化，截面可用个股饲料成本占比、套保比例和成本传导能力构造差异。",
+          "generalization": {
+            "core_mechanism": "玉米或豆粕价格上涨→饲料原料成本上升→生猪养殖成本上升或现金流承压→盈利下行。",
+            "generalized_logic": "适用于饲料成本占比较高的养殖或饲料上市公司。用日度玉米、豆粕期货或现货价格作为成本冲击，用个股饲料成本占比、套保比例、配方调整和下游提价能力构造敞口。解除温氏和生猪单一案例限制，保留原料价格→成本→利润链条。",
+            "removed_constraints": [
+              "温氏单一公司限制",
+              "2026H1玉米涨价具体案例",
+              "生猪单一行业限制"
+            ],
+            "retained_constraints": [
+              "必须有饲料原料成本暴露",
+              "玉米和豆粕是主要饲料原料",
+              "成本传导和套保影响利润弹性"
+            ],
+            "proxies": [
+              "日度玉米、豆粕期货或现货价格，捕捉原料成本冲击；局限是基差和采购锁价",
+              "个股饲料成本占营业成本比例，捕捉成本暴露；局限是披露频率和口径",
+              "套保比例、配方替代和毛利率，捕捉传导能力；局限是策略不透明"
+            ],
+            "daily_driver": "每日玉米、豆粕期货或现货价格变动。",
+            "cross_section": "各公司饲料成本占比、套保比例、配方调整能力、库存周期和下游议价能力不同，利润受原料涨价的冲击不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 饲料行业成员识别硬编码了申万数值代码 801014，并依赖 sw_ind_code 中含“饲料”文本，但该字段是数值行业代码，文本匹配分支基本不会触发。AShareSWIndustriesClass 未给出行业名称或分类版本，801014 仅在部分申万分类版本下对应饲料；若底层数据采用其他版本/口径（例如 SW2021 中饲料代码不同），会把错误行业当作饲料，导致饲料成员集合、共同冲击序列及全部因子系统性错误。应依据实际分类版本、用可核实的口径确定饲料行业标识，而非假定固定数字。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "HogPriceExposureElasticity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HogPriceExposureElasticity",
+            "entity": "具备日度生猪期货价格、最新可得主营业务构成中生猪养殖收入与营业收入数据的股票",
+            "family": "Commodity price exposure",
+            "logic": "生猪价格是养猪业务盈利的核心驱动。猪价下跌导致销售均价下降、头均亏损扩大，猪价上涨则盈利修复。个股生猪养殖收入占比越高，其利润和股价对猪价变化的弹性越大。因此用日度生猪期货价格收益率作为共同冲击，乘以个股生猪收入占比构造截面因子；高暴露股票在猪价上涨时预期收益更高，在猪价下跌时更差。",
+            "formula": "pct_change(HOG_FUTURES_PRICE, 20) * HOG_SEGMENT_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "PCT_CHANGE": "对日频序列取N个交易日百分比变化：(X_t - X_{t-N}) / |X_{t-N}|；N=20；min_periods=21；缺失或分母为0返回缺失；不填充。"
+            },
+            "inputs": {
+              "HOG_FUTURES_PRICE": "大连商品交易所生猪期货连续合约日收盘价，元/吨或元/公斤，日频；使用前复权连续合约；观察日收盘后可得，信号在下一交易日使用；缺失则当日该股因子缺失。",
+              "HOG_SEGMENT_REVENUE": "个股最新可得定期报告或主营业务构成中生猪养殖业务收入，元，低频；按公告日或披露日对齐，观察日仅使用此前已披露的最新值；缺失则排除该股。",
+              "TOTAL_REVENUE": "与HOG_SEGMENT_REVENUE同一报告期的营业收入，元，低频；按公告日对齐；缺失或为0则排除。"
+            },
+            "daily_update_variables": [
+              "HOG_FUTURES_PRICE"
+            ],
+            "daily_change_mechanism": "每日生猪期货价格更新，20日收益率随之变化，从而改变同一生猪收入占比股票的因子值；收入占比在两次财报间保持不变，但日度价格提供真实日频变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；价格窗口20个交易日；财务收入占比使用观察日之前最新可得报告期，不向前填充超过可得时点；2020-01-01前数据不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股在近20个交易日生猪期货价格变化下的收入暴露弹性；数值越高表示猪价上涨时受益弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "生猪期货价格作为现货猪价的日频代理，基差和套保可能削弱传导。",
+              "生猪养殖收入占比用主营业务构成近似猪价敞口，未考虑成本、套保、减值和出栏节奏差异。",
+              "使用前复权连续合约，换月可能带来噪音。",
+              "财务数据按公告日点对点对齐，缺失不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "5dc3e7dd08c69bd590953325ecf0e68510160559fa5e7ca0bff0fc2589b5d709"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频生猪期货连续合约收盘价字段 HOG_FUTURES_PRICE；给定 wind_catalog 中未找到可映射的商品期货行情表，无法计算20日收益率。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频生猪期货连续合约收盘价字段 HOG_FUTURES_PRICE；给定 wind_catalog 中未找到可映射的商品期货行情表，无法计算20日收益率。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "HogPriceExposureElasticity",
+            "entity": "具备公式所需有效日收盘价、生猪养殖相关行业成员标记、同一报告期生猪养殖业务收入和营业收入且生猪收入占比为正的股票",
+            "family": "Hog cycle commodity exposure",
+            "logic": "原文判断生猪价格下行会通过销售均价下降、头均亏损扩大，传导至养猪业务利润和归母净利润恶化；猪价反弹则盈利修复。由于缺少可用的生猪期货或现货日频价格字段，改用A股生猪养殖相关行业成分股的日收益率为日频共同冲击代理，捕捉市场对猪价和养猪盈利预期的日度变化。个股生猪养殖收入占比越高，同一行业猪周期冲击对其利润和股价的弹性越大，因此以个股自身生猪收入占比作为截面敞口，与行业同业20日收益留一均值相乘构造因子。个股差异来自各自生猪收入占比，而非固定公司或代码清单。",
+            "formula": "PEER_MEAN(PCT_CHANGE(CLOSE, 20), HOG_INDUSTRY_MEMBER) * HOG_SEGMENT_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "PCT_CHANGE": "对日频序列取N个交易日百分比变化：(X_t - X_{t-N}) / |X_{t-N}|；N=20；min_periods=21；缺失或分母为0返回缺失；不填充。",
+              "PEER_MEAN": "按交易日分组，对第一参数在HOG_INDUSTRY_MEMBER=1的股票中计算等权算术平均；采用留一法，若当前股票自身HOG_INDUSTRY_MEMBER=1则从其同业均值中排除当前股票，避免自身收益机械进入共同冲击；要求当日至少有3只其他有效同业成员，否则返回缺失；不填充，不作行业轮动判断。"
+            },
+            "inputs": {
+              "CLOSE": "个股前复权日收盘价，元/股，日频行情；观察日收盘后可得，用于计算20个交易日收益率；缺失或分母为0返回缺失。来源需求：AShareEODPrices。",
+              "HOG_INDUSTRY_MEMBER": "个股是否属于生猪养殖相关行业分类的0/1标记，低频或静态快照；按观察日可得分类版本提供；来源需求：AShareIndustriesClass中的养殖或生猪养殖相关分类。缺失不能作为同业组成员；当前股缺失但具备收入数据时按0处理其成员资格，仅用于同业组排除逻辑。",
+              "HOG_SEGMENT_REVENUE": "个股最新可得主营业务构成中生猪养殖业务收入，元，低频；按公告日或披露日对齐，观察日只使用此前已披露的最新值；缺失或无该业务则排除。来源需求：AShareSalesSegment或定期报告主营业务构成。",
+              "TOTAL_REVENUE": "与HOG_SEGMENT_REVENUE同一报告期的营业收入，元，低频；按公告日对齐；缺失或小于等于0则排除。来源需求：AShareIncome。"
+            },
+            "daily_update_variables": [
+              "CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日个股前复权收盘价更新，使各生猪养殖行业成员的20日收益率及留一均值变化；该日频共同冲击乘以个股低频收入占比后改变因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；20个交易日收益率窗口；财务收入占比使用观察日之前最新已披露报告期；2020-01-01前数据不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较同一观察日个股生猪收入占比乘以生猪养殖行业同业20日收益留一均值；高值表示行业猪周期上行冲击下更高的预期盈利和股价弹性。",
+            "expected_direction": 1,
+            "assumptions": [
+              "缺少生猪期货或现货日频价格字段，使用A股生猪养殖行业成分股20日收益率的留一均值作为日频共同冲击代理；该代理反映市场对猪价和养猪盈利预期的日度变化，但会混入市场情绪、行业其他信息和个股收益噪声，不等同于实际猪价变化。",
+              "行业成员标记来自Wind行业分类按观察日快照；分类变动和覆盖不足会造成缺失，不虚构缺失成分。",
+              "生猪养殖收入占比用最新已披露主营业务构成近似猪价敞口；未考虑成本、套保、出栏节奏、减值准备和区域价差差异。",
+              "财务数据按公告日点对点对齐；同一报告期营业收入缺失或非正、生猪收入缺失或非正时排除。",
+              "前复权收盘价用于收益计算；停牌日按可得行情处理，窗口不足或同业有效成员少于3个时保留缺失。",
+              "该因子是收入暴露与行业猪周期冲击的交互代理，不是实际猪价弹性的因果估计。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "上一方案因缺少日频生猪期货连续合约收盘价字段而失败。本次改用A股生猪养殖相关行业成分股20日收益率的留一均值作为日频猪周期共同冲击代理，保留原核心机制和个股生猪收入占比敞口；依据是原文将猪价周期下行视为养猪业务亏损和盈利弹性的核心驱动，而行业股票日收益可观测且能反映市场对猪价和养猪盈利预期的日度变化。",
+            "definition_sha256": "651215519147657262bd57a08e112e9473bf13cc9c50286a029cb3053556df08"
+          },
+          "adjustment": "上一方案因缺少日频生猪期货连续合约收盘价字段而失败。本次改用A股生猪养殖相关行业成分股20日收益率的留一均值作为日频猪周期共同冲击代理，保留原核心机制和个股生猪收入占比敞口；依据是原文将猪价周期下行视为养猪业务亏损和盈利弹性的核心驱动，而行业股票日收益可观测且能反映市场对猪价和养猪盈利预期的日度变化。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断生猪价格下行会通过销售均价下降、头均亏损扩大，传导至养猪业务利润和归母净利润恶化；猪价反弹则盈利修复。由于缺少可用的生猪期货或现货日频价格字段，改用A股生猪养殖相关行业成分股的日收益率为日频共同冲击代理，捕捉市场对猪价和养猪盈利预期的日度变化。个股生猪养殖收入占比越高，同一行业猪周期冲击对其利润和股价的弹性越大，因此以个股自身生猪收入占比作为截面敞口，与行业同业20日收益留一均值相乘构造因子。个股差异来自各自生猪收入占比，而非固定公司或代码清单。",
+      "formula": "PEER_MEAN(PCT_CHANGE(CLOSE, 20), HOG_INDUSTRY_MEMBER) * HOG_SEGMENT_REVENUE / TOTAL_REVENUE",
+      "daily_update_variables": [
+        "CLOSE"
+      ],
+      "daily_change_mechanism": "每个交易日个股前复权收盘价更新，使各生猪养殖行业成员的20日收益率及留一均值变化；该日频共同冲击乘以个股低频收入占比后改变因子值。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出猪价下跌→公司生猪销售均价下降→头均亏损扩大→养猪业务亏损增加→归母净利润转亏或增亏的传导链，属于可检验的投资逻辑。日频可用生猪现货/期货价格作为共同冲击，截面可用个股生猪收入占比、出栏量、成本等构造敞口，不限于温氏。",
+          "generalization": {
+            "core_mechanism": "生猪价格下行→销售均价下降→头均亏损扩大→养猪业务利润和归母净利润恶化；猪价反弹则盈利修复。",
+            "generalized_logic": "适用于有生猪养殖业务且披露销量、收入或成本数据的上市公司。用日度行业猪价作为共同冲击，用个股生猪收入占比、出栏量、完全成本等构造利润弹性敞口，解除温氏和2026H1案例限制。",
+            "removed_constraints": [
+              "温氏单一公司限制",
+              "2026H1/Q2特定窗口",
+              "案例中的具体亏损额和头均亏损常数"
+            ],
+            "retained_constraints": [
+              "必须有生猪养殖业务和可比的销量、收入或成本数据",
+              "猪价是核心驱动变量",
+              "头均利润还受成本、销量、减值准备影响"
+            ],
+            "proxies": [
+              "日度生猪现货或期货价格，捕捉猪价共同冲击；局限是期货基差、套保和区域价差",
+              "个股生猪收入占比或出栏量，捕捉猪价敞口；局限是业务结构变化和披露频率",
+              "公司完全成本或头均成本，捕捉利润弹性；局限是成本口径和减值影响"
+            ],
+            "daily_driver": "每日生猪现货或期货价格变动及同比变化。",
+            "cross_section": "各股生猪收入占比、出栏量、完全成本、套保比例和财务杠杆不同，导致对同一猪价冲击的利润弹性不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: TOTAL_REVENUE 在同一报告期存在多个 statement_type 时，代码按排序保留第一条，可能取到母公司口径而非合并口径营业收入，使收入占比的分母错误。需依据 statement_type 的确定含义选取合并营业收入；若缺少 statement_type 枚举含义的可靠映射而无法实现，应报告为映射缺失。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "行业成员识别用中文子串（\"生猪|牲猪|猪养殖\"）去匹配 AShareIndustriesClass.wind_ind_code，而该字段是行业代码而非中文名称，实际不可能命中任何成员，结果 HOG_INDUSTRY_MEMBER 恒为 0，PEER_MEAN 全为缺失、因子整体为空。应改用生猪养殖相关行业的代码映射来确定成员；若原始表确实只提供代码而无可用映射，则属于 [MAPPING]，需明确该映射来源，切勿靠中文文本猜测代码含义。；营业收入对齐逻辑在“(instrument, report_period) 内 statement_type 不唯一”时直接把 oper_rev 置为缺失，而 AShareIncome 同一报告期通常同时包含合并报表与母公司报表两条记录（statement_type 不唯一），此条件会误删绝大多数有效记录，使 total_rev 大面积缺失、revenue_ratio 与因子近乎全空。应按确定的合并报表口径规则稳定选取一条（若需枚举映射则按 [MAPPING] 处理），而不是在存在多个口径时统一丢弃。；生猪业务段匹配要求 segment 名称同时含“生猪/牲猪”且含“养殖”，会漏掉常见的“养猪”“生猪”等单一标签段，导致 hog_rev 缺失而误删具备生猪养殖收入的股票。应放宽为能覆盖“养猪/生猪/牲猪养殖”等表述的口径，避免把有效生猪业务段排除。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "PoultryPriceExposureElasticity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "PoultryPriceExposureElasticity",
+            "entity": "具备日度黄鸡或肉鸡现货价格、最新可得肉鸡养殖收入与营业收入数据的股票",
+            "family": "Commodity price exposure",
+            "logic": "黄鸡价格或肉鸡周期反转提升肉鸡销售均价，使肉鸡业务减亏或盈利，改善公司整体利润。个股肉鸡或黄鸡养殖收入占比越高，利润和股价对禽价变化的弹性越大。用日度禽价收益率乘以肉鸡收入占比构造截面因子。",
+            "formula": "pct_change(POULTRY_SPOT_PRICE, 20) * POULTRY_SEGMENT_REVENUE / TOTAL_REVENUE",
+            "operators": {
+              "PCT_CHANGE": "对日频序列取N个交易日百分比变化：(X_t - X_{t-N}) / |X_{t-N}|；N=20；min_periods=21；缺失或分母为0返回缺失；不填充。"
+            },
+            "inputs": {
+              "POULTRY_SPOT_PRICE": "日度黄羽肉鸡或白羽肉鸡现货价格，元/公斤或元/羽，日频；来自农业数据供应商；观察日收盘后可得；缺失则当日因子缺失。",
+              "POULTRY_SEGMENT_REVENUE": "个股最新可得定期报告或主营业务构成中肉鸡或黄鸡养殖业务收入，元，低频；按公告日对齐；缺失则排除。",
+              "TOTAL_REVENUE": "与POULTRY_SEGMENT_REVENUE同一报告期的营业收入，元，低频；按公告日对齐；缺失或为0则排除。"
+            },
+            "daily_update_variables": [
+              "POULTRY_SPOT_PRICE"
+            ],
+            "daily_change_mechanism": "每日禽价更新，20日收益率变化，从而改变同一肉鸡收入占比股票的因子值；收入占比低频但提供截面暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；价格窗口20个交易日；财务收入占比按观察日之前最新可得报告期；2020-01-01前数据不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较近20日禽价变化下的肉鸡收入暴露弹性；数值越高表示禽价上涨时受益弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "黄鸡或肉鸡现货价格作为禽价共同冲击代理；品种和区域价差可能削弱传导。",
+              "肉鸡收入占比近似禽价敞口，未考虑饲料成本、套保和出栏节奏差异。",
+              "财务数据点对点对齐，缺失不填充。"
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "678c12aaff5b1d27d92c9f806cab06c1a003840082dca22cb539abaaa36fd809"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少日频黄鸡/肉鸡现货价格字段 POULTRY_SPOT_PRICE；给定 wind_catalog 中未找到可映射的禽类现货价格表，无法计算20日收益率。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少日频黄鸡/肉鸡现货价格字段 POULTRY_SPOT_PRICE；给定 wind_catalog 中未找到可映射的禽类现货价格表，无法计算20日收益率。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PoultryPriceExposureElasticity",
+            "entity": "具备日度股票收益、行业分类及最新可得肉鸡或黄鸡养殖业务收入与营业收入数据的股票",
+            "family": "Commodity price exposure",
+            "logic": "黄鸡或肉鸡价格周期反转会提升肉鸡销售均价，使肉鸡养殖业务减亏或盈利，进而改善公司整体利润；个股肉鸡或黄鸡养殖收入占比越高，对禽价冲击的利润和股价弹性越大。由于日度禽类现货价格字段不可得，使用禽业同业股票日收益的剔除自身等权平均作为市场隐含的禽价共同冲击代理，再乘以个股肉鸡或黄鸡收入占比构造截面暴露弹性。个股差异来自各股收入占比及是否从同业篮子中剔除自身，日度变化来自同业股票日收益更新。",
+            "formula": "(POULTRY_SEGMENT_REVENUE / TOTAL_REVENUE) * LEAVE_ONE_OUT_MEAN(DAILY_RETURN, POULTRY_INDUSTRY_MEMBER)",
+            "operators": {
+              "LEAVE_ONE_OUT_MEAN": "在每个交易日，对每只股票 i，取所有 POULTRY_INDUSTRY_MEMBER=1 的股票 j 的 DAILY_RETURN 的等权算术平均；若 i 的 POULTRY_INDUSTRY_MEMBER=1，则排除 j=i；min_periods=1；若没有可用同业股票则返回缺失；不填充、不滞后、不缩尾。"
+            },
+            "inputs": {
+              "POULTRY_SEGMENT_REVENUE": "个股最新可得定期报告或主营业务构成中肉鸡或黄鸡养殖业务收入，元，低频；按公告日或报告披露日对齐到观察日；缺失则因子缺失。",
+              "TOTAL_REVENUE": "与 POULTRY_SEGMENT_REVENUE 同一报告期的营业收入，元，低频；按公告日或报告披露日对齐到观察日；缺失或为 0 则因子缺失。",
+              "DAILY_RETURN": "个股日度股票收益率，小数，日频；以观察日收盘价计算，观察日收盘后可得；缺失则当日因子缺失。",
+              "POULTRY_INDUSTRY_MEMBER": "个股是否属于肉鸡或黄鸡养殖/加工行业的分类标记，1=是，0=否，日频或低频分类快照；按观察日可得版本对齐；缺失时该股票不纳入同业篮子，若观察日无任何同业成员则因子缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日禽业同业股票的日收益更新，改变剔除自身后的等权平均共同冲击，从而改变同一收入占比股票的因子值；收入占比为低频暴露，提供截面差异。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；DAILY_RETURN 为观察日单日收益率；POULTRY_SEGMENT_REVENUE 和 TOTAL_REVENUE 按观察日之前最新可得报告期对齐；2020-01-01 之前数据不读取；窗口不足或缺失保留缺失。",
+            "comparison": "横截面比较个股肉鸡或黄鸡收入占比与禽业同业日收益冲击的乘积；数值越高表示对禽价上涨的利润和股价弹性越大；基准为禽业同业等权日收益并剔除自身。",
+            "expected_direction": 1,
+            "assumptions": [
+              "日度禽类现货价格字段不可得，使用禽业同业股票日收益的剔除自身等权平均作为市场隐含的禽价共同冲击代理；该代理包含估值、流动性和市场情绪噪声，不能完全等同于现货价格。",
+              "肉鸡或黄鸡养殖业务收入占比近似禽价敞口，未考虑饲料成本、套保、出栏节奏和区域价差。",
+              "财务收入数据按公告日或披露日点对点对齐，缺失不填充；行业分类缺失时该股票不纳入同业篮子，若观察日无任何同业成员则因子缺失。",
+              "假设禽价上行时高收入占比股票利润弹性更大，因此交互项系数为正；不假设禽价方向本身可预测。",
+              "2020-01-01 之前数据不读取，窗口不足保留缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "adjustment": "Plan 1 因缺少日度黄鸡或肉鸡现货价格字段而失败。本方案将不可得的现货价格收益替换为禽业同业股票日收益的剔除自身等权平均，作为市场隐含的禽价共同冲击代理；保留个股肉鸡或黄鸡收入占比作为暴露，并保留价格冲击→肉鸡业务利润→公司整体利润的原始机制。该调整解决了 Wind 字段缺失问题，但需注意股票收益代理含噪声，且依赖行业分类和收入披露。",
+            "definition_sha256": "7e18df6c3f3d33eeac6f9cb9993ea13c6d0403bc7ee4d2ed83cd060bf416cf6d"
+          },
+          "adjustment": "Plan 1 因缺少日度黄鸡或肉鸡现货价格字段而失败。本方案将不可得的现货价格收益替换为禽业同业股票日收益的剔除自身等权平均，作为市场隐含的禽价共同冲击代理；保留个股肉鸡或黄鸡收入占比作为暴露，并保留价格冲击→肉鸡业务利润→公司整体利润的原始机制。该调整解决了 Wind 字段缺失问题，但需注意股票收益代理含噪声，且依赖行业分类和收入披露。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "黄鸡或肉鸡价格周期反转会提升肉鸡销售均价，使肉鸡养殖业务减亏或盈利，进而改善公司整体利润；个股肉鸡或黄鸡养殖收入占比越高，对禽价冲击的利润和股价弹性越大。由于日度禽类现货价格字段不可得，使用禽业同业股票日收益的剔除自身等权平均作为市场隐含的禽价共同冲击代理，再乘以个股肉鸡或黄鸡收入占比构造截面暴露弹性。个股差异来自各股收入占比及是否从同业篮子中剔除自身，日度变化来自同业股票日收益更新。",
+      "formula": "(POULTRY_SEGMENT_REVENUE / TOTAL_REVENUE) * LEAVE_ONE_OUT_MEAN(DAILY_RETURN, POULTRY_INDUSTRY_MEMBER)",
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日禽业同业股票的日收益更新，改变剔除自身后的等权平均共同冲击，从而改变同一收入占比股票的因子值；收入占比为低频暴露，提供截面差异。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持黄鸡价格或肉鸡周期反转→肉鸡销售均价提升→肉鸡业务减亏或盈利→公司整体利润改善的逻辑。日度黄鸡或肉鸡现货价格可作为共同冲击，截面可用个股肉鸡收入占比、销量和成本构造敞口，不限于温氏。",
+          "generalization": {
+            "core_mechanism": "黄鸡价格或肉鸡周期反转→肉鸡销售均价提升→肉鸡业务减亏或盈利→公司整体利润改善。",
+            "generalized_logic": "适用于有肉鸡或黄鸡养殖业务的上市公司。用日度黄鸡或肉鸡价格作为共同冲击，用个股肉鸡收入占比、销量、完全成本构造利润弹性敞口。解除温氏和2026H1案例限制，保留价格→只均利润→利润链条。",
+            "removed_constraints": [
+              "温氏单一公司限制",
+              "2026H1具体只均亏损0.16元",
+              "肉鸡业务亏损1亿元常数"
+            ],
+            "retained_constraints": [
+              "必须有肉鸡或黄鸡养殖业务和销量、收入披露",
+              "黄鸡价格是核心驱动变量",
+              "饲料成本影响利润弹性"
+            ],
+            "proxies": [
+              "日度黄鸡或肉鸡现货价格、禽类期货，捕捉价格冲击；局限是区域价差和品种差异",
+              "个股肉鸡收入占比或销量，捕捉敞口；局限是披露频率",
+              "公司完全成本，捕捉利润弹性；局限是成本口径和饲料成本传导"
+            ],
+            "daily_driver": "每日黄鸡或肉鸡现货、期货价格变动。",
+            "cross_section": "各股肉鸡收入占比、销量、成本、区域价格暴露不同，对黄鸡价格反弹的盈利弹性不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 判定肉鸡/黄鸡养殖或加工行业成员所需的 wind_ind_code 业务映射在给定口径中无依据，AShareIndustriesClass 的行业成员标记无法可靠构造；需补充行业代码映射依据或指定可用的成员判定字段，同时按 entry_dt/remove_dt/cur_sign 做观察日可得性对齐。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "b6a08cfc4d27cd89fe37502696bfdae0e8f1db8ebf053127ad82e116cbb72a58",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T071422_054163Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "b6a08cfc4d27cd89fe37502696bfdae0e8f1db8ebf053127ad82e116cbb72a58",
+    "source_line_count": 327,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 7,
+    "Wind_Mapping": 2,
+    "Python_Generation": 5,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "109_2094341186509488130_885706152005843748.md",
+  "source_index": 12
+}

@@ -1,0 +1,311 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 19,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797575176.1883566,
+    "tokens": "输入 40,667  输出 28,805  合计 69,472"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "思源电气的汇兑敞口",
+      "mechanism": "原文指出归母净利率同比下降1.65pct，部分原因是产品结构变化及汇兑损失。汇率波动通过汇兑损益（财务费用项）影响利润端，与业务结构因素相互独立。",
+      "causal_chain": "汇率变动产生汇兑损失，增加财务费用，导致归母净利率下降；预期含义是在拆分净利率变动时，应把汇兑损益与产品结构因素分开观测；汇兑损失具有可逆性。",
+      "observable_variables": [
+        "汇兑损益",
+        "财务费用及财务费用率",
+        "汇率变动",
+        "归母净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确汇兑损失压低归母净利率且具有可逆性，机制成立；日频汇率变动是直接新增观测，可通过个股外汇敞口构造信号；不同公司海外收入/外币资产负债敞口不同，可形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率变动→汇兑损益/财务费用变化→净利率和利润波动；汇率反转时利润可修复。",
+        "generalized_logic": "将案例公司的汇兑损失机制推广为：每日汇率变动×个股外汇敞口→汇兑损益冲击。适用于有海外收入、外币资产/负债或外汇衍生品的公司。",
+        "removed_constraints": [
+          "解除仅限思源电气",
+          "解除特定报告期",
+          "解除人民币兑特定货币，改为按公司实际币种敞口加权"
+        ],
+        "retained_constraints": [
+          "必须有可估计的外汇敞口（海外收入占比、外币净资产负债、汇兑损益历史）",
+          "汇率变动需能影响利润表",
+          "需区分交易敞口与折算敞口"
+        ],
+        "proxies": [
+          "海外收入占比×人民币有效汇率变动",
+          "历史汇兑损益对汇率变动的敏感度",
+          "外币净负债/总资产×汇率变动；代理会受套保、结算币种和折算口径影响，套保充分或敞口披露不足时失效"
+        ],
+        "daily_driver": "每日汇率变动（按公司币种敞口加权）及由此更新的汇兑损益冲击",
+        "cross_section": "各公司海外收入占比、外币资产负债、套保比例和结算币种不同，导致同一汇率变动下利润敏感度不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文明确指出，综合毛利率同比下降1.28pct，主要原因是低毛利的储能系统、EPC工程业务收入占比快速提升；产品结构变化叠加汇兑损失，又进一步压低归母净利率。也就是说，业务组合向低毛利业务倾斜时，收入增长转化为利润的效率会下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确将低毛利储能/EPC收入占比提升与综合毛利率、归母净利率下行相连，具备投资判断与传导机制；但业务收入结构仅随定期报告披露，缺乏与机制直接相关的每日新增观测，不能构造日频信号；该结构占比规则可复用于披露分业务收入/毛利率的其他公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "开关类业务毛利率同比+3.67pct，原文认为主要原因是国内高电压等级产品交付比例提升。电压等级结构升级能提高产品单位价值量和议价能力，从而改善该业务盈利能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将高电压等级产品交付比例提升与开关类毛利率改善相连，机制成立；但交付结构按定期报告/订单披露，非每日新增观测；该规则可复用于披露分电压等级或分产品结构的电力设备公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "变压器类业务毛利率同比+0.93pct，与开关类业务同源，原文归因于国内高电压等级产品交付比例提升，说明产品结构升级对变压器盈利也有正向作用，只是幅度较小。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将高电压等级交付比例提升与变压器毛利率改善相连，机制成立；但交付结构非日频；可复用于披露分产品结构的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "子公司营收30.9亿元，同比+28.7%；净利润6.94亿元，同比+44.3%；净利率22.5%，同比+2.5pct。利润增速显著快于收入增速，并且净利率上行，说明高压开关环节的结构升级与规模效应在子公司层面被放大，是集团盈利的重要来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅给出思源高压开关这一特定子公司的营收、净利和净利率，机制依赖该子公司披露；虽可尝试推广到披露重要子公司的公司，但原文未给出可通用的子公司选择与合并口径规则，且日频无来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司围绕核心业务线推进产能布局，多个核心项目集中步入落地收尾期，产能持续释放，为后续业务放量提供支撑。产能建设通常先于收入兑现，因此产能落地进度可以作为收入放量的先行观测变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将产能项目收尾落地与后续业务放量、收入增长相连，机制成立；但产能进度、在建工程和固定资产按定期报告披露，非日频；该规则可复用于有在建工程/固定资产/产能披露的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司积极拓展1000kV GIS、构网型产品、柔性直流及数据中心超级电容等新业务，完善从传统输配电设备向新型电力系统解决方案延伸的产品体系。原文判断这有望为公司中长期成长打开空间，属于产品体系延伸驱动的成长机制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将新业务拓展与产品体系延伸、中长期成长空间相连，机制成立；但新业务进展多为公告/定期报告事件，非每日连续观测；可复用于披露新业务收入、订单或研发投入的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "2026H1期间费用率13.62%，同比仅微增0.14pct，原文判断费用管控稳定。费用率稳定意味着毛利率下行不会全额传导到净利率，对利润端形成缓冲。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将期间费用率稳定与毛利率下行不完全传导至净利率相连，机制成立；但费用率按定期报告披露，非日频；可复用于有费用明细的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "2026Q2营收同比+18.14%，低于上半年整体的27.05%；Q2归母净利同比+7.98%，扣非同比+13.3%。单季增速与累计增速存在差异，说明增长节奏在季度间发生变化，增速趋势可作为景气边际变化的观测。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出Q2与H1增速差异，可支持增速趋势作为景气边际观测；但单季营收/利润增速按季度披露，非每日新增观测；可复用于有季度财务数据的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "2026H1归母净利14.64亿元（同比+13.23%），扣非归母13.98亿元（同比+13.12%），两者增速接近，说明利润增长主要来自经营性部分，而非一次性损益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出归母与扣非增速接近，可支持利润质量判断；但数据按定期报告披露，非日频；可复用于有扣非数据的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文预测2026/2027/2028年营收271/355.9/454.4亿元，归母净利41.9/57/77.6亿元，EPS 5.4/7.3/9.9元，对应PE 27/20/15倍，并维持“推荐”评级。业绩增长推动EPS上行，在股价不变时PE逐年下行，因此估值切换是回报来源，但估值本身不构成独立机制，必须与盈利兑现绑定。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有盈利预测、EPS和PE并维持推荐，可支持盈利增长消化估值的投资判断；但盈利预测和EPS按报告/定期更新，日频PE变化主要来自价格，不能作为与机制直接相关的每日新增观测；PE/PB等可横截面计算。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "财务预测表显示ROE由2025A的20.3%升至2028E的25.2%，ROIC由20.0%升至24.2%，同时净利率由15.1%升至17.6%、总资产周转率由0.81升至0.84。资本回报上行由利润率与周转共同驱动，是盈利质量与估值支撑的核心。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅提供财务预测表中的ROE、ROIC、净利率和周转率数字，没有自然语言论证资本回报上行到估值或收益的传导；属于对表格数字的二次推断，不能作为原文支持的投资机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "经营活动现金流由2025A的22.34亿元增至2028E的67.64亿元，增速快于净利润（32.60亿→79.86亿），现金流与净利润之比由约0.69升至约0.85，每股经营现金流由2.86元升至8.64元。盈利的现金含量改善，主要来自营运资金变动收窄。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅提供现金流量表和利润表数字，未用自然语言论证经营现金流/净利润改善到投资含义的传导；属于表格数字推断。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0014",
+      "mechanism": "应收账款由2025A的81.83亿元升至2028E的169.62亿元，扩张幅度与收入增长同步甚至略快；应收账款周转率由3.09降至2.99–3.07区间，回款效率边际走弱，意味着收入增长伴随营运资金占用上升。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅提供资产负债表和周转率数字，未用自然语言论证应收账款扩张到收入质量恶化的投资传导；属于表格数字推断。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0015",
+      "mechanism": "存货由2025A的40.79亿元升至2028E的90.62亿元，增幅明显快于同期收入增幅；存货增加对应为后续交付与产能释放提前备货，可作为收入放量的先行观测，但也意味着资金占用与潜在减值压力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅提供存货预测数字，未用自然语言论证存货备货到收入放量或库存风险的投资传导；属于表格数字推断。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0016",
+      "mechanism": "资本支出由2025A的8.19亿元降至2026E-2028E的约1.31-1.33亿元，固定资产账面值由29.04亿元逐年降至20.86亿元，折旧摊销增速放缓（3.17亿→5.19亿）。扩产高峰过去后，资本开支下降将改善自由现金流与利润率。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅提供资本支出、固定资产和折旧摊销预测数字，未用自然语言论证扩产周期结束到自由现金流/利润改善的投资传导；属于表格数字推断。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0017",
+      "mechanism": "利润表显示投资收益及其他由2025A的1.30亿元升至2028E的7.52亿元，占营业利润比重上升；同时存在公允价值变动收益与资产减值损失项目。非经营性收益贡献提升，意味着利润增长的可持续性需要区分经营性来源。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅提供利润表中的投资收益及其他、公允价值变动和资产减值数字，未用自然语言论证非经营性收益占比到盈利质量的投资传导；属于表格数字推断。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0018",
+      "mechanism": "分红率在预测期内稳定在18.74%/18.37%/18.17%（2025A为17.39%），在归母净利润持续增长的情况下，分红绝对额同步提升，形成稳定的现金回报预期。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅提供分红率预测数字，未用自然语言论证稳定分红率到股息回报或估值的投资传导；属于表格数字推断。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "原文风险提示指出，行业需求不及预期、行业竞争加剧、贸易政策恶化均构成风险。反向来看，行业需求强弱影响收入增速，竞争加剧压制毛利率，贸易政策变化影响海外业务兑现，构成对上述成长与盈利机制的抑制条件。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅列示行业需求、竞争和贸易政策风险，属于行业层面共同条件，未给出个股敞口或可复用的横截面计算规则；且这些变量多为低频或事件驱动，缺乏与机制直接相关的每日新增观测。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文指出归母净利率同比下降1.65pct，部分原因是产品结构变化及汇兑损失。汇率波动通过汇兑损益（财务费用项）影响利润端，与业务结构因素相互独立。",
+      "reason": "原文机制要求以每日汇率变动乘以个股外汇敞口来构造汇兑损益冲击，但Wind A股表索引中没有可用的日频汇率或人民币有效汇率表；AShareFinancialExpense仅提供低频汇兑损益/财务费用，AShareSalesSegment仅提供低频海外收入构成，均不能产生每日汇率冲击。若改用个股日收益或低频汇兑损益历史作为代理，会改变原文的汇率变动→汇兑损益→净利率机制，并造成循环或不可解释的截面信号，因此无法在不虚构日频汇率数据的前提下量化。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确汇兑损失压低归母净利率且具有可逆性，机制成立；日频汇率变动是直接新增观测，可通过个股外汇敞口构造信号；不同公司海外收入/外币资产负债敞口不同，可形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率变动→汇兑损益/财务费用变化→净利率和利润波动；汇率反转时利润可修复。",
+            "generalized_logic": "将案例公司的汇兑损失机制推广为：每日汇率变动×个股外汇敞口→汇兑损益冲击。适用于有海外收入、外币资产/负债或外汇衍生品的公司。",
+            "removed_constraints": [
+              "解除仅限思源电气",
+              "解除特定报告期",
+              "解除人民币兑特定货币，改为按公司实际币种敞口加权"
+            ],
+            "retained_constraints": [
+              "必须有可估计的外汇敞口（海外收入占比、外币净资产负债、汇兑损益历史）",
+              "汇率变动需能影响利润表",
+              "需区分交易敞口与折算敞口"
+            ],
+            "proxies": [
+              "海外收入占比×人民币有效汇率变动",
+              "历史汇兑损益对汇率变动的敏感度",
+              "外币净负债/总资产×汇率变动；代理会受套保、结算币种和折算口径影响，套保充分或敞口披露不足时失效"
+            ],
+            "daily_driver": "每日汇率变动（按公司币种敞口加权）及由此更新的汇兑损益冲击",
+            "cross_section": "各公司海外收入占比、外币资产负债、套保比例和结算币种不同，导致同一汇率变动下利润敏感度不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "fb3dc2bdc53f3db40635c1451942568409d83b13662b9a2a1929d2629fcfc23d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T062842_191142Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "fb3dc2bdc53f3db40635c1451942568409d83b13662b9a2a1929d2629fcfc23d",
+    "source_line_count": 274,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "25_17941449812283392_982573631368782468.md",
+  "source_index": 204
+}

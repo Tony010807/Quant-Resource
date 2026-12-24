@@ -1,0 +1,78 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  2_95667406C049465DB6A2462FDF62BD53_7746437306232378200.md
+研报编号  246 / 500
+开始时间  2026-12-18 15:55:41
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:55:41] 原文读取完成  9,759 字符（全文读取）
+[15:57:05] Discover  进入审核 10 个
+[15:58:18] Generalize_Review  审核通过 3 个
+[16:01:02] Quantify  完成量化 1 个
+
+最终因子
+  01. ShareholderCashReturnYield
+
+  [阶段耗时] 一、投资逻辑挖掘  321.19 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，4 张表，134 个字段
+[Wind 字段目录] 1 个因子，5 张表，141 个字段
+
+  [未通过] ShareholderCashReturnYield
+         → 未匹配到表
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  ShareholderCashReturnYield
+    [方案 1/3] Quantify ✗
+      原因：Missing evidence
+
+    [方案 2/3] Quantify ✗
+      原因：Formula must be a closed numerical expression using declared fields and operators
+
+    [方案 3/3] Quantify ✓
+      候选表：AShareDividend、AShareCapitalization、AShareMajorEvent、AShareEODDerivativeIndicator
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareMajorEvent 当前候选字段缺少结构化“已实施回购金额”字段，仅有 s_event_content 文本及事件类型/日期，无法重建 BUYBACK_AMOUNT；也不能区分计划金额与已实施金额、回购用途，因此公式中的 rolling_sum(BUYBACK_AMOUNT, 252) 无法按定义计算。；AShareDividend 可提供每股派息、公告日、分红年度等字段，AShareCapitalization 可提供总股本用于换算现金分红总额，AShareEODDerivativeIndicator 可提供总市值；但回购金额这一必要分量缺失，导致因子整体 mapping 返回空数组。
+      补选后：AShareDividend、AShareCapitalization、AShareMajorEvent、AShareCompanyfilings、AShareEODDerivativeIndicator
+    补选表 ✓ → Wind_Mapping ✗
+      原因：BUYBACK_AMOUNT：AShareMajorEvent 当前候选字段仅有事件类型、事件内容、发生日期、披露日期、失效日期等，缺少结构化“已实施回购增量金额（人民币元）”字段，无法区分计划金额与已实施金额，也无法按回购用途筛选注销式或股东回报型回购；AShareCompanyfilings 仅有公告标题和摘要文本，按定义不得解析文本替代结构化金额。；因 BUYBACK_AMOUNT 是公式分子中的必要分量，rolling_sum(BUYBACK_AMOUNT, 252) 无法按定义重建，故 mapping 返回空数组；CASH_DIVIDEND_AMOUNT 可由 AShareDividend 的每股派息结合 AShareCapitalization 的总股本换算，TOTAL_MARKET_CAP 可由 AShareEODDerivativeIndicator 的总市值提供，但不足以补齐缺失的回购分量。
+    [跳过] 3 个量化方案均无法匹配
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 0｜跳过 1｜失败 0
+[阶段耗时] 30.89 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+  [跳过] 无可用定义
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  0.02 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 3  量化 1
+  代码生成    保存 0  跳过 1  失败 0
+  因子计算    无已保存因子
+  Token用量   输入 84,438  输出 54,135  合计 138,573
+  总耗时      352.09 秒
+================================================================

@@ -1,0 +1,514 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 5,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 3,
+    "started": 1797494557.2318864,
+    "tokens": "输入 220,893  输出 169,377  合计 390,270"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "宝钢包装国内两片罐价格与铝价成本传导",
+      "mechanism": "26Q1铝材均价上涨推动26Q2罐价上调，成本成功传导；26Q2铝价保持平稳，使25年底招标价格上涨带来的盈利改善在26Q2利润端完全体现；截至8月26日铝价均价较Q2均价下降而26Q3罐价环比持平，国内单罐利润有望环比走阔。",
+      "causal_chain": "铝材均价上涨→两片罐罐价上调→成本传导至下游→单罐利润改善；铝价回落而罐价持平→26Q3国内单罐利润环比走阔→公司盈利上修。",
+      "observable_variables": [
+        "26Q1铝材均价",
+        "26Q2罐价",
+        "26Q2铝价",
+        "26Q3罐价",
+        "国内单罐利润",
+        "截至8月26日铝价均价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出了完整的投资判断（Q3国内单罐利润环比走阔，因此盈利上修）以及可观测的传导机制（铝材均价变动，之后罐价按招标或合同周期重置，单罐利润等于已生效罐价减去当期铝耗成本）。铝价有真实的日频来源（SHFE铝或A00现货），而罐价按季度重置带来的价格黏性正是该机制的经济内容，并非机械沿用旧值；各公司的铝成本占比与调价时点不同，因此同一天铝价变动会形成可比且有差异的截面。",
+      "generalization": {
+        "core_mechanism": "铝材成本变动与两片罐售价重置不同步：在售价黏性期内，铝价下行直接扩大单罐毛利；铝价上行则在下一轮招标调价中向后传导。单罐利润的方向由“已生效售价减去当期铝价乘以单位铝耗”决定。",
+        "generalized_logic": "把案例公司替换为任一以铝为主要原材料、产品售价按合同或招标周期重置的金属包装或其他铝密集型下游制造商，用其自身铝成本占营业成本比重、调价重置节奏以及可得的铝价，构造同一经济口径的单位毛利弹性；机制成立的前提是成本可传导到售价但传导滞后，而非铝价本身涨跌方向。",
+        "removed_constraints": [
+          "解除“宝钢包装”单一主体限制：机制依赖的是个股成本敞口与价格黏性，凡是披露成本结构或产品价格的同类公司都可按同一口径计算。",
+          "解除“两片罐”品类与A股范围限制：金属包装以及铝密集型下游制造（售价重置较慢的铝加工、铝制零部件等）具有同一传导结构。",
+          "解除“26Q1至26Q3”具体季度限制：改为按各公司自身合同或招标重置时点对齐的滚动窗口，并保留原文强调的成本与售价重置之间的时间差。"
+        ],
+        "retained_constraints": [
+          "必须保留铝材为主要成本项这一业务口径，否则成本腿不存在。",
+          "必须保留产品售价按合同或招标周期重置、短期内黏着的特征，这是单罐利润走阔的必要条件。",
+          "必须保留成本变动与售价重置之间的时间差，不能简化为铝价单因子方向判断。",
+          "必须保留国内与海外产能或销售结构差异对成本敞口的影响，以便按各公司自身口径计算。"
+        ],
+        "proxies": [
+          "铝价：SHFE铝主力合约或A00铝现货日均价，日频可得，用于刻画成本腿。",
+          "单位铝耗或铝成本占营业成本比重：取自年报成本拆分或行业单位耗铝量估计，用于刻画个股成本敞口；在产品结构剧变或大规模套保时失效。",
+          "产品售价：季度或年度合同价、招标价以及行业协会报价，作为阶梯变量；缺失时使用最近一次公告价并标注陈旧程度，不用插值生成。",
+          "单位毛利弹性代理：铝价日变动乘以铝成本占收入比重，再结合价格重置黏性标识（距上次调价时间），用于把日频成本变动映射到利润弹性。"
+        ],
+        "daily_driver": "每日铝现货或期货价格的新增变动，以及由此相对各公司已生效合同价形成的价差变化。",
+        "cross_section": "各公司铝成本占营业成本比重（或单位产品铝耗）、产品调价的重置时点与频率、是否进行套期保值、国内与海外产能占比，决定同一铝价变动下单位毛利弹性的大小。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "国内两片罐涨价以及公司柬埔寨、越南等海外项目投产，带动26H1及26Q2毛利率同比、环比改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立（毛利率同比与环比改善反映盈利能力上修），但无法构造与机制直接相关的日频信号：原文把改善归因于两片罐涨价（按季度或招标重置的价格）与柬埔寨、越南项目投产（一次性离散事件），二者均无每日新增观测；毛利率本身只在季报披露，期间只能沿用旧值。若改用日频铝价代理，会丢掉原文明确指出的投产驱动，属于替换指标改变机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "厦门新线11亿罐、柬埔寨复线8亿罐、越南隆安新线8亿罐均于26H1投产并达产，公司保持满产满销，支撑出海增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立（新线投产达产，因此产能、产量提升，最终实现满产满销并推动出海增长），但核心变量是三条具体产线的投产达产状态、产能利用率与“满产满销”状态量，均为季度或公告更新的存量指标，没有真实日频来源；投产日期是离散事件，不构成连续的每日新增观测，期间只能沿用旧值。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司持续巩固与核心战略客户的深度合作，依托战略布局稳步提升国内两片罐市场份额，同时加速推进东南亚“3国5基地7产线”产能布局落地，加大力度拓展海外市场与国际客户。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅有“持续巩固核心战略客户合作”“稳步提升国内两片罐市场份额”“加速推进3国5基地7产线布局”“加大海外与国际客户拓展”等定性战略表述，没有可观测变量、变化方向和预期投资含义，缺少“投资判断，传导机制，可观测变量，预期收益”的链条；客户关系与国际客户拓展也没有统一口径的个股观测，且与candidate_0003的产能投产事件高度重合，无独立机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "行业达成反内卷共识并开始一致停止国内扩产，行业供给拐点明确；叠加国内啤酒罐化率提升推动用罐量保持增长，国内两片罐已步入涨价通道。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投资逻辑成立（行业停止国内扩产，供给拐点叠加啤酒罐化率提升带来的需求增长，因此国内两片罐进入涨价通道，头部企业盈利改善），但“行业停止扩产、反内卷共识、啤酒罐化率、用罐量”均为年度或月度低频行业事实，两片罐价格按季度调整，缺少与机制直接相关的每日新增观测；日频层面只能退化为铝价或行情拼接，与供给拐点机制无关。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "AluminumCostStickyPriceMargin",
+      "entity": "具备至少60个配对交易日收益、有效铝行业公共基准价格及完整120日滚动估计所需数据的股票；不限定行业或固定代码，行业仅用于构造公共基准。",
+      "family": "成本传导滞后与价格黏性",
+      "logic": "原文判断铝材成本变化与两片罐售价重置不同步：售价按合同或招标周期黏着，铝价下行时单罐毛利先改善，铝价上行则在后续调价中才传导。由于缺少可核验的日频铝价、调价重置价、铝成本占收入比重和套保比例，本重构用A股铝冶炼/铝加工等权组合的日收盘点位作为铝成本侧共同冲击的可观测代理；用个股日收益对该代理日收益的滚动负向敏感度衡量其成本渠道暴露和价格传导滞后的净结果。负向敏感度越高，说明铝成本代理上行时该股越受损、下行时越受益。再将滚动负向暴露乘以铝成本代理最近60个交易日的涨跌幅负值，得到预期毛利冲击：当铝成本代理下行时，高负向暴露股票获得更大的正向毛利改善；当铝成本代理上行时，高负向暴露股票承受更大的未传导成本压力。个股差异来自各股自身收益对同一铝成本代理的滚动负向敏感度，而非行业筛选或固定代码清单。",
+      "formula": "MAX(0, -ROLLING_BETA(PCT_CHANGE(STOCK_CLOSE, 1), PCT_CHANGE(AL_PROXY_CLOSE, 1), 120)) * (-PCT_CHANGE(AL_PROXY_CLOSE, 60))",
+      "operators": {
+        "MAX": "逐元素取 max(0, x)；x缺失则结果缺失；用于只保留历史收益对铝成本代理冲击呈负向敏感的成本渠道暴露。",
+        "PCT_CHANGE": "对每个股票或公共基准按观察日t计算 x_t / x_{t-n} - 1，n为第二参数；n=1为日简单收益，n=60为60个交易日收益；若x_{t-n}缺失或为0，返回缺失；不填充、不插值、不跨股票分组；AL_PROXY_CLOSE为公共序列，所有股票使用同一值。",
+        "ROLLING_BETA": "对每只股票，在截至观察日的120个交易日窗口内，以PCT_CHANGE(STOCK_CLOSE,1)为因变量、PCT_CHANGE(AL_PROXY_CLOSE,1)为自变量，计算样本协方差除以样本方差；min_periods=60个配对有效日收益，ddof=1；若配对不足、方差为0或任一序列缺失，返回缺失；不分组，股票间独立估计。"
+      },
+      "inputs": {
+        "STOCK_CLOSE": "个股日收盘价，人民币元，日频；使用供应商复权因子调整拆股送转和分红，形成可比收益序列；观察日收盘后可得；缺失或前值缺失时不插值。",
+        "AL_PROXY_CLOSE": "公共基准：由上游按每个观察日已生效的申万行业分类，将属于铝冶炼/铝加工行业的A股个股复权收盘价等权平均构造的日收盘点位，基点可任选；行业成分随分类变化，不含固定代码清单；若当日无有效成分或价格则缺失；仅作共同铝成本侧基准，不作目标股票池筛选。"
+      },
+      "daily_update_variables": [
+        "STOCK_CLOSE",
+        "AL_PROXY_CLOSE"
+      ],
+      "daily_change_mechanism": "每个交易日新增的STOCK_CLOSE和AL_PROXY_CLOSE改变个股日收益、铝成本代理日收益、120日滚动负向暴露估计以及铝成本代理60日涨跌幅；即使没有新的低频财务披露，新增日频价格观测仍会改变信号值。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；滚动beta窗口为截至观察日的120个交易日，最少60个配对有效日收益；铝成本变动窗口为截至观察日的60个交易日；AL_PROXY_CLOSE按观察日收盘后可得版本对齐；2020-01-01之前原始记录不读取；窗口不足、代理缺失或收益不可计算时保留缺失。",
+      "comparison": "横截面比较原始信号：MAX(0, -滚动铝成本暴露β) × 铝成本代理60日跌幅。数值越高表示在铝成本代理下行时，具有更强负向铝成本敏感性的股票预期毛利改善更大；负值表示铝成本代理上行且尚未通过黏性售价重置传导，预期成本压力更大。基准为同一铝行业等权组合，所有股票共用该成本冲击，个股差异来自自身滚动β。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文仅讨论两片罐与宝钢包装案例，本因子将其推广为铝密集型下游制造商的统一口径；保留铝为主要成本项、售价按合同或招标周期黏着、成本变动与售价重置存在时间差等必要条件。",
+        "由于Wind摘要未提供可核验的日频铝价、调价重置价、铝成本占收入比重和套保比例，本重构以A股铝冶炼/铝加工等权组合日收盘点位作为铝成本侧共同冲击代理；该代理可能混入需求、市场风险和其他行业冲击，属于可观测的简化研究约定。",
+        "滚动负向敏感度被解释为铝成本渠道暴露与价格传导滞后的净结果；若公司套保充分、定价权强或铝成本占比很低，其负向敏感度可能较低甚至为正，MAX(0,-β)会将其暴露截断为0，可能低估或漏掉部分适用公司。",
+        "60个交易日铝成本代理涨跌幅用于近似原文所述季度或招标周期的成本变动窗口，并非公司实际合同重置日；公司实际调价时点与频率不可得时不作虚构，仅以统一窗口构造可比信号。",
+        "不直接使用营业成本/营业收入作为成本强度尺度，以避免依赖此前SQL预检失败或不可核验的财务表字段；成本暴露的幅度由个股收益对铝成本代理的滚动β承担。",
+        "AL_PROXY_CLOSE仅用于构造公共基准，不用于筛选目标股票池；行业分类变更或成分缺失时基准可能缺失，不插值、不用固定代码或案例值替代。",
+        "STOCK_CLOSE采用复权序列以降低拆股送转和分红造成的伪收益；若供应商复权因子缺失，该股票对应日期保留缺失。",
+        "该因子是成本传导滞后和价格黏性的日频代理，不是直接单罐利润或毛利率预测；预期方向依赖市场对成本冲击与售价重置时差的定价不充分，原文未提供回测证据。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": "两片罐国内涨价落地，盈利显著改善。受 26Q1 铝材均价上涨推动，26Q2 罐价上调，成功传导成本。得益于 26Q2 铝价保持平稳，因此26Q2 利润端能够完全体现 25 年底招标价格上涨带来的盈利改善。截至8 月 26 号铝价均价 23429 元/吨，环比 Q2 均价下降 809 元/吨，而 26Q3罐价环比持平，Q3 国内单罐利润有望环比走阔。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "adjustment": "Plan 2在Oracle SQL预检中因表或视图不存在失败，且Plan 1已确认日频铝价、调价重置价、铝成本占收入比重和套保比例缺少匹配的结构化字段。本版保留AluminumCostStickyPriceMargin名称、candidate_0001和经济机制，改用更窄且可核验的物理路径：仅依赖日行情与申万行业分类构造的铝行业等权公共基准，不再依赖利润表字段和AShareIndustriesClassView等此前失败表；以个股收益对铝成本代理的120日滚动负向β衡量成本暴露与价格黏性净效应，并以铝成本代理60日涨跌幅作为成本冲击项。该调整不借用案例公司数值、不设固定代码清单、不假设套保比例或调价重置价可得，仍体现“共同铝成本冲击×个股成本暴露×售价黏性/传导滞后”的核心机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出了完整的投资判断（Q3国内单罐利润环比走阔，因此盈利上修）以及可观测的传导机制（铝材均价变动，之后罐价按招标或合同周期重置，单罐利润等于已生效罐价减去当期铝耗成本）。铝价有真实的日频来源（SHFE铝或A00现货），而罐价按季度重置带来的价格黏性正是该机制的经济内容，并非机械沿用旧值；各公司的铝成本占比与调价时点不同，因此同一天铝价变动会形成可比且有差异的截面。",
+          "generalization": {
+            "core_mechanism": "铝材成本变动与两片罐售价重置不同步：在售价黏性期内，铝价下行直接扩大单罐毛利；铝价上行则在下一轮招标调价中向后传导。单罐利润的方向由“已生效售价减去当期铝价乘以单位铝耗”决定。",
+            "generalized_logic": "把案例公司替换为任一以铝为主要原材料、产品售价按合同或招标周期重置的金属包装或其他铝密集型下游制造商，用其自身铝成本占营业成本比重、调价重置节奏以及可得的铝价，构造同一经济口径的单位毛利弹性；机制成立的前提是成本可传导到售价但传导滞后，而非铝价本身涨跌方向。",
+            "removed_constraints": [
+              "解除“宝钢包装”单一主体限制：机制依赖的是个股成本敞口与价格黏性，凡是披露成本结构或产品价格的同类公司都可按同一口径计算。",
+              "解除“两片罐”品类与A股范围限制：金属包装以及铝密集型下游制造（售价重置较慢的铝加工、铝制零部件等）具有同一传导结构。",
+              "解除“26Q1至26Q3”具体季度限制：改为按各公司自身合同或招标重置时点对齐的滚动窗口，并保留原文强调的成本与售价重置之间的时间差。"
+            ],
+            "retained_constraints": [
+              "必须保留铝材为主要成本项这一业务口径，否则成本腿不存在。",
+              "必须保留产品售价按合同或招标周期重置、短期内黏着的特征，这是单罐利润走阔的必要条件。",
+              "必须保留成本变动与售价重置之间的时间差，不能简化为铝价单因子方向判断。",
+              "必须保留国内与海外产能或销售结构差异对成本敞口的影响，以便按各公司自身口径计算。"
+            ],
+            "proxies": [
+              "铝价：SHFE铝主力合约或A00铝现货日均价，日频可得，用于刻画成本腿。",
+              "单位铝耗或铝成本占营业成本比重：取自年报成本拆分或行业单位耗铝量估计，用于刻画个股成本敞口；在产品结构剧变或大规模套保时失效。",
+              "产品售价：季度或年度合同价、招标价以及行业协会报价，作为阶梯变量；缺失时使用最近一次公告价并标注陈旧程度，不用插值生成。",
+              "单位毛利弹性代理：铝价日变动乘以铝成本占收入比重，再结合价格重置黏性标识（距上次调价时间），用于把日频成本变动映射到利润弹性。"
+            ],
+            "daily_driver": "每日铝现货或期货价格的新增变动，以及由此相对各公司已生效合同价形成的价差变化。",
+            "cross_section": "各公司铝成本占营业成本比重（或单位产品铝耗）、产品调价的重置时点与频率、是否进行套期保值、国内与海外产能占比，决定同一铝价变动下单位毛利弹性的大小。"
+          }
+        }
+      ],
+      "definition_sha256": "dfd8b38a529ef25800d4d1d6ff6ae5600c647f418ff00afa040b148c753b426f",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "AluminumCostStickyPriceMargin",
+            "entity": "具有可核验的铝成本占收入比重、当前售价对应的铝价重置基准、套保比例，并存在按合同或招标周期重置售价的铝密集型下游制造商",
+            "family": "成本传导滞后与价格黏性",
+            "logic": "原文判断铝材成本变化与两片罐售价重置不同步：售价按合同或招标周期黏着，当期铝价相对当前有效售价所隐含的铝价基准下行时，单罐毛利先改善；铝价上行则在后续调价中才传导。推广到任一铝密集型下游制造商，当前有效售价隐含了上一次调价时的铝成本基准，日频铝价变动只先改变成本腿，售价在下次重置前不变，因此预期单位营收毛利改善为铝成本占收入比重乘以当前铝价相对重置基准的跌幅，并扣除套保部分。个股差异来自铝成本占收入比重、套保比例、当前售价对应的调价时点和重置基准铝价；铝价本身同向变化，但只有高敞口、低套保、重置基准铝价高于当前铝价的公司获得更大的正向利润弹性。",
+            "formula": "AL_COST_SHARE * (1 - HEDGE_RATIO) * (AL_PRICE_LAST_RESET - AL_PRICE_DAILY) / AL_PRICE_LAST_RESET",
+            "operators": {},
+            "inputs": {
+              "AL_PRICE_DAILY": "每只股票观察日之前最近一个已公布交易日的铝基准价，优先使用SHFE铝主力或前月结算价，或A00铝现货日均价，单位元/吨，日频；若观察日无新价格则沿用最近可得交易日的真实价格，不插值；所有股票使用同一市场基准口径，区域定价差异通过公司重置价与成本占比体现。",
+              "AL_PRICE_LAST_RESET": "该股当前有效产品售价对应合同、招标或公告调价生效日的铝基准价，单位元/吨，低频阶梯变量；若存在多个合同或产品，按收入权重加权；取观察日已实际可得的最近一次重置价，不采用未来信息，不插值。",
+              "AL_COST_SHARE": "该股最近披露的铝材成本占营业收入比重，小数；由年报或季报成本拆分、主营业务构成及分地区收入结构按收入权重汇总得到，包含国内与海外产能或销售结构差异；取观察日已披露的最新报告期，不插值。",
+              "HEDGE_RATIO": "该股最近披露的铝价套期保值覆盖比例，小数，0到1；来自衍生品套保或风险管理披露；未披露视为缺失而不假定为零。"
+            },
+            "daily_update_variables": [
+              "AL_PRICE_DAILY"
+            ],
+            "daily_change_mechanism": "每个交易日新增的AL_PRICE_DAILY改变当前铝价与当前有效售价所隐含铝价基准之间的价差；该价差乘以个股铝成本占收入比重和未套保比例，形成当日变化的预期单位营收毛利改善幅度。新增日频铝价必须实际进入公式才能改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；AL_PRICE_DAILY为观察日之前最近可得交易日价格；AL_PRICE_LAST_RESET、AL_COST_SHARE和HEDGE_RATIO为观察日已实际可得的最新低频快照；2020-01-01之前不读取，窗口或披露不足时保留缺失。",
+            "comparison": "横截面比较各股预期单位营收毛利改善幅度：AL_COST_SHARE*(1-HEDGE_RATIO)*(AL_PRICE_LAST_RESET-AL_PRICE_DAILY)/AL_PRICE_LAST_RESET。数值越高表示当前铝价低于当前有效售价隐含的铝价基准且个股铝成本敞口越大，预期毛利率改善越大；负值表示成本上行尚未通过售价重置传导。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅讨论两片罐与宝钢包装案例，本因子将其推广为铝密集型下游制造商的统一口径；保留铝为主要成本项、售价按合同或招标周期黏着重置、成本与售价重置存在时间差等必要条件。",
+              "AL_COST_SHARE使用收入口径而非总成本口径；若原始披露仅有成本占比，需用营业收入和成本数据换算后再作为输入，无法换算时保留缺失。",
+              "当前有效售价在下次调价前保持不变是该机制的价格黏性假设；一旦公司公告新调价，AL_PRICE_LAST_RESET和对应基准价应更新。",
+              "HEDGE_RATIO仅来自可核验披露；未披露套保比例的公司不假定为零，以避免高估成本敞口。",
+              "国内与海外结构差异通过AL_COST_SHARE的分地区收入权重及AL_PRICE_LAST_RESET的多合同加权进入，不另设行业或股票池限制。",
+              "该因子是盈利弹性代理而非直接收益预测；预期方向依赖市场对成本传导滞后的定价不充分，原文未提供回测证据。",
+              "铝价日频数据以观察日前可得版本对齐，避免使用未来价格；低频财务与合同数据按公告实际可得时点对齐。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "4addec982d54dbceef412c5a0f496767ddfaeef7643c17be5efe7f5e5b988116"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "AL_PRICE_DAILY：wind_catalog 中未找到可按日取得 SHFE 铝主力/前月结算价或 A00 铝现货日均价等统一市场铝基准价的商品期货或现货价格字段，无法构造日频铝价驱动变量。",
+              "AL_PRICE_LAST_RESET：未找到结构化字段可提供产品合同、招标或公告调价的生效日及其对应铝基准价；公告类表仅有公告日期、标题或摘要，不能按定义可靠重建当前有效售价所隐含的铝价重置基准。",
+              "AL_COST_SHARE：AShareSalesSegment 虽有主营业务项目、成本和收入字段，但未提供可识别“铝材成本”的原材料成本拆分口径；AShareIncome 等仅有营业成本或营业收入总额，无法按定义计算铝材成本占营业收入比重。",
+              "HEDGE_RATIO：未找到可核验的铝价套期保值覆盖比例字段；公告文本类字段不足以按定义结构化提取 0 到 1 的套保覆盖比例。",
+              "由于日频必需驱动变量 AL_PRICE_DAILY 及低频快照 AL_PRICE_LAST_RESET、AL_COST_SHARE、HEDGE_RATIO 均缺少与定义口径一致的业务字段，本因子 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：AL_PRICE_DAILY：wind_catalog 中未找到可按日取得 SHFE 铝主力/前月结算价或 A00 铝现货日均价等统一市场铝基准价的商品期货或现货价格字段，无法构造日频铝价驱动变量。；AL_PRICE_LAST_RESET：未找到结构化字段可提供产品合同、招标或公告调价的生效日及其对应铝基准价；公告类表仅有公告日期、标题或摘要，不能按定义可靠重建当前有效售价所隐含的铝价重置基准。；AL_COST_SHARE：AShareSalesSegment 虽有主营业务项目、成本和收入字段，但未提供可识别“铝材成本”的原材料成本拆分口径；AShareIncome 等仅有营业成本或营业收入总额，无法按定义计算铝材成本占营业收入比重。；HEDGE_RATIO：未找到可核验的铝价套期保值覆盖比例字段；公告文本类字段不足以按定义结构化提取 0 到 1 的套保覆盖比例。；由于日频必需驱动变量 AL_PRICE_DAILY 及低频快照 AL_PRICE_LAST_RESET、AL_COST_SHARE、HEDGE_RATIO 均缺少与定义口径一致的业务字段，本因子 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "AluminumCostStickyPriceMargin",
+            "entity": "具备至少60个配对交易日收益、有效铝行业公共基准价格以及同报告期营业成本和营业收入数据的股票；不限定行业或固定代码，行业仅用于构造公共基准。",
+            "family": "成本传导滞后与价格黏性",
+            "logic": "原文判断铝材成本变化与两片罐售价重置不同步：售价按合同或招标周期黏着，铝价下行时单罐毛利先改善，铝价上行则在后续调价中才传导。由于缺少可核验的日频铝价、调价重置价、铝成本占收入比重和套保比例，本重构用A股铝冶炼/铝加工等权组合的日收益作为铝成本侧共同冲击的可观测代理；用个股收益对该代理的滚动负向敏感度衡量其成本渠道暴露和价格传导滞后，负向敏感度越高说明铝成本代理上行时该股越受损、下行时越受益；再用最新披露的同报告期营业成本/营业收入作为成本强度尺度。个股差异来自滚动负向铝成本暴露和自身成本强度：同一铝成本代理冲击下，历史负向敏感度高且成本强度高的股票获得更大的预期毛利改善或更小的成本上行伤害。",
+            "formula": "max(0, -rolling_cov(pct_change(STOCK_CLOSE), pct_change(AL_PROXY_CLOSE), 120) / rolling_var(pct_change(AL_PROXY_CLOSE), 120)) * (OPERATING_COST / OPERATING_REVENUE) * (-pct_change(AL_PROXY_CLOSE))",
+            "operators": {
+              "MAX": "逐元素取 max(0, x)；x缺失则结果缺失；用于只保留历史收益对铝成本代理冲击呈负向敏感的成本渠道暴露。",
+              "PCT_CHANGE": "对输入序列按股票分别计算一阶简单收益率 x_t/x_{t-1}-1，间隔1个交易日；前值缺失或为0时返回缺失；不填充、不插值。",
+              "ROLLING_COV": "对每只股票，在截至观察日的120个交易日窗口内计算 pct_change(STOCK_CLOSE) 与 pct_change(AL_PROXY_CLOSE) 的样本协方差；min_periods=60个配对有效收益，ddof=1；不足60个或零方差导致不可计算时返回缺失；不分组。",
+              "ROLLING_VAR": "对每只股票，在截至观察日的120个交易日窗口内计算 pct_change(AL_PROXY_CLOSE) 的样本方差；min_periods=60，ddof=1；有效值不足60个或方差为0时返回缺失；不分组。"
+            },
+            "inputs": {
+              "STOCK_CLOSE": "个股日收盘价，人民币元，日频；按供应商复权因子调整拆股送转和分红，形成可比收益序列；观察日收盘后可得；缺失或前值缺失时不插值。",
+              "AL_PROXY_CLOSE": "公共基准：A股铝冶炼/铝加工行业等权组合的日收盘点位，由上游按每个观察日已生效的申万或Wind行业分类构造，使用当日可得个股复权收盘价等权平均，基点可任选；行业成分随分类变化，不含固定代码清单；若当日无有效成分或价格则缺失；仅作共同成本侧基准，不作目标股票池筛选。",
+              "OPERATING_COST": "个股最新已披露合并利润表同一报告期的营业成本，人民币元，低频；按公告实际可得时点对齐到观察日，不使用未来修正；与OPERATING_REVENUE同一报告期和口径；缺失则因子缺失。",
+              "OPERATING_REVENUE": "个股最新已披露合并利润表同一报告期的营业收入，人民币元，低频；与OPERATING_COST同一报告期和口径；按公告实际可得时点对齐；缺失或非正时因子缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_CLOSE",
+              "AL_PROXY_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的STOCK_CLOSE和AL_PROXY_CLOSE改变一阶收益、120日滚动协方差与方差，以及当日铝成本代理收益；即使营业成本/营业收入固定，新增日频价格观测仍会改变滚动暴露估计和当日成本冲击项，从而改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；滚动窗口为截至观察日的120个交易日，最少60个有效配对收益；营业成本与营业收入取观察日已实际披露的同一最新报告期快照；2020-01-01之前记录不读取；窗口或披露不足时保留缺失。",
+            "comparison": "横截面比较原始信号：max(0, -滚动铝成本暴露) × 同报告期营业成本/营业收入 × 当日铝成本代理收益的负值。数值越高表示在铝成本代理下行时预期毛利改善更大，或在铝成本代理上行时预期成本伤害更小；成本暴露股在铝成本代理上行时信号为负，表示调价前预期承压。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅讨论两片罐与宝钢包装案例，本因子将其推广为铝密集型下游制造商的统一口径；保留铝为主要成本项、售价按合同或招标周期黏着、成本变动与售价重置存在时间差等必要条件。",
+              "由于Wind摘要未提供可核验的日频铝价、调价重置价、铝成本占收入比重和套保比例，本重构以A股铝冶炼/铝加工等权组合日收益作为铝成本侧共同冲击代理；该代理可能混入需求、市场风险和其他行业冲击，属于可观测的简化研究约定。",
+              "滚动负向敏感度被解释为铝成本渠道暴露与价格传导滞后的净结果；若公司套保充分、定价权强或铝成本占比很低，其负向敏感度可能较低甚至为正，max(0, -beta)会将其暴露截断为0，可能低估或漏掉部分适用公司。",
+              "营业成本/营业收入是总成本强度的广义代理，不是铝成本占收入比重；它仅用于缩放同一铝成本暴露下的毛利敏感度，识别铝敏感性的任务主要由滚动负向铝成本暴露承担。",
+              "AL_PROXY_CLOSE由行业分类构造等权组合，行业仅用于构造公共基准而非筛选目标股票池；行业分类变更或成分缺失时基准可能缺失，不插值、不用固定代码替代。",
+              "财务字段按观察日实际可得的公告版本对齐，同一报告期的营业成本和营业收入必须同时可得；不使用未来修正值，不以全样本最新值回填。",
+              "股票收盘价采用复权序列以降低拆股送转和分红造成的伪收益；若供应商复权因子缺失，该股票对应日期保留缺失。",
+              "该因子是成本传导滞后和价格黏性的日频代理，不是直接单罐利润或毛利率预测；预期方向依赖市场对成本冲击与售价重置时差的定价不充分，原文未提供回测证据。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Plan 1失败于AL_PRICE_DAILY、AL_PRICE_LAST_RESET、AL_COST_SHARE、HEDGE_RATIO均无匹配的Wind结构化字段。本版保留AluminumCostStickyPriceMargin名称、candidate_0001和经济机制，改用可实现的物理路径：以A股铝冶炼/铝加工等权组合日收盘价构造AL_PROXY_CLOSE，作为日频铝成本侧共同冲击代理；以个股收益对该代理的120日滚动负向协方差/方差比率衡量成本渠道暴露和传导滞后；以最新同报告期营业成本/营业收入作为成本强度尺度。该调整不借用案例公司数值、不设固定代码清单、不假设套保比例或调价重置价可得，仍体现“共同铝成本冲击×个股成本暴露×售价黏性/传导滞后”的核心机制。",
+            "definition_sha256": "bfb9be1f1f5f11b2b6b62f75ff81325223a0c1976326ae9f0e6f4103faf8d86b"
+          },
+          "adjustment": "Plan 1失败于AL_PRICE_DAILY、AL_PRICE_LAST_RESET、AL_COST_SHARE、HEDGE_RATIO均无匹配的Wind结构化字段。本版保留AluminumCostStickyPriceMargin名称、candidate_0001和经济机制，改用可实现的物理路径：以A股铝冶炼/铝加工等权组合日收盘价构造AL_PROXY_CLOSE，作为日频铝成本侧共同冲击代理；以个股收益对该代理的120日滚动负向协方差/方差比率衡量成本渠道暴露和传导滞后；以最新同报告期营业成本/营业收入作为成本强度尺度。该调整不借用案例公司数值、不设固定代码清单、不假设套保比例或调价重置价可得，仍体现“共同铝成本冲击×个股成本暴露×售价黏性/传导滞后”的核心机制。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "less_oper_cost",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AluminumCostStickyPriceMargin",
+            "entity": "具备至少60个配对交易日收益、有效铝行业公共基准价格及完整120日滚动估计所需数据的股票；不限定行业或固定代码，行业仅用于构造公共基准。",
+            "family": "成本传导滞后与价格黏性",
+            "logic": "原文判断铝材成本变化与两片罐售价重置不同步：售价按合同或招标周期黏着，铝价下行时单罐毛利先改善，铝价上行则在后续调价中才传导。由于缺少可核验的日频铝价、调价重置价、铝成本占收入比重和套保比例，本重构用A股铝冶炼/铝加工等权组合的日收盘点位作为铝成本侧共同冲击的可观测代理；用个股日收益对该代理日收益的滚动负向敏感度衡量其成本渠道暴露和价格传导滞后的净结果。负向敏感度越高，说明铝成本代理上行时该股越受损、下行时越受益。再将滚动负向暴露乘以铝成本代理最近60个交易日的涨跌幅负值，得到预期毛利冲击：当铝成本代理下行时，高负向暴露股票获得更大的正向毛利改善；当铝成本代理上行时，高负向暴露股票承受更大的未传导成本压力。个股差异来自各股自身收益对同一铝成本代理的滚动负向敏感度，而非行业筛选或固定代码清单。",
+            "formula": "MAX(0, -ROLLING_BETA(PCT_CHANGE(STOCK_CLOSE, 1), PCT_CHANGE(AL_PROXY_CLOSE, 1), 120)) * (-PCT_CHANGE(AL_PROXY_CLOSE, 60))",
+            "operators": {
+              "MAX": "逐元素取 max(0, x)；x缺失则结果缺失；用于只保留历史收益对铝成本代理冲击呈负向敏感的成本渠道暴露。",
+              "PCT_CHANGE": "对每个股票或公共基准按观察日t计算 x_t / x_{t-n} - 1，n为第二参数；n=1为日简单收益，n=60为60个交易日收益；若x_{t-n}缺失或为0，返回缺失；不填充、不插值、不跨股票分组；AL_PROXY_CLOSE为公共序列，所有股票使用同一值。",
+              "ROLLING_BETA": "对每只股票，在截至观察日的120个交易日窗口内，以PCT_CHANGE(STOCK_CLOSE,1)为因变量、PCT_CHANGE(AL_PROXY_CLOSE,1)为自变量，计算样本协方差除以样本方差；min_periods=60个配对有效日收益，ddof=1；若配对不足、方差为0或任一序列缺失，返回缺失；不分组，股票间独立估计。"
+            },
+            "inputs": {
+              "STOCK_CLOSE": "个股日收盘价，人民币元，日频；使用供应商复权因子调整拆股送转和分红，形成可比收益序列；观察日收盘后可得；缺失或前值缺失时不插值。",
+              "AL_PROXY_CLOSE": "公共基准：由上游按每个观察日已生效的申万行业分类，将属于铝冶炼/铝加工行业的A股个股复权收盘价等权平均构造的日收盘点位，基点可任选；行业成分随分类变化，不含固定代码清单；若当日无有效成分或价格则缺失；仅作共同铝成本侧基准，不作目标股票池筛选。"
+            },
+            "daily_update_variables": [
+              "STOCK_CLOSE",
+              "AL_PROXY_CLOSE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的STOCK_CLOSE和AL_PROXY_CLOSE改变个股日收益、铝成本代理日收益、120日滚动负向暴露估计以及铝成本代理60日涨跌幅；即使没有新的低频财务披露，新增日频价格观测仍会改变信号值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；滚动beta窗口为截至观察日的120个交易日，最少60个配对有效日收益；铝成本变动窗口为截至观察日的60个交易日；AL_PROXY_CLOSE按观察日收盘后可得版本对齐；2020-01-01之前原始记录不读取；窗口不足、代理缺失或收益不可计算时保留缺失。",
+            "comparison": "横截面比较原始信号：MAX(0, -滚动铝成本暴露β) × 铝成本代理60日跌幅。数值越高表示在铝成本代理下行时，具有更强负向铝成本敏感性的股票预期毛利改善更大；负值表示铝成本代理上行且尚未通过黏性售价重置传导，预期成本压力更大。基准为同一铝行业等权组合，所有股票共用该成本冲击，个股差异来自自身滚动β。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅讨论两片罐与宝钢包装案例，本因子将其推广为铝密集型下游制造商的统一口径；保留铝为主要成本项、售价按合同或招标周期黏着、成本变动与售价重置存在时间差等必要条件。",
+              "由于Wind摘要未提供可核验的日频铝价、调价重置价、铝成本占收入比重和套保比例，本重构以A股铝冶炼/铝加工等权组合日收盘点位作为铝成本侧共同冲击代理；该代理可能混入需求、市场风险和其他行业冲击，属于可观测的简化研究约定。",
+              "滚动负向敏感度被解释为铝成本渠道暴露与价格传导滞后的净结果；若公司套保充分、定价权强或铝成本占比很低，其负向敏感度可能较低甚至为正，MAX(0,-β)会将其暴露截断为0，可能低估或漏掉部分适用公司。",
+              "60个交易日铝成本代理涨跌幅用于近似原文所述季度或招标周期的成本变动窗口，并非公司实际合同重置日；公司实际调价时点与频率不可得时不作虚构，仅以统一窗口构造可比信号。",
+              "不直接使用营业成本/营业收入作为成本强度尺度，以避免依赖此前SQL预检失败或不可核验的财务表字段；成本暴露的幅度由个股收益对铝成本代理的滚动β承担。",
+              "AL_PROXY_CLOSE仅用于构造公共基准，不用于筛选目标股票池；行业分类变更或成分缺失时基准可能缺失，不插值、不用固定代码或案例值替代。",
+              "STOCK_CLOSE采用复权序列以降低拆股送转和分红造成的伪收益；若供应商复权因子缺失，该股票对应日期保留缺失。",
+              "该因子是成本传导滞后和价格黏性的日频代理，不是直接单罐利润或毛利率预测；预期方向依赖市场对成本冲击与售价重置时差的定价不充分，原文未提供回测证据。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Plan 2在Oracle SQL预检中因表或视图不存在失败，且Plan 1已确认日频铝价、调价重置价、铝成本占收入比重和套保比例缺少匹配的结构化字段。本版保留AluminumCostStickyPriceMargin名称、candidate_0001和经济机制，改用更窄且可核验的物理路径：仅依赖日行情与申万行业分类构造的铝行业等权公共基准，不再依赖利润表字段和AShareIndustriesClassView等此前失败表；以个股收益对铝成本代理的120日滚动负向β衡量成本暴露与价格黏性净效应，并以铝成本代理60日涨跌幅作为成本冲击项。该调整不借用案例公司数值、不设固定代码清单、不假设套保比例或调价重置价可得，仍体现“共同铝成本冲击×个股成本暴露×售价黏性/传导滞后”的核心机制。",
+            "definition_sha256": "dfd8b38a529ef25800d4d1d6ff6ae5600c647f418ff00afa040b148c753b426f"
+          },
+          "adjustment": "Plan 2在Oracle SQL预检中因表或视图不存在失败，且Plan 1已确认日频铝价、调价重置价、铝成本占收入比重和套保比例缺少匹配的结构化字段。本版保留AluminumCostStickyPriceMargin名称、candidate_0001和经济机制，改用更窄且可核验的物理路径：仅依赖日行情与申万行业分类构造的铝行业等权公共基准，不再依赖利润表字段和AShareIndustriesClassView等此前失败表；以个股收益对铝成本代理的120日滚动负向β衡量成本暴露与价格黏性净效应，并以铝成本代理60日涨跌幅作为成本冲击项。该调整不借用案例公司数值、不设固定代码清单、不假设套保比例或调价重置价可得，仍体现“共同铝成本冲击×个股成本暴露×售价黏性/传导滞后”的核心机制。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "sw_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_AluminumCostStickyPriceMargin(df):\n    \"\"\"\n    计算 AluminumCostStickyPriceMargin 日频因子。\n\n    公式：\n        MAX(0, -ROLLING_BETA(PCT_CHANGE(STOCK_CLOSE, 1),\n                             PCT_CHANGE(AL_PROXY_CLOSE, 1), 120))\n        * (-PCT_CHANGE(AL_PROXY_CLOSE, 60))\n\n    其中：\n    - STOCK_CLOSE 为个股复权收盘价；\n    - AL_PROXY_CLOSE 为按观察日已生效申万行业分类中铝相关行业股票\n      复权收盘价等权平均构造的公共铝成本代理；\n    - 滚动 beta 使用截至观察日 120 个交易日窗口，至少 60 个配对有效日收益，\n      样本协方差和样本方差均按 ddof=1 计算；\n    - 行业仅用于构造公共基准，不用于筛选目标股票池。\n\n    返回列：date、instrument、factor。\n    \"\"\"\n\n    # 显式声明并校验所需原始表及字段，保持传入 df 不变。\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_adjclose\"],\n        \"AShareSWIndustriesClass\": [\"s_info_windcode\", \"sw_ind_code\", \"entry_dt\", \"remove_dt\"],\n        \"AShareIndustriesCode\": [\"industriescode\", \"industriesname\", \"levelnum\", \"used\"],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise ValueError(\"输入 df 必须为字典，键为原始表名。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少原始表：{table}\")\n        if not isinstance(df[table], pd.DataFrame):\n            raise ValueError(f\"原始表 {table} 必须为 DataFrame。\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"原始表 {table} 缺少字段：{missing_cols}\")\n\n    nan = float(\"nan\")\n    inf = float(\"inf\")\n    start_date = pd.Timestamp(\"2020-01-01\")\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # ------------------------------------------------------------------\n    # 1. 交易日历：仅使用 2020-01-01 起的 A 股交易日。\n    # ------------------------------------------------------------------\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"trade_days\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\")\n    cal = cal.dropna(subset=[\"trade_days\"]).drop_duplicates()\n    cal = cal[cal[\"trade_days\"] >= start_date]\n    trading_days = (\n        cal.rename(columns={\"trade_days\": \"date\"})\n        .sort_values(\"date\")\n        .drop_duplicates(subset=[\"date\"])\n        .reset_index(drop=True)\n    )\n\n    if trading_days.empty:\n        return empty_result\n\n    min_trade_date = trading_days[\"date\"].min()\n    max_trade_date = trading_days[\"date\"].max()\n\n    # ------------------------------------------------------------------\n    # 2. 个股复权收盘价：仅保留 2020-01-01 起的交易日观测。\n    # ------------------------------------------------------------------\n    prices = df[\"AShareEODPrices\"][\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_adjclose\"]\n    ].copy()\n\n    prices[\"date\"] = pd.to_datetime(prices[\"trade_dt\"], errors=\"coerce\")\n    prices[\"instrument\"] = prices[\"s_info_windcode\"].astype(\"string\")\n    prices[\"close_adj\"] = pd.to_numeric(prices[\"s_dq_adjclose\"], errors=\"coerce\")\n\n    prices = prices.dropna(subset=[\"date\", \"instrument\"])\n    prices = prices[prices[\"date\"] >= start_date]\n    prices = prices[prices[\"date\"].isin(trading_days[\"date\"])]\n\n    # 每证券每日最多一条记录；排序后去重，避免依赖查询返回顺序。\n    prices = (\n        prices.sort_values([\"date\", \"instrument\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"first\")\n        .reset_index(drop=True)\n    )\n\n    # 后续窗口仅基于有有效复权收盘价的证券观测构建。\n    prices_obs = prices.dropna(subset=[\"close_adj\"]).copy()\n    if prices_obs.empty:\n        return empty_result\n\n    # ------------------------------------------------------------------\n    # 3. 识别铝冶炼/铝加工相关申万行业代码。\n    #    只按输入行业名称中是否含“铝”识别，不猜测枚举值、不硬编码行业代码。\n    # ------------------------------------------------------------------\n    industries = df[\"AShareIndustriesCode\"][\n        [\"industriescode\", \"industriesname\", \"levelnum\", \"used\"]\n    ].copy()\n    industries[\"industriescode\"] = industries[\"industriescode\"].astype(\"string\")\n    industries[\"industriesname\"] = industries[\"industriesname\"].astype(\"string\")\n\n    alum_name_mask = industries[\"industriesname\"].str.contains(\"铝\", na=False)\n    alum_codes = set(\n        industries.loc[alum_name_mask, \"industriescode\"].dropna().astype(str).tolist()\n    )\n\n    # ------------------------------------------------------------------\n    # 4. 行业分类历史区间：用于判断观察日某股票是否处于铝相关行业。\n    #    保留 entry_dt <= 观察日且 remove_dt 为空或晚于观察日的区间。\n    # ------------------------------------------------------------------\n    sw_class = df[\"AShareSWIndustriesClass\"][\n        [\"s_info_windcode\", \"sw_ind_code\", \"entry_dt\", \"remove_dt\"]\n    ].copy()\n\n    sw_class[\"instrument\"] = sw_class[\"s_info_windcode\"].astype(\"string\")\n    sw_class[\"sw_ind_code\"] = sw_class[\"sw_ind_code\"].astype(\"string\")\n    sw_class[\"entry_dt\"] = pd.to_datetime(sw_class[\"entry_dt\"], errors=\"coerce\")\n    sw_class[\"remove_dt\"] = pd.to_datetime(sw_class[\"remove_dt\"], errors=\"coerce\")\n\n    sw_class = sw_class.dropna(subset=[\"instrument\", \"entry_dt\"])\n    sw_class = sw_class[\n        (sw_class[\"entry_dt\"] <= max_trade_date)\n        & (\n            sw_class[\"remove_dt\"].isna()\n            | (sw_class[\"remove_dt\"] > min_trade_date)\n        )\n    ].copy()\n\n    alum_class = sw_class.loc[\n        sw_class[\"sw_ind_code\"].isin(alum_codes),\n        [\"instrument\", \"entry_dt\", \"remove_dt\", \"sw_ind_code\"],\n    ].copy()\n\n    # 仅用当日有有效正价格的铝行业股票构造公共基准。\n    proxy_obs = prices_obs.loc[\n        prices_obs[\"close_adj\"].notna() & (prices_obs[\"close_adj\"] > 0),\n        [\"date\", \"instrument\", \"close_adj\"],\n    ].copy()\n\n    if not alum_class.empty and not proxy_obs.empty:\n        # 行业区间与个股日观测按证券关联，再判断观察日是否落在区间内。\n        alum_obs_pairs = proxy_obs.merge(\n            alum_class, on=\"instrument\", how=\"inner\"\n        )\n        active_mask = (\n            (alum_obs_pairs[\"entry_dt\"] <= alum_obs_pairs[\"date\"])\n            & (\n                alum_obs_pairs[\"remove_dt\"].isna()\n                | (alum_obs_pairs[\"date\"] < alum_obs_pairs[\"remove_dt\"])\n            )\n        )\n        alum_obs = alum_obs_pairs.loc[\n            active_mask, [\"date\", \"instrument\", \"close_adj\"]\n        ].drop_duplicates(subset=[\"date\", \"instrument\"])\n    else:\n        alum_obs = pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"string\"),\n                \"close_adj\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    if not alum_obs.empty:\n        proxy_mean = (\n            alum_obs.groupby(\"date\", as_index=False)[\"close_adj\"]\n            .mean()\n            .rename(columns={\"close_adj\": \"al_proxy_close\"})\n        )\n    else:\n        proxy_mean = pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"al_proxy_close\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    # 公共铝成本代理序列：每个交易日保留一行，若当日无有效成分或价格则为 NaN。\n    proxy_df = trading_days.merge(proxy_mean, on=\"date\", how=\"left\")\n    proxy_df = proxy_df.sort_values(\"date\").reset_index(drop=True)\n\n    # PCT_CHANGE(AL_PROXY_CLOSE, 1) 与 PCT_CHANGE(AL_PROXY_CLOSE, 60)。\n    proxy_df[\"proxy_ret\"] = (\n        proxy_df[\"al_proxy_close\"] / proxy_df[\"al_proxy_close\"].shift(1) - 1.0\n    )\n    proxy_df[\"proxy_ret60\"] = (\n        proxy_df[\"al_proxy_close\"] / proxy_df[\"al_proxy_close\"].shift(60) - 1.0\n    )\n    proxy_df[[\"proxy_ret\", \"proxy_ret60\"]] = proxy_df[\n        [\"proxy_ret\", \"proxy_ret60\"]\n    ].replace([inf, -inf], nan)\n\n    # ------------------------------------------------------------------\n    # 5. 构建每只股票在其首末有效价格之间每个交易日的面板。\n    #    中间缺失交易日保留空价格，不插值；用于严格按交易日推进滚动窗口。\n    # ------------------------------------------------------------------\n    price_first_last = (\n        prices_obs.groupby(\"instrument\", as_index=False)[\"date\"]\n        .agg(first=\"min\", last=\"max\")\n        .reset_index(drop=True)\n    )\n\n    panel = trading_days.merge(price_first_last, how=\"cross\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"first\"]) & (panel[\"date\"] <= panel[\"last\"])\n    ].copy()\n    panel = panel.drop(columns=[\"first\", \"last\"])\n\n    panel = panel.merge(\n        prices_obs[[\"date\", \"instrument\", \"close_adj\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n    panel = panel.merge(\n        proxy_df[[\"date\", \"proxy_ret\", \"proxy_ret60\"]],\n        on=\"date\",\n        how=\"left\",\n    )\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n\n    # 个股日简单收益：按证券分组、按交易日排序后取前一日价格。\n    panel[\"stock_prev\"] = panel.groupby(\"instrument\", sort=False)[\"close_adj\"].shift(1)\n    panel[\"stock_ret\"] = panel[\"close_adj\"] / panel[\"stock_prev\"] - 1.0\n    panel[\"stock_ret\"] = panel[\"stock_ret\"].replace([inf, -inf], nan)\n\n    # ------------------------------------------------------------------\n    # 6. 滚动 beta：在截至观察日的 120 个交易日窗口内，\n    #    至少 60 个配对有效日收益，cov(stock_ret, proxy_ret) / var(proxy_ret)。\n    #    使用滚动和向量化实现，按证券独立计算。\n    # ------------------------------------------------------------------\n    valid_pair = panel[\"stock_ret\"].notna() & panel[\"proxy_ret\"].notna()\n\n    x_stock = panel[\"stock_ret\"].where(valid_pair, nan)\n    y_proxy = panel[\"proxy_ret\"].where(valid_pair, nan)\n\n    def _group_rolling_sum(series, window=120):\n        \"\"\"按 panel 中证券分组，对序列做 120 行滚动求和，并恢复原索引顺序。\"\"\"\n        return (\n            series.groupby(panel[\"instrument\"], sort=False)\n            .rolling(window=window, min_periods=1)\n            .sum()\n            .reset_index(level=0, drop=True)\n            .sort_index()\n        )\n\n    pair_count = _group_rolling_sum(valid_pair.astype(\"float64\"))\n    sum_x = _group_rolling_sum(x_stock)\n    sum_y = _group_rolling_sum(y_proxy)\n    sum_xy = _group_rolling_sum(x_stock * y_proxy)\n    sum_y2 = _group_rolling_sum(y_proxy * y_proxy)\n\n    # 样本协方差与样本方差，ddof=1。\n    cov_xy = (sum_xy - sum_x * sum_y / pair_count) / (pair_count - 1.0)\n    var_y = (sum_y2 - sum_y * sum_y / pair_count) / (pair_count - 1.0)\n\n    rolling_beta = cov_xy / var_y\n    rolling_beta = rolling_beta.where(\n        (pair_count >= 60.0) & (var_y > 0.0), nan\n    )\n    rolling_beta = rolling_beta.replace([inf, -inf], nan)\n\n    # MAX(0, -beta)：只保留历史收益对铝成本代理呈负向敏感的成本渠道暴露。\n    negative_exposure = (-rolling_beta).clip(lower=0.0)\n\n    # 铝成本代理 60 日涨跌幅的负值。\n    factor = negative_exposure * (-panel[\"proxy_ret60\"])\n\n    # 因子有效性仅取决于滚动 beta 是否可计算以及 proxy_ret60 是否可用；\n    # 不额外要求当日 close_adj 或当日 stock_ret 有效。\n    valid_factor = rolling_beta.notna() & panel[\"proxy_ret60\"].notna()\n    factor = factor.where(valid_factor, nan)\n    factor = factor.replace([inf, -inf], nan)\n\n    panel[\"factor\"] = factor\n\n    # ------------------------------------------------------------------\n    # 7. 输出：恰好 date、instrument、factor 三列，日频，每证券每日最多一行。\n    # ------------------------------------------------------------------\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out[out[\"date\"] >= start_date]\n    out = out.drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"first\")\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareSWIndustriesClass",
+            "columns": [
+              "s_info_windcode",
+              "sw_ind_code",
+              "entry_dt",
+              "remove_dt"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareIndustriesCode",
+            "columns": [
+              "industriescode",
+              "industriesname",
+              "levelnum",
+              "used"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.sw_ind_code AS \"sw_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\"\nFROM AShareSWIndustriesClass w;\n\nSELECT\n    w.industriescode AS \"industriescode\",\n    w.industriesname AS \"industriesname\",\n    w.levelnum AS \"levelnum\",\n    w.used AS \"used\"\nFROM AShareIndustriesCode w;\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "因子缺失条件额外依赖当日 close_adj 是否缺失，而公式只要求 ROLLING_BETA 在120日窗口内至少有60个配对有效收益且 proxy_ret60 可用；当前实现会在当日价格缺失但滚动 beta 与60日代理收益仍可计算的日期错误置为缺失，同时在前一日价格缺失导致当日 stock_ret 缺失时又未按同一规则处理，造成与算子定义不一致。应移除仅基于 close_adj 的强制缺失，统一按滚动 beta、配对有效收益（若算子要求当前配对收益有效则同时校验当前 stock_ret 与 proxy_ret）及 proxy_ret60 的有效性判定。"
+          }
+        ]
+      },
+      "source_report": "124_15820674_5539283265701702324.md",
+      "code_file": "AluminumCostStickyPriceMargin.py",
+      "sql_file": "AluminumCostStickyPriceMargin.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "c85001e4adb0f01d44204a2adabb866c73b4be4af82abf5576367361109111a6",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T080508_147925Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c85001e4adb0f01d44204a2adabb866c73b4be4af82abf5576367361109111a6",
+    "source_line_count": 260,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 3,
+    "Python_Generation": 2,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "124_15820674_5539283265701702324.md",
+  "source_index": 32
+}

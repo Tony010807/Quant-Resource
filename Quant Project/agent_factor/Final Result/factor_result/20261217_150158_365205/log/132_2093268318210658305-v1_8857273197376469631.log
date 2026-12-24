@@ -1,0 +1,100 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  132_2093268318210658305-v1_8857273197376469631.md
+研报编号  41 / 500
+开始时间  2026-12-17 16:39:23
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[16:39:23] 原文读取完成  7,377 字符（全文读取）
+[16:41:06] Discover  进入审核 9 个
+[16:42:57] Generalize_Review  审核通过 2 个
+[16:44:36] Quantify  完成量化 2 个
+
+最终因子
+  01. CashFlowCoveredDividendYield
+  02. FXTranslationEarningsSensitivity
+
+  [阶段耗时] 一、投资逻辑挖掘  313.53 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+
+  [通过] CashFlowCoveredDividendYield
+         → AShareCashFlow、AShareDividend、AShareEODPrices、AShareIncome
+
+  [未通过] FXTranslationEarningsSensitivity
+         → 未匹配到表
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  CashFlowCoveredDividendYield
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 replaces the unavailable AShareTTMHistory physical path with AShareCashFlow and AShareIncome, using report_period and ann_dt to prepare the same TTM operating cash flow and TTM net profit snapshots; formula, mechanism, and candidate coverage are unchanged. This addresses ORA-00942 by avoiding the missing table/view while preserving the cash-flow-covered dividend yield logic.
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  FXTranslationEarningsSensitivity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 USDCNY_PERIOD_START_LAST：wind_catalog 中无 USD/CNY 报告期起始汇率现货字段。；缺少 USDCNY_PERIOD_END_LAST：wind_catalog 中无 USD/CNY 报告期期末汇率现货字段。；缺少 USDCNY_DAILY_RETURN：wind_catalog 中无 USD/CNY 日频汇率或日变动字段。
+
+    [方案 2/3] Quantify ✗
+      原因：本轮仅重构 FXTranslationEarningsSensitivity。原文机制要求以外币汇率变动作为日频冲击，并结合个股汇兑损益或外币敞口形成截面敏感度。上一方案所需的 USD/CNY 报告期期初/期末汇率及日频汇率变动在可用 Wind 字段目录中无对应实现路径；现有目录仅提供 A 股财务、行情、资金流等数据，未提供可验证的汇率现货或日频变动字段。若改用个股日收益、资金流或市场交易数据代替汇率冲击，则会改变原文“汇率波动→汇兑损益→财务费用→净利润”的经济机制，不能作为同一因子的合理代理；若仅使用低频汇兑损益或财务费用数据，则缺少真实日频观测实际参与信号计算，不满足日频输出要求。因此该候选无法在不虚构汇率数据、不改变投资机制的前提下量化，予以拒绝。
+    [跳过] 2 个量化方案均无法匹配
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 1｜跳过 1｜失败 0
+[阶段耗时] 180.50 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] CashFlowCoveredDividendYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] CashFlowCoveredDividendYield  Python 生成  语义评价，详见 factor.json
+  因子耗时  1562.67 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1562.71 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 9  审核通过 2  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 235,659  输出 395,235  合计 630,894
+  总耗时      2056.76 秒
+================================================================

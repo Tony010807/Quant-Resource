@@ -1,0 +1,117 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399060_1788168263000_7604378299404269355.md
+研报编号  306 / 500
+开始时间  2026-12-19 14:21:10
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[14:21:10] 原文读取完成  12,100 字符（全文读取）
+[14:27:16] Discover  进入审核 13 个
+[14:28:46] Generalize_Review  审核通过 5 个
+[14:30:04] Quantify  完成量化 2 个
+
+最终因子
+  01. DividendYieldValueSupport
+  02. TurnoverWeightedBrokerageExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  533.95 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+[Wind 字段目录] 2 个因子，4 张表，157 个字段
+[Wind 字段目录] 1 个因子，4 张表，139 个字段
+
+  [通过] DividendYieldValueSupport
+         → AShareDividend、AShareEODPrices
+
+  [通过] TurnoverWeightedBrokerageExposure
+         → AShareEODPrices、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  DividendYieldValueSupport
+    [方案 1/3] Quantify ✓
+      候选表：AShareDividend、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  TurnoverWeightedBrokerageExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期（ann_dt）字段，无法按公告日实际可得版本将证券经纪业务收入（BROKERAGE_REVENUE）对齐到观察日，存在前视偏差；该表仅有报告期 report_period 与更新日期 opdate，opdate 为入库时间不能替代业务公告日，故 BROKERAGE_REVENUE 的可得时点无法表达。
+      补选后：AShareEODPrices、AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 2｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 147.45 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] DividendYieldValueSupport
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] DividendYieldValueSupport  Python 生成  语义评价，详见 factor.json
+  因子耗时  1521.69 秒
+
+[因子 2/2] TurnoverWeightedBrokerageExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] TurnoverWeightedBrokerageExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  1015.13 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2536.85 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 13  审核通过 5  量化 2
+  代码生成    保存 0  跳过 0  失败 2
+  因子计算    无已保存因子
+  Token用量   输入 201,237  输出 558,033  合计 759,270
+  总耗时      3218.26 秒
+================================================================

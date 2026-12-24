@@ -1,0 +1,126 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399617_1788246405000_4544041919920566388.md
+研报编号  337 / 500
+开始时间  2026-12-19 15:20:27
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:20:27] 原文读取完成  17,773 字符（全文读取）
+[15:22:42] Discover  进入审核 12 个
+[15:25:10] Generalize_Review  审核通过 3 个
+[15:26:11] Quantify  完成量化 2 个
+
+最终因子
+  01. CashDividendYieldShareholderReturn
+  02. TargetPriceUpsideValuationRepair
+
+  [阶段耗时] 一、投资逻辑挖掘  343.89 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+[Wind 字段目录] 2 个因子，3 张表，69 个字段
+
+  [通过] CashDividendYieldShareholderReturn
+         → AShareDividend、AShareEODPrices
+
+  [通过] TargetPriceUpsideValuationRepair
+         → AShareEODPrices、AShareStockRatingConsus
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  CashDividendYieldShareholderReturn
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareDividend
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  TargetPriceUpsideValuationRepair
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareStockRatingConsus
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 2｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 21.48 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] CashDividendYieldShareholderReturn
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  409.12 秒
+
+[因子 2/2] TargetPriceUpsideValuationRepair
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  215.58 秒
+
+已保存 2 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  624.77 秒
+
+── 计算层 · 进程异常 ──
+研报取数或计算失败：6_399617_1788246405000_4544041919920566388.md：A child process terminated abruptly, the process pool is not usable anymore
+
+四、全量因子计算
+================================================================
+[21:26:33] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] CashDividendYieldShareholderReturn
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareDividend__ex_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 7,153,348 行  缺失率 14.43%  最高同值占比 29.12%
+  数据读取  1.21 秒（含缓存）
+  输出文件  CashDividendYieldShareholderReturn_factor_values.parquet  8,359,713 行
+  Python 计算  26.927 秒
+  [成功]
+
+[因子 2/2] TargetPriceUpsideValuationRepair
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareStockRatingConsus__rating_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,820 个证券代码  有效 3,200,193 行  缺失率 67.41%  最高同值占比 0.03%
+  数据读取  1.23 秒（含缓存）
+  输出文件  TargetPriceUpsideValuationRepair_factor_values.parquet  9,818,340 行
+  Python 计算  18.074 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  85.08 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 3  量化 2
+  代码生成    保存 2  跳过 0  失败 0
+  因子计算    成功 2  复用 0  失败 0
+  Token用量   输入 63,342  输出 138,057  合计 201,399
+  总耗时      85.10 秒
+================================================================

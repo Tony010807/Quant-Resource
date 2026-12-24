@@ -1,0 +1,189 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399062_1788168352000_1362365820126075276.md
+研报编号  307 / 500
+开始时间  2026-12-19 14:27:26
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[14:27:26] 原文读取完成  29,156 字符（全文读取）
+[14:29:08] Discover  进入审核 9 个
+[14:30:52] Generalize_Review  审核通过 5 个
+[14:33:27] Quantify  完成量化 4 个
+
+最终因子
+  01. BrokerageTurnoverExposure
+  02. EquityInvestmentMarketBeta
+  03. MarginBalanceExposure
+  04. UnderwritingActivityExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  360.99 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 4 个因子
+[Wind 字段目录] 4 个因子，6 张表，347 个字段
+[Wind 字段目录] 2 个因子，8 张表，434 个字段
+[Wind 字段目录] 3 个因子，7 张表，366 个字段
+
+  [通过] BrokerageTurnoverExposure
+         → AShareEODPrices、AShareIncome
+
+  [通过] EquityInvestmentMarketBeta
+         → AShareBalanceSheet、AShareEODPrices、AShareIBrokerIndicator
+
+  [通过] MarginBalanceExposure
+         → AShareBalanceSheet、AShareIncome、AShareMarginTradeSum
+
+  [通过] UnderwritingActivityExposure
+         → AShareDescription、AShareIncome、AShareLeadUnderwriter
+
+[自动分组] 4 个因子 → 4 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/4 组] 1 个因子
+
+  BrokerageTurnoverExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareIBrokerIndicator、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/4 组] 1 个因子
+
+  EquityInvestmentMarketBeta
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareBalanceSheet
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少交易性金融资产中的股票投资字段：AShareBalanceSheet仅提供交易性金融资产总额(tradable_fin_assets)，没有按股票投资拆分的明细，无法重建TRADING_FINANCIAL_ASSETS_STOCK；缺少其他权益工具投资字段：AShareBalanceSheet仅提供其他权益工具(other_equity_tools)及其他权益工具:优先股(other_equity_tools_p_shr)，这些都是权益侧科目而非资产侧的其他权益工具投资，无法重建OCI_EQUITY_INVESTMENT
+      补选后：AShareEODPrices、AShareBalanceSheet、AShareIBrokerIndicator、AShareTTMAndMRQ
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少交易性金融资产中的股票投资(TRADING_FINANCIAL_ASSETS_STOCK)：AShareBalanceSheet仅有交易性金融资产总额tradable_fin_assets，没有按股票投资拆分的明细；AShareIBrokerIndicator的stocks(股票)为自营证券口径，与交易性金融资产中的股票投资口径不一致，不能替代；缺少其他权益工具投资(OCI_EQUITY_INVESTMENT)：所有候选表均无资产侧“其他权益工具投资”科目；AShareBalanceSheet的other_equity_tools为权益侧其他权益工具、fin_assets_avail_for_sale为旧准则可供出售金融资产，口径均不一致，无法重建该变量
+
+    [方案 2/3] Quantify ✓
+      调整：将原公式中不可得的交易性金融资产中的股票投资与其他权益工具投资替换为券商专用自营权益证券（stocks）作为权益投资敞口代理，并保留总资产分母；依据 previous_plans 的映射失败记录，AShareBalanceSheet 无资产侧其他权益工具投资且无股票投资拆分，而 AShareIBrokerIndicator 提供自营证券口径，经济上仍度量券商权益自营对市场收益的敏感度。
+      候选表：AShareEODPrices、AShareIBrokerIndicator、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/4 组] 1 个因子
+
+  MarginBalanceExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareMarginTradeSum、AShareIBrokerIndicator、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少融资融券利息收入字段：AShareIBrokerIndicator与AShareIncome均无融资融券利息收入明细，仅有net_int_inc(利息净收入)等总量口径，无法重建MARGIN_INTEREST_INCOME
+      补选后：AShareMarginTradeSum、AShareIBrokerIndicator、AShareIncome、AShareMarginTrade、AShareMarginShortFeeRate
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少融资融券利息收入(MARGIN_INTEREST_INCOME)：AShareIBrokerIndicator与AShareIncome均无个股融资融券利息收入明细，仅有int_inc(利息收入)、net_int_inc(利息净收入)、less_int_exp(利息支出)等总量口径，无法拆分出融资融券利息收入
+
+    [方案 2/3] Quantify ✓
+      调整：上一版因缺少个股融资融券利息收入字段失败。本版改用资产负债表或券商专用指标中的融出资金余额作为两融业务规模敞口，并以营业收入标准化；市场两融余额仍为日频规模冲击。该替代直接对应原文“期末两融规模同比+70%”的规模机制，避免依赖不可得的融资融券利息收入明细。费率下降作为共同抵消项不单独进入横截面公式，在假设中说明。
+      候选表：AShareMarginTradeSum、AShareBalanceSheet、AShareIBrokerIndicator、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/4 组] 1 个因子
+
+  UnderwritingActivityExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareLeadUnderwriter、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 修正 Plan 1 的物理字段错误：删除 AShareLeadUnderwriter 和 AShareIncome 中不存在且导致 ORA-00904 的 s_info_compcod 选择；改用可用的证券代码/主承销商标识，并在仅有主承销商名称时通过 AShareDescription 的公司全称或简称匹配上市主体。保留 UnderwritingActivityExposure 名称、candidate_0007、20日归属承销金额/营业收入的核心公式和经济机制。
+      候选表：AShareLeadUnderwriter、AShareDescription、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 4 个因子｜首方案通过 1｜重构通过 3｜跳过 0｜失败 0
+[阶段耗时] 261.06 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/4] BrokerageTurnoverExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] BrokerageTurnoverExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  1173.26 秒
+
+[因子 2/4] EquityInvestmentMarketBeta
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] EquityInvestmentMarketBeta  Python 生成  语义评价，详见 factor.json
+  因子耗时  3445.45 秒
+
+[因子 3/4] MarginBalanceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] MarginBalanceExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  670.40 秒
+
+[因子 4/4] UnderwritingActivityExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] UnderwritingActivityExposure  字段映射  ReviewBlocked: 实现未使用statement_type进行口径选择，而是在同一证券、报告期、公告日存在多个不同oper_rev时将其置为缺失。Wind AShareIncome通常包含合并报表与母公司报表等多口径，这会导致大量营业收入缺失，不符合“取观察日已公告的最新报告期营业收入”的定义。需要明确并应用statement_type的业务映射以选取正确的营业收入口径。
+  因子耗时  312.80 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  5601.95 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 9  审核通过 5  量化 4
+  代码生成    保存 0  跳过 1  失败 3
+  因子计算    无已保存因子
+  Token用量   输入 334,336  输出 933,379  合计 1,267,715
+  总耗时      6224.06 秒
+================================================================

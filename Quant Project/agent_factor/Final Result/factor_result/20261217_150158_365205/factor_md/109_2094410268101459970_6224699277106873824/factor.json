@@ -1,0 +1,661 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 5,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 11,
+    "started": 1797491419.4441702,
+    "tokens": "输入 130,146  输出 235,671  合计 365,817"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "顾家家居（603816.SH）境内需求与房地产周期",
+      "mechanism": "国内房地产持续深度调整导致家居需求承压，26H1境内营业收入同比下降12.71%；地产周期是境内收入的核心拖累变量。",
+      "causal_chain": "国内房地产深度调整→家居需求收缩→境内营收下降→总营收增长受拖累；地产企稳则内销修复。",
+      "observable_variables": [
+        "房地产销售面积/竣工面积",
+        "境内营业收入及同比",
+        "家居行业零售额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确房地产深度调整导致家居需求承压、境内收入下降，地产企稳则内销修复。可用每日重点城市商品房成交、地产政策/房贷利率更新刻画住房需求边际，并按公司境内收入或住房链产品敞口形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "国内房地产周期下行→家居需求收缩→境内收入下降→总营收增长受拖累；地产企稳则内销修复。",
+        "generalized_logic": "将顾家案例推广到家居、建材、耐用消费品等具有境内住房需求敞口的公司；用每日高频地产销售/政策变化作为需求冲击，按公司境内收入敞口形成同日可比信号。",
+        "removed_constraints": [
+          "解除顾家家居单一公司限制，机制可套用于具备境内家居/住房链需求敞口的股票。",
+          "解除26H1案例窗口，改用每日地产交易和政策观测。",
+          "解除家居行业限制，保留住房需求传导到耐用消费品收入的经济机制，可覆盖建材、家居、部分家电等。"
+        ],
+        "retained_constraints": [
+          "必须保留房地产开发/销售周期对家居需求的传导，不能简化为一般消费动量。",
+          "需要公司境内收入或住房链产品敞口数据，以形成个股差异。",
+          "每日地产交易数据必须真实可得，且与家居需求有经济联系。"
+        ],
+        "proxies": [
+          "30城/重点城市每日商品房成交面积及同比：捕捉住房需求边际，局限是城市结构、网签滞后和政策扰动。",
+          "每日房贷利率/首付政策/地产新闻事件：捕捉政策冲击，局限是政策到家居消费有滞后。",
+          "公司境内收入占比、新房相关产品占比：形成截面敞口，局限是披露低频和产品结构变化。"
+        ],
+        "daily_driver": "每日重点城市商品房成交面积、地产政策/房贷利率更新等住房需求边际信息。",
+        "cross_section": "各公司境内收入占比、住房链产品敞口、区域布局和新房/翻新需求敏感度不同，导致同一地产日度冲击下预期收入影响不同。"
+      }
+    },
+    {
+      "entity": "顾家家居（603816.SH）毛利率与原材料成本",
+      "mechanism": "原材料成本上涨、化工原材料涨价，26H1毛利率同比下降0.40pct，26Q2毛利率同比下降2.05pct，成本上行压制毛利和净利。",
+      "causal_chain": "原材料价格上涨→营业成本上升→毛利率下降→净利率和利润承压。",
+      "observable_variables": [
+        "主要原材料价格",
+        "营业成本",
+        "毛利率",
+        "26Q2毛利率同比",
+        "净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确原材料成本上涨、化工原材料涨价压制毛利率和净利率。可用每日主要原材料现货/期货价格变化刻画成本冲击，并按公司原材料成本占比、库存和提价能力形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格上行→营业成本上升→毛利率下降→净利率和利润承压。",
+        "generalized_logic": "推广到原材料成本可识别的制造业/耐用消费品公司；用每日大宗/化工原料价格变化作为成本冲击，按公司原料成本占比和传导能力形成截面信号。",
+        "removed_constraints": [
+          "解除顾家家居和26H1窗口限制。",
+          "解除家居行业限制，保留可识别原材料成本传导的制造业逻辑。",
+          "不要求原文列出的具体化工品，可用公司披露的主要原材料同口径价格。"
+        ],
+        "retained_constraints": [
+          "必须保留原材料价格→营业成本→毛利率的传导。",
+          "需要公司原材料成本占比或毛利率敏感性数据。",
+          "每日价格来源必须对应公司实际主要原材料，不能使用无关商品指数。"
+        ],
+        "proxies": [
+          "TDI/MDI、聚氨酯、钢材、木材、皮革等日度现货/期货价格：捕捉成本冲击，局限是公司配方、采购锁价和库存滞后。",
+          "公司原材料成本占比、历史毛利率对原料价格的敏感度：形成截面差异，局限是披露低频。",
+          "库存周转和套保披露：调节短期传导，局限是披露不完整。"
+        ],
+        "daily_driver": "每日主要原材料现货/期货价格变化。",
+        "cross_section": "各公司原材料成本占比、产品材料强度、库存和套保、提价能力不同，同一原料价格冲击下毛利影响不同。"
+      }
+    },
+    {
+      "entity": "顾家家居（603816.SH）汇兑损益与财务费用",
+      "mechanism": "人民币汇率波动导致汇兑损益变动，26H1财务费用0.96亿元、同比+493.24%，财务费用率同比+1.23pct，压制盈利。",
+      "causal_chain": "人民币汇率波动→汇兑损益变化→财务费用和期间费用率上升→净利率承压。",
+      "observable_variables": [
+        "人民币汇率",
+        "汇兑损益",
+        "财务费用",
+        "财务费用率",
+        "期间费用率",
+        "净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确人民币汇率波动通过汇兑损益影响财务费用和净利率。可用每日汇率变化刻画冲击，并按公司外币收入/成本、外币净敞口和套保程度形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "人民币汇率波动→汇兑损益变化→财务费用和期间费用率上升→净利率承压。",
+        "generalized_logic": "推广到有外币收入/成本或外币净敞口的上市公司；用每日汇率变化作为冲击，按公司外币净敞口和套保程度形成截面信号。",
+        "removed_constraints": [
+          "解除顾家家居、26H1和人民币单一货币限制。",
+          "解除家居行业限制，保留汇率→汇兑损益/财务费用的会计传导。",
+          "不要求原文的具体财务费用数值。"
+        ],
+        "retained_constraints": [
+          "必须保留汇率变动通过汇兑损益或外币折算影响利润的机制。",
+          "需要公司外币收入、成本、资产/负债或套保敞口数据。",
+          "每日汇率必须对应公司实际暴露币种。"
+        ],
+        "proxies": [
+          "每日USD/CNY及其他相关货币汇率：捕捉折算和交易冲击，局限是公司功能货币和套保未知。",
+          "海外收入占比、外币净负债/净资产的披露：形成截面敞口，局限是低频且不完整。",
+          "套保比例和衍生品披露：调节暴露，局限是披露有限。"
+        ],
+        "daily_driver": "每日相关货币兑人民币汇率变化。",
+        "cross_section": "各公司海外收入/成本币种错配、外币净敞口、套保比例和财务费用结构不同，同一汇率变动下汇兑损益影响不同。"
+      }
+    },
+    {
+      "entity": "顾家家居（603816.SH）控制权变更与盈峰集团协同",
+      "mechanism": "相关报告提出盈峰集团溢价收购入主，强强联合协同发展可期，控制权变更可能带来治理改善和业务协同。",
+      "causal_chain": "盈峰集团溢价收购入主→治理和资源协同→经营效率和估值预期改善。",
+      "observable_variables": [
+        "收购价格及溢价率",
+        "控股股东持股比例",
+        "管理层变动",
+        "协同收入/费用"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "控制权变更/战略投资者溢价入主可传导至治理与资源协同，事件本身驱动收益，不能删除。公告事件可按日追踪，并按交易溢价、投资者类型和产业相关性形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "控制权变更/战略投资者溢价入主→治理与资源协同→经营效率和估值预期改善。",
+        "generalized_logic": "推广到发生控制权转让、要约收购或战略投资者入主的上市公司；以公告事件为日频观测，按交易溢价、投资者类型和产业相关性形成截面差异。",
+        "removed_constraints": [
+          "解除顾家家居和盈峰集团特定主体限制。",
+          "解除2023年案例日期和家居行业限制。",
+          "解除单一交易限制，保留控制权变更事件本身。"
+        ],
+        "retained_constraints": [
+          "必须保留控制权变更/战略入主事件，不能删除事件只看估值。",
+          "需要公告日期、交易溢价、投资者身份和后续治理变化等必要信息。",
+          "事件驱动收益需按公告时点对齐，避免前视。"
+        ],
+        "proxies": [
+          "控制权转让/要约收购/战略入主公告事件：捕捉治理改善预期，局限是审批失败和协同不确定。",
+          "溢价率、投资者产业相关性和后续管理层变动：形成截面差异，局限是披露时点不一。",
+          "公告后股东持股和治理结构变化：验证协同，局限是低频。"
+        ],
+        "daily_driver": "每日公司控制权变更、要约收购、战略投资者入主及相关治理公告。",
+        "cross_section": "同日发生控制权变更的公司在交易溢价、投资者类型、产业协同、原治理质量和审批不确定性上不同；也可与无事件公司形成事件哑变量差异。"
+      }
+    },
+    {
+      "entity": "家居行业以旧换新政策",
+      "mechanism": "相关报告期待以旧换新政策成效释放，政策刺激家居更新需求，利好公司内外销。",
+      "causal_chain": "以旧换新政策落地→家居更新需求释放→行业零售额和公司收入改善。",
+      "observable_variables": [
+        "以旧换新政策补贴力度",
+        "家居行业零售额",
+        "公司境内销售收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s38"
+        },
+        {
+          "source_id": "report_s39"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "以旧换新政策通过更新需求影响家居零售和公司境内收入，政策事件可按日追踪。各公司境内收入占比、补贴覆盖品类和渠道区域不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "以旧换新政策落地→家居更新需求释放→行业零售额和公司境内收入改善。",
+        "generalized_logic": "推广到家居、家电等耐用消费品中以旧换新政策覆盖的公司；用每日政策公告/实施更新和区域补贴落地作为事件观测，按境内收入占比和产品补贴资格形成截面信号。",
+        "removed_constraints": [
+          "解除顾家家居单一公司限制。",
+          "解除2024年案例日期，保留政策事件本身。",
+          "可扩展到其他耐用消费品以旧换新政策覆盖对象，但保留补贴刺激更新需求的机制。"
+        ],
+        "retained_constraints": [
+          "必须保留以旧换新补贴政策事件和更新需求传导。",
+          "需要公司境内收入占比、产品是否在补贴目录、渠道/区域暴露数据。",
+          "每日政策信息必须真实可追踪，不能只用行业零售旧值。"
+        ],
+        "proxies": [
+          "每日/高频政策公告、补贴细则和地区实施进度：捕捉政策冲击，局限是政策预期和落地节奏。",
+          "家居/家电零售高频数据：辅助验证需求，局限是口径和频率。",
+          "公司境内收入占比、补贴品类收入占比、渠道区域分布：形成截面差异，局限是披露低频。"
+        ],
+        "daily_driver": "每日以旧换新政策公告、补贴细则、地区实施进度及相关高频零售数据更新。",
+        "cross_section": "各公司境内收入占比、补贴覆盖品类收入占比、渠道和区域布局不同，同一政策冲击下受益程度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "在国内房地产深度调整、家居行业转入存量竞争且境内收入下降的背景下，公司通过新市场、新客户开拓以及越南、墨西哥、印尼等海外基地建设，推动境外收入双位数增长并完善全球供应交付体系，从而对冲内销压力并支撑长期成长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有全球化布局对冲内销压力的投资传导，但境外收入、海外基地投产、新市场/新客户和自有品牌门店均为半年报或零散公告口径，无法形成每日新增观测；用汇率/出口或海外收入占比替代只捕捉海外敞口，不能刻画新市场/新客户/基地投产这一核心，改变机制，故日频不成立。截面可用海外收入占比等构造，但不能弥补日频缺失。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司在泰国、越南标杆门店推进海外自有品牌业务模式创新，采用全屋成套家居解决方案输出，市场初见雏形；若模式可复制，将沉淀品牌出海能力并提升海外业务质量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外自有品牌试点和门店成形可支撑品牌出海逻辑，但试点进展、门店数、海外自有品牌收入占比均为偶发或定期披露，无真实日频来源；用门店数会沿用旧值。截面可推广至有海外自有品牌门店的消费公司，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "26H1沙发收入同比增长13.81%，卧室产品基本持平，集成产品和定制家具下降；公司坚持软体+定制一体化发展，原文判断高潜新品类强劲增长、未来发力提速可期，产品结构变化影响收入增长路径。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "品类收入和结构变化有投资含义，但品类收入为半年/季度披露，无每日新增；用电商或行业零售高频数据难对应公司品类口径，且会替换指标。截面可按品类收入占比比较，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "家居行业全面转入存量竞争，行业格局优化后公司市占率有望进一步提升；龙头在弱市中通过优质供给和战略调整保持经营基本盘。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业存量竞争和龙头份额提升有投资逻辑，但市占率、行业零售额和竞争对手收入为低频数据，无法构造每日新增信号；用股价相对强弱替代属于无关行情拼接。截面可用公司收入/行业零售额计算份额，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "区域零售中心改革成效渐显，提升零售运营效率和渠道能力，是公司未来发力提速的支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "区域零售中心改革是公司特定组织动作，改革进展、门店数和同店为低频或内部口径，无真实日频来源；且缺少跨公司统一披露，难以形成同日可比截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "公司持续加大研发投入，26H1研发费用2.37亿元、同比+20.35%，研发费用率同比+0.39pct，叠加期间费用率上升，短期压制盈利但可能支撑长期产品竞争力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "研发投入加大影响费用率和长期竞争力有传导，但研发费用为定期披露；专利/新闻公告不等同于研发费用率，无法刻画短期费用压制，故日频不成立。截面可按研发强度比较，但不能弥补日频缺失。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "海外用工成本上行是外贸业务面临的外部挑战，可能侵蚀境外业务盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外用工成本上行侵蚀境外盈利有经济逻辑，但海外用工成本低频且非统一披露，缺少每日新增观测；用工资指数或新闻只能粗糙代理且难对应公司境外业务。截面可按海外产能/用工敞口比较，但日频不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "国内房地产持续深度调整导致家居需求承压，26H1境内营业收入同比下降12.71%；地产周期是境内收入的核心拖累变量。",
+      "reason": "原文机制需要日频住房需求冲击（城市商品房成交、房贷利率或地产政策）和公司住房链境内收入敞口。Wind能力清单中没有日频城市地产成交或房贷利率数据；仅用地产行业股票收益会把实体需求传导替换为市场情绪，且住房链产品收入占比依赖低频分部披露和主观分类，无法在不改变机制的前提下构造稳定日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确房地产深度调整导致家居需求承压、境内收入下降，地产企稳则内销修复。可用每日重点城市商品房成交、地产政策/房贷利率更新刻画住房需求边际，并按公司境内收入或住房链产品敞口形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "国内房地产周期下行→家居需求收缩→境内收入下降→总营收增长受拖累；地产企稳则内销修复。",
+            "generalized_logic": "将顾家案例推广到家居、建材、耐用消费品等具有境内住房需求敞口的公司；用每日高频地产销售/政策变化作为需求冲击，按公司境内收入敞口形成同日可比信号。",
+            "removed_constraints": [
+              "解除顾家家居单一公司限制，机制可套用于具备境内家居/住房链需求敞口的股票。",
+              "解除26H1案例窗口，改用每日地产交易和政策观测。",
+              "解除家居行业限制，保留住房需求传导到耐用消费品收入的经济机制，可覆盖建材、家居、部分家电等。"
+            ],
+            "retained_constraints": [
+              "必须保留房地产开发/销售周期对家居需求的传导，不能简化为一般消费动量。",
+              "需要公司境内收入或住房链产品敞口数据，以形成个股差异。",
+              "每日地产交易数据必须真实可得，且与家居需求有经济联系。"
+            ],
+            "proxies": [
+              "30城/重点城市每日商品房成交面积及同比：捕捉住房需求边际，局限是城市结构、网签滞后和政策扰动。",
+              "每日房贷利率/首付政策/地产新闻事件：捕捉政策冲击，局限是政策到家居消费有滞后。",
+              "公司境内收入占比、新房相关产品占比：形成截面敞口，局限是披露低频和产品结构变化。"
+            ],
+            "daily_driver": "每日重点城市商品房成交面积、地产政策/房贷利率更新等住房需求边际信息。",
+            "cross_section": "各公司境内收入占比、住房链产品敞口、区域布局和新房/翻新需求敏感度不同，导致同一地产日度冲击下预期收入影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原材料成本上涨、化工原材料涨价，26H1毛利率同比下降0.40pct，26Q2毛利率同比下降2.05pct，成本上行压制毛利和净利。",
+      "reason": "原文机制需要公司实际主要原材料的日频价格及原材料成本占比或毛利率敏感性。Wind能力清单未提供对应商品现货或期货价格，A股行情或行业收益不能代表原材料成本；仅用低频成本占比无法产生真实日频观测驱动。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确原材料成本上涨、化工原材料涨价压制毛利率和净利率。可用每日主要原材料现货/期货价格变化刻画成本冲击，并按公司原材料成本占比、库存和提价能力形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格上行→营业成本上升→毛利率下降→净利率和利润承压。",
+            "generalized_logic": "推广到原材料成本可识别的制造业/耐用消费品公司；用每日大宗/化工原料价格变化作为成本冲击，按公司原料成本占比和传导能力形成截面信号。",
+            "removed_constraints": [
+              "解除顾家家居和26H1窗口限制。",
+              "解除家居行业限制，保留可识别原材料成本传导的制造业逻辑。",
+              "不要求原文列出的具体化工品，可用公司披露的主要原材料同口径价格。"
+            ],
+            "retained_constraints": [
+              "必须保留原材料价格→营业成本→毛利率的传导。",
+              "需要公司原材料成本占比或毛利率敏感性数据。",
+              "每日价格来源必须对应公司实际主要原材料，不能使用无关商品指数。"
+            ],
+            "proxies": [
+              "TDI/MDI、聚氨酯、钢材、木材、皮革等日度现货/期货价格：捕捉成本冲击，局限是公司配方、采购锁价和库存滞后。",
+              "公司原材料成本占比、历史毛利率对原料价格的敏感度：形成截面差异，局限是披露低频。",
+              "库存周转和套保披露：调节短期传导，局限是披露不完整。"
+            ],
+            "daily_driver": "每日主要原材料现货/期货价格变化。",
+            "cross_section": "各公司原材料成本占比、产品材料强度、库存和套保、提价能力不同，同一原料价格冲击下毛利影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "人民币汇率波动导致汇兑损益变动，26H1财务费用0.96亿元、同比+493.24%，财务费用率同比+1.23pct，压制盈利。",
+      "reason": "原文机制需要相关货币日频汇率和外币净敞口。Wind能力清单未提供汇率序列；用股票收益或低频海外收入占比替代会改变汇率到汇兑损益的会计传导机制，且外币资产负债和套保数据披露不完整，无法构造日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确人民币汇率波动通过汇兑损益影响财务费用和净利率。可用每日汇率变化刻画冲击，并按公司外币收入/成本、外币净敞口和套保程度形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "人民币汇率波动→汇兑损益变化→财务费用和期间费用率上升→净利率承压。",
+            "generalized_logic": "推广到有外币收入/成本或外币净敞口的上市公司；用每日汇率变化作为冲击，按公司外币净敞口和套保程度形成截面信号。",
+            "removed_constraints": [
+              "解除顾家家居、26H1和人民币单一货币限制。",
+              "解除家居行业限制，保留汇率→汇兑损益/财务费用的会计传导。",
+              "不要求原文的具体财务费用数值。"
+            ],
+            "retained_constraints": [
+              "必须保留汇率变动通过汇兑损益或外币折算影响利润的机制。",
+              "需要公司外币收入、成本、资产/负债或套保敞口数据。",
+              "每日汇率必须对应公司实际暴露币种。"
+            ],
+            "proxies": [
+              "每日USD/CNY及其他相关货币汇率：捕捉折算和交易冲击，局限是公司功能货币和套保未知。",
+              "海外收入占比、外币净负债/净资产的披露：形成截面敞口，局限是低频且不完整。",
+              "套保比例和衍生品披露：调节暴露，局限是披露有限。"
+            ],
+            "daily_driver": "每日相关货币兑人民币汇率变化。",
+            "cross_section": "各公司海外收入/成本币种错配、外币净敞口、套保比例和财务费用结构不同，同一汇率变动下汇兑损益影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0012",
+      "mechanism": "相关报告期待以旧换新政策成效释放，政策刺激家居更新需求，利好公司内外销。",
+      "reason": "原文机制需要日频以旧换新政策公告、地区实施进度及公司补贴品类收入占比。Wind能力清单没有政策事件或补贴目录日频数据；用低频境内收入占比无法让新增日频观测改变信号，且产品补贴资格和渠道区域暴露披露不足。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "以旧换新政策通过更新需求影响家居零售和公司境内收入，政策事件可按日追踪。各公司境内收入占比、补贴覆盖品类和渠道区域不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "以旧换新政策落地→家居更新需求释放→行业零售额和公司境内收入改善。",
+            "generalized_logic": "推广到家居、家电等耐用消费品中以旧换新政策覆盖的公司；用每日政策公告/实施更新和区域补贴落地作为事件观测，按境内收入占比和产品补贴资格形成截面信号。",
+            "removed_constraints": [
+              "解除顾家家居单一公司限制。",
+              "解除2024年案例日期，保留政策事件本身。",
+              "可扩展到其他耐用消费品以旧换新政策覆盖对象，但保留补贴刺激更新需求的机制。"
+            ],
+            "retained_constraints": [
+              "必须保留以旧换新补贴政策事件和更新需求传导。",
+              "需要公司境内收入占比、产品是否在补贴目录、渠道/区域暴露数据。",
+              "每日政策信息必须真实可追踪，不能只用行业零售旧值。"
+            ],
+            "proxies": [
+              "每日/高频政策公告、补贴细则和地区实施进度：捕捉政策冲击，局限是政策预期和落地节奏。",
+              "家居/家电零售高频数据：辅助验证需求，局限是口径和频率。",
+              "公司境内收入占比、补贴品类收入占比、渠道区域分布：形成截面差异，局限是披露低频。"
+            ],
+            "daily_driver": "每日以旧换新政策公告、补贴细则、地区实施进度及相关高频零售数据更新。",
+            "cross_section": "各公司境内收入占比、补贴覆盖品类收入占比、渠道和区域布局不同，同一政策冲击下受益程度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "ControlTransferPremiumEvent",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ControlTransferPremiumEvent",
+            "entity": "具备控制权转让、要约收购或战略投资者入主公告，且要约/转让价格与公告前收盘价均可得的股票",
+            "family": "Corporate governance event",
+            "logic": "控制权变更或战略投资者溢价入主可能引入产业资源、改善治理并形成业务协同，公告本身及交易溢价是市场可观测的治理改善信号。对同日发生事件的股票，转让/要约价格相对其公告前收盘价越高，隐含的治理改善与协同预期越强；未发生事件的股票当日信号为0。个股差异来自各公司自身事件是否发生以及交易价格相对其自身公告前收盘价的溢价水平，不依赖固定公司或行业名单。",
+            "formula": "CONTROL_EVENT_FLAG * (OFFER_PRICE_PER_SHARE / PRE_ANNOUNCEMENT_CLOSE - 1)",
+            "operators": {},
+            "inputs": {
+              "CONTROL_EVENT_FLAG": "每只股票每个A股交易日是否首次出现控制权转让、要约收购或战略投资者入主并成为控股股东的公告；1为公告在观察日开盘前或当日交易时点已可得，0为无此类公告；日频事件标记，公告时间戳用于避免前视，缺失按无事件处理。来源为AShareMergersAcquisitions、AShareCapitalOperation、AShareEquityTransfer、AShareCompanyfilings等公告/交易表。",
+              "OFFER_PRICE_PER_SHARE": "控制权转让、要约收购或战略入主公告中的每股要约价或转让价，单位元/股；仅事件日非空，非事件日按公式需要置0；事件日缺失则该股当日因子缺失。来源为AShareMergersAcquisitions、AShareCapitalOperation、AShareEquityTransfer等交易条款。",
+              "PRE_ANNOUNCEMENT_CLOSE": "事件日取该事件首次公告前最后一个交易日收盘价，单位元/股；非事件日取该股最新可得收盘价；与OFFER_PRICE_PER_SHARE使用同一价格口径（同一复权或不复权口径），缺失则该股当日因子缺失。来源为AShareEODPrices。"
+            },
+            "daily_update_variables": [
+              "CONTROL_EVENT_FLAG",
+              "OFFER_PRICE_PER_SHARE"
+            ],
+            "daily_change_mechanism": "每个交易日读取公告流更新CONTROL_EVENT_FLAG；新增控制权变更/战略入主公告并使该股进入事件日时，读取OFFER_PRICE_PER_SHARE和PRE_ANNOUNCEMENT_CLOSE计算溢价比率，信号由0变为非0；非事件日OFFER_PRICE_PER_SHARE为0使信号为0。新增公告可改变当日截面值，无公告日该股信号为0。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；事件日为公告首次可得日；公告前收盘价取事件首次公告前最后一个交易日；非事件日取最新收盘价；不使用2020-01-01之前记录，窗口或事件条款不足时保留缺失。",
+            "comparison": "横截面比较当日信号：事件公司按其自身每股交易价格/公告前收盘价减1的溢价率排序，未发生事件公司为0；溢价率越高表示交易溢价和治理改善预期越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅提供单一控制权变更案例，这里推广为一般控制权转让、要约收购或战略投资者入主事件，不限定行业或公司。",
+              "事件数据需来自Wind公告、并购、资本运作或股权转让表；具体字段可得性由上游确认，缺失不补造。",
+              "非事件日OFFER_PRICE_PER_SHARE置0仅用于闭合乘法计算；事件日缺价则因子缺失，不借用案例数值。",
+              "控制权变更是否构成“入主”以及战略投资者身份需按公告原文或规则判定；审批失败、协同不确定等风险未建模。",
+              "未纳入投资者产业相关性和后续治理变化，因缺少稳定日频字段；交易溢价率作为核心可观测代理。",
+              "公告前收盘价与要约价的复权/除权口径需一致；若存在拆股、分红等公司行为需做可比调整。",
+              "事件首次公告时点须在观察日开盘前或当日交易时点已可得，避免前视。"
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "b30f03d7a7e403c17f7549a4cb3160d330733e155d047ec7e7f25507b05e6b17"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEquityTransfer",
+                "columns": [
+                  "s_info_windcode",
+                  "first_dt",
+                  "ann_dt",
+                  "transferpricepershare",
+                  "transferproporation",
+                  "transfeefishareholding",
+                  "progress"
+                ],
+                "date_filter_column": "first_dt"
+              },
+              {
+                "table": "AShareRestructuringEvents",
+                "columns": [
+                  "s_info_windcode",
+                  "first_ann_date",
+                  "ann_dt",
+                  "prelandate",
+                  "is_controlchanged",
+                  "event",
+                  "type",
+                  "progress"
+                ],
+                "date_filter_column": "first_ann_date"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "控制权变更或战略投资者溢价入主可能引入产业资源、改善治理并形成业务协同，公告本身及交易溢价是市场可观测的治理改善信号。对同日发生事件的股票，转让/要约价格相对其公告前收盘价越高，隐含的治理改善与协同预期越强；未发生事件的股票当日信号为0。个股差异来自各公司自身事件是否发生以及交易价格相对其自身公告前收盘价的溢价水平，不依赖固定公司或行业名单。",
+      "formula": "CONTROL_EVENT_FLAG * (OFFER_PRICE_PER_SHARE / PRE_ANNOUNCEMENT_CLOSE - 1)",
+      "daily_update_variables": [
+        "CONTROL_EVENT_FLAG",
+        "OFFER_PRICE_PER_SHARE"
+      ],
+      "daily_change_mechanism": "每个交易日读取公告流更新CONTROL_EVENT_FLAG；新增控制权变更/战略入主公告并使该股进入事件日时，读取OFFER_PRICE_PER_SHARE和PRE_ANNOUNCEMENT_CLOSE计算溢价比率，信号由0变为非0；非事件日OFFER_PRICE_PER_SHARE为0使信号为0。新增公告可改变当日截面值，无公告日该股信号为0。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "控制权变更/战略投资者溢价入主可传导至治理与资源协同，事件本身驱动收益，不能删除。公告事件可按日追踪，并按交易溢价、投资者类型和产业相关性形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "控制权变更/战略投资者溢价入主→治理与资源协同→经营效率和估值预期改善。",
+            "generalized_logic": "推广到发生控制权转让、要约收购或战略投资者入主的上市公司；以公告事件为日频观测，按交易溢价、投资者类型和产业相关性形成截面差异。",
+            "removed_constraints": [
+              "解除顾家家居和盈峰集团特定主体限制。",
+              "解除2023年案例日期和家居行业限制。",
+              "解除单一交易限制，保留控制权变更事件本身。"
+            ],
+            "retained_constraints": [
+              "必须保留控制权变更/战略入主事件，不能删除事件只看估值。",
+              "需要公告日期、交易溢价、投资者身份和后续治理变化等必要信息。",
+              "事件驱动收益需按公告时点对齐，避免前视。"
+            ],
+            "proxies": [
+              "控制权转让/要约收购/战略入主公告事件：捕捉治理改善预期，局限是审批失败和协同不确定。",
+              "溢价率、投资者产业相关性和后续管理层变动：形成截面差异，局限是披露时点不一。",
+              "公告后股东持股和治理结构变化：验证协同，局限是低频。"
+            ],
+            "daily_driver": "每日公司控制权变更、要约收购、战略投资者入主及相关治理公告。",
+            "cross_section": "同日发生控制权变更的公司在交易溢价、投资者类型、产业协同、原治理质量和审批不确定性上不同；也可与无事件公司形成事件哑变量差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"AShareEquityTransfer 中所有记录都被直接当作控制权转让/要约收购事件，未利用 transferproporation、transfeefishareholding 或公告文本确认是否构成控制权变更/战略投资者入主并成为控股股东；这会把少数股权转让误标为事件并产生错误溢价。应仅保留满足控制权变更/要约收购/战略入主条件的记录，或明确该表已按该条件预筛选。；AShareCompanyfilings 中所有命中关键词的公告都独立生成事件日，未按证券/事件去重到首次公告；同一控制权变更的后续进展公告会重复产生事件日和缺失溢价，改变非事件日的0值。应只保留每个事件首次可得的合格公告，并与其他事件源按事件合并去重。；当仅日期无时刻的公告落在交易日时，代码将事件日顺延至下一交易日，但 preclose 仍取上一交易日收盘，等于同时按盘后（事件顺延）和盘前（取前收盘）处理，事件日与溢价率口径不一致。应统一为一种口径：盘后公告则事件日顺延且用公告日收盘作为 preclose；盘前公告则事件日不后移且用前一交易日收盘。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"AShareEquityTransfer 中所有记录都被直接当作控制权转让/要约收购事件，未利用 transferproporation、transfeefishareholding 或公告文本确认是否构成控制权变更/战略投资者入主并成为控股股东；这会把少数股权转让误标为事件并产生错误溢价。应仅保留满足控制权变更/要约收购/战略入主条件的记录，或明确该表已按该条件预筛选。\", \"AShareCompanyfilings 中所有命中关键词的公告都独立生成事件日，未按证券/事件去重到首次公告；同一控制权变更的后续进展公告会重复产生事件日和缺失溢价，改变非事件日的0值。应只保留每个事件首次可得的合格公告，并与其他事件源按事件合并去重。\", \"当仅日期无时刻的公告落在交易日时，代码将事件日顺延至下一交易日，但 preclose 仍取上一交易日收盘，等于同时按盘后（事件顺延）和盘前（取前收盘）处理，事件日与溢价率口径不一致。应统一为一种口径：盘后公告则事件日顺延且用公告日收盘作为 preclose；盘前公告则事件日不后移且用前一交易日收盘。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "事件标记仅用 AShareRestructuringEvents.is_controlchanged，未按最终定义限定为控制权转让、要约收购或战略投资者入主并成为控股股东，可能把其他控制权变更误判为事件并输出缺失而非0；应结合 event/type/progress 等结构化字段或明确映射筛选，无映射则报 [MAPPING]。；事件日使用 first_ann_date.fillna(ann_dt)，首次公告日缺失时用 ann_dt 作为事件日，违反“首次公告日”定义并可能错配价格/收盘价；应仅保留 first_ann_date 可得的记录，或使用明确映射的首次公告日字段。；价格匹配同时把 first_dt 和 ann_dt 展开为 match_date，同一证券相邻记录会在同一日期产生多个不同价格并被置为缺失，或把非本事件价格匹配进来；应按事件首次公告日使用单一、一致的日期字段匹配价格。；公告日期被 normalize 后直接当日使用，未区分公告在开盘前、盘中还是盘后可得，盘后公告会产生前视；应保留公告时间并按首个可交易观察日对齐。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareCompanyfilings 仅用于确认已有结构化事件，未作为独立事件源；仅出现在公告文本中的控制权转让、要约收购或战略入主会被当作非事件日输出 0，而应按事件日置 CONTROL_EVENT_FLAG=1，缺 OFFER_PRICE_PER_SHARE 时因子缺失。修正建议：将符合文本口径的公告记录纳入事件集合，再与结构化价格按证券和日期关联，缺价保留 NaN。；对 AShareEquityTransfer 和 AShareRestructuringEvents 强制要求同日公告文本确认或精确日期匹配，会误删有效事件：交易表 first_dt/first_ann_date 与公告表 ann_dt 不一定同日，文本也未必含固定字面词，被删股票会输出 0 而非事件缺失。修正建议：以结构化事件/交易表为主判定事件与日期，公告文本仅作补充，不要用同日精确匹配作为必要过滤。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "2ae7f7b506205c278911f54f7ad43c6dc63d826a49d6e309a7f5ccc152600f9a",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T071424_581915Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "2ae7f7b506205c278911f54f7ad43c6dc63d826a49d6e309a7f5ccc152600f9a",
+    "source_line_count": 359,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "109_2094410268101459970_6224699277106873824.md",
+  "source_index": 13
+}

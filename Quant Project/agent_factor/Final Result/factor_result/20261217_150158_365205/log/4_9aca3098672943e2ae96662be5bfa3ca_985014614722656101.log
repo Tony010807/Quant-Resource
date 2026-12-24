@@ -1,0 +1,88 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  4_9aca3098672943e2ae96662be5bfa3ca_985014614722656101.md
+研报编号  290 / 500
+开始时间  2026-12-19 13:37:20
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:37:20] 原文读取完成  7,798 字符（全文读取）
+[13:38:48] Discover  进入审核 17 个
+[13:40:17] Generalize_Review  审核通过 4 个
+[13:41:20] Quantify  完成量化 1 个
+
+最终因子
+  01. ListedEquityFairValueEarningsExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  240.11 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，4 张表，212 个字段
+[Wind 字段目录] 1 个因子，5 张表，338 个字段
+
+  [通过] ListedEquityFairValueEarningsExposure
+         → AShareBalanceSheet、AShareCompanyHoldShares、AShareEODDerivativeIndicator、AShareEODPrices、AShareIncome
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  ListedEquityFairValueEarningsExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareCapitalOperation、AShareTTMHistory、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案在 Oracle 预检中因所映射表或视图不存在而失败（ORA-00942）。本方案保留“持有上市股权公允价值变动影响归母净利润”的经济机制和 candidate_0001，不再沿用上一方案的 AShareCapitalOperation 与 AShareTTMHistory 物理路径；改用 AShareCompanyHoldShares 获取持股关系与持股比例，用 AShareEODDerivativeIndicator 获取被投资方前收盘总市值，用 AShareIncome 按观察日已披露季度数据滚动计算归母净利润TTM，并保留 AShareEODPrices 计算日收益、AShareBalanceSheet 确认交易性金融资产分类。持仓市值口径改为“持股比例×被投资方前收盘总市值”，在不改变投资机制的前提下降低对单一持仓数量字段的依赖。
+      候选表：AShareEODPrices、AShareEODDerivativeIndicator、AShareCompanyHoldShares、AShareIncome、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 1296.61 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] ListedEquityFairValueEarningsExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] ListedEquityFairValueEarningsExposure  Python 生成  静态校验，详见 factor.json
+  因子耗时  1092.46 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1092.61 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 17  审核通过 4  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 144,861  输出 368,915  合计 513,776
+  总耗时      2629.35 秒
+================================================================

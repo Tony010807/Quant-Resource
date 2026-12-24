@@ -1,0 +1,272 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 2,
+    "started": 1797494123.1749458,
+    "tokens": "输入 77,260  输出 41,819  合计 119,079"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "斯菱智驱（公司）",
+      "mechanism": "汇率环境变化导致汇兑损失大幅增加，财务费用由去年同期的-0.2亿元转为0.21亿元，同比增加209.3%，成为归母净利润同比下降22.1%的主要拖累；公司通过择机结汇和推进与客户的价格联动机制对冲汇率波动。",
+      "causal_chain": "人民币/外币汇率波动→汇兑损失增加→财务费用及财务费用率上升→归母净利润和归母净利率下降；若结汇操作和客户价格联动有效→汇兑损失减少或成本传导→利润和净利率修复。投资含义：短期利润受汇率拖累，需跟踪汇率、汇兑损益、财务费用率及价格联动执行情况。",
+      "observable_variables": [
+        "汇率环境",
+        "汇兑损失",
+        "财务费用",
+        "财务费用率",
+        "归母净利润",
+        "归母净利率",
+        "营业收入",
+        "毛利率",
+        "经营活动产生的现金流量净额",
+        "结汇操作",
+        "客户价格联动机制"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s9"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将汇率波动→汇兑损失→财务费用→归母净利润的传导作为利润下滑主因，并讨论结汇和价格联动对冲；可用日频汇率变化与个股外币敞口构造信号，个股敞口差异形成截面。",
+      "generalization": {
+        "core_mechanism": "汇率变动→外币净敞口产生汇兑损益→财务费用变化→归母净利润和净利率变化；结汇和价格联动可减弱传导。",
+        "generalized_logic": "适用于任何披露外币收入/成本/资产/负债净敞口的公司；用日频汇率变动与个股外币敞口构造汇率冲击敏感度，比较同日不同公司的预期利润影响。",
+        "removed_constraints": [
+          "解除斯菱智驱单一公司限制",
+          "解除2026H1报告期限制",
+          "解除单一币种限制，按公司实际敞口匹配"
+        ],
+        "retained_constraints": [
+          "必须有可度量的外币净敞口或汇兑损益敏感度",
+          "汇率变动需能传导至财务费用/利润",
+          "需区分交易性汇兑损益与折算损益，避免口径混用"
+        ],
+        "proxies": [
+          "日频汇率变动×外币净敞口",
+          "历史汇兑损益/财务费用对汇率的敏感度",
+          "海外收入占比或外币负债占比作为敞口代理；局限是披露低频、对冲和价格联动会衰减信号"
+        ],
+        "daily_driver": "每日人民币兑美元、泰铢、欧元等相关汇率变动及波动率",
+        "cross_section": "各公司外币净敞口、海外收入/成本占比、外币负债和套保程度不同，导致同一汇率冲击下利润敏感度不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司推进浙江新昌年产629万套高端汽车轴承智能化建设项目、泰国工厂多条汽车轴承磨装自动产线升级和泰国谐波减速器产线建设，并在美国密歇根设立工厂；产能升级和产品线拓展有望扩大高端汽车轴承及谐波减速器业务，打开新的增长点。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持产能扩张→新增产能→订单承接和收入增长的投资逻辑；但产能建设、产线升级和投产进度为低频/事件披露，无法用每日新增观测直接刻画，故日频信号不成立。截面可按产能扩张强度比较，但整体不能进入日频量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "2026H1经营活动产生的现金流量净额为0.78亿元，同比增长6.8%，在归母净利润同比下降22.1%的背景下体现经营稳健和主业现金创造能力；现金流韧性可部分对冲利润下滑的负面判断。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持经营现金流韧性对冲利润下滑的投资逻辑；但经营现金流净额为季度财务指标，无日频新增来源，故日频信号不成立。截面可比较现金流质量，但整体不能进入日频量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "报告预计2026-2028年营业收入分别为8.8/10.2/12.0亿元、归母净利润分别为1.8/2.3/2.8亿元，对应PE分别为178.6/135.2/113.4X，并给予“增持”评级；其投资判断隐含盈利增长逐步消化较高估值的逻辑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是盈利预测、PE和评级，未独立论证盈利增长来源或可检验经济机制；“盈利增长消化估值”属于估值算术/预期，不足以构成原文支持的投资机制。预测更新低频，不能形成日频信号，也不足以形成有原文依据的截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "报告提示行业竞争加剧风险；若竞争加剧，可能通过价格压力、毛利率下降或份额流失影响公司收入与盈利。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为风险提示，未论证竞争加剧→价格/毛利率/份额→盈利的传导；竞争强度也缺乏日频个股观测，无法形成同日可比截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "报告提示地缘政治变动风险；公司拥有泰国大城府和美国密歇根等海外生产基地并覆盖东南亚、欧洲、北美客户，地缘政治变化可能影响海外生产、供应链和客户需求。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅提示地缘政治变动风险并描述海外基地，未论证地缘政治→海外生产/供应链/需求→盈利的传导；地缘政治事件也缺乏与个股机制直接对应的日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "报告提示海外市场需求不及预期风险；泰国工厂客户覆盖东南亚、欧洲、北美等全球市场，若海外需求走弱，可能影响海外工厂订单、产能利用和收入增长。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅提示海外市场需求不及预期风险，未论证需求走弱→订单/产能利用→收入盈利的传导；海外需求缺乏日频个股观测，无法形成同日可比截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "报告提示盈利预测与估值不及预期风险；若实际收入或利润低于2026-2028年预测，或市场给予的PE/PB下修，则“增持”评级和股价表现可能承压。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为盈利预测与估值不及预期风险提示，未提供独立经济机制；实际盈利与预测差异、PE/PB和评级均为低频或结果变量，不能形成日频截面因子。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "RMB_FX_Earnings_Exposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的原文机制成立：汇率波动通过汇兑损失推高财务费用，进而拖累归母净利润。但在本次可得数据条件下无法构造满足日频和截面要求的可检验因子。上一方案依赖的CFETS人民币汇率指数日收盘序列在可用数据中无可验证字段；改用其他汇率序列仍缺少可确认的日频公共汇率来源。个股外币敞口方面，AShareSalesSegment仅有报告期和更新日期，无法可靠按观察日已公告版本对齐境外收入；AShareIncome也无法提供与其同报告期、同口径且可按公告日对齐的境外收入。AShareFinancialExpense可能含汇兑损益，但属于低频财务披露，且没有与之匹配的日频汇率变化来驱动信号。若仅用财务费用率或汇兑损益水平构造，则因子只在低频披露时更新，不满足真实日频观测改变信号值的要求；若用个股日收益率替代汇率变动，则篡改原文机制并引入非汇率信息。因此在本数据条件下没有合理替代方案，按规则拒绝，不以改名、改窗口或无关日频变量强凑。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将汇率波动→汇兑损失→财务费用→归母净利润的传导作为利润下滑主因，并讨论结汇和价格联动对冲；可用日频汇率变化与个股外币敞口构造信号，个股敞口差异形成截面。",
+          "generalization": {
+            "core_mechanism": "汇率变动→外币净敞口产生汇兑损益→财务费用变化→归母净利润和净利率变化；结汇和价格联动可减弱传导。",
+            "generalized_logic": "适用于任何披露外币收入/成本/资产/负债净敞口的公司；用日频汇率变动与个股外币敞口构造汇率冲击敏感度，比较同日不同公司的预期利润影响。",
+            "removed_constraints": [
+              "解除斯菱智驱单一公司限制",
+              "解除2026H1报告期限制",
+              "解除单一币种限制，按公司实际敞口匹配"
+            ],
+            "retained_constraints": [
+              "必须有可度量的外币净敞口或汇兑损益敏感度",
+              "汇率变动需能传导至财务费用/利润",
+              "需区分交易性汇兑损益与折算损益，避免口径混用"
+            ],
+            "proxies": [
+              "日频汇率变动×外币净敞口",
+              "历史汇兑损益/财务费用对汇率的敏感度",
+              "海外收入占比或外币负债占比作为敞口代理；局限是披露低频、对冲和价格联动会衰减信号"
+            ],
+            "daily_driver": "每日人民币兑美元、泰铢、欧元等相关汇率变动及波动率",
+            "cross_section": "各公司外币净敞口、海外收入/成本占比、外币负债和套保程度不同，导致同一汇率冲击下利润敏感度不同"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "RMB_FX_Earnings_Exposure",
+            "entity": "具备公式所需有效数据的股票：CFETS人民币汇率指数当日及上一交易日收盘可得，且观察日已公告的同一报告期境外营业收入和营业收入合计可得、营业收入合计大于0。",
+            "family": "Macro Exposure",
+            "logic": "原文证据表明汇率环境变化会通过汇兑损失推高财务费用，进而拖累归母净利润和净利率；公司可通过结汇和客户价格联动减弱冲击。将该机制推广为：境外收入占比越高，公司越可能持有外币货币性资产或承担外币交易敞口，人民币升值时外币资产折算为本币的价值下降，产生汇兑损失并进入财务费用，压低利润；人民币贬值时方向相反。个股差异来自各公司境外收入占比不同，同一日汇率冲击对高境外收入公司的利润影响更大。该因子用日频人民币汇率变动与低频境外收入敞口相乘，度量汇率变动带来的条件性盈利冲击。",
+            "formula": "-1 * (CFETS_RMB_INDEX_CLOSE / LAG(CFETS_RMB_INDEX_CLOSE, 1) - 1) * (OVERSEAS_REVENUE / TOTAL_REVENUE)",
+            "operators": {
+              "LAG": "对每个观察日，取同一公共CFETS人民币汇率指数在上一A股交易日的收盘值；不按股票分组；min_periods=1；若上一交易日无值则该日因子缺失；不使用未来数据。"
+            },
+            "inputs": {
+              "CFETS_RMB_INDEX_CLOSE": "CFETS人民币汇率指数日收盘值，单位指数点，日频，公共基准；观察日收盘后可得，正向上行对应人民币名义有效汇率升值；当日或上一交易日缺失时该股该日因子缺失。",
+              "OVERSEAS_REVENUE": "每只股票最近一次已公告的境外/海外营业收入，单位人民币元，低频（年报、半年报或分地区披露），按公告日及观察日实际可得版本对齐；未披露或缺失则该股该日因子缺失。",
+              "TOTAL_REVENUE": "与OVERSEAS_REVENUE同一报告期、同一口径的营业收入合计，单位人民币元，低频，按公告日及观察日实际可得版本对齐；缺失或不大于0则该股该日因子缺失。"
+            },
+            "daily_update_variables": [
+              "CFETS_RMB_INDEX_CLOSE"
+            ],
+            "daily_change_mechanism": "每日新的CFETS人民币汇率指数收盘值改变当日汇率变动项，汇率变动项与各股境外收入占比相乘，使同一日汇率冲击对不同股票产生不同的条件性盈利冲击值；低频境外收入数据更新时敞口跳变，其余日期由日频汇率变动驱动信号变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每日用CFETS人民币汇率指数当日收盘与上一交易日收盘计算日变动；境外营业收入和营业收入合计使用观察日已公告的最新同报告期快照，无更新时保持不变；2020-01-01之前记录不读取，窗口不足或缺失保留缺失；观察日收盘后形成信号，供下一交易日使用。",
+            "comparison": "同一观察日横截面比较个股汇率冲击下的盈利敏感度：境外收入占比越高且当日人民币升值幅度越大，因子值越低，表示汇兑损失对利润的拖累越大；按因子值从高到低排序，越高越优。基准为当日横截面，不设固定股票池。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未披露公司外币货币性资产与负债的完整净敞口，本因子用境外收入占比作为外币资产/应收敞口的代理，并隐含公司具有正向外币净资产或应收敞口；若公司外币负债主导，符号可能反转。",
+              "CFETS人民币汇率指数来自外部汇率行情源，不保证在Wind现有表摘要中直接可得；若无法取得该日频公共汇率数据，则该因子无法计算。",
+              "境外营业收入和营业收入合计采用观察日已公告的最新同报告期数据，不插值、不用最新修正值回填；分地区披露频率可能为半年或年度，期间敞口保持不变。",
+              "结汇操作、套期保值和客户价格联动机制在原文中仅作定性描述，缺少个股日频观测，本因子度量未对冲的总敞口，实际敏感度会被这些管理措施衰减。",
+              "假设汇率引起的汇兑损益通过财务费用影响利润，且市场会对该盈利冲击进行定价；不假设该冲击在所有行业和所有公司都同方向。",
+              "CFETS指数上行定义为人民币名义有效汇率升值；若数据源口径不同，需在数据准备阶段统一符号。",
+              "因子值依赖于上一交易日指数收盘，首个可用观察日或停牌导致前一交易日缺失时保留缺失。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "1adf4c0242773c9dd3da5f868a0f1fc936dd4e5ec419f2791865cbe253b24d7c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少CFETS人民币汇率指数日收盘值（CFETS_RMB_INDEX_CLOSE）的日频字段及上一交易日历史序列；wind_catalog中未提供该公共汇率指数表。",
+              "缺少可用的境外/海外营业收入字段及其公告可得日期；AShareSalesSegment仅有报告期和更新日期，无法按观察日已公告版本对齐境外收入敞口。",
+              "缺少与境外收入同一报告期、同一口径且可按公告日对齐的营业收入合计字段；虽然AShareIncome含营业收入及公告日期，但无法与缺失的境外收入公告版本完成时点匹配。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少CFETS人民币汇率指数日收盘值（CFETS_RMB_INDEX_CLOSE）的日频字段及上一交易日历史序列；wind_catalog中未提供该公共汇率指数表。；缺少可用的境外/海外营业收入字段及其公告可得日期；AShareSalesSegment仅有报告期和更新日期，无法按观察日已公告版本对齐境外收入敞口。；缺少与境外收入同一报告期、同一口径且可按公告日对齐的营业收入合计字段；虽然AShareIncome含营业收入及公告日期，但无法与缺失的境外收入公告版本完成时点匹配。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的原文机制成立：汇率波动通过汇兑损失推高财务费用，进而拖累归母净利润。但在本次可得数据条件下无法构造满足日频和截面要求的可检验因子。上一方案依赖的CFETS人民币汇率指数日收盘序列在可用数据中无可验证字段；改用其他汇率序列仍缺少可确认的日频公共汇率来源。个股外币敞口方面，AShareSalesSegment仅有报告期和更新日期，无法可靠按观察日已公告版本对齐境外收入；AShareIncome也无法提供与其同报告期、同口径且可按公告日对齐的境外收入。AShareFinancialExpense可能含汇兑损益，但属于低频财务披露，且没有与之匹配的日频汇率变化来驱动信号。若仅用财务费用率或汇兑损益水平构造，则因子只在低频披露时更新，不满足真实日频观测改变信号值的要求；若用个股日收益率替代汇率变动，则篡改原文机制并引入非汇率信息。因此在本数据条件下没有合理替代方案，按规则拒绝，不以改名、改窗口或无关日频变量强凑。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "d7405b0eb81f2df01dd57f867d03ea922f9a8c0edc51ee0985e83abf0af039ae",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T080010_274123Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "d7405b0eb81f2df01dd57f867d03ea922f9a8c0edc51ee0985e83abf0af039ae",
+    "source_line_count": 290,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "124_15820643_5688750245242066997.md",
+  "source_index": 28
+}

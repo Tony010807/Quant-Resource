@@ -1,0 +1,668 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797573426.5105839,
+    "tokens": "输入 120,299  输出 157,537  合计 277,836"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "车规级线束业务（汽车中游零部件）",
+      "mechanism": "下游主机厂年降与上游铜、铝、塑料等原材料涨价形成双向挤压，车规级线束业务持续亏损，拖累公司净利润。",
+      "causal_chain": "公司过半数业务处于汽车行业，中游零部件承受主机厂年降和原材料涨价压力，车规级线束毛利率与利润承压，最终导致净利润同比下滑；因此主机厂年降幅度扩大或铜铝塑料价格上行时，公司盈利预期下修。",
+      "observable_variables": [
+        "下游主机厂年降幅度",
+        "铜、铝、塑料等原材料价格",
+        "车规级线束业务收入及亏损",
+        "营业成本及同比增速",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出主机厂年降与铜铝塑料涨价对车规级线束毛利率和净利润的挤压链条，属于成本传导型投资逻辑；铜铝塑料有日频价格，可按个股原材料成本暴露构造日频信号；不同汽车零部件公司的成本结构、客户议价和传导能力不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "下游主机厂年降/售价压力与上游铜、铝、塑料等原材料涨价共同压缩汽车中游零部件（车规级线束等）的毛利率，进而拖累净利润和盈利预期。",
+        "generalized_logic": "将案例公司替换为具有车规级线束或汽车中游零部件业务、且披露原材料成本结构或可代理成本暴露的上市股票；用日频原材料价格变动乘以个股成本暴露构造成本冲击，预期成本冲击越大、价格传导越弱的公司盈利预期越承压。",
+        "removed_constraints": [
+          "解除仅限原文单一公司的限制，推广至具备汽车线束/汽车中游零部件业务且数据可得的股票。",
+          "解除“过半数业务在汽车行业”的案例性比例限制，改为要求存在可识别的汽车零部件业务或成本暴露。",
+          "不要求原文列出的具体会计期间和具体产品收入规模，允许按分部披露或行业代理近似。"
+        ],
+        "retained_constraints": [
+          "必须存在下游主机厂年降、价格竞争或售价端压力，否则成本冲击不必然挤压利润。",
+          "必须存在铜、铝、塑料等原材料成本暴露，且能获得日频价格或合理代理。",
+          "车规级线束/汽车中游零部件是机制载体，不能泛化为无成本传导的普通制造。",
+          "需能获得个股成本结构、毛利率或客户议价等截面暴露数据；缺失时该股当日不进入计算。"
+        ],
+        "proxies": [
+          "铜、铝期货/现货价格及塑料树脂（如PP、PA等）日频价格，用于刻画原材料成本冲击；局限是套期保值、库存和采购合同会滞后或削弱传导。",
+          "个股原材料成本占营业成本比例、汽车业务收入占比、客户集中度、毛利率波动，用于构造成本暴露权重；局限是分部披露不完整时需用行业或文本披露近似。",
+          "主机厂年降条款、价格调整公告和供应商议价信息作为低频辅助，不单独作为日频信号。"
+        ],
+        "daily_driver": "每日铜、铝、塑料等原材料价格变动，以及主机厂价格调整/年降相关公告（低频辅助）；按个股成本暴露加权形成每日成本冲击。",
+        "cross_section": "各汽车零部件公司的原材料成本占比、汽车业务占比、客户集中度、年降压力和成本传导能力不同，导致对同一原材料价格冲击的盈利敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司加大研发投入、增加借款利息并投入新业务，导致研发费用和财务费用上升，净利润同比下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "研发费用、财务费用、借款利息和有息负债规模主要来自定期财报，属于低频会计变量；虽可跨公司比较费用率和负债水平，但无法用每日新增观测刻画，故不通过日频信号要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "推进机器人电子皮肤、高耐弯折特种线束两大核心产品商业化放量，与苏州能斯达战略合作并持股，同时推进气凝胶、航空线束型号定点与批量交付，深化特种领域和商业航天供应链配套，打开长期成长空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "新兴业务放量、战略合作、股权持有、型号定点和批量交付均为事件或低频披露，无法形成每日新增信号；新业务收入占比可跨公司比较，但需公告/分部数据，不能作为日频截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "定增项目落地和新产能集中释放，CMD规模化产能匹配新能源动力电池、智能车灯、工业设备增量订单，第二代CMD迭代及多领域定点落地，FCCL第一条产线投产打造新增长材料业务。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "募投项目进度、产能释放、产线投产和定点订单均为项目/事件驱动低频变量，无法构造每日新增观测；产能和项目进度可跨公司比较，但不满足日频信号要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "以现金收购天缘电工54.089%股权实现控股，标的主营高性能PI薄膜并应用于FCCL、电工绝缘、航空航天、新能源；若收购落地，公司补齐上游PI基膜供应链短板，打通“PI基膜→复合功能薄膜→FCCL、特种绝缘制品、母排”完整产业链。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收购完成、交易价格、标的财务和PI基膜产能均为事件或定期披露变量，无法形成每日新增信号；并购整合逻辑可跨公司事件比较，但依赖公告和交易细节，不能作为日频截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司拥有完整的ePTFE膜及复合材料技术体系，在相关产品领域具备高技术壁垒，看好业务向机器人、航空航天等高端应用拓展并实现多领域进口替代。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "技术体系、专利、高端应用收入占比和进口替代定点均为低频/定性信息，无法用每日新增观测刻画；技术壁垒和进口替代可跨公司比较，但缺乏日频信号，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "新应用领域开拓和新产品开发不及预期、下游行业需求波动、市场竞争加剧，可能使公司收入增长和盈利预测不及预期。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为风险提示，未给出可检验的具体投资判断和收益驱动机制；新应用、新产品、下游需求和竞争均为低频定性变量，无法构造日频截面信号。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "AutoPartsRawMaterialCostSqueeze",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "AutoPartsRawMaterialCostSqueeze",
+            "entity": "具备公式所需有效数据的股票；汽车分部收入/成本、营业总收入和日收益代理数据至少一项缺失时当日不进入有效截面，不指定固定股票池。",
+            "family": "成本冲击与盈利挤压",
+            "logic": "原文证据表明，汽车中游零部件同时承受下游主机厂年降和上游铜、铝、塑料等原材料涨价的双向挤压，车规级线束业务毛利率与利润承压，最终拖累净利润和盈利预期。将该机制推广到具有汽车线束或汽车中游零部件分部的上市公司：个股对原材料成本冲击的暴露由其汽车分部成本占公司营业总收入的比例度量；汽车分部收入占比越高、分部成本率越高，原材料涨价向公司整体盈利传导的强度越大。每日用铜、铝、塑料等上游原材料生产行业股票的等权日收益作为原材料价格变化的日频代理，乘以个股汽车分部成本暴露，得到当日原材料成本挤压强度。截面差异来自各股汽车分部收入占比、分部成本率及成本传导缓冲，因此同一原材料价格冲击对不同公司的影响不同。预期该成本挤压强度越高，未来盈利预期越承压，预期收益越低。",
+            "formula": "(AUTO_SEGMENT_REVENUE / TOTAL_REVENUE) * (AUTO_SEGMENT_COST / AUTO_SEGMENT_REVENUE) * MEAN_WHERE(DAILY_RETURN, MATERIAL_INDUSTRY_FLAG)",
+            "operators": {
+              "MEAN_WHERE": "在每个A股交易日做一次截面计算：对当日 MATERIAL_INDUSTRY_FLAG=1 且 DAILY_RETURN 非缺失的全部股票取等权算术平均；min_periods=5，若有效样本少于5只则返回缺失；不分组、不滞后、无未来信息；并列不影响均值计算；结果作为当日原材料价格变化的等权股票日收益代理。"
+            },
+            "inputs": {
+              "AUTO_SEGMENT_REVENUE": "每只股票自身的汽车线束或汽车中游零部件分部营业收入；按观察日实际可得的最新报告期及公告日对齐；单位与TOTAL_REVENUE一致；低频，分部披露不完整或缺失时为空。",
+              "TOTAL_REVENUE": "每只股票自身同一报告期的营业总收入；按观察日实际可得的最新公告版本对齐；低频，非正数或与分部报告期不可对齐时为空。",
+              "AUTO_SEGMENT_COST": "每只股票自身对应汽车线束或汽车中游零部件分部的营业成本；按同一报告期和公告日对齐；低频，缺失或无效时为空。",
+              "DAILY_RETURN": "每只A股股票的日简单收益率，由复权收盘价和前一交易日收盘价计算；日频；仅使用观察日及之前可得的交易价格；停牌或无连续有效价格时为空。该字段既用于目标股票自身，也用于构造原材料生产行业日收益代理。",
+              "MATERIAL_INDUSTRY_FLAG": "每只股票在观察日按有效Wind行业分类得到的标记：属于铜、铝、塑料等上游原材料生产行业为1，否则为0；日频按观察日更新；行业分类缺失按0处理；仅用于计算MEAN_WHERE代理。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日，铜、铝、塑料等上游原材料生产行业股票的DAILY_RETURN发生变化，MEAN_WHERE得到的原材料日收益代理随之变化；该日频代理与个股低频汽车分部成本暴露相乘，使同一只股票在不同交易日产生不同信号。分部收入/成本和营业总收入仅在公告新报告期时更新，并按观察日可得版本对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；DAILY_RETURN使用一日收益率；分部与营业总收入使用观察日之前已公告的最新报告期，且两者报告期匹配；原始记录从2020-01-01起可读取，窗口或披露不足时保留缺失。",
+            "comparison": "逐日对具备有效数据的股票比较原材料成本挤压强度；数值越高表示汽车分部成本暴露越大且当日原材料价格代理上涨越多，预期盈利压力越大、预期收益越低；不设固定阈值，不做行业中性化。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文给出的是单家公司车规级线束业务案例，本文将其推广为具有汽车线束或汽车中游零部件分部的上市公司；分部识别依赖Wind主营业务构成中的分部名称或业务描述，不能识别汽车业务时该股当日缺失。",
+              "原材料成本暴露无法直接由分部数据拆出铜、铝、塑料占比，本文用汽车分部营业成本占公司营业总收入比例作为综合成本暴露代理；该代理同时反映汽车业务占比和成本率，但不精确等于原材料成本占比。",
+              "Wind索引未提供直接的商品期货或现货日频价格表，本文用铜、铝、塑料等上游原材料生产行业A股股票的等权日收益作为原材料价格变化的日频代理；该代理含股票市场风险溢价和行业估值变化，不是纯商品价格。",
+              "上游原材料生产行业标记依赖Wind行业分类及观察日有效归属；分类层级或名称无法明确对应铜、铝、塑料时，相关股票不计入代理样本，可能使代理样本不足而返回缺失。",
+              "MEAN_WHERE要求同日至少有5只有效原材料生产行业股票，否则当日代理缺失；这是为避免极小样本导致代理不稳定，属于研究约定而非原文要求。",
+              "分部收入、分部成本和营业总收入按观察日实际可得的最新公告版本对齐；若分部与总收入报告期不一致、公告日晚于观察日或字段非正数，则当日不计算。",
+              "该因子不单独刻画主机厂年降幅度，因缺少统一可观测的日频年降字段；分部成本率作为成本缓冲和议价能力的粗略代理，年降压力仅通过成本挤压暴露间接体现。",
+              "所有股票按同一规则逐股计算；案例公司名称和数值不进入公式、参数或缺失填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股交易日复权收盘价与交易日期，用于计算个股日收益率；同一股票仅使用观察日及前一交易日收盘价，停牌或无连续有效收盘价时该股当日DAILY_RETURN缺失。",
+                  "日收益率用于构造铜、铝、塑料等上游行业样本的等权日收益代理，不使用未来价格或事后修正价格。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按报告期和公告日可得的公司主营业务/产品分部数据，包括分部名称、分部营业收入、分部营业成本、报告期与公告/生效日期。",
+                  "按观察日实际可得版本识别汽车线束或汽车中游零部件分部；同一报告期内若存在多个匹配分部，合并其收入和成本；缺失汽车业务分部或分部收入/成本无效时该股当日不计算。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "按报告期和公告日可得的公司营业总收入，单位与分部数据一致；仅使用观察日之前已公告的最新报告期版本，与分部数据报告期匹配。",
+                  "营业总收入为非正数或与分部报告期不可对齐时该股当日不计算。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "按观察日有效的Wind行业分类代码、名称及归属区间；仅用于将股票标记为铜、铝、塑料等原材料生产行业样本，以构造日频原材料价格代理，不用于筛选目标股票。",
+                  "行业归属缺失或不在铜、铝、塑料等上游原材料生产行业的股票，MATERIAL_INDUSTRY_FLAG记为0；观察日有效分类为对应行业的记为1。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "74bebe39ab9a61226f6a02e44d136ab749e0a48f09a82840681eb7e58d3ed34e"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 在给定字段集合中缺少公告日或实际可得日期字段（仅有 report_period、opdate 等），无法按观察日实际可得版本对齐汽车分部收入、分部成本与营业总收入；opdate 是更新日期，不能替代业务可得时点。",
+                "AShareIndustriesClass 在给定字段集合中仅提供 wind_ind_code、entry_dt、remove_dt、cur_sign，缺少行业名称字段，无法在给定目录内可靠识别“铜、铝、塑料等上游原材料生产行业”并构造 MATERIAL_INDUSTRY_FLAG。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 在给定字段集合中缺少公告日或实际可得日期字段（仅有 report_period、opdate 等），无法按观察日实际可得版本对齐汽车分部收入、分部成本与营业总收入；opdate 是更新日期，不能替代业务可得时点。；AShareIndustriesClass 在给定字段集合中仅提供 wind_ind_code、entry_dt、remove_dt、cur_sign，缺少行业名称字段，无法在给定目录内可靠识别“铜、铝、塑料等上游原材料生产行业”并构造 MATERIAL_INDUSTRY_FLAG。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "全部A股交易日复权收盘价与交易日期，用于计算个股日简单收益率；同一股票仅使用观察日及前一交易日收盘价，停牌或无连续有效收盘价时该股当日DAILY_RETURN缺失。",
+                "日收益率用于构造铜、铝、塑料等上游原材料生产行业样本的等权日收益代理，不使用未来价格或事后修正价格；当日有效样本少于5只时代理返回缺失。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按报告期可得的公司主营业务/产品分部数据，包括分部名称、分部营业收入、分部营业成本、报告期；用于识别汽车线束或汽车中游零部件分部，同一报告期内多个匹配分部合并其收入和成本。",
+                "分部数据需通过AShareIssuingDatePredict按报告期匹配实际披露日期，仅使用观察日之前已公告的最新报告期版本；缺失汽车业务分部、分部收入/成本无效或无法按观察日可得版本对齐时该股当日不计算。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "按报告期可得的公司营业总收入，单位与分部数据一致；仅使用观察日之前已公告的最新报告期版本，并与分部数据报告期匹配。",
+                "营业总收入需通过AShareIssuingDatePredict按报告期匹配实际披露日期；营业总收入为非正数、与分部报告期不可对齐或无法按观察日可得版本对齐时该股当日不计算。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClassView",
+              "requirements": [
+                "按观察日有效的Wind行业名称、行业代码及归属区间（entry_dt、remove_dt等），用于将股票标记为铜、铝、塑料等上游原材料生产行业样本，以构造日频原材料价格代理，不用于筛选目标股票。",
+                "行业名称缺失或无法明确对应铜、铝、塑料等上游原材料生产行业时，MATERIAL_INDUSTRY_FLAG记为0；观察日有效分类属于对应行业的记为1。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "按报告期提供定期报告的实际披露日期、更正披露日期及公告日期等可得性信息，用于将AShareSalesSegment分部数据和AShareIncome营业总收入按观察日实际可得版本对齐。",
+                "同一报告期存在多次披露时，仅取观察日之前最近一次实际披露版本；无法确定实际可得日期或披露日晚于观察日时，相关低频数据当日不计算。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "s_segment_cost",
+                  "crncy_code",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "industriesname",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num",
+                  "ann_dt"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "AutoPartsRawMaterialCostSqueeze",
+            "entity": "具有有效汽车零部件/汽车中游零部件业务标记，且营业成本、营业总收入与原材料日收益代理均有效的股票；按观察日动态确定，不指定固定代码或案例公司。",
+            "family": "成本冲击与盈利挤压",
+            "logic": "原文证据表明，汽车中游零部件同时承受下游主机厂年降和上游铜、铝、塑料等原材料涨价的双向挤压，车规级线束业务毛利率与利润承压，最终拖累净利润和盈利预期。将该机制推广到具有汽车零部件或汽车中游零部件业务的上市公司：个股对原材料成本冲击的暴露由其营业成本占营业总收入的比例度量；在汽车零部件业务载体中，营业成本率越高，原材料涨价向公司整体盈利传导的强度越大。每日用铜、铝、塑料等上游原材料生产行业股票的等权日收益作为原材料价格变化的日频代理，乘以个股汽车零部件业务标记和营业成本率暴露，得到当日原材料成本挤压强度。截面差异来自各股汽车零部件业务归属及营业成本率，因此同一原材料价格冲击对不同公司的影响不同。预期该成本挤压强度越高，未来盈利预期越承压，预期收益越低。",
+            "formula": "AUTO_PARTS_FLAG * (OPERATING_COST / TOTAL_REVENUE) * MEAN_WHERE(DAILY_RETURN, MATERIAL_INDUSTRY_FLAG)",
+            "operators": {
+              "MEAN_WHERE": "在每个A股交易日做一次截面计算：对当日 MATERIAL_INDUSTRY_FLAG=1 且 DAILY_RETURN 非缺失的全部股票取等权算术平均；min_periods=5，有效样本少于5只时返回缺失；不分组、不滞后、无未来信息；并列不影响均值计算；结果作为当日上游铜、铝、塑料等原材料生产行业股票等权日收益代理。"
+            },
+            "inputs": {
+              "AUTO_PARTS_FLAG": "每只股票在观察日按有效Wind行业分类得到的汽车零部件/汽车中游零部件业务标记：属于该业务为1，否则为0；日频按观察日更新；分类缺失或无法明确对应时按0处理；仅用于限定机制载体并在公式中作为开关。",
+              "OPERATING_COST": "每只股票自身同一报告期的合并报表营业成本；按观察日之前已实际公告的最新版本对齐；单位与TOTAL_REVENUE一致；低频；缺失或无效时为空。",
+              "TOTAL_REVENUE": "每只股票自身同一报告期的合并报表营业总收入；按观察日之前已实际公告的最新版本对齐；低频；非正数或与营业成本报告期不可对齐时为空。",
+              "DAILY_RETURN": "每只A股股票的日简单收益率，由复权收盘价和前一交易日收盘价计算；日频；仅使用观察日及之前可得的交易价格；停牌或无连续有效价格时为空；用于构造上游原材料生产行业等权日收益代理。",
+              "MATERIAL_INDUSTRY_FLAG": "每只股票在观察日按有效Wind行业分类得到的标记：属于铜、铝、塑料等上游原材料生产行业为1，否则为0；日频按观察日更新；行业分类缺失或无法明确对应时按0处理；仅用于计算MEAN_WHERE代理。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN",
+              "MATERIAL_INDUSTRY_FLAG"
+            ],
+            "daily_change_mechanism": "每个交易日，上游原材料生产行业股票的DAILY_RETURN和当日MATERIAL_INDUSTRY_FLAG变化使MEAN_WHERE代理变化；该日频代理与个股低频营业成本率相乘，使同一股票在不同交易日产生不同信号。营业成本与营业总收入仅在公告新报告期时更新，并按观察日实际可得版本对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；DAILY_RETURN使用一日简单收益率；OPERATING_COST与TOTAL_REVENUE使用观察日之前已实际公告的最新合并报表报告期；原始记录自2020-01-01起可读取，窗口或披露不足时保留缺失。",
+            "comparison": "逐日对满足汽车零部件业务条件且数据有效的股票比较原材料成本挤压强度；数值越高表示单位收入对应的营业成本暴露越大且当日上游原材料生产行业收益代理越高，预期盈利压力越大、预期收益越低；不设固定阈值，不做行业中性化。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文给出的是单家公司车规级线束业务案例，本文将其推广为具有汽车零部件或汽车中游零部件业务的上市公司；业务识别依赖Wind行业分类，不能识别汽车业务时该股当日标记为0。",
+              "原材料成本暴露无法直接由公开财务数据拆出铜、铝、塑料占比，本文用营业成本占营业总收入比例作为综合成本暴露代理；该代理反映成本率与经营杠杆，但不精确等于原材料成本占比。",
+              "Wind索引未提供直接的商品期货或现货日频价格表，本文用铜、铝、塑料等上游原材料生产行业A股股票的等权日收益作为原材料价格变化的日频代理；该代理含股票市场风险溢价和行业估值变化，不是纯商品价格。",
+              "上一方案使用的AShareSalesSegment在可用字段集合中缺少可靠的实际公告/可得日期，且AShareIssuingDatePredict在Oracle预检中表或视图不存在；本方案改用AShareIncome中带实际公告日的营业成本与营业总收入作为低频暴露来源，保留成本挤压机制但改用公司整体成本率代理。",
+              "汽车零部件业务标记及上游原材料生产行业标记依赖AShareIndustriesClassView的行业名称和观察日有效归属；分类层级或名称无法明确对应时不计入相应标记，可能使覆盖或代理样本变化。",
+              "MEAN_WHERE要求同日至少有5只有效上游原材料生产行业股票，否则当日代理缺失；这是为避免极小样本导致代理不稳定，属于研究约定而非原文要求。",
+              "营业成本与营业总收入按观察日实际可得的最新公告版本对齐；若公告日晚于观察日、报告期不一致、营业总收入非正或营业成本缺失，则当日不计算。",
+              "该因子不单独刻画主机厂年降幅度，因缺少统一可观测的日频年降字段；年降压力仅通过成本挤压暴露和毛利率承压机制间接体现。套期保值、库存和采购合同滞后未纳入。",
+              "所有股票按同一规则逐股计算；案例公司名称和数值不进入公式、参数或缺失填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股交易日复权收盘价、交易日期与交易状态；用于按股票计算日简单收益率，并构造上游铜、铝、塑料等原材料生产行业股票的等权日收益代理。",
+                  "同一股票仅使用观察日及前一交易日收盘价；停牌或无连续有效收盘价时该股当日DAILY_RETURN缺失；不使用未来价格或事后修正价格。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "requirements": [
+                  "按观察日有效的Wind行业名称、行业代码及归属区间（如entry_dt、remove_dt、cur_sign等），用于识别每只股票是否具有汽车零部件/汽车中游零部件业务，形成AUTO_PARTS_FLAG；不指定固定代码清单。",
+                  "同一行业表用于识别铜、铝、塑料等上游原材料生产行业股票，形成MATERIAL_INDUSTRY_FLAG，以构造原材料价格变化的日频股票收益代理；行业名称缺失或无法明确对应时相应标记记为0。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "按报告期和实际公告日可得的合并报表营业总收入、营业成本、报表类型、报告期与实际公告日期；仅使用观察日之前已实际公告的最新报告期版本，并与营业成本报告期匹配。",
+                  "营业总收入非正、营业成本缺失、无法确定实际公告日期或公告日晚于观察日时，该股当日不计算；单位保持一致。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Plan 2 fixes the previous mapping failures. AShareSalesSegment lacked a reliable actual announcement/availability timestamp, and the proposed AShareIssuingDatePredict alignment failed Oracle precheck with ORA-00942. This version removes both tables, uses AShareIncome operating cost and total operating revenue with actual_ann_dt to construct the latest announced low-frequency cost exposure, and uses AShareIndustriesClassView industry names to define the auto-parts business carrier and upstream copper/aluminum/plastics producer proxy. The core mechanism and candidate_0001 coverage are unchanged.",
+            "definition_sha256": "092aea6e358cfdee1a1b0869948bcab57f9fd7612d95cb0e6dece0044f8645a2"
+          },
+          "adjustment": "Plan 2 fixes the previous mapping failures. AShareSalesSegment lacked a reliable actual announcement/availability timestamp, and the proposed AShareIssuingDatePredict alignment failed Oracle precheck with ORA-00942. This version removes both tables, uses AShareIncome operating cost and total operating revenue with actual_ann_dt to construct the latest announced low-frequency cost exposure, and uses AShareIndustriesClassView industry names to define the auto-parts business carrier and upstream copper/aluminum/plastics producer proxy. The core mechanism and candidate_0001 coverage are unchanged.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "industriesname",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "opdate",
+                  "less_oper_cost",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AutoPartsRawMaterialCostSqueeze",
+            "entity": "具备公式所需有效数据的股票；汽车零部件业务标记缺失按0处理，营业成本、营业总收入或当日上游原材料生产行业收益代理缺失时该股当日不进入有效计算，不指定固定股票池。",
+            "family": "成本冲击与盈利挤压",
+            "logic": "原文证据表明，汽车中游零部件同时承受下游主机厂年降和上游铜、铝、塑料等原材料涨价的双向挤压，车规级线束业务毛利率与利润承压，最终拖累净利润和盈利预期。将该机制推广到具有汽车零部件或汽车中游零部件业务的上市公司：个股对原材料成本冲击的暴露由其营业成本占营业总收入的比例度量；在汽车零部件业务载体中，营业成本率越高，原材料涨价向公司整体盈利传导的强度越大。每日用铜、铝、塑料等上游原材料生产行业股票的等权日收益作为原材料价格变化的日频代理，乘以个股汽车零部件业务标记和营业成本率暴露，得到当日原材料成本挤压强度。截面差异来自各股汽车零部件业务归属、营业成本率以及同日原材料代理冲击，因此同一原材料价格变化对不同公司的影响不同。预期该成本挤压强度越高，未来盈利预期越承压，预期收益越低。",
+            "formula": "AUTO_PARTS_FLAG * (OPERATING_COST / TOTAL_REVENUE) * MEAN_WHERE(DAILY_RETURN, MATERIAL_INDUSTRY_FLAG)",
+            "operators": {
+              "MEAN_WHERE": "在每个A股交易日做一次截面计算：对当日MATERIAL_INDUSTRY_FLAG=1且DAILY_RETURN非缺失的全部股票取等权算术平均；min_periods=5，有效样本少于5只时返回缺失；不分组、不滞后、无未来信息；并列不影响均值计算；结果作为当日上游铜、铝、塑料等原材料生产行业股票等权日收益代理。"
+            },
+            "inputs": {
+              "AUTO_PARTS_FLAG": "每只股票在观察日按有效Wind行业分类经行业代码映射为名称后得到的汽车零部件/汽车中游零部件业务标记：属于该业务为1，否则为0；日频按观察日更新；分类缺失或无法明确对应时按0处理；仅用于限定机制载体并在公式中作为开关。",
+              "OPERATING_COST": "每只股票自身同一报告期的合并报表营业成本；按观察日之前已实际公告的最新版本对齐；货币单位与TOTAL_REVENUE一致；低频；缺失或无效时为空。",
+              "TOTAL_REVENUE": "每只股票自身同一报告期的合并报表营业总收入；按观察日之前已实际公告的最新版本对齐；低频；非正数或与营业成本报告期不可对齐时为空。",
+              "DAILY_RETURN": "每只A股股票的日简单收益率，由复权收盘价和前一交易日收盘价计算；日频；仅使用观察日及之前可得的交易价格；停牌或无连续有效价格时为空；用于构造上游原材料生产行业等权日收益代理。",
+              "MATERIAL_INDUSTRY_FLAG": "每只股票在观察日按有效Wind行业分类经行业代码映射为名称后得到的标记：属于铜、铝、塑料等上游原材料生产行业为1，否则为0；日频按观察日更新；行业分类缺失或无法明确对应时按0处理；仅用于计算MEAN_WHERE代理。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN",
+              "MATERIAL_INDUSTRY_FLAG",
+              "AUTO_PARTS_FLAG"
+            ],
+            "daily_change_mechanism": "每个交易日，上游原材料生产行业股票的DAILY_RETURN变化以及当日MATERIAL_INDUSTRY_FLAG变化使MEAN_WHERE代理变化；汽车零部件业务标记AUTO_PARTS_FLAG也按观察日有效行业归属更新；该日频代理与个股低频营业成本率相乘，使同一股票在不同交易日产生不同信号。营业成本与营业总收入仅在公告新报告期时更新，并按观察日实际可得版本对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；DAILY_RETURN使用一日简单收益率；OPERATING_COST与TOTAL_REVENUE使用观察日之前已实际公告的最新合并报表报告期；原始记录从2020-01-01起可读取，窗口或披露不足时保留缺失。",
+            "comparison": "逐日对具备有效数据且满足汽车零部件业务条件的股票比较原材料成本挤压强度；数值越高表示单位收入对应的营业成本暴露越大且当日上游原材料生产行业收益代理越高，预期盈利压力越大、预期收益越低；非汽车零部件股票AUTO_PARTS_FLAG=0时信号为0；不设固定阈值，不做行业中性化。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文给出的是单家公司车规级线束业务案例，本文将其推广为具有汽车零部件或汽车中游零部件业务的上市公司；业务识别依赖Wind行业分类及行业代码名称映射，不能识别汽车业务时该股当日AUTO_PARTS_FLAG记为0。",
+              "原材料成本暴露无法直接由公开财务数据拆出铜、铝、塑料占比，本文用营业成本占营业总收入比例作为综合成本暴露代理；该代理反映成本率与经营杠杆，但不精确等于原材料成本占比。",
+              "Wind索引未提供直接的商品期货或现货日频价格表，本文用铜、铝、塑料等上游原材料生产行业A股股票的等权日收益作为原材料价格变化的日频代理；该代理含股票市场风险溢价和行业估值变化，不是纯商品价格。",
+              "汽车零部件业务标记及上游原材料生产行业标记依赖Wind行业代码与行业名称映射及观察日有效归属；分类层级或名称无法明确对应时不计入相应标记，可能使覆盖或代理样本变化。",
+              "MEAN_WHERE要求同日至少有5只有效上游原材料生产行业股票，否则当日代理缺失；这是为避免极小样本导致代理不稳定，属于研究约定而非原文要求。",
+              "营业成本与营业总收入按观察日实际可得的最新公告版本对齐；若公告日晚于观察日、报告期不一致、营业总收入非正或营业成本缺失，则当日不计算。",
+              "该因子不单独刻画主机厂年降幅度，因缺少统一可观测的日频年降字段；年降压力仅通过成本挤压暴露和毛利率承压机制间接体现。套期保值、库存和采购合同滞后未纳入。",
+              "所有股票按同一规则逐股计算；案例公司名称和数值不进入公式、参数或缺失填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股交易日复权收盘价、交易日期与交易状态；按股票计算日简单收益率，并构造铜、铝、塑料等上游原材料生产行业股票的等权日收益代理。",
+                  "同一股票仅使用观察日及前一交易日收盘价；停牌或无连续有效收盘价时该股当日DAILY_RETURN缺失；不使用未来价格或事后修正价格。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "按观察日有效的Wind行业分类代码及归属区间（含进入、退出和当前有效标志等），用于识别每只股票在观察日所属行业；不指定固定行业代码清单或固定股票池。",
+                  "同一股票同一日有多条有效记录时取最新生效归属；分类缺失或无法明确对应时，相应AUTO_PARTS_FLAG或MATERIAL_INDUSTRY_FLAG记为0。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "requirements": [
+                  "行业代码到行业名称、别名及有效性的映射；与AShareIndustriesClass按行业代码关联，用于识别汽车零部件/汽车中游零部件业务以及铜、铝、塑料等上游原材料生产行业。",
+                  "名称缺失或无法明确匹配时相应标记记为0；不将行业名称或代码作为固定筛选条件，仅用于按观察日有效归属生成逐股标记。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "按报告期、报表类型和实际公告日期可得的合并报表营业总收入与营业成本；仅使用观察日之前已实际公告的最新报告期版本，且营业成本与营业总收入报告期匹配。",
+                  "营业总收入非正、营业成本缺失、无法确定实际公告日期或公告日晚于观察日时，该股当日不计算；金额单位保持一致。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Plan 3 addresses the ORA-00942 failure in Plan 2 by removing AShareIndustriesClassView, which is a view and may not exist in the Oracle environment. It replaces it with base table AShareIndustriesClass for effective industry codes and AShareIndustriesCode for code-to-name mapping to construct AUTO_PARTS_FLAG and MATERIAL_INDUSTRY_FLAG. It retains AShareIncome with actual_ann_dt and AShareEODPrices, does not reintroduce AShareSalesSegment or AShareIssuingDatePredict, and keeps the name, candidate_0001, and the cost-squeeze mechanism unchanged.",
+            "definition_sha256": "91b0df143f7dbb33117bf153baba49bacc0b0a7ee3761d413161873a26388e16"
+          },
+          "adjustment": "Plan 3 addresses the ORA-00942 failure in Plan 2 by removing AShareIndustriesClassView, which is a view and may not exist in the Oracle environment. It replaces it with base table AShareIndustriesClass for effective industry codes and AShareIndustriesCode for code-to-name mapping to construct AUTO_PARTS_FLAG and MATERIAL_INDUSTRY_FLAG. It retains AShareIncome with actual_ann_dt and AShareEODPrices, does not reintroduce AShareSalesSegment or AShareIssuingDatePredict, and keeps the name, candidate_0001, and the cost-squeeze mechanism unchanged.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "industriesalias",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "opdate",
+                  "less_oper_cost",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文证据表明，汽车中游零部件同时承受下游主机厂年降和上游铜、铝、塑料等原材料涨价的双向挤压，车规级线束业务毛利率与利润承压，最终拖累净利润和盈利预期。将该机制推广到具有汽车零部件或汽车中游零部件业务的上市公司：个股对原材料成本冲击的暴露由其营业成本占营业总收入的比例度量；在汽车零部件业务载体中，营业成本率越高，原材料涨价向公司整体盈利传导的强度越大。每日用铜、铝、塑料等上游原材料生产行业股票的等权日收益作为原材料价格变化的日频代理，乘以个股汽车零部件业务标记和营业成本率暴露，得到当日原材料成本挤压强度。截面差异来自各股汽车零部件业务归属、营业成本率以及同日原材料代理冲击，因此同一原材料价格变化对不同公司的影响不同。预期该成本挤压强度越高，未来盈利预期越承压，预期收益越低。",
+      "formula": "AUTO_PARTS_FLAG * (OPERATING_COST / TOTAL_REVENUE) * MEAN_WHERE(DAILY_RETURN, MATERIAL_INDUSTRY_FLAG)",
+      "daily_update_variables": [
+        "DAILY_RETURN",
+        "MATERIAL_INDUSTRY_FLAG",
+        "AUTO_PARTS_FLAG"
+      ],
+      "daily_change_mechanism": "每个交易日，上游原材料生产行业股票的DAILY_RETURN变化以及当日MATERIAL_INDUSTRY_FLAG变化使MEAN_WHERE代理变化；汽车零部件业务标记AUTO_PARTS_FLAG也按观察日有效行业归属更新；该日频代理与个股低频营业成本率相乘，使同一股票在不同交易日产生不同信号。营业成本与营业总收入仅在公告新报告期时更新，并按观察日实际可得版本对齐。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出主机厂年降与铜铝塑料涨价对车规级线束毛利率和净利润的挤压链条，属于成本传导型投资逻辑；铜铝塑料有日频价格，可按个股原材料成本暴露构造日频信号；不同汽车零部件公司的成本结构、客户议价和传导能力不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "下游主机厂年降/售价压力与上游铜、铝、塑料等原材料涨价共同压缩汽车中游零部件（车规级线束等）的毛利率，进而拖累净利润和盈利预期。",
+            "generalized_logic": "将案例公司替换为具有车规级线束或汽车中游零部件业务、且披露原材料成本结构或可代理成本暴露的上市股票；用日频原材料价格变动乘以个股成本暴露构造成本冲击，预期成本冲击越大、价格传导越弱的公司盈利预期越承压。",
+            "removed_constraints": [
+              "解除仅限原文单一公司的限制，推广至具备汽车线束/汽车中游零部件业务且数据可得的股票。",
+              "解除“过半数业务在汽车行业”的案例性比例限制，改为要求存在可识别的汽车零部件业务或成本暴露。",
+              "不要求原文列出的具体会计期间和具体产品收入规模，允许按分部披露或行业代理近似。"
+            ],
+            "retained_constraints": [
+              "必须存在下游主机厂年降、价格竞争或售价端压力，否则成本冲击不必然挤压利润。",
+              "必须存在铜、铝、塑料等原材料成本暴露，且能获得日频价格或合理代理。",
+              "车规级线束/汽车中游零部件是机制载体，不能泛化为无成本传导的普通制造。",
+              "需能获得个股成本结构、毛利率或客户议价等截面暴露数据；缺失时该股当日不进入计算。"
+            ],
+            "proxies": [
+              "铜、铝期货/现货价格及塑料树脂（如PP、PA等）日频价格，用于刻画原材料成本冲击；局限是套期保值、库存和采购合同会滞后或削弱传导。",
+              "个股原材料成本占营业成本比例、汽车业务收入占比、客户集中度、毛利率波动，用于构造成本暴露权重；局限是分部披露不完整时需用行业或文本披露近似。",
+              "主机厂年降条款、价格调整公告和供应商议价信息作为低频辅助，不单独作为日频信号。"
+            ],
+            "daily_driver": "每日铜、铝、塑料等原材料价格变动，以及主机厂价格调整/年降相关公告（低频辅助）；按个股成本暴露加权形成每日成本冲击。",
+            "cross_section": "各汽车零部件公司的原材料成本占比、汽车业务占比、客户集中度、年降压力和成本传导能力不同，导致对同一原材料价格冲击的盈利敏感度不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"Undeclared input column: remove_dt\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Undeclared input column: cummax_end"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Undeclared input column: end_dt"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "ada8c3247c96cbe8ae090c0cfe9a6b6139b6c9d1746fe1c09ea4606900d87764",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T060036_705268Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "ada8c3247c96cbe8ae090c0cfe9a6b6139b6c9d1746fe1c09ea4606900d87764",
+    "source_line_count": 261,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 4,
+    "Python_Generation": 3,
+    "Semantic_Review": 0,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470318763421698_5443088671137582823.md",
+  "source_index": 188
+}

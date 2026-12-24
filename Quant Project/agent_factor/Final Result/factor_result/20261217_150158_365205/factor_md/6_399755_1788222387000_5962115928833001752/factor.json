@@ -1,0 +1,726 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 5,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797670471.6991653,
+    "tokens": "输入 70,663  输出 106,752  合计 177,415"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "佳鑫国际资源钨精矿单位成本",
+      "mechanism": "剔除资源税后单位成本下降且低于国内平均，成本优势提升毛利率和盈利弹性。",
+      "causal_chain": "投资判断：成本优势逐步显现；传导：1H26剔除资源税后的钨精矿税前成本10.1万港币/吨，较2025年下降2万港币且低于国内平均→在销售均价接近国内均价时形成更高毛利率；预期：成本优势支撑利润和毛利率。",
+      "observable_variables": [
+        "钨精矿税前完全成本（港币/吨）",
+        "剔除资源税后的钨精矿税前成本（港币/吨）",
+        "国内平均成本",
+        "资源税",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s46"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "单位成本优势影响毛利率和盈利弹性的机制成立；可用日频商品价格与已披露单位成本形成日度毛利空间，并在成本曲线位置不同的资源企业间比较；成本披露低频但可作为辅助，日频价格提供每日新信息，故三项通过。",
+      "generalization": {
+        "core_mechanism": "单位成本低于同业或成本下降，在相同售价下形成更高毛利率和更强盈利弹性。",
+        "generalized_logic": "对具备单位成本、产量和商品日频价格的资源或加工企业，按成本曲线位置或单位现金成本与日频商品价格形成的毛利空间比较；成本优势在价格下行时提供防御，在价格上行时放大利润。",
+        "removed_constraints": [
+          "具体公司",
+          "钨精矿",
+          "巴库塔项目",
+          "哈萨克斯坦",
+          "港币成本",
+          "资源税单一项"
+        ],
+        "retained_constraints": [
+          "单位成本口径可比，含税与不含税需统一",
+          "产量、销量和对应商品价格数据可得",
+          "成本优势能传导至毛利率",
+          "成本披露低频，需标注数据时点"
+        ],
+        "proxies": [
+          "单位现金成本",
+          "成本曲线分位",
+          "日度商品价格减单位成本形成的毛利空间",
+          "毛利率对商品价格的敏感性"
+        ],
+        "daily_driver": "对应商品日频现货或期货价格、汇率、能源等投入品价格；最新披露单位成本作为低频辅助。",
+        "cross_section": "各公司单位成本、成本曲线位置、产量、资源禀赋和商品暴露不同。"
+      }
+    },
+    {
+      "entity": "佳鑫国际资源资源税",
+      "mechanism": "资源税提升推高钨精矿完全成本，部分抵消单位成本下降，是利润率波动来源。",
+      "causal_chain": "投资判断：资源税是成本端关键变量；传导：资源税提高→1H26钨精矿税前完全成本升至18.0万港币/吨（2025年13.9万港币/吨）→成本上升压制利润率；预期：资源税上升会削弱成本优势对利润的贡献。",
+      "observable_variables": [
+        "资源税税率/金额",
+        "钨精矿税前完全成本（港币/吨）",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "资源税通过成本影响毛利率的传导成立；可用日频商品价格、汇率与已披露税费负担形成税后毛利空间，并以税率、税基和税收优惠差异形成截面比较；资源税政策公告保留为事件，低频税率作为辅助，故三项通过。",
+      "generalization": {
+        "core_mechanism": "资源税或权利金等税费上升提高单位完全成本，压缩同等售价下的毛利率和利润弹性。",
+        "generalized_logic": "对受资源税、权利金或类似从价或从量税费影响的资源企业，用已披露税费负担与日频商品价格形成税后毛利空间，并按税率、税基和成本结构比较；税费政策变化作为事件保留。",
+        "removed_constraints": [
+          "具体公司",
+          "钨矿",
+          "哈萨克斯坦",
+          "单一资源税上调案例",
+          "港币报表"
+        ],
+        "retained_constraints": [
+          "税费确实进入成本",
+          "有可比的税费和成本口径",
+          "对应商品日频价格可得",
+          "政策调整事件不能删除"
+        ],
+        "proxies": [
+          "资源税与收入之比",
+          "税费每吨",
+          "税后单位毛利",
+          "税率调整事件"
+        ],
+        "daily_driver": "日频商品价格、汇率、资源税或权利金政策公告和税率调整事件。",
+        "cross_section": "各公司所在辖区税率、税基、税收优惠、成本结构和商品价格暴露不同。"
+      }
+    },
+    {
+      "entity": "全球钨精矿市场与钨价",
+      "mechanism": "全球钨供需持续紧缺推动钨价中枢偏强，钨价通过公司销售均价传导至收入和利润。",
+      "causal_chain": "投资判断：钨价是公司盈利的核心价格变量；传导：全球钨关系持续紧缺→钨价中枢偏强→公司1H26钨精矿销售均价约59.5万元/吨、接近国内同期均价60.7万元/吨→收入与利润随钨价变化；预期：钨价上行增厚盈利，下行则压制盈利。",
+      "observable_variables": [
+        "全球钨供需缺口/紧缺程度",
+        "国内钨精矿均价（万元/吨）",
+        "公司钨精矿销售均价（万元/吨）",
+        "营业收入",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s48"
+        },
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s35"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "商品供需和价格到销售均价、收入利润的传导成立；钨精矿等商品存在日频现货或期货价格和库存等新增观测，且各公司商品收入暴露、产量、套保和成本不同可构造截面差异，故三项通过。",
+      "generalization": {
+        "core_mechanism": "商品供需紧缺推升价格中枢，价格通过销售均价传导至收入、毛利和利润。",
+        "generalized_logic": "对收入与某商品价格高度相关的生产商，用日频商品价格、库存和供需新闻衡量价格冲击，并按收入暴露、产量、套保和成本结构形成截面差异；可迁移到其他有日频价格商品的资源企业。",
+        "removed_constraints": [
+          "钨精矿和钨价这一具体品种",
+          "佳鑫国际资源个案",
+          "特定港币报表",
+          "2026至2027年特定预测窗口"
+        ],
+        "retained_constraints": [
+          "商品价格是核心收入变量",
+          "公司有可披露的产量或收入暴露",
+          "价格到利润的传导未被长协或套保完全隔离",
+          "日频价格或库存数据真实可得"
+        ],
+        "proxies": [
+          "日频现货或期货价格收益",
+          "交易所库存和社会库存",
+          "升贴水和基差",
+          "公司商品收入占比和产量"
+        ],
+        "daily_driver": "日频商品现货或期货价格、库存、供需和政策新闻。",
+        "cross_section": "各公司商品收入占比、产量、成本、套保比例和库存敞口不同。"
+      }
+    },
+    {
+      "entity": "佳鑫国际资源股份回购",
+      "mechanism": "股份回购计划使用不超过2亿港币，作为股东回报工具，强化股东回报。",
+      "causal_chain": "投资判断：回购与分红同步强化股东回报；传导：7月20日公司表示下半年实施股份回购，计划使用资金不超过2亿港币→股东回报提升；预期：强化股东总回报。",
+      "observable_variables": [
+        "回购金额（港币）",
+        "回购股数",
+        "流通股本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "回购通过股东回报和信号效应影响总回报的机制成立；回购公告和实际执行披露可形成日频事件与回购收益率截面，金额与市值之比、执行进度和回购价格可比较，故三项通过。",
+      "generalization": {
+        "core_mechanism": "公司回购股份减少流通股本并以现金回馈股东，同时向市场传递管理层认为价值被低估或现金流充裕的信号，提升股东总回报。",
+        "generalized_logic": "对公告并实际执行回购的上市公司，按回购金额与市值之比、执行进度、回购价格区间和注销或库存股处理比较股东回报强度；保留回购公告和执行事件，不把未执行计划当事实。",
+        "removed_constraints": [
+          "具体公司03858.HK",
+          "不超过2亿港币的个案上限",
+          "下半年这一特定窗口",
+          "港股单一市场"
+        ],
+        "retained_constraints": [
+          "必须有真实回购公告和实际执行披露",
+          "回购金额、股数和市值数据可得",
+          "事件日期与执行进度不能删除",
+          "回购目的和股本处理口径需一致"
+        ],
+        "proxies": [
+          "日度回购金额与市值之比",
+          "回购完成率",
+          "回购价格相对公告上限或市价",
+          "回购股份注销或库存股比例"
+        ],
+        "daily_driver": "日度回购执行公告或成交披露、回购计划公告、除回购外的股本变动公告。",
+        "cross_section": "各公司回购收益率、执行进度、估值水平、自由现金流和股本结构不同。"
+      }
+    },
+    {
+      "entity": "佳鑫国际资源分红",
+      "mechanism": "中期高比例分红（每股1.87港币、分红金额8.5亿港币、分红比例55%）强化股东回报，形成高分红属性。",
+      "causal_chain": "投资判断：高分红属性凸显；传导：8月24日公告中期分红，拟每股派息1.87港币、分红金额8.5亿港币、1H26分红比例55%→股息收益率提升（预测2026E 4.0%、2027E 7.7%）；预期：高分红属性强化股东回报并提升股息收益率。",
+      "observable_variables": [
+        "每股股利（港币）",
+        "分红总额（港币）",
+        "分红比例",
+        "股息收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s4"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "分红通过股东回报和股息收益率影响投资吸引力的机制成立；日频价格更新股息率，分红公告和除息日保留为事件，分红比例和派息稳定性可形成截面差异，故三项通过。",
+      "generalization": {
+        "core_mechanism": "稳定或高比例分红提高股息收益率和股东现金回报，吸引收益型资金并强化总回报。",
+        "generalized_logic": "对有真实分红公告的公司，用公告每股股利与日度价格计算股息率，结合分红比例、派息稳定性和除息事件比较；不把未来未公告分红当作已实现事实。",
+        "removed_constraints": [
+          "具体公司",
+          "中期分红个案",
+          "每股1.87港币、8.5亿港币和55%的特定数值",
+          "港股单一市场"
+        ],
+        "retained_constraints": [
+          "必须有真实分红公告和派息记录",
+          "股息率与分红比例口径一致",
+          "除息日和公告日事件保留",
+          "一次性特别股息需区分"
+        ],
+        "proxies": [
+          "日度股息率，即最近公告股利与价格之比",
+          "分红比例",
+          "派息稳定性和连续分红年数",
+          "除息日事件收益"
+        ],
+        "daily_driver": "日度价格更新股息率，分红公告、除息日和派息实施公告。",
+        "cross_section": "各公司股息率、分红比例、派息稳定性、盈利质量和税后股息不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "巴库塔钨矿一期稳定达产，钨精矿产量释放，是公司收入与利润大幅增长并扭亏的核心驱动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产量释放到收入利润的因果链成立，且可用不同矿山或项目的达产进度形成截面差异；但核心变量是公司钨精矿产量和达产状态，属于低频公告或经营数据，日频商品价格不能直接刻画产量释放，缺少与机制直接相关的每日新增产量来源，故日频项不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "钨价预测下调和板块估值调整导致盈利预测与目标价下修，但盈利能力和成长性仍支撑跑赢行业评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "核心是分析师盈利预测、目标价和评级的下修或维持，属于研报观点输出而非独立经济机制；可检验的价格驱动已由商品价格候选覆盖，目标价和评级不是公司基本面日频观测，也无法形成稳健的同日个股可比信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "二期建设/矿石分选系统整合提升年矿石处理量，驱动未来钨精矿产量和收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "扩产到矿石处理量、钨精矿产量和收入的传导成立，且可用不同矿山或项目的扩产进度形成截面差异；但建设进度、处理量和产量均为低频或事件数据，缺少与机制直接相关的每日新增产能或产量观测，日频项不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "与哈萨克斯坦工业与建设部合作备忘录支持巴库塔扩产、技术优化和原料深加工，有助于扩产和产业链价值提升。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "政府合作备忘录是非约束性定性事件，未给出可量化、可检验的现金流传导；扩产审批、技术优化和深加工投资缺少日频来源，不能形成截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "在中亚寻找并开发更多有色资源，并通过与盘古矿业合作拓展钨钼及铜锌铅金银等多金属矿种，打开长期成长空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "中亚资源布局和合作意向属于长期、非约束性战略表述，缺少可观测的资源量、产量或收入传导；事件低频且无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "产量不及预期、钨价大幅波动和下游需求不及预期会通过销量、价格和收入传导，导致盈利下行。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产量、钨价和下游需求通过销量、价格和收入影响盈利的传导成立，且不同公司风险暴露可形成截面差异；但三项风险中产量和需求为低频或事件数据，日频钨价只能覆盖价格风险，无法用单一每日新增观测完整刻画该风险组合，故日频项不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "公司盈利能力和成长性支撑跑赢行业评级，当前估值对应2026-2027E 10.0/6.5x P/E，目标价对应14.0/9.1x P/E并有40%上行空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "主要是盈利能力、成长性与目标价和评级的估值结论，目标价和评级是分析师输出；ROE、利润增速为低频财务量，日频市盈率主要反映价格变化而非新增盈利信息，不能形成与原文机制直接对应的日频截面因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "剔除资源税后单位成本下降且低于国内平均，成本优势提升毛利率和盈利弹性。",
+      "reason": "核心度量需要单位成本与日频商品价格形成的毛利空间，但Wind A股表索引无商品现货或期货价格表，且单位成本仅见于低频财务或公告；用A股股价或毛利率水平替代会改变成本优势传导机制，无法构造合规日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "单位成本优势影响毛利率和盈利弹性的机制成立；可用日频商品价格与已披露单位成本形成日度毛利空间，并在成本曲线位置不同的资源企业间比较；成本披露低频但可作为辅助，日频价格提供每日新信息，故三项通过。",
+          "generalization": {
+            "core_mechanism": "单位成本低于同业或成本下降，在相同售价下形成更高毛利率和更强盈利弹性。",
+            "generalized_logic": "对具备单位成本、产量和商品日频价格的资源或加工企业，按成本曲线位置或单位现金成本与日频商品价格形成的毛利空间比较；成本优势在价格下行时提供防御，在价格上行时放大利润。",
+            "removed_constraints": [
+              "具体公司",
+              "钨精矿",
+              "巴库塔项目",
+              "哈萨克斯坦",
+              "港币成本",
+              "资源税单一项"
+            ],
+            "retained_constraints": [
+              "单位成本口径可比，含税与不含税需统一",
+              "产量、销量和对应商品价格数据可得",
+              "成本优势能传导至毛利率",
+              "成本披露低频，需标注数据时点"
+            ],
+            "proxies": [
+              "单位现金成本",
+              "成本曲线分位",
+              "日度商品价格减单位成本形成的毛利空间",
+              "毛利率对商品价格的敏感性"
+            ],
+            "daily_driver": "对应商品日频现货或期货价格、汇率、能源等投入品价格；最新披露单位成本作为低频辅助。",
+            "cross_section": "各公司单位成本、成本曲线位置、产量、资源禀赋和商品暴露不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "资源税提升推高钨精矿完全成本，部分抵消单位成本下降，是利润率波动来源。",
+      "reason": "核心度量需要资源税或权利金负担与日频商品价格共同形成税后毛利空间，但Wind A股表索引无商品价格表，税费和单位成本又仅低频披露；仅用财务税费率或股价替代会改变税费冲击传导机制，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "资源税通过成本影响毛利率的传导成立；可用日频商品价格、汇率与已披露税费负担形成税后毛利空间，并以税率、税基和税收优惠差异形成截面比较；资源税政策公告保留为事件，低频税率作为辅助，故三项通过。",
+          "generalization": {
+            "core_mechanism": "资源税或权利金等税费上升提高单位完全成本，压缩同等售价下的毛利率和利润弹性。",
+            "generalized_logic": "对受资源税、权利金或类似从价或从量税费影响的资源企业，用已披露税费负担与日频商品价格形成税后毛利空间，并按税率、税基和成本结构比较；税费政策变化作为事件保留。",
+            "removed_constraints": [
+              "具体公司",
+              "钨矿",
+              "哈萨克斯坦",
+              "单一资源税上调案例",
+              "港币报表"
+            ],
+            "retained_constraints": [
+              "税费确实进入成本",
+              "有可比的税费和成本口径",
+              "对应商品日频价格可得",
+              "政策调整事件不能删除"
+            ],
+            "proxies": [
+              "资源税与收入之比",
+              "税费每吨",
+              "税后单位毛利",
+              "税率调整事件"
+            ],
+            "daily_driver": "日频商品价格、汇率、资源税或权利金政策公告和税率调整事件。",
+            "cross_section": "各公司所在辖区税率、税基、税收优惠、成本结构和商品价格暴露不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "全球钨供需持续紧缺推动钨价中枢偏强，钨价通过公司销售均价传导至收入和利润。",
+      "reason": "候选需要日频商品价格、库存或供需观测，Wind A股表索引无商品行情或库存表；仅用资源股股价或行业分类不能代表商品价格冲击，无法形成各股商品暴露的日频可观测变量，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "商品供需和价格到销售均价、收入利润的传导成立；钨精矿等商品存在日频现货或期货价格和库存等新增观测，且各公司商品收入暴露、产量、套保和成本不同可构造截面差异，故三项通过。",
+          "generalization": {
+            "core_mechanism": "商品供需紧缺推升价格中枢，价格通过销售均价传导至收入、毛利和利润。",
+            "generalized_logic": "对收入与某商品价格高度相关的生产商，用日频商品价格、库存和供需新闻衡量价格冲击，并按收入暴露、产量、套保和成本结构形成截面差异；可迁移到其他有日频价格商品的资源企业。",
+            "removed_constraints": [
+              "钨精矿和钨价这一具体品种",
+              "佳鑫国际资源个案",
+              "特定港币报表",
+              "2026至2027年特定预测窗口"
+            ],
+            "retained_constraints": [
+              "商品价格是核心收入变量",
+              "公司有可披露的产量或收入暴露",
+              "价格到利润的传导未被长协或套保完全隔离",
+              "日频价格或库存数据真实可得"
+            ],
+            "proxies": [
+              "日频现货或期货价格收益",
+              "交易所库存和社会库存",
+              "升贴水和基差",
+              "公司商品收入占比和产量"
+            ],
+            "daily_driver": "日频商品现货或期货价格、库存、供需和政策新闻。",
+            "cross_section": "各公司商品收入占比、产量、成本、套保比例和库存敞口不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "股份回购计划使用不超过2亿港币，作为股东回报工具，强化股东回报。",
+      "reason": "候选需要结构化回购执行金额、股数、价格和执行进度；Wind A股索引无回购执行表，AShareCapitalization 仅能观测股本变动且混有股权激励、转增、增发等其他原因，无法构造日频回购收益率。原文证据也仅为回购计划，缺少实际执行披露。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "回购通过股东回报和信号效应影响总回报的机制成立；回购公告和实际执行披露可形成日频事件与回购收益率截面，金额与市值之比、执行进度和回购价格可比较，故三项通过。",
+          "generalization": {
+            "core_mechanism": "公司回购股份减少流通股本并以现金回馈股东，同时向市场传递管理层认为价值被低估或现金流充裕的信号，提升股东总回报。",
+            "generalized_logic": "对公告并实际执行回购的上市公司，按回购金额与市值之比、执行进度、回购价格区间和注销或库存股处理比较股东回报强度；保留回购公告和执行事件，不把未执行计划当事实。",
+            "removed_constraints": [
+              "具体公司03858.HK",
+              "不超过2亿港币的个案上限",
+              "下半年这一特定窗口",
+              "港股单一市场"
+            ],
+            "retained_constraints": [
+              "必须有真实回购公告和实际执行披露",
+              "回购金额、股数和市值数据可得",
+              "事件日期与执行进度不能删除",
+              "回购目的和股本处理口径需一致"
+            ],
+            "proxies": [
+              "日度回购金额与市值之比",
+              "回购完成率",
+              "回购价格相对公告上限或市价",
+              "回购股份注销或库存股比例"
+            ],
+            "daily_driver": "日度回购执行公告或成交披露、回购计划公告、除回购外的股本变动公告。",
+            "cross_section": "各公司回购收益率、执行进度、估值水平、自由现金流和股本结构不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "AnnouncedRegularCashDividendYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "quantify",
+          "response": [
+            {
+              "error": "ValueError: Missing evidence",
+              "definition": {
+                "name": "AnnouncedCashDividendYield",
+                "candidate_ids": [
+                  "candidate_0010"
+                ],
+                "candidate_tables": [
+                  {
+                    "table": "AShareDividend",
+                    "requirements": [
+                      "每只股票在观察日已公告的现金分红方案：每股派息、公告日期、除息日、报告期、分红类型（常规或特别）、币种和方案状态。",
+                      "仅使用公告日期不晚于观察日的记录；同一观察日存在多笔可用分红时，取最近公告的常规现金分红；无记录时不填充。"
+                    ]
+                  },
+                  {
+                    "table": "AShareEODPrices",
+                    "requirements": [
+                      "每只股票观察日日频收盘价，未复权，单位与每股派息一致；交易日对齐；停牌日按可得最新收盘价或缺失处理，不插值。"
+                    ]
+                  }
+                ],
+                "entity": "具备公式所需有效公告现金分红和日频收盘价的股票",
+                "family": "股东回报",
+                "logic": "原文投资判断认为中期高比例分红强化股东回报并提升股息收益率。传导机制是：公司公告现金股利后，股利与日度股价之比构成股息率；股息率越高，股东当期现金回报越强，对收益型资金的吸引力越高。个股差异来自各公司已公告每股股利、股利政策与当日股价的不同；同一交易日按各股自身股利和收盘价计算，形成可比较的股息率截面。",
+                "formula": "DIVIDEND_PER_SHARE_LATEST / CLOSE_PRICE",
+                "operators": {},
+                "inputs": {
+                  "DIVIDEND_PER_SHARE_LATEST": "每只股票在观察日已公告的最近一期常规现金分红每股派息，单位与收盘价币种一致（A股为人民币元/股），按公告日期对齐，不使用未来公告或分析师预测。",
+                  "CLOSE_PRICE": "每只股票观察日未复权日频收盘价，单位与每股派息币种一致；交易日对齐，停牌或缺失时保留缺失，不插值。"
+                },
+                "daily_update_variables": [
+                  "CLOSE_PRICE"
+                ],
+                "daily_change_mechanism": "每日收盘价 CLOSE_PRICE 进入分母，价格变化即时改变股息率及横截面排序；新现金分红公告在公告日更新 DIVIDEND_PER_SHARE_LATEST，未公告前不使用。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；DIVIDEND_PER_SHARE_LATEST 使用观察日已公告的最近一期现金分红，CLOSE_PRICE 使用观察日收盘价；2020-01-01 前记录不读取，公告或价格缺失时保留缺失。",
+                "comparison": "观察日股息率等于最近公告每股现金股利除以当日收盘价；横截面比较该比率，数值越高表示股东现金回报强度越高。基准为个股自身股价，不使用行业或市场共同值。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "原文为港股案例，此处迁移为A股现金分红与日频股价的通用股东回报机制；A股现金分红公告、每股派息、公告日和收盘价需可得。",
+                  "使用最近已公告现金分红而非预测股利，避免未来信息；若观察日无可用分红记录且无法确认公司无现金分红，则因子缺失，不虚构为零。",
+                  "公式仅衡量股息率，不额外乘以分红比例，以避免与股息率重复；高分红比例但盈利不可持续的风险未单独刻画。",
+                  "若特别股息无法与常规股息区分，保留在最近公告股利中可能高估可持续股息率；该限制在解释时需标注。",
+                  "每股股利与收盘价币种需一致；若不一致，由上游按观察日可得汇率统一，缺失汇率则因子缺失。",
+                  "2020-01-01 前原始记录不读取，上市或公告窗口不足时保留缺失。"
+                ]
+              }
+            }
+          ],
+          "error": "ValueError: Missing evidence"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AnnouncedRegularCashDividendYield",
+            "entity": "具备公式所需有效公告现金分红和日频收盘价的股票",
+            "family": "股东回报",
+            "logic": "原文投资判断认为中期高比例分红强化股东回报并提升股息收益率。传导机制是：公司公告现金股利后，股利与日度股价之比构成股息率；股息率越高，股东当期现金回报越强，对收益型资金的吸引力越高。个股差异来自各公司已公告每股股利、股利政策与当日股价的不同；同一交易日按各股自身股利和收盘价计算，形成可比较的股息率截面。",
+            "formula": "DIVIDEND_PER_SHARE_LATEST / CLOSE_PRICE",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE_LATEST": "每只股票在观察日已公告的最近一期常规现金分红每股派息，单位与收盘价币种一致（A股为人民币元/股），按公告日期对齐，不使用未来公告或分析师预测。",
+              "CLOSE_PRICE": "每只股票观察日未复权日频收盘价，单位与每股派息币种一致；交易日对齐，停牌或缺失时保留缺失，不插值。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价 CLOSE_PRICE 进入分母，价格变化即时改变股息率及横截面排序；新现金分红公告在公告日更新 DIVIDEND_PER_SHARE_LATEST，未公告前不使用。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；DIVIDEND_PER_SHARE_LATEST 使用观察日已公告的最近一期现金分红，CLOSE_PRICE 使用观察日收盘价；2020-01-01 前记录不读取，公告或价格缺失时保留缺失。",
+            "comparison": "观察日股息率等于最近公告每股现金股利除以当日收盘价；横截面比较该比率，数值越高表示股东现金回报强度越高。基准为个股自身股价，不使用行业或市场共同值。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为港股案例，此处迁移为A股现金分红与日频股价的通用股东回报机制；A股现金分红公告、每股派息、公告日和收盘价需可得。",
+              "使用最近已公告现金分红而非预测股利，避免未来信息；若观察日无可用分红记录且无法确认公司无现金分红，则因子缺失，不虚构为零。",
+              "公式仅衡量股息率，不额外乘以分红比例，以避免与股息率重复；高分红比例但盈利不可持续的风险未单独刻画。",
+              "若特别股息无法与常规股息区分，保留在最近公告股利中可能高估可持续股息率；该限制在解释时需标注。",
+              "每股股利与收盘价币种需一致；若不一致，由上游按观察日可得汇率统一，缺失汇率则因子缺失。",
+              "2020-01-01 前原始记录不读取，上市或公告窗口不足时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每只股票在观察日已公告的现金分红方案：每股派息、公告日期、除息日、报告期、分红类型（常规或特别）、币种和方案状态。",
+                  "仅使用公告日期不晚于观察日的记录；同一观察日存在多笔可用分红时，取最近公告的常规现金分红；无记录时不填充。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "每只股票观察日日频收盘价，未复权，单位与每股派息一致；交易日对齐；停牌日按可得最新收盘价或缺失处理，不插值。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "e7ebd4c2f4e8cd01190e212a5c3a58f92d935d2fe428237a095e84267115584b"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_div_prelandate",
+                  "cash_dvd_per_sh_pre_tax",
+                  "crncy_code",
+                  "ex_dt",
+                  "report_period",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_tradestatus",
+                  "crncy_code"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文投资判断认为中期高比例分红强化股东回报并提升股息收益率。传导机制是：公司公告现金股利后，股利与日度股价之比构成股息率；股息率越高，股东当期现金回报越强，对收益型资金的吸引力越高。个股差异来自各公司已公告每股股利、股利政策与当日股价的不同；同一交易日按各股自身股利和收盘价计算，形成可比较的股息率截面。",
+      "formula": "DIVIDEND_PER_SHARE_LATEST / CLOSE_PRICE",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价 CLOSE_PRICE 进入分母，价格变化即时改变股息率及横截面排序；新现金分红公告在公告日更新 DIVIDEND_PER_SHARE_LATEST，未公告前不使用。",
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "分红通过股东回报和股息收益率影响投资吸引力的机制成立；日频价格更新股息率，分红公告和除息日保留为事件，分红比例和派息稳定性可形成截面差异，故三项通过。",
+          "generalization": {
+            "core_mechanism": "稳定或高比例分红提高股息收益率和股东现金回报，吸引收益型资金并强化总回报。",
+            "generalized_logic": "对有真实分红公告的公司，用公告每股股利与日度价格计算股息率，结合分红比例、派息稳定性和除息事件比较；不把未来未公告分红当作已实现事实。",
+            "removed_constraints": [
+              "具体公司",
+              "中期分红个案",
+              "每股1.87港币、8.5亿港币和55%的特定数值",
+              "港股单一市场"
+            ],
+            "retained_constraints": [
+              "必须有真实分红公告和派息记录",
+              "股息率与分红比例口径一致",
+              "除息日和公告日事件保留",
+              "一次性特别股息需区分"
+            ],
+            "proxies": [
+              "日度股息率，即最近公告股利与价格之比",
+              "分红比例",
+              "派息稳定性和连续分红年数",
+              "除息日事件收益"
+            ],
+            "daily_driver": "日度价格更新股息率，分红公告、除息日和派息实施公告。",
+            "cross_section": "各公司股息率、分红比例、派息稳定性、盈利质量和税后股息不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 未使用 s_div_progress/is_changed 按 Wind 语义筛选有效常规现金分红并处理历史修订；当前对同一证券同一公告日仅按报告期、除息日、股利值排序保留最后一条，可能选到取消、变更前或非最终记录；需补充必要业务映射后确定唯一有效分红记录。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "5c32467693a564329f5f57196885140d999eb1b1174a9590ee0ba7966abb96e8",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T085947_958294Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "5c32467693a564329f5f57196885140d999eb1b1174a9590ee0ba7966abb96e8",
+    "source_line_count": 547,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399755_1788222387000_5962115928833001752.md",
+  "source_index": 388
+}

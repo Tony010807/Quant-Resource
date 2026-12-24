@@ -1,0 +1,187 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797579708.495885,
+    "tokens": "输入 24,843  输出 26,278  合计 51,121"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "海天精工盈利能力与汇兑影响",
+      "mechanism": "公司综合毛利率略有下滑，汇兑损失导致财务费用率提升，四项费用率合计上升，净利率承压；若汇率和费用控制改善，则利润率存在修复空间。",
+      "causal_chain": "汇兑损失→财务费用率上升→期间费用率上升→净利率下降→盈利承压；反之，汇率稳定或费用控制改善→利润率修复。",
+      "observable_variables": [
+        "综合毛利率",
+        "净利率",
+        "四项费用率",
+        "财务费用率",
+        "汇兑损失"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s9"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "通过：原文明确汇兑损失推升财务费用率并压制净利率，汇率稳定或费用控制改善则利润率修复，具备投资判断与传导机制；日频汇率变动是直接新增观测，可按企业外汇敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率变动通过汇兑损益影响财务费用率，进而影响期间费用率和净利率；外汇敞口越大，盈利对汇率冲击越敏感。",
+        "generalized_logic": "推广至有外币收入、外币资产/负债或海外业务的企业；用外汇敞口与每日汇率变动刻画盈利压力或修复空间。",
+        "removed_constraints": [
+          "解除仅限海天精工，推广至具有外汇敞口的企业。",
+          "解除仅限机床行业，保留汇率→汇兑损益→费用率→净利率的机制。"
+        ],
+        "retained_constraints": [
+          "必须保留企业存在净外汇敞口这一必要条件。",
+          "需区分汇兑损益与毛利率、费用控制等其他因素。"
+        ],
+        "proxies": [
+          "海外收入占比、外币货币性资产/负债净额、出口占比作为外汇敞口代理；局限是套保、披露滞后和折算/交易敞口差异。"
+        ],
+        "daily_driver": "每日人民币汇率变动（如USD/CNY或一篮子汇率）与个股外汇敞口交互，形成每日新增盈利压力/修复信号。",
+        "cross_section": "各企业海外收入占比、外币资产负债净额、套保比例和成本币种结构不同，对同一汇率冲击的敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "新兴产业快速发展和国产化替代加速带动高端机床需求，行业收入、利润总额和产量增长，海天精工业绩因此稳健增长且增速逐季提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确行业需求/国产替代→公司收入利润增长，属投资逻辑；但行业收入、利润、产量为月度/季度行业统计，公司收入利润为定期报告，缺乏与机制直接相关的每日新增观测，故日频不成立。可推广至机床制造企业，按高端产品收入占比或下游行业敞口形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司重视研发投入，持续提升产品性能和水平，针对重点行业研制高性能产品，逐步实现进口替代，并加快核心功能部件的开发和市场化应用，从而增强产品竞争力和收入增长基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持研发投入→产品性能/核心部件→进口替代→收入增长的逻辑；但研发费用、产品性能、进口替代进度均为定期或定性信息，缺乏直接日频新增观测。可推广至研发驱动型装备企业，按研发强度/专利产出形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "华南生产制造基地产能和海外区域产能不断提升，宁波高端数控机床智能化生产基地项目逐步投产，推动月度产能及产能利用率稳步提升，支撑公司收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持产能建设/投产→产能利用率→交付与收入增长的逻辑；但项目进度、月度产能和利用率为低频或事件信息，缺乏直接日频新增观测。可推广至有产能扩张的制造企业，按资本开支/项目进度形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "高端机床需求旺盛，26Q2收入和归母净利润同比、环比增长提速，业绩增速逐季提升，显示公司增长动能。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持高端机床需求→Q2收入利润加速→增长动能的投资逻辑；但季度收入利润及同比环比为定期报告数据，缺乏直接日频新增观测。可推广至有季度增长加速的制造企业，按增速变化形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "若固定资产投资不及预期或下游需求复苏不及预期，将压制机床需求，导致公司收入或利润不及预期，形成负面风险机制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文风险提示支持固定资产投资和下游需求走弱会压制机床需求的负面投资逻辑；但固定资产投资和下游需求为月度/低频宏观数据，缺乏直接日频新增观测。可推广至按下游行业暴露区分的制造企业。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "市场竞争加剧可能影响公司价格、市场份额和盈利能力，形成盈利下行风险。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文风险提示支持竞争加剧→价格/份额→利润率承压的负面投资判断，但仅为风险级表述；竞争程度为行业共同值，原文未给出个股竞争敞口，且无直接日频新增观测，故日频和截面均不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司综合毛利率略有下滑，汇兑损失导致财务费用率提升，四项费用率合计上升，净利率承压；若汇率和费用控制改善，则利润率存在修复空间。",
+      "reason": "原文机制要求以每日人民币汇率变动与企业外汇敞口交互，形成汇兑损益、财务费用率和净利率的日频截面差异。但 Wind A 股表索引中没有可用的日频汇率表，候选也未给出可核验的日频汇率来源；企业外币货币性资产/负债、海外收入占比、财务费用率和净利率均来自低频财务披露，只能在公告时点更新，无法在非披露日产生与机制直接相关的日频变化。若改用个股日收益、换手率或资金流作为日频驱动，则不再是汇率变动通过汇兑损益影响费用率和净利率的原文机制，属于更换投资逻辑。因此该候选无法在不虚构日频汇率数据、不改造机制的前提下构造合规日频因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "通过：原文明确汇兑损失推升财务费用率并压制净利率，汇率稳定或费用控制改善则利润率修复，具备投资判断与传导机制；日频汇率变动是直接新增观测，可按企业外汇敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率变动通过汇兑损益影响财务费用率，进而影响期间费用率和净利率；外汇敞口越大，盈利对汇率冲击越敏感。",
+            "generalized_logic": "推广至有外币收入、外币资产/负债或海外业务的企业；用外汇敞口与每日汇率变动刻画盈利压力或修复空间。",
+            "removed_constraints": [
+              "解除仅限海天精工，推广至具有外汇敞口的企业。",
+              "解除仅限机床行业，保留汇率→汇兑损益→费用率→净利率的机制。"
+            ],
+            "retained_constraints": [
+              "必须保留企业存在净外汇敞口这一必要条件。",
+              "需区分汇兑损益与毛利率、费用控制等其他因素。"
+            ],
+            "proxies": [
+              "海外收入占比、外币货币性资产/负债净额、出口占比作为外汇敞口代理；局限是套保、披露滞后和折算/交易敞口差异。"
+            ],
+            "daily_driver": "每日人民币汇率变动（如USD/CNY或一篮子汇率）与个股外汇敞口交互，形成每日新增盈利压力/修复信号。",
+            "cross_section": "各企业海外收入占比、外币资产负债净额、套保比例和成本币种结构不同，对同一汇率冲击的敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "fc6328aa4a3d1ccf32782d5d67e8f7e44ef0f5ab853dd43f9244f905fed87998",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T074422_860203Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "fc6328aa4a3d1ccf32782d5d67e8f7e44ef0f5ab853dd43f9244f905fed87998",
+    "source_line_count": 311,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "25_17949375757291520_2354000373219970409.md",
+  "source_index": 236
+}

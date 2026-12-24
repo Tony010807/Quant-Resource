@@ -1,0 +1,644 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  120_2094568328029679618_2456673327944855995.md
+研报编号  27 / 500
+开始时间  2026-12-17 15:48:09
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:48:09] 原文读取完成  33,362 字符（全文读取）
+[15:51:44] Discover  进入审核 47 个
+[15:54:59] Generalize_Review  审核通过 19 个
+[15:57:26] Quantify  完成量化 18 个
+
+最终因子
+  01. CoalChemicalMarginExposure
+  02. CobaltPriceExposure
+  03. CopperPriceExposure
+  04. EnvironmentalHighDividendRecycling
+  05. GameProductCycleLowPE
+  06. GamingMidfieldLowEVEBITDA
+  07. GoldPriceExposure
+  08. LithiumPotashGrossProfitExposure
+  09. LithiumPriceExposure
+  10. MolybdenumPriceExposure
+  11. NickelPriceExposure
+  12. NiobiumTantalumPriceExposure
+  13. NonBankEarningsValuationMismatch
+  14. RareEarthPriceExposure
+  15. RawMaterialAndFXExposure
+  16. SilverTinPriceExposure
+  17. ThermalCoalContractExposure
+  18. TinPriceExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  557.71 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 18 个因子
+
+  [通过] CoalChemicalMarginExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode、AShareSalesSegment
+
+  [通过] CobaltPriceExposure
+         → AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [未通过] CopperPriceExposure
+         → 未匹配到表
+
+  [通过] EnvironmentalHighDividendRecycling
+         → AShareDividend、AShareEODDerivativeIndicator、AShareIncome、AShareSalesSegment
+
+  [通过] GameProductCycleLowPE
+         → AShareEODDerivativeIndicator、AShareIssuingDatePredict、AShareSalesSegment
+
+  [通过] GamingMidfieldLowEVEBITDA
+         → AShareBalanceSheet、AShareEODDerivativeIndicator、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+  [未通过] GoldPriceExposure
+         → 未匹配到表
+
+  [通过] LithiumPotashGrossProfitExposure
+         → AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [通过] LithiumPriceExposure
+         → AShareConseption、AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [未通过] MolybdenumPriceExposure
+         → 未匹配到表
+
+  [通过] NickelPriceExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode、AShareSalesSegment
+
+  [通过] NiobiumTantalumPriceExposure
+         → AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [通过] NonBankEarningsValuationMismatch
+         → AShareBalanceSheet、AShareEODDerivativeIndicator、AShareIncome、AShareInsuranceIndicator
+
+  [通过] RareEarthPriceExposure
+         → AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [未通过] RawMaterialAndFXExposure
+         → 未匹配到表
+
+  [通过] SilverTinPriceExposure
+         → AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [通过] ThermalCoalContractExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesCode、AShareSWIndustriesClass、AShareSalesSegment
+
+  [通过] TinPriceExposure
+         → AShareIncome、AShareIndustriesCode、AShareMoneyflow、AShareSWIndustriesClass、AShareSalesSegment
+
+[自动分组] 18 个因子 → 10 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/10 组] 2 个因子
+
+  CoalChemicalMarginExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 THERMAL_COAL_PRICE_DAILY 对应的动力煤日频价格字段；wind_catalog 无商品价格表；缺少 CHEMICAL_PRICE_DAILY 对应的化工品日频价格字段；wind_catalog 无商品价格表；缺少 CHEMICAL_COST_DAILY 对应的化工品日频成本字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 replaces plan 1's unavailable daily THERMAL_COAL_PRICE_DAILY, CHEMICAL_PRICE_DAILY and CHEMICAL_COST_DAILY commodity series with daily equal-weighted A-share coal and chemical sector equity return proxies computed from AShareEODPrices CLOSE and AShareIndustriesClass INDUSTRY_CODE. Revenue-share exposures and the original coal-price/chemical-spread mechanism are retained; the proxies are market-implied, not physical commodity prices. Missing segment shares or insufficient sector baskets re…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  NickelPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 NICKEL_PRICE_DAILY 对应的镍价日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 failed because Wind catalog lacks a nickel commodity price field. This reconstruction replaces NICKEL_PRICE_DAILY with a daily market-implied nickel price shock: the 20-trading-day return of the nickel-related A-share industry, computed from AShareEODPrices and AShareIndustriesClass, multiplied by each stock's nickel revenue share from AShareSalesSegment. This preserves the original supply-driven nickel price pressure mechanism and cross-sectional exposure while using available daily equi…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/10 组] 5 个因子
+
+  CobaltPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 COBALT_PRICE_DAILY 对应的钴日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：原方案因Wind无钴日频价格字段失败。本方案改用其他钴收入敞口为正股票的等权日收益作为市场隐含钴价代理，并以个股钴收入占比作为敞口，保留钴价→钴企盈利的核心机制；不依赖固定公司名单或商品价格表。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  LithiumPotashGrossProfitExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 LITHIUM_PRICE_DAILY 对应的锂价日频价格字段；wind_catalog 无商品价格表；缺少 POTASH_PRICE_DAILY 对应的钾肥日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：由于 Wind 字典无锂价和钾肥价格日频字段，改用每日等权组合收益作为商品价格变化的代理。组合由具有正锂/钾业务毛利的股票构成，个股敞口为锂/钾业务毛利占总毛利比例。该代理保留原文‘锂钾价格变化→毛利高增→分红能力’的传导机制，个股差异来自业务毛利占比。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  NiobiumTantalumPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 NIOBIUM_TANTALUM_PRICE_DAILY 对应的铌钽日频/周频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✗
+      原因：ValueError: Input columns need English identifiers and nonempty descriptions
+
+    [方案 3/3] Quantify ✓
+      调整：方案2因输入字段名采用“表名.字段”形式且未被识别为英文标识符而校验失败。本方案将日行情输入改为纯英文标识符ADJCLOSE，保留NIOBIUM_TANTALUM_REVENUE_SHARE作为明确说明的低频敞口快照，并在formula、operators和assumptions中显式定义剔除自身的正敞口同业20日收益代理；经济机制、候选覆盖和预期方向不变。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  RareEarthPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 RARE_EARTH_PRICE_DAILY 对应的稀土氧化物日频/周频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：将原直接使用稀土氧化物日频价格序列的公式，替换为以稀土收入敞口为正的股票等权组合20日收益率作为稀土价格变化的日频市场代理；保留个股稀土收入占比作为截面暴露，解决Wind无商品价格字段的缺口。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  SilverTinPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 SILVER_PRICE_DAILY 对应的白银日频价格字段；wind_catalog 无商品价格表；缺少 TIN_PRICE_DAILY 对应的锡日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：原计划使用白银/锡日频价格，但Wind目录无商品价格表；改为使用银/锡收入敞口为正的矿企股票等权组合的20日收益率作为商品价格变化的日频代理，保留收入占比作为个股敞口，经济机制不变。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/10 组] 4 个因子
+
+  CopperPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 COPPER_PRICE_DAILY 对应的铜日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✗
+      原因：无法在不改造原文机制的前提下构造日频截面因子。原文核心条件是“美国铜关税预期→非美铜库存结构性紧张→铜价支撑→铜企盈利改善”，需要可观测的铜价、非美/全球铜库存及关税政策日频数据；Wind能力清单仅含A股公司、行情、财务和行业表，没有铜期货/现货价格、LME/COMEX/SHFE库存或美国铜关税事件字段。若改用A股铜业公司股价收益作为铜价代理，会引入原文未论证的股票动量机制，且无法保留关税与非美库存条件；若仅用铜收入占比，则缺少原文要求的日频驱动。故如实拒绝，不强行以无关代理替代。
+    [跳过] 2 个量化方案均无法匹配
+
+  GoldPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 GOLD_PRICE_DAILY 对应的黄金日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✗
+      原因：无法在可得日频数据中实现原文“金价上涨→单位毛利提升”的核心机制：Wind 能力清单无黄金现货/期货等商品价格表，AShareEODPrices 仅提供股票日行情，不能作为金价；若改用黄金股或行业指数日收益作为代理，会引入权益市场 beta、行业轮动和估值变化，改变原文金价对单位毛利的传导逻辑，属于另一投资机制。技改检修与产量恢复亦缺少统一、逐日可得的个股进度字段。因此不构造因子，避免虚构金价数据或重复上一方案。
+    [跳过] 2 个量化方案均无法匹配
+
+  MolybdenumPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 MOLYBDENUM_PRICE_DAILY 对应的钼价日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✗
+      原因：上一方案所需的日频钼价或钼精矿价格序列在可用 Wind 表用途中仍无对应数据源，无法映射 MOLYBDENUM_PRICE_DAILY。若改用 A 股钼相关股票或行业指数日收益作为替代，会把原逻辑变为主题动量或行业 beta，不能保留“钼供需缺口→钼价→矿企盈利”的传导机制；若仅用财报中的钼收入占比，则为低频暴露，不能驱动日频信号。用个股日收益乘以钼收入占比也属于无关的动量组合，并非对钼价冲击的敞口。因此无合理日频可观测替代，按约束拒绝，避免重复上一失败方案。
+    [跳过] 2 个量化方案均无法匹配
+
+  RawMaterialAndFXExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 RAW_MATERIAL_PRICE_INDEX_DAILY 对应的原材料价格指数日频字段；wind_catalog 无商品价格表；缺少 USDCNY_DAILY 对应的美元兑人民币日频汇率字段；wind_catalog 无汇率表
+
+    [方案 2/3] Quantify ✗
+      原因：原机制要求以日频原材料价格变化和人民币汇率变化作为共同冲击，再乘以个股原材料成本占比和海外收入占比形成截面差异。Wind 目录中没有可映射的日频商品价格表，也没有日频汇率表；A 股日行情、财务和分部收入数据只能提供个股敞口，不能提供与原文机制直接相关的真实日频原材料价格与汇率观测。若改用原材料行业股票收益或出口板块收益作为替代，会引入行业/市场收益并改变原文的汇率与原材料价格传导机制，且需要未定义的复合基准；若仅使用低频敞口，则没有日频观测实际驱动信号。因此本轮没有合理可落地的替代实现，拒绝该候选。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 4/10 组] 1 个因子
+
+  EnvironmentalHighDividendRecycling
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 RISK_FREE_RATE 对应的10年期国债到期收益率日频字段；wind_catalog 无利率曲线表
+
+    [方案 2/3] Quantify ✓
+      调整：方案2删除无法映射的日频10年期国债收益率 RISK_FREE_RATE，改用同日全市场股息率中位数构造个股相对股息率溢价；将PB历史分位窗口调整为504个交易日、min_periods=252以适配2020年后数据窗口；保留高分红、低估值和资源回收收入占比的经济机制，不引入原文公司、行业或代码筛选。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 5/10 组] 1 个因子
+
+  GameProductCycleLowPE
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 6/10 组] 1 个因子
+
+  GamingMidfieldLowEVEBITDA
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 7/10 组] 1 个因子
+
+  LithiumPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 LITHIUM_PRICE_DAILY 对应的锂价日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：上一版直接要求 LITHIUM_PRICE_DAILY，但 Wind 无商品价格表而失败。本版保持“锂价偏强→锂企盈利改善”的经济机制不变，改用 A 股上游锂相关概念股票日行情篮子 20 日收益作为市场隐含锂价变化的日频代理，并用主营业务构成中的锂相关分部收入占比作为个股敞口；不再依赖商品价格字段，概念篮子仅作代理基准，不作目标股票筛选。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 8/10 组] 1 个因子
+
+  NonBankEarningsValuationMismatch
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：方案1的SQL预检因 AShareIndustriesClassView 表/视图不存在失败。本次移除该行业分类视图，不再以行业名单或行业视图作为筛选；改用 AShareEODDerivativeIndicator 的日频总市值与 AShareInsuranceIndicator 的内含价值、AShareBalanceSheet 的归母账面权益构成 COALESCE 估值锚，保留券商PB/险企PEV的行业适用口径但通过数据可得性实现。同时将历史百分位 min_periods 从2520放宽至252，以适配2020-01-01后数据读取限制，避免全样本缺失。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 9/10 组] 1 个因子
+
+  ThermalCoalContractExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 THERMAL_COAL_PRICE_DAILY 对应的动力煤日频价格字段；wind_catalog 无商品价格表；缺少 LONG_TERM_CONTRACT_SHARE 对应的长协煤销量占自产煤销量比例字段；wind_catalog 无该经营字段
+
+    [方案 2/3] Quantify ✓
+      调整：将原公式中的动力煤现货日频价格替换为申万煤炭行业指数日收盘价，以市场隐含煤价变化作为日频驱动；将长协煤销量占比替换为合同负债/营业收入，作为已签订单覆盖的代理；保留煤炭收入占比。原经济机制（长协稳定煤价、成本下降和多元业务提升利润与分红，个股按煤价敞口和煤炭收入占比形成截面差异）不变。调整依据：Wind 目录无动力煤现货价格表和长协煤销量字段，但存在申万行业分类、日行情、资产负债表和利润表字段，可构造上述代理。
+    Wind_Mapping ✗
+      原因：缺少 SW_COAL_INDUSTRY_INDEX_CLOSE：wind_catalog 未提供申万煤炭行业指数收盘价或指数行情表，无法映射该行业指数日频序列。；缺少 CONTRACT_LIABILITY：wind_catalog 的 AShareBalanceSheet 未提供“合同负债”物理字段；adv_from_cust 为预收款项，口径不同，不能替代。
+
+    [方案 3/3] Quantify ✓
+      调整：Plan 3 针对前两轮 Wind 映射缺口做物理实现替换：不再要求动力煤现货价格或申万煤炭行业指数收盘价，改用 AShareEODPrices 的 S_DQ_PCTCHANGE 与 AShareSWIndustriesClass 的 SWNAME 构造煤炭行业等权日收益及20日累计收益；不再要求长协煤销量占比或合同负债字段，改用个股收益对煤炭行业收益的60日滚动beta作为市场隐含的合同调整后现货敞口；保留煤炭分部收入占营业收入比例。原经济机制（长协稳定煤价、成本下降和多元业务提升利润与分红，个股按合同调整后煤价敞口和煤炭收入占比形成截面差异）不变；行业分类仅作共同基准，不作筛选条件。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 10/10 组] 1 个因子
+
+  TinPriceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 TIN_PRICE_DAILY 对应的锡日频价格字段；wind_catalog 无商品价格表
+
+    [方案 2/3] Quantify ✓
+      调整：原方案依赖锡锭现货价格，但Wind无商品价格表；改用申万锡行业成分股日度资金净流入强度作为锡市场交投氛围的日频代理，保留锡相关收入占比作为个股敞口，经济机制不变。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 18 个因子｜首方案通过 2｜重构通过 12｜跳过 4｜失败 0
+[阶段耗时] 1540.36 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/14] CoalChemicalMarginExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] CoalChemicalMarginExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  1127.52 秒
+
+[因子 2/14] CobaltPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] CobaltPriceExposure  字段映射  ReviewBlocked: 代码硬编码 statement_type=408001000 作为合并报表口径，但输入口径未提供该枚举映射，属于猜测编码，可能误删有效利润表记录；应使用有依据的映射或在不筛选枚举的情况下按报告期和公告可得时间处理。
+  因子耗时  1045.77 秒
+
+[因子 3/14] EnvironmentalHighDividendRecycling
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] EnvironmentalHighDividendRecycling  Python 生成  静态校验，详见 factor.json
+  因子耗时  627.62 秒
+
+[因子 4/14] GameProductCycleLowPE
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] GameProductCycleLowPE  字段映射  ReviewBlocked: 未实现 GAME_REVENUE_GROWTH：在 AShareSalesSegment 已给出 s_segment_item / s_segment_itemcode / s_segment_sales 的情况下，直接置为缺失并连带使整个因子为空，属于必要的业务映射无法确定而非实现选择。应基于分部收入定位“游戏相关收入”口径，结合 AShareIssuingDatePredict 的公告可得日按观察日取最新可得财报或月度同比增速（单位小数、缺失不插补、不引入未来数据）；若确无依据识别游戏分部口径，则报 [MAPPING] 并说明所需映射。
+  因子耗时  113.17 秒
+
+[因子 5/14] GamingMidfieldLowEVEBITDA
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] GamingMidfieldLowEVEBITDA  字段映射  ReviewBlocked: MIDFIELD_REVENUE_SHARE 未实现：AShareSalesSegment 仅被校验却未参与计算，代码将所有股票的中场收入占比置为缺失，导致最终因子恒为缺失；需依据分部项目识别中场/大众博彩收入与博彩总收入并取最新可得财报，若分部项目映射无依据应明确报映射缺口，不能静默返回全缺失。
+  因子耗时  317.42 秒
+
+[因子 6/14] LithiumPotashGrossProfitExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] LithiumPotashGrossProfitExposure  字段映射  ReviewBlocked: 总毛利计算未按合并报表口径筛选 statement_type，而是按 statement_type 排序后任意取第一条，可能导致总毛利口径错误。应明确使用合并报表类型（如 consolidated statement）或按因子定义处理。
+  因子耗时  563.23 秒
+
+[因子 7/14] LithiumPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] LithiumPriceExposure  字段映射  ReviewBlocked: 硬编码 statement_type=408001000 作为合并报表口径，但输入未给出该编码映射；应依据明确映射选择报表类型，避免误删或错配营业收入。
+  因子耗时  793.79 秒
+
+[因子 8/14] NickelPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] NickelPriceExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  1015.43 秒
+
+[因子 9/14] NiobiumTantalumPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] NiobiumTantalumPriceExposure  字段映射  ReviewBlocked: `statement_type` 的枚举含义与合并范围映射未提供依据，代码按报告期数量最多并字典序选择一个 statement_type 属于猜测，可能误选错误合并口径，导致 oper_rev 和收入占比错误；应使用声明/一致的合并范围映射，或将此作为必要映射缺失处理，不应自行猜测。
+  因子耗时  2149.72 秒
+
+[因子 10/14] NonBankEarningsValuationMismatch
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] NonBankEarningsValuationMismatch  Python 生成  语义评价，详见 factor.json
+  因子耗时  1358.58 秒
+
+[因子 11/14] RareEarthPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] RareEarthPriceExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  2583.33 秒
+
+[因子 12/14] SilverTinPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  330.49 秒
+
+[因子 13/14] ThermalCoalContractExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+  [跳过] ThermalCoalContractExposure  字段映射  ReviewBlocked: AShareSalesSegment 缺少公告日期字段，代码用营业收入公告日代替煤炭分部收入的可得时点，无法保证“按观察日实际公告时点”对齐；需补充分部公告时点映射或明确该代理。
+  因子耗时  739.30 秒
+
+[因子 14/14] TinPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] TinPriceExposure  字段映射  ReviewBlocked: AShareIncome 未按 statement_type 选择合并报表口径，同一报告期多口径 oper_rev 冲突时会被置缺失或分母错误；需补充 Wind statement_type 映射并筛选合并报表营业收入。
+  因子耗时  348.86 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  13114.30 秒
+
+四、全量因子计算
+================================================================
+[20:01:41] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] SilverTinPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [Wind 全量取数] AShareSalesSegment，1413208 行
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] SilverTinPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  122.85 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 47  审核通过 19  量化 18
+  代码生成    保存 1  跳过 12  失败 5
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 964,053  输出 2,611,719  合计 3,575,772
+  总耗时      15335.52 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[10:20:02] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] SilverTinPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSalesSegment
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] SilverTinPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  55.97 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 47  审核通过 19  量化 18
+  代码生成    保存 1  跳过 12  失败 5
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 964,053  输出 2,611,719  合计 3,575,772
+  总耗时      56.04 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[11:59:59] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] SilverTinPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSalesSegment
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] SilverTinPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  53.74 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 47  审核通过 19  量化 18
+  代码生成    保存 1  跳过 12  失败 5
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 964,053  输出 2,611,719  合计 3,575,772
+  总耗时      53.81 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[13:37:35] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] SilverTinPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSalesSegment
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] SilverTinPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  52.30 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 47  审核通过 19  量化 18
+  代码生成    保存 1  跳过 12  失败 5
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 964,053  输出 2,611,719  合计 3,575,772
+  总耗时      52.38 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[17:53:44] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] SilverTinPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSalesSegment
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] SilverTinPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  51.18 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 47  审核通过 19  量化 18
+  代码生成    保存 1  跳过 12  失败 5
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 964,053  输出 2,611,719  合计 3,575,772
+  总耗时      51.25 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:26:11] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] SilverTinPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSalesSegment
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] SilverTinPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  46.92 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 47  审核通过 19  量化 18
+  代码生成    保存 1  跳过 12  失败 5
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 964,053  输出 2,611,719  合计 3,575,772
+  总耗时      46.98 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[19:20:27] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] SilverTinPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSalesSegment
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] SilverTinPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  47.58 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 47  审核通过 19  量化 18
+  代码生成    保存 1  跳过 12  失败 5
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 964,053  输出 2,611,719  合计 3,575,772
+  总耗时      47.65 秒
+================================================================

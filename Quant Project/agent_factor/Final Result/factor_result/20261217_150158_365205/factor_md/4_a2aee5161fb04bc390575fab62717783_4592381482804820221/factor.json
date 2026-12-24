@@ -1,0 +1,230 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797658993.9937713,
+    "tokens": "输入 29,290  输出 23,503  合计 52,793"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "凌云光持有的智谱华章股权及公允价值变动收益",
+      "mechanism": "公司作为基石投资者认购智谱华章港股IPO股份，智谱华章股权公允价值重估形成公允价值变动收益，并直接推高归母净利润；但该收益具有非经常性，扣非归母净利润和主营业务盈利能力才是判断经营改善的核心。",
+      "causal_chain": "投资判断：归母净利润高增主要由智谱华章股权公允价值重估带动，不能简单外推为持续经营利润。传导路径：智谱华章股权价值变动→确认公允价值变动收益6.08亿元，其中5.89亿元来自智谱华章股权→归母净利润6.56亿元（yoy+583.26%）；同期扣非归母净利润1.26亿元（yoy+54.54%）。预期含义：若股权价格反向波动或该收益不可持续，归母净利润将承压，投资上应区分经常性与非经常性利润，重点关注扣非利润和主营盈利能力。",
+      "observable_variables": [
+        "公允价值变动收益",
+        "其中来自智谱华章股权的公允价值变动收益",
+        "归母净利润",
+        "扣非归母净利润",
+        "智谱华章港股IPO股份"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将归母净利润高增归因于智谱华章股权公允价值重估，并指出该收益非经常、不可简单外推，投资上应区分经常性与非经常性利润、关注扣非利润和主营盈利能力，构成可检验的盈利质量传导链。智谱华章为港股IPO标的，其每日股价可形成持股公允价值变动的日频观测；其他持有上市股权且公允价值变动计入损益的公司可按持仓暴露形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "持有上市股权的公允价值变动计入当期损益，推高归母净利润但属于非经常性收益；当股权价格反向波动或收益不可持续时，归母净利润承压，因此应区分经常性与非经常性利润，关注扣非利润和主营盈利能力。",
+        "generalized_logic": "可推广至持有以公允价值计量且其变动计入当期损益的上市股权或金融资产的上市公司：用最新披露的持股数量乘以标的每日股价变动，构造每日公允价值变动暴露或非经常性利润占比；高暴露或高占比视为盈利质量较低或未来利润波动风险较高的信号。仅适用于持股可日频估值、分类为FVTPL且数据可得的股票。",
+        "removed_constraints": [
+          "解除“凌云光”单一公司限制，改为任何持有上市股权且公允价值变动计入损益的上市公司",
+          "解除“智谱华章”单一标的限制，改为任何可日频估值的上市持股",
+          "解除“2026H1”单一报告期限制，改为按最新持股披露和每日价格滚动计算"
+        ],
+        "retained_constraints": [
+          "必须存在以公允价值计量且其变动计入当期损益的上市股权持仓",
+          "必须能获得持股数量或市值和标的每日价格",
+          "必须区分经常性与非经常性利润，不能把公允价值变动收益外推为持续经营利润",
+          "若持股处于锁定期、分类为FVOCI或无法日频估值，则信号失效"
+        ],
+        "proxies": [
+          "非经常性公允价值变动收益/归母净利润：捕捉利润质量，失效于税率、少数股东权益和会计分类差异",
+          "上市股权持仓市值/公司总市值：捕捉净值暴露，失效于持仓披露滞后和锁定期",
+          "标的每日股价变动×持股数量/归母净利润：捕捉每日公允价值变动冲击，失效于汇率、对冲和会计分类"
+        ],
+        "daily_driver": "标的上市股权的每日股价变动（乘以最新披露持股数量）带来的公允价值变动，以及由此形成的非经常性利润暴露变化。",
+        "cross_section": "不同公司持有不同上市股权、持仓规模/市值比例和利润占比不同，导致同日对标的股价波动的敞口不同；可按持仓市值/总市值或公允价值变动/归母净利润横截面比较。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "“视觉+AI”产品结构升级及业务结构优化提升毛利率，并进一步改善扣非净利率，体现主营业务盈利质量改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品结构升级→毛利率→扣非净利率的传导有原文依据，可复用于具备分产品收入/毛利率数据的公司；但产品结构、分产品收入和毛利率仅随定期报告披露，没有与机制直接相关的每日新增观测，日频股价不能直接刻画该机制，故日频项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "机器视觉业务下游需求结构分化，新能源、印刷包装和新型显示订单增长较快，消费电子作为重要基本盘保持稳定，细分订单增长向收入增长传导。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "下游细分需求增长→订单→机器视觉业务收入的传导有原文依据，可推广至其他具备下游行业收入或订单披露的机器视觉/工业自动化公司；但细分订单、分下游收入和订单确认进度均为定期或事件披露，没有直接日频来源，故日频项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "JAI并表后海外渠道拓宽，带动境外收入增长，海外业务成为增量来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "JAI并表及海外渠道协同→境外收入增长的机制可推广至其他具有海外收入与并购并表因素的公司；但境外收入、并表增量和渠道协同进展均为定期或事件信息，无法形成每日新增观测，故日频项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "光通信订单增长向收入增长传导，OCS全光交换机、光IO芯片、PWB光子引线键合及TGV玻璃通孔等下一代产品处于客户验证、小规模应用和早期商业化阶段，后续订单向收入和利润转化取决于客户验证、产品交付及放量进度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "光通信订单增长→收入增长、下一代产品验证/放量→未来收入利润转化的传导有原文依据，可复用于其他光通信公司；但订单增长、客户验证和批量交付进度均为事件或定期披露，没有直接日频观测，故日频项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "具身智能FZMotion光学运动捕捉系统收入高增，AI新基建视觉检测方案在头部制造客户AI服务器组装产线小批量应用、光模块检测技术方案进入客户验证对接，项目落地带来早期收入，但当前对整体业绩贡献仍有限。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "具身智能及AI新基建项目落地→早期收入贡献的机制可推广至其他具备AI服务器/光模块检测或具身智能项目的公司；但项目落地、客户验证和小批量应用均为事件或定期信息，无法形成每日新增观测，故日频项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "服务收入主要依托产品销售后的驻厂、改造升级、维保及推广服务增长，收入规模较小但毛利率较高，有助于改善利润结构。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "服务收入高毛利→利润结构改善的机制可复用于其他具有后市场/服务收入的公司；但服务收入、服务毛利率和分业务收入均为定期财务披露，没有直接日频来源，故日频项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司作为中国机器视觉领域龙头厂商，技术产品及市场份额领先，工业人工智能、具身智能、光通信三大战略赛道布局有望持续产生积极影响，并支撑盈利预测和“增持”评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选主要是“龙头地位+三大战略赛道布局”的定性投资建议、盈利预测和“增持”评级，缺少可检验的具体传导变量与预期收益方向；市场份额、技术领先和战略布局均非日频观测，也不能形成清晰的同日横截面计算规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "机器视觉产品、光通信产品和服务收入的分业务收入增速及毛利率假设，是公司2026—2028年营业总收入、归母净利润和估值预测的核心驱动。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选是分业务收入增速、毛利率假设及PE预测的财务模型和算术推演，属于预测结果而非独立投资机制；原文未给出可检验的因果传导和日频观测，不能作为因子假设。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "宏观周期波动、市场竞争加剧、成本费用加大、公允价值变动收益不可持续或反向波动、机器视觉下游需求及订单确认不及预期、光通信下一代产品验证及批量交付不及预期，均可能使盈利预测不达预期并压制估值。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选是风险因素清单，不是连贯的投资判断与传导机制；宏观、竞争、成本、公允价值波动、订单确认和产品验证等风险缺乏统一的可观测变量和预期收益方向，无法构造日频或横截面因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司作为基石投资者认购智谱华章港股IPO股份，智谱华章股权公允价值重估形成公允价值变动收益，并直接推高归母净利润；但该收益具有非经常性，扣非归母净利润和主营业务盈利能力才是判断经营改善的核心。",
+      "reason": "该候选的核心机制是识别以FVTPL计量且公允价值变动计入当期损益的上市股权持仓，再用标的每日股价变动构造非经常性利润暴露。Wind A股表索引中，AShareCapitalOperation仅提供参股投资金额、持股数量和期末账面值，AShareCompanyHoldShares仅提供控股参股关系、持股比例与表决权，均不能给出金融资产会计分类（FVTPL/FVOCI/长期股权投资）或持仓层面的公允价值变动收益；AShareIncome中的公允价值变动收益为报告期低频汇总，无法拆分到具体上市标的并逐日估值。若仅用（归母净利润-扣非归母净利润）/归母净利润，仅有季度低频数据，缺少与原文机制直接相关的日频观测参与；若用总市值作分母制造日频变化，则引入无关估值变量，违反不得用无关变量制造日频变化的要求。因此无法在同时满足日频与截面要求的前提下复现该机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将归母净利润高增归因于智谱华章股权公允价值重估，并指出该收益非经常、不可简单外推，投资上应区分经常性与非经常性利润、关注扣非利润和主营盈利能力，构成可检验的盈利质量传导链。智谱华章为港股IPO标的，其每日股价可形成持股公允价值变动的日频观测；其他持有上市股权且公允价值变动计入损益的公司可按持仓暴露形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "持有上市股权的公允价值变动计入当期损益，推高归母净利润但属于非经常性收益；当股权价格反向波动或收益不可持续时，归母净利润承压，因此应区分经常性与非经常性利润，关注扣非利润和主营盈利能力。",
+            "generalized_logic": "可推广至持有以公允价值计量且其变动计入当期损益的上市股权或金融资产的上市公司：用最新披露的持股数量乘以标的每日股价变动，构造每日公允价值变动暴露或非经常性利润占比；高暴露或高占比视为盈利质量较低或未来利润波动风险较高的信号。仅适用于持股可日频估值、分类为FVTPL且数据可得的股票。",
+            "removed_constraints": [
+              "解除“凌云光”单一公司限制，改为任何持有上市股权且公允价值变动计入损益的上市公司",
+              "解除“智谱华章”单一标的限制，改为任何可日频估值的上市持股",
+              "解除“2026H1”单一报告期限制，改为按最新持股披露和每日价格滚动计算"
+            ],
+            "retained_constraints": [
+              "必须存在以公允价值计量且其变动计入当期损益的上市股权持仓",
+              "必须能获得持股数量或市值和标的每日价格",
+              "必须区分经常性与非经常性利润，不能把公允价值变动收益外推为持续经营利润",
+              "若持股处于锁定期、分类为FVOCI或无法日频估值，则信号失效"
+            ],
+            "proxies": [
+              "非经常性公允价值变动收益/归母净利润：捕捉利润质量，失效于税率、少数股东权益和会计分类差异",
+              "上市股权持仓市值/公司总市值：捕捉净值暴露，失效于持仓披露滞后和锁定期",
+              "标的每日股价变动×持股数量/归母净利润：捕捉每日公允价值变动冲击，失效于汇率、对冲和会计分类"
+            ],
+            "daily_driver": "标的上市股权的每日股价变动（乘以最新披露持股数量）带来的公允价值变动，以及由此形成的非经常性利润暴露变化。",
+            "cross_section": "不同公司持有不同上市股权、持仓规模/市值比例和利润占比不同，导致同日对标的股价波动的敞口不同；可按持仓市值/总市值或公允价值变动/归母净利润横截面比较。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "67583008fd64dc57c9f77285e3fdd8667fadac32b3406e4e39338b2005d006ab",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T054643_274864Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "67583008fd64dc57c9f77285e3fdd8667fadac32b3406e4e39338b2005d006ab",
+    "source_line_count": 356,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "4_a2aee5161fb04bc390575fab62717783_4592381482804820221.md",
+  "source_index": 292
+}

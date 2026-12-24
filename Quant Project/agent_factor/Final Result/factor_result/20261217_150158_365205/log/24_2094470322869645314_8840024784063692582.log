@@ -1,0 +1,82 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  24_2094470322869645314_8840024784063692582.md
+研报编号  190 / 500
+开始时间  2026-12-18 14:04:14
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[14:04:14] 原文读取完成  18,139 字符（全文读取）
+[14:05:23] Discover  进入审核 20 个
+[14:08:03] Generalize_Review  审核通过 10 个
+[14:10:12] Quantify  完成量化 1 个
+
+最终因子
+  01. TechReboundEarningsConfirmation
+
+  [阶段耗时] 一、投资逻辑挖掘  357.48 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，5 张表，152 个字段
+[Wind 字段目录] 1 个因子，6 张表，162 个字段
+[Wind 字段目录] 1 个因子，5 张表，313 个字段
+
+  [未通过] TechReboundEarningsConfirmation
+         → AShareEODPrices、AShareFinancialIndicator、AShareIncome、AShareIndustriesClass、AShareTTMHistory
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  TechReboundEarningsConfirmation
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareIndustriesClass、AShareTTMHistory、AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：目录中 AShareSalesSegment 未提供公告日期或实际可得时间字段，无法按观察日已公告版本对齐主营业务分项收入，导致 TECH_SEGMENT_REVENUE 无法可靠映射；该变量为科技业务收入占比的分子，缺失时因子无法计算。
+      补选后：AShareEODPrices、AShareIndustriesClass、AShareTTMHistory、AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✗
+      原因：ValueError: Input columns need English identifiers and nonempty descriptions
+
+    [方案 3/3] Quantify ✓
+      调整：上一方案2的输入字段名R&D_EXPENSE含非英文字符&，导致校验报错；本方案将其改为合法英文标识RD_EXPENSE，公式与计算口径不变。此前方案1的AShareSalesSegment公告日期映射失败和AShareIssuingDatePredict不可用问题已通过改用研发费用/营业收入代理硬科技暴露解决；不恢复失败路径。
+      候选表：AShareEODPrices、AShareIndustriesClass、AShareTTMHistory、AShareFinancialIndicator、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+    [失败] 详见 factor.json
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 0｜跳过 0｜失败 1
+[阶段耗时] 255.09 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+  [跳过] 无可用定义
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  0.03 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 20  审核通过 10  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 106,414  输出 85,173  合计 191,587
+  总耗时      612.61 秒
+================================================================

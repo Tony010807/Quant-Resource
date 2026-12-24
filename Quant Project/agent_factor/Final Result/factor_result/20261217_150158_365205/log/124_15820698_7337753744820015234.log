@@ -1,0 +1,118 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  124_15820698_7337753744820015234.md
+研报编号  37 / 500
+开始时间  2026-12-17 16:19:18
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[16:19:18] 原文读取完成  8,279 字符（全文读取）
+[16:20:30] Discover  进入审核 7 个
+[16:21:22] Generalize_Review  审核通过 3 个
+[16:23:03] Quantify  完成量化 3 个
+
+最终因子
+  01. PTAProcessingSpreadExposure
+  02. PolyesterFilamentSpreadExposure
+  03. RefiningEquityInvestmentExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  224.62 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+
+  [未通过] PTAProcessingSpreadExposure
+         → 未匹配到表
+
+  [通过] PolyesterFilamentSpreadExposure
+         → AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [未通过] RefiningEquityInvestmentExposure
+         → AShareCompanyHoldShares、AShareDescription、AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareTypeCode
+
+[自动分组] 3 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  PTAProcessingSpreadExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：PTA_SPOT_PRICE：当前 wind_catalog 未提供日频 PTA 现货价格字段或商品行情表，无法按观察日获取同一税基报价。；PX_SPOT_PRICE：当前 wind_catalog 未提供日频 PX 现货价格字段，无法按观察日获取同一税基报价。；NAPHTHA_SPOT_PRICE：当前 wind_catalog 未提供日频石脑油现货价格字段，无法按观察日获取同一税基报价。；PX_SELF_SUFFICIENCY_RATIO：当前 wind_catalog 无个股 PX 自给率字段，且无法由现有分部收入、财务或股本字段稳定重建。
+
+    [方案 2/3] Quantify ✗
+      原因：无法在保留原经济机制的前提下构造合规日频截面因子。原文核心变量是PTA加工费，即PTA价格与PX成本之差，并需PX供给约束与石脑油成本端让利共同验证；其个股差异来自PTA收入/产能敞口与PX自给率。当前Wind能力目录未提供日频PTA、PX、石脑油现货或期货价格字段，也未提供个股PX自给率字段，且不能用固定公司名单、行业成分或A股价格走势替代商品加工费，否则会改变原投资机制。此前方案已因上述字段不可映射失败，本轮无合理替代物理实现，故拒绝而非强凑代理。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 2/3 组] 1 个因子
+
+  PolyesterFilamentSpreadExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：POY_SPOT_PRICE：当前 wind_catalog 未提供日频涤纶长丝 POY 现货价格字段或商品行情表，无法按观察日获取同一税基报价。；PTA_SPOT_PRICE：当前 wind_catalog 未提供日频 PTA 现货价格字段，无法按观察日获取同一税基报价。；MEG_SPOT_PRICE：当前 wind_catalog 未提供日频 MEG 现货价格字段，无法按观察日获取同一税基报价。
+
+    [方案 2/3] Quantify ✓
+      调整：针对上一方案WindFieldsUnmapped缺口：POY、PTA、MEG日频现货价格在Wind目录中不可得，不能重复使用。本方案保留candidate_0001的供给收缩→长丝-原料价差→长丝毛利率改善机制，但将物理商品价差替换为可实现的日频股票市场隐含价差：以披露涤纶长丝分部收入的股票等权日收益减去披露PTA/MEG分部收入的股票等权日收益，再乘以个股最近公告的长丝收入占比。数据改用AShareEODPrices的经复权收盘价和AShareSalesSegment/AShareIncome的分部收入与营业总收入，避免依赖不存在的商品行情表；不引入固定公司、行业或指数成分筛选。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  RefiningEquityInvestmentExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：PX_SPOT_PRICE：当前 wind_catalog 未提供日频 PX 现货价格字段，无法按观察日获取同一税基报价。；GASOLINE_SPOT_PRICE：当前 wind_catalog 未提供日频汽油现货价格字段，无法按观察日获取同一税基报价。；DIESEL_SPOT_PRICE：当前 wind_catalog 未提供日频柴油现货价格字段，无法按观察日获取同一税基报价。；NAPHTHA_SPOT_PRICE：当前 wind_catalog 未提供日频石脑油现货价格字段，无法按观察日获取同一税基报价。；EQUITY_METHOD_REFINING_STAKE_RATIO：当前 wind_catalog 无按权益法核算的炼化类联营/合营企业持股比例字段；AShareCompanyHoldShares 仅提供直接持股比例、关系、是否合并等信息，不能稳定区分权益法核算与炼化类。
+
+    [方案 2/3] Quantify ✗
+      原因：ValueError: Input columns need English identifiers and nonempty descriptions
+
+    [方案 3/3] Quantify ✓
+      调整：上一版因inputs键使用带表名的点号路径（如表名.字段名），不符合英文标识符要求而报错。本版保持同一RefiningEquityInvestmentExposure名称、candidate_0004及权益法投资收益传导机制，仅将inputs改为合法英文大写标识符，并在描述中明确对应原始表字段、单位、频率和缺失处理；仍使用上市联营合营企业日涨跌幅作为日频景气代理，不使用不可得的PX、汽油、柴油、石脑油现货价和无法稳定区分的权益法炼化持股比例字段。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+    [失败] 详见 factor.json
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 0｜重构通过 1｜跳过 1｜失败 1
+[阶段耗时] 435.21 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] PolyesterFilamentSpreadExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] PolyesterFilamentSpreadExposure  字段映射  ReviewBlocked: 将 s_segment_item 归类为长丝/PTA/MEG 依赖关键词子串（长丝|POY|FDY|DTY、PTA、MEG|乙二醇），缺少经确认的分部项目名映射；一旦 Wind 分部名称使用其他写法（如 PTA 记作“精对苯二甲酸”），会漏配导致长丝组/原料组构成变化，进而使共同的 PEER_SPREAD 系统性偏移并污染全部个股因子值。应使用经核验的分部项目名映射，并明确按汇总层级取数，避免汇总项与明细子项同时命中造成重复计数。
+  因子耗时  747.34 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  747.38 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 7  审核通过 3  量化 3
+  代码生成    保存 0  跳过 2  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 249,393  输出 220,895  合计 470,288
+  总耗时      1407.21 秒
+================================================================

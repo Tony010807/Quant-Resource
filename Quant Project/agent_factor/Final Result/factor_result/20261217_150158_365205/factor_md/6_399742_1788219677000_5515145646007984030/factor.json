@@ -1,0 +1,446 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 3,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797670234.8463974,
+    "tokens": "输入 74,859  输出 100,728  合计 175,587"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "国睿科技特种贸易雷达业务/关联交易",
+      "mechanism": "向关联人销售商品及提供劳务的预计额大幅增长，作为特种贸易雷达订单增加和下游景气的领先信号，指向未来收入增量。",
+      "causal_chain": "原文判断关联交易预计额高增提示特种贸易下游景气 → 2026年向关联人销售产品、商品、提供劳务预计额51.735亿元，较2025年实际额增长177%，主要系特种贸易雷达业务订单增加 → 特种贸易雷达交付周期约1~3年 → 订单逐步确认收入，为公司长期发展提供持续增量 → 看好特种贸易业务发展前景。",
+      "observable_variables": [
+        "2026年向关联人销售产品/商品/提供劳务预计额",
+        "关联交易预计额同比增速（相对2025年实际额）",
+        "特种贸易雷达业务订单",
+        "特种贸易雷达交付周期（约1~3年）",
+        "2025年关联交易实际额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确“关联交易预计额高增→特种贸易订单增加→交付周期约1至3年→未来收入增量”的传导，有投资判断和机制。每日新增来源可为公司关联交易预计额公告及订单/中标公告，事件日更新预计额同比和相对营收，而不是仅插值旧值；不同公司公告的预计额增幅和相对营收可形成同日截面差异。三项条件成立。",
+      "generalization": {
+        "core_mechanism": "关联交易预计销售额作为订单和下游景气的领先信号，指向未来收入增量。",
+        "generalized_logic": "适用于有定期披露关联交易预计额且该交易对应真实订单或收入的公司；用公告预计额同比、预计额/营收或订单储备衡量未来收入增量，不限于特种贸易雷达。",
+        "removed_constraints": [
+          "解除国睿科技、特种贸易雷达和军工行业限制，保留关联交易预计额对订单的领先关系。",
+          "解除交付周期必须为1至3年的案例常数，但保留长交付周期使收入后移的必要条件。"
+        ],
+        "retained_constraints": [
+          "关联交易预计额必须对应可确认的订单或收入，而非单纯资金往来。",
+          "公告披露时点可识别，交付周期和收入确认关系可追踪。"
+        ],
+        "proxies": [
+          "关联交易预计额同比、预计额/上年营收、公告日事件收益、后续实际关联交易完成率；局限是预计额不等于实际订单，可能含集团内部非景气因素，披露频率较低。"
+        ],
+        "daily_driver": "每日新增的关联交易预计额公告、订单或中标公告；事件日产生新观测，未公告股票允许缺失。",
+        "cross_section": "各公司预计额增幅、预计额/营收、订单交付周期和实际完成率不同。"
+      }
+    },
+    {
+      "entity": "国睿科技美元资产/汇兑损益",
+      "mechanism": "美元资产产生汇兑损失，推高财务费用率和期间费用率，拖累净利率。",
+      "causal_chain": "原文判断汇兑损益拖累净利润 → 1H26美元资产产生汇兑损失5176.30万元，上年同期为2138.79万元 → 财务费用率/期间费用率分别同比+1.72/1.25ppt → 净利率同比下降3.35ppt至16.97% → 人民币兑美元汇率波动是盈利下行风险，需跟踪美元资产敞口与汇兑损益。",
+      "observable_variables": [
+        "美元资产规模/敞口",
+        "汇兑损益金额",
+        "财务费用",
+        "财务费用率",
+        "期间费用率",
+        "净利率",
+        "人民币兑美元汇率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文存在“美元资产汇兑损失→财务费用率和期间费用率上升→净利率下降”的传导。每日人民币兑美元汇率变动与个股净外币敞口交互可形成日频信号；各公司外币敞口不同，同一汇率变动对盈利冲击不同，截面可比。三项条件成立。",
+      "generalization": {
+        "core_mechanism": "净外币资产或负债敞口在汇率变动下产生汇兑损益，影响财务费用和净利率。",
+        "generalized_logic": "泛化到有外币货币性项目或汇兑损益敏感度的公司；用每日汇率变动乘以最近披露净外币敞口衡量盈利冲击，不限于美元或国睿科技。",
+        "removed_constraints": [
+          "解除国睿科技单一案例限制。",
+          "解除美元单一币种和军工行业限制，允许人民币兑多币种汇率。"
+        ],
+        "retained_constraints": [
+          "必须存在可估计的净外币敞口。",
+          "汇兑损益计入财务费用或损益，汇率变动方向与敞口方向匹配。",
+          "需区分经营性外币敞口与套保安排。"
+        ],
+        "proxies": [
+          "最近财报外币货币性项目净额/总资产、汇兑损益/营收敏感度、人民币兑美元及多币种汇率日变动；局限是敞口披露滞后、套保和币种结构未知。"
+        ],
+        "daily_driver": "每日汇率变动及公司新增汇兑或外币敞口公告。",
+        "cross_section": "各公司净外币资产或负债敞口、币种结构和套保比例不同，同一汇率变动下盈利冲击不同。"
+      }
+    },
+    {
+      "entity": "国睿科技国际市场拓展与低空监视项目",
+      "mechanism": "国际市场拓展、重点项目交付和低空监视项目推进支撑雷达订单交付与收入增长。",
+      "causal_chain": "原文判断公司持续加强国际市场拓展、推动重点项目交付并积极推动低空监视项目 → 1H26雷达订单交付顺畅 → 特种雷达收入增长（国睿防务营收+6.36%） → 国际市场和低空监视项目是雷达业务的中长期增量来源 → 关注项目进展和订单落地。",
+      "observable_variables": [
+        "国际市场拓展进展",
+        "重点项目交付进度",
+        "低空监视项目进展/订单",
+        "雷达订单交付情况",
+        "国睿防务营业收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文存在“国际市场拓展、重点项目交付和低空监视项目推进→雷达订单交付顺畅→特种雷达收入增长”的传导，属于投资逻辑。每日新增来源可为公司订单、中标或项目进展公告，事件日更新订单金额或进展；各公司公告订单强度和项目储备不同，可形成截面差异。原文未列出日频变量，但存在合理构造空间，三项条件成立。",
+      "generalization": {
+        "core_mechanism": "项目拓展和订单落地推动订单交付，进而带来收入增长。",
+        "generalized_logic": "泛化到有项目制订单和中标公告的公司；用公告订单金额/营收、项目进展事件衡量未来收入，不限于雷达或低空监视。",
+        "removed_constraints": [
+          "解除国睿科技、雷达、低空监视和军工行业限制。",
+          "解除案例中的具体项目名称和收入增速常数。"
+        ],
+        "retained_constraints": [
+          "项目或订单公告必须对应可确认收入。",
+          "交付和收入确认关系可追踪。",
+          "公告时点可识别。"
+        ],
+        "proxies": [
+          "中标或订单公告金额/营收、项目进展公告、订单储备/合同负债；局限是公告稀疏、金额未必披露、订单不等于收入。"
+        ],
+        "daily_driver": "每日新增订单、中标或项目进展公告及金额。",
+        "cross_section": "各公司公告订单强度、项目储备和收入确认周期不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "高毛利特种业务收入占比提升带动综合毛利率上行；雷达订单交付顺畅支撑特种业务收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文存在“高毛利特种业务占比提升→综合毛利率上行→盈利质量改善”的传导，属于投资逻辑。但特种业务收入占比和综合毛利率主要按半年/季度分部数据披露，订单交付公告稀疏且不直接给出毛利率结构，无法形成与机制直接相关的每日新增观测；只能沿用期报旧值或依赖间接公告，故日频条件不成立。分部收入/毛利率规则可复用于具备业务分部披露的公司，各股高毛利业务占比不同，截面构造可行。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "特种贸易雷达交付周期长（约1~3年），订单确认及交付节奏延后使当期盈利预测下修，但订单储备指向2027年及以后收入，分析师据此将估值基准切换至2027年。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是分析师因特种贸易订单交付周期较长，将估值基准切换至2027年并维持目标价，属于估值方法和观点，而非可检验的收益传导；虽含“交付周期长→收入确认后移→远期盈利占比上升”的线索，但核心变量是低频盈利预测和目标价。日频只能取低频研报预测修订，且目标价和券商覆盖不能作为通用个股观测；截面依赖分析师预测和覆盖偏差，无法形成稳健可复用的同日可比差异。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "信用减值损失同比增加侵蚀净利润；应收账款及票据规模较大，回款质量是净利率的风险来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文存在“信用减值损失增加→净利率下降”和“应收账款规模较大→回款质量风险”的传导，属于投资逻辑。但信用减值损失和应收账款余额按季度或半年披露，没有与机制直接相关的每日新增观测，日频只能沿用期报旧值。应收账款周转、账龄和减值率可在具备财报数据的公司间截面比较，规则可复用。因日频条件不成立而拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "销售、管理、研发费用率同比下降，费用控制良好，对净利率形成正向支撑，部分对冲汇兑损失和信用减值的拖累。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文存在“销售、管理、研发费用率下降→期间费用率改善→部分对冲汇兑和减值→净利率降幅收窄”的传导，属于投资逻辑。但费用率按季度或半年财报披露，不能形成每日新增观测，日频只能沿用期报旧值。费用率水平和变化可在有财报数据的公司间截面比较。因日频条件不成立而拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "雷达订单交付顺畅但确认节奏不均，导致单季度收入、利润和毛利率大幅环比波动；同比变化受交付时点影响。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是解释单季收入、利润和毛利率因雷达订单确认及交付时点而波动，并提示不要只看单季同比；没有给出“确认节奏→未来收益或估值”的可检验投资传导。订单确认时点属于公司专属且不透明的交付信息，单季财务数据按季度披露，无每日新增观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "子公司收入分化，特种雷达业务（国睿防务）增长而轨交/其他业务（恩瑞特）下滑，业务结构向高毛利特种业务倾斜。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文存在“子公司收入分化→高毛利特种业务占比提升→综合毛利率上升”的传导，属于投资逻辑。但子公司或业务收入按半年或季度披露，没有每日新增直接观测；只能沿用期报旧值。子公司或分部收入占比和毛利率可在有披露的公司间截面比较。因日频条件不成立而拒绝。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "向关联人销售商品及提供劳务的预计额大幅增长，作为特种贸易雷达订单增加和下游景气的领先信号，指向未来收入增量。",
+      "reason": "原文机制依赖年度关联交易预计额及订单公告，属于低频披露；若持有旧值则违反日频要求，若仅公告日取值则无法持续刻画未来收入增量，且Wind索引无结构化预计额/订单金额字段，无法构造每日可变的截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确“关联交易预计额高增→特种贸易订单增加→交付周期约1至3年→未来收入增量”的传导，有投资判断和机制。每日新增来源可为公司关联交易预计额公告及订单/中标公告，事件日更新预计额同比和相对营收，而不是仅插值旧值；不同公司公告的预计额增幅和相对营收可形成同日截面差异。三项条件成立。",
+          "generalization": {
+            "core_mechanism": "关联交易预计销售额作为订单和下游景气的领先信号，指向未来收入增量。",
+            "generalized_logic": "适用于有定期披露关联交易预计额且该交易对应真实订单或收入的公司；用公告预计额同比、预计额/营收或订单储备衡量未来收入增量，不限于特种贸易雷达。",
+            "removed_constraints": [
+              "解除国睿科技、特种贸易雷达和军工行业限制，保留关联交易预计额对订单的领先关系。",
+              "解除交付周期必须为1至3年的案例常数，但保留长交付周期使收入后移的必要条件。"
+            ],
+            "retained_constraints": [
+              "关联交易预计额必须对应可确认的订单或收入，而非单纯资金往来。",
+              "公告披露时点可识别，交付周期和收入确认关系可追踪。"
+            ],
+            "proxies": [
+              "关联交易预计额同比、预计额/上年营收、公告日事件收益、后续实际关联交易完成率；局限是预计额不等于实际订单，可能含集团内部非景气因素，披露频率较低。"
+            ],
+            "daily_driver": "每日新增的关联交易预计额公告、订单或中标公告；事件日产生新观测，未公告股票允许缺失。",
+            "cross_section": "各公司预计额增幅、预计额/营收、订单交付周期和实际完成率不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "国际市场拓展、重点项目交付和低空监视项目推进支撑雷达订单交付与收入增长。",
+      "reason": "原文机制依赖国际市场拓展、重点项目交付和低空监视项目进展等低频事件公告；缺少结构化、每日可变的订单金额或项目进度字段，若仅公告日取值无法持续刻画未来收入增量，无法构造合规日频截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文存在“国际市场拓展、重点项目交付和低空监视项目推进→雷达订单交付顺畅→特种雷达收入增长”的传导，属于投资逻辑。每日新增来源可为公司订单、中标或项目进展公告，事件日更新订单金额或进展；各公司公告订单强度和项目储备不同，可形成截面差异。原文未列出日频变量，但存在合理构造空间，三项条件成立。",
+          "generalization": {
+            "core_mechanism": "项目拓展和订单落地推动订单交付，进而带来收入增长。",
+            "generalized_logic": "泛化到有项目制订单和中标公告的公司；用公告订单金额/营收、项目进展事件衡量未来收入，不限于雷达或低空监视。",
+            "removed_constraints": [
+              "解除国睿科技、雷达、低空监视和军工行业限制。",
+              "解除案例中的具体项目名称和收入增速常数。"
+            ],
+            "retained_constraints": [
+              "项目或订单公告必须对应可确认收入。",
+              "交付和收入确认关系可追踪。",
+              "公告时点可识别。"
+            ],
+            "proxies": [
+              "中标或订单公告金额/营收、项目进展公告、订单储备/合同负债；局限是公告稀疏、金额未必披露、订单不等于收入。"
+            ],
+            "daily_driver": "每日新增订单、中标或项目进展公告及金额。",
+            "cross_section": "各公司公告订单强度、项目储备和收入确认周期不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "FXExposureEarningsSensitivity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FXExposureEarningsSensitivity",
+            "entity": "披露汇兑损益和营业收入且汇率日变动可得的股票",
+            "family": "ForeignExchangeExposure",
+            "logic": "原文判断美元资产汇兑损失推高财务费用率并拖累净利率。泛化机制为：公司净外币敞口在汇率变动下产生汇兑损益，影响财务费用和净利润。个股差异来自各自汇兑损益/营收敞口的方向和大小；每日汇率变动与个股敞口相乘，得到同一汇率冲击下不同公司的盈利敏感度。正信号表示人民币贬值带来汇兑收益或损失改善，负信号表示汇兑损失或收益恶化。",
+            "formula": "USDCNY_RET * EXCHANGE_LOSS / REVENUE",
+            "operators": {},
+            "inputs": {
+              "USDCNY_RET": "美元兑人民币汇率日对数收益率，日频，观察日收盘可得，单位无量纲；外部汇率数据，缺失时该股当日信号缺失",
+              "EXCHANGE_LOSS": "最新已披露报告期汇兑损益金额，正数为损失、负数为收益，人民币元，低频，按公告日对齐；缺失时信号缺失",
+              "REVENUE": "与汇兑损益同一报告期的营业收入，人民币元，低频，按公告日对齐；缺失或非正时信号缺失"
+            },
+            "daily_update_variables": [
+              "USDCNY_RET"
+            ],
+            "daily_change_mechanism": "每日美元兑人民币汇率变动直接改变乘积信号；当新财报公告时，汇兑损益和营业收入按公告日切换，随后每日仍由汇率变动驱动。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率取观察日当日对数收益率；汇兑损益和营业收入取观察日已披露的最新报告期，按公告日对齐，不插值、不回填。",
+            "comparison": "个股信号为汇率日变动与自身汇兑损益/营收敞口的乘积，截面比较各股对同一汇率变动的盈利敏感度；数值越高表示人民币贬值带来的汇兑收益或损失改善越有利，具体符号由汇兑损益历史符号决定。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅给出国睿科技案例，因子泛化到所有披露汇兑损益和营业收入的公司，不限定行业或美元单一币种。",
+              "以最新报告期汇兑损益金额作为净外币敞口的有符号代理：正汇兑损失视为净外币资产，负汇兑收益视为净外币负债；该代理忽略套保、币种结构和报告期后敞口变化。",
+              "汇率日变动采用美元兑人民币作为主要汇率代理；多币种敞口未披露时以美元汇率近似，存在币种错配。",
+              "汇兑损益和营业收入按公告日实际可得版本对齐，缺失或营收非正时该股当日信号缺失，不插值。",
+              "未考虑汇兑损益计入财务费用的税盾和少数股东权益，信号为税前盈利敏感度代理。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "汇兑损益金额，正数为汇兑损失、负数为汇兑收益，单位人民币元；取观察日已披露的最新报告期，按公告日可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入，单位人民币元；取与汇兑损益同一报告期，按公告日可得版本对齐，用于规模化汇兑损益"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "e67a0e9ed1425cfa85257d77bfa4647c24f687d6f1e0c50915b50f6f4e4e380b"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareFinancialExpense",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "statement_typecode",
+                  "s_stmnote_exch"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate",
+                  "statement_type",
+                  "crncy_code",
+                  "oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断美元资产汇兑损失推高财务费用率并拖累净利率。泛化机制为：公司净外币敞口在汇率变动下产生汇兑损益，影响财务费用和净利润。个股差异来自各自汇兑损益/营收敞口的方向和大小；每日汇率变动与个股敞口相乘，得到同一汇率冲击下不同公司的盈利敏感度。正信号表示人民币贬值带来汇兑收益或损失改善，负信号表示汇兑损失或收益恶化。",
+      "formula": "USDCNY_RET * EXCHANGE_LOSS / REVENUE",
+      "daily_update_variables": [
+        "USDCNY_RET"
+      ],
+      "daily_change_mechanism": "每日美元兑人民币汇率变动直接改变乘积信号；当新财报公告时，汇兑损益和营业收入按公告日切换，随后每日仍由汇率变动驱动。",
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文存在“美元资产汇兑损失→财务费用率和期间费用率上升→净利率下降”的传导。每日人民币兑美元汇率变动与个股净外币敞口交互可形成日频信号；各公司外币敞口不同，同一汇率变动对盈利冲击不同，截面可比。三项条件成立。",
+          "generalization": {
+            "core_mechanism": "净外币资产或负债敞口在汇率变动下产生汇兑损益，影响财务费用和净利率。",
+            "generalized_logic": "泛化到有外币货币性项目或汇兑损益敏感度的公司；用每日汇率变动乘以最近披露净外币敞口衡量盈利冲击，不限于美元或国睿科技。",
+            "removed_constraints": [
+              "解除国睿科技单一案例限制。",
+              "解除美元单一币种和军工行业限制，允许人民币兑多币种汇率。"
+            ],
+            "retained_constraints": [
+              "必须存在可估计的净外币敞口。",
+              "汇兑损益计入财务费用或损益，汇率变动方向与敞口方向匹配。",
+              "需区分经营性外币敞口与套保安排。"
+            ],
+            "proxies": [
+              "最近财报外币货币性项目净额/总资产、汇兑损益/营收敏感度、人民币兑美元及多币种汇率日变动；局限是敞口披露滞后、套保和币种结构未知。"
+            ],
+            "daily_driver": "每日汇率变动及公司新增汇兑或外币敞口公告。",
+            "cross_section": "各公司净外币资产或负债敞口、币种结构和套保比例不同，同一汇率变动下盈利冲击不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"交易日历被硬编码截断为 2020-01-01 起，任务定义未限定起始日期，会无故丢弃该日之前的有效交易日，造成输出区间与全口径不一致；应移除该无依据的日期下限，按传入日历全部交易日生成日频输出。；日频驱动 USDCNY_RET 未列入 raw_input_tables，实现却依赖在 df 各表中扫描名为 USDCNY_RET 的列并推测日期列名来获取汇率；若框架未以该列形式注入汇率数据，则所有日期因子值全部缺失。应按声明的日频驱动可靠取得汇率对数收益率并按交易日对齐，仅真正缺失时才置缺失。；同一报告期/公告日按报表类型与币种聚合时，只要出现多个取值（如合并报表与母公司报表、不同币种版本）即整体置为缺失，会误删大量本可计算的记录；应按明确的报表类型/币种口径选取唯一有效版本，若确无编码依据则报 [MAPPING]，而非一律判缺失。\", \"evaluation\": {\"static_warnings\": [\"L38 PERF102 When using only the values of a dict use the `values()` method\"], \"attempts\": 3, \"review\": {\"errors\": [\"交易日历被硬编码截断为 2020-01-01 起，任务定义未限定起始日期，会无故丢弃该日之前的有效交易日，造成输出区间与全口径不一致；应移除该无依据的日期下限，按传入日历全部交易日生成日频输出。\", \"日频驱动 USDCNY_RET 未列入 raw_input_tables，实现却依赖在 df 各表中扫描名为 USDCNY_RET 的列并推测日期列名来获取汇率；若框架未以该列形式注入汇率数据，则所有日期因子值全部缺失。应按声明的日频驱动可靠取得汇率对数收益率并按交易日对齐，仅真正缺失时才置缺失。\", \"同一报告期/公告日按报表类型与币种聚合时，只要出现多个取值（如合并报表与母公司报表、不同币种版本）即整体置为缺失，会误删大量本可计算的记录；应按明确的报表类型/币种口径选取唯一有效版本，若确无编码依据则报 [MAPPING]，而非一律判缺失。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码未实现因子公式，直接返回全 NaN。USDCNY_RET 是公式必需输入，应计算美元兑人民币汇率日对数收益率并参与乘积；若该字段确实无法从输入表获得，应报 [MAPPING] 而非返回全缺失。；未按公告日做时点对齐。应使用 AShareFinancialExpense 的 ann_dt 和 AShareIncome 的 actual_ann_dt，对每个观察日选取已披露的最新报告期，并将 EXCHANGE_LOSS 与 REVENUE 按同一 report_period 匹配，禁止使用未来数据。；未按 statement_typecode/statement_type 筛选报表版本，也未过滤 REVENUE 非正（应缺失），且未处理 report_period 对齐，导致汇兑损益与营收可能来自不同报告期。；代码对交易日历施加 trade_days >= 2020-01-01 的任意日期过滤，会误删有效记录，应按数据实际范围输出。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码未实现因子计算，仅无条件抛出 [MAPPING] 异常，导致因子函数完全不执行、无法产出 date/instrument/factor 日频结果。因子定义已将 USDCNY_RET 明确列为必需输入列（外部汇率日对数收益率），应据此实现：按观察日取当日 USDCNY_RET，按公告日对齐取最新已披露报告期的 EXCHANGE_LOSS 与 REVENUE，计算 USDCNY_RET * EXCHANGE_LOSS / REVENUE，并在 REVENUE 非正或任一输入缺失时置为缺失，而非直接报错终止。；代码未按公告可得时间对齐低频字段（AShareFinancialExpense 用 ann_dt、AShareIncome 用 actual_ann_dt），也未处理同一报告期多版本/多公告日的历史修订去重，无法保证使用观察日已披露的最新报告期，存在未来数据风险。应按公告日不晚于观察日筛选并取最新报告期，不插值、不回填。；代码未校验 EXCHANGE_LOSS 与 REVENUE 是否来自同一报告期，也未按 s_info_windcode 关联两表并处理 statement_type/statement_typecode、crncy_code 等枚举口径，可能错误配对导致敞口与营收不匹配。应确保两字段取自同一 report_period 并按证券代码正确关联。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "fdc98a91e5c3f939da8475067098c52edac1c57580a2648408a00ffc22f4b86f",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T085458_516554Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "fdc98a91e5c3f939da8475067098c52edac1c57580a2648408a00ffc22f4b86f",
+    "source_line_count": 471,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "6_399742_1788219677000_5515145646007984030.md",
+  "source_index": 384
+}

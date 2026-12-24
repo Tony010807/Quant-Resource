@@ -1,0 +1,123 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056231_20260830_66773074016088681.md
+研报编号  88 / 500
+开始时间  2026-12-17 18:19:03
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[18:19:03] 原文读取完成  52,770 字符（全文读取）
+[18:19:43] Discover  进入审核 20 个
+[18:20:52] Generalize_Review  审核通过 8 个
+[18:22:42] Quantify  完成量化 4 个
+
+最终因子
+  01. OnPremiseRestaurantDemandExposure
+  02. PetPackagingCostExposure
+  03. RainSensitiveDemandExposure
+  04. SustainableDividendYield
+
+  [阶段耗时] 一、投资逻辑挖掘  218.77 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 4 个因子
+
+  [未通过] OnPremiseRestaurantDemandExposure
+         → 未匹配到表
+
+  [未通过] PetPackagingCostExposure
+         → 未匹配到表
+
+  [未通过] RainSensitiveDemandExposure
+         → 未匹配到表
+
+  [通过] SustainableDividendYield
+         → AShareCashFlow、AShareDividend、AShareEODPrices
+
+[自动分组] 4 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 3 个因子
+
+  OnPremiseRestaurantDemandExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 中未提供 RESTAURANT_DINING_ACTIVITY_INDEX 的日频序列字段，无法计算 yoy_365d(RESTAURANT_DINING_ACTIVITY_INDEX)。；AShareSalesSegment 缺少公告/可得日期字段及现饮渠道标识，无法按观察日取最新 ON_PREMISE_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✓
+      调整：针对上一版失败缺口调整：不再使用不可得的日频餐饮客流指数和AShareSalesSegment现饮渠道收入占比；改用Wind日行情与行业分类构建的啤酒/餐饮相关行业等权日收益作为餐饮需求冲击的日频公共代理，并用个股日收益对该冲击的滚动beta作为个股现饮需求敞口代理。该实现保持“餐饮需求景气×现饮渠道依赖”的经济机制，但将低频且缺少公告时点的现饮占比替换为日频可观测的市场敏感度，解决字段不可得和公告时点不可对齐的问题；因子完全由日频收益观测驱动，不依赖低频填充。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+    [失败] 详见 factor.json
+
+  PetPackagingCostExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 中未提供 PET_BOTTLE_CHIP_PRICE 的日频价格序列字段，无法计算 yoy_252d(PET_BOTTLE_CHIP_PRICE)。；AShareSalesSegment 缺少公告/可得日期字段及 PET 瓶装饮料产品标识，无法按观察日取最新 PET_BOTTLED_BEVERAGE_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✗
+      原因：Plan 1 failed because Wind does not provide a daily PET bottle-chip price series and AShareSalesSegment lacks an announcement/availability date plus a PET-bottled beverage product identifier. Plan 2 considered alternative physical implementations: using A-share oil/petrochemical equity returns as a daily oil-shock proxy, and using beverage product revenue share or return beta to oil as an individual exposure proxy. However, without a dated PET-specific packaging exposure field, the cross-section…
+    [跳过] 2 个量化方案均无法匹配
+
+  RainSensitiveDemandExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 中未提供 NATIONAL_PRECIPITATION_ANOMALY_PCT 的日频降水距平序列字段。；AShareSalesSegment 缺少公告/可得日期字段及降雨敏感渠道/区域标识，无法按观察日取最新 RAIN_SENSITIVE_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 failed because the Wind catalog does not provide a daily national precipitation anomaly series and AShareSalesSegment lacks a rain-sensitive channel/region flag plus a usable observation-date alignment. This reconstruction changes the physical implementation: (1) use an external daily gridded regional precipitation anomaly series instead of a Wind national precipitation field; (2) replace the unavailable channel/region rain-sensitive flag with each stock's own regional revenue weights fro…
+    Wind_Mapping ✗
+      原因：缺少 REGIONAL_PRECIPITATION_ANOMALY_PCT：wind_catalog 中未找到可按标准地区逐日读取的降水距平字段，无法构建 revenue_weighted_weather 所需的区域天气冲击。；缺少 SEGMENT_REVENUE_BY_REGION 的明确地区维度：AShareSalesSegment 仅有 s_segment_item、s_segment_itemcode、report_period、s_segment_sales 等字段，未找到明确的地区代码或标准地区字段，且表内无公告/实际可得日期；无法按观察日将区域收入行可靠匹配到标准地区并取最新披露。
+
+    [方案 3/3] Quantify ✗
+      原因：机制清晰（异常多雨抑制现饮场景→啤酒销量/营收承压，天气正常化后弹性恢复，见 report_s15/report_s101/report_s130），但要形成日频截面因子必须同时具备两个可观测要素：(1) 真实日频天气冲击；(2) 各股自身的现饮/区域收入敞口。前一方案已证明二者在本次 Wind 能力范围内均不可得：wind_capabilities 全部为股票、财务、公告、交易类表，没有任何日频降水/气温或降水距平字段，也没有可替代的气象 EDB 表，因此无法构造 plan 1 的 NATIONAL_PRECIPITATION_ANOMALY_PCT 或 plan 2 的 REGIONAL_PRECIPITATION_ANOMALY_PCT；如改用外部气象数据则不属于可映射字段，构成未定义的上游依赖，仍会重现 Plan 1/2 的 WindFieldsUnmapped。曝光端同样不可行：AShareSalesSegment 仅有 s_segment_item/s_segment_itemcode/report_period/s_segment_sales 一类字段，缺少标准地区代码与…
+    [跳过] 3 个量化方案均无法匹配
+
+[第 2/2 组] 1 个因子
+
+  SustainableDividendYield
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 4 个因子｜首方案通过 1｜重构通过 0｜跳过 2｜失败 1
+[阶段耗时] 394.27 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] SustainableDividendYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] SustainableDividendYield  字段映射  ReviewBlocked: AShareCashFlow 存在多个 statement_type 时，代码按 report_period 和 statement_type 字典序任意选取，可能混用合并/母公司口径或缺失口径；需补充 Wind 报表口径映射并固定同一口径构造 FCF TTM，不能字典序择优。
+  因子耗时  368.47 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  368.52 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 20  审核通过 8  量化 4
+  代码生成    保存 0  跳过 3  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 245,244  输出 176,262  合计 421,506
+  总耗时      981.55 秒
+================================================================

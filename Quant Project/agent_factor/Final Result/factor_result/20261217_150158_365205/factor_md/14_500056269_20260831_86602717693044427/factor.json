@@ -1,0 +1,1642 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 7,
+    "sql": 5,
+    "first": 1,
+    "retried": 1,
+    "daily_rejected": 3,
+    "started": 1797504528.7604883,
+    "tokens": "输入 468,614  输出 832,405  合计 1,301,019"
+  },
+  "candidate_count": 5,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "朗姿股份（002612.SZ）2026H1 归母净利润与扣非归母净利润的背离",
+      "mechanism": "原文指出归母净利润同比大幅下滑主要由非经常性项目造成：25H1处置若羽臣股票确认投资收益1.74亿元形成高基数，26H1若羽臣剩余股票确认公允价值变动损失0.40亿元，以及因被取消2023-2025年度高新技术企业资格补缴企业所得税0.52亿元；同期扣非归母净利润同比+35.26%。即归母净利润受证券处置收益、剩余持股公允价值变动与补缴税款等一次性项目扰动，扣非归母净利润更能反映经营层面改善。",
+      "causal_chain": "若投资判断以归母净利润同比为准，会把一次性投资收益高基数、公允价值变动损失与补税误读为经营恶化，得出与经营实际相反的结论；若以扣非归母净利润及净利率判断，则显示经营业绩显著增长。因此预期含义是：归母净利润与扣非归母净利润增速差扩大（且差额可由投资收益、公允价值变动损益、补缴税款解释）时，市场对归母净利润下滑的负面反应存在被经营改善修正的空间，而对归母净利润高增长的解读需剔除一次性投资收益的成分。",
+      "observable_variables": [
+        "归母净利润及同比增速",
+        "扣非归母净利润及同比增速",
+        "非经常性损益金额",
+        "投资收益（含处置若羽臣股票确认的投资收益）",
+        "公允价值变动收益（若羽臣剩余股票公允价值变动损失）",
+        "所得税费用与补缴企业所得税金额",
+        "净利率与扣非归母净利率及其同比变动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s25"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确归母净利润与扣非归母净利润的背离由非经常性项目造成，并指出市场可能误读报告净利润；可用财报公告日及公告后每日异常收益、分析师扣非盈利预测调整构造事件驱动信号；不同股票非经常性项目敞口不同，可形成同日可比差异。",
+      "generalization": {
+        "core_mechanism": "报告净利润受一次性投资收益、公允价值变动、补税等非经常项目扰动，扣非净利润更反映经营；市场若按报告净利润反应会错价，随后向扣非盈利修正。",
+        "generalized_logic": "适用于有非经常性损益披露的股票；比较报告与扣非盈利增速差，并用非经常项目解释背离，在公告日及之后观察收益修正。",
+        "removed_constraints": [
+          "解除朗姿股份单一公司限制，机制可复用于其他有非经常性损益披露的股票。",
+          "解除若羽臣、2026H1、高新技术企业资格取消等案例特定项，保留非经常性项目解释背离的通用逻辑。",
+          "解除行业和指数成分限制，按每日有效数据确定计算对象。"
+        ],
+        "retained_constraints": [
+          "需有归母净利润、扣非归母净利润及非经常性损益披露。",
+          "需有财报公告日或盈利预测更新等可观测信息到达时点。",
+          "非经常项目必须能够解释报告盈利与扣非盈利的背离。"
+        ],
+        "proxies": [
+          "非经常性损益/归母净利润、投资收益、公允价值变动损益、所得税补缴、扣非EPS surprise；局限在于非经常项目分类口径和披露频率差异。"
+        ],
+        "daily_driver": "财报公告日及公告后每日异常收益、分析师扣非盈利预测调整。",
+        "cross_section": "各股非经常性项目规模、扣非与报告盈利增速差、公告后反应差异。"
+      }
+    },
+    {
+      "entity": "朗姿股份女装与医美业务的收入增长与成本费用管控",
+      "mechanism": "原文明确：扣非归母净利润增长主要系公司女装和医美业务板块积极拓展市场、持续优化产品结构使营收稳步增长，以及依托供应链优化及成本费用精细化管理使综合成本费用率同比下降。即以收入增长叠加成本费用率下行带动扣非盈利改善。",
+      "causal_chain": "女装与医美收入双位数增长带来规模效应，产品结构优化与供应链、费用精细化管理压低综合成本费用率；收入增长与费用率下降共同推动扣非归母净利率提升（2026H1扣非归母净利率5.74%，同比+0.86pct）。预期含义：当收入增速与费用率变动方向呈现“收入增速上行、销售/管理/研发/财务费用率持平或下行”的组合时，扣非盈利改善具备持续性；若收入增长依赖费用投放推动，则扣非净利率难以同步提升。",
+      "observable_variables": [
+        "女装业务收入及同比增速",
+        "医美业务收入及同比增速",
+        "营业收入及同比增速",
+        "综合毛利率",
+        "销售费用率",
+        "管理费用率",
+        "研发费用率",
+        "财务费用率",
+        "综合成本费用率",
+        "扣非归母净利率及其同比变动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将扣非盈利改善归因于收入增长与供应链、费用精细化管理带来的费用率下降，属于经营杠杆和费用管控机制；可用分析师收入与费用预测的每日修正或业绩公告后漂移构造日频信号；不同公司收入增速与费用率变化不同。",
+      "generalization": {
+        "core_mechanism": "收入增长带来规模效应，供应链和费用精细化管理压低费用率，从而提升扣非净利率；若增长依赖费用投放，则利润率难以同步改善。",
+        "generalized_logic": "适用于有收入与费用披露的消费、服务等公司；比较收入增速与销售、管理、研发、财务费用率变化，识别高质量增长。",
+        "removed_constraints": [
+          "解除朗姿股份、女装与医美业务、2026H1等案例限制。",
+          "解除行业限制，保留收入增长与费用率下降共同驱动扣非净利率的机制。"
+        ],
+        "retained_constraints": [
+          "需有营业收入、扣非归母净利润和期间费用率数据。",
+          "需能区分收入增长与费用投放对利润率的贡献。"
+        ],
+        "proxies": [
+          "分析师收入与费用预测修正、扣非净利率变化、经营杠杆；局限在于费用资本化和口径差异。"
+        ],
+        "daily_driver": "每日分析师收入与费用预测修正、业绩公告后异常收益。",
+        "cross_section": "各股收入增速与费用率变动的组合差异。"
+      }
+    },
+    {
+      "entity": "朗姿股份女装业务的渠道结构（电商/自营/经销）",
+      "mechanism": "原文指出女装电商渠道表现亮眼，2026H1电商/自营/经销收入分别同比+36.24%/-4.81%/-50.30%，电商渠道收入占比由46.29%提升至55.58%。即女装收入增长由电商渠道驱动，渠道结构由自营与经销向电商迁移。",
+      "causal_chain": "电商渠道收入高速增长并取代自营、经销成为女装主要收入来源，推动女装业务整体收入同比+13.44%；渠道结构向电商迁移意味着增长动能来自线上渠道扩张而非线下门店扩张。预期含义：电商收入占比提升且电商收入保持高增速时，女装收入增长具备延续性；若电商增速回落而自营与经销仍为负增长，则女装收入增长将失去主要支撑。",
+      "observable_variables": [
+        "女装电商渠道收入及同比增速",
+        "女装自营渠道收入及同比增速",
+        "女装经销渠道收入及同比增速",
+        "电商渠道收入占比",
+        "女装业务收入及同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确女装收入增长由电商渠道高增和渠道占比提升驱动，属于渠道迁移机制；可用每日电商GMV、店铺排名、订单量等高频代理构造日频信号；不同公司电商收入占比和线下渠道变化不同。",
+      "generalization": {
+        "core_mechanism": "线上渠道扩张替代线下自营和经销，推动女装收入增长；若电商增速回落而线下仍负增长，收入增长将失去主要支撑。",
+        "generalized_logic": "适用于有线上渠道的服装和消费公司；比较电商收入增速、占比与线下渠道变化，判断收入增长动能。",
+        "removed_constraints": [
+          "解除朗姿股份、女装业务、2026H1等案例限制。",
+          "解除行业限制，保留渠道结构迁移驱动收入的机制。"
+        ],
+        "retained_constraints": [
+          "需有渠道收入或可用的线上销售高频数据。",
+          "需能区分电商与线下自营、经销渠道。"
+        ],
+        "proxies": [
+          "每日电商平台GMV、店铺排名、订单量、直播销量；局限在于第三方数据覆盖和口径误差。"
+        ],
+        "daily_driver": "每日线上GMV、排名、订单等高频销售数据。",
+        "cross_section": "各股电商收入占比、线上增速与线下渠道变化差异。"
+      }
+    },
+    {
+      "entity": "朗姿股份医美业务的多品牌矩阵与并购并表",
+      "mechanism": "原文披露医美业务各品牌收入均实现增长：米兰柏羽/晶肤医美/韩辰医美/湖南雅美/武汉五洲/高一生分别同比+13.07%/+10.40%/+16.82%/+31.09%/+4.59%/+13.60%，恒美于2026年收购并表、无可比数据；医美业务整体收入16.19亿元，同比+14.96%，毛利率59.50%，同比+4.77pct。即医美收入增长来自存量品牌增长与并购并表两条来源，且各品牌增速分化明显。",
+      "causal_chain": "存量医美品牌收入增长叠加恒美等并购标的并表，共同推高医美业务收入与占比；医美毛利率同比大幅提升进一步增厚利润。预期含义：医美收入增速中并表贡献与内生增长的构成决定增长质量——若增速主要来自并表，则需关注并购整合与后续可比口径；若各存量品牌（尤其是湖南雅美等高增速品牌）持续增长，则医美板块增长更具内生性。",
+      "observable_variables": [
+        "医美业务整体收入及同比增速",
+        "米兰柏羽收入及同比增速",
+        "晶肤医美收入及同比增速",
+        "韩辰医美收入及同比增速",
+        "湖南雅美收入及同比增速",
+        "武汉五洲收入及同比增速",
+        "高一生收入及同比增速",
+        "恒美并表收入与并表时点",
+        "医美业务毛利率及同比变动",
+        "医美业务收入占比",
+        "医美并购标的股权收购比例"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将医美收入增长拆分为存量品牌增长与并购并表，增长质量取决于并表贡献与内生增长；可用并购公告日及公告后每日异常收益、并表进度公告构造事件信号；不同公司并购敞口不同。",
+      "generalization": {
+        "core_mechanism": "并购并表与存量品牌增长共同推高医美收入；并表贡献高则增长质量依赖整合，存量品牌增长则更偏内生。",
+        "generalized_logic": "适用于有并购的医疗和消费公司；分解收入增长为并表贡献和内生增长，观察市场对并购公告及后续整合的反应。",
+        "removed_constraints": [
+          "解除朗姿股份、具体医美品牌、恒美、2026H1等案例限制。",
+          "解除行业限制，保留并购并表与内生增长分解的机制。"
+        ],
+        "retained_constraints": [
+          "需有并购时点、并表收入贡献和存量品牌收入数据。",
+          "需能区分内生增长与并表增长。"
+        ],
+        "proxies": [
+          "并购公告、交易对价、并表收入贡献、存量品牌增速；局限在于并表数据披露不全。"
+        ],
+        "daily_driver": "并购公告日及公告后每日异常收益、并表进度公告。",
+        "cross_section": "各股并购敞口、并表贡献与内生增速差异。"
+      }
+    },
+    {
+      "entity": "朗姿股份2025年高基数投资收益对市盈率等估值指标的影响",
+      "mechanism": "原文财务表格显示2025A归母净利润999百万元、EPS 2.26元/股、PE 9.1倍，而归母净利润增长率283.4%，对应利润表中2025A投资收益915百万元；2026E归母净利润322百万元、同比-67.8%、EPS 0.73元/股、PE 20.6倍。即2025年利润与PE被大额投资收益显著抬高，2026年同比大幅下滑源于高基数而非经营恶化。",
+      "causal_chain": "2025年投资收益使归母净利润与EPS异常抬升，市盈率被动压低至9.1倍；该基数不可持续，2026年归母净利润同比-67.8%使PE回升至20.6倍。若以含投资收益的2025年PE判断估值便宜，会得出错误结论。预期含义：应剔除投资收益采用正常化盈利或扣非盈利口径评估估值，PE的历史低位若由一次性投资收益造成，则不构成估值安全的依据。",
+      "observable_variables": [
+        "投资收益",
+        "公允价值变动收益",
+        "归母净利润",
+        "归母净利润同比增速",
+        "EPS",
+        "市盈率（PE）",
+        "扣非归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文指出2025年大额投资收益抬高归母净利润和EPS、压低PE，2026年高基数消失使PE回升；可用正常化盈利或扣非盈利调整PE，日频价格与定期盈利更新形成每日估值信号；不同公司非经常性投资收益敞口不同。",
+      "generalization": {
+        "core_mechanism": "一次性投资收益使报告盈利和PE失真；剔除后正常化PE才反映可持续估值。",
+        "generalized_logic": "适用于有非经常性投资收益的公司；用扣非或正常化盈利计算PE和EP，比较报告PE与正常化PE。",
+        "removed_constraints": [
+          "解除朗姿股份、2025A、2026E及具体PE数值等案例限制。",
+          "解除行业限制，保留正常化盈利调整估值指标的机制。"
+        ],
+        "retained_constraints": [
+          "需有投资收益、公允价值变动、归母净利润、扣非净利润和股价数据。",
+          "需能对盈利进行正常化调整。"
+        ],
+        "proxies": [
+          "非经常性损益/净利润、扣非PE、正常化EP、投资收益占比；局限在于正常化调整主观和税务口径差异。"
+        ],
+        "daily_driver": "每日股价与最新正常化盈利结合形成的PE和EP变化。",
+        "cross_section": "各股非经常性投资收益占比与正常化PE差异。"
+      }
+    },
+    {
+      "entity": "朗姿股份高新技术企业资格取消与补缴企业所得税",
+      "mechanism": "原文指出公司因被取消2023-2025年度高新技术企业资格，补缴企业所得税0.52亿元，该事项与若羽臣相关损益共同构成2026H1归母净利润下滑的原因之一。即税收优惠资格丧失通过补缴税款直接减少当期净利润。",
+      "causal_chain": "高新技术企业资格取消导致对以往年度补缴企业所得税0.52亿元，该支出直接计入当期所得税费用并压低归母净利润，与经营层面的收入与毛利率改善方向相反。预期含义：税收优惠资格、实际税率与补缴税款是解释净利润与经营指标背离的独立观测项，税率或补缴事项变化会独立于经营改善影响净利润与净利润率。",
+      "observable_variables": [
+        "高新技术企业资格状态",
+        "补缴企业所得税金额",
+        "所得税费用",
+        "实际所得税率",
+        "归母净利润",
+        "净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确高新技术企业资格取消导致补缴所得税，直接压低净利润和净利率，属于税务冲击机制；可用税收资格公告日及公告后每日异常收益、实际税率变化构造事件信号；不同公司税收优惠依赖度和补缴敞口不同。",
+      "generalization": {
+        "core_mechanism": "税收优惠资格丧失通过补缴以前年度所得税和实际税率上升压低净利润，独立于经营改善。",
+        "generalized_logic": "适用于有税收优惠资格变动的公司；观察资格取消或补缴公告、实际税率和净利润率变化。",
+        "removed_constraints": [
+          "解除朗姿股份、2023-2025年度、0.52亿元等案例限制。",
+          "解除行业限制，保留税收资格变化影响净利润的机制。"
+        ],
+        "retained_constraints": [
+          "需有高新资格状态、所得税费用、补缴税款和实际税率数据。",
+          "需能区分经营影响与税务影响。"
+        ],
+        "proxies": [
+          "高新资格公告、实际税率、补缴税款/净利润、税务处罚；局限在于事件稀疏且公告不完整。"
+        ],
+        "daily_driver": "税收资格取消或补缴公告日及公告后每日异常收益。",
+        "cross_section": "各股税收优惠依赖度、实际税率和补缴敞口差异。"
+      }
+    },
+    {
+      "entity": "朗姿股份2026Q2单季度经营表现",
+      "mechanism": "原文披露2026Q2公司实现收入16.00亿元、同比+12.13%，归母净利润0.62亿元、同比-65.64%，扣非归母净利润1.10亿元、同比+74.44%；Q2毛利率/净利率/扣非归母净利率分别同比+3.99/-7.45/+2.45pct，销售/管理/研发/财务费用率分别同比-0.66/-0.01/-0.22/-0.11pct。即Q2单季扣非盈利与毛利率改善幅度大于上半年整体，且Q2费用率全面同比下降。",
+      "causal_chain": "Q2单季收入增速与上半年接近，但扣非归母净利润增速（+74.44%）显著高于上半年整体（+35.26%），且Q2毛利率同比+3.99pct、四项费用率同比全部下行，显示经营改善在二季度加速；同时Q2归母净利润仍同比-65.64%，说明一次性项目影响集中于单季。预期含义：单季扣非增速与毛利率、费用率的边际变化可用于区分经营改善是加速还是减速，仅看半年累计数据会低估季度间的方向变化。",
+      "observable_variables": [
+        "单季度营业收入及同比增速",
+        "单季度归母净利润及同比增速",
+        "单季度扣非归母净利润及同比增速",
+        "单季度毛利率及同比变动",
+        "单季度净利率及同比变动",
+        "单季度扣非归母净利率及同比变动",
+        "单季度销售/管理/研发/财务费用率及同比变动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s17"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文用Q2单季扣非增速、毛利率和费用率边际变化区分经营加速或减速，属于季度经营动量机制；可用季度业绩公告日及公告后每日异常收益、分析师季度预测修正构造信号；不同公司单季加速程度不同。",
+      "generalization": {
+        "core_mechanism": "单季扣非盈利、毛利率和费用率的边际变化比半年累计更能反映经营加速或减速；一次性项目影响可能集中于单季。",
+        "generalized_logic": "适用于有季度披露的公司；比较单季与累计扣非增速、毛利率和费用率变化，识别经营加速。",
+        "removed_constraints": [
+          "解除朗姿股份、2026Q2及具体数值等案例限制。",
+          "解除行业限制，保留单季经营加速识别的机制。"
+        ],
+        "retained_constraints": [
+          "需有单季和累计收入、扣非净利润、毛利率、费用率数据。",
+          "需能区分一次性项目与经营边际变化。"
+        ],
+        "proxies": [
+          "单季扣非增速、毛利率同比、费用率同比、分析师季度预测修正；局限在于季节性和季度数据波动。"
+        ],
+        "daily_driver": "季度业绩公告日及公告后每日异常收益、分析师季度预测修正。",
+        "cross_section": "各股单季经营加速与费用率变化差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文披露2026H1医美/女装/童装收入分别为16.19/11.21/4.48亿元，同比+14.96%/+13.44%/+2.99%，毛利率分别为59.50%/65.36%/64.09%，同比分别+4.77/+0.21/+1.73pct；公司综合毛利率62.16%，同比+2.49pct。即各业务毛利率普遍提升，且高毛利的医美与女装收入增速高于低增速的童装，业务结构变化与分部毛利率提升共同驱动综合毛利率改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "分部毛利率提升与高毛利业务占比上升驱动综合毛利率的机制成立，且可横截面比较；但分部毛利率和收入结构只有定期披露，缺乏与机制直接相关的每日新增观测，日频价格本身是结果而非该机制信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文采取分部估值法，预计2026-2028年EPS分别为0.73/0.89/0.98元/股，对应合理价值17.46元/股，相对当前价格15.01元/股存在上行空间，维持“买入”评级；同时风险提示中列出“医美估值回落风险”。即公司合理价值由医美与女装/童装分部各自估值加总决定，医美分部估值水平是合理价值的关键构成。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "候选核心是分析师分部估值法、目标价和买入评级，属于估值结论而非可检验经济机制；没有从可观测变量到预期收益的独立传导，目标价和评级不能作为原始信号。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文指出女装电商渠道表现亮眼，2026H1电商/自营/经销收入分别同比+36.24%/-4.81%/-50.30%，电商渠道收入占比由46.29%提升至55.58%。即女装收入增长由电商渠道驱动，渠道结构由自营与经销向电商迁移。",
+      "reason": "原文机制依赖女装电商/自营/经销渠道收入结构及电商GMV、店铺排名、订单量等日频线上销售数据；提供的 Wind 能力摘要中没有可验证的日频电商渠道数据，渠道收入拆分仅为低频披露且覆盖不稳定。若仅用公告后异常收益替代，会变成通用事件因子，不能保留渠道迁移机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确女装收入增长由电商渠道高增和渠道占比提升驱动，属于渠道迁移机制；可用每日电商GMV、店铺排名、订单量等高频代理构造日频信号；不同公司电商收入占比和线下渠道变化不同。",
+          "generalization": {
+            "core_mechanism": "线上渠道扩张替代线下自营和经销，推动女装收入增长；若电商增速回落而线下仍负增长，收入增长将失去主要支撑。",
+            "generalized_logic": "适用于有线上渠道的服装和消费公司；比较电商收入增速、占比与线下渠道变化，判断收入增长动能。",
+            "removed_constraints": [
+              "解除朗姿股份、女装业务、2026H1等案例限制。",
+              "解除行业限制，保留渠道结构迁移驱动收入的机制。"
+            ],
+            "retained_constraints": [
+              "需有渠道收入或可用的线上销售高频数据。",
+              "需能区分电商与线下自营、经销渠道。"
+            ],
+            "proxies": [
+              "每日电商平台GMV、店铺排名、订单量、直播销量；局限在于第三方数据覆盖和口径误差。"
+            ],
+            "daily_driver": "每日线上GMV、排名、订单等高频销售数据。",
+            "cross_section": "各股电商收入占比、线上增速与线下渠道变化差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文披露医美业务各品牌收入均实现增长：米兰柏羽/晶肤医美/韩辰医美/湖南雅美/武汉五洲/高一生分别同比+13.07%/+10.40%/+16.82%/+31.09%/+4.59%/+13.60%，恒美于2026年收购并表、无可比数据；医美业务整体收入16.19亿元，同比+14.96%，毛利率59.50%，同比+4.77pct。即医美收入增长来自存量品牌增长与并购并表两条来源，且各品牌增速分化明显。",
+      "reason": "原文机制要求将医美收入增长分解为存量品牌内生增长与并购并表贡献，并跟踪并表时点和整合质量；Wind 能力摘要中并购事件表可提供公告，但缺少稳定可得的并表收入贡献、被并购标的收入及品牌级日频/高频数据。仅用并购公告后异常收益无法体现内生与并表增长质量差异，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将医美收入增长拆分为存量品牌增长与并购并表，增长质量取决于并表贡献与内生增长；可用并购公告日及公告后每日异常收益、并表进度公告构造事件信号；不同公司并购敞口不同。",
+          "generalization": {
+            "core_mechanism": "并购并表与存量品牌增长共同推高医美收入；并表贡献高则增长质量依赖整合，存量品牌增长则更偏内生。",
+            "generalized_logic": "适用于有并购的医疗和消费公司；分解收入增长为并表贡献和内生增长，观察市场对并购公告及后续整合的反应。",
+            "removed_constraints": [
+              "解除朗姿股份、具体医美品牌、恒美、2026H1等案例限制。",
+              "解除行业限制，保留并购并表与内生增长分解的机制。"
+            ],
+            "retained_constraints": [
+              "需有并购时点、并表收入贡献和存量品牌收入数据。",
+              "需能区分内生增长与并表增长。"
+            ],
+            "proxies": [
+              "并购公告、交易对价、并表收入贡献、存量品牌增速；局限在于并表数据披露不全。"
+            ],
+            "daily_driver": "并购公告日及公告后每日异常收益、并表进度公告。",
+            "cross_section": "各股并购敞口、并表贡献与内生增速差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "review_format",
+      "name": "RevenueCostControlQuality",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "RevenueCostControlQuality",
+            "entity": "具备营业收入、营业成本、销售/管理/研发/财务费用及上年同期同口径数据、财报公告日和日行情数据的股票",
+            "family": "Operating leverage / cost control",
+            "logic": "原文将扣非盈利改善归因于女装和医美收入增长、产品结构优化、供应链优化及成本费用精细化管理使综合成本费用率下降。个股差异来自收入增速与总成本费用增速之差：收入增长快于成本费用增长时，经营杠杆和费用管控带来利润率改善；若收入增长依赖费用投放，则差值低。结合公告后异常收益，若基本面改善但市场反应不足，预期后续修正。",
+            "formula": "rank_cs(safe_div(REV - REV_LY, abs(REV_LY)) - safe_div((COGS + SELL_EXP + ADMIN_EXP + RND_EXP + FIN_EXP) - (COGS_LY + SELL_EXP_LY + ADMIN_EXP_LY + RND_EXP_LY + FIN_EXP_LY), abs(COGS_LY + SELL_EXP_LY + ADMIN_EXP_LY + RND_EXP_LY + FIN_EXP_LY))) - rank_cs(car_since_announcement(STOCK_DAILY_RETURN, MARKET_DAILY_RETURN, FIN_ANN_DATE, 60))",
+            "operators": {
+              "ABS": "ABS(x) 逐元素取 x 的绝对值，保留缺失值。",
+              "CAR_SINCE_ANNOUNCEMENT": "逐股逐日计算：以 FIN_ANN_DATE 后第一个交易日为起点（若公告日盘后发布则次日起算），至观察日 t 的累计异常收益，异常收益=STOCK_DAILY_RETURN-MARKET_DAILY_RETURN；窗口最多60个交易日，min_periods=1；若 t 不在公告后60个交易日内或公告日缺失则返回缺失；不分组。",
+              "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，并列取平均秩；仅对当日非缺失值计算；方向为数值越大排名越高。",
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 abs(denominator)<=1e-6 时返回缺失；不分组。"
+            },
+            "inputs": {
+              "REV": "每只股票当前报告期营业收入，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "REV_LY": "每只股票上年同期同口径营业收入，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "COGS": "每只股票当前报告期营业成本，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "COGS_LY": "每只股票上年同期同口径营业成本，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "SELL_EXP": "每只股票当前报告期销售费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "SELL_EXP_LY": "每只股票上年同期同口径销售费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "ADMIN_EXP": "每只股票当前报告期管理费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "ADMIN_EXP_LY": "每只股票上年同期同口径管理费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "RND_EXP": "每只股票当前报告期研发费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "RND_EXP_LY": "每只股票上年同期同口径研发费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "FIN_EXP": "每只股票当前报告期财务费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "FIN_EXP_LY": "每只股票上年同期同口径财务费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自日行情，按交易日收盘计算。",
+              "MARKET_DAILY_RETURN": "A股全市场宽基指数日收益率，单位小数，日频，作为公共基准，同一交易日所有股票相同。",
+              "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，用于确定信息可得时点和事件窗口起点。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN",
+              "MARKET_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股与市场收益率进入 car_since_announcement，改变公告后累计异常收益，从而改变横截面排名和最终信号；收入与费用字段在公告后固定，但日收益持续更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务数据为最新可得报告期及上年同期；事件窗口为公告后最多60个交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较：收入同比增速减总成本费用同比增速的排名，减去公告后累计异常收益排名；差值越高且异常收益越低，信号越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "总成本费用用营业成本+销售费用+管理费用+研发费用+财务费用近似原文综合成本费用率口径；未单列税金及附加。",
+              "财务数据按公告日实际可得版本对齐；上年同期字段由上游提供。",
+              "公告后60个交易日为研究约定；缺失数据不参与排名。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "6dc55e50f14e1c4e78d2ea4b5b48ee853db131d9ad982f3621edf5b64d56d867"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RevenueCostControlQuality",
+            "entity": "具备营业收入、营业成本、销售费用、管理费用、研发费用、财务费用及上年同期同口径数据、财务报告公告日、日行情和行业分类有效数据的股票",
+            "family": "Operating leverage / cost control and post-announcement drift",
+            "logic": "原文将扣非归母净利润改善归因于收入增长、产品结构优化、供应链优化及成本费用精细化管理使综合成本费用率同比下降。传导机制是：当收入增速快于总成本费用增速时，经营杠杆和费用管控带来利润率改善；若收入增长依赖费用投放，则收入增速与成本费用增速之差较低。个股差异来自各股收入同比增速与总成本费用同比增速之差，以及公告后行业调整异常收益所反映的市场定价不足程度。若基本面改善排名较高而公告后异常收益排名较低，预期后续存在修正空间，因此因子值较高。",
+            "formula": "RANK_CS(SAFE_DIV(REV - REV_LY, ABS(REV_LY)) - SAFE_DIV((COGS + SELL_EXP + ADMIN_EXP + RND_EXP + FIN_EXP) - (COGS_LY + SELL_EXP_LY + ADMIN_EXP_LY + RND_EXP_LY + FIN_EXP_LY), ABS(COGS_LY + SELL_EXP_LY + ADMIN_EXP_LY + RND_EXP_LY + FIN_EXP_LY))) - RANK_CS(IND_CAR_SINCE_ANNOUNCEMENT(STOCK_DAILY_RETURN, INDUSTRY_CODE, FIN_ANN_DATE, 60))",
+            "operators": {
+              "ABS": "ABS(x) 逐元素取 x 的绝对值，保留缺失值。",
+              "IND_CAR_SINCE_ANNOUNCEMENT": "逐股逐日计算：以 FIN_ANN_DATE 后第一个 A 股交易日为事件起点 S，公告日当日不计入。对观察日 t，若 FIN_ANN_DATE 缺失、t<S、t 超过 S 后第60个交易日或无有效异常收益日，则返回缺失；否则为 S 至 t 含首尾的日度异常收益之和，窗口最多60个交易日，min_periods=1。日度异常收益=STOCK_DAILY_RETURN_i,d 减去同日同 INDUSTRY_CODE 且日收益有效的全部股票等权平均 STOCK_DAILY_RETURN；同行业有效收益股票少于2只或 Industry 代码缺失时该日异常收益缺失；不分组。",
+              "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，并列取平均秩；仅对当日非缺失值计算；方向为数值越大排名越高；缺失值保留缺失且不参与排名。",
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 ABS(denominator)<=1e-6 时返回缺失；不分组。"
+            },
+            "inputs": {
+              "REV": "每只股票观察日最新可得报告期营业收入，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "REV_LY": "每只股票上年同期同口径营业收入，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "COGS": "每只股票观察日最新可得报告期营业成本，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "COGS_LY": "每只股票上年同期同口径营业成本，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "SELL_EXP": "每只股票观察日最新可得报告期销售费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "SELL_EXP_LY": "每只股票上年同期同口径销售费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "ADMIN_EXP": "每只股票观察日最新可得报告期管理费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "ADMIN_EXP_LY": "每只股票上年同期同口径管理费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "RND_EXP": "每只股票观察日最新可得报告期研发费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "RND_EXP_LY": "每只股票上年同期同口径研发费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "FIN_EXP": "每只股票观察日最新可得报告期财务费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "FIN_EXP_LY": "每只股票上年同期同口径财务费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自 A 股日行情，按交易日收盘计算，观察日实际可得。",
+              "INDUSTRY_CODE": "每只股票在观察日所属行业分类代码，日频快照，取最近可得分类并用于构造同日同行业等权日收益率基准；缺失则该股异常收益项缺失。",
+              "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，用于确定信息可得时点和事件窗口起点；缺失则异常收益项缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN",
+              "INDUSTRY_CODE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股日收益率以及同日同行业其他股票日收益率会重新计算行业等权基准和公告后累计异常收益，使因子值随日频观测变化；财务费用字段在公告后固定，但异常收益项每日更新并改变横截面排名和最终信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务数据为观察日最新可得报告期及上年同期同口径快照；事件窗口为公告日后最多60个A股交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较：收入同比增速减总成本费用同比增速的横截面排名，减去公告后行业等权调整累计异常收益的横截面排名；基本面改善排名越高且公告后异常收益排名越低，因子值越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文综合成本费用率用营业成本加销售费用、管理费用、研发费用、财务费用近似；未单列税金及附加，这是研究约定。",
+              "财务数据按公告日实际可得版本对齐；上年同期字段由上游按观察时点可得版本提供，不使用最新修正值回填，也不用 shift(252) 替代财务同比对齐。",
+              "上一方案所需 A股全市场宽基指数日收益率无法由 Wind 目录确认；本次改用同日同行业股票等权日收益率作为异常收益基准，保留公告后定价不足机制并解决字段映射缺口。",
+              "公告日后第一个交易日为事件起点、最多60个交易日为研究约定；公告日缺失、行业基准缺失或窗口不足时异常收益项缺失，不参与排名。",
+              "总成本费用同比增速的分母取上年同期总成本费用绝对值；分母近零时返回缺失。",
+              "财务报告当前报告期与上年同期可能因会计口径调整存在差异，按上游同口径快照处理。",
+              "不区分原文案例中的业务分部，因机制可推广至有收入与费用披露的公司；未使用业务分部数据，也不以公司或行业作为筛选条件。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "adjustment": "上一方案将公告后异常收益定义为个股日收益减 A股全市场宽基指数日收益，但 Wind 目录无法确认可表达该指数日收益的字段或表，导致映射失败。本次保持 RevenueCostControlQuality 名称、candidate_0002 及收入增长与成本费用管控改善扣非净利率、若市场反应不足则后续修正的经济机制不变，将异常收益基准改为同日同行业股票等权日收益率，使用个股日收益和行业分类即可逐股计算；该调整解决字段缺失，不改变机制和比较方向。",
+            "definition_sha256": "dd5e2860200850dd98c7b79c802fa88090bffa8920adb4766230c153ccf56696"
+          },
+          "adjustment": "上一方案将公告后异常收益定义为个股日收益减 A股全市场宽基指数日收益，但 Wind 目录无法确认可表达该指数日收益的字段或表，导致映射失败。本次保持 RevenueCostControlQuality 名称、candidate_0002 及收入增长与成本费用管控改善扣非净利率、若市场反应不足则后续修正的经济机制不变，将异常收益基准改为同日同行业股票等权日收益率，使用个股日收益和行业分类即可逐股计算；该调整解决字段缺失，不改变机制和比较方向。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "oper_rev",
+                  "less_oper_cost",
+                  "less_selling_dist_exp",
+                  "less_gerl_admin_exp",
+                  "less_fin_exp"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "rd_expense"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_preclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文将扣非归母净利润改善归因于收入增长、产品结构优化、供应链优化及成本费用精细化管理使综合成本费用率同比下降。传导机制是：当收入增速快于总成本费用增速时，经营杠杆和费用管控带来利润率改善；若收入增长依赖费用投放，则收入增速与成本费用增速之差较低。个股差异来自各股收入同比增速与总成本费用同比增速之差，以及公告后行业调整异常收益所反映的市场定价不足程度。若基本面改善排名较高而公告后异常收益排名较低，预期后续存在修正空间，因此因子值较高。",
+      "formula": "RANK_CS(SAFE_DIV(REV - REV_LY, ABS(REV_LY)) - SAFE_DIV((COGS + SELL_EXP + ADMIN_EXP + RND_EXP + FIN_EXP) - (COGS_LY + SELL_EXP_LY + ADMIN_EXP_LY + RND_EXP_LY + FIN_EXP_LY), ABS(COGS_LY + SELL_EXP_LY + ADMIN_EXP_LY + RND_EXP_LY + FIN_EXP_LY))) - RANK_CS(IND_CAR_SINCE_ANNOUNCEMENT(STOCK_DAILY_RETURN, INDUSTRY_CODE, FIN_ANN_DATE, 60))",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN",
+        "INDUSTRY_CODE"
+      ],
+      "daily_change_mechanism": "每个交易日新增的个股日收益率以及同日同行业其他股票日收益率会重新计算行业等权基准和公告后累计异常收益，使因子值随日频观测变化；财务费用字段在公告后固定，但异常收益项每日更新并改变横截面排名和最终信号。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将扣非盈利改善归因于收入增长与供应链、费用精细化管理带来的费用率下降，属于经营杠杆和费用管控机制；可用分析师收入与费用预测的每日修正或业绩公告后漂移构造日频信号；不同公司收入增速与费用率变化不同。",
+          "generalization": {
+            "core_mechanism": "收入增长带来规模效应，供应链和费用精细化管理压低费用率，从而提升扣非净利率；若增长依赖费用投放，则利润率难以同步改善。",
+            "generalized_logic": "适用于有收入与费用披露的消费、服务等公司；比较收入增速与销售、管理、研发、财务费用率变化，识别高质量增长。",
+            "removed_constraints": [
+              "解除朗姿股份、女装与医美业务、2026H1等案例限制。",
+              "解除行业限制，保留收入增长与费用率下降共同驱动扣非净利率的机制。"
+            ],
+            "retained_constraints": [
+              "需有营业收入、扣非归母净利润和期间费用率数据。",
+              "需能区分收入增长与费用投放对利润率的贡献。"
+            ],
+            "proxies": [
+              "分析师收入与费用预测修正、扣非净利率变化、经营杠杆；局限在于费用资本化和口径差异。"
+            ],
+            "daily_driver": "每日分析师收入与费用预测修正、业绩公告后异常收益。",
+            "cross_section": "各股收入增速与费用率变动的组合差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: RD-Agent 审核回复格式无法识别，未放行"
+    },
+    {
+      "stage": "generate_python",
+      "name": "TaxRateShockReversal",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "TaxRateShockReversal",
+            "entity": "具备所得税费用、利润总额及上年同期同口径数据、财报公告日和日行情数据的股票",
+            "family": "Tax shock / event-driven reversal",
+            "logic": "原文指出高新技术企业资格取消导致补缴企业所得税0.52亿元，直接压低归母净利润，独立于经营改善。个股差异来自实际所得税率变化：税率上升是负面税务冲击，税率下降是正面冲击；结合公告后异常收益，若税务冲击未被市场充分定价，预期后续修正。",
+            "formula": "rank_cs(-(safe_div(TAX_EXP, PRETAX_PROFIT) - safe_div(TAX_EXP_LY, PRETAX_PROFIT_LY))) - rank_cs(car_since_announcement(STOCK_DAILY_RETURN, MARKET_DAILY_RETURN, FIN_ANN_DATE, 60))",
+            "operators": {
+              "CAR_SINCE_ANNOUNCEMENT": "逐股逐日计算：以 FIN_ANN_DATE 后第一个交易日为起点（若公告日盘后发布则次日起算），至观察日 t 的累计异常收益，异常收益=STOCK_DAILY_RETURN-MARKET_DAILY_RETURN；窗口最多60个交易日，min_periods=1；若 t 不在公告后60个交易日内或公告日缺失则返回缺失；不分组。",
+              "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，并列取平均秩；仅对当日非缺失值计算；方向为数值越大排名越高。",
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 abs(denominator)<=1e-6 时返回缺失；不分组。"
+            },
+            "inputs": {
+              "TAX_EXP": "每只股票当前报告期所得税费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "PRETAX_PROFIT": "每只股票当前报告期利润总额，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "TAX_EXP_LY": "每只股票上年同期同口径所得税费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "PRETAX_PROFIT_LY": "每只股票上年同期同口径利润总额，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自日行情，按交易日收盘计算。",
+              "MARKET_DAILY_RETURN": "A股全市场宽基指数日收益率，单位小数，日频，作为公共基准，同一交易日所有股票相同。",
+              "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，用于确定信息可得时点和事件窗口起点。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN",
+              "MARKET_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股与市场收益率进入 car_since_announcement，改变公告后累计异常收益，从而改变横截面排名和最终信号；税率字段在公告后固定，但日收益持续更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务数据为最新可得报告期及上年同期；事件窗口为公告后最多60个交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较：负的实际所得税率变化排名减去公告后累计异常收益排名；税率下降且异常收益偏低时信号高，税率上升且异常收益偏高时信号低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "用实际所得税率（所得税费用/利润总额）变化作为高新技术企业资格取消、补缴税款等税务冲击的通用代理；原文未给出统一税率冲击公式。",
+              "利润总额为负或接近零时 safe_div 返回缺失。",
+              "财务数据按公告日实际可得版本对齐；上年同期字段由上游提供。",
+              "公告后60个交易日为研究约定；缺失数据不参与排名。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "bb3352e0f5094712fb98f95873e278033261104cdbc1c4cd18013c72e6d43bab"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TaxRateShockReversal",
+            "entity": "具备所得税费用、利润总额及上年同期同口径数据、财报公告日和日行情数据的股票",
+            "family": "Tax shock / event-driven reversal",
+            "logic": "原文指出高新技术企业资格取消导致补缴企业所得税0.52亿元，直接压低归母净利润，独立于经营改善。个股差异来自实际所得税率变化：税率上升是负面税务冲击，税率下降是正面冲击；结合公告后异常收益，若税务冲击未被市场充分定价，预期后续修正。公式用负的实际所得税率变化横截面排名减去公告后累计异常收益横截面排名，税率下降且公告后异常收益偏低时信号高，税率上升且公告后异常收益偏高时信号低。",
+            "formula": "RANK_CS(-(SAFE_DIV(TAX_EXP, PRETAX_PROFIT) - SAFE_DIV(TAX_EXP_LY, PRETAX_PROFIT_LY))) - RANK_CS(CAR_SINCE_ANNOUNCEMENT(STOCK_DAILY_RETURN, CS_MEAN(STOCK_DAILY_RETURN), FIN_ANN_DATE, 60))",
+            "operators": {
+              "CAR_SINCE_ANNOUNCEMENT": "逐股逐日计算：以 FIN_ANN_DATE 后第一个交易日为起点（若公告日盘后发布则次日起算），至观察日 t 的累计异常收益，异常收益=STOCK_DAILY_RETURN-CS_MEAN(STOCK_DAILY_RETURN)；窗口最多60个交易日，min_periods=1；若 t 不在公告后60个交易日内或公告日缺失则返回缺失；不分组。",
+              "CS_MEAN": "每个交易日对全部非缺失 STOCK_DAILY_RETURN 做等权横截面均值，作为公共市场基准；同一交易日所有股票取同一值；缺失日返回缺失。",
+              "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，并列取平均秩；仅对当日非缺失值计算；方向为数值越大排名越高。",
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 denominator <= 1e-6 或缺失时返回缺失；不分组。"
+            },
+            "inputs": {
+              "TAX_EXP": "每只股票当前报告期所得税费用，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "PRETAX_PROFIT": "每只股票当前报告期利润总额，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "TAX_EXP_LY": "每只股票上年同期同口径所得税费用，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "PRETAX_PROFIT_LY": "每只股票上年同期同口径利润总额，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自日行情，按交易日收盘计算。",
+              "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，用于确定信息可得时点和事件窗口起点。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股收益率进入 CAR_SINCE_ANNOUNCEMENT，同时 CS_MEAN 由当日横截面收益率重新计算，二者共同改变公告后累计异常收益、横截面排名和最终信号；税率字段在公告后固定。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务数据为观察日实际可得的最新报告期及上年同期同口径快照；事件窗口为公告后最多60个交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较：负的实际所得税率变化排名减去公告后累计异常收益排名；税率下降且异常收益偏低时信号高，税率上升且异常收益偏高时信号低。市场基准由当日全部非缺失个股日收益率的等权横截面均值构造。",
+            "expected_direction": 1,
+            "assumptions": [
+              "用实际所得税率（所得税费用/利润总额）变化作为高新技术企业资格取消、补缴税款等税务冲击的通用代理；原文未给出统一税率冲击公式。",
+              "利润总额小于等于1e-6或缺失时 SAFE_DIV 返回缺失，避免负利润总额导致税率方向失真。",
+              "财务数据按公告日实际可得版本对齐；上年同期字段由上游按观察日实际可得版本提供。",
+              "公告后60个交易日为研究约定；缺失数据不参与排名。",
+              "市场基准不再依赖外部指数日收益率字段，而由当日全部非缺失个股日收益率的等权横截面均值构造，以解决 Wind 字段不可得问题。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "adjustment": "Plan 2 replaces the unavailable market index daily return field with CS_MEAN(STOCK_DAILY_RETURN), an equal-weighted cross-sectional mean of stock daily returns, as the market benchmark. This resolves the WindFieldsUnmapped error while retaining the tax-shock reversal mechanism, candidate coverage, event window, and all other definitions.",
+            "definition_sha256": "74c047606a817ab18722cd7e675c29c85b83a464885f91f4e22ca09d1ee6b8a0"
+          },
+          "adjustment": "Plan 2 replaces the unavailable market index daily return field with CS_MEAN(STOCK_DAILY_RETURN), an equal-weighted cross-sectional mean of stock daily returns, as the market benchmark. This resolves the WindFieldsUnmapped error while retaining the tax-shock reversal mechanism, candidate coverage, event window, and all other definitions.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "inc_tax",
+                  "tot_profit"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_preclose"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文指出高新技术企业资格取消导致补缴企业所得税0.52亿元，直接压低归母净利润，独立于经营改善。个股差异来自实际所得税率变化：税率上升是负面税务冲击，税率下降是正面冲击；结合公告后异常收益，若税务冲击未被市场充分定价，预期后续修正。公式用负的实际所得税率变化横截面排名减去公告后累计异常收益横截面排名，税率下降且公告后异常收益偏低时信号高，税率上升且公告后异常收益偏高时信号低。",
+      "formula": "RANK_CS(-(SAFE_DIV(TAX_EXP, PRETAX_PROFIT) - SAFE_DIV(TAX_EXP_LY, PRETAX_PROFIT_LY))) - RANK_CS(CAR_SINCE_ANNOUNCEMENT(STOCK_DAILY_RETURN, CS_MEAN(STOCK_DAILY_RETURN), FIN_ANN_DATE, 60))",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的个股收益率进入 CAR_SINCE_ANNOUNCEMENT，同时 CS_MEAN 由当日横截面收益率重新计算，二者共同改变公告后累计异常收益、横截面排名和最终信号；税率字段在公告后固定。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确高新技术企业资格取消导致补缴所得税，直接压低净利润和净利率，属于税务冲击机制；可用税收资格公告日及公告后每日异常收益、实际税率变化构造事件信号；不同公司税收优惠依赖度和补缴敞口不同。",
+          "generalization": {
+            "core_mechanism": "税收优惠资格丧失通过补缴以前年度所得税和实际税率上升压低净利润，独立于经营改善。",
+            "generalized_logic": "适用于有税收优惠资格变动的公司；观察资格取消或补缴公告、实际税率和净利润率变化。",
+            "removed_constraints": [
+              "解除朗姿股份、2023-2025年度、0.52亿元等案例限制。",
+              "解除行业限制，保留税收资格变化影响净利润的机制。"
+            ],
+            "retained_constraints": [
+              "需有高新资格状态、所得税费用、补缴税款和实际税率数据。",
+              "需能区分经营影响与税务影响。"
+            ],
+            "proxies": [
+              "高新资格公告、实际税率、补缴税款/净利润、税务处罚；局限在于事件稀疏且公告不完整。"
+            ],
+            "daily_driver": "税收资格取消或补缴公告日及公告后每日异常收益。",
+            "cross_section": "各股税收优惠依赖度、实际税率和补缴敞口差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"第 288 行 merge_asof 左表需要按 'date' 全局升序。请在参数中显式使用 .sort_values('date', kind='stable')，证券、报告期等分组列不能排在时间键之前。\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "merge_asof 的右表排序顺序错误。第一次 merge_asof 的右表应按 instrument、avail_date 排序，第二次应按 instrument、report_period_ly、avail_date_ly 排序，否则会报错或匹配错误。建议修正排序顺序。；财务公告日映射错误。FIN_ANN_DATE 应使用 ann_dt（首次公告日期），而不是 actual_ann_dt。当前代码优先使用 actual_ann_dt 会改变事件窗口起点和财务数据可得时点，导致未来数据或窗口偏移。建议改为使用 ann_dt 作为 FIN_ANN_DATE 和 avail_date。；对 statement_type 的处理引入了公式未定义的额外缺失条件。当同一证券、报告期、公告日存在多个 statement_type 时，代码将 inc_tax 和 tot_profit 置为缺失，这并非因子定义的一部分，可能误删有效数据。建议移除该额外条件，或按因子定义明确统一口径（如不处理）。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "当前报告期按 first_ann_date 取最近公告，而不是取观察日可得的最大 report_period；较旧年报晚于较新季报公告时会被误选为当前期，导致税率变化和 CAR 起点错误。应按股票和观察日从 first_ann_date<=date 的记录中选最大 report_period，再对齐该期版本。；财务表对同一 instrument/report_period/ann_dt 的多行仅按排序后第一条保留，未按 Wind 报表类型和版本字段（statement_type、opdate、actual_ann_dt 等）确定统一口径，可能混用合并/母公司报表或不同修订版本，导致 inc_tax、tot_profit 和 first_ann_date 错误。应按定义所需报表口径筛选并确定性去重。；AShareIncome 未按 ann_dt 应用 2020-01-01 下限，仍会读取并用于 2020 年后的计算；违反“2020-01-01 前记录不读取”。应对财务表按 ann_dt 过滤到样本期后再计算首公告日、当前期和上年同期版本。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "NonRecurringEarningsMispricing",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "NonRecurringEarningsMispricing",
+            "entity": "具备归母净利润、扣非归母净利润、上年同期同口径数据、财报公告日及日行情数据的股票",
+            "family": "Earnings quality / event-driven mispricing",
+            "logic": "原文指出归母净利润受处置股票投资收益、剩余持股公允价值变动和补缴税款等非经常项目扰动，扣非归母净利润更反映经营改善；若市场按报告净利润反应，会把一次性项目误读为经营恶化。个股差异来自扣非与报告净利润增速差及公告后异常收益。增速差为正且公告后异常收益偏低时，预期后续向上修正；增速差为负且异常收益偏高时，预期向下修正。",
+            "formula": "rank_cs(safe_div(ADJ_NP - ADJ_NP_LY, abs(ADJ_NP_LY)) - safe_div(REP_NP - REP_NP_LY, abs(REP_NP_LY))) - rank_cs(car_since_announcement(STOCK_DAILY_RETURN, MARKET_DAILY_RETURN, FIN_ANN_DATE, 60))",
+            "operators": {
+              "ABS": "ABS(x) 逐元素取 x 的绝对值，保留缺失值。",
+              "CAR_SINCE_ANNOUNCEMENT": "逐股逐日计算：以 FIN_ANN_DATE 后第一个交易日为起点（若公告日盘后发布则次日起算），至观察日 t 的累计异常收益，异常收益=STOCK_DAILY_RETURN-MARKET_DAILY_RETURN；窗口最多60个交易日，min_periods=1；若 t 不在公告后60个交易日内或公告日缺失则返回缺失；不分组。",
+              "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，并列取平均秩；仅对当日非缺失值计算；方向为数值越大排名越高。",
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 abs(denominator)<=1e-6 时返回缺失；不分组。"
+            },
+            "inputs": {
+              "ADJ_NP": "每只股票当前报告期扣非归母净利润，单位元，低频财务数据，按观察日实际可得的最新公告版本对齐。",
+              "ADJ_NP_LY": "每只股票上年同期同口径扣非归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供，不使用最新修正值回填。",
+              "REP_NP": "每只股票当前报告期归母净利润，单位元，低频财务数据，按观察日实际可得的最新公告版本对齐。",
+              "REP_NP_LY": "每只股票上年同期同口径归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自日行情，按交易日收盘计算。",
+              "MARKET_DAILY_RETURN": "A股全市场宽基指数日收益率，单位小数，日频，作为公共基准，同一交易日所有股票相同。",
+              "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，用于确定信息可得时点和事件窗口起点。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN",
+              "MARKET_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股与市场收益率进入 car_since_announcement，改变公告后累计异常收益，从而改变横截面排名和最终信号；财务字段在公告后固定，但日收益持续更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务数据为最新可得报告期及上年同期；事件窗口为公告后最多60个交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较：扣非与报告净利润增速差排名减去公告后累计异常收益排名；增速差越高且异常收益越低，信号越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出统一的非经常性损益调整公式，这里用扣非归母净利润与归母净利润的同比增速差作为报告盈利受非经常项目扰动的代理。",
+              "假设财报公告后市场逐步修正对报告净利润的误读；公告后异常收益用宽基指数调整，窗口60个交易日为研究约定。",
+              "财务数据按观察日实际可得版本对齐；上年同期字段由上游提供，不用 shift(252) 替代。",
+              "缺失财务数据、公告日或窗口不足的股票当日不参与横截面排名。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "fb371a17c2c2dc8b945ef7fcf520981129477e57ca8dde35f81e9c7cb1c5ccb6"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "NonRecurringEarningsMispricing",
+                "candidate_ids": [
+                  "candidate_0001"
+                ],
+                "entity": "Stocks with valid current-period and prior-year same-period adjusted and reported net profit attributable to parent, a financial report announcement date, and sufficient daily return data for the post-announcement event window.",
+                "family": "Earnings quality / non-recurring earnings mispricing",
+                "logic": "The report argues that reported net profit can be distorted by one-off items such as disposal gains on securities, fair-value changes on remaining holdings, and tax back-payments, while adjusted net profit better reflects operating improvement. If investors anchor on reported net profit, a reported decline driven by non-recurring items can be misread as operating deterioration, and a reported increase driven by one-off gains can be overvalued. The cross-sectional signal compares each stock's own adjusted-versus-reported net profit growth gap with its post-announcement abnormal return. Stocks whose adjusted earnings growth exceeds reported earnings growth but whose post-announcement abnormal return is relatively low are more likely to be undervalued by investors reacting to reported net profit; stocks with the opposite pattern are more likely to be overvalued. Individual differences come from each stock's own financial growth gap and its own event-window return, while the market benchmark is the equal-weighted cross-sectional average of eligible stocks' daily returns.",
+                "formula": "RANK_CS(SAFE_DIV(ADJ_NP - ADJ_NP_LY, ABS(ADJ_NP_LY)) - SAFE_DIV(REP_NP - REP_NP_LY, ABS(REP_NP_LY))) - RANK_CS(CAR_SINCE_ANNOUNCEMENT(STOCK_DAILY_RETURN, FIN_ANN_DATE, 60))",
+                "operators": {
+                  "ABS": "Element-wise absolute value of the input; missing values remain missing; no grouping.",
+                  "SAFE_DIV": "Numerator divided by denominator for each stock and observation day; if ABS(denominator) <= 1e-6, return missing; no grouping.",
+                  "RANK_CS": "Each trading day, compute the cross-sectional percentile rank among all non-missing values, scaled to [0,1]; higher values receive higher ranks; ties receive average ranks; no grouping.",
+                  "CAR_SINCE_ANNOUNCEMENT": "For each stock and observation day t, use FIN_ANN_DATE to define the event start as the first trading day after the announcement date on which the report information is available. For each trading day from event start through t, compute daily abnormal return as STOCK_DAILY_RETURN minus the equal-weighted cross-sectional average STOCK_DAILY_RETURN of all eligible stocks with non-missing daily return on that same day. Cumulate these daily abnormal returns from event start through t, with window at most 60 trading days after event start and min_periods=1. If t is outside the window, FIN_ANN_DATE is missing, or no valid daily return exists, return missing; no grouping beyond the daily cross-sectional benchmark calculation."
+                },
+                "inputs": {
+                  "ADJ_NP": "Each stock's current report-period non-recurring-adjusted net profit attributable to parent, in yuan, low-frequency financial data, aligned to the latest announced version available on the observation day; missing if not available.",
+                  "ADJ_NP_LY": "Each stock's prior-year same-period same-caliber non-recurring-adjusted net profit attributable to parent, in yuan, low-frequency financial data, provided as the snapshot available on the observation day; no restatement backfill and no shift(252) substitution; missing if not available.",
+                  "REP_NP": "Each stock's current report-period reported net profit attributable to parent, in yuan, low-frequency financial data, aligned to the latest announced version available on the observation day; missing if not available.",
+                  "REP_NP_LY": "Each stock's prior-year same-period reported net profit attributable to parent, in yuan, low-frequency financial data, provided as the snapshot available on the observation day; no restatement backfill; missing if not available.",
+                  "STOCK_DAILY_RETURN": "Each stock's daily return, in decimal, daily frequency, from A-share end-of-day price data, close-to-close, aligned to the trading day; missing if suspended or no valid price.",
+                  "FIN_ANN_DATE": "Each stock's first announcement date of the current report-period financial report, date timestamp, from company announcement data, used to determine information availability and the event-window start; missing if the date is unavailable."
+                },
+                "daily_update_variables": [
+                  "STOCK_DAILY_RETURN"
+                ],
+                "daily_change_mechanism": "Each new trading day's STOCK_DAILY_RETURN updates the stock's cumulative abnormal return since its announcement and the equal-weighted cross-sectional daily return benchmark, which changes CAR_SINCE_ANNOUNCEMENT, its cross-sectional rank, and the final signal. Financial fields remain fixed until a new report becomes available.",
+                "low_frequency_dependency": true,
+                "period": "Daily output on A-share trading days. Financial data use the current report period and prior-year same-period snapshots available on the observation day. The event window runs from the first trading day after FIN_ANN_DATE through at most 60 trading days. Raw records before 2020-01-01 are not read; missing when history or window is insufficient.",
+                "comparison": "Cross-sectional comparison on each trading day: rank of the adjusted-minus-reported net profit year-on-year growth gap minus rank of post-announcement cumulative abnormal return. Higher signal means adjusted earnings improvement is larger relative to reported earnings and the post-announcement abnormal return is lower. The market benchmark is the equal-weighted cross-sectional average daily return of eligible stocks.",
+                "expected_direction": 1,
+                "assumptions": [
+                  "The report does not provide a uniform non-recurring-item adjustment formula; the year-on-year growth gap between adjusted and reported net profit is used as a proxy for the degree to which reported earnings are distorted by non-recurring items.",
+                  "Financial statement fields are aligned to the version actually available on the observation day; prior-year same-period values are supplied as separate inputs and are not backfilled from later restatements.",
+                  "Because the Wind mapping did not provide an external broad-market index daily return, the post-announcement abnormal-return adjustment uses the equal-weighted cross-sectional average of eligible stocks' daily returns as the market benchmark.",
+                  "The 60-trading-day post-announcement window is a research convention for the period over which investors may correct their initial reaction to reported net profit.",
+                  "Stocks with missing financial data, missing announcement dates, or insufficient event-window daily returns are excluded from the cross-sectional ranking on that day.",
+                  "The event window starts on the first trading day after FIN_ANN_DATE; if announcement timing differs, upstream should align FIN_ANN_DATE to the first date on which the information is tradable."
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s10"
+                  },
+                  {
+                    "source_id": "report_s17"
+                  },
+                  {
+                    "source_id": "report_s25"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "NonRecurringEarningsMispricing",
+            "entity": "Stocks with valid current-period and prior-year same-period adjusted and reported net profit attributable to parent, a financial report announcement date, and sufficient daily return data for the post-announcement event window.",
+            "family": "Earnings quality / non-recurring earnings mispricing",
+            "logic": "The report argues that reported net profit can be distorted by one-off items such as disposal gains on securities, fair-value changes on remaining holdings, and tax back-payments, while adjusted net profit better reflects operating improvement. If investors anchor on reported net profit, a reported decline driven by non-recurring items can be misread as operating deterioration, and a reported increase driven by one-off gains can be overvalued. The cross-sectional signal compares each stock's own adjusted-versus-reported net profit growth gap with its post-announcement abnormal return. Stocks whose adjusted earnings growth exceeds reported earnings growth but whose post-announcement abnormal return is relatively low are more likely to be undervalued by investors reacting to reported net profit; stocks with the opposite pattern are more likely to be overvalued. Individual differences come from each stock's own financial growth gap and its own event-window return, while the market benchmark is the equal-weighted cross-sectional average of eligible stocks' daily returns.",
+            "formula": "RANK_CS(SAFE_DIV(ADJ_NP - ADJ_NP_LY, ABS(ADJ_NP_LY)) - SAFE_DIV(REP_NP - REP_NP_LY, ABS(REP_NP_LY))) - RANK_CS(CAR_SINCE_ANNOUNCEMENT(STOCK_DAILY_RETURN, FIN_ANN_DATE, 60))",
+            "operators": {
+              "ABS": "Element-wise absolute value of the input; missing values remain missing; no grouping.",
+              "CAR_SINCE_ANNOUNCEMENT": "For each stock and observation day t, use FIN_ANN_DATE to define the event start as the first trading day after the announcement date on which the report information is available. For each trading day from event start through t, compute daily abnormal return as STOCK_DAILY_RETURN minus the equal-weighted cross-sectional average STOCK_DAILY_RETURN of all eligible stocks with non-missing daily return on that same day. Cumulate these daily abnormal returns from event start through t, with window at most 60 trading days after event start and min_periods=1. If t is outside the window, FIN_ANN_DATE is missing, or no valid daily return exists, return missing; no grouping beyond the daily cross-sectional benchmark calculation.",
+              "RANK_CS": "Each trading day, compute the cross-sectional percentile rank among all non-missing values, scaled to [0,1]; higher values receive higher ranks; ties receive average ranks; no grouping.",
+              "SAFE_DIV": "Numerator divided by denominator for each stock and observation day; if ABS(denominator) <= 1e-6, return missing; no grouping."
+            },
+            "inputs": {
+              "ADJ_NP": "Each stock's current report-period non-recurring-adjusted net profit attributable to parent, in yuan, low-frequency financial data, aligned to the latest announced version available on the observation day; missing if not available.",
+              "ADJ_NP_LY": "Each stock's prior-year same-period same-caliber non-recurring-adjusted net profit attributable to parent, in yuan, low-frequency financial data, provided as the snapshot available on the observation day; no restatement backfill and no shift(252) substitution; missing if not available.",
+              "REP_NP": "Each stock's current report-period reported net profit attributable to parent, in yuan, low-frequency financial data, aligned to the latest announced version available on the observation day; missing if not available.",
+              "REP_NP_LY": "Each stock's prior-year same-period reported net profit attributable to parent, in yuan, low-frequency financial data, provided as the snapshot available on the observation day; no restatement backfill; missing if not available.",
+              "STOCK_DAILY_RETURN": "Each stock's daily return, in decimal, daily frequency, from A-share end-of-day price data, close-to-close, aligned to the trading day; missing if suspended or no valid price.",
+              "FIN_ANN_DATE": "Each stock's first announcement date of the current report-period financial report, date timestamp, from company announcement data, used to determine information availability and the event-window start; missing if the date is unavailable."
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "Each new trading day's STOCK_DAILY_RETURN updates the stock's cumulative abnormal return since its announcement and the equal-weighted cross-sectional daily return benchmark, which changes CAR_SINCE_ANNOUNCEMENT, its cross-sectional rank, and the final signal. Financial fields remain fixed until a new report becomes available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. Financial data use the current report period and prior-year same-period snapshots available on the observation day. The event window runs from the first trading day after FIN_ANN_DATE through at most 60 trading days. Raw records before 2020-01-01 are not read; missing when history or window is insufficient.",
+            "comparison": "Cross-sectional comparison on each trading day: rank of the adjusted-minus-reported net profit year-on-year growth gap minus rank of post-announcement cumulative abnormal return. Higher signal means adjusted earnings improvement is larger relative to reported earnings and the post-announcement abnormal return is lower. The market benchmark is the equal-weighted cross-sectional average daily return of eligible stocks.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The report does not provide a uniform non-recurring-item adjustment formula; the year-on-year growth gap between adjusted and reported net profit is used as a proxy for the degree to which reported earnings are distorted by non-recurring items.",
+              "Financial statement fields are aligned to the version actually available on the observation day; prior-year same-period values are supplied as separate inputs and are not backfilled from later restatements.",
+              "Because the Wind mapping did not provide an external broad-market index daily return, the post-announcement abnormal-return adjustment uses the equal-weighted cross-sectional average of eligible stocks' daily returns as the market benchmark.",
+              "The 60-trading-day post-announcement window is a research convention for the period over which investors may correct their initial reaction to reported net profit.",
+              "Stocks with missing financial data, missing announcement dates, or insufficient event-window daily returns are excluded from the cross-sectional ranking on that day.",
+              "The event window starts on the first trading day after FIN_ANN_DATE; if announcement timing differs, upstream should align FIN_ANN_DATE to the first date on which the information is tradable."
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Plan 3 adjustment: removed the unavailable MARKET_DAILY_RETURN input and replaced the external broad-market index benchmark in CAR_SINCE_ANNOUNCEMENT with the equal-weighted cross-sectional average of eligible stocks' STOCK_DAILY_RETURN on the same trading day. Basis: the Wind catalog lacks a field for A-share broad-market index daily return, while the report's mechanism requires a market-adjusted post-announcement abnormal return; the equal-weighted eligible-stock average is a transparent daily benchmark and preserves cross-sectional differences from each stock's own return and financial growth gap. No other mechanism, name, candidate coverage, or event window changed.",
+            "definition_sha256": "d0b505ad749beaf2ad84d64265c7d94bf46ae1a57ea9c159fecd4ded1df99632"
+          },
+          "adjustment": "Plan 3 adjustment: removed the unavailable MARKET_DAILY_RETURN input and replaced the external broad-market index benchmark in CAR_SINCE_ANNOUNCEMENT with the equal-weighted cross-sectional average of eligible stocks' STOCK_DAILY_RETURN on the same trading day. Basis: the Wind catalog lacks a field for A-share broad-market index daily return, while the report's mechanism requires a market-adjusted post-announcement abnormal return; the equal-weighted eligible-stock average is a transparent daily benchmark and preserves cross-sectional differences from each stock's own return and financial growth gap. No other mechanism, name, candidate coverage, or event window changed.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_profit_after_ded_nr_lp",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_close",
+                  "s_dq_preclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "The report argues that reported net profit can be distorted by one-off items such as disposal gains on securities, fair-value changes on remaining holdings, and tax back-payments, while adjusted net profit better reflects operating improvement. If investors anchor on reported net profit, a reported decline driven by non-recurring items can be misread as operating deterioration, and a reported increase driven by one-off gains can be overvalued. The cross-sectional signal compares each stock's own adjusted-versus-reported net profit growth gap with its post-announcement abnormal return. Stocks whose adjusted earnings growth exceeds reported earnings growth but whose post-announcement abnormal return is relatively low are more likely to be undervalued by investors reacting to reported net profit; stocks with the opposite pattern are more likely to be overvalued. Individual differences come from each stock's own financial growth gap and its own event-window return, while the market benchmark is the equal-weighted cross-sectional average of eligible stocks' daily returns.",
+      "formula": "RANK_CS(SAFE_DIV(ADJ_NP - ADJ_NP_LY, ABS(ADJ_NP_LY)) - SAFE_DIV(REP_NP - REP_NP_LY, ABS(REP_NP_LY))) - RANK_CS(CAR_SINCE_ANNOUNCEMENT(STOCK_DAILY_RETURN, FIN_ANN_DATE, 60))",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "Each new trading day's STOCK_DAILY_RETURN updates the stock's cumulative abnormal return since its announcement and the equal-weighted cross-sectional daily return benchmark, which changes CAR_SINCE_ANNOUNCEMENT, its cross-sectional rank, and the final signal. Financial fields remain fixed until a new report becomes available.",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确归母净利润与扣非归母净利润的背离由非经常性项目造成，并指出市场可能误读报告净利润；可用财报公告日及公告后每日异常收益、分析师扣非盈利预测调整构造事件驱动信号；不同股票非经常性项目敞口不同，可形成同日可比差异。",
+          "generalization": {
+            "core_mechanism": "报告净利润受一次性投资收益、公允价值变动、补税等非经常项目扰动，扣非净利润更反映经营；市场若按报告净利润反应会错价，随后向扣非盈利修正。",
+            "generalized_logic": "适用于有非经常性损益披露的股票；比较报告与扣非盈利增速差，并用非经常项目解释背离，在公告日及之后观察收益修正。",
+            "removed_constraints": [
+              "解除朗姿股份单一公司限制，机制可复用于其他有非经常性损益披露的股票。",
+              "解除若羽臣、2026H1、高新技术企业资格取消等案例特定项，保留非经常性项目解释背离的通用逻辑。",
+              "解除行业和指数成分限制，按每日有效数据确定计算对象。"
+            ],
+            "retained_constraints": [
+              "需有归母净利润、扣非归母净利润及非经常性损益披露。",
+              "需有财报公告日或盈利预测更新等可观测信息到达时点。",
+              "非经常项目必须能够解释报告盈利与扣非盈利的背离。"
+            ],
+            "proxies": [
+              "非经常性损益/归母净利润、投资收益、公允价值变动损益、所得税补缴、扣非EPS surprise；局限在于非经常项目分类口径和披露频率差异。"
+            ],
+            "daily_driver": "财报公告日及公告后每日异常收益、分析师扣非盈利预测调整。",
+            "cross_section": "各股非经常性项目规模、扣非与报告盈利增速差、公告后反应差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: statement_type 的 408001000 和 s_dq_tradestatus 的 1/0 是硬编码猜测，映射未给出编码含义，可能误删有效财务/行情记录；应使用明确的 Wind 映射，或对未知枚举不擅自过滤/置缺失。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务表未按口径选择报表类型：对同一 (instrument, report_period, ann_dt) 取 min/max 并在多值不一致时置缺失。AShareIncome 同一报告期通常同时含合并报表与母公司报表等多种 statement_type，母公司口径的归母/扣非归母也可能非空且与合并口径不同，会使本应有效的财务值被置缺失或取错口径，导致 gap 大范围缺失或偏差。应按字段定义选定合并报表口径（必要时用业务映射确定 statement_type）后再取数，不能仅凭多口径取值是否一致来决定保留或置空。；未使用 s_dq_tradestatus 判定停牌。停牌日若 Wind 以停牌前收盘价回填复权价，ret 会被算成 0 而非缺失，错误地进入当日等权基准与个股 CAR，系统性影响市场基准与累计异常收益。应结合 s_dq_tradestatus 将停牌日收益置为缺失，使 STOCK_DAILY_RETURN 满足“停牌或无有效价格为缺失”。"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "name": "AdjustedEarningsYield",
+      "entity": "具备扣非TTM归母净利润、日收盘价和总股本数据的股票",
+      "family": "Valuation / earnings normalization",
+      "logic": "原文指出2025年大额投资收益抬高归母净利润和EPS、压低PE，2026年高基数消失使PE回升；用含一次性投资收益的报告盈利判断估值便宜会失真。个股差异来自扣非TTM盈利相对市值的比率：扣非盈利收益率越高，正常化估值越便宜；该比率随每日股价变化。",
+      "formula": "safe_div(ADJ_TTM_NP, CLOSE * TOTAL_SHARES)",
+      "operators": {
+        "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 abs(denominator)<=1e-6 时返回缺失；不分组。"
+      },
+      "inputs": {
+        "ADJ_TTM_NP": "每只股票最新可得扣非TTM归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐。",
+        "CLOSE": "每只股票日收盘价，单位元/股，日频，来自日行情。",
+        "TOTAL_SHARES": "每只股票当日总股本，单位股，日频或按最新可得股本，来自股本数据。"
+      },
+      "daily_update_variables": [
+        "CLOSE",
+        "TOTAL_SHARES"
+      ],
+      "daily_change_mechanism": "每日收盘价变化直接改变市值分母，从而改变扣非盈利收益率；总股本在股本变动时更新。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；扣非TTM盈利为最新可得TTM口径；股价为当日收盘；2020-01-01前不读取。",
+      "comparison": "横截面比较扣非TTM归母净利润/总市值，即正常化盈利收益率；越高表示相对正常化盈利越便宜。",
+      "expected_direction": 1,
+      "assumptions": [
+        "用扣非TTM归母净利润作为正常化盈利代理，剔除一次性投资收益和公允价值变动等非经常项目。",
+        "总市值用收盘价×总股本近似；若总股本缺失则当日不计算。",
+        "TTM盈利按观察日实际可得版本对齐，不使用未来修正值。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s30",
+          "line_start": 67,
+          "line_end": 78,
+          "quote": "| 单位:人民币百万元| 2024A| 2025A| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- | --- |\n| 营业收入| 5,8379| 6,003| 6,553| 7,120| 7,719 |\n| 增长率(%)| 2.3%| 2.8%| 9.2%| 8.7%| 8.4% |\n| EBITDA| 772| 850| 909| 974| 1,043 |\n| 归母净利润| 261| 999| 322| 392| 432 |\n| 增长率(%)| 2.7%| 283.4%| -67.8%| 21.6%| 10.3% |\n| EPS(元/股)| 0.59| 2.26| 0.73| 0.89| 0.98 |\n| 市盈率(P/E)| 27.8| 9.1| 20.6| 17.0| 15.4 |\n| ROE(%)| 9.1%| 29.4%| 8.9%| 10.3%| 10.8% |\n| EV/EBITDA| 10.9| 11.5| | | 7.0 |\n## [Table_DocReport]  相关研究 "
+        },
+        {
+          "source_id": "report_s39",
+          "line_start": 104,
+          "line_end": 155,
+          "quote": "| [Table_FinanceDetail] 资产负债表| | | | | 单位:人民币百万元 |\n| --- | --- | --- | --- | --- | --- |\n| | 2024A| 2025A| 2026E| 2027E| 2028E |\n| 流动资产总额| 2,154| 2,789| 2,625| 2,868| 3,220 |\n| 货币资金| 556| 801| 500| 600| 800 |\n| 应收及预付| 219| 220| 252| 274| 297 |\n| 存货| 1,158| 1,242| 1,337| 1,453| 1,575 |\n| 其他| 221| 526| 537| 542| 548 |\n| 非流动资产总额| 6,001| 5,786| 5,851| 5,924| 6,002 |\n| 长期股权投资| 922| 771| 771| 771| 771 |\n| 固定资产| 709| 698| 696| 695| 692 |\n| 在建工程| 14| 5| 11| 12| 12 |\n| 使用权资产| 759| 697| 736| 787| 846 |\n| 无形资产| 392| 403| 411| 418| 425 |\n| 其他| 3,205| 3,212| 3,226| 3,241| 3,256 |\n| 资产总额| 8,155| 8,575| 8,476| 8,792| 9,222 |\n| 流动负债总额| 3,325| 3,273| 2,956| 3,070| 3,278 |\n| 短期借款| 1,314| 1,113| 1,012| 960| 993 |\n| 应付及预收| 1,410| 1,308| 1,424| 1,548| 1,678 |\n| 其他| 600| 852| 520| 562| 607 |\n| 非流动负债总额| 1,375| 1,266| 1,266| 1,266| 1,265 |\n| 长期借款| 186| 276| 276| 276| 276 |\n| 应付债券| 220| 143| 143| 143| 143 |\n| 其他| 969| 847 N¯P^S`R8[¢b7ßNßOUg:gbN*N”N_NNßOU_b_ßrH0YR60Rv{0l}T_u(| 847| 847| 846 |\n| 负债总额| 4,699| 4,539| 4,222| 4,336| 4,543 |\n| 股本| 442| 442| 442| 442| 442 |\n| 其他| 2,423| 2,959| 3,162| 3,346| 3,548 |\n| 归母权益合计| 2,866| 3,401| 3,605| 3,788| 3,991 |\n| 少数股东权益| 590| 634| 649| 668| 688 |\n| 负债和股东权益| 8,155| 8,575| 8,476| 8,792| 9,222 |\n| 利润表| | | | 单位:人民币百万元|  |\n| --- | --- | --- | --- | --- | --- |\n| | 2024A| 2025A| 2026E| 2027E| 2028E |\n| 营业收入| 5,837| 6,003| 6,530| 7,120| 7,719 |\n| 营业成本| 2,406| 2,422| 2,608| 2,833| 3,073 |\n| 营业税金及附加| 24| 29| 32| 35| 38 |\n| 销售费用| 2,365| 2,437| 2,680| 2,912| 3,157 |\n| 管理费用| 517| 503| 568| 617| 669 |\n| 研发费用| 109| ●103| 113| 122| 133 |\n| 财务费用| 94| 84| 77| 76| 74 |\n| 资产信用减值损失| 27| -21| -25| -27| -29 |\n| 公允价值变动收益| -3| -31| 31| -31| -31 |\n| 投资收益| | 915| -10| 32|  |\n| 营业利润| | 1,293| 427| 516| 567 |\n| 营业外收支| -9| -15| -15| -15| -15 |\n| 利润总额| 387| 1,278| 412| 501| 553 |\n| 所得税费用| 86| 231| 75| 91| 100 |\n| 合并净利润| 301| 1,047| 337| 410| 453 |\n| 少数股东损益| 40| 48| 15| 19| 21 |\n| 归母净利润| 261| 999| 322| 392| 432 |\n| EPS(元/股)| 0.59| 2.26| 0.73| 0.89| 0.98 |\n# [Table_PageText1]  中报点评  |  朗姿股份 "
+        },
+        {
+          "source_id": "report_s10",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "[Table_Summary]  2026H1 公司收入双位数增长，扣非业绩大幅增长。公司公布 2026 年中报，根据财报，2026H1 公司实现收入 32.08 亿元，同比+12.06%，归母净利润 1.11 亿元，同比-59.94%，扣非归母净利润 1.84亿元，同比+35.26%。归母净利润大幅下滑，主要系（1）25H1 处置若羽臣股票确认投资收益 1.74亿元，26H1 若羽臣剩余股票确认公允价值变动损失 0.40 亿元；（2）公司因被取消 2023-2025 年度高新技术企业资格，补缴企业所得税 0.52 亿元。扣非归母净利润增长主要系（1）公司女装和医美业务板块积极拓展市场，持续优化产品结构，营收稳步增长；（2）公司依托供应链优化及成本费用精细化管理，使得综合成本费用率同比下降。其中 Q2 公司实现收入 16.00 亿元，同比+12.13%，归母净利润 0.62 亿元，同比-65.64%，扣非归母净利润 1.10 亿元，同比+74.44%。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文指出2025年大额投资收益抬高归母净利润和EPS、压低PE，2026年高基数消失使PE回升；可用正常化盈利或扣非盈利调整PE，日频价格与定期盈利更新形成每日估值信号；不同公司非经常性投资收益敞口不同。",
+          "generalization": {
+            "core_mechanism": "一次性投资收益使报告盈利和PE失真；剔除后正常化PE才反映可持续估值。",
+            "generalized_logic": "适用于有非经常性投资收益的公司；用扣非或正常化盈利计算PE和EP，比较报告PE与正常化PE。",
+            "removed_constraints": [
+              "解除朗姿股份、2025A、2026E及具体PE数值等案例限制。",
+              "解除行业限制，保留正常化盈利调整估值指标的机制。"
+            ],
+            "retained_constraints": [
+              "需有投资收益、公允价值变动、归母净利润、扣非净利润和股价数据。",
+              "需能对盈利进行正常化调整。"
+            ],
+            "proxies": [
+              "非经常性损益/净利润、扣非PE、正常化EP、投资收益占比；局限在于正常化调整主观和税务口径差异。"
+            ],
+            "daily_driver": "每日股价与最新正常化盈利结合形成的PE和EP变化。",
+            "cross_section": "各股非经常性投资收益占比与正常化PE差异。"
+          }
+        }
+      ],
+      "definition_sha256": "6ec7156b415fd28e96658763cb9e7abe2809463318f2000fc52a04683e4b8c0f",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AdjustedEarningsYield",
+            "entity": "具备扣非TTM归母净利润、日收盘价和总股本数据的股票",
+            "family": "Valuation / earnings normalization",
+            "logic": "原文指出2025年大额投资收益抬高归母净利润和EPS、压低PE，2026年高基数消失使PE回升；用含一次性投资收益的报告盈利判断估值便宜会失真。个股差异来自扣非TTM盈利相对市值的比率：扣非盈利收益率越高，正常化估值越便宜；该比率随每日股价变化。",
+            "formula": "safe_div(ADJ_TTM_NP, CLOSE * TOTAL_SHARES)",
+            "operators": {
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 abs(denominator)<=1e-6 时返回缺失；不分组。"
+            },
+            "inputs": {
+              "ADJ_TTM_NP": "每只股票最新可得扣非TTM归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "CLOSE": "每只股票日收盘价，单位元/股，日频，来自日行情。",
+              "TOTAL_SHARES": "每只股票当日总股本，单位股，日频或按最新可得股本，来自股本数据。"
+            },
+            "daily_update_variables": [
+              "CLOSE",
+              "TOTAL_SHARES"
+            ],
+            "daily_change_mechanism": "每日收盘价变化直接改变市值分母，从而改变扣非盈利收益率；总股本在股本变动时更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；扣非TTM盈利为最新可得TTM口径；股价为当日收盘；2020-01-01前不读取。",
+            "comparison": "横截面比较扣非TTM归母净利润/总市值，即正常化盈利收益率；越高表示相对正常化盈利越便宜。",
+            "expected_direction": 1,
+            "assumptions": [
+              "用扣非TTM归母净利润作为正常化盈利代理，剔除一次性投资收益和公允价值变动等非经常项目。",
+              "总市值用收盘价×总股本近似；若总股本缺失则当日不计算。",
+              "TTM盈利按观察日实际可得版本对齐，不使用未来修正值。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "6ec7156b415fd28e96658763cb9e7abe2809463318f2000fc52a04683e4b8c0f"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "tot_shr_today"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "s_fa_deductedprofit"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_AdjustedEarningsYield(df):\n    \"\"\"\n    计算扣非 TTM 归母净利润收益率（AdjustedEarningsYield）。\n\n    公式：\n        safe_div(ADJ_TTM_NP, CLOSE * TOTAL_SHARES)\n\n    其中：\n    - ADJ_TTM_NP：按观察日实际可得版本对齐的扣非 TTM 归母净利润；\n    - CLOSE：当日收盘价；\n    - TOTAL_SHARES：当日总股本，Wind 字段 tot_shr_today 单位为万股，\n      需乘以 10000 转换为股后再计算市值。\n\n    财务累计值按报告期拆分为单季值，再按最近四个季度匹配求和得到 TTM。\n    所有财务版本均只使用观察日及以前已经公告的数据，不使用未来修正值。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_close\"],\n        \"AShareEODDerivativeIndicator\": [\"s_info_windcode\", \"trade_dt\", \"tot_shr_today\"],\n        \"AShareFinancialIndicator\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"s_fa_deductedprofit\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表及字段完整性。\n    if not isinstance(df, dict):\n        raise ValueError(\"df 必须是包含 Wind 原始表的字典。\")\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表：{table}\")\n        if not isinstance(df[table], pd.DataFrame):\n            raise ValueError(f\"输入表 {table} 必须是 DataFrame。\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"输入表 {table} 缺少字段：{missing_cols}\")\n\n    def _to_datetime_series(series):\n        \"\"\"兼容 8 位日期字符串、普通日期字符串与 datetime 类型。\"\"\"\n        raw = series.astype(\"string\").str.strip()\n        raw = raw.str.replace(r\"\\.0$\", \"\", regex=True)\n        result = pd.Series(pd.NaT, index=series.index, dtype=\"datetime64[ns]\")\n\n        mask8 = raw.str.fullmatch(r\"\\d{8}\", na=False)\n        if mask8.any():\n            result.loc[mask8] = pd.to_datetime(\n                raw.loc[mask8], format=\"%Y%m%d\", errors=\"coerce\"\n            )\n\n        mask_other = raw.notna() & (~mask8)\n        if mask_other.any():\n            result.loc[mask_other] = pd.to_datetime(\n                raw.loc[mask_other], errors=\"coerce\"\n            )\n        return result\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # -------------------------\n    # 交易日历\n    # -------------------------\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"date\"] = _to_datetime_series(cal[\"trade_days\"])\n    cal = cal.dropna(subset=[\"date\"])\n    cal = cal[cal[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    cal = cal[[\"date\"]].drop_duplicates().sort_values(\"date\").reset_index(drop=True)\n\n    if cal.empty:\n        return empty_result\n\n    calendar_dates = cal[\"date\"]\n\n    # -------------------------\n    # 日行情：收盘价，并确定证券观察区间\n    # -------------------------\n    prices = df[\"AShareEODPrices\"][\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_close\"]\n    ].copy()\n    prices[\"instrument\"] = prices[\"s_info_windcode\"].astype(\"string\").str.strip()\n    prices[\"date\"] = _to_datetime_series(prices[\"trade_dt\"])\n    prices[\"close\"] = pd.to_numeric(prices[\"s_dq_close\"], errors=\"coerce\")\n\n    prices = prices.dropna(subset=[\"instrument\", \"date\"])\n    prices = prices[prices[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    prices = prices[prices[\"date\"].isin(calendar_dates)]\n\n    if prices.empty:\n        return empty_result\n\n    # 同一证券同一交易日的重复记录按确定性顺序保留最后一条，避免依赖查询顺序。\n    prices = prices.sort_values(\n        [\"date\", \"instrument\", \"close\"], kind=\"mergesort\"\n    ).drop_duplicates([\"date\", \"instrument\"], keep=\"last\")\n\n    sec_range = prices.groupby(\"instrument\", as_index=False).agg(\n        start_date=(\"date\", \"min\"),\n        end_date=(\"date\", \"max\"),\n    )\n\n    # 在证券首末观察日之间补齐日历交易日，缺失行情保留为 NaN。\n    panel = sec_range.merge(cal[[\"date\"]], how=\"cross\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"start_date\"])\n        & (panel[\"date\"] <= panel[\"end_date\"])\n    ]\n    panel = (\n        panel[[\"date\", \"instrument\"]]\n        .drop_duplicates()\n        .sort_values([\"date\", \"instrument\"], kind=\"mergesort\")\n        .reset_index(drop=True)\n    )\n\n    panel = panel.merge(\n        prices[[\"date\", \"instrument\", \"close\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n        sort=False,\n    )\n\n    # -------------------------\n    # 总股本\n    # Wind 字段 tot_shr_today 单位为万股，转换为股。\n    # -------------------------\n    shares = df[\"AShareEODDerivativeIndicator\"][\n        [\"s_info_windcode\", \"trade_dt\", \"tot_shr_today\"]\n    ].copy()\n    shares[\"instrument\"] = shares[\"s_info_windcode\"].astype(\"string\").str.strip()\n    shares[\"date\"] = _to_datetime_series(shares[\"trade_dt\"])\n    shares[\"total_shares\"] = pd.to_numeric(\n        shares[\"tot_shr_today\"], errors=\"coerce\"\n    ) * 10000.0\n\n    shares = shares.dropna(subset=[\"instrument\", \"date\"])\n    shares = shares[shares[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    shares = shares.sort_values(\n        [\"date\", \"instrument\", \"total_shares\"], kind=\"mergesort\"\n    ).drop_duplicates([\"date\", \"instrument\"], keep=\"last\")\n\n    panel = panel.merge(\n        shares[[\"date\", \"instrument\", \"total_shares\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n        sort=False,\n    )\n\n    # -------------------------\n    # 财务数据：扣非归母净利润累计值\n    # -------------------------\n    fin = df[\"AShareFinancialIndicator\"][\n        [\"s_info_windcode\", \"report_period\", \"ann_dt\", \"s_fa_deductedprofit\"]\n    ].copy()\n    fin[\"instrument\"] = fin[\"s_info_windcode\"].astype(\"string\").str.strip()\n    fin[\"ann_dt\"] = _to_datetime_series(fin[\"ann_dt\"])\n    fin[\"report_period\"] = _to_datetime_series(fin[\"report_period\"])\n    fin[\"adj_value\"] = pd.to_numeric(fin[\"s_fa_deductedprofit\"], errors=\"coerce\")\n\n    fin = fin.dropna(subset=[\"instrument\", \"ann_dt\", \"report_period\"])\n    fin = fin[fin[\"report_period\"].dt.is_quarter_end].copy()\n\n    # 季度序号：Q1=year*4+0, Q2=year*4+1, Q3=year*4+2, Q4=year*4+3。\n    fin[\"qidx\"] = (\n        fin[\"report_period\"].dt.year * 4\n        + fin[\"report_period\"].dt.quarter\n        - 1\n    ).astype(\"float64\")\n\n    # 非有限值转为 NaN。\n    fin[\"adj_value\"] = fin[\"adj_value\"].mask(\n        fin[\"adj_value\"].abs() == float(\"inf\")\n    )\n    fin = fin.dropna(subset=[\"qidx\"])\n\n    if fin.empty:\n        panel[\"adj_ttm_np\"] = float(\"nan\")\n    else:\n        # 每个报告期首次可得的公告日，用于判定观察日最新报告期。\n        first_avail = (\n            fin.groupby([\"instrument\", \"qidx\"], as_index=False)[\"ann_dt\"]\n            .min()\n            .sort_values([\"instrument\", \"ann_dt\", \"qidx\"], kind=\"mergesort\")\n        )\n        first_avail[\"qidx0\"] = first_avail.groupby(\"instrument\")[\"qidx\"].cummax()\n\n        # 同一公告日若出现多个报告期，保留累计最大季度序号。\n        period_avail = first_avail.drop_duplicates(\n            [\"instrument\", \"ann_dt\"], keep=\"last\"\n        )\n        period_avail = period_avail.rename(columns={\"ann_dt\": \"avail_date\"})\n        period_avail = period_avail[\n            [\"avail_date\", \"instrument\", \"qidx0\"]\n        ].sort_values([\"avail_date\", \"instrument\"], kind=\"mergesort\")\n\n        panel = panel.reset_index(drop=True)\n        panel[\"_row_id\"] = range(len(panel))\n\n        # 按观察日匹配当时最新可得的报告期。\n        left_latest = panel.sort_values(\n            [\"date\", \"instrument\"], kind=\"mergesort\"\n        )\n        latest = pd.merge_asof(\n            left_latest,\n            period_avail,\n            left_on=\"date\",\n            right_on=\"avail_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n        latest = latest.sort_values(\"_row_id\", kind=\"mergesort\").reset_index(\n            drop=True\n        )\n        panel = latest\n\n        # 仅保留有数值的财务版本用于累计值匹配；公告可得性仍由 fin 全表决定。\n        fin_val = fin.dropna(subset=[\"adj_value\"]).copy()\n        fin_val = fin_val.sort_values(\n            [\"ann_dt\", \"instrument\", \"qidx\", \"adj_value\"], kind=\"mergesort\"\n        ).drop_duplicates([\"instrument\", \"qidx\", \"ann_dt\"], keep=\"last\")\n        fin_val = fin_val[\n            [\"ann_dt\", \"instrument\", \"qidx\", \"adj_value\"]\n        ].sort_values([\"ann_dt\", \"instrument\", \"qidx\"], kind=\"mergesort\")\n\n        # 初始化最近 5 个季度的累计扣非净利润：当前季度及向前四个季度。\n        for lag in range(5):\n            panel[f\"cum_{lag}\"] = float(\"nan\")\n\n        if not fin_val.empty:\n            for lag in range(5):\n                target = panel.loc[\n                    panel[\"qidx0\"].notna(),\n                    [\"date\", \"instrument\", \"_row_id\", \"qidx0\"],\n                ].copy()\n                if target.empty:\n                    continue\n\n                target[\"qidx\"] = target[\"qidx0\"] - float(lag)\n                target = target.sort_values(\n                    [\"date\", \"instrument\", \"qidx\"], kind=\"mergesort\"\n                )\n\n                matched = pd.merge_asof(\n                    target,\n                    fin_val,\n                    left_on=\"date\",\n                    right_on=\"ann_dt\",\n                    by=[\"instrument\", \"qidx\"],\n                    direction=\"backward\",\n                )\n                matched = matched.sort_values(\n                    \"_row_id\", kind=\"mergesort\"\n                ).reset_index(drop=True)\n\n                if not matched.empty:\n                    panel.loc[\n                        matched[\"_row_id\"].to_numpy(), f\"cum_{lag}\"\n                    ] = matched[\"adj_value\"].to_numpy()\n\n        # 将累计值拆为单季值：Q1 直接用累计值，Q2-Q4 扣同财年上季累计值。\n        # 最近四个季度为 lag=0,1,2,3；对于非 Q1，需要 lag+1 的上季累计值。\n        single_series = []\n        for lag in range(4):\n            current_mod = (panel[\"qidx0\"] - float(lag)) % 4.0\n            need_subtract = current_mod != 0.0\n\n            single = panel[f\"cum_{lag}\"].copy()\n            single = single.where(\n                ~need_subtract,\n                panel[f\"cum_{lag}\"] - panel[f\"cum_{lag + 1}\"],\n            )\n            single_series.append(single.rename(f\"single_{lag}\"))\n\n        if single_series:\n            singles = pd.concat(single_series, axis=1)\n            # 任一所需季度缺失时，TTM 保持缺失。\n            panel[\"adj_ttm_np\"] = singles.sum(axis=1, skipna=False)\n        else:\n            panel[\"adj_ttm_np\"] = float(\"nan\")\n\n    # -------------------------\n    # 因子计算\n    # -------------------------\n    denominator = panel[\"close\"] * panel[\"total_shares\"]\n    factor = panel[\"adj_ttm_np\"] / denominator\n\n    # safe_div：分母绝对值过小或缺失时返回缺失。\n    factor = factor.where(denominator.abs() > 1e-6)\n    factor = factor.mask(factor.abs() == float(\"inf\"))\n    panel[\"factor\"] = pd.to_numeric(factor, errors=\"coerce\")\n\n    result = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    result = result[result[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    result = (\n        result.sort_values([\"date\", \"instrument\"], kind=\"mergesort\")\n        .drop_duplicates([\"date\", \"instrument\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n\n    return result[[\"date\", \"instrument\", \"factor\"]]",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_close"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "tot_shr_today"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareFinancialIndicator",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "s_fa_deductedprofit"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_close AS \"s_dq_close\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.tot_shr_today AS \"tot_shr_today\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.s_fa_deductedprofit AS \"s_fa_deductedprofit\"\nFROM AShareFinancialIndicator w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "Wind 表 AShareEODDerivativeIndicator 的 tot_shr_today 单位为万股，而公式要求 TOTAL_SHARES 单位为股；代码直接使用会使分母缩小 10000 倍、因子放大 10000 倍。应先将总股本乘以 10000 转换为股，再与收盘价相乘计算市值。"
+          }
+        ]
+      },
+      "source_report": "14_500056269_20260831_86602717693044427.md",
+      "code_file": "AdjustedEarningsYield.py",
+      "sql_file": "AdjustedEarningsYield.sql"
+    },
+    {
+      "name": "QuarterlyEarningsAcceleration",
+      "entity": "具备单季度和累计扣非归母净利润及上年同期同口径数据、财报公告日、行业分类和日行情数据的股票",
+      "family": "Quarterly earnings acceleration",
+      "logic": "原文判断单季扣非盈利增速与毛利率、费用率的边际变化比半年累计更能识别经营加速或减速；单季扣非增速高于累计扣非增速表示经营改善在最近季度加速。个股差异来自各公司单季与累计扣非增速差、以及公告后行业调整异常收益。若加速未被市场充分反映（公告后行业调整累计异常收益较低），预期后续存在向上修正；若加速已被充分反映，则信号降低。",
+      "formula": "RANK_CS(SAFE_DIV(Q_ADJ_NP - Q_ADJ_NP_LY, ABS(Q_ADJ_NP_LY)) - SAFE_DIV(CUM_ADJ_NP - CUM_ADJ_NP_LY, ABS(CUM_ADJ_NP_LY))) - RANK_CS(CAR_SINCE_ANNOUNCEMENT_INDUSTRY_ADJ(STOCK_DAILY_RETURN, INDUSTRY_CODE, FIN_ANN_DATE, 60))",
+      "operators": {
+        "ABS": "逐元素取绝对值，保留缺失值；不分组。",
+        "CAR_SINCE_ANNOUNCEMENT_INDUSTRY_ADJ": "逐股逐日计算：以 FIN_ANN_DATE 后第一个交易日为起点（公告日盘后发布则次日起算），至观察日 t 的累计行业调整异常收益；每日异常收益=STOCK_DAILY_RETURN-同一 INDUSTRY_CODE 内当日所有非缺失 STOCK_DAILY_RETURN 的等权平均；行业等权平均要求该行业当日至少3只非缺失股票，否则该日异常收益缺失；窗口最多60个交易日，min_periods=1；若 t 不在公告后60个交易日内或 FIN_ANN_DATE 缺失则返回缺失；不分组。",
+        "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，仅对当日非缺失值计算，并列取平均秩，数值越大排名越高；不分组。",
+        "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 ABS(denominator)<=1e-6 时返回缺失；不分组。"
+      },
+      "inputs": {
+        "Q_ADJ_NP": "每只股票当前报告期单季度扣非归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐；缺失则当日缺失。",
+        "Q_ADJ_NP_LY": "每只股票上年同期同口径单季度扣非归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供；缺失则当日缺失。",
+        "CUM_ADJ_NP": "每只股票当前报告期累计扣非归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐；缺失则当日缺失。",
+        "CUM_ADJ_NP_LY": "每只股票上年同期同口径累计扣非归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供；缺失则当日缺失。",
+        "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自 AShareEODPrices 日行情，按交易日收盘价计算；缺失则当日缺失。",
+        "INDUSTRY_CODE": "每只股票观察日可得的行业分类代码，来自 AShareIndustriesClass，日频快照或最近可得版本；用于行业等权基准分组；缺失则行业调整收益缺失。",
+        "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，来自公告信息，用于确定信息可得时点和事件窗口起点；缺失则 CAR 缺失。"
+      },
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的 STOCK_DAILY_RETURN 与同日同行业股票收益共同更新行业等权平均和公告后累计行业调整异常收益，从而改变 CAR 排名和最终信号；财务字段在公告后固定，但日收益持续参与计算。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；财务字段为观察日实际可得的最新报告期及上年同期；事件窗口为公告后最多60个交易日；2020-01-01前不读取，窗口或基期不足保留缺失。",
+      "comparison": "横截面比较：单季扣非同比增速减累计扣非同比增速的横截面排名，减去公告后行业调整累计异常收益的横截面排名；加速越高且公告后异常收益越低，信号越高。",
+      "expected_direction": 1,
+      "assumptions": [
+        "单季扣非归母净利润由上游按报告期拆分或直接提供；若只有累计数据则无法计算，当日缺失。",
+        "上年同期单季和累计扣非归母净利润字段由上游按观察时点实际可得版本提供，不使用最新修正值回填。",
+        "行业分类使用观察日可得版本；行业等权平均日收益由同一行业代码内至少3只非缺失股票计算，不足3只则该股行业调整收益缺失。",
+        "公告日盘后发布则从下一交易日开始累计；公告日缺失则 CAR 缺失。",
+        "60个交易日为研究约定；缺失数据不参与横截面排名。",
+        "用行业等权收益替代全市场宽基指数作为异常收益基准，因 Wind 目录未提供可表达全市场宽基指数日收益率的字段；该替代保留公告后异常收益机制并可由个股行业归属产生截面差异。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "[Table_Summary]  2026H1 公司收入双位数增长，扣非业绩大幅增长。公司公布 2026 年中报，根据财报，2026H1 公司实现收入 32.08 亿元，同比+12.06%，归母净利润 1.11 亿元，同比-59.94%，扣非归母净利润 1.84亿元，同比+35.26%。归母净利润大幅下滑，主要系（1）25H1 处置若羽臣股票确认投资收益 1.74亿元，26H1 若羽臣剩余股票确认公允价值变动损失 0.40 亿元；（2）公司因被取消 2023-2025 年度高新技术企业资格，补缴企业所得税 0.52 亿元。扣非归母净利润增长主要系（1）公司女装和医美业务板块积极拓展市场，持续优化产品结构，营收稳步增长；（2）公司依托供应链优化及成本费用精细化管理，使得综合成本费用率同比下降。其中 Q2 公司实现收入 16.00 亿元，同比+12.13%，归母净利润 0.62 亿元，同比-65.64%，扣非归母净利润 1.10 亿元，同比+74.44%。 "
+        },
+        {
+          "source_id": "report_s17",
+          "line_start": 41,
+          "line_end": 41,
+          "quote": "毛利率有所改善，期间费用整体控制良好。2026H1 公司毛利率/净利率/扣非归母净利率分别为62.16%/5.06%/5.74%，同比+2.49/-5.55/+0.86pct；销售/管理/研发/财务费用率为 40.06%/8.32%/ 1.65%/1.30%，同比+0.03/+0.17/-0.22/-0.22pct。Q2 公司毛利率/净利率/扣非归母净利率分别同比+3.99/-7.45/+2.45pct，销售/管理/研发/财务费用率分别同比-0.66/-0.01/-0.22/-0.11pct。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "adjustment": "将上一版不可映射的 MARKET_DAILY_RETURN 替换为基于 AShareEODPrices 个股日收益与 AShareIndustriesClass 行业代码逐日计算的行业等权平均收益，异常收益改为个股日收益减所属行业当日等权平均收益；其余财务加速机制、窗口和排序口径不变。依据：Wind 目录未提供全市场宽基指数日收益率字段，而行业基准可由可得字段逐股计算并保留公告后异常收益的经济含义。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文用Q2单季扣非增速、毛利率和费用率边际变化区分经营加速或减速，属于季度经营动量机制；可用季度业绩公告日及公告后每日异常收益、分析师季度预测修正构造信号；不同公司单季加速程度不同。",
+          "generalization": {
+            "core_mechanism": "单季扣非盈利、毛利率和费用率的边际变化比半年累计更能反映经营加速或减速；一次性项目影响可能集中于单季。",
+            "generalized_logic": "适用于有季度披露的公司；比较单季与累计扣非增速、毛利率和费用率变化，识别经营加速。",
+            "removed_constraints": [
+              "解除朗姿股份、2026Q2及具体数值等案例限制。",
+              "解除行业限制，保留单季经营加速识别的机制。"
+            ],
+            "retained_constraints": [
+              "需有单季和累计收入、扣非净利润、毛利率、费用率数据。",
+              "需能区分一次性项目与经营边际变化。"
+            ],
+            "proxies": [
+              "单季扣非增速、毛利率同比、费用率同比、分析师季度预测修正；局限在于季节性和季度数据波动。"
+            ],
+            "daily_driver": "季度业绩公告日及公告后每日异常收益、分析师季度预测修正。",
+            "cross_section": "各股单季经营加速与费用率变化差异。"
+          }
+        }
+      ],
+      "definition_sha256": "48938b492d1b75c771fa3e11cb42cb1a15ac3ef5a7c0b5064abc58ef637eb016",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "QuarterlyEarningsAcceleration",
+            "entity": "具备单季度和累计扣非归母净利润及上年同期同口径数据、财报公告日和日行情数据的股票",
+            "family": "Quarterly earnings acceleration",
+            "logic": "原文用2026Q2单季扣非归母净利润同比+74.44%显著高于2026H1累计+35.26%，说明单季经营改善加速；仅看半年累计会低估季度间方向变化。个股差异来自单季扣非增速减累计扣非增速：差值越高表示经营加速越明显；结合公告后异常收益，若加速未被市场充分反应，预期后续修正。",
+            "formula": "rank_cs(safe_div(Q_ADJ_NP - Q_ADJ_NP_LY, abs(Q_ADJ_NP_LY)) - safe_div(CUM_ADJ_NP - CUM_ADJ_NP_LY, abs(CUM_ADJ_NP_LY))) - rank_cs(car_since_announcement(STOCK_DAILY_RETURN, MARKET_DAILY_RETURN, FIN_ANN_DATE, 60))",
+            "operators": {
+              "ABS": "ABS(x) 逐元素取 x 的绝对值，保留缺失值。",
+              "CAR_SINCE_ANNOUNCEMENT": "逐股逐日计算：以 FIN_ANN_DATE 后第一个交易日为起点（若公告日盘后发布则次日起算），至观察日 t 的累计异常收益，异常收益=STOCK_DAILY_RETURN-MARKET_DAILY_RETURN；窗口最多60个交易日，min_periods=1；若 t 不在公告后60个交易日内或公告日缺失则返回缺失；不分组。",
+              "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，并列取平均秩；仅对当日非缺失值计算；方向为数值越大排名越高。",
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 abs(denominator)<=1e-6 时返回缺失；不分组。"
+            },
+            "inputs": {
+              "Q_ADJ_NP": "每只股票当前报告期单季度扣非归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "Q_ADJ_NP_LY": "每只股票上年同期同口径单季度扣非归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "CUM_ADJ_NP": "每只股票当前报告期累计扣非归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐。",
+              "CUM_ADJ_NP_LY": "每只股票上年同期同口径累计扣非归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供。",
+              "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自日行情，按交易日收盘计算。",
+              "MARKET_DAILY_RETURN": "A股全市场宽基指数日收益率，单位小数，日频，作为公共基准，同一交易日所有股票相同。",
+              "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，用于确定信息可得时点和事件窗口起点。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN",
+              "MARKET_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股与市场收益率进入 car_since_announcement，改变公告后累计异常收益，从而改变横截面排名和最终信号；单季与累计盈利字段在公告后固定，但日收益持续更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；单季和累计扣非归母净利润为最新可得报告期及上年同期；事件窗口为公告后最多60个交易日；2020-01-01前不读取。",
+            "comparison": "横截面比较：单季扣非增速减累计扣非增速的排名，减去公告后累计异常收益排名；加速越高且异常收益越低，信号越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "单季扣非归母净利润由上游按报告期拆分或直接提供；若只有累计数据则无法计算，当日缺失。",
+              "用单季减累计扣非增速差作为经营加速代理；未单独加入毛利率和费用率，以避免多重共线和过拟合。",
+              "财务数据按公告日实际可得版本对齐；上年同期字段由上游提供。",
+              "公告后60个交易日为研究约定；缺失数据不参与排名。"
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "42c5a25f67b72fd3b1e05f2a97b1683878ee9acf21475f7a45917d4f7a92fb48"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "QuarterlyEarningsAcceleration",
+            "entity": "具备单季度和累计扣非归母净利润及上年同期同口径数据、财报公告日、行业分类和日行情数据的股票",
+            "family": "Quarterly earnings acceleration",
+            "logic": "原文判断单季扣非盈利增速与毛利率、费用率的边际变化比半年累计更能识别经营加速或减速；单季扣非增速高于累计扣非增速表示经营改善在最近季度加速。个股差异来自各公司单季与累计扣非增速差、以及公告后行业调整异常收益。若加速未被市场充分反映（公告后行业调整累计异常收益较低），预期后续存在向上修正；若加速已被充分反映，则信号降低。",
+            "formula": "RANK_CS(SAFE_DIV(Q_ADJ_NP - Q_ADJ_NP_LY, ABS(Q_ADJ_NP_LY)) - SAFE_DIV(CUM_ADJ_NP - CUM_ADJ_NP_LY, ABS(CUM_ADJ_NP_LY))) - RANK_CS(CAR_SINCE_ANNOUNCEMENT_INDUSTRY_ADJ(STOCK_DAILY_RETURN, INDUSTRY_CODE, FIN_ANN_DATE, 60))",
+            "operators": {
+              "ABS": "逐元素取绝对值，保留缺失值；不分组。",
+              "CAR_SINCE_ANNOUNCEMENT_INDUSTRY_ADJ": "逐股逐日计算：以 FIN_ANN_DATE 后第一个交易日为起点（公告日盘后发布则次日起算），至观察日 t 的累计行业调整异常收益；每日异常收益=STOCK_DAILY_RETURN-同一 INDUSTRY_CODE 内当日所有非缺失 STOCK_DAILY_RETURN 的等权平均；行业等权平均要求该行业当日至少3只非缺失股票，否则该日异常收益缺失；窗口最多60个交易日，min_periods=1；若 t 不在公告后60个交易日内或 FIN_ANN_DATE 缺失则返回缺失；不分组。",
+              "RANK_CS": "每个交易日横截面百分位排名，取值[0,1]，仅对当日非缺失值计算，并列取平均秩，数值越大排名越高；不分组。",
+              "SAFE_DIV": "逐股逐日计算 numerator/denominator；当 ABS(denominator)<=1e-6 时返回缺失；不分组。"
+            },
+            "inputs": {
+              "Q_ADJ_NP": "每只股票当前报告期单季度扣非归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐；缺失则当日缺失。",
+              "Q_ADJ_NP_LY": "每只股票上年同期同口径单季度扣非归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供；缺失则当日缺失。",
+              "CUM_ADJ_NP": "每只股票当前报告期累计扣非归母净利润，单位元，低频财务数据，按观察日实际可得版本对齐；缺失则当日缺失。",
+              "CUM_ADJ_NP_LY": "每只股票上年同期同口径累计扣非归母净利润，单位元，低频财务数据，由上游按观察日实际可得版本提供；缺失则当日缺失。",
+              "STOCK_DAILY_RETURN": "每只股票日收益率，单位小数，日频，来自 AShareEODPrices 日行情，按交易日收盘价计算；缺失则当日缺失。",
+              "INDUSTRY_CODE": "每只股票观察日可得的行业分类代码，来自 AShareIndustriesClass，日频快照或最近可得版本；用于行业等权基准分组；缺失则行业调整收益缺失。",
+              "FIN_ANN_DATE": "每只股票当前报告期财务报告的首次公告日期，日频时间戳，来自公告信息，用于确定信息可得时点和事件窗口起点；缺失则 CAR 缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的 STOCK_DAILY_RETURN 与同日同行业股票收益共同更新行业等权平均和公告后累计行业调整异常收益，从而改变 CAR 排名和最终信号；财务字段在公告后固定，但日收益持续参与计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务字段为观察日实际可得的最新报告期及上年同期；事件窗口为公告后最多60个交易日；2020-01-01前不读取，窗口或基期不足保留缺失。",
+            "comparison": "横截面比较：单季扣非同比增速减累计扣非同比增速的横截面排名，减去公告后行业调整累计异常收益的横截面排名；加速越高且公告后异常收益越低，信号越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "单季扣非归母净利润由上游按报告期拆分或直接提供；若只有累计数据则无法计算，当日缺失。",
+              "上年同期单季和累计扣非归母净利润字段由上游按观察时点实际可得版本提供，不使用最新修正值回填。",
+              "行业分类使用观察日可得版本；行业等权平均日收益由同一行业代码内至少3只非缺失股票计算，不足3只则该股行业调整收益缺失。",
+              "公告日盘后发布则从下一交易日开始累计；公告日缺失则 CAR 缺失。",
+              "60个交易日为研究约定；缺失数据不参与横截面排名。",
+              "用行业等权收益替代全市场宽基指数作为异常收益基准，因 Wind 目录未提供可表达全市场宽基指数日收益率的字段；该替代保留公告后异常收益机制并可由个股行业归属产生截面差异。"
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "adjustment": "将上一版不可映射的 MARKET_DAILY_RETURN 替换为基于 AShareEODPrices 个股日收益与 AShareIndustriesClass 行业代码逐日计算的行业等权平均收益，异常收益改为个股日收益减所属行业当日等权平均收益；其余财务加速机制、窗口和排序口径不变。依据：Wind 目录未提供全市场宽基指数日收益率字段，而行业基准可由可得字段逐股计算并保留公告后异常收益的经济含义。",
+            "definition_sha256": "48938b492d1b75c771fa3e11cb42cb1a15ac3ef5a7c0b5064abc58ef637eb016"
+          },
+          "adjustment": "将上一版不可映射的 MARKET_DAILY_RETURN 替换为基于 AShareEODPrices 个股日收益与 AShareIndustriesClass 行业代码逐日计算的行业等权平均收益，异常收益改为个股日收益减所属行业当日等权平均收益；其余财务加速机制、窗口和排序口径不变。依据：Wind 目录未提供全市场宽基指数日收益率字段，而行业基准可由可得字段逐股计算并保留公告后异常收益的经济含义。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "s_qfa_deductedprofit",
+                  "s_fa_deductedprofit"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_preclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_QuarterlyEarningsAcceleration(df):\n    \"\"\"\n    计算 QuarterlyEarningsAcceleration 因子。\n\n    因子口径：\n        1. 单季扣非同比增速 = (Q_ADJ_NP - Q_ADJ_NP_LY) / ABS(Q_ADJ_NP_LY)；\n        2. 累计扣非同比增速 = (CUM_ADJ_NP - CUM_ADJ_NP_LY) / ABS(CUM_ADJ_NP_LY)；\n        3. 经营加速 = 单季扣非同比增速 - 累计扣非同比增速；\n        4. 公告后行业调整累计异常收益 CAR：\n           - 公告日盘后发布，从公告后第一个交易日开始；\n           - 每日异常收益 = 个股日收益 - 同行业当日非缺失日收益等权均值；\n           - 同行业当日至少 3 只非缺失股票才计算行业均值；\n           - 窗口最多 60 个交易日，min_periods=1；\n        5. factor = RANK_CS(经营加速) - RANK_CS(CAR)。\n\n    输出为 2020-01-01 起的 A 股交易日日频数据，每行包含 date、instrument、factor。\n    \"\"\"\n\n    required_columns = {\n        \"AShareFinancialIndicator\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"opdate\",\n            \"s_qfa_deductedprofit\",\n            \"s_fa_deductedprofit\",\n        ],\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_close\",\n            \"s_dq_preclose\",\n        ],\n        \"AShareIndustriesClass\": [\n            \"s_info_windcode\",\n            \"wind_ind_code\",\n            \"entry_dt\",\n            \"remove_dt\",\n            \"cur_sign\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表和字段是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表：{table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少字段：{missing_cols}\")\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n    nan = float(\"nan\")\n\n    # ------------------------------------------------------------------\n    # 交易日历\n    # ------------------------------------------------------------------\n    cal = df[\"AShareCalendar\"][required_columns[\"AShareCalendar\"]].copy()\n    cal[\"trade_days\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\")\n    trade_days = (\n        cal[\"trade_days\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n\n    output_days = trade_days[trade_days >= start_date]\n    if output_days.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    max_output_date = output_days.max()\n\n    # ------------------------------------------------------------------\n    # 日行情：计算个股日收益\n    # ------------------------------------------------------------------\n    eod = df[\"AShareEODPrices\"][required_columns[\"AShareEODPrices\"]].copy()\n    eod[\"instrument\"] = eod[\"s_info_windcode\"].astype(\"string\")\n    eod[\"date\"] = pd.to_datetime(eod[\"trade_dt\"], errors=\"coerce\")\n    eod[\"close\"] = pd.to_numeric(eod[\"s_dq_close\"], errors=\"coerce\")\n    eod[\"preclose\"] = pd.to_numeric(eod[\"s_dq_preclose\"], errors=\"coerce\")\n\n    eod = eod.dropna(subset=[\"date\", \"instrument\"])\n    eod = eod[eod[\"date\"] <= max_output_date].copy()\n    eod = (\n        eod.sort_values([\"date\", \"instrument\"])\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n    )\n\n    eod[\"ret\"] = eod[\"close\"] / eod[\"preclose\"].where(eod[\"preclose\"].ne(0)) - 1.0\n    eod[\"ret\"] = eod[\"ret\"].where(\n        eod[\"close\"].notna() & eod[\"preclose\"].notna() & eod[\"preclose\"].ne(0)\n    )\n    eod[\"ret\"] = eod[\"ret\"].replace([float(\"inf\"), float(\"-inf\")], nan)\n\n    eod_ret = eod[[\"date\", \"instrument\", \"ret\"]].copy()\n\n    # 输出观察面板：以当日有日行情记录的 A 股证券为范围\n    panel = eod.loc[eod[\"date\"].isin(output_days), [\"date\", \"instrument\"]].copy()\n    panel = (\n        panel.drop_duplicates(subset=[\"date\", \"instrument\"])\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    panel[\"_row_id\"] = range(len(panel))\n\n    # ------------------------------------------------------------------\n    # 行业分类映射与行业等权日收益\n    # ------------------------------------------------------------------\n    ind = df[\"AShareIndustriesClass\"][required_columns[\"AShareIndustriesClass\"]].copy()\n    ind[\"instrument\"] = ind[\"s_info_windcode\"].astype(\"string\")\n    ind[\"industry_code\"] = ind[\"wind_ind_code\"].astype(\"string\")\n    ind[\"entry_date\"] = pd.to_datetime(ind[\"entry_dt\"], errors=\"coerce\")\n    ind[\"remove_date\"] = pd.to_datetime(ind[\"remove_dt\"], errors=\"coerce\")\n\n    ind = ind.dropna(subset=[\"instrument\", \"industry_code\", \"entry_date\"]).copy()\n    ind[\"industry_code\"] = ind[\"industry_code\"].replace({\"\": pd.NA})\n    ind = ind.dropna(subset=[\"industry_code\"])\n\n    ind_sorted = ind.sort_values(\n        [\"entry_date\", \"instrument\", \"industry_code\"]\n    ).copy()\n    eod_ret_sorted = eod_ret.sort_values([\"date\", \"instrument\"]).copy()\n\n    ind_map = pd.merge_asof(\n        eod_ret_sorted,\n        ind_sorted[[\"instrument\", \"industry_code\", \"entry_date\", \"remove_date\"]],\n        left_on=\"date\",\n        right_on=\"entry_date\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    # 区间有效性：remove_date 为剔除日，当日及以后视为无效\n    valid_industry = ind_map[\"remove_date\"].isna() | (\n        ind_map[\"date\"] < ind_map[\"remove_date\"]\n    )\n    ind_map.loc[~valid_industry, \"industry_code\"] = pd.NA\n\n    # 同一行业、同一交易日至少 3 只非缺失股票，计算等权平均收益\n    ind_valid = ind_map.dropna(subset=[\"industry_code\"]).copy()\n    ind_mean = (\n        ind_valid.groupby([\"date\", \"industry_code\"], dropna=False)[\"ret\"]\n        .agg([\"mean\", \"count\"])\n        .reset_index()\n        .rename(columns={\"mean\": \"ind_mean\"})\n    )\n    ind_mean = ind_mean[ind_mean[\"count\"] >= 3].copy()\n\n    ind_map = ind_map.merge(\n        ind_mean[[\"date\", \"industry_code\", \"ind_mean\"]],\n        on=[\"date\", \"industry_code\"],\n        how=\"left\",\n    )\n\n    ind_map[\"abnormal\"] = ind_map[\"ret\"] - ind_map[\"ind_mean\"]\n    ind_map.loc[\n        ind_map[\"ret\"].isna() | ind_map[\"ind_mean\"].isna(), \"abnormal\"\n    ] = nan\n    ind_map[\"abnormal\"] = ind_map[\"abnormal\"].replace(\n        [float(\"inf\"), float(\"-inf\")], nan\n    )\n\n    # ------------------------------------------------------------------\n    # 财务数据：报告期、首次公告日、单季扣非、累计扣非\n    # ------------------------------------------------------------------\n    fin = df[\"AShareFinancialIndicator\"][\n        required_columns[\"AShareFinancialIndicator\"]\n    ].copy()\n    fin[\"instrument\"] = fin[\"s_info_windcode\"].astype(\"string\")\n    fin[\"report_period\"] = pd.to_datetime(fin[\"report_period\"], errors=\"coerce\")\n    fin[\"ann_dt\"] = pd.to_datetime(fin[\"ann_dt\"], errors=\"coerce\")\n    fin[\"q_np\"] = pd.to_numeric(fin[\"s_qfa_deductedprofit\"], errors=\"coerce\")\n    fin[\"cum_np\"] = pd.to_numeric(fin[\"s_fa_deductedprofit\"], errors=\"coerce\")\n\n    fin = fin.dropna(subset=[\"instrument\", \"report_period\", \"ann_dt\"]).copy()\n    fin = (\n        fin.sort_values([\"instrument\", \"report_period\", \"ann_dt\"])\n        .drop_duplicates(\n            subset=[\"instrument\", \"report_period\", \"ann_dt\"], keep=\"last\"\n        )\n    )\n\n    # 每个证券、每个报告期的首次公告日\n    report_avail = (\n        fin.groupby([\"instrument\", \"report_period\"], as_index=False)[\"ann_dt\"]\n        .min()\n        .rename(columns={\"ann_dt\": \"first_ann_dt\"})\n    )\n\n    # 观察日可得的最新报告期：按首次公告时间推进，维护已公告报告期的最大报告期\n    report_avail[\"_rp_int\"] = report_avail[\"report_period\"].astype(\"int64\")\n    report_avail_sorted = report_avail.sort_values(\n        [\"instrument\", \"first_ann_dt\", \"report_period\"]\n    ).copy()\n    report_avail_sorted[\"_cummax_rp\"] = report_avail_sorted.groupby(\"instrument\")[\n        \"_rp_int\"\n    ].cummax()\n\n    report_updates = report_avail_sorted[\n        report_avail_sorted[\"_rp_int\"] == report_avail_sorted[\"_cummax_rp\"]\n    ].copy()\n    report_updates = report_updates.sort_values(\n        [\"first_ann_dt\", \"instrument\", \"report_period\"]\n    ).copy()\n\n    # 每日选择观察日当时可得的最新报告期\n    cur = pd.merge_asof(\n        panel.sort_values([\"date\", \"instrument\"]),\n        report_updates[[\"instrument\", \"report_period\", \"first_ann_dt\"]],\n        left_on=\"date\",\n        right_on=\"first_ann_dt\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    # ------------------------------------------------------------------\n    # 当前报告期财务值：观察日当时可得的最新版本\n    # ------------------------------------------------------------------\n    cur_valid_period = cur.dropna(subset=[\"report_period\"]).copy()\n    fin_sorted = fin.sort_values([\"ann_dt\", \"instrument\", \"report_period\"]).copy()\n\n    cur_vals = pd.merge_asof(\n        cur_valid_period.sort_values([\"date\", \"instrument\", \"report_period\"]),\n        fin_sorted[[\"instrument\", \"report_period\", \"ann_dt\", \"q_np\", \"cum_np\"]],\n        left_on=\"date\",\n        right_on=\"ann_dt\",\n        by=[\"instrument\", \"report_period\"],\n        direction=\"backward\",\n    )\n\n    cur = cur.merge(\n        cur_vals[[\"_row_id\", \"q_np\", \"cum_np\"]],\n        on=\"_row_id\",\n        how=\"left\",\n    )\n\n    # ------------------------------------------------------------------\n    # 上年同期财务值：同一证券、同一报告期减一年，取观察日当时可得版本\n    # ------------------------------------------------------------------\n    cur[\"report_period_ly\"] = cur[\"report_period\"] - pd.DateOffset(years=1)\n\n    ly_left = cur.dropna(subset=[\"report_period_ly\"])[\n        [\"_row_id\", \"date\", \"instrument\", \"report_period_ly\"]\n    ].copy()\n    ly_left = ly_left.rename(columns={\"report_period_ly\": \"report_period\"})\n    ly_left = ly_left.sort_values([\"date\", \"instrument\", \"report_period\"])\n\n    fin_ly = fin[[\"instrument\", \"report_period\", \"ann_dt\", \"q_np\", \"cum_np\"]].rename(\n        columns={\"q_np\": \"q_np_ly\", \"cum_np\": \"cum_np_ly\"}\n    )\n    fin_ly_sorted = fin_ly.sort_values(\n        [\"ann_dt\", \"instrument\", \"report_period\"]\n    ).copy()\n\n    ly_vals = pd.merge_asof(\n        ly_left,\n        fin_ly_sorted,\n        left_on=\"date\",\n        right_on=\"ann_dt\",\n        by=[\"instrument\", \"report_period\"],\n        direction=\"backward\",\n    )\n\n    cur = cur.merge(\n        ly_vals[[\"_row_id\", \"q_np_ly\", \"cum_np_ly\"]],\n        on=\"_row_id\",\n        how=\"left\",\n    )\n\n    # ------------------------------------------------------------------\n    # 经营加速：单季扣非同比增速 - 累计扣非同比增速\n    # ------------------------------------------------------------------\n    q_denom = cur[\"q_np_ly\"].abs()\n    cum_denom = cur[\"cum_np_ly\"].abs()\n\n    q_growth = (cur[\"q_np\"] - cur[\"q_np_ly\"]) / q_denom.where(q_denom > 1e-6)\n    cum_growth = (cur[\"cum_np\"] - cur[\"cum_np_ly\"]) / cum_denom.where(\n        cum_denom > 1e-6\n    )\n\n    cur[\"accel\"] = q_growth - cum_growth\n    cur[\"accel\"] = cur[\"accel\"].replace([float(\"inf\"), float(\"-inf\")], nan)\n\n    # 横截面百分位排名：仅对当日非缺失值，并列取平均秩\n    cur[\"rank_accel\"] = cur.groupby(\"date\")[\"accel\"].rank(\n        method=\"average\", pct=True, na_option=\"keep\"\n    )\n\n    # ------------------------------------------------------------------\n    # 公告后行业调整累计异常收益 CAR\n    # ------------------------------------------------------------------\n    event = cur.loc[\n        cur[\"first_ann_dt\"].notna(), [\"instrument\", \"first_ann_dt\"]\n    ].copy()\n    event = event.drop_duplicates().sort_values(\"first_ann_dt\")\n\n    cal_future = pd.DataFrame(\n        {\n            \"trade_date\": trade_days.to_numpy(),\n            \"t_index\": range(len(trade_days)),\n        }\n    ).sort_values(\"trade_date\")\n\n    # 公告日盘后发布，严格取公告日之后第一个交易日作为窗口起点\n    event = pd.merge_asof(\n        event,\n        cal_future,\n        left_on=\"first_ann_dt\",\n        right_on=\"trade_date\",\n        direction=\"forward\",\n        allow_exact_matches=False,\n    )\n    event = event.dropna(subset=[\"trade_date\"]).rename(\n        columns={\"trade_date\": \"start_date\"}\n    )\n    event = event[event[\"start_date\"] <= max_output_date].copy()\n\n    if not event.empty:\n        event[\"t_index\"] = event[\"t_index\"].astype(int)\n\n        offsets = pd.DataFrame({\"offset\": range(60)})\n        window = event[[\"instrument\", \"first_ann_dt\", \"t_index\"]].merge(\n            offsets, how=\"cross\"\n        )\n        window[\"idx\"] = window[\"t_index\"] + window[\"offset\"]\n\n        cal_idx = pd.DataFrame(\n            {\n                \"date\": trade_days.to_numpy(),\n                \"idx\": range(len(trade_days)),\n            }\n        )\n        window = window.merge(cal_idx, on=\"idx\", how=\"left\")\n        window = window.dropna(subset=[\"date\"])\n\n        window = window.merge(\n            ind_map[[\"date\", \"instrument\", \"abnormal\"]],\n            on=[\"date\", \"instrument\"],\n            how=\"left\",\n        )\n\n        window = window.sort_values(\n            [\"instrument\", \"first_ann_dt\", \"idx\"]\n        ).reset_index(drop=True)\n\n        # 每个公告事件内按交易日累计异常收益，min_periods=1，缺失日跳过\n        car_series = (\n            window.groupby([\"instrument\", \"first_ann_dt\"], sort=False)[\"abnormal\"]\n            .expanding(min_periods=1)\n            .sum()\n        )\n        car_series = car_series.reset_index(level=[0, 1], drop=True)\n        window[\"car\"] = car_series\n\n        car_table = window[\n            [\"instrument\", \"first_ann_dt\", \"date\", \"car\"]\n        ].copy()\n    else:\n        car_table = pd.DataFrame(\n            columns=[\"instrument\", \"first_ann_dt\", \"date\", \"car\"]\n        )\n\n    # 仅当观察日落在公告后 60 个交易日内时，CAR 才有匹配值\n    cur = cur.merge(\n        car_table, on=[\"instrument\", \"first_ann_dt\", \"date\"], how=\"left\"\n    )\n\n    cur[\"rank_car\"] = cur.groupby(\"date\")[\"car\"].rank(\n        method=\"average\", pct=True, na_option=\"keep\"\n    )\n\n    # ------------------------------------------------------------------\n    # 最终因子\n    # ------------------------------------------------------------------\n    cur[\"factor\"] = cur[\"rank_accel\"] - cur[\"rank_car\"]\n    cur[\"factor\"] = cur[\"factor\"].replace([float(\"inf\"), float(\"-inf\")], nan)\n\n    out = cur.loc[\n        cur[\"date\"] >= start_date, [\"date\", \"instrument\", \"factor\"]\n    ].copy()\n    out = (\n        out.drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    return out[[\"date\", \"instrument\", \"factor\"]]",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareFinancialIndicator",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "opdate",
+              "s_qfa_deductedprofit",
+              "s_fa_deductedprofit"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_close",
+              "s_dq_preclose"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIndustriesClass",
+            "columns": [
+              "s_info_windcode",
+              "wind_ind_code",
+              "entry_dt",
+              "remove_dt",
+              "cur_sign"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.opdate AS \"opdate\",\n    w.s_qfa_deductedprofit AS \"s_qfa_deductedprofit\",\n    w.s_fa_deductedprofit AS \"s_fa_deductedprofit\"\nFROM AShareFinancialIndicator w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_close AS \"s_dq_close\",\n    w.s_dq_preclose AS \"s_dq_preclose\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.wind_ind_code AS \"wind_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\",\n    w.cur_sign AS \"cur_sign\"\nFROM AShareIndustriesClass w;\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "14_500056269_20260831_86602717693044427.md",
+      "code_file": "QuarterlyEarningsAcceleration.py",
+      "sql_file": "QuarterlyEarningsAcceleration.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "e295d598c3cf862a7b755de19034de58a97e3f8830798546b38d7da4e6ed042d",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T105359_460545Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "e295d598c3cf862a7b755de19034de58a97e3f8830798546b38d7da4e6ed042d",
+    "source_line_count": 332,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 6,
+    "Wind_Mapping": 3,
+    "Python_Generation": 9,
+    "Semantic_Review": 8
+  },
+  "generation_completed": true,
+  "source_report": "14_500056269_20260831_86602717693044427.md",
+  "source_index": 100
+}

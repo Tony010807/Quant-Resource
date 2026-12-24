@@ -1,0 +1,106 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  132_2094232877398396930-v1_8351832756562867329.md
+研报编号  44 / 500
+开始时间  2026-12-17 16:49:35
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[16:49:35] 原文读取完成  7,410 字符（全文读取）
+[16:50:33] Discover  进入审核 4 个
+[16:52:11] Generalize_Review  审核通过 2 个
+[16:53:56] Quantify  完成量化 2 个
+
+最终因子
+  01. PolyesterFilamentSpreadExposure
+  02. SeasonalFilamentSpreadInventoryElasticity
+
+  [阶段耗时] 一、投资逻辑挖掘  260.57 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+
+  [通过] PolyesterFilamentSpreadExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode、AShareSalesSegment
+
+  [未通过] SeasonalFilamentSpreadInventoryElasticity
+         → 未匹配到表
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  PolyesterFilamentSpreadExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：POY_SPREAD：wind_catalog 中无日频聚酯/Poy 现货价差或商品行业价格表，无法映射行业日频价差。；FILAMENT_SEGMENT_REVENUE：AShareSalesSegment 有主营业务构成收入字段 s_segment_sales 和产品项目字段 s_segment_item，但缺少公告日期/可得时点字段（仅有 report_period、opdate），无法按观察日对齐最新披露的长丝分部收入。；TOTAL_OPERATING_REVENUE：AShareIncome 有 oper_rev/tot_oper_rev、report_period、ann_dt/actual_ann_dt，但整体因子因 POY_SPREAD 缺失且分部收入缺少可得时点而无法构建。
+
+    [方案 2/3] Quantify ✓
+      调整：Previous plan failed because Wind had no daily POY physical spread table and because segment revenue lacked a disclosed availability timestamp. This reconstruction keeps the mechanism and name, replaces the unavailable physical POY spread with a daily market-implied margin proxy: equal-weight return of A-share polyester filament industry stocks minus equal-weight return of PTA/upstream industry stocks. It retains the company-specific filament revenue exposure and aligns segment revenue availabil…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✓
+      调整：Previous plan 2 failed Oracle SQL precheck because the referenced industry classification view/table was unavailable. This reconstruction keeps the factor name, candidate coverage, and economic mechanism, but replaces AShareIndustriesClassView with the base AShareIndustriesClass table for industry flags. It retains the daily market-implied filament-minus-PTA return spread and the company-specific filament segment revenue share, and explicitly aligns segment revenue availability to the same repor…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  SeasonalFilamentSpreadInventoryElasticity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：POY_SPREAD：wind_catalog 中无日频聚酯/Poy 现货价差或商品行业价格表，无法映射行业日频价差及季节性均值计算所需历史序列。；INDUSTRY_FILAMENT_INVENTORY_PERCENTILE：wind_catalog 中无周频聚酯长丝工厂库存或行业库存百分位数据表，无法映射行业库存百分位。；FILAMENT_SEGMENT_REVENUE：AShareSalesSegment 有主营业务构成收入字段 s_segment_sales 和产品项目字段 s_segment_item，但缺少公告日期/可得时点字段（仅有 report_period、opdate），无法按观察日对齐最新披露的长丝分部收入。；TOTAL_OPERATING_REVENUE：AShareIncome 有 oper_rev/tot_oper_rev、report_period、ann_dt/actual_ann_dt，但整体因子因 POY_SPREAD 和行业库存百分位缺失且分部收入缺少可得时点而无法构建。
+
+    [方案 2/3] Quantify ✗
+      原因：无法在现有可得数据中同时构造日频行业POY价差、低库存状态和个股长丝收入敞口，且不改变原文机制。可用Wind目录无日频聚酯POY现货价差/产品价格或长丝工厂/织造端库存序列；AShareSalesSegment的分部收入缺少可按观察日对齐的可靠公告/可得时点，AShareIncome与资产负债表仅有低频财务数据。若改用股价、成交、资金流或财务毛利率/存货作为代理，要么不是原文的产品价差与行业库存机制，要么只在季度披露时变化，无法由真实日频观测驱动截面信号；加入日频股价/收益仅制造变化并会变成动量或估值叠加。故按规则拒绝，不虚构替代数据。
+    [跳过] 2 个量化方案均无法匹配
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 1｜跳过 1｜失败 0
+[阶段耗时] 281.61 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] PolyesterFilamentSpreadExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] PolyesterFilamentSpreadExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  1057.68 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1057.72 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 4  审核通过 2  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 268,041  输出 283,366  合计 551,407
+  总耗时      1599.92 秒
+================================================================

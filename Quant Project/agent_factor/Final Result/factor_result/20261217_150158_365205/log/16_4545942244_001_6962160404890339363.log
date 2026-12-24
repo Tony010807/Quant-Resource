@@ -1,0 +1,232 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  16_4545942244_001_6962160404890339363.md
+研报编号  144 / 500
+开始时间  2026-12-18 12:25:10
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[12:25:10] 原文读取完成  15,717 字符（全文读取）
+[12:26:00] Discover  进入审核 11 个
+[12:29:35] Generalize_Review  审核通过 9 个
+[12:31:10] Quantify  完成量化 3 个
+
+最终因子
+  01. FreeCashFlowDividendCapacity
+  02. LiquidityTurnoverDiscount
+  03. LowPBHighDividendPayout
+
+  [阶段耗时] 一、投资逻辑挖掘  359.97 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+[Wind 字段目录] 3 个因子，6 张表，339 个字段
+
+  [通过] FreeCashFlowDividendCapacity
+         → AShareCashFlow、AShareDividend、AShareEODDerivativeIndicator、AShareEODPrices
+
+  [通过] LiquidityTurnoverDiscount
+         → AShareEODDerivativeIndicator、AShareEODPrices
+
+  [通过] LowPBHighDividendPayout
+         → AShareCapitalization、AShareDividend、AShareEODDerivativeIndicator、AShareEODPrices
+
+[自动分组] 3 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  FreeCashFlowDividendCapacity
+    [方案 1/3] Quantify ✓
+      候选表：AShareCashFlow、AShareEODDerivativeIndicator、AShareEODPrices、AShareDividend
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  LiquidityTurnoverDiscount
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareEODDerivativeIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  LowPBHighDividendPayout
+    [方案 1/3] Quantify ✓
+      候选表：AShareDividend、AShareEODPrices、AShareEODDerivativeIndicator、AShareCapitalization、AShareTTMAndMRQ
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 3｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 98.89 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] FreeCashFlowDividendCapacity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] FreeCashFlowDividendCapacity  字段映射  ReviewBlocked: AShareCashFlow 的 statement_type 硬编码 408001000 未在提供的数据口径中确认，存在误筛合并/母公司报表或直接报错的风险；应依据明确枚举映射处理。
+  因子耗时  991.17 秒
+
+[因子 2/3] LiquidityTurnoverDiscount
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  296.35 秒
+
+[因子 3/3] LowPBHighDividendPayout
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  1114.49 秒
+
+已保存 2 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2402.11 秒
+
+四、全量因子计算
+================================================================
+[13:12:51] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] LiquidityTurnoverDiscount
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+  [失败] LiquidityTurnoverDiscount  MemoryError: Unable to allocate 1.13 GiB for an array with shape (12592416, 12) and data type object
+
+[因子 2/2] LowPBHighDividendPayout
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareDividend__ann_dt，70237 行
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [Wind 全量取数] AShareCapitalization__ann_dt，91449 行
+    [缓存] AShareCalendar__trade_days
+  [失败] LowPBHighDividendPayout  IndexError: arrays used as indices must be of integer or boolean type
+
+  [阶段耗时] 四、全量因子计算  867.89 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 9  量化 3
+  代码生成    保存 2  跳过 1  失败 0
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 201,598  输出 498,055  合计 699,653
+  总耗时      3728.94 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[13:42:32] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] LiquidityTurnoverDiscount
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+  [失败] LiquidityTurnoverDiscount  MemoryError: Unable to allocate 96.1 MiB for an array with shape (12592416,) and data type uint64
+
+四、全量因子计算
+================================================================
+[17:59:55] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] LiquidityTurnoverDiscount
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+  [失败] LiquidityTurnoverDiscount  MemoryError: Unable to allocate 1.22 GiB for an array with shape (12592416, 13) and data type object
+
+[因子 2/2] LowPBHighDividendPayout
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareDividend__ann_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareCapitalization__ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] LowPBHighDividendPayout  IndexError: arrays used as indices must be of integer or boolean type
+
+  [阶段耗时] 四、全量因子计算  920.37 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 9  量化 3
+  代码生成    保存 2  跳过 1  失败 0
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 201,598  输出 498,055  合计 699,653
+  总耗时      920.38 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:32:04] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] LiquidityTurnoverDiscount
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+  [失败] LiquidityTurnoverDiscount  MemoryError: Unable to allocate 192. MiB for an array with shape (12592416,) and data type complex128
+
+四、全量因子计算
+================================================================
+[19:36:28] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] LiquidityTurnoverDiscount
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+  [失败] LiquidityTurnoverDiscount  MemoryError: Unable to allocate 769. MiB for an array with shape (8, 12592416) and data type float64
+
+[因子 2/2] LowPBHighDividendPayout
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareDividend__ann_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareCapitalization__ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] LowPBHighDividendPayout  IndexError: arrays used as indices must be of integer or boolean type
+
+  [阶段耗时] 四、全量因子计算  1431.33 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 9  量化 3
+  代码生成    保存 2  跳过 1  失败 0
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 201,598  输出 498,055  合计 699,653
+  总耗时      1431.35 秒
+================================================================

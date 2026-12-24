@@ -1,0 +1,496 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 5,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797571115.556632,
+    "tokens": "输入 32,252  输出 33,020  合计 65,272"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "千禾味业线上渠道",
+      "mechanism": "线上渠道收入同比转正，表明事件冲击后线上渠道调整见效，带动整体收入恢复。",
+      "causal_chain": "线上收入同比由负转正，渠道调整效果显现，整体营收增长恢复；若线上转正持续，则收入端修复更可信。",
+      "observable_variables": [
+        "26H1线上收入同比",
+        "26Q2线上收入同比",
+        "26H1线下收入同比",
+        "26Q2线下收入同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "线上渠道销售由负转正体现渠道调整见效并提高整体收入修复可信度，传导机制成立；可用每日电商GMV/销量/价格监测作为线上渠道代理，形成公司间线上销售增速差异，适合具备高频线上数据的消费公司。",
+      "generalization": {
+        "core_mechanism": "渠道受冲击后，线上收入同比由负转正并持续改善，表明渠道调整见效，提高整体收入与盈利修复的可信度。",
+        "generalized_logic": "适用于具有线上销售渠道且可获取高频线上销售数据的消费类公司：线上销售恢复越强，渠道修复和收入改善信号越强，预期盈利与估值修复；需保持线上销售与总额的同口径可比。",
+        "removed_constraints": [
+          "解除仅限千禾味业及调味品行业的公司范围限制",
+          "解除仅用半年报或季报线上收入的频率限制，允许以每日电商销售作为线上渠道代理",
+          "解除26H1、26Q2等特定报告窗口限制"
+        ],
+        "retained_constraints": [
+          "保留线上渠道销售同口径恢复这一必要条件",
+          "需剔除单纯由上年异常低基数造成的日销跳升，关注恢复持续性",
+          "线上销售仅代表渠道一部分，不能替代整体收入与盈利验证"
+        ],
+        "proxies": [
+          "电商平台日度GMV、销量和价格监测作为线上收入代理，捕捉线上渠道修复；局限是平台覆盖有限、退款促销口径变化、对线下为主公司解释力弱。"
+        ],
+        "daily_driver": "每日线上销售额、销量及其同比和环比变化。",
+        "cross_section": "各公司线上渠道收入占比、日均线上销售增速和平台覆盖不同。"
+      }
+    },
+    {
+      "entity": "千禾味业分品类收入",
+      "mechanism": "酱油、食醋及其他品类收入在低基数下恢复，品类增长面扩大带动总收入增长。",
+      "causal_chain": "酱油、食醋及其他收入同比回升，品类需求恢复，总收入增长；若多品类同步改善，则收入恢复的广度提高。",
+      "observable_variables": [
+        "26H1酱油收入同比",
+        "26H1食醋收入同比",
+        "26H1其他收入同比",
+        "26Q2酱油收入同比",
+        "26Q2食醋收入同比",
+        "26Q2其他收入同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "多品类收入在低基数下同步恢复、品类增长面扩大可表示需求修复广度，进而支撑总收入与盈利改善；可按公司多品类SKU日销构建每日品类增长广度，不同公司的品类结构与线上覆盖形成截面差异。",
+      "generalization": {
+        "core_mechanism": "多品类收入在低基数下同步恢复，品类增长面扩大表示需求修复更广，支撑总收入增长。",
+        "generalized_logic": "适用于具有多产品线的消费或制造企业：用每日SKU或品类销售刻画由负转正的品类占比和增长广度，广度越高代表收入恢复越扎实，预期收入盈利改善；需做同口径同比及低基数调整。",
+        "removed_constraints": [
+          "解除仅限酱油、食醋等调味品品类的限制，允许按公司自身产品线映射",
+          "解除千禾味业单一公司范围",
+          "解除仅用半年报或季报品类收入的频率限制，允许使用每日SKU销售代理"
+        ],
+        "retained_constraints": [
+          "保留多品类同步改善这一增长广度条件",
+          "需剔除单纯低基数导致的同比跳升",
+          "品类与SKU映射必须同口径且覆盖公司主要收入来源"
+        ],
+        "proxies": [
+          "电商平台日度SKU销量和销售额按品类汇总，构建品类增长广度；捕捉多品类需求修复，局限是线上数据不代表线下、品类映射误差、低基数会放大同比。"
+        ],
+        "daily_driver": "每日各品类销售额、销量及正增长品类占比。",
+        "cross_section": "各公司产品线结构、品类增长广度和线上渠道覆盖不同。"
+      }
+    },
+    {
+      "entity": "千禾味业商超客流",
+      "mechanism": "商超客流持续大幅下滑会压制线下销售，进而拖累收入。",
+      "causal_chain": "商超客流下降导致线下动销及收入下降，营收增长承压；这是原文列示的下行风险。",
+      "observable_variables": [
+        "商超客流量",
+        "线下收入同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "商超客流下降会压制线下渠道动销与收入，形成负向投资含义；可用每日商超到访客流指数作为需求冲击，并用各公司超市渠道收入占比形成不同敞口，从而形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "商超客流持续下滑，导致线下超市渠道动销和收入下降，营收与盈利承压。",
+        "generalized_logic": "适用于超市或线下渠道占比较高的消费品公司：日常商超客流下降越大、公司超市渠道暴露越高，预期收入与盈利越弱；以个股渠道敞口区分同一客流冲击的影响。",
+        "removed_constraints": [
+          "解除仅限千禾味业和调味品公司的范围限制",
+          "解除仅作为单份报告风险提示的用途限制，允许转化为风险暴露信号",
+          "解除季度报告频率限制，允许使用高频商超客流数据"
+        ],
+        "retained_constraints": [
+          "保留商超客流必须对应线下超市渠道需求这一必要条件",
+          "需有公司超市或线下渠道收入暴露用于截面映射",
+          "线上替代或非商超渠道客流不计入该机制"
+        ],
+        "proxies": [
+          "区域或全国商超到访客流指数、门店客流和交易笔数作为线下需求代理；依据是到店客流直接反映线下动销，局限是区域覆盖不均、线上替代、促销引流使客流与销售额不完全一致。"
+        ],
+        "daily_driver": "每日商超客流量及其同比、环比变化。",
+        "cross_section": "各公司超市渠道收入占比、区域布局和对商超客流的敏感度不同。"
+      }
+    },
+    {
+      "entity": "千禾味业零添加赛道竞争",
+      "mechanism": "零添加赛道竞争加剧会加大促销及价格压力，压制毛利率和费用效率。",
+      "causal_chain": "竞争加剧导致促销投入或价格让利增加，销售费用率上升或毛利率下降，盈利能力承压；这是原文列示的风险。",
+      "observable_variables": [
+        "零添加赛道竞争强度",
+        "销售费用率",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "竞争加剧通过价格让利和促销投入压毛利率与费用效率的机制成立；可用日度SKU价格、折扣和促销频次刻画品类竞争强度，并结合公司品类收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "赛道竞争加剧导致促销及价格让利增加，推升销售费用率或压低毛利率，盈利能力承压。",
+        "generalized_logic": "适用于存在可高频观测品类价格与促销竞争的消费品公司：品类内价格降幅和促销频次越高、公司在该品类的收入暴露越高，预期毛利率与费用效率承压，可作为低配或空头暴露信号。",
+        "removed_constraints": [
+          "解除仅限零添加赛道和千禾味业的限制，扩展至有日度价格及促销数据的消费品品类",
+          "解除季度披露频率限制，允许以高频价格和促销监测代理竞争强度"
+        ],
+        "retained_constraints": [
+          "保留竞争压力需体现为价格让利或促销投入这一必要条件",
+          "需将品类竞争指标映射到公司相应产品收入暴露",
+          "不能以市场整体消费情绪替代具体品类竞争"
+        ],
+        "proxies": [
+          "电商SKU日度价格、折扣幅度和促销频次作为竞争强度代理；依据是价格让利直接进入毛利与费用，局限是平台和线下促销覆盖不全、价格变化也可能来自成本或清库存。"
+        ],
+        "daily_driver": "每日SKU价格下调、折扣幅度和促销活动频次。",
+        "cross_section": "各公司品类收入暴露、产品定位和促销敏感度不同。"
+      }
+    },
+    {
+      "entity": "千禾味业原材料成本",
+      "mechanism": "原材料价格持续攀升会推高营业成本，压制毛利率。",
+      "causal_chain": "原材料价格上升导致营业成本增加，毛利率下降，盈利修复受阻；这是原文列示的成本风险。",
+      "observable_variables": [
+        "原材料价格",
+        "营业成本",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原材料价格上升推高营业成本、压低毛利率和盈利的机制明确；大宗商品期货或现货价格有真实日频数据，可按公司投入品篮子和成本占比形成不同敞口，构造每日截面信号。",
+      "generalization": {
+        "core_mechanism": "原材料价格持续攀升推高营业成本，压缩毛利率和盈利。",
+        "generalized_logic": "适用于原材料占成本较高且可匹配日度大宗价格的制造或消费企业：投入品篮子价格涨幅越大、公司成本暴露越高，预期毛利率与盈利越弱；以个股成本暴露区分同一成本冲击的影响。",
+        "removed_constraints": [
+          "解除仅限千禾味业及调味品行业的限制，扩展至有可观测大宗投入品的制造企业",
+          "解除季度财报频率限制，允许用每日原材料价格构造成本压力信号"
+        ],
+        "retained_constraints": [
+          "保留原材料成本向营业成本传导这一必要条件",
+          "需建立公司投入品映射和成本占比",
+          "需考虑库存滞后、套期保值和产品提价对传导的削弱"
+        ],
+        "proxies": [
+          "大豆、小麦、糖、包材、能源等期货或现货日价按成本权重合成投入成本指数；依据是价格变动直接指向成本压力，局限是采购合同、库存滞后、套保和提价能力会削弱实际利润影响。"
+        ],
+        "daily_driver": "每日原材料期货或现货价格变动及合成投入成本指数。",
+        "cross_section": "各公司原材料篮子、成本占比、库存周期和定价传导能力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "经销商数量环比净减，渠道仍处调整过程；若调整进入尾声、经销商数量止跌，则渠道收入有望恢复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经销商调整接近尾声、经销商数量止跌后渠道收入修复进而盈利改善的传导机制成立，经销商净变动也可形成个股差异；但经销商数量和分部收入均为半年/季度披露，没有公司级每日新增经销商或渠道收入数据，只能沿用旧值或低频更新，故不能构成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0003",
+      "mechanism": "事件影响造成上年同期低基数，使26Q2收入及利润同比高增；同比增速包含基数效应，需结合渠道调整判断真实修复。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "该候选主要是对同比基数效应的统计提醒，未给出明确的方向性投资判断或可交易传导机制；事件基数与季度财报均非每日新增信息，无法按日构造信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "产品结构优化与规模效应提升毛利率，叠加费用率变化，推动归母净利率和扣非净利率同比修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品结构优化与规模效应提升毛利率、进而推动净利率修复的机制成立；但毛利率、净利率和费用率为季度披露，产品结构与规模效应需要总销量和成本结构支持，线上SKU日销无法代表整体毛利率，缺乏直接日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "促销宣传费用投入加大推升销售费用率，对利润率形成压力；若费用投入能带动线上及线下收入转正，则存在费用效率与收入增长的权衡。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "促销投入推升销售费用率、若带动收入则形成费用效率权衡的机制成立；但销售费用率和促销宣传费用为季度披露，缺少公司级日频投放数据，线上折扣不能等同销售费用率，费用与收入的转化需季度验证。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "盈利预测下调后，2026-2028年归母净利润仍保持增长，对应PE逐年下降；若盈利修复兑现，则估值消化。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "核心是具体盈利预测、PE和评级结论；盈利增长导致PE下降属于机械估值关系，预测更新低频，未形成可检验的日频截面收益机制，评级本身不能作为因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "流通渠道扩张不及预期会限制收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "流通渠道扩张不及预期会限制收入增长的机制成立，且渠道扩张程度可形成个股差异；但渠道扩张进度没有连续日频观测，只能依赖季度披露或零星公告，无法形成每日新增信号。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "线上渠道收入同比转正，表明事件冲击后线上渠道调整见效，带动整体收入恢复。",
+      "reason": "线上渠道收入同比转正依赖财报或主营业务构成中的低频线上收入数据；Wind A 股表索引未提供日度电商 GMV、线上销量或线上价格监测，无法构造每日可观测且与线上渠道修复直接相关的截面信号。仅用低频财报无法满足日频触发要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "线上渠道销售由负转正体现渠道调整见效并提高整体收入修复可信度，传导机制成立；可用每日电商GMV/销量/价格监测作为线上渠道代理，形成公司间线上销售增速差异，适合具备高频线上数据的消费公司。",
+          "generalization": {
+            "core_mechanism": "渠道受冲击后，线上收入同比由负转正并持续改善，表明渠道调整见效，提高整体收入与盈利修复的可信度。",
+            "generalized_logic": "适用于具有线上销售渠道且可获取高频线上销售数据的消费类公司：线上销售恢复越强，渠道修复和收入改善信号越强，预期盈利与估值修复；需保持线上销售与总额的同口径可比。",
+            "removed_constraints": [
+              "解除仅限千禾味业及调味品行业的公司范围限制",
+              "解除仅用半年报或季报线上收入的频率限制，允许以每日电商销售作为线上渠道代理",
+              "解除26H1、26Q2等特定报告窗口限制"
+            ],
+            "retained_constraints": [
+              "保留线上渠道销售同口径恢复这一必要条件",
+              "需剔除单纯由上年异常低基数造成的日销跳升，关注恢复持续性",
+              "线上销售仅代表渠道一部分，不能替代整体收入与盈利验证"
+            ],
+            "proxies": [
+              "电商平台日度GMV、销量和价格监测作为线上收入代理，捕捉线上渠道修复；局限是平台覆盖有限、退款促销口径变化、对线下为主公司解释力弱。"
+            ],
+            "daily_driver": "每日线上销售额、销量及其同比和环比变化。",
+            "cross_section": "各公司线上渠道收入占比、日均线上销售增速和平台覆盖不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "酱油、食醋及其他品类收入在低基数下恢复，品类增长面扩大带动总收入增长。",
+      "reason": "多品类收入同步恢复依赖财报或主营业务构成中的低频品类收入；Wind A 股表索引未提供日度 SKU/品类销售额或销量数据，无法按日计算品类增长广度并形成个股间可比较信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "多品类收入在低基数下同步恢复、品类增长面扩大可表示需求修复广度，进而支撑总收入与盈利改善；可按公司多品类SKU日销构建每日品类增长广度，不同公司的品类结构与线上覆盖形成截面差异。",
+          "generalization": {
+            "core_mechanism": "多品类收入在低基数下同步恢复，品类增长面扩大表示需求修复更广，支撑总收入增长。",
+            "generalized_logic": "适用于具有多产品线的消费或制造企业：用每日SKU或品类销售刻画由负转正的品类占比和增长广度，广度越高代表收入恢复越扎实，预期收入盈利改善；需做同口径同比及低基数调整。",
+            "removed_constraints": [
+              "解除仅限酱油、食醋等调味品品类的限制，允许按公司自身产品线映射",
+              "解除千禾味业单一公司范围",
+              "解除仅用半年报或季报品类收入的频率限制，允许使用每日SKU销售代理"
+            ],
+            "retained_constraints": [
+              "保留多品类同步改善这一增长广度条件",
+              "需剔除单纯低基数导致的同比跳升",
+              "品类与SKU映射必须同口径且覆盖公司主要收入来源"
+            ],
+            "proxies": [
+              "电商平台日度SKU销量和销售额按品类汇总，构建品类增长广度；捕捉多品类需求修复，局限是线上数据不代表线下、品类映射误差、低基数会放大同比。"
+            ],
+            "daily_driver": "每日各品类销售额、销量及正增长品类占比。",
+            "cross_section": "各公司产品线结构、品类增长广度和线上渠道覆盖不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "商超客流持续大幅下滑会压制线下销售，进而拖累收入。",
+      "reason": "商超客流冲击需要日度商超到访客流或门店交易数据，Wind A 股表索引未提供该类日频需求代理；仅凭低频渠道收入暴露无法构造每日变化的客流冲击敞口，故不能量化。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "商超客流下降会压制线下渠道动销与收入，形成负向投资含义；可用每日商超到访客流指数作为需求冲击，并用各公司超市渠道收入占比形成不同敞口，从而形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "商超客流持续下滑，导致线下超市渠道动销和收入下降，营收与盈利承压。",
+            "generalized_logic": "适用于超市或线下渠道占比较高的消费品公司：日常商超客流下降越大、公司超市渠道暴露越高，预期收入与盈利越弱；以个股渠道敞口区分同一客流冲击的影响。",
+            "removed_constraints": [
+              "解除仅限千禾味业和调味品公司的范围限制",
+              "解除仅作为单份报告风险提示的用途限制，允许转化为风险暴露信号",
+              "解除季度报告频率限制，允许使用高频商超客流数据"
+            ],
+            "retained_constraints": [
+              "保留商超客流必须对应线下超市渠道需求这一必要条件",
+              "需有公司超市或线下渠道收入暴露用于截面映射",
+              "线上替代或非商超渠道客流不计入该机制"
+            ],
+            "proxies": [
+              "区域或全国商超到访客流指数、门店客流和交易笔数作为线下需求代理；依据是到店客流直接反映线下动销，局限是区域覆盖不均、线上替代、促销引流使客流与销售额不完全一致。"
+            ],
+            "daily_driver": "每日商超客流量及其同比、环比变化。",
+            "cross_section": "各公司超市渠道收入占比、区域布局和对商超客流的敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "零添加赛道竞争加剧会加大促销及价格压力，压制毛利率和费用效率。",
+      "reason": "零添加赛道竞争强度需要日度 SKU 价格、折扣和促销频次数据，Wind A 股表索引未提供该类日频价格促销监测；无法将品类竞争压力按日映射到个股收入暴露并形成可排序信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "竞争加剧通过价格让利和促销投入压毛利率与费用效率的机制成立；可用日度SKU价格、折扣和促销频次刻画品类竞争强度，并结合公司品类收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "赛道竞争加剧导致促销及价格让利增加，推升销售费用率或压低毛利率，盈利能力承压。",
+            "generalized_logic": "适用于存在可高频观测品类价格与促销竞争的消费品公司：品类内价格降幅和促销频次越高、公司在该品类的收入暴露越高，预期毛利率与费用效率承压，可作为低配或空头暴露信号。",
+            "removed_constraints": [
+              "解除仅限零添加赛道和千禾味业的限制，扩展至有日度价格及促销数据的消费品品类",
+              "解除季度披露频率限制，允许以高频价格和促销监测代理竞争强度"
+            ],
+            "retained_constraints": [
+              "保留竞争压力需体现为价格让利或促销投入这一必要条件",
+              "需将品类竞争指标映射到公司相应产品收入暴露",
+              "不能以市场整体消费情绪替代具体品类竞争"
+            ],
+            "proxies": [
+              "电商SKU日度价格、折扣幅度和促销频次作为竞争强度代理；依据是价格让利直接进入毛利与费用，局限是平台和线下促销覆盖不全、价格变化也可能来自成本或清库存。"
+            ],
+            "daily_driver": "每日SKU价格下调、折扣幅度和促销活动频次。",
+            "cross_section": "各公司品类收入暴露、产品定位和促销敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原材料价格持续攀升会推高营业成本，压制毛利率。",
+      "reason": "原材料成本传导需要日度大宗商品或现货投入品价格，Wind A 股表索引未提供对应日频原材料价格序列；仅用低频财务成本占比无法构造每日变化的成本冲击敞口，故不能量化。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原材料价格上升推高营业成本、压低毛利率和盈利的机制明确；大宗商品期货或现货价格有真实日频数据，可按公司投入品篮子和成本占比形成不同敞口，构造每日截面信号。",
+          "generalization": {
+            "core_mechanism": "原材料价格持续攀升推高营业成本，压缩毛利率和盈利。",
+            "generalized_logic": "适用于原材料占成本较高且可匹配日度大宗价格的制造或消费企业：投入品篮子价格涨幅越大、公司成本暴露越高，预期毛利率与盈利越弱；以个股成本暴露区分同一成本冲击的影响。",
+            "removed_constraints": [
+              "解除仅限千禾味业及调味品行业的限制，扩展至有可观测大宗投入品的制造企业",
+              "解除季度财报频率限制，允许用每日原材料价格构造成本压力信号"
+            ],
+            "retained_constraints": [
+              "保留原材料成本向营业成本传导这一必要条件",
+              "需建立公司投入品映射和成本占比",
+              "需考虑库存滞后、套期保值和产品提价对传导的削弱"
+            ],
+            "proxies": [
+              "大豆、小麦、糖、包材、能源等期货或现货日价按成本权重合成投入成本指数；依据是价格变动直接指向成本压力，局限是采购合同、库存滞后、套保和提价能力会削弱实际利润影响。"
+            ],
+            "daily_driver": "每日原材料期货或现货价格变动及合成投入成本指数。",
+            "cross_section": "各公司原材料篮子、成本占比、库存周期和定价传导能力不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "19a17650a3b7de8144be842fe7792e33d6a1535cad10004aa876332f70850e81",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T052159_449099Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "19a17650a3b7de8144be842fe7792e33d6a1535cad10004aa876332f70850e81",
+    "source_line_count": 353,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470286848962562_5400126450463701483.md",
+  "source_index": 169
+}

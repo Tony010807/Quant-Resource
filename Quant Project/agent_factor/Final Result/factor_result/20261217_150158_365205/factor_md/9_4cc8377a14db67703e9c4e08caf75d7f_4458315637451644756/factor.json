@@ -1,0 +1,985 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 7,
+    "sql": 2,
+    "first": 0,
+    "retried": 2,
+    "daily_rejected": 5,
+    "started": 1797682504.3767943,
+    "tokens": "输入 114,904  输出 383,989  合计 498,893"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中科飞测（半导体量检测设备国产替代）",
+      "mechanism": "美国对华半导体出口管制严格，国内晶圆厂扩产意愿提升，核心设备替代需求更加强烈，公司作为国产量检测设备商受益于国产替代推进。",
+      "causal_chain": "出口管制趋严→国内晶圆厂扩产与核心设备国产替代需求上升→公司订单规模增长→营收和盈利预测上修；若替代进程加速，公司收入增速和估值消化能力有望改善。",
+      "observable_variables": [
+        "美国对华半导体出口管制措施严格程度",
+        "国内晶圆厂扩产意愿/资本开支",
+        "核心设备国产替代需求/国产化率",
+        "公司订单规模",
+        "公司营收增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s40"
+        },
+        {
+          "source_id": "report_s70"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有明确传导链：美国对华半导体出口管制趋严→国内晶圆厂扩产与核心设备国产替代需求上升→具备替代能力的设备商订单和收入增长。可泛化为半导体设备/量检测设备公司按国产替代敞口横截面比较；日频可用出口管制、实体清单、设备限制等政策新闻事件强度作为共同外生冲击，个股以国内收入占比、头部晶圆厂客户覆盖和产品替代性构造敞口。需注意政策新闻稀疏、噪声大，且订单和收入为低频验证。",
+      "generalization": {
+        "core_mechanism": "美国对华半导体出口管制趋严→国内晶圆厂扩产与核心设备国产替代需求上升→具备替代能力的设备商订单和收入增长",
+        "generalized_logic": "适用于半导体设备及量检测设备公司，按国产替代敞口（国内收入占比、头部晶圆厂客户覆盖、产品可替代性）横截面比较；政策冲击为共同外生变量，个股暴露不同。",
+        "removed_constraints": [
+          "解除仅限中科飞测的公司范围，允许其他具备半导体量检测/设备业务和国内客户数据的股票",
+          "解除仅限报告覆盖期，允许按每日政策/新闻事件更新"
+        ],
+        "retained_constraints": [
+          "必须存在出口管制/国产替代需求传导到设备订单或收入的经济机制",
+          "个股需有可观测的国产替代敞口或国内客户暴露",
+          "政策事件需能对应到半导体设备需求，而非泛泛贸易新闻"
+        ],
+        "proxies": [
+          "日频政策/新闻事件强度：统计美国对华半导体出口管制、实体清单、设备限制等公告/新闻，捕捉外生冲击；局限是事件稀疏、新闻噪声和重复报道",
+          "个股国产替代敞口：国内收入占比、来自国内晶圆厂收入、量检测设备产品覆盖；低频数据可辅助，需避免用旧值机械外推"
+        ],
+        "daily_driver": "每日新增的出口管制/半导体政策新闻事件强度，以及公司订单/客户验证公告（事件日更新）",
+        "cross_section": "各股对国内晶圆厂扩产和国产替代的暴露不同：国内收入占比、头部客户覆盖、产品线可替代性、订单弹性"
+      }
+    },
+    {
+      "entity": "先进制程量检测设备需求",
+      "mechanism": "先进制程对量检测设备需求提升，公司产品覆盖光学、电子束、X光等多类设备，先进型号进展顺利，促进订单规模增长。",
+      "causal_chain": "先进制程扩产/工艺升级→量检测设备需求增加→公司先进型号验证和落地→订单规模增长→收入增速提升；先进制程需求越强，公司产品放量弹性越大。",
+      "observable_variables": [
+        "先进制程资本开支/需求",
+        "先进型号产品进展",
+        "客户产线验证进度",
+        "公司订单规模",
+        "营收增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s40"
+        },
+        {
+          "source_id": "report_s38"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有先进制程扩产/工艺升级→量检测设备需求增加→公司先进型号验证和落地→订单和收入增长。可泛化到有先进制程产品和客户验证数据的设备公司；日频可用先进制程资本开支/扩产新闻和公司验证公告。需注意先进制程需求不等于公司订单，验证到收入有时滞。",
+      "generalization": {
+        "core_mechanism": "先进制程扩产/工艺升级→量检测设备需求增加→具备先进型号验证能力的设备商订单和收入增长",
+        "generalized_logic": "适用于半导体量检测设备及先进制程设备公司，按先进制程收入暴露、客户验证进度、产品覆盖横截面比较；行业资本开支和验证事件为日频驱动。",
+        "removed_constraints": [
+          "解除仅限中科飞测",
+          "解除仅限报告期",
+          "解除仅限特定产品型号"
+        ],
+        "retained_constraints": [
+          "必须存在先进制程需求到设备订单/收入的传导",
+          "个股需有先进制程产品验证或收入暴露",
+          "日频事件需与先进制程设备需求直接相关"
+        ],
+        "proxies": [
+          "先进制程资本开支/扩产新闻事件：捕捉需求冲击；局限是新闻可能滞后或重复",
+          "公司先进型号验证/量产公告：捕捉个股落地进度；局限是公告稀疏、验证不等于订单"
+        ],
+        "daily_driver": "每日新增的先进制程扩产/资本开支新闻，以及公司先进型号验证、量产、订单公告",
+        "cross_section": "各股先进制程收入占比、客户验证阶段、产品线覆盖和订单弹性不同"
+      }
+    },
+    {
+      "entity": "中科飞测研发投入与新产品落地",
+      "mechanism": "公司研发投入大幅增加，新产品落地节奏加速，尤其先进型号进展顺利，进一步促进订单规模增长。",
+      "causal_chain": "研发费用增加→新产品/先进型号推出→客户验证和订单转化→收入增长；新产品落地节奏是订单规模和收入增速的领先观测变量。",
+      "observable_variables": [
+        "研发费用",
+        "研发费用率",
+        "新产品落地数量/节奏",
+        "先进型号验证进展",
+        "订单规模",
+        "营收增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有研发投入增加→新产品/先进型号落地→客户验证和订单转化→收入增长。可泛化为研发强度高、产品迭代快的设备公司；日频可用新产品发布/验证/订单公告，研发费用率作为低频辅助。需注意研发投入是成本，产品落地和订单转化才是投资含义。",
+      "generalization": {
+        "core_mechanism": "研发投入增加→新产品/先进型号推出→客户验证和订单转化→收入增长",
+        "generalized_logic": "适用于研发驱动型半导体设备/高端制造公司，按研发强度、产品迭代节奏、客户验证进度横截面比较；日频事件为产品发布/验证/订单公告。",
+        "removed_constraints": [
+          "解除仅限中科飞测",
+          "解除仅限报告期",
+          "解除仅限特定先进型号"
+        ],
+        "retained_constraints": [
+          "必须存在研发→产品落地→订单/收入的传导",
+          "个股需有研发投入和产品验证数据",
+          "日频事件需与产品落地直接相关，不能仅用研发费用季度值外推"
+        ],
+        "proxies": [
+          "新产品发布/客户验证/订单公告事件：捕捉产品落地节奏；局限是公告稀疏、验证到收入有时滞",
+          "研发费用率/研发人员占比：低频辅助识别研发强度；局限是不能单独作为日频信号"
+        ],
+        "daily_driver": "每日新增的新产品发布、客户验证、量产或订单公告",
+        "cross_section": "各股研发强度、产品迭代速度、客户验证阶段和订单弹性不同"
+      }
+    },
+    {
+      "entity": "中科飞测海外市场拓展",
+      "mechanism": "境外收入同比大幅增加，无图形晶圆缺陷检测设备已实现对海外先进封装客户销售，并出货至海外先进制程客户开展产线验证，海外客户拓展带来增量收入。",
+      "causal_chain": "海外客户验证/销售→境外收入增长→收入来源多元化→第二增长曲线；海外产线验证进展是后续订单和收入增量的观测变量。",
+      "observable_variables": [
+        "境外收入及增速",
+        "海外客户销售/出货",
+        "海外产线验证进展",
+        "境外收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有海外客户验证/销售→境外收入增长→收入来源多元化。可泛化到有海外客户拓展的半导体设备公司；日频可用海外客户验证、出货、销售公告事件，境外收入占比作为低频辅助。需注意海外收入披露频率低，公告到收入确认有时滞。",
+      "generalization": {
+        "core_mechanism": "海外客户验证/销售突破→境外收入增长→收入来源多元化/第二增长曲线",
+        "generalized_logic": "适用于具备海外客户拓展能力的设备/高端制造公司，按境外收入占比、海外客户验证进度、销售渠道横截面比较；日频事件为海外验证/出货/销售公告。",
+        "removed_constraints": [
+          "解除仅限中科飞测",
+          "解除仅限报告期",
+          "解除仅限特定海外客户"
+        ],
+        "retained_constraints": [
+          "必须存在海外客户验证/销售到境外收入的传导",
+          "个股需有海外收入或客户验证数据",
+          "日频事件需与海外销售直接相关"
+        ],
+        "proxies": [
+          "海外客户验证/出货/销售公告事件：捕捉海外拓展进度；局限是公告稀疏、验证到收入有时滞",
+          "境外收入占比：低频辅助识别海外暴露；局限是不能单独作为日频信号"
+        ],
+        "daily_driver": "每日新增的海外客户验证、出货、销售或订单公告",
+        "cross_section": "各股境外收入占比、海外客户覆盖、验证阶段和销售渠道不同"
+      }
+    },
+    {
+      "entity": "明场纳米图形晶圆缺陷检测设备",
+      "mechanism": "明场设备具备批量销售技术能力，九大系列设备已批量量产并在国内头部客户产线应用，技术指标满足国内主流客户工艺需求，产品市占率稳步快速增长。",
+      "causal_chain": "技术能力/批量量产→头部客户产线应用→产品市占率提升→检测设备收入增长；明场设备批量销售和市占率是检测设备收入的核心观测变量。",
+      "observable_variables": [
+        "明场设备批量销售/量产状态",
+        "头部客户产线应用",
+        "产品市占率",
+        "检测设备收入及增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s37"
+        },
+        {
+          "source_id": "report_s38"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有设备批量量产/头部客户产线应用→市占率提升→检测设备收入增长。可泛化为半导体设备公司按产品量产和客户应用事件横截面比较；日频可用新产品批量量产、客户产线验证/应用公告事件，市占率和收入为低频验证。需注意公告稀疏、量产到收入有时滞。",
+      "generalization": {
+        "core_mechanism": "设备批量量产/头部客户产线应用→产品市占率提升→检测设备收入增长",
+        "generalized_logic": "适用于半导体设备/量检测设备公司，按产品量产状态、头部客户覆盖、市占率横截面比较；日频事件为新产品量产/客户应用公告。",
+        "removed_constraints": [
+          "解除仅限中科飞测",
+          "解除仅限明场设备型号",
+          "解除仅限报告期"
+        ],
+        "retained_constraints": [
+          "必须存在量产/客户应用到市占率和收入的传导",
+          "个股需有产品量产、客户应用或市占率数据",
+          "日频事件需与产品量产/客户应用直接相关"
+        ],
+        "proxies": [
+          "新产品批量量产/客户产线应用公告事件：捕捉产品落地和份额提升；局限是公告稀疏、量产不等于收入",
+          "市占率/检测设备收入：低频辅助验证；局限是不能单独作为日频信号"
+        ],
+        "daily_driver": "每日新增的新产品批量量产、客户产线验证/应用或订单公告",
+        "cross_section": "各股产品量产状态、头部客户覆盖、市占率和收入弹性不同"
+      }
+    },
+    {
+      "entity": "下游晶圆厂资本开支与扩产节奏",
+      "mechanism": "半导体设备销售受晶圆厂资本开支影响较大，如果晶圆厂扩产节奏变化，或对公司半导体设备销售产生影响。",
+      "causal_chain": "下游晶圆厂扩产节奏/资本开支变化→设备采购需求波动→公司设备销售和订单承压→营收增速下行；扩产放缓是负面风险观测变量。",
+      "observable_variables": [
+        "下游晶圆厂资本开支",
+        "晶圆厂扩产节奏",
+        "公司设备销售/订单",
+        "营收增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s70"
+        },
+        {
+          "source_id": "report_s43"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有下游晶圆厂扩产节奏/资本开支变化→设备采购需求波动→公司设备销售和订单承压。可泛化为半导体设备公司按客户扩产暴露横截面比较；日频可用晶圆厂扩产、资本开支、设备招标新闻事件。需注意扩产新闻到设备订单有时滞，且为风险方向。",
+      "generalization": {
+        "core_mechanism": "下游晶圆厂扩产节奏/资本开支变化→设备采购需求波动→设备商订单和收入承压或改善",
+        "generalized_logic": "适用于半导体设备公司，按客户集中度、来自扩产晶圆厂的收入暴露、产品采购周期横截面比较；日频事件为晶圆厂扩产/资本开支/招标新闻。",
+        "removed_constraints": [
+          "解除仅限中科飞测",
+          "解除仅限报告期",
+          "解除仅限特定晶圆厂"
+        ],
+        "retained_constraints": [
+          "必须存在晶圆厂资本开支到设备订单/收入的传导",
+          "个股需有下游客户暴露或订单数据",
+          "日频事件需与晶圆厂扩产/资本开支直接相关"
+        ],
+        "proxies": [
+          "晶圆厂扩产/资本开支/设备招标新闻事件：捕捉需求变化；局限是新闻可能滞后、重复或未披露金额",
+          "客户集中度/来自扩产客户的收入占比：低频辅助构造暴露；局限是不能单独作为日频信号"
+        ],
+        "daily_driver": "每日新增的晶圆厂扩产、资本开支、设备招标或投产新闻",
+        "cross_section": "各股客户集中度、来自扩产晶圆厂的收入暴露、产品采购周期和订单弹性不同"
+      }
+    },
+    {
+      "entity": "先进制程研发与产品推出节奏",
+      "mechanism": "先进制程研发难度较大，公司产品推出节奏存在不确定性，或影响收入增速。",
+      "causal_chain": "先进制程研发难度/进度不确定→产品推出延迟→客户验证和订单转化放缓→收入增速承压；研发进展和产品推出节奏是负面风险观测变量。",
+      "observable_variables": [
+        "先进制程研发进展",
+        "产品推出节奏",
+        "客户验证进度",
+        "收入增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s71"
+        },
+        {
+          "source_id": "report_s47"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文有先进制程研发难度/进度不确定→产品推出延迟→客户验证和订单转化放缓→收入增速承压。可泛化为先进制程设备公司按研发进展和产品推出节奏横截面比较；日频可用研发进展、产品推出、客户验证公告事件。需注意研发进展公告稀疏，且研发难度是风险方向。",
+      "generalization": {
+        "core_mechanism": "先进制程研发难度/进度不确定→产品推出节奏变化→客户验证和订单转化放缓或加速→收入增速变化",
+        "generalized_logic": "适用于先进制程设备/高端制造公司，按研发进展、产品推出节奏、客户验证阶段横截面比较；日频事件为研发进展/产品推出/验证公告。",
+        "removed_constraints": [
+          "解除仅限中科飞测",
+          "解除仅限报告期",
+          "解除仅限特定先进制程产品"
+        ],
+        "retained_constraints": [
+          "必须存在研发进展到产品推出和订单/收入的传导",
+          "个股需有研发进展或产品推出数据",
+          "日频事件需与研发/产品推出直接相关"
+        ],
+        "proxies": [
+          "研发进展/产品推出/客户验证公告事件：捕捉研发节奏；局限是公告稀疏、研发失败或延迟难以提前观测",
+          "研发费用率/研发人员占比：低频辅助识别研发强度；局限是不能单独作为日频信号"
+        ],
+        "daily_driver": "每日新增的研发进展、产品推出、客户验证或量产公告",
+        "cross_section": "各股研发进展、产品推出节奏、客户验证阶段和收入弹性不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "产品销售结构波动以及新产品推广初期定价策略导致毛利率下降；检测设备和量测设备毛利率同比分别下降14.2pct和2.1pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有产品结构/新产品定价→分产品毛利率→综合毛利率→短期盈利的传导，属于投资逻辑。但产品结构、分产品毛利率、定价策略均为季度/低频披露，缺乏与机制直接相关的每日新增观测；用季度毛利率外推或插值不满足日频要求。截面可按产品结构和新品占比区分，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "随着规模化效应显现，公司未来盈利能力有望持续提升；但当前研发费用占营收比重较高，短期利润承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有收入规模扩大→费用率摊薄→净利率/归母净利润提升的规模效应逻辑。但营收规模、研发/销售/管理费用率、净利率均为季度低频，缺乏直接日频观测；用季度财务值外推或插值不满足日频要求。截面可按经营杠杆和费用率区分，但日频不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "美国对华半导体出口管制严格，国内晶圆厂扩产意愿提升，核心设备替代需求更加强烈，公司作为国产量检测设备商受益于国产替代推进。",
+      "reason": "原文机制依赖美国对华出口管制严格程度、国内晶圆厂扩产意愿和国产替代需求等共同外生变量，但Wind索引无日频政策/新闻事件表，AShareAnnInf仅覆盖公司公告，不能构造美国政策冲击的个股日频暴露；用低频国内收入占比乘以共同值会复制共同信号或机械乘个股指标，不符合日频截面要求。故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有明确传导链：美国对华半导体出口管制趋严→国内晶圆厂扩产与核心设备国产替代需求上升→具备替代能力的设备商订单和收入增长。可泛化为半导体设备/量检测设备公司按国产替代敞口横截面比较；日频可用出口管制、实体清单、设备限制等政策新闻事件强度作为共同外生冲击，个股以国内收入占比、头部晶圆厂客户覆盖和产品替代性构造敞口。需注意政策新闻稀疏、噪声大，且订单和收入为低频验证。",
+          "generalization": {
+            "core_mechanism": "美国对华半导体出口管制趋严→国内晶圆厂扩产与核心设备国产替代需求上升→具备替代能力的设备商订单和收入增长",
+            "generalized_logic": "适用于半导体设备及量检测设备公司，按国产替代敞口（国内收入占比、头部晶圆厂客户覆盖、产品可替代性）横截面比较；政策冲击为共同外生变量，个股暴露不同。",
+            "removed_constraints": [
+              "解除仅限中科飞测的公司范围，允许其他具备半导体量检测/设备业务和国内客户数据的股票",
+              "解除仅限报告覆盖期，允许按每日政策/新闻事件更新"
+            ],
+            "retained_constraints": [
+              "必须存在出口管制/国产替代需求传导到设备订单或收入的经济机制",
+              "个股需有可观测的国产替代敞口或国内客户暴露",
+              "政策事件需能对应到半导体设备需求，而非泛泛贸易新闻"
+            ],
+            "proxies": [
+              "日频政策/新闻事件强度：统计美国对华半导体出口管制、实体清单、设备限制等公告/新闻，捕捉外生冲击；局限是事件稀疏、新闻噪声和重复报道",
+              "个股国产替代敞口：国内收入占比、来自国内晶圆厂收入、量检测设备产品覆盖；低频数据可辅助，需避免用旧值机械外推"
+            ],
+            "daily_driver": "每日新增的出口管制/半导体政策新闻事件强度，以及公司订单/客户验证公告（事件日更新）",
+            "cross_section": "各股对国内晶圆厂扩产和国产替代的暴露不同：国内收入占比、头部客户覆盖、产品线可替代性、订单弹性"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "半导体设备销售受晶圆厂资本开支影响较大，如果晶圆厂扩产节奏变化，或对公司半导体设备销售产生影响。",
+      "reason": "下游晶圆厂扩产节奏/资本开支变化是客户层面低频或新闻变量，Wind表无日频晶圆厂资本开支、设备招标或客户扩产事件数据；无法为每只股票构造可观测的日频客户扩产暴露，且风险方向不确定。故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有下游晶圆厂扩产节奏/资本开支变化→设备采购需求波动→公司设备销售和订单承压。可泛化为半导体设备公司按客户扩产暴露横截面比较；日频可用晶圆厂扩产、资本开支、设备招标新闻事件。需注意扩产新闻到设备订单有时滞，且为风险方向。",
+          "generalization": {
+            "core_mechanism": "下游晶圆厂扩产节奏/资本开支变化→设备采购需求波动→设备商订单和收入承压或改善",
+            "generalized_logic": "适用于半导体设备公司，按客户集中度、来自扩产晶圆厂的收入暴露、产品采购周期横截面比较；日频事件为晶圆厂扩产/资本开支/招标新闻。",
+            "removed_constraints": [
+              "解除仅限中科飞测",
+              "解除仅限报告期",
+              "解除仅限特定晶圆厂"
+            ],
+            "retained_constraints": [
+              "必须存在晶圆厂资本开支到设备订单/收入的传导",
+              "个股需有下游客户暴露或订单数据",
+              "日频事件需与晶圆厂扩产/资本开支直接相关"
+            ],
+            "proxies": [
+              "晶圆厂扩产/资本开支/设备招标新闻事件：捕捉需求变化；局限是新闻可能滞后、重复或未披露金额",
+              "客户集中度/来自扩产客户的收入占比：低频辅助构造暴露；局限是不能单独作为日频信号"
+            ],
+            "daily_driver": "每日新增的晶圆厂扩产、资本开支、设备招标或投产新闻",
+            "cross_section": "各股客户集中度、来自扩产晶圆厂的收入暴露、产品采购周期和订单弹性不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "先进制程研发难度较大，公司产品推出节奏存在不确定性，或影响收入增速。",
+      "reason": "先进制程研发难度和产品推出延迟是风险提示，原文未给出可观测的日频研发失败/延迟变量；用产品进展公告计数只能覆盖正向进展，无法区分研发延迟，且会与产品进展因子重复。故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有先进制程研发难度/进度不确定→产品推出延迟→客户验证和订单转化放缓→收入增速承压。可泛化为先进制程设备公司按研发进展和产品推出节奏横截面比较；日频可用研发进展、产品推出、客户验证公告事件。需注意研发进展公告稀疏，且研发难度是风险方向。",
+          "generalization": {
+            "core_mechanism": "先进制程研发难度/进度不确定→产品推出节奏变化→客户验证和订单转化放缓或加速→收入增速变化",
+            "generalized_logic": "适用于先进制程设备/高端制造公司，按研发进展、产品推出节奏、客户验证阶段横截面比较；日频事件为研发进展/产品推出/验证公告。",
+            "removed_constraints": [
+              "解除仅限中科飞测",
+              "解除仅限报告期",
+              "解除仅限特定先进制程产品"
+            ],
+            "retained_constraints": [
+              "必须存在研发进展到产品推出和订单/收入的传导",
+              "个股需有研发进展或产品推出数据",
+              "日频事件需与研发/产品推出直接相关"
+            ],
+            "proxies": [
+              "研发进展/产品推出/客户验证公告事件：捕捉研发节奏；局限是公告稀疏、研发失败或延迟难以提前观测",
+              "研发费用率/研发人员占比：低频辅助识别研发强度；局限是不能单独作为日频信号"
+            ],
+            "daily_driver": "每日新增的研发进展、产品推出、客户验证或量产公告",
+            "cross_section": "各股研发进展、产品推出节奏、客户验证阶段和收入弹性不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "OverseasExpansionAnnouncementIntensity",
+      "entity": "具备公告标题和公告日期数据、且公告表覆盖的A股股票",
+      "family": "事件驱动-海外拓展",
+      "logic": "原文判断：海外客户验证/销售突破带来境外收入增长和第二增长曲线。传导机制：海外客户验证、出货、销售公告越密集，境外收入增量概率越高。可观测变量：个股公告中海外拓展关键词的20日滚动计数。预期投资含义：计数越高，海外收入增长预期越强。个股差异来源：各股海外客户拓展和公告节奏不同。",
+      "formula": "count_overseas_keyword_rolling(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_DATE, 20)",
+      "operators": {
+        "COUNT_OVERSEAS_KEYWORD_ROLLING": "按股票分组，对每个观察日统计公告日期位于该日及前19个A股交易日（共20个交易日）内、公告标题包含固定关键词集合{海外,境外,出口,海外客户,出货}的公告条数；窗口内无匹配公告计0；若股票在公告表完全无记录则缺失；min_periods=1；不插值、不衰减；并列按原始计数排序，百分位用平均秩。"
+      },
+      "inputs": {
+        "ANNOUNCEMENT_TITLE": "个股公告标题，文本，日频事件；按公告日期实际可得时点读取，用于匹配海外/境外/出口/客户验证/出货等关键词；缺失或非覆盖股票不计数。",
+        "ANNOUNCEMENT_DATE": "公告日期，日频；用于确定观察日及前19个A股交易日窗口；按实际可得时点对齐，不使用未来公告。"
+      },
+      "daily_update_variables": [
+        "ANNOUNCEMENT_TITLE",
+        "ANNOUNCEMENT_DATE"
+      ],
+      "daily_change_mechanism": "每日新增公告若标题匹配海外拓展关键词且公告日期进入20日窗口，则计数增加；窗口末端旧公告移出则计数减少；无新增时计数保持不变。",
+      "low_frequency_dependency": false,
+      "period": "日频观察；滚动20个A股交易日；公告按公告日期实际可得时点对齐，不使用未来公告；2020-01-01前记录不读取，窗口不足保留缺失。",
+      "comparison": "横截面比较每只股票20日海外拓展相关公告计数；计数越高表示海外客户验证/出货/销售进展越密集；按全市场具备公告数据的股票排序，不设行业基准。",
+      "expected_direction": 1,
+      "assumptions": [
+        "公告标题关键词匹配是海外拓展进展的代理，可能包含非实质性或重复公告。",
+        "海外公告披露频率和公司规模会影响计数，计数高低不完全等同于境外收入金额。",
+        "无匹配公告按0处理，但若股票完全不在公告表覆盖则缺失。",
+        "不验证公告后境外收入实现，20日窗口为研究约定。",
+        "不构成收益保证。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareAnnInf",
+          "requirements": [
+            "证券代码",
+            "公告日期",
+            "公告标题",
+            "公告栏目",
+            "按公告日期实际可得时点对齐，标题需支持海外/境外/出口/客户验证/出货关键词匹配"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36",
+          "line_start": 75,
+          "line_end": 75,
+          "quote": "6.41 亿元和 2.66 亿元，同比增速分别为 50.5%和 3.9%；毛利率分别为 48.0%和 39.1%，同比增幅分别为-14.2pct 和-2.1pct，受公司产品销售结构波动以及新产品推广初期定价策略的影响，毛利率水平有所下降。2026H1 公司研发费用达到 3.81 亿元，同比增加 33.6%，占公司营收比重为 40.51%。此外，2026H1 公司境外收入达到 0.55 亿元，同比大幅增加，报告期内公司无图形晶圆缺陷检测设备已实现对海外先进封装客户的销售，并出货至海外先进制程客户开展产线验证。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有海外客户验证/销售→境外收入增长→收入来源多元化。可泛化到有海外客户拓展的半导体设备公司；日频可用海外客户验证、出货、销售公告事件，境外收入占比作为低频辅助。需注意海外收入披露频率低，公告到收入确认有时滞。",
+          "generalization": {
+            "core_mechanism": "海外客户验证/销售突破→境外收入增长→收入来源多元化/第二增长曲线",
+            "generalized_logic": "适用于具备海外客户拓展能力的设备/高端制造公司，按境外收入占比、海外客户验证进度、销售渠道横截面比较；日频事件为海外验证/出货/销售公告。",
+            "removed_constraints": [
+              "解除仅限中科飞测",
+              "解除仅限报告期",
+              "解除仅限特定海外客户"
+            ],
+            "retained_constraints": [
+              "必须存在海外客户验证/销售到境外收入的传导",
+              "个股需有海外收入或客户验证数据",
+              "日频事件需与海外销售直接相关"
+            ],
+            "proxies": [
+              "海外客户验证/出货/销售公告事件：捕捉海外拓展进度；局限是公告稀疏、验证到收入有时滞",
+              "境外收入占比：低频辅助识别海外暴露；局限是不能单独作为日频信号"
+            ],
+            "daily_driver": "每日新增的海外客户验证、出货、销售或订单公告",
+            "cross_section": "各股境外收入占比、海外客户覆盖、验证阶段和销售渠道不同"
+          }
+        }
+      ],
+      "definition_sha256": "4bae3b2b8f3de342feb73f1582e133f63a7eeff55afc1dcc454f7cecc959ba8a",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "OverseasExpansionAnnouncementIntensity",
+            "entity": "具备公告标题和公告日期数据、且公告表覆盖的A股股票",
+            "family": "事件驱动-海外拓展",
+            "logic": "原文判断：海外客户验证/销售突破带来境外收入增长和第二增长曲线。传导机制：海外客户验证、出货、销售公告越密集，境外收入增量概率越高。可观测变量：个股公告中海外拓展关键词的20日滚动计数。预期投资含义：计数越高，海外收入增长预期越强。个股差异来源：各股海外客户拓展和公告节奏不同。",
+            "formula": "count_overseas_keyword_rolling(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_DATE, 20)",
+            "operators": {
+              "COUNT_OVERSEAS_KEYWORD_ROLLING": "按股票分组，对每个观察日统计公告日期位于该日及前19个A股交易日（共20个交易日）内、公告标题包含固定关键词集合{海外,境外,出口,海外客户,出货}的公告条数；窗口内无匹配公告计0；若股票在公告表完全无记录则缺失；min_periods=1；不插值、不衰减；并列按原始计数排序，百分位用平均秩。"
+            },
+            "inputs": {
+              "ANNOUNCEMENT_TITLE": "个股公告标题，文本，日频事件；按公告日期实际可得时点读取，用于匹配海外/境外/出口/客户验证/出货等关键词；缺失或非覆盖股票不计数。",
+              "ANNOUNCEMENT_DATE": "公告日期，日频；用于确定观察日及前19个A股交易日窗口；按实际可得时点对齐，不使用未来公告。"
+            },
+            "daily_update_variables": [
+              "ANNOUNCEMENT_TITLE",
+              "ANNOUNCEMENT_DATE"
+            ],
+            "daily_change_mechanism": "每日新增公告若标题匹配海外拓展关键词且公告日期进入20日窗口，则计数增加；窗口末端旧公告移出则计数减少；无新增时计数保持不变。",
+            "low_frequency_dependency": false,
+            "period": "日频观察；滚动20个A股交易日；公告按公告日期实际可得时点对齐，不使用未来公告；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较每只股票20日海外拓展相关公告计数；计数越高表示海外客户验证/出货/销售进展越密集；按全市场具备公告数据的股票排序，不设行业基准。",
+            "expected_direction": 1,
+            "assumptions": [
+              "公告标题关键词匹配是海外拓展进展的代理，可能包含非实质性或重复公告。",
+              "海外公告披露频率和公司规模会影响计数，计数高低不完全等同于境外收入金额。",
+              "无匹配公告按0处理，但若股票完全不在公告表覆盖则缺失。",
+              "不验证公告后境外收入实现，20日窗口为研究约定。",
+              "不构成收益保证。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "证券代码",
+                  "公告日期",
+                  "公告标题",
+                  "公告栏目",
+                  "按公告日期实际可得时点对齐，标题需支持海外/境外/出口/客户验证/出货关键词匹配"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "4bae3b2b8f3de342feb73f1582e133f63a7eeff55afc1dcc454f7cecc959ba8a"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_fcode"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_OverseasExpansionAnnouncementIntensity(df):\n    \"\"\"\n    计算海外拓展公告强度因子。\n\n    因子口径：\n    对每只公告表覆盖的 A 股股票，在每个 2020-01-01 起的 A 股交易日，\n    统计公告日期位于该日及前 19 个 A 股交易日（共 20 个交易日）区间内的公告条数；\n    公告标题包含关键词集合 {海外, 境外, 出口, 海外客户, 出货} 之一即计数。\n    窗口内无匹配公告计 0；min_periods=1；不插值、不衰减。\n    公告日期早于 2020-01-01 的记录不参与窗口计数。\n    仅当股票在公告表中完全没有任何有效记录时缺失。\n\n    返回列：date、instrument、factor。\n    \"\"\"\n\n    required_columns = {\n        \"AShareAnnInf\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"n_info_title\",\n            \"n_info_fcode\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表与字段是否齐备，不修改传入的 df。\n    for table_name, columns in required_columns.items():\n        if table_name not in df or df[table_name] is None:\n            raise ValueError(f\"缺少输入表：{table_name}\")\n        missing_cols = [col for col in columns if col not in df[table_name].columns]\n        if missing_cols:\n            raise ValueError(f\"输入表 {table_name} 缺少字段：{missing_cols}\")\n\n    def _parse_date(series):\n        \"\"\"将 Wind 日期列稳健地解析为按日归一化的 pandas 日期时间。\"\"\"\n        if pd.api.types.is_datetime64_any_dtype(series):\n            parsed = series.copy()\n        else:\n            text = series.astype(\"string\").str.strip()\n            # 兼容形如 20200102.0 的数值转换结果。\n            text = text.str.replace(r\"\\.0$\", \"\", regex=True)\n            parsed = pd.to_datetime(text, errors=\"coerce\", format=\"mixed\")\n\n        # 去除时区，统一为无时区的日频日期。\n        if isinstance(parsed.dtype, pd.DatetimeTZDtype):\n            parsed = parsed.dt.tz_localize(None)\n        elif parsed.dtype == object:\n            parsed = pd.to_datetime(parsed, errors=\"coerce\", utc=True)\n            parsed = parsed.dt.tz_convert(None)\n\n        return parsed.dt.normalize()\n\n    # 交易日历：保留全部交易日，用于确定 20 个 A 股交易日窗口。\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"trade_days\"] = _parse_date(cal[\"trade_days\"])\n    cal = (\n        cal.dropna(subset=[\"trade_days\"])\n        .drop_duplicates(subset=[\"trade_days\"])\n        .sort_values(\"trade_days\")\n        .reset_index(drop=True)\n    )\n    if cal.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 每个交易日对应的 20 日窗口起点（含该日及前 19 个交易日）。\n    # 日历起始不足 19 日时，min_periods=1，使用日历中已有的最早交易日。\n    cal[\"window_start_date\"] = cal[\"trade_days\"].shift(19)\n    cal[\"window_start_date\"] = cal[\"window_start_date\"].fillna(\n        cal[\"trade_days\"].iloc[0]\n    )\n\n    cutoff_date = pd.Timestamp(\"2020-01-01\")\n    obs = cal.loc[\n        cal[\"trade_days\"] >= cutoff_date,\n        [\"trade_days\", \"window_start_date\"],\n    ].copy()\n    obs = obs.rename(columns={\"trade_days\": \"date\"})\n    if obs.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    observation_dates = obs[\"date\"].to_numpy()\n    window_start_dates = obs[\"window_start_date\"].to_numpy()\n\n    # 公告表：仅保留有效证券代码，用于确定公告表覆盖的股票范围。\n    ann = df[\"AShareAnnInf\"][\n        [\"s_info_windcode\", \"ann_dt\", \"n_info_title\", \"n_info_fcode\"]\n    ].copy()\n    ann[\"instrument\"] = ann[\"s_info_windcode\"].astype(\"string\").str.strip()\n    ann[\"ann_date\"] = _parse_date(ann[\"ann_dt\"])\n\n    valid_code_mask = ann[\"instrument\"].notna() & (ann[\"instrument\"] != \"\")\n    ann_valid = ann.loc[valid_code_mask].copy()\n    if ann_valid.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    ann_valid[\"instrument\"] = ann_valid[\"instrument\"].astype(str)\n    covered_instruments = sorted(ann_valid[\"instrument\"].unique().tolist())\n\n    # 公告标题关键词匹配：任一固定关键词出现即计数一次。\n    keyword_pattern = r\"海外|境外|出口|海外客户|出货\"\n    title_text = ann_valid[\"n_info_title\"].astype(\"string\")\n    matched_title = title_text.str.contains(\n        keyword_pattern, regex=True, na=False\n    )\n\n    # 2020-01-01 前公告不参与窗口计数，避免读取窗口外历史公告。\n    events = ann_valid.loc[\n        matched_title\n        & ann_valid[\"ann_date\"].notna()\n        & (ann_valid[\"ann_date\"] >= cutoff_date),\n        [\"instrument\", \"ann_date\"],\n    ].copy()\n\n    # 按证券整理匹配公告日期，保持升序，供窗口计数使用。\n    events = events.sort_values([\"instrument\", \"ann_date\"]).reset_index(drop=True)\n    event_dict = {}\n    if not events.empty:\n        for inst, group in events.groupby(\"instrument\", sort=False):\n            event_dict[inst] = group[\"ann_date\"].to_numpy()\n\n    # 对每只公告表覆盖的股票，计算每个观察日的 20 交易日窗口计数。\n    factor_dict = {}\n    n_obs = len(observation_dates)\n    for inst in covered_instruments:\n        if inst in event_dict:\n            event_dates = event_dict[inst]\n            event_index = pd.Index(event_dates)\n            right_idx = event_index.searchsorted(\n                observation_dates, side=\"right\"\n            )\n            left_idx = event_index.searchsorted(\n                window_start_dates, side=\"left\"\n            )\n            counts = right_idx - left_idx\n        else:\n            counts = pd.Series(0, index=range(n_obs)).to_numpy()\n        factor_dict[inst] = counts\n\n    # 构建日频宽表并转为长表。\n    result = pd.DataFrame(factor_dict, index=obs[\"date\"])\n    result = result.reset_index().melt(\n        id_vars=\"date\", var_name=\"instrument\", value_name=\"factor\"\n    )\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    # 计数转为浮点并进行有限值检查；非有限值保留为 NaN。\n    result[\"factor\"] = pd.to_numeric(\n        result[\"factor\"], errors=\"coerce\"\n    ).astype(float)\n    result[\"factor\"] = result[\"factor\"].where(\n        result[\"factor\"].abs() < float(\"inf\")\n    )\n\n    return result[[\"date\", \"instrument\", \"factor\"]]",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareAnnInf",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "n_info_title",
+              "n_info_fcode"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.n_info_title AS \"n_info_title\",\n    w.n_info_fcode AS \"n_info_fcode\"\nFROM AShareAnnInf w\nWHERE w.ann_dt >= DATE '2020-01-01';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "覆盖率截断与算子口径冲突。算子明确“若股票在公告表完全无记录则缺失；窗口内无匹配公告计 0”，即只要股票在公告表有任意记录就应对所有观察日参与计算、无匹配时取 0。当前实现用每股首次公告日 first_date 做 `date >= first_date` 过滤（以及 `first_date <= max_observation_date` 直接剔除整只股票），会把“在公告表有记录、但其首次记录晚于某些观察日”的股票在这些观察日置为缺失而非 0，属把有数据的股票误判为缺失。应保留公告表覆盖的全部股票在所有观察日的行，窗口无匹配时返回 0，仅当股票在公告表中完全没有任何记录时才缺失。"
+          }
+        ]
+      },
+      "source_report": "9_4cc8377a14db67703e9c4e08caf75d7f_4458315637451644756.md",
+      "code_file": "OverseasExpansionAnnouncementIntensity.py",
+      "sql_file": "OverseasExpansionAnnouncementIntensity.sql"
+    },
+    {
+      "name": "ProductProgressAnnouncementIntensity",
+      "entity": "具备公告标题和公告日期数据、且公告表覆盖的A股股票",
+      "family": "事件驱动-产品进展",
+      "logic": "原文判断：先进制程需求提升、研发投入加大和新产品落地会通过客户验证、量产和订单转化提升设备商收入。传导机制：产品验证/量产/订单公告越密集，说明产品落地节奏越快，未来订单和收入增长概率越高。可观测变量：个股公告中产品进展关键词的20日滚动计数。预期投资含义：计数越高，预期收入增速和投资吸引力越强。个股差异来源：每只股票自己的公告流、产品验证和量产节奏不同。",
+      "formula": "count_keyword_rolling(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_DATE, 20)",
+      "operators": {
+        "COUNT_KEYWORD_ROLLING": "按股票分组，对每个观察日统计公告日期位于该日及前19个A股交易日（共20个交易日）内、公告标题包含固定关键词集合{验证,量产,订单,客户,出货,先进制程,新产品}的公告条数；窗口内无匹配公告计0；若股票在公告表完全无记录则缺失；min_periods=1；不插值、不衰减；并列按原始计数排序，百分位用平均秩。"
+      },
+      "inputs": {
+        "ANNOUNCEMENT_TITLE": "个股公告标题，文本，日频事件；按公告日期实际可得时点读取，用于匹配产品验证/量产/订单/客户应用等关键词；缺失或非覆盖股票不计数。",
+        "ANNOUNCEMENT_DATE": "公告日期，日频；用于确定观察日及前19个A股交易日窗口；按实际可得时点对齐，不使用未来公告。"
+      },
+      "daily_update_variables": [
+        "ANNOUNCEMENT_TITLE",
+        "ANNOUNCEMENT_DATE"
+      ],
+      "daily_change_mechanism": "每日新增公告若标题匹配产品进展关键词且公告日期进入20日窗口，则计数增加；窗口末端旧公告移出则计数减少；无新增时计数保持不变。",
+      "low_frequency_dependency": false,
+      "period": "日频观察；滚动20个A股交易日；公告按公告日期实际可得时点对齐，不使用未来公告；2020-01-01前记录不读取，窗口不足保留缺失。",
+      "comparison": "横截面比较每只股票20日相关公告计数；计数越高表示产品验证/量产/订单进展越密集；按全市场具备公告数据的股票排序，不设行业基准。",
+      "expected_direction": 1,
+      "assumptions": [
+        "公告标题关键词匹配是产品进展的代理，可能包含非实质性或重复公告。",
+        "公告披露频率和公司规模会影响计数，计数高低不完全等同于订单金额。",
+        "无匹配公告按0处理，但若股票完全不在公告表覆盖则缺失。",
+        "不验证公告后订单和收入实现，20日窗口为研究约定。",
+        "不构成收益保证。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareAnnInf",
+          "requirements": [
+            "证券代码",
+            "公告日期",
+            "公告标题",
+            "公告栏目",
+            "按公告日期实际可得时点对齐，标题用于产品验证/量产/订单/客户应用等关键词匹配"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s39",
+          "line_start": 81,
+          "line_end": 81,
+          "quote": "公司的成长一方面来源于国产替代的持续推进，另一方面来自于先进制程对于量检测设 ⚫ "
+        },
+        {
+          "source_id": "report_s40",
+          "line_start": 83,
+          "line_end": 83,
+          "quote": "备需求的提升。由于美国对华半导体出口管制措施依旧严格，在国内晶圆厂扩产意愿提升的背景之下，核心设备的替代需求更加强烈。近年随着研发投入力度加大，公司新产品落地节奏加速，尤其是先进型号进展顺利，进一步促进了订单规模增长。随着规模化效应的显现，公司未来盈利能力有望持续提升，预计 2026-2028 年归母净利润为 1.45 亿元、6.49 亿元、13.86 亿元，对应 PE 分别为 879x、197x、92x，维持“买入”评级。 "
+        },
+        {
+          "source_id": "report_s36",
+          "line_start": 75,
+          "line_end": 75,
+          "quote": "6.41 亿元和 2.66 亿元，同比增速分别为 50.5%和 3.9%；毛利率分别为 48.0%和 39.1%，同比增幅分别为-14.2pct 和-2.1pct，受公司产品销售结构波动以及新产品推广初期定价策略的影响，毛利率水平有所下降。2026H1 公司研发费用达到 3.81 亿元，同比增加 33.6%，占公司营收比重为 40.51%。此外，2026H1 公司境外收入达到 0.55 亿元，同比大幅增加，报告期内公司无图形晶圆缺陷检测设备已实现对海外先进封装客户的销售，并出货至海外先进制程客户开展产线验证。 "
+        },
+        {
+          "source_id": "report_s37",
+          "line_start": 77,
+          "line_end": 77,
+          "quote": "明场设备具备批量销售的技术能力。公司十三大系列设备和三大系列软件产品组合构成 ⚫ "
+        },
+        {
+          "source_id": "report_s38",
+          "line_start": 79,
+          "line_end": 79,
+          "quote": "了全方位的良率管理解决方案，涵盖光学、电子束以及 X 光等多种类设备。其中在光学类设备领域，明场以及暗场纳米图形晶圆缺陷检测设备等九大系列设备已经批量量产并在国内头部客户产线应用，技术指标全面满足国内主流客户工艺需求，产品市占率稳步快速增长；晶圆平整度量测设备已出货头部 HBM 客户开展产线工艺验证和应用开发；在电子束类设备领域，电子束关键尺寸量测设备已完成样机研发，正在进行客户样片的工艺验证和应用开发中。在 X 光类设备领域，目前高深宽比刻蚀结构量测设备、硅通孔铜填充空隙量测设备已通过国内头部存储客户产线验证。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0002",
+        "candidate_0003",
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有先进制程扩产/工艺升级→量检测设备需求增加→公司先进型号验证和落地→订单和收入增长。可泛化到有先进制程产品和客户验证数据的设备公司；日频可用先进制程资本开支/扩产新闻和公司验证公告。需注意先进制程需求不等于公司订单，验证到收入有时滞。",
+          "generalization": {
+            "core_mechanism": "先进制程扩产/工艺升级→量检测设备需求增加→具备先进型号验证能力的设备商订单和收入增长",
+            "generalized_logic": "适用于半导体量检测设备及先进制程设备公司，按先进制程收入暴露、客户验证进度、产品覆盖横截面比较；行业资本开支和验证事件为日频驱动。",
+            "removed_constraints": [
+              "解除仅限中科飞测",
+              "解除仅限报告期",
+              "解除仅限特定产品型号"
+            ],
+            "retained_constraints": [
+              "必须存在先进制程需求到设备订单/收入的传导",
+              "个股需有先进制程产品验证或收入暴露",
+              "日频事件需与先进制程设备需求直接相关"
+            ],
+            "proxies": [
+              "先进制程资本开支/扩产新闻事件：捕捉需求冲击；局限是新闻可能滞后或重复",
+              "公司先进型号验证/量产公告：捕捉个股落地进度；局限是公告稀疏、验证不等于订单"
+            ],
+            "daily_driver": "每日新增的先进制程扩产/资本开支新闻，以及公司先进型号验证、量产、订单公告",
+            "cross_section": "各股先进制程收入占比、客户验证阶段、产品线覆盖和订单弹性不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有研发投入增加→新产品/先进型号落地→客户验证和订单转化→收入增长。可泛化为研发强度高、产品迭代快的设备公司；日频可用新产品发布/验证/订单公告，研发费用率作为低频辅助。需注意研发投入是成本，产品落地和订单转化才是投资含义。",
+          "generalization": {
+            "core_mechanism": "研发投入增加→新产品/先进型号推出→客户验证和订单转化→收入增长",
+            "generalized_logic": "适用于研发驱动型半导体设备/高端制造公司，按研发强度、产品迭代节奏、客户验证进度横截面比较；日频事件为产品发布/验证/订单公告。",
+            "removed_constraints": [
+              "解除仅限中科飞测",
+              "解除仅限报告期",
+              "解除仅限特定先进型号"
+            ],
+            "retained_constraints": [
+              "必须存在研发→产品落地→订单/收入的传导",
+              "个股需有研发投入和产品验证数据",
+              "日频事件需与产品落地直接相关，不能仅用研发费用季度值外推"
+            ],
+            "proxies": [
+              "新产品发布/客户验证/订单公告事件：捕捉产品落地节奏；局限是公告稀疏、验证到收入有时滞",
+              "研发费用率/研发人员占比：低频辅助识别研发强度；局限是不能单独作为日频信号"
+            ],
+            "daily_driver": "每日新增的新产品发布、客户验证、量产或订单公告",
+            "cross_section": "各股研发强度、产品迭代速度、客户验证阶段和订单弹性不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文有设备批量量产/头部客户产线应用→市占率提升→检测设备收入增长。可泛化为半导体设备公司按产品量产和客户应用事件横截面比较；日频可用新产品批量量产、客户产线验证/应用公告事件，市占率和收入为低频验证。需注意公告稀疏、量产到收入有时滞。",
+          "generalization": {
+            "core_mechanism": "设备批量量产/头部客户产线应用→产品市占率提升→检测设备收入增长",
+            "generalized_logic": "适用于半导体设备/量检测设备公司，按产品量产状态、头部客户覆盖、市占率横截面比较；日频事件为新产品量产/客户应用公告。",
+            "removed_constraints": [
+              "解除仅限中科飞测",
+              "解除仅限明场设备型号",
+              "解除仅限报告期"
+            ],
+            "retained_constraints": [
+              "必须存在量产/客户应用到市占率和收入的传导",
+              "个股需有产品量产、客户应用或市占率数据",
+              "日频事件需与产品量产/客户应用直接相关"
+            ],
+            "proxies": [
+              "新产品批量量产/客户产线应用公告事件：捕捉产品落地和份额提升；局限是公告稀疏、量产不等于收入",
+              "市占率/检测设备收入：低频辅助验证；局限是不能单独作为日频信号"
+            ],
+            "daily_driver": "每日新增的新产品批量量产、客户产线验证/应用或订单公告",
+            "cross_section": "各股产品量产状态、头部客户覆盖、市占率和收入弹性不同"
+          }
+        }
+      ],
+      "definition_sha256": "e0730780fd5ea1084d9a82b92bfb7d5f05982222597e5c3a873ac783c7a935ae",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ProductProgressAnnouncementIntensity",
+            "entity": "具备公告标题和公告日期数据、且公告表覆盖的A股股票",
+            "family": "事件驱动-产品进展",
+            "logic": "原文判断：先进制程需求提升、研发投入加大和新产品落地会通过客户验证、量产和订单转化提升设备商收入。传导机制：产品验证/量产/订单公告越密集，说明产品落地节奏越快，未来订单和收入增长概率越高。可观测变量：个股公告中产品进展关键词的20日滚动计数。预期投资含义：计数越高，预期收入增速和投资吸引力越强。个股差异来源：每只股票自己的公告流、产品验证和量产节奏不同。",
+            "formula": "count_keyword_rolling(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_DATE, 20)",
+            "operators": {
+              "COUNT_KEYWORD_ROLLING": "按股票分组，对每个观察日统计公告日期位于该日及前19个A股交易日（共20个交易日）内、公告标题包含固定关键词集合{验证,量产,订单,客户,出货,先进制程,新产品}的公告条数；窗口内无匹配公告计0；若股票在公告表完全无记录则缺失；min_periods=1；不插值、不衰减；并列按原始计数排序，百分位用平均秩。"
+            },
+            "inputs": {
+              "ANNOUNCEMENT_TITLE": "个股公告标题，文本，日频事件；按公告日期实际可得时点读取，用于匹配产品验证/量产/订单/客户应用等关键词；缺失或非覆盖股票不计数。",
+              "ANNOUNCEMENT_DATE": "公告日期，日频；用于确定观察日及前19个A股交易日窗口；按实际可得时点对齐，不使用未来公告。"
+            },
+            "daily_update_variables": [
+              "ANNOUNCEMENT_TITLE",
+              "ANNOUNCEMENT_DATE"
+            ],
+            "daily_change_mechanism": "每日新增公告若标题匹配产品进展关键词且公告日期进入20日窗口，则计数增加；窗口末端旧公告移出则计数减少；无新增时计数保持不变。",
+            "low_frequency_dependency": false,
+            "period": "日频观察；滚动20个A股交易日；公告按公告日期实际可得时点对齐，不使用未来公告；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较每只股票20日相关公告计数；计数越高表示产品验证/量产/订单进展越密集；按全市场具备公告数据的股票排序，不设行业基准。",
+            "expected_direction": 1,
+            "assumptions": [
+              "公告标题关键词匹配是产品进展的代理，可能包含非实质性或重复公告。",
+              "公告披露频率和公司规模会影响计数，计数高低不完全等同于订单金额。",
+              "无匹配公告按0处理，但若股票完全不在公告表覆盖则缺失。",
+              "不验证公告后订单和收入实现，20日窗口为研究约定。",
+              "不构成收益保证。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "证券代码",
+                  "公告日期",
+                  "公告标题",
+                  "公告栏目",
+                  "按公告日期实际可得时点对齐，标题用于产品验证/量产/订单/客户应用等关键词匹配"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002",
+              "candidate_0003",
+              "candidate_0007"
+            ],
+            "definition_sha256": "e0730780fd5ea1084d9a82b92bfb7d5f05982222597e5c3a873ac783c7a935ae"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_fcode"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_ProductProgressAnnouncementIntensity(df):\n    \"\"\"\n    计算产品进展公告强度因子。\n\n    因子定义：\n    按股票分组，对每个 A 股交易日统计该日及前 19 个 A 股交易日（共 20 个交易日）\n    内，公告标题包含固定关键词集合 {验证, 量产, 订单, 客户, 出货, 先进制程, 新产品}\n    的公告条数。窗口内无匹配公告计 0；若股票在公告表完全无记录则不输出；\n    窗口不足（20 个交易日窗口起点早于 2020-01-01）时因子为缺失值。\n    公告记录仅读取 2020-01-01 及以后，不使用未来公告。\n\n    参数\n    ----------\n    df : dict\n        键为 Wind 表名，值为对应原始记录 DataFrame。需包含：\n        - AShareAnnInf: s_info_windcode, ann_dt, n_info_title, n_info_fcode\n        - AShareCalendar: trade_days\n\n    返回\n    -------\n    pandas.DataFrame\n        恰好包含 date、instrument、factor 三列，仅输出 2020-01-01 起的 A 股交易日，\n        每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareAnnInf\": [\"s_info_windcode\", \"ann_dt\", \"n_info_title\", \"n_info_fcode\"],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表与列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表: {table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少列: {missing_cols}\")\n\n    # 使用独立工作表，保持传入数据不变\n    ann_raw = df[\"AShareAnnInf\"].copy()\n    cal_raw = df[\"AShareCalendar\"].copy()\n\n    # 日期格式统一为日频日期\n    ann_raw[\"ann_dt\"] = pd.to_datetime(ann_raw[\"ann_dt\"], errors=\"coerce\").dt.normalize()\n    cal_raw[\"trade_days\"] = pd.to_datetime(cal_raw[\"trade_days\"], errors=\"coerce\").dt.normalize()\n\n    # 证券范围：公告表覆盖的股票（完全无记录的不输出）\n    stocks = ann_raw[\"s_info_windcode\"].dropna().unique()\n    stocks = stocks[stocks != \"\"]\n    if len(stocks) == 0:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 交易日历：保留全部历史交易日用于计算窗口起点\n    cal = (\n        cal_raw[[\"trade_days\"]]\n        .dropna()\n        .drop_duplicates()\n        .sort_values(\"trade_days\")\n        .reset_index(drop=True)\n    )\n    if cal.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 窗口起点：该日及前 19 个交易日，共 20 个交易日\n    cal[\"window_start\"] = cal[\"trade_days\"].shift(19)\n\n    # 观察日：仅 2020-01-01 起的 A 股交易日\n    obs = cal.loc[\n        cal[\"trade_days\"] >= pd.Timestamp(\"2020-01-01\"),\n        [\"trade_days\", \"window_start\"],\n    ].rename(columns={\"trade_days\": \"date\"})\n    if obs.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 公告事件：仅读取 2020-01-01 及以后，不使用未来公告\n    ann = ann_raw.loc[\n        ann_raw[\"ann_dt\"].notna()\n        & (ann_raw[\"ann_dt\"] >= pd.Timestamp(\"2020-01-01\"))\n    ].copy()\n\n    # 标题关键词匹配\n    keywords = [\"验证\", \"量产\", \"订单\", \"客户\", \"出货\", \"先进制程\", \"新产品\"]\n    pattern = \"|\".join(keywords)\n    title = ann[\"n_info_title\"].astype(\"string\")\n    matched = title.str.contains(pattern, na=False, regex=True)\n    event = ann.loc[matched].copy()\n\n    # 事件按股票和公告日期聚合，并计算累计计数\n    if not event.empty:\n        event_counts = (\n            event.groupby([\"s_info_windcode\", \"ann_dt\"])\n            .size()\n            .reset_index(name=\"event_count\")\n            .rename(\n                columns={\n                    \"s_info_windcode\": \"instrument\",\n                    \"ann_dt\": \"event_date\",\n                }\n            )\n        )\n        event_counts = event_counts.sort_values(\n            [\"instrument\", \"event_date\"]\n        ).reset_index(drop=True)\n        event_counts[\"cum_count\"] = event_counts.groupby(\"instrument\")[\n            \"event_count\"\n        ].cumsum()\n    else:\n        event_counts = pd.DataFrame(\n            columns=[\"instrument\", \"event_date\", \"event_count\", \"cum_count\"]\n        )\n\n    # 构建日频面板：观察日 × 公告表覆盖股票\n    obs[\"_key\"] = 1\n    stocks_df = pd.DataFrame({\"instrument\": stocks})\n    stocks_df[\"_key\"] = 1\n    panel = obs.merge(stocks_df, on=\"_key\").drop(columns=\"_key\")\n    panel = panel.reset_index(drop=True)\n    panel[\"_row\"] = range(len(panel))\n    panel[\"window_start_minus_1\"] = panel[\"window_start\"] - pd.Timedelta(days=1)\n\n    if event_counts.empty:\n        panel[\"cum_t\"] = 0.0\n        panel[\"cum_s\"] = 0.0\n    else:\n        # 第一次 merge_asof：取观察日及之前的累计匹配公告数\n        # 左表按时间键 date 全局升序，证券列 instrument 放在其后\n        left = panel.sort_values([\"date\", \"instrument\"], kind=\"stable\").reset_index(drop=True)\n        right = event_counts.sort_values(\n            [\"event_date\", \"instrument\"], kind=\"stable\"\n        ).reset_index(drop=True)\n        merged = pd.merge_asof(\n            left,\n            right[[\"event_date\", \"instrument\", \"cum_count\"]],\n            left_on=\"date\",\n            right_on=\"event_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n        merged = merged.sort_values(\"_row\").reset_index(drop=True)\n        panel = panel.merge(\n            merged[[\"_row\", \"cum_count\"]].rename(columns={\"cum_count\": \"cum_t\"}),\n            on=\"_row\",\n            how=\"left\",\n        )\n\n        # 第二次 merge_asof：取窗口起点前一日及之前的累计匹配公告数。\n        # 对 window_start_minus_1 为 NaT 的子集不参与合并，保留缺失并在后续置 NaN。\n        left2 = panel.loc[panel[\"window_start_minus_1\"].notna()].copy()\n        left2 = left2.sort_values(\n            [\"window_start_minus_1\", \"instrument\"], kind=\"stable\"\n        ).reset_index(drop=True)\n        right2 = event_counts.sort_values(\n            [\"event_date\", \"instrument\"], kind=\"stable\"\n        ).reset_index(drop=True)\n        merged2 = pd.merge_asof(\n            left2,\n            right2[[\"event_date\", \"instrument\", \"cum_count\"]],\n            left_on=\"window_start_minus_1\",\n            right_on=\"event_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n        merged2 = merged2.sort_values(\"_row\").reset_index(drop=True)\n        panel = panel.merge(\n            merged2[[\"_row\", \"cum_count\"]].rename(columns={\"cum_count\": \"cum_s\"}),\n            on=\"_row\",\n            how=\"left\",\n        )\n\n    # 窗口内匹配公告数 = 截至观察日累计 - 截至窗口起点前一日累计\n    panel[\"factor\"] = panel[\"cum_t\"].fillna(0.0) - panel[\"cum_s\"].fillna(0.0)\n    panel[\"factor\"] = pd.to_numeric(panel[\"factor\"], errors=\"coerce\").astype(float)\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 窗口不足时保留缺失：窗口起点早于 2020-01-01 或缺失\n    invalid_window = panel[\"window_start\"].isna() | (\n        panel[\"window_start\"] < pd.Timestamp(\"2020-01-01\")\n    )\n    panel.loc[invalid_window, \"factor\"] = float(\"nan\")\n\n    out = (\n        panel[[\"date\", \"instrument\", \"factor\"]]\n        .sort_values([\"date\", \"instrument\"], kind=\"stable\")\n        .reset_index(drop=True)\n    )\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareAnnInf",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "n_info_title",
+              "n_info_fcode"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.n_info_title AS \"n_info_title\",\n    w.n_info_fcode AS \"n_info_fcode\"\nFROM AShareAnnInf w\nWHERE w.ann_dt >= DATE '2020-01-01';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "merge_asof 的 by 参数要求左右表均按 by 列和 on 键排序，当前代码按日期和股票代码排序，会导致 merge_asof 报错或结果错误。应改为先按 instrument 再按日期排序。；窗口不足处理错误：代码仅当 window_start 为 NaT 时置缺失，但因子定义要求 2020-01-01 前记录不读取，因此任何观察日若其 20 个交易日窗口起点早于 2020-01-01，因子应为缺失。当前实现会使用不完整窗口计算并输出非缺失值，应增加条件将 window_start < 2020-01-01 的因子置为缺失。"
+          },
+          {
+            "attempt": 2,
+            "stage": "static",
+            "step": "静态校验",
+            "error": "第 132 行 merge_asof 左表需要按 'date' 全局升序。请在参数中显式使用 .sort_values('date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+          }
+        ]
+      },
+      "source_report": "9_4cc8377a14db67703e9c4e08caf75d7f_4458315637451644756.md",
+      "code_file": "ProductProgressAnnouncementIntensity.py",
+      "sql_file": "ProductProgressAnnouncementIntensity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "37ec95195657258eaa52b7b62317b1f18679bdd702b86fced53bc40af47b97e0",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T122044_242927Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "37ec95195657258eaa52b7b62317b1f18679bdd702b86fced53bc40af47b97e0",
+    "source_line_count": 375,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 5,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "9_4cc8377a14db67703e9c4e08caf75d7f_4458315637451644756.md",
+  "source_index": 480
+}

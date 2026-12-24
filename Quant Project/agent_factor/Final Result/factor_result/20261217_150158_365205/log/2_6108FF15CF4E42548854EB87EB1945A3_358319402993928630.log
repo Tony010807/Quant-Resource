@@ -1,0 +1,351 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  2_6108FF15CF4E42548854EB87EB1945A3_358319402993928630.md
+研报编号  242 / 500
+开始时间  2026-12-18 15:49:14
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:49:14] 原文读取完成  25,093 字符（全文读取）
+[15:51:37] Discover  进入审核 28 个
+[15:53:32] Generalize_Review  审核通过 11 个
+[15:55:36] Quantify  完成量化 9 个
+
+最终因子
+  01. CementCoalCostSpreadExposure
+  02. CementPriceDemandExposure
+  03. CrudeOilLinkedCostExposure
+  04. CyclicalBuildingMaterialCashCostSpread
+  05. ElectronicClothPricingExposure
+  06. ForeignCurrencyLiabilityExposure
+  07. RegionalPrecipitationConstructionExposure
+  08. RovingSupplyPriceExposure
+  09. WaterproofAsphaltCostExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  381.44 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 9 个因子
+[Wind 字段目录] 9 个因子，4 张表，441 个字段
+[Wind 字段目录] 9 个因子，6 张表，465 个字段
+[Wind 字段目录] 4 个因子，6 张表，156 个字段
+[Wind 字段目录] 1 个因子，4 张表，139 个字段
+
+  [通过] CementCoalCostSpreadExposure
+         → AShareEODPrices、AShareIncome、AShareIssuingDatePredict、AShareSWIndustriesClass、AShareSalesSegment
+
+  [未通过] CementPriceDemandExposure
+         → 未匹配到表
+
+  [通过] CrudeOilLinkedCostExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass
+
+  [未通过] CyclicalBuildingMaterialCashCostSpread
+         → 未匹配到表
+
+  [通过] ElectronicClothPricingExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIssuingDatePredict、AShareSalesSegment
+
+  [未通过] ForeignCurrencyLiabilityExposure
+         → 未匹配到表
+
+  [未通过] RegionalPrecipitationConstructionExposure
+         → 未匹配到表
+
+  [通过] RovingSupplyPriceExposure
+         → AShareEODPrices、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+  [通过] WaterproofAsphaltCostExposure
+         → AShareEODPrices、AShareIncome、AShareIssuingDatePredict、AShareSWIndustriesClass、AShareSalesSegment
+
+[自动分组] 9 个因子 → 5 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/5 组] 2 个因子
+
+  CementCoalCostSpreadExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareFinancialIndicator
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频区域水泥价格 CEMENT_PRICE 和日频煤炭价格 COAL_PRICE：候选表均为财务、分部或指标表，未提供市场或行业价格序列，无法按交易日重建20日变化率。；缺少个股煤炭成本占水泥营业成本比例 COAL_COST_SHARE：候选表没有煤炭成本明细或分项成本结构。；AShareSalesSegment 仅提供 opdate 更新日期，未提供公告日或实际可得日期，无法按观察日已公告的最新报告期对齐分部收入占比。
+      补选后：AShareSalesSegment、AShareIncome、AShareFinancialIndicator、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频区域水泥价格 CEMENT_PRICE 和日频煤炭价格 COAL_PRICE：候选表均为财务、分部或指标表，未提供市场或行业价格序列，无法按交易日重建20日变化率。；缺少个股煤炭成本占水泥营业成本比例 COAL_COST_SHARE：候选表没有煤炭成本明细或分项成本结构。；AShareSalesSegment 仅有 opdate 更新日期，未提供公告日或实际可得日期，无法按观察日已公告的最新报告期对齐 CEMENT_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案直接要求日频区域水泥价格、煤炭价格和煤炭成本占营业成本比例，Wind候选表无法映射且分部数据缺少公告日。本方案改为使用AShareEODPrices与AShareSWIndustriesClass构建水泥和煤炭行业等权日收益作为日频代理，使用AShareIncome的营业成本/营业收入作为煤炭成本敏感度代理，使用AShareSalesSegment汇总水泥分部收入占比，并用AShareIssuingDatePredict确定已公告报告期。该调整更换了物理数据路径而非仅改窗口或参数，保留原文的水泥价格承压、煤炭成本上升和个股水泥业务敞口传导机制。
+      候选表：AShareEODPrices、AShareSWIndustriesClass、AShareIncome、AShareSalesSegment、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  WaterproofAsphaltCostExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频沥青价格 ASPHALT_PRICE：候选表未提供沥青市场价或行业价格序列，无法计算20日变化率。；AShareSalesSegment 未提供公告日或实际可得日期，仅有 opdate 更新日期，无法按观察日已公告最新报告期可靠对齐 WATERPROOF_REVENUE_SHARE。
+      补选后：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频沥青价格 ASPHALT_PRICE：候选表未提供沥青市场价或行业价格序列，无法计算20日变化率。；AShareSalesSegment 仅有 opdate 更新日期，未提供公告日或实际可得日期，无法按观察日已公告最新报告期对齐 WATERPROOF_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✓
+      调整：上一轮因缺少日频沥青价格且AShareSalesSegment无公告日而失败。本轮将缺失的日频沥青价格替换为申万石油石化行业成分股等权复权收盘价构造的日频油品成本代理，并用AShareIssuingDatePredict的实际披露日期对齐A股主营业务构成和利润表报告期；保留原名称、candidate_0008和防水业务成本暴露机制，解决日频价格输入与财务数据可得时点两个缺口。
+      候选表：AShareEODPrices、AShareSWIndustriesClass、AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/5 组] 4 个因子
+
+  CementPriceDemandExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频区域水泥价格 CEMENT_PRICE：候选表未提供区域水泥市场价或可对应的价格序列，无法计算20日变化率。；AShareSalesSegment 未提供公告日或实际可得日期，仅有 opdate 更新日期，不能满足按观察日已公告最新报告期对齐 CEMENT_REVENUE_SHARE 的可得时点要求。
+      补选后：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频区域水泥价格 CEMENT_PRICE：候选表未提供区域水泥市场价或可对应的价格序列，无法计算20日变化率。；AShareSalesSegment 仅有 opdate 更新日期，未提供公告日或实际可得日期，无法按观察日已公告的最新报告期对齐 CEMENT_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✗
+      原因：无法在不改变原投资机制的前提下构造日频可计算因子。Wind A股表索引没有水泥产品日频价格、区域水泥均价或可对应的水泥量价数据；AShareEODPrices 等仅为股票行情，不能替代水泥价格作为需求与盈利传导的日频观测。AShareSalesSegment 可用于提取水泥相关收入占比，但缺少可靠公告日，结合 AShareIssuingDatePredict 仍无法保证按观察日已公告的最新报告期对齐；若使用最新修订值会引入前视偏差。股票行业收益或成交量等代理会改变原机制为市场动量/情绪，而非原文的水泥价格与需求传导，故不强行构造。
+    [跳过] 2 个量化方案均无法匹配
+
+  CyclicalBuildingMaterialCashCostSpread
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareFinancialIndicator
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频主要产品价格 PRODUCT_PRICE（浮法玻璃、光伏玻璃或水泥等）：候选表未提供产品市场价序列，无法按交易日对齐。；缺少个股单位现金成本 CASH_COST_PER_UNIT：候选表没有产量、销量或单位成本口径，无法由营业成本总额可靠换算单位现金成本。；AShareSalesSegment 未提供公告日或实际可得日期，且有 opdate 更新日期，不能满足产品收入占比按观察日已公告最新报告期对齐的可得时点要求。
+      补选后：AShareSalesSegment、AShareIncome、AShareFinancialIndicator、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频主要产品价格 PRODUCT_PRICE（浮法玻璃、光伏玻璃或水泥等）：候选表未提供产品市场价序列，无法按交易日对齐。；缺少个股单位现金成本 CASH_COST_PER_UNIT：候选表没有产量、销量或单位成本口径，无法由营业成本总额可靠换算单位现金成本。；AShareSalesSegment 仅有 opdate 更新日期，未提供公告日或实际可得日期，无法按观察日已公告的最新报告期对齐 PRODUCT_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✗
+      原因：无法在保留“玻璃产品价格相对个股现金成本的溢价决定盈利与出清压力”这一经济机制的前提下构造日频截面因子。Wind 表索引不提供浮法玻璃、光伏玻璃等产品的日频市场价格序列，也不提供个股产量、销量或单位现金成本口径；仅用营业成本总额或毛利率等低频财务字段无法得到日频产品价格与现金成本的价差。若改用个股股价、成交额、估值或资金流等日频变量作为替代，将不再是原文的产品价格—现金成本机制，属于无关变量替换。因此该候选只有低频盈利/成本信息，缺少真实日频观测参与信号计算，按低频率机制淘汰。；无法在保留“周期建材价格下跌和亏损推动冷修、停产、产能退出，供给收缩后价格与盈利修复”这一经济机制的前提下构造日频截面因子。该机制要求日频或可日频代理的水泥、玻璃产品价格，以及个股产能、成本曲线和区域敞口等截面变量；Wind 表索引没有产品价格序列、产线冷修/停产/退出事件的结构化日频记录，也没有可用于换算单位现金成本或产能敞口的完整字段。AShareIssuingDatePredict 只能改善报告期可得时点，不能提供产品价格或产能事件日频观测。若仅用股价、行业分类或低频财务指标拼接，无法体现同一产品价格冲击…
+    [跳过] 2 个量化方案均无法匹配
+
+  ForeignCurrencyLiabilityExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareBalanceSheet、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频主要外币兑人民币汇率 FOREIGN_CURRENCY_EXCHANGE_RATE：候选表未提供外汇市场行情序列，无法计算20日变化率。；缺少个股净外币负债占总资产或净资产比例 NET_FOREIGN_LIABILITY_SHARE：AShareBalanceSheet 仅有外币报表折算差额等汇总项，未提供按币种的外币负债、外币资产或净敞口明细。
+      补选后：AShareBalanceSheet、AShareIncome、AShareFinancialExpense
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频主要外币兑人民币汇率 FOREIGN_CURRENCY_EXCHANGE_RATE：候选表未提供外汇市场行情序列，无法计算20日变化率。；缺少个股净外币负债占总资产或净资产比例 NET_FOREIGN_LIABILITY_SHARE：AShareBalanceSheet 仅有外币报表折算差额等汇总项，未提供按币种的外币负债、外币资产或净敞口明细。
+
+    [方案 2/3] Quantify ✗
+      原因：本候选的核心机制是：外币负债敞口在汇率变动下产生汇兑损益，经由财务费用或其他综合收益(OCI)影响净利润和净资产；量化需要两个必要条件同时成立：(1) 可日频观测的汇率冲击，且该冲击须与该股敞口币种匹配；(2) 每只股票可观测的净外币负债(或净外币敞口)占比。经对 Wind A 股表索引逐项核查：索引仅含 A 股行情、资金流、财务、股本、评级、事件等 98 张 A 股表，没有任何外汇行情表(如人民币兑美元/欧元/非洲本币汇率序列)。因此无法构造与外币负债币种匹配的日频汇率变动；若改用个股日收益率、市场指数收益率或海外收入占比组合等 A 股内部序列冒充“汇率冲击”，其经济含义分别退化为动量、市场贝塔或静态结构因子，属于用无关变量制造日频变化，违背原文“汇率变动×外币敞口→汇兑损益”的因果链，不予采用。同时，AShareBalanceSheet 仅提供外币报表折算差额等汇总项，不含按币种拆分的外币负债、外币资产及净敞口明细，无法计算个股净外币负债占比；上一轮(Wind_Mapping, plan 1)已就 FOREIGN_CURRENCY_EXCHANGE_RATE 与 NET_FOREI…
+    [跳过] 2 个量化方案均无法匹配
+
+  RegionalPrecipitationConstructionExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频区域降水量 DAILY_PRECIPITATION 和同日历史均值 PRECIP_CLIMATOLOGY：候选表未提供气象数据序列，无法按交易日计算30日异常累计。；缺少可靠的主要经营区域收入占比 REGION_REVENUE_SHARE：AShareSalesSegment 未提供明确的地区维度标识及公告日或实际可得日期，无法按观察日已公告最新报告期对齐。
+      补选后：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频区域降水量 DAILY_PRECIPITATION 和同日历史均值 PRECIP_CLIMATOLOGY：候选表未提供气象数据序列，无法按交易日计算30日异常累计。；缺少可靠的主要经营区域收入占比 REGION_REVENUE_SHARE：AShareSalesSegment 未提供明确的地区维度标识及公告日或实际可得日期，无法按观察日已公告最新报告期对齐。
+
+    [方案 2/3] Quantify ✗
+      原因：计划1已确认 Wind 候选表不提供日频区域降水量及同日历史均值，也不提供可按公告日对齐的主要经营区域收入占比；本次复核可用表仍无天气/施工节奏日频序列。用价格、成交、资金流或行业分类替代会把降水冲击机制改为市场交易行为，不能保留原文经济机制；AShareSalesSegment 无明确地区维度及公告时点，AShareRegional/IndustriesClass 仅公司地域或行业归属，不是区域收入敞口。因此无法构造同一交易日逐股可比较的日频因子，且不得重复仅换窗口或换字段的失败方案。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 3/5 组] 1 个因子
+
+  CrudeOilLinkedCostExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareIncome、AShareFinancialIndicator
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频原油价格 CRUDE_OIL_PRICE：候选表未提供原油期货或现货价格序列，无法计算20日变化率。；缺少个股原油系原材料成本占营业成本比例 CRUDE_LINKED_COST_SHARE：AShareIncome 仅提供营业成本总额，AShareFinancialIndicator 未提供按原材料品类的成本拆分明细。；AShareIncome 与 AShareFinancialIndicator 可提供报告期和公告日，但核心日频油价缺口导致无法按定义重建因子。
+      补选后：AShareIncome、AShareFinancialIndicator
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频原油价格 CRUDE_OIL_PRICE：候选表未提供原油期货或现货价格序列，无法计算20日变化率。；缺少个股原油系原材料成本占营业成本比例 CRUDE_LINKED_COST_SHARE：AShareIncome 仅提供营业成本总额，AShareFinancialIndicator 未提供按原材料品类的成本拆分明细。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1失败原因是Wind A股表索引缺少日频原油价格和个股原油系原材料成本占比。本方案用AShareEODPrices与AShareIndustriesClass构造原油相关行业等权日频价格篮子作为油价代理，用AShareIncome的营业收入和营业成本计算季度毛利率，并以毛利率对油价代理的滚动OLS敏感度替代不可得的原材料成本占比。经济机制仍为原油成本冲击向毛利率传导，日频油价代理仍每日改变信号，个股差异来自各自历史毛利率敏感度；不按行业筛选目标股票。
+      候选表：AShareEODPrices、AShareIndustriesClass、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/5 组] 1 个因子
+
+  ElectronicClothPricingExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareFinancialIndicator
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频电子布价格 ELECTRONIC_CLOTH_PRICE：候选表未提供7628电子布、薄布或其他电子布市场报价序列，无法计算20日变化率。；AShareSalesSegment 未提供公告日或实际可得日期，仅有 opdate 更新日期，无法按观察日已公告最新报告期可靠对齐 ELECTRONIC_CLOTH_REVENUE_SHARE。
+      补选后：AShareSalesSegment、AShareIncome、AShareFinancialIndicator、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频电子布价格 ELECTRONIC_CLOTH_PRICE：候选表未提供7628电子布、薄布或其他电子布市场报价序列，无法计算20日变化率。；AShareSalesSegment 仅有 opdate 更新日期，未提供公告日或实际可得日期，无法按观察日已公告的最新报告期对齐 ELECTRONIC_CLOTH_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✓
+      调整：针对上一轮缺少日频电子布报价和公告日对齐的缺口：不再要求不可得的电子布现货报价，改用AShareEODPrices中同行业电子布敞口股票的20日平均复权价格变化率作为市场隐含价格冲击代理；使用AShareIssuingDatePredict的实际披露日期对齐AShareSalesSegment/AShareIncome的最新报告期，解决公告日缺失；新增AShareIndustriesClass用于动态构建同行业peer组，避免固定代码清单。
+      候选表：AShareEODPrices、AShareSalesSegment、AShareIncome、AShareIssuingDatePredict、AShareIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 5/5 组] 1 个因子
+
+  RovingSupplyPriceExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少日频粗纱或玻纤纱价格 ROVING_PRICE：候选表未提供粗纱市场报价序列，无法计算20日变化率。；AShareSalesSegment 未提供公告日或实际可得日期，仅有 opdate 更新日期，无法按观察日已公告最新报告期可靠对齐 ROVING_REVENUE_SHARE。
+      补选后：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频粗纱或玻纤纱价格 ROVING_PRICE：候选表未提供粗纱市场报价序列，无法计算20日变化率。；AShareSalesSegment 仅有 opdate 更新日期，未提供公告日或实际可得日期，无法按观察日已公告最新报告期对齐 ROVING_REVENUE_SHARE。
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：本轮按校验意见补充具体调整依据：不再要求Wind中不存在的日频粗纱报价，保留上一轮已采用的日频市场隐含代理；用AShareSalesSegment与AShareIncome同报告期收入构造个股粗纱收入份额；用AShareIssuingDatePredict实际披露日确定观察日可得报告期，解决计划1公告日缺口；用AShareEODPrices计算剔除自身的粗纱暴露股票同业20日平均收益，提供日频变化。因子名称、candidate_0004和经济机制不变。
+      候选表：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 9 个因子｜首方案通过 0｜重构通过 5｜跳过 4｜失败 0
+[阶段耗时] 710.84 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/5] CementCoalCostSpreadExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] CementCoalCostSpreadExposure  字段映射  ReviewBlocked: AShareIncome 含 statement_type 字段但实现完全未使用，同一报告期可能存在合并报表与母公司报表等多口径记录，去重时按排序任意保留一条，可能取到非合并口径的 oper_rev / less_oper_cost，导致成本率与收入占比错误。应依据业务口径将财务数据统一为合并报表口径后再取值。
+  因子耗时  306.68 秒
+
+[因子 2/5] CrudeOilLinkedCostExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] CrudeOilLinkedCostExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  950.02 秒
+
+[因子 3/5] ElectronicClothPricingExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] ElectronicClothPricingExposure  Python 生成  静态校验，详见 factor.json
+  因子耗时  817.51 秒
+
+[因子 4/5] RovingSupplyPriceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  459.80 秒
+
+[因子 5/5] WaterproofAsphaltCostExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] WaterproofAsphaltCostExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  951.46 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3485.55 秒
+
+四、全量因子计算
+================================================================
+[17:05:32] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] RovingSupplyPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareIssuingDatePredict__s_stm_actual_issuingdate
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] RovingSupplyPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  38.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 28  审核通过 11  量化 9
+  代码生成    保存 1  跳过 5  失败 3
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 468,242  输出 797,126  合计 1,265,368
+  总耗时      4615.95 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[14:00:58] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] RovingSupplyPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareIssuingDatePredict__s_stm_actual_issuingdate
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] RovingSupplyPriceExposure  MemoryError: Unable to allocate 63.8 MiB for an array with shape (8359713, 1) and data type float64
+
+  [阶段耗时] 四、全量因子计算  2.49 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 28  审核通过 11  量化 9
+  代码生成    保存 1  跳过 5  失败 3
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 468,242  输出 797,126  合计 1,265,368
+  总耗时      2.58 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[20:40:55] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] RovingSupplyPriceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareIssuingDatePredict__s_stm_actual_issuingdate
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] RovingSupplyPriceExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  34.01 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 28  审核通过 11  量化 9
+  代码生成    保存 1  跳过 5  失败 3
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 468,242  输出 797,126  合计 1,265,368
+  总耗时      34.09 秒
+================================================================

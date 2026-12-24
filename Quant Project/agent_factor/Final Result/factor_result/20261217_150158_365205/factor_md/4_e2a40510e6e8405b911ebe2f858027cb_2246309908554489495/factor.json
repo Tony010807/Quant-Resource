@@ -1,0 +1,424 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 18,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 16,
+    "started": 1797660064.7343593,
+    "tokens": "输入 59,602  输出 43,718  合计 103,320"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "人民币汇率影响",
+      "mechanism": "人民币升值是公司业绩下滑的因素之一，可能通过汇兑收益减少或境外收入折算下降影响利润。",
+      "causal_chain": "原文将人民币升值列为业绩下滑原因；传导路径为人民币升值→汇兑收益减少或境外收入折算下降→财务费用及收入端承压→净利润下降；预期含义为人民币贬值则形成正向对冲，汇率企稳则利润压力减轻。",
+      "observable_variables": [
+        "人民币汇率",
+        "财务费用",
+        "境外收入",
+        "汇兑损益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s3"
+        },
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "人民币汇率有日频公开数据，原文明确人民币升值为业绩拖累因素；可通过境外收入占比、外币资产负债或汇兑损益敏感度形成个股敞口差异，传导链成立。",
+      "generalization": {
+        "core_mechanism": "人民币升值→境外收入折算下降或汇兑收益减少/外币负债重估损失→财务费用和利润承压；贬值则反向。",
+        "generalized_logic": "适用于有境外收入、外币资产/负债或汇兑损益暴露的上市公司；用日频汇率变动乘以个股汇率敞口，形成对预期盈利影响的截面差异。",
+        "removed_constraints": [
+          "解除仅限原文案例公司的限制，推广到具备汇率敞口数据的股票。",
+          "解除仅限航空材料行业的限制，汇率敞口机制跨行业适用。",
+          "解除仅限人民币兑美元单一货币对的限制，可按多币种或汇率指数扩展。"
+        ],
+        "retained_constraints": [
+          "必须保留汇率变动通过境外收入折算、汇兑损益或外币资产负债影响利润的传导。",
+          "必须保留个股汇率敞口差异，否则只剩市场共同汇率值。",
+          "必须使用真实日频汇率观测，不能以季度财务数据插值代替。"
+        ],
+        "proxies": [
+          "日频人民币兑美元即期/远期汇率或一篮子汇率指数；捕捉汇率变动方向和幅度。",
+          "个股境外收入占比、外币资产/负债占比、历史汇兑损益敏感度作为敞口代理；捕捉个股暴露差异，失效于套保充分、境外收入占比低或汇率与经营脱钩的公司。"
+        ],
+        "daily_driver": "每日汇率变动（如CNY/USD即期或远期收益率）。",
+        "cross_section": "各股境外收入占比、外币资产负债敞口和汇兑损益敏感度不同，导致同一日汇率变动下预期盈利影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "产品价格下降压缩毛利率，是公司业绩下滑的主要因素之一。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "产品价格下降→毛利率下降→归母净利润承压的机制成立，但产品价格、销售毛利率和归母净利同比均为公司/季度财务口径，缺乏与机制直接相关的真实日频来源；若改用商品价格代理会改变产品口径，无法直接形成同日个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "产品结构变化导致综合毛利率下降，高毛利业务占比下降或低毛利业务占比上升会稀释盈利能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "产品结构、分业务收入及毛利率来自定期报告，非每日新增观测；无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "海外市场开拓带来境外收入快速增长，但境外毛利率显著低于境内，收入结构变化对综合毛利率形成稀释。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "境外收入同比和境外毛利率为定期报告数据，非日频；境外收入增长与低毛利稀释机制无法用每日新增观测刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "境内业务收入下降且毛利率下降，是公司整体业绩的主要拖累。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "境内收入同比和毛利率为季度数据，非日频；无法形成同日个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "航空成品件收入增长但毛利率下降，收入增长未能同步转化为利润增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "航空成品件收入同比和毛利率为分部季度数据，非日频；无法形成同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "基础材料业务收入下降且毛利率大幅下降，核心业务量价齐跌拖累整体盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "基础材料收入同比和毛利率为分部季度数据，非日频；无法形成同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "非航空成品件收入快速增长且毛利率提升，但毛利率绝对值仅14.19%，低毛利业务占比上升可能稀释综合毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "非航空成品件收入同比和毛利率为分部季度数据，非日频；无法形成同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "加工服务业务收入下降且毛利率大幅下降，对整体业绩形成拖累。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "加工服务收入同比和毛利率为分部季度数据，非日频；无法形成同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "三项费用率同比上升，叠加毛利率下降，导致销售净利率下降，侵蚀公司盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "费用和净利率为季度财务数据，非日频；费用率上升传导至净利率的机制无法用每日新增观测刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "研发费用同比减少，原文称公司在研发投入上进行了优化调整，短期可支撑利润，但需关注长期竞争力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "研发费用同比为季度数据，且研发削减对长期竞争力的影响缺乏日频观测；无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "上半年受产品交付节奏、结构调整等影响，下半年预期有所恢复，全年盈利预测基于下半年改善假设。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "下半年恢复为分析师预测/定性判断，依赖交付节奏等低频或不可观测变量；无日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "“十五五”培育第二增长曲线，聚焦民机、燃机产业，推进民机用材料适航认证和低空领域研发，打开新增长空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "第二增长曲线为长期产业布局和认证进展，事件稀疏且非日频；无法形成每日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "A330TRENT700发动机尾喷内环防火封严PMA项目获得零部件制造人批准书，13个件号进入批量供货，带来维修市场收入增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "PMA批准和批量供货为公司特定事件，事件日期稀疏且无标准化日频截面数据；不能仅凭单一公司事件推广为每日因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "霍尼韦尔颁发“2026年度亚太区供应链整合卓越奖”，公司入选首批原材料认证供应商，有助于获取国际订单并推动境外收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "国际客户认证/奖项为离散事件，缺乏标准化日频来源；境外收入为季度数据，无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "公司开展超大尺寸机匣研制，属于新产品研发，未来可能形成收入增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "超大尺寸机匣研制为研发进展，低频且不可日频观测；无法形成每日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0017",
+      "mechanism": "预计2026/2027/2028年归母净利润为5.91/6.64/7.42亿元，对应PE为38/34/30倍，盈利增长推动估值消化，维持“强烈推荐”评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是盈利预测、PE/PB和评级，未独立论证盈利增长到估值的可检验传导；且预测/评级非日频新增观测，不能作为因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "扩产节奏和订单获取是收入增长的关键驱动，不及预期将导致业绩下修；财务预测显示资本支出和固定资产增加，产能建设支撑未来收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "扩产进度、资本支出和订单为季度/公告低频数据，非日频；无法形成同日个股可比差异。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "RMBDepreciationFXExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的核心机制要求日频人民币兑美元汇率变动作为共同冲击，再乘以个股境外收入与汇兑损益敞口形成截面差异。但本次 Wind A 股表索引中没有任何表提供人民币兑美元即期汇率日收盘价或可替代的日频汇率字段；AShareSalesSegment、AShareFinancialExpense、AShareIncome 仅提供低频财务数据，AShareIssuingDatePredict 仅用于公告可得性判断，均不能生成日频汇率收益率。若改用个股日收益率、换手率或财务费用水平作为驱动，会改变原文的汇率传导机制，属于无关代理；若仅用低频财务数据，则没有真实日频观测参与信号计算或触发判断。因此无法在保持原经济机制和日频截面要求的前提下构造可计算因子，按规则拒绝而非强凑。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "人民币汇率有日频公开数据，原文明确人民币升值为业绩拖累因素；可通过境外收入占比、外币资产负债或汇兑损益敏感度形成个股敞口差异，传导链成立。",
+          "generalization": {
+            "core_mechanism": "人民币升值→境外收入折算下降或汇兑收益减少/外币负债重估损失→财务费用和利润承压；贬值则反向。",
+            "generalized_logic": "适用于有境外收入、外币资产/负债或汇兑损益暴露的上市公司；用日频汇率变动乘以个股汇率敞口，形成对预期盈利影响的截面差异。",
+            "removed_constraints": [
+              "解除仅限原文案例公司的限制，推广到具备汇率敞口数据的股票。",
+              "解除仅限航空材料行业的限制，汇率敞口机制跨行业适用。",
+              "解除仅限人民币兑美元单一货币对的限制，可按多币种或汇率指数扩展。"
+            ],
+            "retained_constraints": [
+              "必须保留汇率变动通过境外收入折算、汇兑损益或外币资产负债影响利润的传导。",
+              "必须保留个股汇率敞口差异，否则只剩市场共同汇率值。",
+              "必须使用真实日频汇率观测，不能以季度财务数据插值代替。"
+            ],
+            "proxies": [
+              "日频人民币兑美元即期/远期汇率或一篮子汇率指数；捕捉汇率变动方向和幅度。",
+              "个股境外收入占比、外币资产/负债占比、历史汇兑损益敏感度作为敞口代理；捕捉个股暴露差异，失效于套保充分、境外收入占比低或汇率与经营脱钩的公司。"
+            ],
+            "daily_driver": "每日汇率变动（如CNY/USD即期或远期收益率）。",
+            "cross_section": "各股境外收入占比、外币资产负债敞口和汇兑损益敏感度不同，导致同一日汇率变动下预期盈利影响不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "RMBDepreciationFXExposure",
+            "entity": "A股上市公司中具备日频人民币兑美元汇率、已公告境外收入金额、营业收入金额和汇兑损益数据的股票",
+            "family": "汇率敞口",
+            "logic": "原文将人民币升值列为业绩下滑原因，传导路径为人民币升值导致境外收入折算下降或汇兑收益减少，从而收入和财务费用端承压；人民币贬值则反向改善。因子用日频人民币兑美元汇率变动乘以个股汇率敞口，个股差异来自境外收入占比和汇兑损益相对收入规模，同一汇率冲击下高敞口股票预期盈利受益于人民币贬值更多，因此信号越高预期收益越高。",
+            "formula": "pct_change(FX_SPOT_RATE,1) * ((FOREIGN_REVENUE_AMOUNT + EXCHANGE_GAIN_LOSS) / OPERATING_REVENUE)",
+            "operators": {
+              "PCT_CHANGE": "对共同的日频汇率序列计算一阶简单收益率，窗口为1个可用交易日，min_periods=2；不做个股分组；若前一可用汇率缺失则结果缺失；FX_SPOT_RATE定义为人民币兑美元汇率（CNY per USD），收益率正表示人民币贬值。"
+            },
+            "inputs": {
+              "FX_SPOT_RATE": "人民币兑美元即期汇率日收盘价，单位为CNY/USD，日频；按A股观察日取当日或最近可得收盘值，缺失时不插值。",
+              "FOREIGN_REVENUE_AMOUNT": "公司最新已公告报告期的境外/海外地区主营业务收入金额，与营业收入同币种同口径；按公告日期判断观察日是否可得，缺失则为缺失。",
+              "EXCHANGE_GAIN_LOSS": "公司最新已公告报告期的汇兑损益金额，正数为汇兑收益、负数为汇兑损失；按公告日期判断观察日是否可得，缺失则为缺失。",
+              "OPERATING_REVENUE": "公司最新已公告报告期的合并营业收入金额，用作境外收入和汇兑损益的规模分母；按公告日期判断观察日是否可得，非正或缺失时因子缺失。"
+            },
+            "daily_update_variables": [
+              "FX_SPOT_RATE"
+            ],
+            "daily_change_mechanism": "每个A股交易日更新人民币兑美元汇率收盘价，汇率日收益率随之变化；在个股境外收入和汇兑损益敞口按公告日对齐后，新的日频汇率观测会改变信号值，固定敞口下也能产生日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率使用当日或最近可得日收盘，日收益率为1个可用交易日；境外收入、汇兑损益和营业收入使用观察日已公告可得的最新报告期快照，不做插值或未来回填。",
+            "comparison": "比较同一观察日各股由人民币贬值收益率乘以其境外收入与汇兑损益敞口得到的预期盈利敏感度；数值越高表示人民币贬值对该股盈利的相对正面影响越大，越低或为负表示受益越小或受损。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅说明人民币升值对案例公司业绩形成压力，未给出统一汇率敞口公式；本因子用境外收入金额加汇兑损益再除以营业收入作为个股汇率敞口代理，属于研究约定。",
+              "假设人民币兑美元汇率变动可通过境外收入折算和汇兑损益渠道影响公司盈利；未显式建模套期保值、外币债务结构、定价传导和利润率的差异。",
+              "境外收入按地区或海外口径披露；若公司未披露可用的境外收入拆分或汇兑损益明细，则因子缺失而不以零替代。",
+              "财务数据必须按公告日期对齐，只有观察日之前已公告的数值才可使用；缺公告日期的记录视为不可用，避免前视偏差。",
+              "汇率使用公开日频即期收盘数据并按A股交易日对齐；汇率市场休市时沿用最近可得收盘仅用于计算日收益，若前一可用汇率缺失则信号缺失。",
+              "2020-01-01之前原始记录不读取，历史和报告期窗口不足时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按地区或境外/海外口径拆分的主营业务收入金额，含报告期与公告日期；取观察日已公告可得的最新报告期值，不使用未来修正值回填。"
+                ]
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "汇兑损益金额，正数为汇兑收益、负数为汇兑损失，含报告期与公告日期；取观察日已公告可得的最新报告期值。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "合并口径营业收入金额，含报告期与公告日期；取与境外收入、汇兑损益相同或最近可得报告期的已公告值，作为敞口分母。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "2710e6c15564ca535312dd8ac8597030745e6a77c704e227888e85e18990a25b"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "FX_SPOT_RATE：候选表 AShareSalesSegment、AShareFinancialExpense、AShareIncome 均无人民币兑美元即期汇率日收盘价字段，无法构建日频汇率收益率。",
+                "FOREIGN_REVENUE_AMOUNT：AShareSalesSegment 仅有主营业务项目、主营业务收入、报告期和 opdate 更新日期，缺少公告日期/实际可得日期字段；opdate 不能替代公告日，无法按定义判断观察日已公告可得的最新报告期境外收入。",
+                "由于日频汇率驱动变量和按公告日可得的境外收入均缺失，必需输入无法完整重建，按规则不返回部分映射。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：FX_SPOT_RATE：候选表 AShareSalesSegment、AShareFinancialExpense、AShareIncome 均无人民币兑美元即期汇率日收盘价字段，无法构建日频汇率收益率。；FOREIGN_REVENUE_AMOUNT：AShareSalesSegment 仅有主营业务项目、主营业务收入、报告期和 opdate 更新日期，缺少公告日期/实际可得日期字段；opdate 不能替代公告日，无法按定义判断观察日已公告可得的最新报告期境外收入。；由于日频汇率驱动变量和按公告日可得的境外收入均缺失，必需输入无法完整重建，按规则不返回部分映射。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按地区或境外/海外口径拆分的主营业务收入金额及报告期；需结合定期报告实际披露日期判断观察日是否已公告可得，opdate 不得替代公告日；仅使用观察日已公告的最新报告期值，缺失不补零。"
+              ]
+            },
+            {
+              "table": "AShareFinancialExpense",
+              "requirements": [
+                "汇兑损益金额，正数为汇兑收益、负数为汇兑损失，含报告期；需按公告日期/实际可得日期判断观察日是否可得，取观察日已公告的最新报告期值。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "合并口径营业收入金额及报告期；需按公告日期/实际可得日期判断观察日是否可得，取与境外收入、汇兑损益相同或最近可得报告期的已公告值，作为敞口分母；非正或缺失时因子缺失。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际披露日期、报告期和证券代码；用于判断境外收入、汇兑损益和营业收入在观察日是否已公告可得，优先使用实际披露日期，不用预计日期替代；缺失实际披露日期的报告期视为不可用。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "FX_SPOT_RATE：候选表 AShareSalesSegment、AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict 均未提供人民币兑美元即期汇率日收盘价或可替代的日频汇率字段，无法构建日频汇率收益率；日频驱动变量缺失，因子无法按定义计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：FX_SPOT_RATE：候选表 AShareSalesSegment、AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict 均未提供人民币兑美元即期汇率日收盘价或可替代的日频汇率字段，无法构建日频汇率收益率；日频驱动变量缺失，因子无法按定义计算。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的核心机制要求日频人民币兑美元汇率变动作为共同冲击，再乘以个股境外收入与汇兑损益敞口形成截面差异。但本次 Wind A 股表索引中没有任何表提供人民币兑美元即期汇率日收盘价或可替代的日频汇率字段；AShareSalesSegment、AShareFinancialExpense、AShareIncome 仅提供低频财务数据，AShareIssuingDatePredict 仅用于公告可得性判断，均不能生成日频汇率收益率。若改用个股日收益率、换手率或财务费用水平作为驱动，会改变原文的汇率传导机制，属于无关代理；若仅用低频财务数据，则没有真实日频观测参与信号计算或触发判断。因此无法在保持原经济机制和日频截面要求的前提下构造可计算因子，按规则拒绝而非强凑。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "de08b958acd7ebdef74e94dc6d7bd8b4813b550fa24a205b13cb58db815cfea7",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T060708_264541Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "de08b958acd7ebdef74e94dc6d7bd8b4813b550fa24a205b13cb58db815cfea7",
+    "source_line_count": 345,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 0,
+    "Semantic_Review": 0,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "4_e2a40510e6e8405b911ebe2f858027cb_2246309908554489495.md",
+  "source_index": 299
+}

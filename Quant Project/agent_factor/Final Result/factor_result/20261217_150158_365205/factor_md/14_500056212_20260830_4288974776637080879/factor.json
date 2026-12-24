@@ -1,0 +1,810 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 6,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797501486.4813714,
+    "tokens": "输入 187,088  输出 83,493  合计 270,581"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "锦江航运区域集装箱航运业务",
+      "mechanism": "上半年箱量增长高于收入增速，但运力增加推高营业成本且成本增速快于收入，导致利润端同比回落；量增仅部分对冲运价压力。",
+      "causal_chain": "原文判断上半年区域航线处于“量增价承压”状态：集装箱承运总箱量145.57万TEU、同比+11.16%，营业收入37.22亿元、同比+10.16%，营业成本同比+17.36%快于收入，归母净利润7.51亿元、同比-5.43%。投资含义：公司盈利取决于箱量增长、运价水平与运力扩张带来的成本增速之间的剪刀差，成本增速超过收入增速时利润承压。",
+      "observable_variables": [
+        "集装箱承运总箱量（万TEU）及同比",
+        "营业收入及同比",
+        "营业成本及同比",
+        "归母净利润及同比",
+        "运力规模"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确箱量、收入、成本增速差影响利润，属于盈利驱动机制；可用日频区域运价、燃油价格、港口拥堵等代理收入与成本压力；不同航运公司区域航线收入占比、运力与燃油成本敞口不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "区域航线箱量增长、运价水平与运力扩张带来的成本增速之间的剪刀差决定盈利；成本增速快于收入增速时利润承压。",
+        "generalized_logic": "适用于具备区域集装箱航线收入、运力、燃油成本等披露的上市航运公司；以公司区域航线收入敞口和成本结构为权重，将日频运价与成本代理映射为个股盈利压力。",
+        "removed_constraints": [
+          "解除仅限锦江航运的公司范围，保留区域集装箱航运业务口径",
+          "解除仅限2026H1的案例窗口，改为按日频可用数据滚动计算",
+          "解除仅限单一公司箱量/收入/成本同比的披露形式，允许用航线收入占比和运力敞口代理"
+        ],
+        "retained_constraints": [
+          "必须能识别公司区域航线收入或运力敞口",
+          "必须能获得与区域运价和燃油/运营成本相关的日频或高频代理",
+          "成本增速快于收入增速时利润承压的方向不可改变"
+        ],
+        "proxies": [
+          "区域集装箱运价指数（如东南亚/日本航线）作为收入价格代理；局限是航线口径和公司实际运价可能不完全一致",
+          "燃油价格/bunker价格作为运营成本代理；局限是燃油成本占比和传导时滞因公司而异",
+          "港口拥堵/船期延误指标作为有效运力与成本压力代理；局限是可能同时影响运价和成本"
+        ],
+        "daily_driver": "每日新增的区域运价指数、燃油价格、港口拥堵/船期延误等观测，用于刻画收入价格与成本压力的边际变化。",
+        "cross_section": "各公司区域航线收入占比、运力规模、燃油成本占比和航线结构不同，导致同一日运价/成本冲击对利润的敏感度不同。"
+      }
+    },
+    {
+      "entity": "锦江航运传统东北亚及两岸航线",
+      "mechanism": "上海-日本、上海-两岸间航线市场占有率保持行业第一，传统东北亚和两岸航线基本盘稳定，提供稳定箱量和收入基础。",
+      "causal_chain": "原文指出公司传统东北亚、两岸航线基本盘保持稳定，上海-日本、上海-两岸间航线市场占有率继续保持行业第一。投资含义：成熟航线的份额优势有助于抵御区域运价波动，但增长弹性相对有限，需结合航线箱量和收入验证。",
+      "observable_variables": [
+        "上海-日本航线市场占有率",
+        "上海-两岸间航线市场占有率",
+        "传统东北亚航线箱量",
+        "两岸航线箱量",
+        "传统航线收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文提出成熟航线份额优势可抵御运价波动，属于防御性/稳定性机制；可用日频航线运价波动和拥堵代理外部压力，以公司航线市占率作为敞口；不同公司航线市占率和收入稳定性不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "在成熟区域航线中拥有高市场占有率和稳定箱量基础的公司，对运价波动的盈利敏感度较低，防御性更强。",
+        "generalized_logic": "适用于披露航线市占率、航线收入或箱量结构的航运公司；以市占率/收入稳定性作为防御敞口，以日频运价波动作为冲击变量。",
+        "removed_constraints": [
+          "解除仅限锦江航运上海-日本、上海-两岸航线的范围",
+          "解除仅限2026H1的案例窗口",
+          "解除仅限“行业第一”的绝对排名，改为连续市占率或相对份额"
+        ],
+        "retained_constraints": [
+          "必须能获得公司航线市占率或可比的航线收入/箱量份额",
+          "必须能获得对应航线的日频运价波动或拥堵压力代理",
+          "机制方向仍是高份额/稳定基础降低盈利波动"
+        ],
+        "proxies": [
+          "航线市占率作为防御敞口；局限是披露频率低且口径可能变化",
+          "航线收入占比/箱量稳定性作为市占率的辅助代理；局限是低频",
+          "日频航线运价波动率作为外部压力代理；局限是不能完全代表公司实际合同价"
+        ],
+        "daily_driver": "每日新增的对应航线运价波动、港口拥堵和船期延误观测，用于刻画成熟航线面临的外部压力。",
+        "cross_section": "各公司航线市占率、航线收入占比和合同结构不同，导致同一日运价波动对盈利稳定性的影响不同。"
+      }
+    },
+    {
+      "entity": "锦江航运东南亚航线（泰国丝路快航、韩国-印尼航线）",
+      "mechanism": "东南亚航线箱量持续增长且盈利能力保持较强韧性，泰国丝路快航运营反馈良好，公司自行投船经营韩国-印尼航线，第二增长极进一步凸显。",
+      "causal_chain": "原文判断东南亚业务是第二增长极：泰国丝路快航运营反馈良好，韩国-印尼航线自行投船经营，东南亚航线箱量持续增长、盈利能力保持较强韧性。投资含义：东南亚航线扩张和盈利韧性可对冲传统航线压力，提升公司成长性和盈利稳定性。",
+      "observable_variables": [
+        "东南亚航线箱量",
+        "泰国丝路快航运营反馈",
+        "韩国-印尼航线运力/箱量",
+        "东南亚航线盈利能力",
+        "东南亚航线收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s27"
+        },
+        {
+          "source_id": "report_s29"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将东南亚航线箱量增长和盈利韧性视为第二增长极，属于成长/盈利稳定性机制；可用日频东南亚运价、港口拥堵和运力部署代理；不同公司东南亚收入占比和运力扩张不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "东南亚航线箱量扩张和盈利韧性可对冲传统航线压力，提升公司成长性和盈利稳定性。",
+        "generalized_logic": "适用于披露东南亚航线收入、箱量或运力部署的航运公司；以东南亚收入占比和运力扩张为敞口，以日频区域运价/拥堵为驱动。",
+        "removed_constraints": [
+          "解除仅限锦江航运泰国丝路快航、韩国-印尼航线的范围",
+          "解除仅限2026H1的案例窗口",
+          "解除“第二增长极”的单一公司叙事，改为可比的东南亚航线增长敞口"
+        ],
+        "retained_constraints": [
+          "必须能识别公司东南亚航线收入或运力敞口",
+          "必须能获得东南亚区域运价/港口拥堵的日频或高频代理",
+          "机制方向仍是东南亚增长和盈利韧性对冲传统航线压力"
+        ],
+        "proxies": [
+          "东南亚集装箱运价指数作为收入价格代理；局限是航线覆盖和公司实际运价可能不一致",
+          "AIS/船期等运力部署数据作为箱量扩张代理；局限是数据可得性和口径",
+          "港口拥堵/准班率作为运营反馈代理；局限是定性“反馈良好”难以直接量化"
+        ],
+        "daily_driver": "每日新增的东南亚区域运价、港口拥堵、船期和运力部署观测。",
+        "cross_section": "各公司东南亚航线收入占比、运力扩张速度和航线组合不同，导致同一日区域运价/拥堵冲击的盈利弹性不同。"
+      }
+    },
+    {
+      "entity": "亚洲区域内集装箱海运市场（东南亚运价）",
+      "mechanism": "亚洲区域内集装箱贸易量增长快于全球，而3,000TEU以下主力支线船新交付占现有运力比例低、21年以上船龄运力占比较高，中期供给约束明显，支撑东南亚现货运价向上弹性。",
+      "causal_chain": "原文数据：2026H1亚洲区域内集装箱海运贸易量同比+9.9%，明显快于全球集装箱贸易量+5.0%；3,000TEU以下主力支线船上半年新交付仅占现有运力约1.14%，21年以上船龄运力占比约30%。投资含义：需求增长叠加供给受限，若旺季需求兑现，东南亚现货运价有望维持高位甚至继续上涨，利好区域航运公司盈利。",
+      "observable_variables": [
+        "亚洲区域内集装箱海运贸易量同比",
+        "全球集装箱贸易量同比",
+        "3,000TEU以下支线船新交付运力占比",
+        "21年以上船龄运力占比",
+        "东南亚现货运价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以亚洲区域内贸易增长快于全球、支线船新交付低和老龄运力占比高论证供给约束，传导至东南亚现货运价和区域航运公司盈利；可用日频现货运价和拥堵代理；不同公司东南亚运价敞口不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "亚洲区域内集装箱贸易需求增长快于全球，而支线船新交付有限、老龄运力占比高，供给约束支撑东南亚现货运价，利好区域航运公司盈利。",
+        "generalized_logic": "适用于具备东南亚/亚洲区域内航线收入敞口的航运公司；以公司区域运价敞口为权重，将日频现货运价和供给扰动映射为盈利弹性。",
+        "removed_constraints": [
+          "解除仅限2026H1的案例窗口",
+          "解除仅限锦江航运的公司范围",
+          "解除仅限3,000TEU以下和21年以上船龄的静态统计，改为可更新的供给约束代理"
+        ],
+        "retained_constraints": [
+          "必须能获得东南亚/亚洲区域内现货运价或高相关代理",
+          "必须能识别公司区域航线收入敞口",
+          "需求增长快于供给约束支撑运价的方向不可改变"
+        ],
+        "proxies": [
+          "东南亚集装箱现货运价指数作为核心价格代理；局限是指数口径和公司实际运价可能不同",
+          "支线船新交付/老龄运力占比作为供给约束代理；局限是低频",
+          "港口拥堵/准班率作为有效运力紧张代理；局限是可能同时影响需求"
+        ],
+        "daily_driver": "每日新增的东南亚现货运价、港口拥堵和船期延误观测。",
+        "cross_section": "各公司东南亚航线收入占比、运力规模和船队年龄结构不同，导致同一日运价/供给冲击的盈利敏感度不同。"
+      }
+    },
+    {
+      "entity": "东南亚旺季航运供给扰动",
+      "mechanism": "台风持续造成港口堵塞、船期延误和空箱周转下降，放大旺季舱位紧张程度，推动东南亚现货运价维持高位甚至上涨。",
+      "causal_chain": "原文指出若9月台风持续，港口堵塞、船期延误和空箱周转下降将放大旺季舱位紧张，推动东南亚现货运价维持高位甚至继续上涨。投资含义：短期供给扰动提升运价弹性，但台风影响程度及持续时间是关键风险变量。",
+      "observable_variables": [
+        "台风影响程度及持续时间",
+        "港口堵塞程度",
+        "船期延误",
+        "空箱周转率",
+        "东南亚现货运价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确台风导致港口堵塞、船期延误和空箱周转下降，放大旺季舱位紧张并推升东南亚现货运价；事件本身驱动收益，保留台风/拥堵事件；可用日频台风路径、港口拥堵和运价观测；不同公司受影响航线和港口敞口不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "台风等短期供给扰动造成港口堵塞、船期延误和空箱周转下降，放大旺季舱位紧张，推升东南亚现货运价和区域航运公司盈利。",
+        "generalized_logic": "适用于在受影响港口/航线有收入敞口的航运公司；以公司航线/港口敞口为权重，将日频台风和拥堵事件映射为运价弹性。",
+        "removed_constraints": [
+          "解除仅限2026年9月台风的单一事件窗口，改为按日频事件数据滚动识别",
+          "解除仅限锦江航运的公司范围",
+          "解除仅限东南亚地理范围，保留“受影响港口/航线”的必要条件"
+        ],
+        "retained_constraints": [
+          "必须保留台风/港口堵塞等外生供给扰动事件本身",
+          "必须能识别公司受影响航线或港口的收入敞口",
+          "必须能获得日频台风路径、港口拥堵或运价代理"
+        ],
+        "proxies": [
+          "台风路径/强度数据作为外生冲击代理；局限是影响程度和持续时间不确定",
+          "港口拥堵/船期延误指数作为舱位紧张代理；局限是数据覆盖和口径",
+          "东南亚现货运价作为最终盈利弹性代理；局限是运价受多因素共同影响"
+        ],
+        "daily_driver": "每日新增的台风路径/强度、港口拥堵、船期延误和现货运价观测。",
+        "cross_section": "各公司受影响航线/港口的收入敞口、船队调度和空箱周转能力不同，导致同一事件冲击的运价弹性和盈利影响不同。"
+      }
+    },
+    {
+      "entity": "锦江航运分红与现金流",
+      "mechanism": "公司拟每10股派2.33元，合计分红约3.02亿元，分红比例约40.13%，较高分红比例提供股东现金回报；经营现金流净额同比增长9.28%增强分红可持续性。",
+      "causal_chain": "原文披露公司拟每10股派发现金红利2.33元（含税），合计分红约3.02亿元，分红比例约40.13%，相关研究定位“高分红回报股”；同期经营活动现金流净额13.74亿元、同比+9.28%。投资含义：较高分红比例和现金流增长提升股东回报和防御性，但需关注盈利下滑对分红持续性的影响。",
+      "observable_variables": [
+        "每股分红",
+        "分红总额",
+        "分红比例",
+        "股息率",
+        "经营活动现金流净额及同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s26"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文提出较高分红比例和经营现金流增长提升股东现金回报与防御性，属于分红/现金流回报机制；可用日频股息率（最新每股分红/价格）和现金流收益率代理；不同公司分红比例、现金流和估值不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "较高分红比例和稳健经营现金流提升股东现金回报和防御性，但盈利下滑可能影响分红持续性。",
+        "generalized_logic": "适用于披露分红和经营现金流的上市公司；以股息率、分红比例和现金流质量作为截面敞口，日频价格用于计算股息率。",
+        "removed_constraints": [
+          "解除仅限锦江航运的公司范围",
+          "解除仅限2026年半年报的案例窗口",
+          "解除仅限每10股2.33元的特定分红方案，改为通用每股分红/股息率"
+        ],
+        "retained_constraints": [
+          "必须能获得最新每股分红或分红比例",
+          "必须能获得经营现金流及盈利数据以评估可持续性",
+          "机制方向仍是高分红和现金流质量提升股东回报/防御性"
+        ],
+        "proxies": [
+          "股息率=最新每股分红/日频价格作为核心代理；局限是分红公告低频且价格波动主导短期变化",
+          "分红比例和经营现金流/净利润作为可持续性代理；局限是低频且受会计口径影响",
+          "现金流收益率作为辅助代理；局限是市场对现金流的定价可能滞后"
+        ],
+        "daily_driver": "每日新增的股价用于计算股息率，结合最新分红公告和现金流数据更新分红可持续性。",
+        "cross_section": "各公司股息率、分红比例、经营现金流质量和盈利稳定性不同，导致同一日价格下的股东回报和防御性差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "基于26-28年归母净利润预测和可比公司估值倍数，给予26年12倍PE得出合理价值，当前价格低于合理价值，维持增持。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选是盈利预测、PE估值和评级目标价，属于估值算术和评级结论，未提供独立的经济传导机制；不能仅凭净利润预测和12倍PE构造投资逻辑因子。日频信号和截面规则也无原文机制支持。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "台风影响、东南亚运价、全球贸易需求、行业运力投放、市场竞争和燃油价格等变量若朝不利方向变化，将压制运价和盈利。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选是风险因素清单，未形成单一可检验的投资判断和传导机制；台风、运价、贸易需求、运力投放、竞争和燃油价格等变量方向不一，不能直接作为因子。日频和截面规则缺乏明确的预期收益含义。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "上半年箱量增长高于收入增速，但运力增加推高营业成本且成本增速快于收入，导致利润端同比回落；量增仅部分对冲运价压力。",
+      "reason": "原文机制依赖箱量、营业收入和营业成本同比的剪刀差，属于低频经营/财务披露。要实现日频截面信号，需要区域航线运价、燃油/运营成本、港口拥堵等外部日频序列并按公司航线和成本敞口加权；给定数据能力无法保证这些原始日频字段可得。若用A股股价或成交类日频变量替代，会把机制改成动量或流动性，不能保留原文的收入-成本增速差机制，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确箱量、收入、成本增速差影响利润，属于盈利驱动机制；可用日频区域运价、燃油价格、港口拥堵等代理收入与成本压力；不同航运公司区域航线收入占比、运力与燃油成本敞口不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "区域航线箱量增长、运价水平与运力扩张带来的成本增速之间的剪刀差决定盈利；成本增速快于收入增速时利润承压。",
+            "generalized_logic": "适用于具备区域集装箱航线收入、运力、燃油成本等披露的上市航运公司；以公司区域航线收入敞口和成本结构为权重，将日频运价与成本代理映射为个股盈利压力。",
+            "removed_constraints": [
+              "解除仅限锦江航运的公司范围，保留区域集装箱航运业务口径",
+              "解除仅限2026H1的案例窗口，改为按日频可用数据滚动计算",
+              "解除仅限单一公司箱量/收入/成本同比的披露形式，允许用航线收入占比和运力敞口代理"
+            ],
+            "retained_constraints": [
+              "必须能识别公司区域航线收入或运力敞口",
+              "必须能获得与区域运价和燃油/运营成本相关的日频或高频代理",
+              "成本增速快于收入增速时利润承压的方向不可改变"
+            ],
+            "proxies": [
+              "区域集装箱运价指数（如东南亚/日本航线）作为收入价格代理；局限是航线口径和公司实际运价可能不完全一致",
+              "燃油价格/bunker价格作为运营成本代理；局限是燃油成本占比和传导时滞因公司而异",
+              "港口拥堵/船期延误指标作为有效运力与成本压力代理；局限是可能同时影响运价和成本"
+            ],
+            "daily_driver": "每日新增的区域运价指数、燃油价格、港口拥堵/船期延误等观测，用于刻画收入价格与成本压力的边际变化。",
+            "cross_section": "各公司区域航线收入占比、运力规模、燃油成本占比和航线结构不同，导致同一日运价/成本冲击对利润的敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "上海-日本、上海-两岸间航线市场占有率保持行业第一，传统东北亚和两岸航线基本盘稳定，提供稳定箱量和收入基础。",
+      "reason": "原文机制需要公司航线市占率或稳定箱量基础作为防御敞口，并以对应航线日频运价波动或拥堵压力作为冲击变量。市占率和航线收入份额是低频披露，给定数据能力也没有明确可得的日频航线运价波动/拥堵序列；用股价低波动或市场波动代理会改变原文机制，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文提出成熟航线份额优势可抵御运价波动，属于防御性/稳定性机制；可用日频航线运价波动和拥堵代理外部压力，以公司航线市占率作为敞口；不同公司航线市占率和收入稳定性不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "在成熟区域航线中拥有高市场占有率和稳定箱量基础的公司，对运价波动的盈利敏感度较低，防御性更强。",
+            "generalized_logic": "适用于披露航线市占率、航线收入或箱量结构的航运公司；以市占率/收入稳定性作为防御敞口，以日频运价波动作为冲击变量。",
+            "removed_constraints": [
+              "解除仅限锦江航运上海-日本、上海-两岸航线的范围",
+              "解除仅限2026H1的案例窗口",
+              "解除仅限“行业第一”的绝对排名，改为连续市占率或相对份额"
+            ],
+            "retained_constraints": [
+              "必须能获得公司航线市占率或可比的航线收入/箱量份额",
+              "必须能获得对应航线的日频运价波动或拥堵压力代理",
+              "机制方向仍是高份额/稳定基础降低盈利波动"
+            ],
+            "proxies": [
+              "航线市占率作为防御敞口；局限是披露频率低且口径可能变化",
+              "航线收入占比/箱量稳定性作为市占率的辅助代理；局限是低频",
+              "日频航线运价波动率作为外部压力代理；局限是不能完全代表公司实际合同价"
+            ],
+            "daily_driver": "每日新增的对应航线运价波动、港口拥堵和船期延误观测，用于刻画成熟航线面临的外部压力。",
+            "cross_section": "各公司航线市占率、航线收入占比和合同结构不同，导致同一日运价波动对盈利稳定性的影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "东南亚航线箱量持续增长且盈利能力保持较强韧性，泰国丝路快航运营反馈良好，公司自行投船经营韩国-印尼航线，第二增长极进一步凸显。",
+      "reason": "原文机制需要东南亚航线收入或运力敞口，以及日频东南亚区域运价、港口拥堵、船期或运力部署观测。航线收入占比和箱量属于低频披露，给定数据能力无法保证日频区域运价和拥堵观测；仅用A股价格或行业指数不能体现公司具体东南亚航线敞口，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将东南亚航线箱量增长和盈利韧性视为第二增长极，属于成长/盈利稳定性机制；可用日频东南亚运价、港口拥堵和运力部署代理；不同公司东南亚收入占比和运力扩张不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "东南亚航线箱量扩张和盈利韧性可对冲传统航线压力，提升公司成长性和盈利稳定性。",
+            "generalized_logic": "适用于披露东南亚航线收入、箱量或运力部署的航运公司；以东南亚收入占比和运力扩张为敞口，以日频区域运价/拥堵为驱动。",
+            "removed_constraints": [
+              "解除仅限锦江航运泰国丝路快航、韩国-印尼航线的范围",
+              "解除仅限2026H1的案例窗口",
+              "解除“第二增长极”的单一公司叙事，改为可比的东南亚航线增长敞口"
+            ],
+            "retained_constraints": [
+              "必须能识别公司东南亚航线收入或运力敞口",
+              "必须能获得东南亚区域运价/港口拥堵的日频或高频代理",
+              "机制方向仍是东南亚增长和盈利韧性对冲传统航线压力"
+            ],
+            "proxies": [
+              "东南亚集装箱运价指数作为收入价格代理；局限是航线覆盖和公司实际运价可能不一致",
+              "AIS/船期等运力部署数据作为箱量扩张代理；局限是数据可得性和口径",
+              "港口拥堵/准班率作为运营反馈代理；局限是定性“反馈良好”难以直接量化"
+            ],
+            "daily_driver": "每日新增的东南亚区域运价、港口拥堵、船期和运力部署观测。",
+            "cross_section": "各公司东南亚航线收入占比、运力扩张速度和航线组合不同，导致同一日区域运价/拥堵冲击的盈利弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "亚洲区域内集装箱贸易量增长快于全球，而3,000TEU以下主力支线船新交付占现有运力比例低、21年以上船龄运力占比较高，中期供给约束明显，支撑东南亚现货运价向上弹性。",
+      "reason": "原文机制依赖亚洲区域内贸易需求增长、支线船新交付和老龄运力占比等供给约束，并传导至东南亚现货运价。供给约束指标为低频统计，核心日频现货运价及区域拥堵数据在给定数据能力中无法保证可得；缺少日频现货运价时无法构造与原文一致的个股运价敞口，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以亚洲区域内贸易增长快于全球、支线船新交付低和老龄运力占比高论证供给约束，传导至东南亚现货运价和区域航运公司盈利；可用日频现货运价和拥堵代理；不同公司东南亚运价敞口不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "亚洲区域内集装箱贸易需求增长快于全球，而支线船新交付有限、老龄运力占比高，供给约束支撑东南亚现货运价，利好区域航运公司盈利。",
+            "generalized_logic": "适用于具备东南亚/亚洲区域内航线收入敞口的航运公司；以公司区域运价敞口为权重，将日频现货运价和供给扰动映射为盈利弹性。",
+            "removed_constraints": [
+              "解除仅限2026H1的案例窗口",
+              "解除仅限锦江航运的公司范围",
+              "解除仅限3,000TEU以下和21年以上船龄的静态统计，改为可更新的供给约束代理"
+            ],
+            "retained_constraints": [
+              "必须能获得东南亚/亚洲区域内现货运价或高相关代理",
+              "必须能识别公司区域航线收入敞口",
+              "需求增长快于供给约束支撑运价的方向不可改变"
+            ],
+            "proxies": [
+              "东南亚集装箱现货运价指数作为核心价格代理；局限是指数口径和公司实际运价可能不同",
+              "支线船新交付/老龄运力占比作为供给约束代理；局限是低频",
+              "港口拥堵/准班率作为有效运力紧张代理；局限是可能同时影响需求"
+            ],
+            "daily_driver": "每日新增的东南亚现货运价、港口拥堵和船期延误观测。",
+            "cross_section": "各公司东南亚航线收入占比、运力规模和船队年龄结构不同，导致同一日运价/供给冲击的盈利敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "台风持续造成港口堵塞、船期延误和空箱周转下降，放大旺季舱位紧张程度，推动东南亚现货运价维持高位甚至上涨。",
+      "reason": "原文机制要求保留台风路径/强度、港口堵塞、船期延误和空箱周转等外生供给扰动事件，并用公司受影响航线/港口敞口映射到运价弹性。给定数据能力没有明确可得的日频台风和港口拥堵原始字段；用日历季节或天气虚拟变量会机械制造变化且不涵盖实际事件，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确台风导致港口堵塞、船期延误和空箱周转下降，放大旺季舱位紧张并推升东南亚现货运价；事件本身驱动收益，保留台风/拥堵事件；可用日频台风路径、港口拥堵和运价观测；不同公司受影响航线和港口敞口不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "台风等短期供给扰动造成港口堵塞、船期延误和空箱周转下降，放大旺季舱位紧张，推升东南亚现货运价和区域航运公司盈利。",
+            "generalized_logic": "适用于在受影响港口/航线有收入敞口的航运公司；以公司航线/港口敞口为权重，将日频台风和拥堵事件映射为运价弹性。",
+            "removed_constraints": [
+              "解除仅限2026年9月台风的单一事件窗口，改为按日频事件数据滚动识别",
+              "解除仅限锦江航运的公司范围",
+              "解除仅限东南亚地理范围，保留“受影响港口/航线”的必要条件"
+            ],
+            "retained_constraints": [
+              "必须保留台风/港口堵塞等外生供给扰动事件本身",
+              "必须能识别公司受影响航线或港口的收入敞口",
+              "必须能获得日频台风路径、港口拥堵或运价代理"
+            ],
+            "proxies": [
+              "台风路径/强度数据作为外生冲击代理；局限是影响程度和持续时间不确定",
+              "港口拥堵/船期延误指数作为舱位紧张代理；局限是数据覆盖和口径",
+              "东南亚现货运价作为最终盈利弹性代理；局限是运价受多因素共同影响"
+            ],
+            "daily_driver": "每日新增的台风路径/强度、港口拥堵、船期延误和现货运价观测。",
+            "cross_section": "各公司受影响航线/港口的收入敞口、船队调度和空箱周转能力不同，导致同一事件冲击的运价弹性和盈利影响不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "name": "DividendCashflowSustainability",
+      "stage": "wind_mapping",
+      "error": "ValueError: AShareEODDerivativeIndicator 未收录字段：s_val_pcf_ocf_ttm",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文提出较高分红比例和经营现金流增长提升股东现金回报与防御性，属于分红/现金流回报机制；可用日频股息率（最新每股分红/价格）和现金流收益率代理；不同公司分红比例、现金流和估值不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "较高分红比例和稳健经营现金流提升股东现金回报和防御性，但盈利下滑可能影响分红持续性。",
+            "generalized_logic": "适用于披露分红和经营现金流的上市公司；以股息率、分红比例和现金流质量作为截面敞口，日频价格用于计算股息率。",
+            "removed_constraints": [
+              "解除仅限锦江航运的公司范围",
+              "解除仅限2026年半年报的案例窗口",
+              "解除仅限每10股2.33元的特定分红方案，改为通用每股分红/股息率"
+            ],
+            "retained_constraints": [
+              "必须能获得最新每股分红或分红比例",
+              "必须能获得经营现金流及盈利数据以评估可持续性",
+              "机制方向仍是高分红和现金流质量提升股东回报/防御性"
+            ],
+            "proxies": [
+              "股息率=最新每股分红/日频价格作为核心代理；局限是分红公告低频且价格波动主导短期变化",
+              "分红比例和经营现金流/净利润作为可持续性代理；局限是低频且受会计口径影响",
+              "现金流收益率作为辅助代理；局限是市场对现金流的定价可能滞后"
+            ],
+            "daily_driver": "每日新增的股价用于计算股息率，结合最新分红公告和现金流数据更新分红可持续性。",
+            "cross_section": "各公司股息率、分红比例、经营现金流质量和盈利稳定性不同，导致同一日价格下的股东回报和防御性差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "DividendCashflowSustainability",
+            "entity": "具备有效最新每股现金分红、日收盘价、正TTM归母净利润和TTM经营现金流数据的股票",
+            "family": "股东回报与现金流质量",
+            "logic": "原文将较高分红比例和经营现金流增长视为股东现金回报与防御性的来源。分红比例高且经营现金流对利润覆盖较好的公司，现金分红可持续性更强，在盈利下行时更可能维持分配，因而更具防御性。日频股价用于把每股分红转换为股息率，使同一分红方案在不同价格下形成截面差异；经营现金流/归母净利润刻画分红可持续性。各公司分红水平、现金流质量和股价不同，因此同一交易日得分不同。预期股息率与现金流覆盖越高，未来股东回报和防御性越强。",
+            "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM)",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "每只A股股票在观察日已公告可得的最近12个月每股现金分红，单位元/股，低频公告数据；按公告日可得版本对齐，在下次分红公告前沿用；缺失或未分红保留缺失。",
+              "CLOSE_PRICE": "每只A股股票观察日收盘价，单位元/股，日频，来自日行情数据；缺失保留缺失。",
+              "OPERATING_CASH_FLOW_TTM": "每只A股股票观察日已披露最新报告期的TTM经营活动现金流量净额，单位元，低频财务数据；按公告时点对齐，不使用未来修正值；缺失保留缺失。",
+              "NET_PROFIT_TTM": "每只A股股票观察日已披露最新报告期的TTM归母净利润，单位元，低频财务数据；按公告时点对齐，不使用未来修正值；仅当大于0时参与计算，缺失或非正保留缺失。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日收盘价变化直接改变股息率分母并改变因子值；分红与TTM财务数据仅在公告可得时更新，更新后参与后续交易日计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；收盘价为观察日价格；每股分红和TTM财务数据按观察日实际可得的公告版本对齐并滞后使用；2020-01-01之前原始记录不读取，窗口不足或缺失保留缺失。",
+            "comparison": "按观察日逐股计算股息率与经营现金流/归母净利润覆盖倍数的乘积，并在同一日具备数据的股票间进行横截面排序；基准为同日其他具备数据的股票，不设行业或指数限制；值越高表示现金回报和分红可持续性越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出统一的分红可持续性打分公式；本定义以股息率乘以经营现金流对归母净利润的覆盖倍数作为高分红与现金流质量的代理，属于研究约定。",
+              "DIVIDEND_PER_SHARE由上游按公告时点汇总为最近12个月已公告每股现金分红，不能使用未来公告回填；不同公司分红频率和口径差异由上游统一为含税现金分红。",
+              "OPERATING_CASH_FLOW_TTM和NET_PROFIT_TTM均使用观察日已披露的最新TTM值，并按公告时间戳对齐，避免使用事后修正数据。",
+              "仅保留TTM归母净利润为正的股票，以避免分母符号翻转导致经济含义改变；该条件属于计算可定义性要求，不是行业或股票池筛选。",
+              "若分红、现金流、净利润或价格任一缺失，则该股票当日因子值保留缺失，不做插值或默认填充。",
+              "该机制不限制行业；所有A股股票只要具备公式所需数据均可按同一规则计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "b8b042478441e8df20cb189ef9f711b228473839ecfea061181cb68d0a6261b7"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_cash_flows_oper_act_ttm",
+                  "net_profit_parent_comp_ttm",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "dvd_ann_dt",
+                  "s_div_preanndt",
+                  "s_div_prelandate",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed",
+                  "s_div_change"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "DividendCashflowSustainability",
+            "entity": "具备观察日有效股息率、正TTM归母净利润和有效TTM经营活动现金流量净额的A股股票",
+            "family": "股东回报与现金流质量",
+            "logic": "原文将较高分红比例和经营现金流增长视为股东现金回报与防御性的来源。分红比例高且经营现金流对利润覆盖较好的公司，现金分红可持续性更强，在盈利下行时更可能维持分配，因而更具防御性。以日频股息率捕捉股东现金回报和价格变化，以TTM经营现金流/归母净利润刻画分红现金流覆盖质量。各公司股息率、经营现金流覆盖和盈利质量不同，同一交易日得分不同。预期股息率与现金流覆盖越高，未来股东回报和防御性越强。",
+            "formula": "DIVIDEND_YIELD * OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_YIELD": "每只A股股票观察日收盘后的股息率，单位小数（若原始为百分比由上游统一除以100），日频，来源AShareEODDerivativeIndicator；按观察日当日可得版本取值；缺失保留缺失。",
+              "OPERATING_CASH_FLOW_TTM": "每只A股股票观察日已披露最新报告期的TTM经营活动现金流量净额，单位元，低频财务数据，来源AShareTTMAndMRQ；由上游按report_period、ann_dt和合并报表口径取观察日实际可得版本，不使用未来修正值；缺失保留缺失。",
+              "NET_PROFIT_TTM": "每只A股股票观察日已披露最新报告期的TTM归母净利润，单位元，低频财务数据，来源AShareTTMAndMRQ；由上游按report_period、ann_dt和合并报表口径取观察日实际可得版本；仅当大于0时参与计算，缺失或非正保留缺失。"
+            },
+            "daily_update_variables": [
+              "DIVIDEND_YIELD"
+            ],
+            "daily_change_mechanism": "每个交易日新增的股息率快照直接进入公式并改变因子值；TTM财务字段仅在公告可得时更新，更新后从该日起参与计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；股息率取观察日收盘后快照；TTM财务数据按观察日实际可得的公告版本对齐，在下一期公告前沿用；2020-01-01之前原始记录不读取，窗口不足或缺失保留缺失。",
+            "comparison": "按观察日逐股计算股息率乘以经营现金流/归母净利润覆盖倍数，并在同一日具备有效数据的股票间进行横截面排序；基准为同日其他具备数据的股票，不设行业或指数限制；值越高表示当前股东现金回报与经营现金流覆盖所支持的分红可持续性越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出统一的分红可持续性打分公式；本定义以股息率乘以经营现金流对归母净利润的覆盖倍数作为高分红与现金流质量的代理，属于研究约定。",
+              "DIVIDEND_YIELD由上游从AShareEODDerivativeIndicator取观察日股息率并统一为小数；若原始字段为百分比，则除以100；不使用未来公告或修正值回填。",
+              "OPERATING_CASH_FLOW_TTM和NET_PROFIT_TTM均使用观察日已披露的最新TTM合并报表值，并按report_period和ann_dt对齐，避免使用事后修正数据。",
+              "仅保留TTM归母净利润为正的股票，以避免分母符号翻转导致经济含义改变；该条件属于计算可定义性要求，不是行业或股票池筛选。",
+              "若股息率、TTM经营现金流或TTM归母净利润任一缺失，则该股票当日因子值保留缺失，不做插值或默认填充。",
+              "该机制不限制行业；所有A股股票只要具备公式所需数据均可按同一规则计算。",
+              "上一版物理实现中的表/视图不可用；本版改用AShareEODDerivativeIndicator的日频股息率与AShareTTMAndMRQ的TTM财务字段，机制和候选范围不变。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "adjustment": "上一版Oracle SQL预检因表/视图不存在失败。本版保持名称、candidate_0007及“高分红与经营现金流覆盖提升股东回报和分红可持续性”的经济机制不变，将价格与每股分红的物理实现替换为AShareEODDerivativeIndicator的日频股息率（小数），并将TTM经营现金流和TTM归母净利润来源由AShareTTMHistory改为AShareTTMAndMRQ，按report_period/ann_dt取观察日已披露最新合并报表版本；公式相应改为DIVIDEND_YIELD * OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM。这样避免依赖失败映射中的缺失表/视图，同时保留日频价格通过股息率驱动日变化。",
+            "definition_sha256": "665f7a436d17ab4f9fb6038f47ed0dbf82353ed16e036f7ff650196114b98a49"
+          },
+          "adjustment": "上一版Oracle SQL预检因表/视图不存在失败。本版保持名称、candidate_0007及“高分红与经营现金流覆盖提升股东回报和分红可持续性”的经济机制不变，将价格与每股分红的物理实现替换为AShareEODDerivativeIndicator的日频股息率（小数），并将TTM经营现金流和TTM归母净利润来源由AShareTTMHistory改为AShareTTMAndMRQ，按report_period/ann_dt取观察日已披露最新合并报表版本；公式相应改为DIVIDEND_YIELD * OPERATING_CASH_FLOW_TTM / NET_PROFIT_TTM。这样避免依赖失败映射中的缺失表/视图，同时保留日频价格通过股息率驱动日变化。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_price_div_dps"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "s_fa_operatecashflow_ttm",
+                  "s_fa_netprofit_ttm",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: AShareTTMAndMRQ 未收录字段：ann_dt"
+        },
+        {
+          "number": 3,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "DividendCashflowSustainability",
+            "entity": "具备观察日有效收盘价、已公告可得的最近12个月每股现金分红，以及有效正TTM市盈率和正TTM经营现金流市现率的A股股票",
+            "family": "股东回报与现金流质量",
+            "logic": "原文将较高分红比例和经营现金流增长视为股东现金回报与防御性的来源。高分红且经营现金流对利润覆盖较好的公司，现金分红可持续性更强，在盈利下行时更可能维持分配，因而更具防御性。以每股现金分红除以日收盘价构造股息率，捕捉股东现金回报和价格变化；以同日市盈率TTM除以经营现金流市现率TTM重构经营现金流对归母净利润的覆盖倍数，因为两者使用同一价格口径时，PE/PCF约等于经营现金流/净利润。各公司分红、股价、盈利和经营现金流不同，因此同一交易日得分存在截面差异。预期股息率与现金流覆盖越高，未来股东回报和分红可持续性越强。",
+            "formula": "(DIVIDEND_PER_SHARE / CLOSE_PRICE) * (PE_TTM / PCF_OCF_TTM)",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "每只A股股票在观察日已公告可得的最近12个月每股现金分红（含税），单位元/股，低频公告数据，来源AShareDividend；按公告日/实施公告日及观察日实际可得版本对齐，在下一分红公告前沿用；观察日前12个月无现金分红记录且分红表对该股有有效覆盖时填0，分红表整体缺失则保留缺失；不使用未来公告回填。",
+              "CLOSE_PRICE": "每只A股股票观察日收盘价，单位元/股，日频，来源AShareEODPrices的s_dq_close；按观察日当日快照取值；缺失保留缺失。",
+              "PE_TTM": "每只A股股票观察日市盈率TTM，单位倍，日频，来源AShareEODDerivativeIndicator的s_val_pe_ttm；按观察日当日快照取值；仅当大于0时有效，缺失或非正保留缺失。",
+              "PCF_OCF_TTM": "每只A股股票观察日市现率（经营现金流TTM），单位倍，日频，来源AShareEODDerivativeIndicator的s_val_pcf_ocf_ttm；按观察日当日快照取值；仅当大于0时有效，缺失或非正保留缺失。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日收盘价变化直接改变股息率DIVIDEND_PER_SHARE/CLOSE_PRICE；PE_TTM与PCF_OCF_TTM为同日估值快照，其比值在盈利或经营现金流TTM更新时改变现金流覆盖倍数，从而调整分红可持续性。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；观察日为A股交易日；每股现金分红取观察日已公告可得的最近12个月含税现金分红；PE_TTM与PCF_OCF_TTM取观察日当日快照；2020-01-01之前原始记录不读取，窗口不足或数据缺失保留缺失。",
+            "comparison": "同一交易日对具备有效数据的股票逐股计算股息率与经营现金流/净利润覆盖倍数的乘积，并在同日具备数据的股票间进行横截面排序；基准为同日其他具备有效数据的股票，不设行业或指数限制；值越高表示高分红与经营现金流支撑的分红可持续性越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出统一的分红可持续性打分公式；本定义以股息率乘以经营现金流对归母净利润的覆盖倍数作为高分红与现金流质量的代理，属于研究约定。",
+              "DIVIDEND_PER_SHARE由上游按公告时点汇总为最近12个月已公告每股现金分红，不能使用未来公告回填；不同公司分红频率和口径差异由上游统一为含税现金分红；无分红记录且数据覆盖有效时填0，数据缺失时保留缺失。",
+              "PE_TTM与PCF_OCF_TTM来自同日估值快照。若PE_TTM=P/EPS_TTM、PCF_OCF_TTM=P/OCFPS_TTM且价格和股本口径一致，则PE_TTM/PCF_OCF_TTM约等于OCFPS_TTM/EPS_TTM，即经营现金流对归母净利润的覆盖倍数；该重构属于研究约定，用于避免使用上一版缺失公告日字段的TTM财务表。",
+              "仅保留PE_TTM和PCF_OCF_TTM均为正的股票，以避免分母或覆盖倍数符号翻转导致经济含义改变；该条件属于计算可定义性要求，不是行业或股票池筛选。",
+              "所有估值与财务数据均应按观察日实际可得版本对齐，不使用未来修正值回填；若供应商更新历史快照，应由上游按公告时点重建可得版本；缺失不做插值或默认填充。",
+              "若每股分红、收盘价、PE_TTM或PCF_OCF_TTM任一缺失，则该股票当日因子值保留缺失；无现金分红但数据覆盖有效时因子值为0，表示没有现金分红回报。",
+              "该机制不限制行业；所有A股股票只要具备公式所需数据均可按同一规则计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "adjustment": "计划2因AShareTTMAndMRQ不包含ann_dt字段失败，计划1因AShareTTMHistory表或视图不存在失败。本版保持名称、candidate_0007及“高分红比例和稳健经营现金流提升股东现金回报与分红可持续性”的经济机制不变，改用AShareEODDerivativeIndicator的日频s_val_pe_ttm和s_val_pcf_ocf_ttm，通过同日PE_TTM/PCF_OCF_TTM重构经营现金流对归母净利润的覆盖倍数，避免依赖AShareTTMHistory和AShareTTMAndMRQ的ann_dt；同时保留AShareDividend的每股现金分红和AShareEODPrices的日收盘价计算股息率。这样既解决已报告的表/字段缺失，又保留日频价格驱动的截面变化和现金流覆盖的可持续性判断。",
+            "definition_sha256": "f605a40a5e92dbe2630bcb467f1d1670c7819da2af6479baf1fbc2937ea6f7a3"
+          },
+          "adjustment": "计划2因AShareTTMAndMRQ不包含ann_dt字段失败，计划1因AShareTTMHistory表或视图不存在失败。本版保持名称、candidate_0007及“高分红比例和稳健经营现金流提升股东现金回报与分红可持续性”的经济机制不变，改用AShareEODDerivativeIndicator的日频s_val_pe_ttm和s_val_pcf_ocf_ttm，通过同日PE_TTM/PCF_OCF_TTM重构经营现金流对归母净利润的覆盖倍数，避免依赖AShareTTMHistory和AShareTTMAndMRQ的ann_dt；同时保留AShareDividend的每股现金分红和AShareEODPrices的日收盘价计算股息率。这样既解决已报告的表/字段缺失，又保留日频价格驱动的截面变化和现金流覆盖的可持续性判断。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "dvd_ann_dt",
+                  "s_div_preanndt",
+                  "s_div_prelandate",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "is_changed",
+                  "s_div_change"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm",
+                  "s_val_pcf_ocf_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: AShareEODDerivativeIndicator 未收录字段：s_val_pcf_ocf_ttm"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "98f1791d2c5257c69e9906d9bcf09cd361a5a1624ece95f8e3698e56b068265d",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T100136_750063Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "98f1791d2c5257c69e9906d9bcf09cd361a5a1624ece95f8e3698e56b068265d",
+    "source_line_count": 311,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 3,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "14_500056212_20260830_4288974776637080879.md",
+  "source_index": 78
+}

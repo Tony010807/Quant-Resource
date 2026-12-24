@@ -1,0 +1,897 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 5,
+    "reviewed": 5,
+    "sql": 2,
+    "first": 1,
+    "retried": 1,
+    "daily_rejected": 3,
+    "started": 1797571877.5471733,
+    "tokens": "输入 89,734  输出 200,964  合计 290,698"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "长江电力（600900.SH）六座梯级电站的来水与发电量",
+      "mechanism": "原文明确将26H1业绩增长归因于发电量提升：乌东德水库来水总量较上年同期偏枯16.94%、三峡水库来水总量较上年同期偏丰28.74%，公司旗下六座梯级电站总发电量约1327.44亿千瓦时、同比+4.81%，其中26Q2约709.19亿千瓦时、同比+2.82%；原文称“发电总量同比提升充分展现公司‘六库联调’的节水增发效益，带动公司利润规模增长”。即来水在梯级水库间分布不均时，联合调度可平滑来水波动、提高水能利用率，使发电量增速独立于单一水库来水。",
+      "causal_chain": "投资判断：来水总量与“六库联调”调度效率决定梯级电站发电量，发电量增长带动水电营收与利润。传导路径：各水库来水（乌东德偏枯、三峡偏丰）→联合调度节水增发→梯级电站总发电量与单季发电量同比提升→营业总收入与毛利增长（营业成本基本刚性，2025A至2028E由330.58亿元仅微升至330.84亿元）→归母净利润增长。预期投资含义：发电量同比增速、来水偏丰/偏枯程度是业绩前瞻变量；发电量高增对应盈利上修与股价正反馈，来水偏枯则反向传导。",
+      "observable_variables": [
+        "乌东德水库来水总量同比",
+        "三峡水库来水总量同比",
+        "六座梯级电站总发电量（亿千瓦时）",
+        "26Q2单季总发电量同比",
+        "营业总收入同比",
+        "营业成本",
+        "毛利率",
+        "归母净利润同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s28"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确建立来水分布与联合调度影响发电量、进而影响营收利润的传导链，具备投资判断与可观测变量；日频上可用降水、河流流量、水库入库/蓄水位等水文观测及发电量代理更新来水冲击，低频发电量可用于校准；不同水电公司的水库结构、调节库容和来水暴露不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "来水总量及水库间分布→梯级联合调度与水能利用率→发电量→营收与利润",
+        "generalized_logic": "适用于拥有可调度水电资产且可获取水文或发电数据的电力公司；用各公司水库来水、蓄水位、降雨和发电量构造来水-发电敞口，比较同日来水冲击与调度能力对发电量和利润的敏感度。",
+        "removed_constraints": [
+          "解除仅限长江电力六座梯级电站及乌东德、三峡具体水库的限制，改为具备可调度水电资产的上市公司",
+          "解除仅限2026H1/26Q2的案例窗口，改为滚动日频或月频更新",
+          "解除仅限A股或特定指数成分，按数据可得性覆盖"
+        ],
+        "retained_constraints": [
+          "必须存在水电发电与水库调度机制",
+          "必须能获得或合理代理来水、蓄水、降雨等水文变量及发电量",
+          "来水或发电量冲击需能传导至营收和利润"
+        ],
+        "proxies": [
+          "日降水量、河流流量、水库蓄水位或入库流量作为来水代理；局限是远离电站的降水不一定形成有效入库",
+          "月度发电量或上网电量用于校准；局限是频率较低",
+          "水库调度公告或发电计划作为调度效率代理；局限是披露不连续"
+        ],
+        "daily_driver": "每日降水、河流流量、水库入库或蓄水位变化及由此更新的来水冲击和发电量预期",
+        "cross_section": "各水电公司水库位置、梯级结构、调节库容、来水暴露和调度能力不同，导致同日来水冲击对发电量与利润的敏感度不同"
+      }
+    },
+    {
+      "entity": "长江电力的财务费用与有息负债",
+      "mechanism": "原文称“财务费用节约成效显著”：26H1财务费用42.01亿元，较去年同期减少6.62亿元，较2023年同期减少14.75亿元；附表显示短期借款由2025A的151.81亿元降至2028E的91.81亿元、长期借款由1723.11亿元降至1373.11亿元，资产负债率由58.3%降至51.7%，财务费用由2025A的93.71亿元降至2028E的82.25亿元。即债务规模压降与融资成本下行直接减少利息支出，形成利润增量。",
+      "causal_chain": "投资判断：有息负债规模下降、融资成本下行→财务费用同比节约→归母净利润增量，是本期业绩超预期的重要来源之一。传导路径：短期/长期借款减少→利息支出下降→财务费用率下降→净利率与ROE相对稳定下利润增厚。预期投资含义：财务费用同比降幅、有息负债规模与资产负债率变化是盈利弹性的可跟踪变量；降杠杆延续则利润增速可高于营收增速，反之利率上行或负债回升将侵蚀利润。",
+      "observable_variables": [
+        "财务费用",
+        "财务费用同比变动",
+        "短期借款",
+        "长期借款",
+        "有息负债规模",
+        "资产负债率",
+        "市场融资利率",
+        "归母净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文建立有息负债规模下降和融资成本下行节约财务费用、增厚净利润的传导链，具备投资判断；日频上可用市场利率、信用利差和债务重定价公告更新融资成本冲击，最新债务余额和期限结构作为低频辅助；不同公司杠杆、期限结构和浮动利率占比不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "有息负债规模与融资成本→利息支出与财务费用→净利润和ROE",
+        "generalized_logic": "适用于有有息负债且财务费用对利润有显著影响的非金融企业；用最新有息负债、期限结构和每日市场利率或信用利差构造融资成本冲击敞口，比较同日利率变化下的利润弹性。",
+        "removed_constraints": [
+          "解除仅限长江电力及2026H1财务费用案例",
+          "解除仅限短期借款、长期借款具体科目，改为有息负债及期限结构",
+          "解除仅限A股或公用事业，按数据可得性覆盖"
+        ],
+        "retained_constraints": [
+          "必须有有息负债和利息支出",
+          "融资成本变化需能影响财务费用和净利润",
+          "需区分资本化利息与费用化利息"
+        ],
+        "proxies": [
+          "每日国债收益率、信用利差、LPR、公司债收益率作为融资成本代理；局限是公司实际债务重定价时点不同",
+          "最新有息负债/总资产、短期债务占比作为敞口代理；局限是季度更新",
+          "债务发行或偿还公告作为事件更新；局限是披露不连续"
+        ],
+        "daily_driver": "每日市场利率、信用利差和债务重定价相关公告带来的融资成本变化",
+        "cross_section": "各公司有息负债规模、期限结构、浮动利率占比和信用资质不同，导致同日利率冲击下财务费用和净利润敏感度不同"
+      }
+    },
+    {
+      "entity": "长江电力的公允价值变动净收益与扣非业绩质量",
+      "mechanism": "原文指出26H1公允价值变动净收益6.38亿元（去年同期为-0.15亿元），“助力公司业绩超预期增长”；同期归母净利润同比+13.02%，而扣非归母净利润同比仅+8.37%，两者增速差约4.65个百分点。附表预测中2026-2028E公允价值变动收益均设为0，表明该收益不被视为可持续经营利润。",
+      "causal_chain": "投资判断：公允价值变动收益波动大、不可持续，会放大归母净利润增速并造成业绩质量差异，需以扣非口径评估真实经营趋势。传导路径：金融资产公允价值变动→非经常性损益→归母净利润与扣非归母净利润增速分化→市场对盈利可持续性的定价调整。预期投资含义：当公允价值变动净收益由负转正且金额较大时，归母增速显著高于扣非增速，业绩“超预期”的可持续性偏低；应以扣非增速和经营驱动（发电量、财务费用）判断盈利质量。",
+      "observable_variables": [
+        "公允价值变动净收益",
+        "归母净利润同比",
+        "扣非归母净利润同比",
+        "归母与扣非增速差",
+        "扣非归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文指出公允价值变动收益波动大且不可持续，造成归母与扣非净利润增速分化，具备盈利质量投资判断；日频上可用最新持仓和每日金融资产价格估计公允价值变动贡献，财报数据用于验证；不同公司金融资产持仓规模和利润占比不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "金融资产公允价值变动→非经常性损益→归母与扣非净利润增速差→盈利可持续性定价",
+        "generalized_logic": "适用于持有以公允价值计量金融资产且其损益占利润一定比例的公司；用最新持仓和每日市场价格估计公允价值变动贡献，比较其占利润比重及归母-扣非增速差，识别盈利质量。",
+        "removed_constraints": [
+          "解除仅限长江电力2026H1的6.38亿元案例",
+          "解除仅限半年报窗口，改为滚动估计和财报验证",
+          "解除仅限A股或公用事业，按持仓披露可得性覆盖"
+        ],
+        "retained_constraints": [
+          "必须持有以公允价值计量的金融资产",
+          "需能获得持仓或可合理代理的金融资产敞口",
+          "公允价值变动需对归母净利润产生非经常性影响"
+        ],
+        "proxies": [
+          "每日持仓证券价格变动×最新披露持仓数量作为公允价值变动代理；局限是持仓季度更新且可能已调整",
+          "归母与扣非净利润增速差作为事后验证；局限是低频",
+          "金融资产/总资产、交易性金融资产占比作为敞口代理；局限是静态"
+        ],
+        "daily_driver": "每日所持金融资产价格变动带来的公允价值损益估计更新",
+        "cross_section": "各公司金融资产持仓规模、品种和利润占比不同，导致同日价格变动下非经常性损益和盈利质量差异不同"
+      }
+    },
+    {
+      "entity": "长江电力控股股东增持行为",
+      "mechanism": "原文披露2026年8月24日公告，控股股东累计增持公司股份1.62亿股（占总股本0.66%），累计增持金额44.99亿元，已超过增持计划下限、计划实施完毕；原文称“通过控股股东大额增持和延续分红回报规划，公司充分彰显自身的长期投资价值”。",
+      "causal_chain": "投资判断：控股股东以自有资金大额增持并超额完成计划下限，传递内部人对公司长期价值的认可信号。传导路径：增持股份数与金额→市场信心与筹码结构改善→估值修复或股价支撑。预期投资含义：增持金额、增持比例及计划完成度可作为事件型信号；增持计划完成或超预期对应正面含义，增持终止或减持则反向。",
+      "observable_variables": [
+        "控股股东累计增持股份数",
+        "累计增持金额",
+        "增持股份占总股本比例",
+        "增持计划下限完成度",
+        "总股本",
+        "总市值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s4"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将控股股东大额增持视为长期价值认可和信心信号，具备事件型投资判断；公告日及增持金额、比例、完成度是日频新增事件观测，事件后不伪造新信息；不同公司是否发生增持及增持规模相对市值不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "控股股东或内部人增持→信心与筹码结构信号→估值修复或股价支撑",
+        "generalized_logic": "适用于有控股股东或内部人增持公告的上市公司；以公告日、增持金额/市值、增持比例和完成度构造事件信号，比较同日增持事件的信号强度。",
+        "removed_constraints": [
+          "解除仅限长江电力2026年8月24日增持案例",
+          "解除仅限44.99亿元和1.62亿股的具体数值",
+          "解除仅限A股或公用事业，按公告可得性覆盖"
+        ],
+        "retained_constraints": [
+          "必须是控股股东或内部人真实增持",
+          "需有公告日、增持金额或股数、总股本或市值",
+          "增持信号需能影响市场信心或筹码结构"
+        ],
+        "proxies": [
+          "增持金额/总市值、增持股数/总股本、计划完成度作为信号强度；局限是公告频率低",
+          "公告日事件指示；局限是事件后无新增信息",
+          "后续减持或终止公告作为反向信号；局限是披露不连续"
+        ],
+        "daily_driver": "每日新增的增持、减持公告及增持进度披露",
+        "cross_section": "各公司是否发生增持、增持规模相对市值和完成度不同，形成同日事件信号差异"
+      }
+    },
+    {
+      "entity": "长江电力2026-2030年股东分红回报规划",
+      "mechanism": "原文指出公司出台《未来五年（2026-2030年）股东分红回报规划》，承诺每年度利润分配不低于当年度归母净利润的70%，2025年度实际分红比例70.92%，分红承诺得到延续，“价值标杆本色不改”；报告维持“买入”评级，对应2026年8月28日收盘价2026-2028E PE为19.6x/19.0x/18.6x、PB为3.0x/2.8x/2.7x。",
+      "causal_chain": "投资判断：长期稳定的高比例分红承诺使股息现金流可预期，强化类债配置属性，为估值提供支撑。传导路径：承诺分红比例（≥70%）→每股股利与股息率可测算→在无风险利率背景下形成股息率利差→吸引长期资金、支撑PE/PB估值。预期投资含义：分红比例上调或承诺延续对应估值支撑与配置价值提升；分红比例下调、盈利下滑导致绝对分红减少则削弱该逻辑。",
+      "observable_variables": [
+        "承诺分红比例",
+        "实际分红比例",
+        "每股股利",
+        "归母净利润",
+        "股息率",
+        "无风险利率",
+        "PE",
+        "PB"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s28"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文建立稳定高比例分红承诺提升股息现金流可预期性、形成类债配置价值并支撑估值的传导链，具备投资判断；日频上可用每日股价和无风险利率更新股息率及利差，分红政策低频辅助；不同公司派息率、盈利稳定性和股息率不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "分红承诺或派息率→每股股利与股息率→相对无风险利率的利差→长期资金配置与估值支撑",
+        "generalized_logic": "适用于有明确分红政策或稳定派息记录的上市公司；用承诺或最新派息率、盈利预测和每日股价计算股息率，与无风险利率比较，构造高股息配置信号。",
+        "removed_constraints": [
+          "解除仅限长江电力2026-2030年不低于70%承诺及2025年70.92%案例",
+          "解除仅限A股或公用事业，按分红数据可得性覆盖",
+          "解除仅限买入评级和特定PE/PB估值"
+        ],
+        "retained_constraints": [
+          "必须有可观测的分红政策或稳定派息",
+          "需有归母净利润、每股股利和股价",
+          "股息率需与无风险利率比较才有配置含义"
+        ],
+        "proxies": [
+          "预期股息率=最新每股股利或承诺派息率×预测EPS/股价；局限是盈利预测和派息率可能变化",
+          "股息率-无风险利率利差；局限是无风险利率期限需匹配",
+          "分红公告或政策变更作为事件更新；局限是低频"
+        ],
+        "daily_driver": "每日股价和无风险利率变化带来的股息率及利差更新",
+        "cross_section": "各公司派息率、盈利稳定性、股息率和分红承诺不同，导致同日利率和价格变化下配置吸引力不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文明确将26H1业绩增长归因于发电量提升：乌东德水库来水总量较上年同期偏枯16.94%、三峡水库来水总量较上年同期偏丰28.74%，公司旗下六座梯级电站总发电量约1327.44亿千瓦时、同比+4.81%，其中26Q2约709.19亿千瓦时、同比+2.82%；原文称“发电总量同比提升充分展现公司‘六库联调’的节水增发效益，带动公司利润规模增长”。即来水在梯级水库间分布不均时，联合调度可平滑来水波动、提高水能利用率，使发电量增速独立于单一水库来水。",
+      "reason": "Wind A股表索引不提供逐日水库来水、入库流量、蓄水位或电站发电量；水文和发电量数据至多为低频，且并非所有水电公司均可获得。无法在不虚构数据的情况下构造日频截面来水-发电敞口，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确建立来水分布与联合调度影响发电量、进而影响营收利润的传导链，具备投资判断与可观测变量；日频上可用降水、河流流量、水库入库/蓄水位等水文观测及发电量代理更新来水冲击，低频发电量可用于校准；不同水电公司的水库结构、调节库容和来水暴露不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "来水总量及水库间分布→梯级联合调度与水能利用率→发电量→营收与利润",
+            "generalized_logic": "适用于拥有可调度水电资产且可获取水文或发电数据的电力公司；用各公司水库来水、蓄水位、降雨和发电量构造来水-发电敞口，比较同日来水冲击与调度能力对发电量和利润的敏感度。",
+            "removed_constraints": [
+              "解除仅限长江电力六座梯级电站及乌东德、三峡具体水库的限制，改为具备可调度水电资产的上市公司",
+              "解除仅限2026H1/26Q2的案例窗口，改为滚动日频或月频更新",
+              "解除仅限A股或特定指数成分，按数据可得性覆盖"
+            ],
+            "retained_constraints": [
+              "必须存在水电发电与水库调度机制",
+              "必须能获得或合理代理来水、蓄水、降雨等水文变量及发电量",
+              "来水或发电量冲击需能传导至营收和利润"
+            ],
+            "proxies": [
+              "日降水量、河流流量、水库蓄水位或入库流量作为来水代理；局限是远离电站的降水不一定形成有效入库",
+              "月度发电量或上网电量用于校准；局限是频率较低",
+              "水库调度公告或发电计划作为调度效率代理；局限是披露不连续"
+            ],
+            "daily_driver": "每日降水、河流流量、水库入库或蓄水位变化及由此更新的来水冲击和发电量预期",
+            "cross_section": "各水电公司水库位置、梯级结构、调节库容、来水暴露和调度能力不同，导致同日来水冲击对发电量与利润的敏感度不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文称“财务费用节约成效显著”：26H1财务费用42.01亿元，较去年同期减少6.62亿元，较2023年同期减少14.75亿元；附表显示短期借款由2025A的151.81亿元降至2028E的91.81亿元、长期借款由1723.11亿元降至1373.11亿元，资产负债率由58.3%降至51.7%，财务费用由2025A的93.71亿元降至2028E的82.25亿元。即债务规模压降与融资成本下行直接减少利息支出，形成利润增量。",
+      "reason": "缺少逐日公司层面融资成本或债务重定价数据；A股表索引未提供市场利率、信用利差或债券收益率表。财务费用和借款余额为低频报表科目，不能形成由真实日频观测驱动的融资成本冲击信号，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文建立有息负债规模下降和融资成本下行节约财务费用、增厚净利润的传导链，具备投资判断；日频上可用市场利率、信用利差和债务重定价公告更新融资成本冲击，最新债务余额和期限结构作为低频辅助；不同公司杠杆、期限结构和浮动利率占比不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "有息负债规模与融资成本→利息支出与财务费用→净利润和ROE",
+            "generalized_logic": "适用于有有息负债且财务费用对利润有显著影响的非金融企业；用最新有息负债、期限结构和每日市场利率或信用利差构造融资成本冲击敞口，比较同日利率变化下的利润弹性。",
+            "removed_constraints": [
+              "解除仅限长江电力及2026H1财务费用案例",
+              "解除仅限短期借款、长期借款具体科目，改为有息负债及期限结构",
+              "解除仅限A股或公用事业，按数据可得性覆盖"
+            ],
+            "retained_constraints": [
+              "必须有有息负债和利息支出",
+              "融资成本变化需能影响财务费用和净利润",
+              "需区分资本化利息与费用化利息"
+            ],
+            "proxies": [
+              "每日国债收益率、信用利差、LPR、公司债收益率作为融资成本代理；局限是公司实际债务重定价时点不同",
+              "最新有息负债/总资产、短期债务占比作为敞口代理；局限是季度更新",
+              "债务发行或偿还公告作为事件更新；局限是披露不连续"
+            ],
+            "daily_driver": "每日市场利率、信用利差和债务重定价相关公告带来的融资成本变化",
+            "cross_section": "各公司有息负债规模、期限结构、浮动利率占比和信用资质不同，导致同日利率冲击下财务费用和净利润敏感度不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文指出26H1公允价值变动净收益6.38亿元（去年同期为-0.15亿元），“助力公司业绩超预期增长”；同期归母净利润同比+13.02%，而扣非归母净利润同比仅+8.37%，两者增速差约4.65个百分点。附表预测中2026-2028E公允价值变动收益均设为0，表明该收益不被视为可持续经营利润。",
+      "reason": "缺少逐日公允价值计量金融资产持仓明细及分类；资产负债表仅提供汇总金额，无法用每日市场价格计算个股公允价值变动贡献。归母与扣非增速差为低频财报口径，不能形成日频截面信号，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文指出公允价值变动收益波动大且不可持续，造成归母与扣非净利润增速分化，具备盈利质量投资判断；日频上可用最新持仓和每日金融资产价格估计公允价值变动贡献，财报数据用于验证；不同公司金融资产持仓规模和利润占比不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "金融资产公允价值变动→非经常性损益→归母与扣非净利润增速差→盈利可持续性定价",
+            "generalized_logic": "适用于持有以公允价值计量金融资产且其损益占利润一定比例的公司；用最新持仓和每日市场价格估计公允价值变动贡献，比较其占利润比重及归母-扣非增速差，识别盈利质量。",
+            "removed_constraints": [
+              "解除仅限长江电力2026H1的6.38亿元案例",
+              "解除仅限半年报窗口，改为滚动估计和财报验证",
+              "解除仅限A股或公用事业，按持仓披露可得性覆盖"
+            ],
+            "retained_constraints": [
+              "必须持有以公允价值计量的金融资产",
+              "需能获得持仓或可合理代理的金融资产敞口",
+              "公允价值变动需对归母净利润产生非经常性影响"
+            ],
+            "proxies": [
+              "每日持仓证券价格变动×最新披露持仓数量作为公允价值变动代理；局限是持仓季度更新且可能已调整",
+              "归母与扣非净利润增速差作为事后验证；局限是低频",
+              "金融资产/总资产、交易性金融资产占比作为敞口代理；局限是静态"
+            ],
+            "daily_driver": "每日所持金融资产价格变动带来的公允价值损益估计更新",
+            "cross_section": "各公司金融资产持仓规模、品种和利润占比不同，导致同日价格变动下非经常性损益和盈利质量差异不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "DividendYieldLevel",
+      "entity": "具备公式所需有效数据的股票",
+      "family": "DividendYield",
+      "logic": "原文将长期稳定高比例分红承诺视为股息现金流可预期性的来源，并通过股息率与无风险利率的比较支撑类债配置价值和估值。推广到有现金分红记录的股票：过去12个月已公告现金分红每股合计除以观察日收盘价，得到个股股息率；股息率越高，在共同无风险利率基准下配置吸引力越强。个股差异来自派息水平、分红公告和每日股价变化。",
+      "formula": "DIVIDEND_PER_SHARE/CLOSE_PRICE",
+      "operators": {},
+      "inputs": {
+        "DIVIDEND_PER_SHARE": "每只股票过去12个月已公告现金分红每股合计，单位元/股，低频更新；按公告日信息可得时点对齐；无现金分红记录按0处理，分红字段缺失保留缺失，不填充。",
+        "CLOSE_PRICE": "每只股票观察日未复权收盘价，单位元/股，日频；按交易日对齐，缺失不填充。"
+      },
+      "daily_update_variables": [
+        "DIVIDEND_PER_SHARE",
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价更新改变股息率分母；新分红公告按公告日进入过去12个月分红合计、旧公告滚出窗口，从而改变每股分红输入。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；分红合计窗口为观察日前12个月已公告现金分红；收盘价取观察日；分红按公告日可得时点对齐；上市或分红记录不足12个月时按可得记录合计。",
+      "comparison": "每只股票过去12个月现金分红每股合计除以观察日收盘价；横截面比较股息率水平，数值越高表示配置吸引力越强；无风险利率为共同基准未显式扣除。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文为单一公司分红承诺案例，推广为有现金分红记录的公司；使用实际已公告分红而非承诺分红比例作为统一可观测代理。",
+        "过去12个月现金分红每股合计作为年度分红代理；特别股息、分红政策变化和盈利波动可能造成偏差。",
+        "无风险利率为全市场共同基准，横截面排序不受其水平影响，故主公式只保留个股股息率。",
+        "无现金分红记录按0处理；分红数据缺失保留缺失；使用未复权收盘价与每股现金分红口径匹配。",
+        "原始记录从2020-01-01起读取，历史分红窗口不足按可得记录合计或缺失处理。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareDividend",
+          "requirements": [
+            "现金分红每股派息（元/股）、公告日期、除权除息日、分红年度；按观察日已公告可得的口径汇总过去12个月现金分红；送转股不纳入"
+          ]
+        },
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "观察日未复权收盘价（元/股），按交易日对齐；缺失不填充"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24",
+          "line_start": 51,
+          "line_end": 51,
+          "quote": "⚫  控股股东完成增持公司股份计划，分红承诺延续至 2030 年保持价值标杆本色。2026 年8 月 24 日公司公告控股股东累计增持公司股份 1.62 亿股（占公司总股本的 0.66%），累计增持金额 44.99 亿元，已超过增持计划下限，本次增持计划实施完毕。同时 2025年公司出台《未来五年（2026-2030 年）股东分红回报规划》，承诺每年度的利润分配不低于当年度归母净利润的 70%，2025 年度实际分红比例 70.92%，分红承诺得到延续，价值标杆本色不改。通过控股股东大额增持和延续分红回报规划，公司充分彰显自身的长期投资价值。 "
+        },
+        {
+          "source_id": "report_s25",
+          "line_start": 53,
+          "line_end": 53,
+          "quote": "⚫  投资建议：维持“买入”评级。我们预测公司 2026-2028 年分别实现归母净利润 350.94亿/360.30 亿/368.23 亿元，分别同比+1.7%/+2.7%/+2.2%，对应 2026 年 8 月 28 日收盘价的 PE 估值为 19.6x/19.0x/18.6x。 "
+        },
+        {
+          "source_id": "report_s28",
+          "line_start": 59,
+          "line_end": 69,
+          "quote": "| 会计年度| 2025A| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- |\n| 营业总收入（百万元）| 86242| 87195| 87748| 88115 |\n| 同比增长| 2.1%| 1.1%| 0.6%| 0.4% |\n| 归母净利润（百万元）| 34503| 35094| 36030| 36823 |\n| 同比增长| 6.2%| 1.7%| 2.7%| 2.2% |\n| 毛利率| 61.7%| 62.1%| 62.3%| 62.5% |\n| ROE| 15.6%| 15.2%| 14.9%| 14.6% |\n| 每股收益（元）| 1.41| 1.43| 1.47| 1.50 |\n| 市盈率| 19.9| 19.6| 19.0| 18.6 |\n> 数据来源：携宁，兴业证券经济与金融研究院整理 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文建立稳定高比例分红承诺提升股息现金流可预期性、形成类债配置价值并支撑估值的传导链，具备投资判断；日频上可用每日股价和无风险利率更新股息率及利差，分红政策低频辅助；不同公司派息率、盈利稳定性和股息率不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "分红承诺或派息率→每股股利与股息率→相对无风险利率的利差→长期资金配置与估值支撑",
+            "generalized_logic": "适用于有明确分红政策或稳定派息记录的上市公司；用承诺或最新派息率、盈利预测和每日股价计算股息率，与无风险利率比较，构造高股息配置信号。",
+            "removed_constraints": [
+              "解除仅限长江电力2026-2030年不低于70%承诺及2025年70.92%案例",
+              "解除仅限A股或公用事业，按分红数据可得性覆盖",
+              "解除仅限买入评级和特定PE/PB估值"
+            ],
+            "retained_constraints": [
+              "必须有可观测的分红政策或稳定派息",
+              "需有归母净利润、每股股利和股价",
+              "股息率需与无风险利率比较才有配置含义"
+            ],
+            "proxies": [
+              "预期股息率=最新每股股利或承诺派息率×预测EPS/股价；局限是盈利预测和派息率可能变化",
+              "股息率-无风险利率利差；局限是无风险利率期限需匹配",
+              "分红公告或政策变更作为事件更新；局限是低频"
+            ],
+            "daily_driver": "每日股价和无风险利率变化带来的股息率及利差更新",
+            "cross_section": "各公司派息率、盈利稳定性、股息率和分红承诺不同，导致同日利率和价格变化下配置吸引力不同"
+          }
+        }
+      ],
+      "definition_sha256": "3c69f80426c66a5da432a4ced223063df51693999789d0640f3be21456a7ab09",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "DividendYieldLevel",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "DividendYield",
+            "logic": "原文将长期稳定高比例分红承诺视为股息现金流可预期性的来源，并通过股息率与无风险利率的比较支撑类债配置价值和估值。推广到有现金分红记录的股票：过去12个月已公告现金分红每股合计除以观察日收盘价，得到个股股息率；股息率越高，在共同无风险利率基准下配置吸引力越强。个股差异来自派息水平、分红公告和每日股价变化。",
+            "formula": "DIVIDEND_PER_SHARE/CLOSE_PRICE",
+            "operators": {},
+            "inputs": {
+              "DIVIDEND_PER_SHARE": "每只股票过去12个月已公告现金分红每股合计，单位元/股，低频更新；按公告日信息可得时点对齐；无现金分红记录按0处理，分红字段缺失保留缺失，不填充。",
+              "CLOSE_PRICE": "每只股票观察日未复权收盘价，单位元/股，日频；按交易日对齐，缺失不填充。"
+            },
+            "daily_update_variables": [
+              "DIVIDEND_PER_SHARE",
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价更新改变股息率分母；新分红公告按公告日进入过去12个月分红合计、旧公告滚出窗口，从而改变每股分红输入。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；分红合计窗口为观察日前12个月已公告现金分红；收盘价取观察日；分红按公告日可得时点对齐；上市或分红记录不足12个月时按可得记录合计。",
+            "comparison": "每只股票过去12个月现金分红每股合计除以观察日收盘价；横截面比较股息率水平，数值越高表示配置吸引力越强；无风险利率为共同基准未显式扣除。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为单一公司分红承诺案例，推广为有现金分红记录的公司；使用实际已公告分红而非承诺分红比例作为统一可观测代理。",
+              "过去12个月现金分红每股合计作为年度分红代理；特别股息、分红政策变化和盈利波动可能造成偏差。",
+              "无风险利率为全市场共同基准，横截面排序不受其水平影响，故主公式只保留个股股息率。",
+              "无现金分红记录按0处理；分红数据缺失保留缺失；使用未复权收盘价与每股现金分红口径匹配。",
+              "原始记录从2020-01-01起读取，历史分红窗口不足按可得记录合计或缺失处理。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "现金分红每股派息（元/股）、公告日期、除权除息日、分红年度；按观察日已公告可得的口径汇总过去12个月现金分红；送转股不纳入"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "观察日未复权收盘价（元/股），按交易日对齐；缺失不填充"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "3c69f80426c66a5da432a4ced223063df51693999789d0640f3be21456a7ab09"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "ex_dt",
+                  "cash_dvd_per_sh_pre_tax"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\ndef compute_DividendYieldLevel(df):\n    \"\"\"\n    计算股息率水平因子（DividendYieldLevel）。\n\n    公式：过去12个月已公告现金分红每股合计 / 观察日未复权收盘价。\n    分红按公告日进入过去12个月窗口，旧公告到期滚出窗口；\n    无现金分红记录按0处理，分红字段缺失保留缺失。\n    仅输出2020-01-01起的A股交易日，每个交易日和证券最多一行。\n    \"\"\"\n    # 1. 检查表和列是否齐备\n    required_columns = {\n        'AShareDividend': ['s_info_windcode', 'ann_dt', 'report_period', 'ex_dt', 'cash_dvd_per_sh_pre_tax'],\n        'AShareEODPrices': ['s_info_windcode', 'trade_dt', 's_dq_close'],\n        'AShareCalendar': ['trade_days']\n    }\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise KeyError(f\"表 {table} 缺少列: {missing}\")\n\n    # 2. 复制数据，避免修改原始传入数据\n    div = df['AShareDividend'].copy()\n    eod = df['AShareEODPrices'].copy()\n    cal = df['AShareCalendar'].copy()\n\n    # 3. 日期类型转换\n    cal['trade_days'] = pd.to_datetime(cal['trade_days'])\n    div['ann_dt'] = pd.to_datetime(div['ann_dt'])\n    eod['trade_dt'] = pd.to_datetime(eod['trade_dt'])\n\n    # 4. 确定观察交易日范围（2020-01-01起）\n    trade_dates = cal.loc[cal['trade_days'] >= pd.Timestamp('2020-01-01'), 'trade_days'].drop_duplicates().sort_values()\n\n    # 5. 过滤行情数据到观察交易日\n    eod = eod.dropna(subset=['s_info_windcode']).copy()\n    eod = eod[eod['trade_dt'].isin(trade_dates)].copy()\n\n    # 构建面板\n    panel = eod[['s_info_windcode', 'trade_dt', 's_dq_close']].copy()\n    panel.rename(columns={'s_info_windcode': 'instrument', 'trade_dt': 'date', 's_dq_close': 'CLOSE_PRICE'}, inplace=True)\n    # 确保每个交易日和证券最多一行（去重）\n    panel = panel.drop_duplicates(subset=['date', 'instrument'], keep='first')\n    panel.sort_values(['date', 'instrument'], inplace=True)\n\n    # 6. 处理分红事件\n    div = div.dropna(subset=['s_info_windcode', 'ann_dt']).copy()\n    # 只保留在观察期内可能影响分红窗口的事件（公告日 <= 最大交易日）\n    max_date = trade_dates.max()\n    div = div[div['ann_dt'] <= max_date].copy()\n\n    div_events = div[['s_info_windcode', 'ann_dt', 'cash_dvd_per_sh_pre_tax']].copy()\n    div_events['is_missing'] = div_events['cash_dvd_per_sh_pre_tax'].isna()\n    # 对于缺失值，在累积和中按0处理，但记录缺失计数\n    div_events['delta_value'] = div_events['cash_dvd_per_sh_pre_tax'].fillna(0.0)\n    div_events['delta_missing'] = div_events['is_missing'].astype(int)\n\n    # 创建事件开始和结束行（窗口为 [ann_dt, ann_dt + 12个月) ）\n    start_events = div_events[['s_info_windcode', 'ann_dt', 'delta_value', 'delta_missing']].copy()\n    start_events.rename(columns={'ann_dt': 'date'}, inplace=True)\n\n    end_events = div_events[['s_info_windcode', 'ann_dt', 'delta_value', 'delta_missing']].copy()\n    end_events['date'] = end_events['ann_dt'] + pd.DateOffset(months=12)\n    end_events['delta_value'] = -end_events['delta_value']\n    end_events['delta_missing'] = -end_events['delta_missing']\n    end_events = end_events[['s_info_windcode', 'date', 'delta_value', 'delta_missing']]\n\n    all_events = pd.concat([start_events, end_events], ignore_index=True)\n\n    # 按证券和日期聚合变化量\n    all_events = all_events.groupby(['s_info_windcode', 'date'], as_index=False)[['delta_value', 'delta_missing']].sum()\n\n    # 计算累积和\n    all_events.sort_values(['s_info_windcode', 'date'], inplace=True)\n    all_events['cum_value'] = all_events.groupby('s_info_windcode')['delta_value'].cumsum()\n    all_events['cum_missing'] = all_events.groupby('s_info_windcode')['delta_missing'].cumsum()\n\n    cum_table = all_events[['s_info_windcode', 'date', 'cum_value', 'cum_missing']].copy()\n    cum_table.rename(columns={'s_info_windcode': 'instrument'}, inplace=True)\n    cum_table.sort_values(['date', 'instrument'], inplace=True)\n\n    # 7. 将累积分红状态按公告日对齐到每个交易日\n    merged = pd.merge_asof(\n        panel.sort_values(['date', 'instrument']),\n        cum_table.sort_values(['date', 'instrument']),\n        on='date',\n        by='instrument',\n        direction='backward'\n    )\n\n    # 对于没有分红事件的证券/日期，累积值填0（无现金分红记录按0处理）\n    merged['cum_value'] = merged['cum_value'].fillna(0.0)\n    merged['cum_missing'] = merged['cum_missing'].fillna(0)\n\n    # 计算过去12个月已公告现金分红每股合计\n    # 若存在缺失分红字段的事件处于活跃窗口，则保留缺失\n    merged['DIVIDEND_PER_SHARE'] = merged['cum_value'].mask(merged['cum_missing'] != 0)\n\n    # 8. 计算股息率因子\n    merged['factor'] = merged['DIVIDEND_PER_SHARE'] / merged['CLOSE_PRICE']\n    # 处理除零和非有限值\n    merged['factor'] = merged['factor'].replace([float('inf'), float('-inf')], float('nan'))\n\n    # 9. 整理输出\n    result = merged[['date', 'instrument', 'factor']].copy()\n    result = result[result['date'] >= pd.Timestamp('2020-01-01')]\n    result = result[result['date'].isin(trade_dates)]\n    result.sort_values(['date', 'instrument'], inplace=True)\n    result.reset_index(drop=True, inplace=True)\n\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareDividend",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "report_period",
+              "ex_dt",
+              "cash_dvd_per_sh_pre_tax"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_close"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.report_period AS \"report_period\",\n    w.ex_dt AS \"ex_dt\",\n    w.cash_dvd_per_sh_pre_tax AS \"cash_dvd_per_sh_pre_tax\"\nFROM AShareDividend w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_close AS \"s_dq_close\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [
+          "L44 PD002 `inplace=True` should be avoided; it has inconsistent behavior",
+          "L47 PD002 `inplace=True` should be avoided; it has inconsistent behavior",
+          "L63 PD002 `inplace=True` should be avoided; it has inconsistent behavior",
+          "L77 PD002 `inplace=True` should be avoided; it has inconsistent behavior",
+          "L82 PD002 `inplace=True` should be avoided; it has inconsistent behavior",
+          "L83 PD002 `inplace=True` should be avoided; it has inconsistent behavior",
+          "L111 PD002 `inplace=True` should be avoided; it has inconsistent behavior",
+          "L112 PD002 `inplace=True` should be avoided; it has inconsistent behavior"
+        ],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "24_2094470299066970113_3740940186385021359.md",
+      "code_file": "DividendYieldLevel.py",
+      "sql_file": "DividendYieldLevel.sql"
+    },
+    {
+      "name": "MajorShareholderIncreaseIntensity",
+      "entity": "具备公式所需有效数据的股票",
+      "family": "ShareholderEventSignal",
+      "logic": "原文将控股股东大额增持并完成计划视为内部人对长期价值的认可，通过信心与筹码结构改善支撑估值。推广到具备重要股东增持公告的股票：观察日前60个交易日内公告的增持金额合计越大、相对流通市值越高，增持信号越强；无增持公告的股票信号为0。个股差异来自各公司是否发生增持、增持金额大小及其相对市值规模，日频行情市值与新增/过期事件共同驱动信号变化。",
+      "formula": "rolling_sum(EVENT_INCREASE_AMOUNT,60)/FLOAT_MARKET_CAP",
+      "operators": {
+        "ROLLING_SUM": "按股票分组，对当前交易日及前59个交易日的事件增持金额求和，窗口60个交易日，min_periods=1，缺失事件日按0处理，无其他滞后；输出单位为元。"
+      },
+      "inputs": {
+        "EVENT_INCREASE_AMOUNT": "每只股票在公告日披露的重要股东/控股股东增持金额，单位元，日频事件流；按公告日信息可得时点对齐，无事件日填0，缺失不填充；来源需求为重要股东增减持公告。",
+        "FLOAT_MARKET_CAP": "每只股票观察日的流通市值，单位元，日频；按交易日对齐，缺失不填充。"
+      },
+      "daily_update_variables": [
+        "EVENT_INCREASE_AMOUNT",
+        "FLOAT_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每日新增增持公告金额进入60日滚动和，过期事件滚出窗口；流通市值按日更新，二者共同改变信号值。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；事件金额滚动60个交易日（含观察日）；公告日按信息可得时点对齐；行情和流通市值取观察日；窗口不足按已有事件求和，无事件日0。",
+      "comparison": "每只股票过去60个交易日重要股东增持金额合计除以观察日流通市值；横截面比较该增持强度，数值越大表示近期增持信号越强；无事件为0。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文为单一控股股东增持案例，推广为重要股东增持公告；受统一字段限制，未进一步区分增持主体是否为控股股东。",
+        "60个交易日窗口为研究约定，用于覆盖近一个季度的增持事件；窗口不足时按已有事件求和。",
+        "使用流通市值而非总市值作为规模基准，以降低总股本口径差异；流通市值缺失时该股票因子缺失。",
+        "增持计划完成度、终止公告和减持事件未纳入主公式；主公式只度量正向增持强度。",
+        "原始记录从2020-01-01起读取，历史窗口不足按已有数据或缺失处理。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareMjrHolderTrade",
+          "requirements": [
+            "重要股东/控股股东增持公告日期、增持方向、增持金额（元）；按公告日作为信息可得日；仅取增持方向，减持不纳入；无事件日由上游补0"
+          ]
+        },
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "观察日流通市值（元），按交易日对齐；缺失不填充；用于将增持金额标准化"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24",
+          "line_start": 51,
+          "line_end": 51,
+          "quote": "⚫  控股股东完成增持公司股份计划，分红承诺延续至 2030 年保持价值标杆本色。2026 年8 月 24 日公司公告控股股东累计增持公司股份 1.62 亿股（占公司总股本的 0.66%），累计增持金额 44.99 亿元，已超过增持计划下限，本次增持计划实施完毕。同时 2025年公司出台《未来五年（2026-2030 年）股东分红回报规划》，承诺每年度的利润分配不低于当年度归母净利润的 70%，2025 年度实际分红比例 70.92%，分红承诺得到延续，价值标杆本色不改。通过控股股东大额增持和延续分红回报规划，公司充分彰显自身的长期投资价值。 "
+        },
+        {
+          "source_id": "report_s4",
+          "line_start": 7,
+          "line_end": 11,
+          "quote": "| 08 月 28 日收盘价（元）| 28.05 |\n| --- | --- |\n| 总市值（亿元）| 6,863.34 |\n| 总股本（亿股）| 244.68 |\n> 来源：聚源，兴业证券经济与金融研究院整理 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将控股股东大额增持视为长期价值认可和信心信号，具备事件型投资判断；公告日及增持金额、比例、完成度是日频新增事件观测，事件后不伪造新信息；不同公司是否发生增持及增持规模相对市值不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "控股股东或内部人增持→信心与筹码结构信号→估值修复或股价支撑",
+            "generalized_logic": "适用于有控股股东或内部人增持公告的上市公司；以公告日、增持金额/市值、增持比例和完成度构造事件信号，比较同日增持事件的信号强度。",
+            "removed_constraints": [
+              "解除仅限长江电力2026年8月24日增持案例",
+              "解除仅限44.99亿元和1.62亿股的具体数值",
+              "解除仅限A股或公用事业，按公告可得性覆盖"
+            ],
+            "retained_constraints": [
+              "必须是控股股东或内部人真实增持",
+              "需有公告日、增持金额或股数、总股本或市值",
+              "增持信号需能影响市场信心或筹码结构"
+            ],
+            "proxies": [
+              "增持金额/总市值、增持股数/总股本、计划完成度作为信号强度；局限是公告频率低",
+              "公告日事件指示；局限是事件后无新增信息",
+              "后续减持或终止公告作为反向信号；局限是披露不连续"
+            ],
+            "daily_driver": "每日新增的增持、减持公告及增持进度披露",
+            "cross_section": "各公司是否发生增持、增持规模相对市值和完成度不同，形成同日事件信号差异"
+          }
+        }
+      ],
+      "definition_sha256": "9bb96e5d49ec1f54e6761266035a84ad64a03302b929202b297dcb8b8240adb6",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MajorShareholderIncreaseIntensity",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "ShareholderEventSignal",
+            "logic": "原文将控股股东大额增持并完成计划视为内部人对长期价值的认可，通过信心与筹码结构改善支撑估值。推广到具备重要股东增持公告的股票：观察日前60个交易日内公告的增持金额合计越大、相对流通市值越高，增持信号越强；无增持公告的股票信号为0。个股差异来自各公司是否发生增持、增持金额大小及其相对市值规模，日频行情市值与新增/过期事件共同驱动信号变化。",
+            "formula": "rolling_sum(EVENT_INCREASE_AMOUNT,60)/FLOAT_MARKET_CAP",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，对当前交易日及前59个交易日的事件增持金额求和，窗口60个交易日，min_periods=1，缺失事件日按0处理，无其他滞后；输出单位为元。"
+            },
+            "inputs": {
+              "EVENT_INCREASE_AMOUNT": "每只股票在公告日披露的重要股东/控股股东增持金额，单位元，日频事件流；按公告日信息可得时点对齐，无事件日填0，缺失不填充；来源需求为重要股东增减持公告。",
+              "FLOAT_MARKET_CAP": "每只股票观察日的流通市值，单位元，日频；按交易日对齐，缺失不填充。"
+            },
+            "daily_update_variables": [
+              "EVENT_INCREASE_AMOUNT",
+              "FLOAT_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新增增持公告金额进入60日滚动和，过期事件滚出窗口；流通市值按日更新，二者共同改变信号值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；事件金额滚动60个交易日（含观察日）；公告日按信息可得时点对齐；行情和流通市值取观察日；窗口不足按已有事件求和，无事件日0。",
+            "comparison": "每只股票过去60个交易日重要股东增持金额合计除以观察日流通市值；横截面比较该增持强度，数值越大表示近期增持信号越强；无事件为0。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为单一控股股东增持案例，推广为重要股东增持公告；受统一字段限制，未进一步区分增持主体是否为控股股东。",
+              "60个交易日窗口为研究约定，用于覆盖近一个季度的增持事件；窗口不足时按已有事件求和。",
+              "使用流通市值而非总市值作为规模基准，以降低总股本口径差异；流通市值缺失时该股票因子缺失。",
+              "增持计划完成度、终止公告和减持事件未纳入主公式；主公式只度量正向增持强度。",
+              "原始记录从2020-01-01起读取，历史窗口不足按已有数据或缺失处理。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMjrHolderTrade",
+                "requirements": [
+                  "重要股东/控股股东增持公告日期、增持方向、增持金额（元）；按公告日作为信息可得日；仅取增持方向，减持不纳入；无事件日由上游补0"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "观察日流通市值（元），按交易日对齐；缺失不填充；用于将增持金额标准化"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "9bb96e5d49ec1f54e6761266035a84ad64a03302b929202b297dcb8b8240adb6"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMjrHolderTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "transact_type",
+                  "transact_quantity",
+                  "avg_price"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_MajorShareholderIncreaseIntensity(df):\n    \"\"\"\n    计算重要股东增持强度因子。\n\n    因子公式：\n        rolling_sum(EVENT_INCREASE_AMOUNT, 60) / FLOAT_MARKET_CAP\n\n    口径说明：\n        - EVENT_INCREASE_AMOUNT 由 AShareMjrHolderTrade 中的增持记录派生：\n          transact_quantity（万股） * 10000 * avg_price（元），单位为元。\n        - transact_type 按 Wind 已知枚举识别增持；出现未识别枚举时按字段缺口\n          报 [MAPPING]，不把任意文字状态猜测为增持或减持。\n        - FLOAT_MARKET_CAP 由 s_dq_mv（万元） * 10000 转为元。\n        - 增持公告按公告日对齐到公告日当日或之后的第一个交易日。\n        - 滚动窗口为当前交易日及前 59 个交易日，共 60 个交易日，含观察日；\n          窗口不足时按已有事件求和，无事件日按 0 处理。\n        - 有事件但增持金额缺失的记录保留 NaN，不用 0 填充；滚动求和时若窗口内\n          含有缺失事件金额，则滚动和按缺失传播。\n        - 输出为 2020-01-01 起的 A 股交易日频，每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareMjrHolderTrade\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"transact_type\",\n            \"transact_quantity\",\n            \"avg_price\",\n        ],\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_mv\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表和字段是否齐备\n    for table_name, cols in required_columns.items():\n        if table_name not in df:\n            raise ValueError(f\"缺少输入表: {table_name}\")\n        if not isinstance(df[table_name], pd.DataFrame):\n            raise ValueError(f\"输入表不是 DataFrame: {table_name}\")\n        missing_cols = [c for c in cols if c not in df[table_name].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table_name} 缺少字段: {missing_cols}\")\n\n    def _empty_result():\n        return pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"object\"),\n                \"factor\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 独立复制所需工作表，避免修改传入数据\n    cal_raw = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    eod_raw = df[\"AShareEODDerivativeIndicator\"][\n        [\"s_info_windcode\", \"trade_dt\", \"s_dq_mv\"]\n    ].copy()\n    event_raw = df[\"AShareMjrHolderTrade\"][\n        [\"s_info_windcode\", \"ann_dt\", \"transact_type\", \"transact_quantity\", \"avg_price\"]\n    ].copy()\n\n    # 交易日历\n    cal_raw[\"date\"] = pd.to_datetime(\n        cal_raw[\"trade_days\"], errors=\"coerce\"\n    ).dt.normalize()\n    cal = (\n        cal_raw.dropna(subset=[\"date\"])\n        .drop_duplicates(subset=[\"date\"])\n        .sort_values(\"date\")\n        .reset_index(drop=True)\n    )\n    if cal.empty:\n        return _empty_result()\n\n    cal = cal[cal[\"date\"] >= start_date].reset_index(drop=True)\n    if cal.empty:\n        return _empty_result()\n\n    # 行情流通市值：Wind 的 s_dq_mv 单位为万元，转为元\n    eod_raw[\"date\"] = pd.to_datetime(\n        eod_raw[\"trade_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    eod_raw = eod_raw.dropna(subset=[\"date\", \"s_info_windcode\"]).copy()\n    eod_raw[\"instrument\"] = eod_raw[\"s_info_windcode\"].astype(str)\n    eod_raw[\"FLOAT_MARKET_CAP\"] = (\n        pd.to_numeric(eod_raw[\"s_dq_mv\"], errors=\"coerce\") * 10000.0\n    )\n\n    # 只保留传入交易日历中的交易日\n    eod = eod_raw.merge(cal[[\"date\"]], on=\"date\", how=\"inner\")\n    eod = eod[eod[\"date\"] >= start_date].copy()\n    if eod.empty:\n        return _empty_result()\n\n    output_end_date = eod[\"date\"].max()\n    cal_out = cal[\n        (cal[\"date\"] >= start_date) & (cal[\"date\"] <= output_end_date)\n    ].copy()\n    if cal_out.empty:\n        return _empty_result()\n\n    # 同一证券同一交易日可能有多条行情记录，先做与顺序无关的聚合\n    eod_agg = eod.groupby(\n        [\"date\", \"instrument\"], as_index=False\n    )[\"FLOAT_MARKET_CAP\"].mean()\n\n    # 每个证券在首末有效行情日之间保留交易日，缺失行情保留 NaN\n    ranges = eod_agg.groupby(\"instrument\", as_index=False).agg(\n        first_date=(\"date\", \"min\"),\n        last_date=(\"date\", \"max\"),\n    )\n    panel = ranges.merge(cal_out[[\"date\"]], how=\"cross\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"first_date\"])\n        & (panel[\"date\"] <= panel[\"last_date\"])\n    ].drop(columns=[\"first_date\", \"last_date\"])\n    panel = panel.merge(eod_agg, on=[\"date\", \"instrument\"], how=\"left\")\n\n    panel_instruments = set(panel[\"instrument\"].unique())\n\n    # 重要股东增减持事件：识别增持记录\n    event_raw[\"ann_dt\"] = pd.to_datetime(\n        event_raw[\"ann_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    event_raw = event_raw.dropna(subset=[\"ann_dt\", \"s_info_windcode\"]).copy()\n    event_raw[\"instrument\"] = event_raw[\"s_info_windcode\"].astype(str)\n    event_raw = event_raw[event_raw[\"instrument\"].isin(panel_instruments)].copy()\n    event_raw = event_raw[\n        (event_raw[\"ann_dt\"] >= start_date)\n        & (event_raw[\"ann_dt\"] <= output_end_date)\n    ].copy()\n\n    # 无增持公告的股票滚动增持金额为 0；有增持公告的股票后续覆盖\n    panel[\"rolling_amount\"] = 0.0\n\n    if not event_raw.empty:\n        type_series = event_raw[\"transact_type\"].astype(\"string\").str.strip()\n        type_norm = type_series.str.replace(r\"\\.0+$\", \"\", regex=True)\n\n        # Wind 已知枚举：增持为 1 或“增持”；减持/其他为 2、3、“减持”、“其他”。\n        # 若出现未识别枚举，说明必要口径无法确定，按字段缺口报 [MAPPING]。\n        increase_mask = type_norm.isin({\"1\", \"增持\"})\n        known_non_increase_mask = type_norm.isin({\"2\", \"3\", \"减持\", \"其他\"})\n        unknown_mask = type_norm.notna() & ~increase_mask & ~known_non_increase_mask\n        if unknown_mask.any():\n            unknown_values = sorted(\n                type_series[unknown_mask].dropna().unique().tolist()\n            )\n            raise ValueError(\n                \"[MAPPING] AShareMjrHolderTrade.transact_type 存在未识别枚举值: \"\n                f\"{unknown_values}\"\n            )\n\n        events_inc = event_raw.loc[increase_mask].copy()\n        if not events_inc.empty:\n            # transact_quantity 单位为万股，avg_price 单位为元，金额转为元\n            qty = pd.to_numeric(events_inc[\"transact_quantity\"], errors=\"coerce\")\n            price = pd.to_numeric(events_inc[\"avg_price\"], errors=\"coerce\")\n            events_inc[\"EVENT_INCREASE_AMOUNT\"] = qty * 10000.0 * price\n\n            # 公告日对齐到公告日当日或之后的第一个交易日\n            events_sorted = events_inc.sort_values(\n                [\"ann_dt\", \"instrument\"]\n            ).reset_index(drop=True)\n            cal_map = (\n                cal_out[[\"date\"]]\n                .rename(columns={\"date\": \"effective_date\"})\n                .sort_values(\"effective_date\")\n                .reset_index(drop=True)\n            )\n            mapped = pd.merge_asof(\n                events_sorted,\n                cal_map,\n                left_on=\"ann_dt\",\n                right_on=\"effective_date\",\n                direction=\"forward\",\n            )\n            mapped = mapped.dropna(subset=[\"effective_date\"]).copy()\n            mapped[\"date\"] = mapped[\"effective_date\"]\n\n            # 同一证券同一有效交易日多笔增持合并。\n            # 若同日存在金额缺失的增持记录，则该日合计金额未知，保留 NaN。\n            event_agg = mapped.groupby(\n                [\"instrument\", \"date\"], as_index=False\n            ).agg(\n                event_sum=(\"EVENT_INCREASE_AMOUNT\", \"sum\"),\n                valid_count=(\"EVENT_INCREASE_AMOUNT\", \"count\"),\n            )\n            total_count = (\n                mapped.groupby([\"instrument\", \"date\"], as_index=False)\n                .size()\n                .rename(columns={\"size\": \"total_count\"})\n            )\n            event_agg = event_agg.merge(\n                total_count, on=[\"instrument\", \"date\"], how=\"left\"\n            )\n            event_agg[\"EVENT_INCREASE_AMOUNT\"] = event_agg[\"event_sum\"].where(\n                event_agg[\"valid_count\"] == event_agg[\"total_count\"], float(\"nan\")\n            )\n            event_agg = event_agg[[\"instrument\", \"date\", \"EVENT_INCREASE_AMOUNT\"]]\n            event_agg[\"has_event\"] = 1\n\n            event_instruments = event_agg[\"instrument\"].unique().tolist()\n            if event_instruments:\n                grid = pd.MultiIndex.from_product(\n                    [event_instruments, cal_out[\"date\"].tolist()],\n                    names=[\"instrument\", \"date\"],\n                ).to_frame(index=False)\n                event_daily = grid.merge(\n                    event_agg, on=[\"instrument\", \"date\"], how=\"left\"\n                )\n\n                # 无事件日填 0；有事件但金额缺失的记录保留 NaN\n                event_daily[\"EVENT_INCREASE_AMOUNT\"] = event_daily[\n                    \"EVENT_INCREASE_AMOUNT\"\n                ].where(event_daily[\"has_event\"].notna(), 0.0)\n                event_daily = event_daily.drop(columns=[\"has_event\"])\n                event_daily = event_daily.sort_values(\n                    [\"instrument\", \"date\"]\n                ).reset_index(drop=True)\n\n                # skipna=False：窗口内一旦包含缺失事件金额，滚动和按缺失传播，\n                # 避免把缺失金额静默当作 0 参与求和。\n                event_daily[\"rolling_amount\"] = (\n                    event_daily.groupby(\"instrument\")[\"EVENT_INCREASE_AMOUNT\"]\n                    .rolling(60, min_periods=1)\n                    .sum(skipna=False)\n                    .reset_index(level=0, drop=True)\n                )\n\n                # 仅覆盖发生过增持事件的股票；无增持公告的股票保持 0。\n                # 对发生过增持事件的股票，缺失滚动和保持 NaN，不用 0 回填。\n                panel = panel.merge(\n                    event_daily[\n                        [\"instrument\", \"date\", \"rolling_amount\"]\n                    ].rename(columns={\"rolling_amount\": \"rolling_amount_event\"}),\n                    on=[\"instrument\", \"date\"],\n                    how=\"left\",\n                )\n                mask_event = panel[\"instrument\"].isin(event_instruments)\n                panel.loc[mask_event, \"rolling_amount\"] = panel.loc[\n                    mask_event, \"rolling_amount_event\"\n                ]\n                panel = panel.drop(columns=[\"rolling_amount_event\"])\n\n    # 因子计算\n    panel[\"factor\"] = panel[\"rolling_amount\"] / panel[\"FLOAT_MARKET_CAP\"]\n    panel.loc[\n        panel[\"FLOAT_MARKET_CAP\"].isna() | (panel[\"FLOAT_MARKET_CAP\"] == 0),\n        \"factor\",\n    ] = float(\"nan\")\n    panel[\"factor\"] = pd.to_numeric(panel[\"factor\"], errors=\"coerce\")\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    result = (\n        panel[[\"date\", \"instrument\", \"factor\"]]\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareMjrHolderTrade",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "transact_type",
+              "transact_quantity",
+              "avg_price"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_mv"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.transact_type AS \"transact_type\",\n    w.transact_quantity AS \"transact_quantity\",\n    w.avg_price AS \"avg_price\"\nFROM AShareMjrHolderTrade w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_mv AS \"s_dq_mv\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码未实现 EVENT_INCREASE_AMOUNT 的增持金额计算，也未使用 transact_type 识别增持、transact_quantity/avg_price 计算金额；只要窗口内存在任意重要股东交易记录就将因子置为 NaN，导致有增持公告的股票无法得到 60 日滚动和，因子退化为 0/NaN。应按 Wind 映射用 transact_type 筛选增持记录并计算增持金额，再按股票做 60 个交易日滚动求和后除以流通市值；若枚举确实无法确定，应报 [MAPPING] 而不是输出错误因子。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "事件金额缺失处理错误：代码在 event_daily 中保留了有事件但金额缺失的 NaN，但后续 rolling(60, min_periods=1).sum() 默认 skipna=True，会把这些缺失金额静默当作 0 参与滚动求和，违反“缺失不填充”的口径，导致滚动和及因子值偏小。应确保缺失事件金额不被置零，按缺失传播或明确按缺失处理。"
+          }
+        ]
+      },
+      "source_report": "24_2094470299066970113_3740940186385021359.md",
+      "code_file": "MajorShareholderIncreaseIntensity.py",
+      "sql_file": "MajorShareholderIncreaseIntensity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "cb4771e844f45ba8b04ffcd36d2056c4cc67a64aa9c448f85d1b2f468096764f",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T053412_700744Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "cb4771e844f45ba8b04ffcd36d2056c4cc67a64aa9c448f85d1b2f468096764f",
+    "source_line_count": 257,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 4,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470299066970113_3740940186385021359.md",
+  "source_index": 176
+}

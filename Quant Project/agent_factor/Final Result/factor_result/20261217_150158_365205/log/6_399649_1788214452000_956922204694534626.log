@@ -1,0 +1,147 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399649_1788214452000_956922204694534626.md
+研报编号  341 / 500
+开始时间  2026-12-19 15:37:00
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:37:01] 原文读取完成  14,793 字符（全文读取）
+[15:38:14] Discover  进入审核 12 个
+[15:39:46] Generalize_Review  审核通过 2 个
+[15:40:35] Quantify  完成量化 2 个
+
+最终因子
+  01. OverseasMarketAccessExpansion
+  02. ProductApprovalRealizationIntensity
+
+  [阶段耗时] 一、投资逻辑挖掘  214.43 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+[Wind 字段目录] 2 个因子，3 张表，37 个字段
+[Wind 字段目录] 2 个因子，3 张表，37 个字段
+[Wind 字段目录] 1 个因子，3 张表，37 个字段
+[Wind 字段目录] 1 个因子，3 张表，37 个字段
+
+  [通过] OverseasMarketAccessExpansion
+         → AShareAnnInf、AShareCompanyfilings、AShareDescription
+
+  [通过] ProductApprovalRealizationIntensity
+         → AShareAnnInf、AShareCompanyfilings、AShareDescription
+
+[自动分组] 2 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 2 个因子
+
+  OverseasMarketAccessExpansion
+    [方案 1/3] Quantify ✓
+      候选表：AShareCompanyfilings、AShareAnnInf、AShareDescription
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少可判定公告在观察日收盘前是否已披露的精确公告披露时间戳（时:分:秒）；AShareCompanyfilings 与 AShareAnnInf 的 ann_dt 业务含义均为“公告日期”，不足以表达收盘前可得性，因此无法按定义对齐并构建 OVERSEAS_ACCESS_EVENT_COUNT 的日频事件计数。
+      补选后：AShareCompanyfilings、AShareAnnInf、AShareDescription
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少可判定公告在观察日收盘前是否已披露的精确公告披露时间戳（时:分:秒）。AShareCompanyfilings.ann_dt 与 AShareAnnInf.ann_dt 的业务含义均为“公告日期”，无法表达收盘前可得性；opdate 是更新日期，不能替代披露时点。因此无法按定义对齐并构建 OVERSEAS_ACCESS_EVENT_COUNT 的日频事件计数。
+
+    [方案 2/3] Quantify ✗
+      原因：ValueError: Missing evidence
+
+    [方案 3/3] Quantify ✓
+      调整：针对上一轮Wind_Mapping因缺少精确公告披露时间戳而失败的问题，将事件首次可得日从“观察日收盘前已披露”改为“公告日期后的下一A股交易日”，以公告日期作为保守可得下界；保留境外注册、上市许可与备案事件识别、同一产品同一目标市场去重及126个A股交易日滚动累计的核心机制。
+      候选表：AShareCompanyfilings、AShareAnnInf、AShareDescription
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  ProductApprovalRealizationIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareCompanyfilings、AShareAnnInf、AShareDescription
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少可判定公告在观察日收盘前是否已披露的精确公告披露时间戳（时:分:秒）；AShareCompanyfilings 与 AShareAnnInf 的 ann_dt 业务含义均为“公告日期”，不足以表达收盘前可得性，因此无法按定义对齐并构建 DRUG_APPROVAL_EVENT_COUNT 的日频事件计数。
+      补选后：AShareCompanyfilings、AShareAnnInf、AShareDescription
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少可判定公告在观察日收盘前是否已披露的精确公告披露时间戳（时:分:秒）。AShareCompanyfilings.ann_dt 与 AShareAnnInf.ann_dt 的业务含义均为“公告日期”，无法表达收盘前可得性；opdate 是更新日期，不能替代披露时点。因此无法按定义对齐并构建 DRUG_APPROVAL_EVENT_COUNT 的日频事件计数。
+
+    [方案 2/3] Quantify ✓
+      调整：针对上一轮Wind_Mapping因缺少公告精确披露时间戳而失败的问题，将收盘前可得性判定改为仅使用公告日期：公告日期严格早于观察日的事件在观察日开盘视为已可得，避免依赖时:分:秒；不再要求AShareCompanyfilings或AShareAnnInf提供精确披露时间。事件识别、去重、上市状态与63日滚动求和机制保持不变。
+      候选表：AShareCompanyfilings、AShareAnnInf、AShareDescription
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 2｜跳过 0｜失败 0
+[阶段耗时] 157.70 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] OverseasMarketAccessExpansion
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] OverseasMarketAccessExpansion  Python 生成  语义评价，详见 factor.json
+  因子耗时  776.99 秒
+
+[因子 2/2] ProductApprovalRealizationIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  849.87 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1626.92 秒
+
+── 计算层 · 进程异常 ──
+研报取数或计算失败：6_399649_1788214452000_956922204694534626.md：A child process terminated abruptly, the process pool is not usable anymore
+
+四、全量因子计算
+================================================================
+[21:27:59] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] ProductApprovalRealizationIntensity
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareAnnInf__ann_dt
+    [Wind 全量取数] AShareDescription，8622 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,818 个证券代码  有效 7,971,544 行  缺失率 4.70%  最高同值占比 94.74%
+  数据读取  8.70 秒（含缓存）
+  输出文件  ProductApprovalRealizationIntensity_factor_values.parquet  8,364,933 行
+  Python 计算  328.372 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  355.21 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 2  量化 2
+  代码生成    保存 1  跳过 0  失败 1
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 203,008  输出 330,257  合计 533,265
+  总耗时      355.23 秒
+================================================================

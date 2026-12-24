@@ -1,0 +1,96 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  24_2094470318763421698_5443088671137582823.md
+研报编号  188 / 500
+开始时间  2026-12-18 13:57:06
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:57:06] 原文读取完成  7,273 字符（全文读取）
+[13:58:03] Discover  进入审核 7 个
+[13:59:17] Generalize_Review  审核通过 1 个
+[14:00:36] Quantify  完成量化 1 个
+
+最终因子
+  01. AutoPartsRawMaterialCostSqueeze
+
+  [阶段耗时] 一、投资逻辑挖掘  210.20 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，4 张表，138 个字段
+[Wind 字段目录] 1 个因子，5 张表，149 个字段
+[Wind 字段目录] 1 个因子，3 张表，128 个字段
+[Wind 字段目录] 1 个因子，4 张表，137 个字段
+
+  [通过] AutoPartsRawMaterialCostSqueeze
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  AutoPartsRawMaterialCostSqueeze
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareSalesSegment、AShareIncome、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 在给定字段集合中缺少公告日或实际可得日期字段（仅有 report_period、opdate 等），无法按观察日实际可得版本对齐汽车分部收入、分部成本与营业总收入；opdate 是更新日期，不能替代业务可得时点。；AShareIndustriesClass 在给定字段集合中仅提供 wind_ind_code、entry_dt、remove_dt、cur_sign，缺少行业名称字段，无法在给定目录内可靠识别“铜、铝、塑料等上游原材料生产行业”并构造 MATERIAL_INDUSTRY_FLAG。
+      补选后：AShareEODPrices、AShareSalesSegment、AShareIncome、AShareIndustriesClassView、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 fixes the previous mapping failures. AShareSalesSegment lacked a reliable actual announcement/availability timestamp, and the proposed AShareIssuingDatePredict alignment failed Oracle precheck with ORA-00942. This version removes both tables, uses AShareIncome operating cost and total operating revenue with actual_ann_dt to construct the latest announced low-frequency cost exposure, and uses AShareIndustriesClassView industry names to define the auto-parts business carrier and upstream co…
+      候选表：AShareEODPrices、AShareIndustriesClassView、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✓
+      调整：Plan 3 addresses the ORA-00942 failure in Plan 2 by removing AShareIndustriesClassView, which is a view and may not exist in the Oracle environment. It replaces it with base table AShareIndustriesClass for effective industry codes and AShareIndustriesCode for code-to-name mapping to construct AUTO_PARTS_FLAG and MATERIAL_INDUSTRY_FLAG. It retains AShareIncome with actual_ann_dt and AShareEODPrices, does not reintroduce AShareSalesSegment or AShareIssuingDatePredict, and keeps the name, candidate…
+      候选表：AShareEODPrices、AShareIndustriesClass、AShareIndustriesCode、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 236.76 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] AutoPartsRawMaterialCostSqueeze
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] AutoPartsRawMaterialCostSqueeze  Python 生成  静态校验，详见 factor.json
+  因子耗时  476.67 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  476.72 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 7  审核通过 1  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 120,299  输出 157,537  合计 277,836
+  总耗时      923.69 秒
+================================================================

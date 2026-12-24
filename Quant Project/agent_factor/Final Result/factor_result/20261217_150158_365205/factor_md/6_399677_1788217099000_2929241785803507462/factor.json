@@ -1,0 +1,391 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 5,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 3,
+    "started": 1797667821.764346,
+    "tokens": "输入 107,907  输出 224,744  合计 332,651"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "华通安哥拉实业/安哥拉电解铝项目",
+      "mechanism": "安哥拉年产12万吨电解铝项目投产试运行并开始放量，子公司净利率31.5%，高毛利电解铝业务贡献利润；二期24万吨扩产有望于2027-2028年落地，支撑业绩持续增长。",
+      "causal_chain": "电解铝项目投产和产能爬坡，电解铝销量和收入增长，高净利率的安哥拉子公司利润贡献增加，公司归母净利润增长，目标价上行并支撑跑赢行业判断。",
+      "observable_variables": [
+        "安哥拉电解铝项目投产状态",
+        "一期年产能12万吨",
+        "二期年产能24万吨",
+        "二期扩产进度",
+        "华通安哥拉实业营业收入",
+        "华通安哥拉实业净利润",
+        "华通安哥拉实业净利率",
+        "电解铝销量",
+        "电解铝价格",
+        "2Q26归母净利润环比",
+        "2Q26毛利率环比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s21"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持新增电解铝产能投产/爬坡、高净利率铝业务放量并贡献利润、二期扩产支撑增长的产量-利润传导，投资逻辑成立。日频上可用每日铝价变动与公司电解铝产能或收入暴露的交互作为代理，捕捉高毛利铝业务的边际盈利；项目投产/爬坡作为事件条件保留，不删除事件。横截面上，同一铝价冲击下各公司铝业务暴露不同，可形成同日可比差异。",
+      "generalization": {
+        "core_mechanism": "新增电解铝产能投产/爬坡→铝销量增长；高净利率铝业务占比提升→利润增长",
+        "generalized_logic": "可推广至有电解铝新增产能或爬坡、且披露产能或收入暴露的公司；日频用铝价变化×铝业务暴露，项目进度作为事件条件保留。",
+        "removed_constraints": [
+          "华通线缆单一公司限制",
+          "安哥拉地点限制",
+          "12万吨/24万吨具体产能数字限制"
+        ],
+        "retained_constraints": [
+          "新增电解铝产能投产/爬坡事件",
+          "高净利率铝业务",
+          "铝价对铝业务盈利的传导",
+          "项目进度作为条件"
+        ],
+        "proxies": [
+          "日度LME/SHFE铝价变动×公司电解铝产能或收入占比",
+          "子公司净利率/项目进度作为低频辅助；局限是铝价被套保、成本滞后、产能未爬坡或披露不足时失效"
+        ],
+        "daily_driver": "每日铝价变动；项目投产/爬坡公告作为事件条件",
+        "cross_section": "各股电解铝产能/收入暴露不同，对同一铝价冲击反应不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "海外订单增加、境外营收增速显著高于境内，高盈利能力海外业务占比持续提高，带动综合毛利率扩张；该机制在原材料和运费成本上升背景下仍然成立。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确海外收入增速显著高于境内、高毛利海外业务占比提升并带动综合毛利率扩张，构成盈利传导，投资逻辑成立。但境外/境内收入、收入占比和综合毛利率均为定期披露数据，缺乏与机制直接相关的每日新增观测；用股价或商品价格替代会改变机制，因此日频信号不成立。若其他公司披露境内外收入与分部毛利率，可按海外收入占比及增速差构造同日可比暴露，故横截面构造方向成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "连续管及作业装置营收高速增长，油服产品和服务销售增加，提升高毛利业务占比，推动综合毛利率上行。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持连续管及作业装置营收高增、油服产品和服务销售增加、高毛利业务占比提升推动综合毛利率上行的传导，投资逻辑成立。但产品分部收入、收入占比和分部毛利率均为低频披露，油价或油服活动只能作为需求侧辅助，不能直接刻画高毛利产品结构变化；若仅用油价替代会改变机制，因此日频信号不成立。若其他公司披露油服分部数据，可按油服收入占比和分部毛利率构造横截面暴露。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "美国电力基建投资处于上行周期，线缆需求外溢；公司凭借先发优势、客户粘性和本地化生产交付能力承接外溢订单，推动美国线缆营收稳步增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持美国电力基建投资上行、线缆需求外溢、公司凭借本地化生产交付能力承接订单并推动美国线缆收入增长的传导，投资逻辑成立。但美国基建投资、外溢订单、本地化交付和分部收入均为低频或事件信息，缺乏直接日频新增观测；用铜价或股价替代会改变机制，因此日频信号不成立。若其他公司披露美国收入占比和本地产能，可按美国收入暴露构造横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "2026E/2027E归母净利润高速增长，EPS增厚使当前股价对应P/E由33.5x降至22.2x；目标价49元对应45.1/29.9x P/E，隐含35%上行空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文核心是2026E/2027E净利润、EPS、P/E和目标价计算，属于盈利预测、估值算术及评级结论；未独立解释业务变量到盈利的因果机制，不能仅凭净利润增速和P/E变化构造因子。日度P/E只是估值结果，不是与业务机制直接相关的每日新增观测；跨股票比较P/E会变成通用估值因子，原文未论证该相对估值机制。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "AluminumProfitExposureToIndustryShock",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AluminumProfitExposureToIndustryShock",
+            "entity": "具备有效日收益率、行业分类、铝业务分部利润和营业总收入的 A 股股票",
+            "family": "CommodityExposure",
+            "logic": "原文判断安哥拉电解铝项目投产爬坡、高净利率铝业务放量将提升公司利润并支撑业绩增长。将该机制推广为：铝业务利润贡献越高的公司，对铝行业景气或铝价冲击的盈利弹性越大；日频上用同业日收益率均值作为铝行业冲击的可观测代理，用最新披露的铝业务分部利润除以营业总收入度量个股铝业务利润暴露。同一行业冲击下，铝业务利润暴露更高的股票获得更高或更低的截面信号值，从而形成可排序的日频差异。",
+            "formula": "(ALUMINUM_SEGMENT_PROFIT / TOTAL_OPERATING_REVENUE) * GROUP_MEAN_EXCLUDING_SELF(DAILY_RETURN, INDUSTRY_CODE)",
+            "operators": {
+              "GROUP_MEAN_EXCLUDING_SELF": "按交易日和 INDUSTRY_CODE 分组，对组内其他股票的 DAILY_RETURN 取等权均值并排除当前股票自身；每个股票-交易日至少需要 5 个非缺失同业收益率，否则该股票当日信号缺失；不进行前视，行业分类按观察日有效版本对齐；并列值不特殊处理，直接保留连续数值。"
+            },
+            "inputs": {
+              "DAILY_RETURN": "每只股票观察日的日收益率，小数形式，由复权收盘价计算；日频，收盘后可得；停牌或无有效价格时缺失。",
+              "INDUSTRY_CODE": "每只股票观察日有效的 Wind 行业分类代码，字符串；按证券代码和生效区间对齐；无行业分类时缺失。",
+              "ALUMINUM_SEGMENT_PROFIT": "每只股票最新已披露的电解铝/铝业务主营业务分部利润，货币单位；低频财务数据，按公告日期对齐到观察日；未披露铝业务分部利润时缺失。",
+              "TOTAL_OPERATING_REVENUE": "每只股票同一报告期最新已披露的营业总收入，货币单位；低频财务数据，按公告日期对齐到观察日；未披露时缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日，同业股票的 DAILY_RETURN 更新后重新计算行业等权均值，当前股票的铝业务利润暴露与最新可得财务分母保持不变，因此信号随日频同业收益冲击变化；新财务披露后更新铝业务分部利润和营业总收入。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以 A 股交易日为观察日；日收益率窗口为 1 个交易日；铝业务分部利润和营业总收入采用观察日实际可得的最新报告期版本，2020-01-01 前不读取，窗口或披露不足时保留缺失。",
+            "comparison": "截面比较铝业务利润暴露与同业日收益冲击的乘积；数值越高表示在正行业收益冲击下铝业务利润暴露越大，数值越低或为负表示暴露方向相反或行业冲击为负。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未提供可直接读取的日频铝价序列，因此用同业日收益率均值作为铝行业景气或铝价冲击的市场化代理，属于研究约定而非原文事实。",
+              "铝业务分部利润除以营业总收入用于度量铝业务利润贡献和盈利弹性，假设该比率越高，公司对铝行业冲击的利润敏感度越高。",
+              "项目投产和爬坡事件未直接进入公式，假设其经济影响已部分体现在最新披露的铝业务分部利润和行业收益冲击中；若项目进度未披露或未形成收入利润，则信号可能失效。",
+              "行业分类、分部利润和营业总收入均按观察日实际可得版本对齐，不使用未来修正值；缺失值不插值、不回填。",
+              "同业均值采用等权并排除自身，至少 5 个非缺失同业收益率才计算，以减少小样本噪声。",
+              "该因子不指定股票池，所有具备所需数据的股票按同一规则逐日计算；案例公司名称和专属数值不进入公式。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频收盘价或可计算日收益率的复权价格，按交易日和证券代码对齐",
+                  "用于计算每只股票观察日 DAILY_RETURN，停牌或无有效价格时保留缺失"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股在观察日有效的 Wind 行业分类代码，按证券代码和生效区间对齐",
+                  "用于按行业分组计算同业日收益率均值，缺失行业分类时保留缺失"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务项目披露的电解铝/铝业务分部利润，含报告期和公告日期",
+                  "按观察日实际可得的最新披露版本对齐，未披露铝业务分部利润时保留缺失"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "同一报告期营业总收入，含报告期和公告日期",
+                  "按观察日实际可得的最新披露版本对齐，用于标准化铝业务分部利润贡献"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "1bb8a2bd508263365ab73d0a0fac826048c69d70f90b142b09feed7b03f81d75"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少公告日期或实际可得日期字段（仅有 report_period 与 opdate 更新日期），无法按观察日实际可得版本无前视地对齐最新铝业务分部利润，故 ALUMINUM_SEGMENT_PROFIT 缺少必要的可得时点。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期或实际可得日期字段（仅有 report_period 与 opdate 更新日期），无法按观察日实际可得版本无前视地对齐最新铝业务分部利润，故 ALUMINUM_SEGMENT_PROFIT 缺少必要的可得时点。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日频收盘价或可计算日收益率的复权价格，按交易日和证券代码对齐",
+                "用于计算每只股票观察日 DAILY_RETURN，停牌或无有效价格时保留缺失"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股在观察日有效的 Wind 行业分类代码，按证券代码和生效区间对齐",
+                "用于按行业分组计算同业日收益率均值，缺失行业分类时保留缺失"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按主营业务项目披露的电解铝/铝业务分部利润，含证券代码、报告期、分部项目名称和利润字段",
+                "保留原表用于 ALUMINUM_SEGMENT_PROFIT；需与 AShareIssuingDatePredict 的实际披露日期关联，按观察日实际可得的最新披露版本对齐，未披露铝业务分部利润时保留缺失"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业总收入，含证券代码、报告期和公告/实际披露日期",
+                "按观察日实际可得的最新披露版本对齐，用于标准化铝业务分部利润贡献；未披露时保留缺失"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "按证券代码和报告期提供定期报告预计、实际及更正披露日期",
+                "用于将 AShareSalesSegment 的铝业务分部利润和 AShareIncome 的营业总收入按实际可得日无前视地对齐到观察日；优先使用实际披露日期，缺失时保留缺失，不使用未来更正日期回填"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_profit"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "actual_ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断安哥拉电解铝项目投产爬坡、高净利率铝业务放量将提升公司利润并支撑业绩增长。将该机制推广为：铝业务利润贡献越高的公司，对铝行业景气或铝价冲击的盈利弹性越大；日频上用同业日收益率均值作为铝行业冲击的可观测代理，用最新披露的铝业务分部利润除以营业总收入度量个股铝业务利润暴露。同一行业冲击下，铝业务利润暴露更高的股票获得更高或更低的截面信号值，从而形成可排序的日频差异。",
+      "formula": "(ALUMINUM_SEGMENT_PROFIT / TOTAL_OPERATING_REVENUE) * GROUP_MEAN_EXCLUDING_SELF(DAILY_RETURN, INDUSTRY_CODE)",
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日，同业股票的 DAILY_RETURN 更新后重新计算行业等权均值，当前股票的铝业务利润暴露与最新可得财务分母保持不变，因此信号随日频同业收益冲击变化；新财务披露后更新铝业务分部利润和营业总收入。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持新增电解铝产能投产/爬坡、高净利率铝业务放量并贡献利润、二期扩产支撑增长的产量-利润传导，投资逻辑成立。日频上可用每日铝价变动与公司电解铝产能或收入暴露的交互作为代理，捕捉高毛利铝业务的边际盈利；项目投产/爬坡作为事件条件保留，不删除事件。横截面上，同一铝价冲击下各公司铝业务暴露不同，可形成同日可比差异。",
+          "generalization": {
+            "core_mechanism": "新增电解铝产能投产/爬坡→铝销量增长；高净利率铝业务占比提升→利润增长",
+            "generalized_logic": "可推广至有电解铝新增产能或爬坡、且披露产能或收入暴露的公司；日频用铝价变化×铝业务暴露，项目进度作为事件条件保留。",
+            "removed_constraints": [
+              "华通线缆单一公司限制",
+              "安哥拉地点限制",
+              "12万吨/24万吨具体产能数字限制"
+            ],
+            "retained_constraints": [
+              "新增电解铝产能投产/爬坡事件",
+              "高净利率铝业务",
+              "铝价对铝业务盈利的传导",
+              "项目进度作为条件"
+            ],
+            "proxies": [
+              "日度LME/SHFE铝价变动×公司电解铝产能或收入占比",
+              "子公司净利率/项目进度作为低频辅助；局限是铝价被套保、成本滞后、产能未爬坡或披露不足时失效"
+            ],
+            "daily_driver": "每日铝价变动；项目投产/爬坡公告作为事件条件",
+            "cross_section": "各股电解铝产能/收入暴露不同，对同一铝价冲击反应不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"最终 factor 掩码额外要求自身 daily_return 非缺失，但算子只要求至少 5 个非缺失同业收益率；停牌导致自身收益缺失但同业均值有效的股票被错误置为缺失。应仅以 exposure 和 group_mean（及行业）有效为条件，不要求自身日收益。；对 seg 的 report_period、inc 的 ann_date、issue 的 issue_date 均按 >= 2020-01-01 过滤，会丢弃 2019 报告期等观察日实际可得的最新财务数据，导致 2020 年初因子被人为置为缺失。应只限制观察日 >= 2020，财务数据按观察日实际可得版本对齐。；日收益率用 ffill 后 shift 计算，停牌复牌日得到的是跨停牌区间的多日累计收益，而非 1 个交易日窗口的日收益，且该多日收益会进入同业均值。应按连续交易日 pct_change 计算，复牌日无前一日有效价格时保留缺失。；报告期选择按 combined_avail（可得日）取最新，而非按 report_period 取最新；若较晚报告期先披露、较早报告期后披露，会选到较早报告期。应按观察日可得的最新 report_period 选择。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"最终 factor 掩码额外要求自身 daily_return 非缺失，但算子只要求至少 5 个非缺失同业收益率；停牌导致自身收益缺失但同业均值有效的股票被错误置为缺失。应仅以 exposure 和 group_mean（及行业）有效为条件，不要求自身日收益。\", \"对 seg 的 report_period、inc 的 ann_date、issue 的 issue_date 均按 >= 2020-01-01 过滤，会丢弃 2019 报告期等观察日实际可得的最新财务数据，导致 2020 年初因子被人为置为缺失。应只限制观察日 >= 2020，财务数据按观察日实际可得版本对齐。\", \"日收益率用 ffill 后 shift 计算，停牌复牌日得到的是跨停牌区间的多日累计收益，而非 1 个交易日窗口的日收益，且该多日收益会进入同业均值。应按连续交易日 pct_change 计算，复牌日无前一日有效价格时保留缺失。\", \"报告期选择按 combined_avail（可得日）取最新，而非按 report_period 取最新；若较晚报告期先披露、较早报告期后披露，会选到较早报告期。应按观察日可得的最新 report_period 选择。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "营业总收入未按 statement_type 区分合并/母公司报表：同一报告期若合并与母公司报表同日公告，min/max 一致性检查会把营收置为缺失，导致因子大面积缺失；若公告日不同则会取到较晚的母公司口径。建议先按报表类型（如合并报表）筛选再匹配营收。；铝业务分部利润可得日取 AShareIssuingDatePredict 的 max issue_date，营业总收入可得日取 AShareIncome.actual_ann_dt，两者来源不一致；且报告期按分部利润可得日选定后强制要求同期营收可得，营收晚披露时因子被置缺失，而更早报告期可能两者齐全。建议统一可得日来源，并对\"最新可得且两者齐全\"的报告期做回退。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "铝业务分部利润为缺失的报告期仍进入可得报告期候选，导致最新报告期分部利润缺失时会遮蔽更早的完整报告期，未按“两者均实际可得”回退；应在构建可得报告期和选择报告期前，剔除铝业务分部利润为空的记录。；铝业务分部利润未按观察日做版本选择，而是按证券-报告期汇总全部含铝分部并统一取最晚披露日；若存在历史修订或重复披露会重复求和或延迟可用，违反“最新已披露”和公告可得时间；应按公告日保留观察日当时最新可用版本，并对分部项目去重后再汇总。；未落实“2020-01-01 前不读取”的输入过滤，代码仍读取2020年前行情和财务数据参与首日收益及早期财务版本计算；应在读取后先按日期下限过滤，或确保仅2020起计算。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "f2989164c30f57a64f1d8bd92d9b947c7d08186e88c3e772335954bd7d6469bb",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T081447_274855Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "f2989164c30f57a64f1d8bd92d9b947c7d08186e88c3e772335954bd7d6469bb",
+    "source_line_count": 545,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 3,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399677_1788217099000_2929241785803507462.md",
+  "source_index": 349
+}

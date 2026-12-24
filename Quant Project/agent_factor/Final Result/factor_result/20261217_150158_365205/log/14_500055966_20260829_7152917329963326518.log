@@ -1,0 +1,154 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500055966_20260829_7152917329963326518.md
+研报编号  62 / 500
+开始时间  2026-12-17 17:32:01
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[17:32:01] 原文读取完成  51,367 字符（全文读取）
+[17:33:46] Discover  进入审核 23 个
+[17:35:44] Generalize_Review  审核通过 5 个
+[17:37:13] Quantify  完成量化 4 个
+
+最终因子
+  01. FreightInventoryRisk
+  02. InputCostShockExposure
+  03. OverseasCapacityScarcity
+  04. TariffClarityUSExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  311.85 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 4 个因子
+
+  [通过] FreightInventoryRisk
+         → AShareBalanceSheet、AShareEODPrices、AShareIncome、AShareIndustriesCode、AShareSWIndustriesClass、AShareTTMAndMRQ
+
+  [通过] InputCostShockExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode
+
+  [未通过] OverseasCapacityScarcity
+         → 未匹配到表
+
+  [未通过] TariffClarityUSExposure
+         → 未匹配到表
+
+[自动分组] 4 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  FreightInventoryRisk
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：FREIGHT_RATE_INDEX：给定 wind_catalog 中未提供可映射的日频集装箱或干散货运价指数表/字段，无法计算20个交易日变化。；INVENTORY/REVENUE_TTM：虽有财务表可提供存货和营业收入原始值，但缺少日频运价驱动变量，公式无法按定义实现。
+
+    [方案 2/3] Quantify ✓
+      调整：将原方案中不可得的FREIGHT_RATE_INDEX替换为可由Wind AShareEODPrices与AShareIndustriesClass构造的SHIPPING_INDUSTRY_INDEX，并保留20日变化与存货收入比交互的核心机制；同时将公式方向改为正的风险暴露口径，预期方向设为-1。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✓
+      调整：针对上一轮Oracle预检中AShareTTMHistory/AShareIndustriesClass相关表不存在导致的失败，改由AShareSWIndustriesClass与AShareEODPrices构造航运/货运行业等权日频价格指数，并以AShareTTMAndMRQ的TTM营业收入替代AShareTTMHistory，保留20日货运压力变化与个股存货收入比交互的核心机制；不改变经济机制、因子名称和candidate_0022。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  InputCostShockExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：RAW_MATERIAL_PRICE_INDEX：给定 wind_catalog 中未提供可映射的日频原材料价格指数字段，无法计算20个交易日变化。；OPERATING_COST_TTM/REVENUE_TTM：财务原始字段可部分对应，但缺少日频原材料价格驱动变量，公式无法按定义实现。
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案因Wind字典无RAW_MATERIAL_PRICE_INDEX而失败。本方案改用AShareEODPrices的个股日涨跌幅PCT_CHG与AShareIndustriesClass行业分类构造上游原材料行业等权日收益，作为共同投入成本冲击基准；保留20日成本冲击变化与TTM营业成本/营业收入成本强度的交互。该调整仅替换不可得的物理数据源，不改变成本冲击→毛利率传导机制。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 2 个因子
+
+  OverseasCapacityScarcity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：TRADE_TENSION_INDEX：给定 wind_catalog 中未提供可映射的日频贸易紧张或关税政策指数字段，无法计算20个交易日移动平均。；OVERSEAS_CAPACITY：给定 wind_catalog 中未找到海外生产基地产能字段。；TOTAL_CAPACITY：给定 wind_catalog 中未找到与海外产能同一公告口径的总产能字段。
+
+    [方案 2/3] Quantify ✗
+      原因：该候选的核心必要条件为海外生产基地产能占比/总产能，以及日频贸易政策或关税冲击。给定 Wind 能力摘要中没有海外产能、总产能、海外产能国家分布或产能利用率的结构化字段；AShareSalesSegment 仅能提供主营业务或地区收入构成，不能等同海外产能，且海外收入可能来自出口而非海外生产，符号可能与“海外产能规避关税、承接订单集中”的机制相反。给定能力中亦无可映射的日频贸易政策/关税新闻指数；若用海外收入占比与日频行情收益价差构造市场隐含贸易紧张代理，会改变原文机制并依赖未证实的代理，属于为凑日频而改造逻辑。前次方案的 TRADE_TENSION_INDEX、OVERSEAS_CAPACITY、TOTAL_CAPACITY 均不可映射，且无合理替代物理实现，故拒绝。
+    [跳过] 2 个量化方案均无法匹配
+
+  TariffClarityUSExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：TARIFF_UNCERTAINTY_INDEX：给定 wind_catalog 中未提供可映射的日频关税政策不确定性指数字段，无法计算20个交易日变化。；US_SEGMENT_REVENUE：需要美国地区分部收入及公告日；AShareSalesSegment 仅有主营业务项目、收入、报告期等字段，缺少公告日字段，无法按公告日对齐。；TOTAL_REVENUE：可由利润表营业收入字段提供，但缺少日频关税不确定性驱动变量，公式无法按定义实现。
+
+    [方案 2/3] Quantify ✗
+      原因：上一轮已暴露的缺口无法在给定 Wind 能力内可靠修复：日频关税政策不确定性指数没有可证明可得的字段；美国分部收入即使来自主营业务构成，也缺少可与观察日对齐的实际公告时间戳，无法按信息可得时点使用。若改用日频行情、资金流或分析师预测作为关税明朗化或下游订单恢复的代理，将偏离原文“关税政策明朗化→品牌客户减少观望、下单和出货节奏恢复→代工订单与营收改善”的机制，且无法从个股美国收入敞口形成有依据的截面暴露。因此如实拒绝，不重复上一轮失败定义，也不以无关日频变量强凑因子。
+    [跳过] 2 个量化方案均无法匹配
+
+----------------------------------------------------------------
+[Wind 汇总] 共 4 个因子｜首方案通过 0｜重构通过 2｜跳过 2｜失败 0
+[阶段耗时] 431.18 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] FreightInventoryRisk
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] FreightInventoryRisk  字段映射  ReviewBlocked: 代码硬编码 statement_type 为 "408001000" 并假定为合并报表口径，但因子定义未指定报表类型，该映射缺乏依据；应使用有依据的报表类型映射或不过滤报表类型。
+  因子耗时  804.01 秒
+
+[因子 2/2] InputCostShockExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] InputCostShockExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  806.35 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1610.39 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 23  审核通过 5  量化 4
+  代码生成    保存 0  跳过 3  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 364,477  输出 388,260  合计 752,737
+  总耗时      2353.42 秒
+================================================================

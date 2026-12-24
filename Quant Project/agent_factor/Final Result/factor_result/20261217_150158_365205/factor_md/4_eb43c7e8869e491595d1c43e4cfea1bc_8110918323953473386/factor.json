@@ -1,0 +1,3058 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 38,
+    "reviewed": 25,
+    "sql": 6,
+    "first": 1,
+    "retried": 1,
+    "daily_rejected": 13,
+    "started": 1797660309.6923153,
+    "tokens": "输入 286,606  输出 482,698  合计 769,304"
+  },
+  "candidate_count": 6,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "全球主要股票市场（科技/ICT暴露差异）",
+      "mechanism": "科技产业周期暴露度是1998年后区域相对表现的核心变量；科技权重高的市场在繁荣期上涨弹性更大，在周期反转时盈利与估值双重调整压力也更大。",
+      "causal_chain": "原文判断科技参与度取代宏观冲击成为更重要变量→ICT市值占比高、前期科技涨幅大的市场对全球科技周期更敏感→繁荣期资金流入和估值扩张推动相对收益，反转期则放大回撤→可用科技权重和科技相对强弱区分区域配置。",
+      "observable_variables": [
+        "ICT市值占本市场总市值比",
+        "科技板块相对收益",
+        "纳指/标普500相对走势",
+        "前期科技板块涨幅"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s169"
+        },
+        {
+          "source_id": "report_s291"
+        },
+        {
+          "source_id": "report_s320"
+        },
+        {
+          "source_id": "report_s329"
+        },
+        {
+          "source_id": "report_s360"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确科技产业暴露在1998年后成为区域相对表现的核心变量，传导链完整；可将市场科技权重替换为个股科技业务暴露，用每日全球科技相对强弱作为周期冲击，形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "科技周期暴露越高，繁荣期相对收益弹性越大，反转期盈利与估值双杀越重。",
+        "generalized_logic": "将区域市场科技权重迁移为个股科技业务暴露；在科技周期上行或反转冲击下，比较高暴露与低暴露股票的同日相对表现。",
+        "removed_constraints": [
+          "解除仅限全球主要股指和区域配置的限制，改为个股层面科技暴露",
+          "解除必须使用ICT市值占比的市场加总口径，允许用个股科技收入占比等业务口径代理"
+        ],
+        "retained_constraints": [
+          "必须保留科技周期冲击方向这一条件",
+          "科技暴露须与公司收入或估值传导相关，不能只用行业标签替代"
+        ],
+        "proxies": [
+          "个股科技或ICT收入占比，捕捉业务暴露；失效于科技标签但收入不依赖科技周期的公司",
+          "科技板块相对市场收益作为周期冲击，捕捉共同科技周期；失效于个股特异性事件主导时"
+        ],
+        "daily_driver": "每日全球科技板块相对强弱、纳指相对收益及科技股估值变化。",
+        "cross_section": "各股科技业务收入占比、ICT产品暴露和前期科技估值扩张程度不同。"
+      }
+    },
+    {
+      "entity": "美国科技资产（纳斯达克）",
+      "mechanism": "科技资产超额收益强化资金流入和估值扩张，形成资金虹吸正反馈；即使进入加息周期，盈利预期和市场情绪仍可推动资金向美国科技资产集中。",
+      "causal_chain": "原文判断纳指持续跑赢→超额收益吸引资金流入并强化估值扩张→行情由普遍上涨转向美国科技领涨→美国科技相对收益在繁荣期具有延续性，但也积累反转风险。",
+      "observable_variables": [
+        "纳斯达克相对标普500收益",
+        "美国科技资产资金流入",
+        "科技板块估值",
+        "联邦基金目标利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s114"
+        },
+        {
+          "source_id": "report_s129"
+        },
+        {
+          "source_id": "report_s131"
+        },
+        {
+          "source_id": "report_s313"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出科技资产超额收益强化资金流入和估值扩张的正反馈，同时提示反转风险；可迁移到个股层面，用科技股相对收益和成交关注度构造每日截面，而非仅限纳指与标普指数。",
+      "generalization": {
+        "core_mechanism": "科技资产超额收益强化资金流入和估值扩张，形成正反馈，但反转期放大回撤。",
+        "generalized_logic": "将美国科技资产虹吸迁移为个股层面科技龙头相对收益与资金关注的正反馈；繁荣期偏多高相对收益科技股，反转期警惕拥挤交易。",
+        "removed_constraints": [
+          "解除仅限纳斯达克和标普指数，改为个股科技相对收益",
+          "解除必须使用总量资金流，允许用成交额占比或换手变化代理资金关注"
+        ],
+        "retained_constraints": [
+          "必须保留正反馈和反转风险的双向条件",
+          "不能把单纯历史收益当作唯一依据"
+        ],
+        "proxies": [
+          "个股相对市场收益、成交额占比或换手率变化代理资金流入；失效于流动性冲击或基本面突变"
+        ],
+        "daily_driver": "每日个股相对收益、成交额或换手变化、美国科技相对强弱。",
+        "cross_section": "各股科技属性、前期相对收益和资金关注度差异。"
+      }
+    },
+    {
+      "entity": "全球股市与美国金融条件",
+      "mechanism": "美联储降息、长端利率回落和流动性改善提升全球风险偏好；但政策宽松对股市的传导受盈利周期约束，2001年快速降息未能立即扭转调整。",
+      "causal_chain": "原文判断金融条件改善→流动性和风险偏好修复→股市上行；当盈利继续下修时，宽松只能缓和而不能立即逆转→政策利率和长端利率是阶段择时变量，需与盈利配合。",
+      "observable_variables": [
+        "联邦基金目标利率",
+        "10年美债收益率",
+        "美元指数",
+        "全球风险偏好"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s128"
+        },
+        {
+          "source_id": "report_s141"
+        },
+        {
+          "source_id": "report_s113"
+        },
+        {
+          "source_id": "report_s131"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文建立金融条件改善提升风险偏好、但受盈利周期约束的传导；可迁移为个股融资依赖和估值久期敞口，用每日利率、信用利差变化形成截面差异。",
+      "generalization": {
+        "core_mechanism": "利率与流动性变化通过贴现率和融资条件影响风险偏好，盈利周期决定传导强度。",
+        "generalized_logic": "将市场层面金融条件迁移为个股融资依赖或久期敞口；利率下行和流动性改善时高融资依赖、长久期股票弹性更大，但盈利下修时减弱。",
+        "removed_constraints": [
+          "解除全球股指层面限制，改为个股利率敏感敞口",
+          "解除仅用政策利率，允许纳入长端利率和信用利差"
+        ],
+        "retained_constraints": [
+          "必须保留盈利约束条件",
+          "不能把降息直接等同于上涨"
+        ],
+        "proxies": [
+          "个股净负债、利息覆盖、浮动利率债务占比、估值久期；失效于盈利急剧下修或信用风险爆发"
+        ],
+        "daily_driver": "每日政策利率预期、十年美债收益率、信用利差变化。",
+        "cross_section": "各股融资依赖、债务结构和估值久期不同。"
+      }
+    },
+    {
+      "entity": "美元周期与亚洲出口导向经济体",
+      "mechanism": "美元走强提升美元资产吸引力，同时通过出口竞争力和外币融资环境对亚洲经济体形成压力；美元转弱后全球风险偏好向非美区域再平衡。",
+      "causal_chain": "原文判断1995–1997年美元持续走强→美国资产吸引力上升、亚洲外部失衡加剧→亚洲市场相对承压；2001年后美元转弱→资金向非美分散→美元方向可作为区域相对配置的宏观条件。",
+      "observable_variables": [
+        "美元指数",
+        "美元兑亚洲货币汇率",
+        "亚洲出口增速",
+        "外币融资/外债压力"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s128"
+        },
+        {
+          "source_id": "report_s253"
+        },
+        {
+          "source_id": "report_s169"
+        },
+        {
+          "source_id": "report_s321"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明美元走强通过美元资产吸引力、出口竞争力和外币融资环境压制亚洲经济体，美元转弱后风险偏好再平衡；可迁移为个股海外收入和外币负债敞口，用每日汇率变化构造截面。",
+      "generalization": {
+        "core_mechanism": "美元走强提升美元资产吸引力并压制亚洲出口与外币融资，美元转弱后风险偏好向非美再平衡。",
+        "generalized_logic": "将国家层面美元冲击迁移为个股海外收入和外币负债敞口；美元走强时高海外收入或高外币负债的亚洲企业相对承压。",
+        "removed_constraints": [
+          "解除仅限亚洲市场指数，改为个股层面敞口",
+          "解除仅用美元指数，允许使用双边汇率和离岸美元流动性"
+        ],
+        "retained_constraints": [
+          "必须保留美元方向与出口竞争力或外币融资传导",
+          "不能删除汇率变动这一冲击条件"
+        ],
+        "proxies": [
+          "海外收入占比、外币债务占比、美元债发行；失效于自然对冲或本币同步浮动"
+        ],
+        "daily_driver": "每日美元指数、美元兑亚洲货币汇率、离岸美元流动性。",
+        "cross_section": "各股海外收入和外币负债占比差异。"
+      }
+    },
+    {
+      "entity": "东亚经济体（经常账户与外部融资依赖）",
+      "mechanism": "经常账户逆差和对外部融资、资本流入的依赖积累外部脆弱性；资本流动逆转后，金融条件收紧和内需走弱向实体与股市传导。",
+      "causal_chain": "原文判断部分东亚经济体经常账户长期逆差、依赖外部融资→亚洲危机后资本流入逆转→汇率、信用和需求同步收紧→外部失衡高的市场跌幅更大。",
+      "observable_variables": [
+        "经常账户余额/GDP",
+        "净私人资本流入",
+        "外汇储备",
+        "短期外债"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s194"
+        },
+        {
+          "source_id": "report_s230"
+        },
+        {
+          "source_id": "report_s255"
+        },
+        {
+          "source_id": "report_s258"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文建立经常账户逆差和外部融资依赖积累脆弱性、资本流动逆转后向实体和股市传导的链条；可迁移为个股外部融资依赖和外币负债敞口，用每日汇率、信用利差和资本流动压力刻画冲击。",
+      "generalization": {
+        "core_mechanism": "外部融资依赖和经常账户逆差积累脆弱性，资本流动逆转后金融条件收紧向实体和股市传导。",
+        "generalized_logic": "将国家外部失衡迁移为个股外部融资依赖和外币负债敞口；资本流入逆转时高依赖企业相对受损。",
+        "removed_constraints": [
+          "解除仅限东亚国家层面，改为个股外部融资依赖",
+          "解除必须用国家经常账户，允许企业外币融资和现金覆盖代理"
+        ],
+        "retained_constraints": [
+          "必须保留资本流动逆转或外部融资收紧条件",
+          "不能只用静态负债率替代外部融资依赖"
+        ],
+        "proxies": [
+          "短期外币债务与现金覆盖、外币债占比、海外融资依赖；失效于企业有充足本币现金或政策救助"
+        ],
+        "daily_driver": "每日汇率、离岸美元利率、信用利差和资本流动压力指标。",
+        "cross_section": "各股外币短期债务和流动性缓冲差异。"
+      }
+    },
+    {
+      "entity": "韩国等短期外债高的经济体",
+      "mechanism": "短期外债规模及其占外汇储备比重快速上升，使企业和金融体系对外部融资条件变化高度敏感；海外融资收缩会迅速恶化为外汇流动性危机。",
+      "causal_chain": "原文判断韩国短期外债/外储高企→危机前外部融资依赖强→资本流出后本币贬值和外债压力放大→股市深度调整；该比率是危机脆弱性的可观测预警变量。",
+      "observable_variables": [
+        "短期外债总额",
+        "短期外债占外汇储备比重",
+        "外汇储备",
+        "本币汇率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s230"
+        },
+        {
+          "source_id": "report_s235"
+        },
+        {
+          "source_id": "report_s255"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文指出短期外债规模及占比快速上升使企业和金融体系对外部融资高度敏感，海外融资收缩会迅速演化为外汇流动性危机；可将国家外债与外储关系迁移为企业短期外币债务与流动性资产覆盖。",
+      "generalization": {
+        "core_mechanism": "短期外币债务占比高使主体对外部融资条件高度敏感，海外融资收缩迅速演化为外汇流动性危机。",
+        "generalized_logic": "将国家短期外债与外储约束迁移为企业短期外币债务与流动性资产；外币融资收缩时高短期外币债务企业跌幅更大。",
+        "removed_constraints": [
+          "解除国家层面外储约束，改为企业外币债务期限结构和现金覆盖",
+          "解除仅限韩国的案例范围"
+        ],
+        "retained_constraints": [
+          "必须保留外部融资突然收缩的冲击条件",
+          "短期期限结构是必要条件"
+        ],
+        "proxies": [
+          "短期外币债务占总债务比例、外币债务与现金覆盖、境外债到期分布；失效于母公司担保或央行流动性支持"
+        ],
+        "daily_driver": "每日本币汇率、离岸美元利率、信用利差和外币债券价格。",
+        "cross_section": "各股短期外币债务占比和现金覆盖差异。"
+      }
+    },
+    {
+      "entity": "韩国企业部门与大财阀",
+      "mechanism": "企业部门高杠杆叠加出口放缓，使盈利和偿债能力对外部融资条件变化更敏感；危机前高债务权益比是股市弱势的微观基础。",
+      "causal_chain": "原文判断韩国制造业及30大财阀债务权益比长期偏高→出口增速回落后盈利承压→外部融资收紧放大偿债和经营压力→高杠杆市场在危机中下跌更深。",
+      "observable_variables": [
+        "制造业及30大财阀债务权益比",
+        "企业负债水平",
+        "出口增速",
+        "外部融资成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s230"
+        },
+        {
+          "source_id": "report_s231"
+        },
+        {
+          "source_id": "report_s255"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将韩国制造业和大型财阀高债务权益比与出口放缓、外部融资收紧结合，解释危机前股市弱势；可迁移为个股杠杆和海外收入敞口，用每日信用利差、汇率和盈利修正构造截面。",
+      "generalization": {
+        "core_mechanism": "高杠杆叠加出口或盈利走弱，使盈利和偿债能力对外部融资更敏感，危机中跌幅更深。",
+        "generalized_logic": "将韩国财阀层面迁移为个股债务权益比和海外收入敞口；出口放缓与信用收紧时高杠杆高出口暴露企业相对承压。",
+        "removed_constraints": [
+          "解除仅限韩国制造业和三十大财阀，改为具备财务报表的个股",
+          "解除必须使用财阀口径"
+        ],
+        "retained_constraints": [
+          "必须保留出口或盈利走弱和外部融资收紧的触发条件",
+          "高杠杆是必要条件"
+        ],
+        "proxies": [
+          "净负债权益比、利息覆盖、海外收入占比；失效于高杠杆但现金流稳定或存在隐性担保"
+        ],
+        "daily_driver": "每日信用利差、汇率、出口相关高频指标和个股盈利修正。",
+        "cross_section": "各股杠杆、出口收入和偿债能力差异。"
+      }
+    },
+    {
+      "entity": "中国香港股市（金融地产权重）",
+      "mechanism": "联系汇率制度下香港利率随美国宽松而回落，低利率推动房地产和内需修复，并通过地产、银行等权重板块向股市传导；反之，为维持联系汇率而收紧利率会冲击地产和金融板块。",
+      "causal_chain": "原文判断1995–1997年香港利率随美国宽松回落→住宅价格持续上涨→金融地产主导的恒生指数上涨；危机时为防守汇率提高利率→地产调整、股市下跌→香港地产价格和利率是恒指的重要传导变量。",
+      "observable_variables": [
+        "香港私人住宅售价指数",
+        "美国政策利率/香港利率",
+        "恒生地产/金融市值权重",
+        "恒生指数"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s212"
+        },
+        {
+          "source_id": "report_s255"
+        },
+        {
+          "source_id": "report_s208"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出联系汇率下本地利率跟随美国、低利率推动地产和内需修复并通过金融地产权重传导，以及防守汇率时利率上升冲击地产金融的链条；可迁移为高杠杆地产金融股对利率和房价的敞口，保留联系汇率或硬钉住制度条件。",
+      "generalization": {
+        "core_mechanism": "联系汇率下本地利率被动跟随美国，低利率推动地产和内需修复并通过金融地产权重传导；防守汇率时利率上升冲击地产金融。",
+        "generalized_logic": "将香港市场层面迁移为高杠杆地产和金融股对利率与房价的敞口；在联系汇率或硬钉住制度下，利率被动变化放大地产金融股波动。",
+        "removed_constraints": [
+          "解除仅限恒生指数，改为个股地产金融敞口",
+          "解除必须使用香港住宅售价，允许房价高频代理"
+        ],
+        "retained_constraints": [
+          "必须保留联系汇率或硬钉住制度条件",
+          "利率向地产和金融板块的传导不能删除"
+        ],
+        "proxies": [
+          "地产收入占比、净负债、浮动利率债务、房价指数；失效于制度变化或地产政策强干预"
+        ],
+        "daily_driver": "每日香港与美国利率、汇率压力、地产股相对收益。",
+        "cross_section": "各股地产金融收入占比、杠杆和利率敏感度差异。"
+      }
+    },
+    {
+      "entity": "韩国、泰国、印尼等亚洲出口经济体",
+      "mechanism": "日元贬值而部分东亚货币与美元保持较强联系，使这些经济体相对日元升值，削弱其相对日本的出口竞争力并加大区域外贸压力。",
+      "causal_chain": "原文判断日元在1995年上半年快速升值后转向贬值→东亚美元钉住经济体相对日元升值→出口竞争力下降→外部压力加大→日元与亚洲货币的相对汇率可作为亚洲出口国股市的宏观压力指标。",
+      "observable_variables": [
+        "美元兑日元",
+        "亚洲货币兑日元汇率",
+        "出口份额/出口增速",
+        "区域外贸压力"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s218"
+        },
+        {
+          "source_id": "report_s253"
+        },
+        {
+          "source_id": "report_s258"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明日元贬值使部分东亚经济体相对日元升值、削弱出口竞争力并加大外贸压力；可迁移为个股海外收入和对日出口竞争暴露，用每日日元和亚洲货币相对汇率构造截面。",
+      "generalization": {
+        "core_mechanism": "日元贬值使与美元保持较强联系的东亚经济体相对日元升值，削弱出口竞争力并加大外贸压力。",
+        "generalized_logic": "将国家层面迁移为个股海外收入和对日出口竞争暴露；日元贬值时与日本出口重叠度高的企业相对承压。",
+        "removed_constraints": [
+          "解除仅限韩国、泰国、印尼市场，改为个股出口竞争敞口",
+          "解除必须用国家出口份额，允许行业收入结构代理"
+        ],
+        "retained_constraints": [
+          "必须保留日元方向和相对汇率变化",
+          "出口竞争重叠是必要条件"
+        ],
+        "proxies": [
+          "海外收入占比、行业对日出口重叠度、美元债或汇率制度暴露；失效于企业本地化生产或自然对冲"
+        ],
+        "daily_driver": "每日美元兑日元、亚洲货币兑日元、出口高频运价。",
+        "cross_section": "各股海外收入和对日竞争行业暴露差异。"
+      }
+    },
+    {
+      "entity": "韩国综指（危机后修复）",
+      "mechanism": "前期受亚洲金融危机冲击越深、跌幅越大的市场，在外部流动性恢复和风险偏好修复时反弹弹性越大；韩国是危机后低基数修复的典型。",
+      "causal_chain": "原文判断韩国在危机中跌幅超过60%→1998年后流动性改善、经济活动反弹→低基数和风险偏好修复推动韩国综指上涨175%→危机期间跌幅和冲击深度可作为后续反弹弹性的条件变量。",
+      "observable_variables": [
+        "危机期间累计跌幅",
+        "危机冲击深度",
+        "政策/流动性修复",
+        "韩国综指收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s312"
+        },
+        {
+          "source_id": "report_s335"
+        },
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s126"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文建立危机冲击越深、跌幅越大的市场在流动性和风险偏好修复时反弹弹性越大的逻辑；可迁移为个股在共同危机窗口的累计跌幅，保留危机与流动性修复事件。",
+      "generalization": {
+        "core_mechanism": "前期受危机冲击越深、跌幅越大的主体，在流动性恢复和风险偏好修复时反弹弹性越大。",
+        "generalized_logic": "将市场层面危机跌幅迁移为个股在共同危机窗口的累计跌幅；外部流动性修复时高冲击跌幅股票反弹弹性更大。",
+        "removed_constraints": [
+          "解除仅限韩国综指，改为个股危机窗口跌幅",
+          "解除必须用国家指数收益"
+        ],
+        "retained_constraints": [
+          "必须保留危机冲击和流动性修复事件窗口",
+          "低基数或超跌是条件，不能无条件做多跌幅"
+        ],
+        "proxies": [
+          "危机窗口个股累计跌幅、流动性或融资压力指标；失效于基本面永久性损伤或退市风险"
+        ],
+        "daily_driver": "事件窗口每日个股收益、市场流动性利差和风险偏好指标。",
+        "cross_section": "各股危机期间累计跌幅和流动性敏感度差异。"
+      }
+    },
+    {
+      "entity": "韩国综指与电子板块",
+      "mechanism": "电子板块相对韩国综指走强会放大市场上涨；进入非理性繁荣后，韩国市场由整体修复转向科技板块相对占优，后期科技板块韧性又支撑修复。",
+      "causal_chain": "原文判断韩国电子板块相对KOSPI明显走强→科技景气叠加危机后修复→韩国综指表现突出；后期电子板块相对强势维持→科技相对收益可作为韩国市场内部结构信号。",
+      "observable_variables": [
+        "KOSPI电子/KOSPI",
+        "韩国电子指数相对收益",
+        "KOSPI",
+        "科技板块相对强弱"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s335"
+        },
+        {
+          "source_id": "report_s344"
+        },
+        {
+          "source_id": "report_s345"
+        },
+        {
+          "source_id": "report_s348"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明电子板块相对韩国综指走强放大市场上涨，后期科技相对韧性支撑修复；可迁移为个股科技或电子业务暴露与相对收益，用每日板块相对强弱构造截面。",
+      "generalization": {
+        "core_mechanism": "电子或科技板块相对市场走强放大市场上涨，后期科技相对韧性支撑修复。",
+        "generalized_logic": "将韩国电子板块迁移为个股科技或电子业务暴露与相对收益；科技相对强势时高电子暴露股票弹性更大。",
+        "removed_constraints": [
+          "解除仅限KOSPI电子指数，改为个股科技收入暴露",
+          "解除必须用韩国市场"
+        ],
+        "retained_constraints": [
+          "必须保留科技周期和相对强弱条件",
+          "行业暴露不能凭空替代"
+        ],
+        "proxies": [
+          "电子或科技收入占比、科技板块相对收益；失效于个股非科技业务主导"
+        ],
+        "daily_driver": "每日科技或电子板块相对收益、个股相对收益。",
+        "cross_section": "各股电子科技收入占比和相对强弱差异。"
+      }
+    },
+    {
+      "entity": "韩国、中国台湾、美国、日本ICT企业",
+      "mechanism": "后周期市场修复不仅取决于互联网需求扩散，还取决于需求增长能否传导至本国ICT企业收入和盈利；盈利韧性对筑底和修复节奏的解释力更强。",
+      "causal_chain": "原文判断2000–2003年美国、日本ICT企业收入下降，韩国、中国台湾、芬兰和德国企业收入仍增长→韩国和台湾利润亦增长→与韩国综指和台湾加权指数率先上涨对应→企业盈利韧性是后周期区域配置的基本面变量。",
+      "observable_variables": [
+        "上市公司净利率",
+        "TOP250 ICT企业收入",
+        "TOP250 ICT企业利润",
+        "盈利增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s429"
+        },
+        {
+          "source_id": "report_s431"
+        },
+        {
+          "source_id": "report_s454"
+        },
+        {
+          "source_id": "report_s456"
+        }
+      ],
+      "candidate_id": "candidate_0017",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文强调后周期修复取决于互联网需求能否传导至本国ICT企业收入和盈利，盈利韧性解释修复节奏；可迁移为个股盈利韧性和盈利修正，用分析师预期日频变化作为每日新增观测。",
+      "generalization": {
+        "core_mechanism": "后周期修复取决于需求增长能否传导至企业收入和盈利，盈利韧性解释修复节奏。",
+        "generalized_logic": "将TOP250 ICT企业盈利迁移为个股盈利韧性和盈利修正；盈利韧性强的科技股在周期出清后相对占优。",
+        "removed_constraints": [
+          "解除仅限TOP250和国家加总，改为个股盈利修正",
+          "解除必须使用年度收入和利润，允许分析师预期日频代理"
+        ],
+        "retained_constraints": [
+          "必须保留需求向盈利传导的条件",
+          "仅需求扩散不够"
+        ],
+        "proxies": [
+          "分析师盈利修正、净利率趋势、收入增速；失效于估值压缩主导或会计风险"
+        ],
+        "daily_driver": "每日分析师盈利预测修正、盈利公告和科技需求高频指标。",
+        "cross_section": "各股盈利修正幅度和盈利质量差异。"
+      }
+    },
+    {
+      "entity": "高估值、高科技暴露市场（纳斯达克、中国台湾等）",
+      "mechanism": "前期科技资产估值扩张越明显、科技行业暴露越高的市场，在周期反转时面临更大的盈利和估值双重调整压力。",
+      "causal_chain": "原文判断2000年3月周期见顶→科技暴露由上涨驱动力转化为调整压力→高估值高暴露市场跌幅更大（纳指-72%、台湾-62%）→科技估值和ICT权重可用于识别反转期的下行风险。",
+      "observable_variables": [
+        "科技板块估值",
+        "前期科技板块涨幅",
+        "ICT市值占本市场总市值比",
+        "价值重估期累计收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s320"
+        },
+        {
+          "source_id": "report_s115"
+        },
+        {
+          "source_id": "report_s358"
+        }
+      ],
+      "candidate_id": "candidate_0018",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确周期反转时科技暴露由上涨动力转为调整压力，前期估值扩张越明显、暴露越高，双杀越重；可迁移为个股科技暴露和估值扩张，用每日科技相对收益和估值变化构造截面。",
+      "generalization": {
+        "core_mechanism": "周期反转时科技暴露由上涨动力转为调整压力，前期估值扩张越明显、暴露越高，盈利和估值双杀越重。",
+        "generalized_logic": "将市场层面迁移为个股科技暴露和估值扩张；科技周期下行时高暴露高估值股票跌幅更大。",
+        "removed_constraints": [
+          "解除仅限纳斯达克和台湾指数，改为个股层面",
+          "解除必须使用市场ICT权重，允许个股科技收入和估值"
+        ],
+        "retained_constraints": [
+          "必须保留周期反转条件",
+          "必须保留估值扩张条件，不能无条件做空高估值"
+        ],
+        "proxies": [
+          "科技收入占比、估值分位、前期涨幅；失效于盈利上修抵消估值压缩"
+        ],
+        "daily_driver": "每日科技相对收益、估值变化和盈利修正。",
+        "cross_section": "各股科技暴露、估值分位和前期涨幅差异。"
+      }
+    },
+    {
+      "entity": "中国台湾等高盈利但高估值市场",
+      "mechanism": "泡沫出清初期估值压缩和全球科技周期调整仍占主导，盈利表现不能完全解释股指跌幅；即使企业维持盈利，市场仍可能大幅下跌。",
+      "causal_chain": "原文判断中国台湾企业整体仍维持盈利，但价值重估阶段台湾加权指数仍下跌超60%→早期调整由估值压缩和全球科技周期主导→不能用盈利韧性单独判断市场底部，需结合估值和科技周期位置。",
+      "observable_variables": [
+        "上市公司净利率",
+        "科技板块估值",
+        "全球科技周期",
+        "价值重估期跌幅"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s429"
+        },
+        {
+          "source_id": "report_s358"
+        }
+      ],
+      "candidate_id": "candidate_0019",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文指出泡沫出清初期估值压缩和全球科技周期调整仍占主导，盈利不能完全解释跌幅；可迁移为个股高估值与盈利韧性的组合，用每日估值变化和科技周期构造截面。",
+      "generalization": {
+        "core_mechanism": "泡沫出清初期估值压缩和科技周期调整占主导，盈利不能完全解释跌幅。",
+        "generalized_logic": "将市场层面迁移为个股高估值与盈利韧性组合；科技周期下行时高估值股票即使盈利好也可能下跌。",
+        "removed_constraints": [
+          "解除仅限台湾指数和国家盈利，改为个股估值和盈利",
+          "解除必须使用市场净利率，允许个股财务数据"
+        ],
+        "retained_constraints": [
+          "必须保留估值压缩和科技周期下行条件",
+          "盈利不是充分条件"
+        ],
+        "proxies": [
+          "估值分位、净利率、盈利修正；失效于估值已充分出清或盈利加速"
+        ],
+        "daily_driver": "每日估值变化、科技周期和盈利修正。",
+        "cross_section": "各股估值分位与盈利质量差异。"
+      }
+    },
+    {
+      "entity": "俄罗斯主权信用与全球风险",
+      "mechanism": "财政基础薄弱、依赖短期国债滚动融资，叠加油价下跌和资本撤离，会使主权债务和汇率压力演化为主权危机，并向全球金融市场扩散。",
+      "causal_chain": "原文判断俄罗斯财政薄弱、短期国债滚动融资依赖高→亚洲危机后风险偏好下降、油价下跌削弱出口和财政收入→私人资本净流出、卢布和债务压力上升→俄罗斯违约引发全球避险→财政/油价/资本流动是主权风险观测变量。",
+      "observable_variables": [
+        "财政余额",
+        "短期国债融资规模",
+        "油价/大宗商品价格",
+        "私人资本净流入/流出",
+        "卢布汇率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s272"
+        },
+        {
+          "source_id": "report_s273"
+        },
+        {
+          "source_id": "report_s277"
+        }
+      ],
+      "candidate_id": "candidate_0020",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文建立财政薄弱和短期国债滚动融资依赖、油价下跌和资本撤离使主权债务与汇率压力演化为危机并全球扩散的链条；可迁移为个股俄罗斯收入和外币债务敞口，保留主权危机事件。",
+      "generalization": {
+        "core_mechanism": "财政薄弱和短期融资依赖叠加油价下跌与资本撤离，使主权债务和汇率压力演化为危机并全球扩散。",
+        "generalized_logic": "将国家主权风险迁移为个股俄罗斯收入暴露、外币债务和流动性；主权危机冲击时高暴露股票相对受损。",
+        "removed_constraints": [
+          "解除仅限俄罗斯国家层面，改为个股敞口",
+          "解除必须使用主权财政，允许企业外币债务或收入代理"
+        ],
+        "retained_constraints": [
+          "必须保留主权违约或汇率危机事件",
+          "必须保留油价和资本流动冲击，不能删除事件"
+        ],
+        "proxies": [
+          "俄罗斯收入占比、外币债务、油价敏感度；失效于企业本地化生产或对冲"
+        ],
+        "daily_driver": "每日油价、卢布汇率、主权信用利差和资本流动。",
+        "cross_section": "各股俄罗斯收入和外币债务暴露差异。"
+      }
+    },
+    {
+      "entity": "LTCM与全球流动性",
+      "mechanism": "俄罗斯违约后避险和流动性偏好上升，最新发行与非最新发行美债的流动性利差扩大，导致高杠杆相对价值策略亏损和被迫去杠杆，进一步加剧全球流动性压力。",
+      "causal_chain": "原文判断LTCM高杠杆押注价差收敛→俄罗斯危机后off-the-run与on-the-run美债利差扩大→LTCM亏损、杠杆升至31倍并被迫去杠杆→市场流动性压力加剧→美债流动性利差和高杠杆机构杠杆率可作为全球流动性冲击的观测变量。",
+      "observable_variables": [
+        "美国国债流动性利差（off-the-run减on-the-run）",
+        "LTCM净资本",
+        "LTCM杠杆率",
+        "信用利差"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s283"
+        },
+        {
+          "source_id": "report_s284"
+        },
+        {
+          "source_id": "report_s287"
+        }
+      ],
+      "candidate_id": "candidate_0021",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明避险和流动性偏好上升导致国债流动性利差扩大，高杠杆相对价值策略亏损去杠杆并放大全球流动性压力；可迁移为个股高杠杆和融资依赖敞口，用每日流动性利差和信用利差构造截面。",
+      "generalization": {
+        "core_mechanism": "避险和流动性偏好上升导致国债流动性利差扩大，高杠杆策略亏损去杠杆，放大全球流动性压力。",
+        "generalized_logic": "将LTCM事件迁移为个股高杠杆和融资依赖敞口；流动性利差扩大时高杠杆或高融资依赖股票相对承压。",
+        "removed_constraints": [
+          "解除仅限LTCM机构，改为个股杠杆和融资依赖",
+          "解除必须使用基金杠杆，允许企业杠杆或融资结构代理"
+        ],
+        "retained_constraints": [
+          "必须保留流动性利差扩大和去杠杆冲击",
+          "高杠杆是条件"
+        ],
+        "proxies": [
+          "净负债权益比、短期融资占比、流动性利差；失效于政策救助或现金充足"
+        ],
+        "daily_driver": "每日美债流动性利差、信用利差和回购利率。",
+        "cross_section": "各股杠杆和融资结构差异。"
+      }
+    },
+    {
+      "entity": "全球金融市场（政策救助后）",
+      "mechanism": "在流动性冲击后，美联储协调机构资本重组并连续降息，可以逐步稳定市场流动性和金融条件，推动主要股指企稳。",
+      "causal_chain": "原文判断LTCM危机后纽约联储协调14家机构资本重组，美联储9–11月连续三次降息→市场流动性和金融条件趋稳→欧美股市10月前后企稳并重新上行→政策救助和降息是流动性冲击后的修复信号。",
+      "observable_variables": [
+        "联邦基金目标利率",
+        "降息次数",
+        "美债流动性利差",
+        "主要股指走势"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s283"
+        },
+        {
+          "source_id": "report_s284"
+        },
+        {
+          "source_id": "report_s128"
+        }
+      ],
+      "candidate_id": "candidate_0022",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明流动性冲击后政策救助和降息稳定金融条件并推动风险资产企稳；可迁移为个股融资依赖敞口，用每日流动性利差和降息预期构造截面，同时保留政策救助事件。",
+      "generalization": {
+        "core_mechanism": "流动性冲击后政策救助和降息稳定金融条件，推动风险资产企稳。",
+        "generalized_logic": "将市场层面迁移为个股融资依赖敞口；政策救助和流动性利差收窄时高融资依赖股票反弹更大。",
+        "removed_constraints": [
+          "解除仅限主要股指，改为个股层面",
+          "解除必须使用降息次数，允许流动性利差代理"
+        ],
+        "retained_constraints": [
+          "必须保留政策救助或流动性修复事件",
+          "不能把宽松当无条件利好"
+        ],
+        "proxies": [
+          "融资依赖、流动性利差、降息预期；失效于盈利继续下修"
+        ],
+        "daily_driver": "每日政策利率预期、流动性利差和信用利差。",
+        "cross_section": "各股融资依赖和流动性敏感度差异。"
+      }
+    },
+    {
+      "entity": "中国台湾加权指数",
+      "mechanism": "中国台湾科技板块市值占比快速上升并长期高于其他主要市场，使整体股指对科技周期高度敏感；同时台湾受亚洲金融危机冲击较轻，市场表现更多体现科技周期本身。",
+      "causal_chain": "原文判断台湾ICT市值占本市场总市值比快速上升→股指对全球科技周期敏感度更高→2000年后价值重估跌幅仅次于纳斯达克，筑底阶段随科技基本面企稳转涨→台湾科技权重和危机冲击程度可用于解释其高弹性。",
+      "observable_variables": [
+        "中国台湾ICT市值/总市值",
+        "台湾科技板块相对收益",
+        "亚洲危机期间跌幅",
+        "台湾加权指数收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s357"
+        },
+        {
+          "source_id": "report_s358"
+        },
+        {
+          "source_id": "report_s333"
+        }
+      ],
+      "candidate_id": "candidate_0023",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明台湾科技市值占比快速上升使其股指对科技周期高度敏感，且受亚洲危机冲击较轻时更多体现科技周期；可迁移为个股科技收入占比，用每日全球科技相对收益构造截面。",
+      "generalization": {
+        "core_mechanism": "科技市值占比高使股指对科技周期高度敏感，危机冲击较轻时更体现科技周期本身。",
+        "generalized_logic": "将台湾市场迁移为个股科技收入占比；高科技暴露股票对全球科技周期更敏感。",
+        "removed_constraints": [
+          "解除仅限台湾加权指数，改为个股层面",
+          "解除必须使用ICT市值占比"
+        ],
+        "retained_constraints": [
+          "必须保留科技周期条件",
+          "台湾受危机冲击轻这一背景不作为个股必要条件"
+        ],
+        "proxies": [
+          "科技收入占比、科技板块相对收益；失效于个股非科技业务主导"
+        ],
+        "daily_driver": "每日全球科技相对收益和个股相对收益。",
+        "cross_section": "各股科技暴露差异。"
+      }
+    },
+    {
+      "entity": "全球股市（政策宽松与盈利修复）",
+      "mechanism": "货币政策持续宽松和流动性改善并不足以立即扭转股市调整；企业盈利仍处调整过程时，市场继续震荡探底，直到盈利和风险偏好企稳。",
+      "causal_chain": "原文判断2001年美联储快速降息、流动性明显改善，但企业盈利仍调整，叠加会计信用风险→全球主要股指继续探底→政策宽松是必要但非充分条件，盈利修复决定筑底节奏。",
+      "observable_variables": [
+        "政策利率",
+        "企业盈利/净利率",
+        "盈利修正",
+        "信用风险事件"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s131"
+        },
+        {
+          "source_id": "report_s116"
+        },
+        {
+          "source_id": "report_s321"
+        }
+      ],
+      "candidate_id": "candidate_0024",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明政策宽松和流动性改善不足以立即扭转调整，盈利仍下修时市场继续探底；可迁移为个股盈利修正与政策条件的交互，用每日盈利预测修正和信用利差构造截面。",
+      "generalization": {
+        "core_mechanism": "宽松和流动性改善不足以立即扭转调整，盈利仍下修时市场继续探底，直到盈利和风险偏好企稳。",
+        "generalized_logic": "将市场层面迁移为个股盈利修正与政策条件的交互；盈利修正未企稳时，高融资依赖股票反弹受限。",
+        "removed_constraints": [
+          "解除仅限全球股指，改为个股盈利修正",
+          "解除必须使用政策利率，允许信用利差辅助"
+        ],
+        "retained_constraints": [
+          "必须保留盈利修复条件",
+          "政策宽松不是充分条件"
+        ],
+        "proxies": [
+          "分析师盈利修正、净利率趋势、信用风险事件；失效于政策强刺激改变风险偏好"
+        ],
+        "daily_driver": "每日盈利预测修正、政策利率预期和信用利差。",
+        "cross_section": "各股盈利修正和融资依赖差异。"
+      }
+    },
+    {
+      "entity": "中国台湾、日本等外部账户稳健经济体",
+      "mechanism": "较稳健的外部账户、充足外汇储备和较低外债压力，可以降低资本流动和汇率冲击的敏感度。",
+      "causal_chain": "原文判断中国台湾外部账户较稳健、外汇储备充足、外债压力较低→亚洲危机期间资本流动和汇率冲击相对有限；日本外部账户稳定但银行体系问题仍拖累股市→外部账户稳健是危机防御变量，但不能抵消国内金融问题。",
+      "observable_variables": [
+        "经常账户余额",
+        "外汇储备",
+        "外债压力",
+        "汇率稳定性"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s255"
+        }
+      ],
+      "candidate_id": "candidate_0025",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明稳健外部账户、充足外储和低外债压力降低资本流动与汇率冲击敏感度，但不能抵消国内金融问题；可迁移为个股外币债务和流动性缓冲，用每日汇率和信用利差构造截面。",
+      "generalization": {
+        "core_mechanism": "稳健外部账户和低外债压力降低资本流动与汇率冲击敏感度，但不能抵消国内金融问题。",
+        "generalized_logic": "将国家外部账户迁移为个股外币债务和流动性缓冲；外币负债低、现金充足的企业在汇率冲击中相对防御。",
+        "removed_constraints": [
+          "解除仅限中国台湾和日本国家层面，改为个股外币资产负债表",
+          "解除必须使用外储，允许企业外币流动性代理"
+        ],
+        "retained_constraints": [
+          "必须保留汇率或资本流动冲击条件",
+          "外部稳健不是绝对保护"
+        ],
+        "proxies": [
+          "外币债务与现金覆盖、净外币敞口、利息覆盖；失效于国内金融问题或行业冲击"
+        ],
+        "daily_driver": "每日汇率、外储或资本流动高频代理和信用利差。",
+        "cross_section": "各股外币敞口和流动性缓冲差异。"
+      }
+    },
+    {
+      "entity": "亚太出口导向经济体",
+      "mechanism": "外贸依赖较高、对外部需求和资本流动敏感的经济体，其增长和企业盈利对全球贸易更敏感，外部冲击更容易传导至股市。",
+      "causal_chain": "原文判断亚太经济体贸易开放度较高→经济增长和企业盈利对全球贸易敏感→1995年后出口环境转弱和危机冲击→外贸依赖高的市场表现更弱→贸易开放度和出口/GDP可作为外部冲击敏感度变量。",
+      "observable_variables": [
+        "贸易开放度",
+        "出口/GDP",
+        "出口增速",
+        "全球贸易条件"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s178"
+        },
+        {
+          "source_id": "report_s179"
+        }
+      ],
+      "candidate_id": "candidate_0026",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明外贸依赖高、对外部需求和资本流动敏感的经济体，其增长和企业盈利对全球贸易更敏感；可迁移为个股海外收入占比，用每日全球贸易运价和汇率构造截面。",
+      "generalization": {
+        "core_mechanism": "外贸依赖高、对外部需求和资本流动敏感的主体，增长和企业盈利对全球贸易更敏感。",
+        "generalized_logic": "将国家贸易开放度迁移为个股海外收入占比；全球贸易冲击时高海外收入股票相对敏感。",
+        "removed_constraints": [
+          "解除仅限亚太国家层面，改为个股海外收入",
+          "解除必须使用出口与GDP之比，允许企业海外收入代理"
+        ],
+        "retained_constraints": [
+          "必须保留全球贸易或外部需求冲击条件",
+          "外贸依赖是条件"
+        ],
+        "proxies": [
+          "海外收入占比、出口收入、全球贸易高频指标；失效于内需主导或自然对冲"
+        ],
+        "daily_driver": "每日全球贸易运价、汇率和出口高频指标。",
+        "cross_section": "各股海外收入占比和贸易暴露差异。"
+      }
+    },
+    {
+      "entity": "亚洲金融危机中的汇率与资本流动",
+      "mechanism": "资本外流、外汇储备下降和汇率投机压力迫使货币贬值，货币贬值与资本流出相互强化，并通过外币负债、信用收缩和风险重估传导至金融体系、实体和股市。",
+      "causal_chain": "原文判断泰国放弃钉住后泰铢贬值→资本流出和贬值相互强化→通过外币负债和信用收缩扩散至其他亚洲经济体→股市下跌→汇率、资本流动和外储是危机传导的核心观测变量。",
+      "observable_variables": [
+        "本币汇率",
+        "净私人资本流入",
+        "外汇储备",
+        "国内利率/信用条件"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s254"
+        },
+        {
+          "source_id": "report_s255"
+        },
+        {
+          "source_id": "report_s267"
+        },
+        {
+          "source_id": "report_s270"
+        }
+      ],
+      "candidate_id": "candidate_0027",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文建立资本外流、外储下降和汇率投机压力迫使贬值、贬值与资本流出相互强化并通过外币负债和信用收缩传导至股市的链条；可迁移为个股外币负债和汇率敞口，用每日汇率、资本流动和信用利差构造截面。",
+      "generalization": {
+        "core_mechanism": "资本外流、外储下降和汇率投机压力迫使贬值，贬值与资本流出相互强化，通过外币负债和信用收缩传导至股市。",
+        "generalized_logic": "将国家汇率危机迁移为个股外币负债和资本流动敞口；贬值与资本外流时高外币负债企业相对受损。",
+        "removed_constraints": [
+          "解除仅限亚洲国家层面，改为个股外币负债",
+          "解除必须使用外储，允许企业外币流动性代理"
+        ],
+        "retained_constraints": [
+          "必须保留汇率贬值和资本外流冲击",
+          "外币负债是传导条件"
+        ],
+        "proxies": [
+          "外币债务占比、净外币敞口、汇率敏感收入；失效于自然对冲或资本管制"
+        ],
+        "daily_driver": "每日汇率、资本流动、外储变动和信用利差。",
+        "cross_section": "各股外币负债和汇率敞口差异。"
+      }
+    },
+    {
+      "entity": "韩国电子板块与美国科技板块的相对走势",
+      "mechanism": "韩国电子板块相对KOSPI走强与美国科技相对标普走强可以不同步；美国科技调整后，韩国科技相对韧性体现非美科技资产的相对吸引力。",
+      "causal_chain": "原文图表对比KOSPI电子-KOSPI与纳指-标普→美国科技相对收益在2000年前极端抬升后回落，韩国电子相对收益在后期上升→全球科技内部存在区域轮动→可用两者相对走势观察非美科技配置。",
+      "observable_variables": [
+        "KOSPI电子-KOSPI",
+        "纳指-标普500",
+        "韩国电子相对收益",
+        "美国科技相对收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s351"
+        },
+        {
+          "source_id": "report_s352"
+        },
+        {
+          "source_id": "report_s355"
+        },
+        {
+          "source_id": "report_s344"
+        }
+      ],
+      "candidate_id": "candidate_0029",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文通过韩国电子相对KOSPI与美国科技相对标普的走势差异，说明全球科技内部存在区域轮动和非美科技相对韧性；可迁移为个股科技暴露与国家归属，用每日相对收益构造截面。",
+      "generalization": {
+        "core_mechanism": "美国科技相对收益极端抬升后回落，非美科技相对收益后期上升，全球科技内部存在区域轮动。",
+        "generalized_logic": "将市场板块相对走势迁移为个股国家或科技暴露；美国科技相对回撤时非美科技暴露股票相对占优。",
+        "removed_constraints": [
+          "解除仅限KOSPI电子和纳指与标普，改为个股科技暴露与国家归属",
+          "解除必须使用指数相对走势"
+        ],
+        "retained_constraints": [
+          "必须保留全球科技周期和区域轮动条件",
+          "不能把相对走势当绝对收益"
+        ],
+        "proxies": [
+          "个股科技收入占比、国家或市场归属、相对收益；失效于全球科技同步下跌"
+        ],
+        "daily_driver": "每日美国科技相对收益、非美科技相对收益和个股相对收益。",
+        "cross_section": "各股科技暴露和所属市场差异。"
+      }
+    },
+    {
+      "entity": "韩国市场（危机修复与科技景气双驱动）",
+      "mechanism": "韩国后周期表现优于美欧，既来自危机后的经济修复和低基数，也来自电子板块走强；两个因素叠加放大市场弹性和修复韧性。",
+      "causal_chain": "原文判断韩国1997–1998年经历较深调整→外部流动性恢复、金融条件改善和经济反弹→整体市场受益于低基数修复；同时电子板块相对走强→科技景气放大上涨→双驱动使韩国成为后周期修复最强市场之一。",
+      "observable_variables": [
+        "韩国经济/GDP修复",
+        "KOSPI电子相对收益",
+        "危机期间跌幅",
+        "韩国综指收益"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s335"
+        },
+        {
+          "source_id": "report_s344"
+        }
+      ],
+      "candidate_id": "candidate_0030",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明韩国后周期修复由危机后低基数修复和电子板块走强共同驱动；可迁移为个股危机跌幅与科技暴露双敞口，用事件窗口每日收益和科技相对收益构造截面。",
+      "generalization": {
+        "core_mechanism": "危机后低基数修复与科技板块走强叠加，放大市场弹性和修复韧性。",
+        "generalized_logic": "将韩国市场迁移为个股危机跌幅与科技暴露双敞口；外部流动性修复时高危机跌幅且高科技暴露股票弹性更大。",
+        "removed_constraints": [
+          "解除仅限KOSPI，改为个股层面",
+          "解除必须使用国家GDP修复，允许企业盈利修复代理"
+        ],
+        "retained_constraints": [
+          "必须保留危机冲击和科技景气两个条件",
+          "单一因素不充分"
+        ],
+        "proxies": [
+          "危机窗口跌幅、科技收入占比、盈利修复；失效于基本面永久损伤"
+        ],
+        "daily_driver": "事件窗口每日收益、科技相对收益和盈利修正。",
+        "cross_section": "各股危机跌幅、科技暴露和盈利修复差异。"
+      }
+    },
+    {
+      "entity": "美国科技企业盈利",
+      "mechanism": "美国科技企业收入和盈利明显承压，是2000年后美国科技资产持续调整和修复偏慢的基本面原因；净利率大幅转负与股市调整对应。",
+      "causal_chain": "原文判断2001年美国及欧洲企业净利率明显恶化，美国科技企业收入下降、利润转亏→盈利下修压制估值和风险偏好→美国科技资产持续调整、修复偏慢→美国科技企业净利率和TOP250盈利是判断其相对表现的基本面变量。",
+      "observable_variables": [
+        "美国上市公司净利率",
+        "美国TOP250 ICT企业收入",
+        "美国TOP250 ICT企业利润",
+        "科技企业盈利修正"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s429"
+        },
+        {
+          "source_id": "report_s431"
+        },
+        {
+          "source_id": "report_s456"
+        }
+      ],
+      "candidate_id": "candidate_0031",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文说明美国科技企业收入和盈利承压是2000年后美国科技资产持续调整和修复偏慢的基本面原因；可迁移为个股盈利修正，用分析师预期日频变化和盈利公告构造截面。",
+      "generalization": {
+        "core_mechanism": "科技企业收入和盈利承压是科技资产持续调整和修复偏慢的基本面原因。",
+        "generalized_logic": "将美国科技企业加总盈利迁移为个股盈利修正；盈利下修时高估值科技股相对承压，盈利韧性支撑修复。",
+        "removed_constraints": [
+          "解除仅限美国TOP250，改为个股盈利修正",
+          "解除必须使用年度净利率，允许分析师日频修正代理"
+        ],
+        "retained_constraints": [
+          "必须保留盈利下修或修复条件和科技周期",
+          "不能只看盈利水平"
+        ],
+        "proxies": [
+          "分析师盈利修正、净利率、收入增速；失效于估值压缩主导"
+        ],
+        "daily_driver": "每日分析师盈利预测修正、盈利公告和科技需求指标。",
+        "cross_section": "各股盈利修正幅度和盈利质量差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "外贸压力最初来自出口价格端，随后向出口数量端扩散；出口价格增速回落可作为外部需求和盈利压力的早期观测。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "出口价格和出口量增速为月度宏观序列，机制核心是价格端向数量端扩散，缺少每日新增观测；个股层面只能用海外收入占比，无法保留出口价格与数量端的时序传导，截面也主要是国家或行业共同值。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "泡沫破裂后的企业去杠杆和银行不良贷款处置制约信用扩张与国内投资；即使货币政策宽松，股市也难同步受益于全球科技行情。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "日本企业去杠杆和银行不良处置是多年资产负债表修复慢变量，无每日新增观测；原文主体是日本宏观和银行体系共同值，个股层面仅能覆盖银行或高负债企业，不能形成通用同日截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0014",
+      "mechanism": "美国科技资产持续调整后，前期高度集中于美国科技资产的配置偏好松动，全球风险偏好向非美区域分散；基本面和企业盈利修复更快的非美市场率先企稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "美国科技相对回撤可日频观测，但原文机制是区域配置再平衡，个股差异主要来自国家或市场归属这一共同值；同国股票缺乏同日可比差异，不能仅凭国家标签构造稳定个股截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "互联网资本市场周期与实体需求扩散不同步；美国较早进入PC和互联网普及阶段，韩国、日本及部分欧洲经济体在2000年后仍处于快速扩散期，形成国别错位。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "互联网、PC和宽带普及率是年度国家层面扩散指标，无每日新增信息；个股层面只能按行业暴露代理，且普及率是共同值，不能形成同日个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "互联网扩张形成全球化ICT生产和贸易体系；ICT净出口特征强的经济体更能受益于全球ICT需求，并在2000年后保持产业和盈利韧性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "ICT出口与进口比和产业增加值是年度或月度国家贸易结构数据，缺少每日新增观测；个股海外收入代理会丢失净出口特征这一核心条件，截面主要是国家共同值。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0028",
+      "mechanism": "美国在主要市场ICT市值中的份额从1990年代中期60%以上降至2000年前后50%左右，中国台湾和韩国等非美市场份额提升，科技资产区域分布趋于分散。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "美国和区域ICT市值份额是低频市场结构变量，机制是区域配置迁移，无每日新增观测；个股层面只能用科技暴露代理，无法保留全球ICT资产区域分布这一共同值。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0032",
+      "mechanism": "日本互联网需求在2000年后仍持续扩散，但ICT出口和企业盈利走弱，叠加本国经济疲软，使股市修复明显偏慢；需求扩散本身不足以支撑市场。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "日本互联网渗透率、ICT出口和GDP景气均为低频国家变量，需求扩散本身不是每日信号；个股盈利修正虽可日频，但会丢失需求扩散但盈利弱这一国家组合条件，截面难以保留原机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0033",
+      "mechanism": "德国企业基本面有所修复，但DAX在筑底阶段仍大幅下跌，说明盈利修复向资产价格的传导还受宏观环境、估值等因素影响。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文仅说明德国盈利修复但DAX仍跌，属于条件性反例，没有给出可用于个股排序的单向因子；截面需要额外嵌入宏观和估值条件，无法直接保留原市场层面机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0034",
+      "mechanism": "芬兰企业盈利保持较强韧性，但市场体量较小，对欧洲整体指数的支撑有限；基本面韧性对单一小市场更重要，对区域指数影响受市值权重约束。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅说明芬兰市场体量小、对欧洲指数支撑有限，是市值权重的方法论观察，不构成投资判断或可检验传导机制，无个股截面含义。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0035",
+      "mechanism": "美国互联网渗透率自1993年前后快速上行，互联网普及集中于欧美发达经济体，产业扩张首先在美国和欧洲形成较强的需求与资本市场映射。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "美国互联网渗透率是年度国家层面产业背景变量，无每日新增信号；个股层面只能用科技暴露代理，无法保留先发经济体渗透率这一共同条件，截面不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0036",
+      "mechanism": "PC保有量提升为互联网接入提供终端基础，随后对高速稳定网络的需求推动固定宽带建设；各经济体从终端普及向网络基础设施升级的节奏不同步，2000年后全球互联网基础设施需求仍在扩散。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "PC和固定宽带渗透率是年度国家基础设施指标，无每日新增观测；个股层面只能按行业暴露代理，且国别错位是共同值，不能形成同日个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0037",
+      "mechanism": "互联网接入条件与实际用户普及程度并非完全同步，互联网扩散并不简单取决于接入环境；产业基础、电信市场开放与竞争、政策环境会造成同类经济体之间的分化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "互联网接入条件和用户普及是低频国家或地区横截面数据，机制强调产业基础和政策环境等慢变量，缺少每日新增观测；个股层面无法保留接入条件共同值。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0038",
+      "mechanism": "ICT产业增加值占整体增加值的比重反映ICT产业在本国经济中的相对重要性；占比较高的经济体，其经济和上市公司盈利对ICT周期更敏感，且互联网周期前ICT产业已非美国独有。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "ICT产业增加值占比是年度国家产业结构变量，无每日新增信号；个股层面只能用行业收入占比代理，会改变ICT产业在本国经济中重要性这一国家共同值，截面不成立。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "美元走强提升美元资产吸引力，同时通过出口竞争力和外币融资环境对亚洲经济体形成压力；美元转弱后全球风险偏好向非美区域再平衡。",
+      "reason": "需要美元指数、亚洲货币汇率和外币负债敞口；Wind A股表索引没有日频汇率/外债字段，无法在不虚构数据的情况下构造个股日频截面。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明美元走强通过美元资产吸引力、出口竞争力和外币融资环境压制亚洲经济体，美元转弱后风险偏好再平衡；可迁移为个股海外收入和外币负债敞口，用每日汇率变化构造截面。",
+          "generalization": {
+            "core_mechanism": "美元走强提升美元资产吸引力并压制亚洲出口与外币融资，美元转弱后风险偏好向非美再平衡。",
+            "generalized_logic": "将国家层面美元冲击迁移为个股海外收入和外币负债敞口；美元走强时高海外收入或高外币负债的亚洲企业相对承压。",
+            "removed_constraints": [
+              "解除仅限亚洲市场指数，改为个股层面敞口",
+              "解除仅用美元指数，允许使用双边汇率和离岸美元流动性"
+            ],
+            "retained_constraints": [
+              "必须保留美元方向与出口竞争力或外币融资传导",
+              "不能删除汇率变动这一冲击条件"
+            ],
+            "proxies": [
+              "海外收入占比、外币债务占比、美元债发行；失效于自然对冲或本币同步浮动"
+            ],
+            "daily_driver": "每日美元指数、美元兑亚洲货币汇率、离岸美元流动性。",
+            "cross_section": "各股海外收入和外币负债占比差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "联系汇率制度下香港利率随美国宽松而回落，低利率推动房地产和内需修复，并通过地产、银行等权重板块向股市传导；反之，为维持联系汇率而收紧利率会冲击地产和金融板块。",
+      "reason": "依赖香港联系汇率制度、香港住宅价格和金融地产权重；A股股票池和Wind A股表无法提供香港利率与房价的日频个股敞口，制度条件也不适用于A股。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出联系汇率下本地利率跟随美国、低利率推动地产和内需修复并通过金融地产权重传导，以及防守汇率时利率上升冲击地产金融的链条；可迁移为高杠杆地产金融股对利率和房价的敞口，保留联系汇率或硬钉住制度条件。",
+          "generalization": {
+            "core_mechanism": "联系汇率下本地利率被动跟随美国，低利率推动地产和内需修复并通过金融地产权重传导；防守汇率时利率上升冲击地产金融。",
+            "generalized_logic": "将香港市场层面迁移为高杠杆地产和金融股对利率与房价的敞口；在联系汇率或硬钉住制度下，利率被动变化放大地产金融股波动。",
+            "removed_constraints": [
+              "解除仅限恒生指数，改为个股地产金融敞口",
+              "解除必须使用香港住宅售价，允许房价高频代理"
+            ],
+            "retained_constraints": [
+              "必须保留联系汇率或硬钉住制度条件",
+              "利率向地产和金融板块的传导不能删除"
+            ],
+            "proxies": [
+              "地产收入占比、净负债、浮动利率债务、房价指数；失效于制度变化或地产政策强干预"
+            ],
+            "daily_driver": "每日香港与美国利率、汇率压力、地产股相对收益。",
+            "cross_section": "各股地产金融收入占比、杠杆和利率敏感度差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "日元贬值而部分东亚货币与美元保持较强联系，使这些经济体相对日元升值，削弱其相对日本的出口竞争力并加大区域外贸压力。",
+      "reason": "需要日元/亚洲货币相对汇率和出口竞争重叠度；Wind A股表索引没有日频汇率和行业出口重叠数据，无法构造可比较的个股日频信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明日元贬值使部分东亚经济体相对日元升值、削弱出口竞争力并加大外贸压力；可迁移为个股海外收入和对日出口竞争暴露，用每日日元和亚洲货币相对汇率构造截面。",
+          "generalization": {
+            "core_mechanism": "日元贬值使与美元保持较强联系的东亚经济体相对日元升值，削弱出口竞争力并加大外贸压力。",
+            "generalized_logic": "将国家层面迁移为个股海外收入和对日出口竞争暴露；日元贬值时与日本出口重叠度高的企业相对承压。",
+            "removed_constraints": [
+              "解除仅限韩国、泰国、印尼市场，改为个股出口竞争敞口",
+              "解除必须用国家出口份额，允许行业收入结构代理"
+            ],
+            "retained_constraints": [
+              "必须保留日元方向和相对汇率变化",
+              "出口竞争重叠是必要条件"
+            ],
+            "proxies": [
+              "海外收入占比、行业对日出口重叠度、美元债或汇率制度暴露；失效于企业本地化生产或自然对冲"
+            ],
+            "daily_driver": "每日美元兑日元、亚洲货币兑日元、出口高频运价。",
+            "cross_section": "各股海外收入和对日竞争行业暴露差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0017",
+      "mechanism": "后周期市场修复不仅取决于互联网需求扩散，还取决于需求增长能否传导至本国ICT企业收入和盈利；盈利韧性对筑底和修复节奏的解释力更强。",
+      "reason": "盈利修正/分析师预测为低频事件数据，只在报告发布时更新；没有与盈利韧性直接相关的日频观测参与信号，违反日频要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0017",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文强调后周期修复取决于互联网需求能否传导至本国ICT企业收入和盈利，盈利韧性解释修复节奏；可迁移为个股盈利韧性和盈利修正，用分析师预期日频变化作为每日新增观测。",
+          "generalization": {
+            "core_mechanism": "后周期修复取决于需求增长能否传导至企业收入和盈利，盈利韧性解释修复节奏。",
+            "generalized_logic": "将TOP250 ICT企业盈利迁移为个股盈利韧性和盈利修正；盈利韧性强的科技股在周期出清后相对占优。",
+            "removed_constraints": [
+              "解除仅限TOP250和国家加总，改为个股盈利修正",
+              "解除必须使用年度收入和利润，允许分析师预期日频代理"
+            ],
+            "retained_constraints": [
+              "必须保留需求向盈利传导的条件",
+              "仅需求扩散不够"
+            ],
+            "proxies": [
+              "分析师盈利修正、净利率趋势、收入增速；失效于估值压缩主导或会计风险"
+            ],
+            "daily_driver": "每日分析师盈利预测修正、盈利公告和科技需求高频指标。",
+            "cross_section": "各股盈利修正幅度和盈利质量差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0020",
+      "mechanism": "财政基础薄弱、依赖短期国债滚动融资，叠加油价下跌和资本撤离，会使主权债务和汇率压力演化为主权危机，并向全球金融市场扩散。",
+      "reason": "需要俄罗斯收入、卢布汇率、主权信用利差和外币债务敞口；Wind A股表索引没有这些日频字段，无法构造A股个股截面。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0020",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文建立财政薄弱和短期国债滚动融资依赖、油价下跌和资本撤离使主权债务与汇率压力演化为危机并全球扩散的链条；可迁移为个股俄罗斯收入和外币债务敞口，保留主权危机事件。",
+          "generalization": {
+            "core_mechanism": "财政薄弱和短期融资依赖叠加油价下跌与资本撤离，使主权债务和汇率压力演化为危机并全球扩散。",
+            "generalized_logic": "将国家主权风险迁移为个股俄罗斯收入暴露、外币债务和流动性；主权危机冲击时高暴露股票相对受损。",
+            "removed_constraints": [
+              "解除仅限俄罗斯国家层面，改为个股敞口",
+              "解除必须使用主权财政，允许企业外币债务或收入代理"
+            ],
+            "retained_constraints": [
+              "必须保留主权违约或汇率危机事件",
+              "必须保留油价和资本流动冲击，不能删除事件"
+            ],
+            "proxies": [
+              "俄罗斯收入占比、外币债务、油价敏感度；失效于企业本地化生产或对冲"
+            ],
+            "daily_driver": "每日油价、卢布汇率、主权信用利差和资本流动。",
+            "cross_section": "各股俄罗斯收入和外币债务暴露差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0024",
+      "mechanism": "货币政策持续宽松和流动性改善并不足以立即扭转股市调整；企业盈利仍处调整过程时，市场继续震荡探底，直到盈利和风险偏好企稳。",
+      "reason": "政策利率、信用利差和盈利修正均缺少A股日频可观测字段；若仅用低频盈利数据则只在发布时更新，无法满足日频信号要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0024",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明政策宽松和流动性改善不足以立即扭转调整，盈利仍下修时市场继续探底；可迁移为个股盈利修正与政策条件的交互，用每日盈利预测修正和信用利差构造截面。",
+          "generalization": {
+            "core_mechanism": "宽松和流动性改善不足以立即扭转调整，盈利仍下修时市场继续探底，直到盈利和风险偏好企稳。",
+            "generalized_logic": "将市场层面迁移为个股盈利修正与政策条件的交互；盈利修正未企稳时，高融资依赖股票反弹受限。",
+            "removed_constraints": [
+              "解除仅限全球股指，改为个股盈利修正",
+              "解除必须使用政策利率，允许信用利差辅助"
+            ],
+            "retained_constraints": [
+              "必须保留盈利修复条件",
+              "政策宽松不是充分条件"
+            ],
+            "proxies": [
+              "分析师盈利修正、净利率趋势、信用风险事件；失效于政策强刺激改变风险偏好"
+            ],
+            "daily_driver": "每日盈利预测修正、政策利率预期和信用利差。",
+            "cross_section": "各股盈利修正和融资依赖差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0026",
+      "mechanism": "外贸依赖较高、对外部需求和资本流动敏感的经济体，其增长和企业盈利对全球贸易更敏感，外部冲击更容易传导至股市。",
+      "reason": "需要全球贸易运价、出口增速和海外收入敞口；Wind A股表索引没有日频全球贸易/汇率字段，无法构造日频截面。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0026",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明外贸依赖高、对外部需求和资本流动敏感的经济体，其增长和企业盈利对全球贸易更敏感；可迁移为个股海外收入占比，用每日全球贸易运价和汇率构造截面。",
+          "generalization": {
+            "core_mechanism": "外贸依赖高、对外部需求和资本流动敏感的主体，增长和企业盈利对全球贸易更敏感。",
+            "generalized_logic": "将国家贸易开放度迁移为个股海外收入占比；全球贸易冲击时高海外收入股票相对敏感。",
+            "removed_constraints": [
+              "解除仅限亚太国家层面，改为个股海外收入",
+              "解除必须使用出口与GDP之比，允许企业海外收入代理"
+            ],
+            "retained_constraints": [
+              "必须保留全球贸易或外部需求冲击条件",
+              "外贸依赖是条件"
+            ],
+            "proxies": [
+              "海外收入占比、出口收入、全球贸易高频指标；失效于内需主导或自然对冲"
+            ],
+            "daily_driver": "每日全球贸易运价、汇率和出口高频指标。",
+            "cross_section": "各股海外收入占比和贸易暴露差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0031",
+      "mechanism": "美国科技企业收入和盈利明显承压，是2000年后美国科技资产持续调整和修复偏慢的基本面原因；净利率大幅转负与股市调整对应。",
+      "reason": "美国科技企业盈利修正为低频分析师数据，且A股表索引没有美国科技盈利的日频观测；无法满足日频要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0031",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明美国科技企业收入和盈利承压是2000年后美国科技资产持续调整和修复偏慢的基本面原因；可迁移为个股盈利修正，用分析师预期日频变化和盈利公告构造截面。",
+          "generalization": {
+            "core_mechanism": "科技企业收入和盈利承压是科技资产持续调整和修复偏慢的基本面原因。",
+            "generalized_logic": "将美国科技企业加总盈利迁移为个股盈利修正；盈利下修时高估值科技股相对承压，盈利韧性支撑修复。",
+            "removed_constraints": [
+              "解除仅限美国TOP250，改为个股盈利修正",
+              "解除必须使用年度净利率，允许分析师日频修正代理"
+            ],
+            "retained_constraints": [
+              "必须保留盈利下修或修复条件和科技周期",
+              "不能只看盈利水平"
+            ],
+            "proxies": [
+              "分析师盈利修正、净利率、收入增速；失效于估值压缩主导"
+            ],
+            "daily_driver": "每日分析师盈利预测修正、盈利公告和科技需求指标。",
+            "cross_section": "各股盈利修正幅度和盈利质量差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "ShortTermDebtLiquiditySensitivity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ShortTermDebtLiquiditySensitivity",
+            "entity": "具备短期债务、现金、资产和日频融资交易数据的A股股票",
+            "family": "短期外部融资依赖",
+            "logic": "原文认为短期外债规模及其占外汇储备比重快速上升，使企业和金融体系对外部融资条件高度敏感；海外融资收缩会迅速演化为外汇流动性危机。将国家短期外债/外储约束迁移为个股短期有息债务减现金后占总资产的比例，并用日频融资净买入占全市场成交额比例作为外部融资/流动性冲击。高短期债务净敞口股票在融资净流入时弹性更大，在融资净流出时相对受损。个股差异来自短期债务与现金覆盖，日频变化来自融资净买入。",
+            "formula": "SAFE_DIV(SHORT_TERM_DEBT - CASH, TOTAL_ASSETS) * MARGIN_NET_BUY_RATIO",
+            "operators": {
+              "SAFE_DIV": "逐股逐日安全除法：分母为0或缺失时返回缺失；否则返回分子/分母。"
+            },
+            "inputs": {
+              "SHORT_TERM_DEBT": "个股短期有息债务，货币单位，低频（按报告期），取观察日已公告的最新可得版本；缺失则剔除。",
+              "CASH": "个股货币资金及等价物，货币单位，与SHORT_TERM_DEBT同一报告期；缺失则剔除。",
+              "TOTAL_ASSETS": "个股资产总计，货币单位，同一报告期；缺失则剔除。",
+              "MARGIN_NET_BUY_RATIO": "日频全市场融资净买入额（融资买入减融资偿还）除以全市场日成交额，单位比例；由AShareMarginTrade和AShareEODPrices聚合；缺失日剔除。"
+            },
+            "daily_update_variables": [
+              "MARGIN_NET_BUY_RATIO"
+            ],
+            "daily_change_mechanism": "每日融资净买入占成交额比例变化直接改变信号；短期债务和现金为低频暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；短期债务和现金取观察日已公告的最新报告期；融资净买入比例为1个交易日。",
+            "comparison": "个股短期债务净敞口与当日融资净买入比例的交互；高净敞口在融资净流入时信号更高，在净流出时信号更低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "短期有息债务以短期借款和一年内到期非流动负债合计代理。",
+              "现金及等价物以货币资金和交易性金融资产合计代理。",
+              "融资净买入比例是外部融资/流动性条件的A股日频代理。",
+              "2020-01-01之前数据不读取。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "短期借款/一年内到期非流动负债等短期有息债务",
+                  "货币资金及交易性金融资产等现金及等价物",
+                  "资产总计",
+                  "报告期与公告日期，按观察日实际可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareMarginTrade",
+                "requirements": [
+                  "个股日频融资买入额、融资偿还额、融资余额",
+                  "用于计算净融资买入占全市场成交额比例"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频成交额",
+                  "全市场日成交额用于标准化融资净买入"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005",
+              "candidate_0006",
+              "candidate_0025",
+              "candidate_0027"
+            ],
+            "definition_sha256": "73f26895c6b7e2e78d27d469f979f205918e414944f21c4592abd14c3e371a9c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "st_borrow",
+                  "non_cur_liab_due_within_1y",
+                  "monetary_cap",
+                  "tradable_fin_assets",
+                  "tot_assets"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareMarginTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_margin_purchwithborrowmoney",
+                  "s_margin_repaymenttobroker"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为短期外债规模及其占外汇储备比重快速上升，使企业和金融体系对外部融资条件高度敏感；海外融资收缩会迅速演化为外汇流动性危机。将国家短期外债/外储约束迁移为个股短期有息债务减现金后占总资产的比例，并用日频融资净买入占全市场成交额比例作为外部融资/流动性冲击。高短期债务净敞口股票在融资净流入时弹性更大，在融资净流出时相对受损。个股差异来自短期债务与现金覆盖，日频变化来自融资净买入。",
+      "formula": "SAFE_DIV(SHORT_TERM_DEBT - CASH, TOTAL_ASSETS) * MARGIN_NET_BUY_RATIO",
+      "daily_update_variables": [
+        "MARGIN_NET_BUY_RATIO"
+      ],
+      "daily_change_mechanism": "每日融资净买入占成交额比例变化直接改变信号；短期债务和现金为低频暴露。",
+      "candidate_ids": [
+        "candidate_0005",
+        "candidate_0006",
+        "candidate_0025",
+        "candidate_0027"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文建立经常账户逆差和外部融资依赖积累脆弱性、资本流动逆转后向实体和股市传导的链条；可迁移为个股外部融资依赖和外币负债敞口，用每日汇率、信用利差和资本流动压力刻画冲击。",
+          "generalization": {
+            "core_mechanism": "外部融资依赖和经常账户逆差积累脆弱性，资本流动逆转后金融条件收紧向实体和股市传导。",
+            "generalized_logic": "将国家外部失衡迁移为个股外部融资依赖和外币负债敞口；资本流入逆转时高依赖企业相对受损。",
+            "removed_constraints": [
+              "解除仅限东亚国家层面，改为个股外部融资依赖",
+              "解除必须用国家经常账户，允许企业外币融资和现金覆盖代理"
+            ],
+            "retained_constraints": [
+              "必须保留资本流动逆转或外部融资收紧条件",
+              "不能只用静态负债率替代外部融资依赖"
+            ],
+            "proxies": [
+              "短期外币债务与现金覆盖、外币债占比、海外融资依赖；失效于企业有充足本币现金或政策救助"
+            ],
+            "daily_driver": "每日汇率、离岸美元利率、信用利差和资本流动压力指标。",
+            "cross_section": "各股外币短期债务和流动性缓冲差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文指出短期外债规模及占比快速上升使企业和金融体系对外部融资高度敏感，海外融资收缩会迅速演化为外汇流动性危机；可将国家外债与外储关系迁移为企业短期外币债务与流动性资产覆盖。",
+          "generalization": {
+            "core_mechanism": "短期外币债务占比高使主体对外部融资条件高度敏感，海外融资收缩迅速演化为外汇流动性危机。",
+            "generalized_logic": "将国家短期外债与外储约束迁移为企业短期外币债务与流动性资产；外币融资收缩时高短期外币债务企业跌幅更大。",
+            "removed_constraints": [
+              "解除国家层面外储约束，改为企业外币债务期限结构和现金覆盖",
+              "解除仅限韩国的案例范围"
+            ],
+            "retained_constraints": [
+              "必须保留外部融资突然收缩的冲击条件",
+              "短期期限结构是必要条件"
+            ],
+            "proxies": [
+              "短期外币债务占总债务比例、外币债务与现金覆盖、境外债到期分布；失效于母公司担保或央行流动性支持"
+            ],
+            "daily_driver": "每日本币汇率、离岸美元利率、信用利差和外币债券价格。",
+            "cross_section": "各股短期外币债务占比和现金覆盖差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0025",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明稳健外部账户、充足外储和低外债压力降低资本流动与汇率冲击敏感度，但不能抵消国内金融问题；可迁移为个股外币债务和流动性缓冲，用每日汇率和信用利差构造截面。",
+          "generalization": {
+            "core_mechanism": "稳健外部账户和低外债压力降低资本流动与汇率冲击敏感度，但不能抵消国内金融问题。",
+            "generalized_logic": "将国家外部账户迁移为个股外币债务和流动性缓冲；外币负债低、现金充足的企业在汇率冲击中相对防御。",
+            "removed_constraints": [
+              "解除仅限中国台湾和日本国家层面，改为个股外币资产负债表",
+              "解除必须使用外储，允许企业外币流动性代理"
+            ],
+            "retained_constraints": [
+              "必须保留汇率或资本流动冲击条件",
+              "外部稳健不是绝对保护"
+            ],
+            "proxies": [
+              "外币债务与现金覆盖、净外币敞口、利息覆盖；失效于国内金融问题或行业冲击"
+            ],
+            "daily_driver": "每日汇率、外储或资本流动高频代理和信用利差。",
+            "cross_section": "各股外币敞口和流动性缓冲差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0027",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文建立资本外流、外储下降和汇率投机压力迫使贬值、贬值与资本流出相互强化并通过外币负债和信用收缩传导至股市的链条；可迁移为个股外币负债和汇率敞口，用每日汇率、资本流动和信用利差构造截面。",
+          "generalization": {
+            "core_mechanism": "资本外流、外储下降和汇率投机压力迫使贬值，贬值与资本流出相互强化，通过外币负债和信用收缩传导至股市。",
+            "generalized_logic": "将国家汇率危机迁移为个股外币负债和资本流动敞口；贬值与资本外流时高外币负债企业相对受损。",
+            "removed_constraints": [
+              "解除仅限亚洲国家层面，改为个股外币负债",
+              "解除必须使用外储，允许企业外币流动性代理"
+            ],
+            "retained_constraints": [
+              "必须保留汇率贬值和资本外流冲击",
+              "外币负债是传导条件"
+            ],
+            "proxies": [
+              "外币债务占比、净外币敞口、汇率敏感收入；失效于自然对冲或资本管制"
+            ],
+            "daily_driver": "每日汇率、资本流动、外储变动和信用利差。",
+            "cross_section": "各股外币负债和汇率敞口差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"`statement_type` 仅保留字符串 \\\"1\\\" 会过滤掉调整/更正等合并报表版本，导致无法使用观察日已公告的最新修订数据，违背“取最新可得版本”和历史修订要求；应按明确的 Wind 报表类型映射纳入所有合并口径版本，或改用能标识最新版本的字段。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"`statement_type` 仅保留字符串 \\\"1\\\" 会过滤掉调整/更正等合并报表版本，导致无法使用观察日已公告的最新修订数据，违背“取最新可得版本”和历史修订要求；应按明确的 Wind 报表类型映射纳入所有合并口径版本，或改用能标识最新版本的字段。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务变量缺失处理与定义不一致。定义要求 SHORT_TERM_DEBT、CASH、TOTAL_ASSETS 任一缺失即“剔除”该股票，但代码在最新报告期敞口为 NaN 时仍保留该事件（注释明确“保留 NaN 敞口以阻止回退”），导致该股在后续日期以 NaN 因子持续存在而非被剔除。应明确：若最新可得报告期敞口缺失，则该股在对应观察日不输出（或按定义剔除），不应以 NaN 事件占位。；单位换算假设缺乏依据且会改变因子量级。代码将 s_dq_amount 乘以 1000 转成元，但定义仅要求“融资净买入额/全市场日成交额”的比例，未声明 s_dq_amount 为千元。若该假设错误，MARGIN_NET_BUY_RATIO 会整体缩放 1000 倍，改变因子数值。应确认 Wind 字段单位后再换算，或直接使用同口径原始单位相除，避免无依据的量级调整。；输出未按“每日有效数据确定计算对象”过滤。代码用 dates_list × instruments 全笛卡尔积生成面板，对未上市/无公告/比例缺失的日期保留 NaN 因子行。定义要求按每日有效数据确定计算对象，应在最终输出中剔除 factor 为 NaN 的行（或至少剔除无任何有效敞口的日期-股票组合），避免输出大量无效占位记录。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareEODPrices 的 s_dq_amount 与融资买入/偿还额单位不一致（通常前者为千元、后者为元），当前直接相除会使 MARGIN_NET_BUY_RATIO 放大 1000 倍；应先统一货币单位再计算比例。；未按 statement_type 选择合并报表口径，同一股票同一公告日可能混入母公司或调整报表并被任意去重；应按 Wind 实际枚举筛选合并报表后再取数。；同一公告日出现多个报告期时，按报告期升序保留首条会选到最旧版本，与“取观察日已公告的最新可得版本”相反；应优先保留最新报告期，并保留缺失敞口事件以阻断向更早报告期回退。；对短期债务和现金的子项要求同时非空，导致任一分项为空即整股剔除；定义只要求合并后的 SHORT_TERM_DEBT 或 CASH 缺失时剔除，应按合计口径处理缺失分项，避免系统性剔除零债务或无交易性金融资产股票。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "TechCrisisDualExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TechCrisisDualExposure",
+            "entity": "具备科技业务收入、日频行情和融资余额数据的A股股票",
+            "family": "危机修复与科技景气双驱动",
+            "logic": "原文认为韩国后周期表现优于美欧，既来自危机后的经济修复和低基数，也来自电子板块走强；两个因素叠加放大市场弹性和修复韧性。将市场层面迁移为个股科技收入占比与科技行业相对收益的交互，加上个股252日回撤与全市场融资余额修复的交互。高科技暴露在科技行业跑赢时贡献更高，深回撤在流动性修复时反弹更大。个股差异来自科技收入占比和自身回撤深度，日频变化来自科技相对收益、价格和融资余额。",
+            "formula": "(SAFE_DIV(TECH_SEGMENT_REV, TOTAL_REV) * TECH_SECTOR_REL_RET) + ((-(SAFE_DIV(ADJ_CLOSE, MAX(ADJ_CLOSE, 252)) - 1)) * (SAFE_DIV(MARGIN_BALANCE, MARGIN_BALANCE_LAG20) - 1))",
+            "operators": {
+              "MAX": "逐股滚动最大值：窗口252个交易日，min_periods=120；返回窗口内ADJ_CLOSE最大值；不足120日返回缺失。",
+              "SAFE_DIV": "逐股逐日安全除法：分母为0或缺失时返回缺失；否则返回分子/分母。"
+            },
+            "inputs": {
+              "TECH_SEGMENT_REV": "个股科技/ICT业务分部收入，货币单位，低频（按报告期），取观察日已公告的最新可得版本；缺失则剔除。",
+              "TOTAL_REV": "个股营业收入合计，货币单位，同一报告期；缺失则剔除。",
+              "TECH_SECTOR_REL_RET": "A股科技/ICT行业日收益率减全市场日收益率，日频，单位小数；由AShareEODPrices和AShareIndustriesClass聚合；缺失日剔除。",
+              "ADJ_CLOSE": "个股日频复权收盘价，价格单位；取观察日收盘值；缺失日剔除。",
+              "MARGIN_BALANCE": "全市场融资余额，货币单位，日频；取观察日值；缺失日剔除。",
+              "MARGIN_BALANCE_LAG20": "全市场融资余额20个交易日前值，货币单位；由上游按观察日可得版本提供；缺失则剔除。"
+            },
+            "daily_update_variables": [
+              "TECH_SECTOR_REL_RET",
+              "ADJ_CLOSE",
+              "MARGIN_BALANCE"
+            ],
+            "daily_change_mechanism": "每日科技行业相对收益、个股价格和融资余额变化共同改变两个分项及总信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；科技收入占比取最新报告期；科技相对收益为1个交易日；回撤窗口252个交易日；流动性修复窗口20个交易日。",
+            "comparison": "科技收入占比与科技行业相对收益的交互项，加上回撤深度与融资余额修复的交互项；两项均按同一股票逐日计算。",
+            "expected_direction": 1,
+            "assumptions": [
+              "科技收入占比是原文电子板块暴露的个股代理。",
+              "252日滚动回撤是危机冲击深度的代理。",
+              "融资余额20日变化是流动性修复的代理。",
+              "2020-01-01之前数据不读取。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "科技/ICT业务分部收入",
+                  "营业收入合计",
+                  "报告期与公告日期"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股及科技行业日频复权收盘价/日收益率",
+                  "全市场日收益率",
+                  "用于计算科技行业相对收益和252日回撤"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类及归属区间，用于识别科技/ICT行业成分"
+                ]
+              },
+              {
+                "table": "AShareMarginTrade",
+                "requirements": [
+                  "全市场融资余额日频数据",
+                  "用于计算20日流动性修复"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0030"
+            ],
+            "definition_sha256": "9e1b0d8e44d365046cd0cfcd16a4ae7acdffbe36d8a41e1c06b3ca7df897da04"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareMarginTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_margin_tradingbalance"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为韩国后周期表现优于美欧，既来自危机后的经济修复和低基数，也来自电子板块走强；两个因素叠加放大市场弹性和修复韧性。将市场层面迁移为个股科技收入占比与科技行业相对收益的交互，加上个股252日回撤与全市场融资余额修复的交互。高科技暴露在科技行业跑赢时贡献更高，深回撤在流动性修复时反弹更大。个股差异来自科技收入占比和自身回撤深度，日频变化来自科技相对收益、价格和融资余额。",
+      "formula": "(SAFE_DIV(TECH_SEGMENT_REV, TOTAL_REV) * TECH_SECTOR_REL_RET) + ((-(SAFE_DIV(ADJ_CLOSE, MAX(ADJ_CLOSE, 252)) - 1)) * (SAFE_DIV(MARGIN_BALANCE, MARGIN_BALANCE_LAG20) - 1))",
+      "daily_update_variables": [
+        "TECH_SECTOR_REL_RET",
+        "ADJ_CLOSE",
+        "MARGIN_BALANCE"
+      ],
+      "daily_change_mechanism": "每日科技行业相对收益、个股价格和融资余额变化共同改变两个分项及总信号。",
+      "candidate_ids": [
+        "candidate_0030"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0030",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明韩国后周期修复由危机后低基数修复和电子板块走强共同驱动；可迁移为个股危机跌幅与科技暴露双敞口，用事件窗口每日收益和科技相对收益构造截面。",
+          "generalization": {
+            "core_mechanism": "危机后低基数修复与科技板块走强叠加，放大市场弹性和修复韧性。",
+            "generalized_logic": "将韩国市场迁移为个股危机跌幅与科技暴露双敞口；外部流动性修复时高危机跌幅且高科技暴露股票弹性更大。",
+            "removed_constraints": [
+              "解除仅限KOSPI，改为个股层面",
+              "解除必须使用国家GDP修复，允许企业盈利修复代理"
+            ],
+            "retained_constraints": [
+              "必须保留危机冲击和科技景气两个条件",
+              "单一因素不充分"
+            ],
+            "proxies": [
+              "危机窗口跌幅、科技收入占比、盈利修复；失效于基本面永久损伤"
+            ],
+            "daily_driver": "事件窗口每日收益、科技相对收益和盈利修正。",
+            "cross_section": "各股危机跌幅、科技暴露和盈利修复差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少从 s_segment_item/s_segment_itemcode 到科技/ICT分部收入的业务映射、总营业收入字段或口径、从 wind_ind_code 到科技/ICT行业的映射，以及财务数据公告日期，无法保证“观察日已公告”并避免未来数据；需补充这些必要映射/字段后再计算第一项，不能以全缺失结果代替实现。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "TechCycleExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TechCycleExposure",
+            "entity": "具备科技/ICT业务分部收入、营业收入合计和日频行情数据的A股股票",
+            "family": "科技周期暴露",
+            "logic": "原文认为1998年后科技产业参与度成为区域相对表现的核心变量：科技权重高的市场在科技周期上行时上涨弹性更大，在周期反转时盈利与估值双杀更重。将区域科技权重迁移为个股科技/ICT业务收入占比，并用A股科技行业相对全市场的日收益作为科技周期冲击；高科技收入占比股票在科技行业相对走强时获得更高截面收益，在相对走弱时承压。个股差异来自科技业务收入占比，日频变化来自科技行业相对收益。",
+            "formula": "SAFE_DIV(TECH_SEGMENT_REV, TOTAL_REV) * TECH_SECTOR_REL_RET",
+            "operators": {
+              "SAFE_DIV": "逐股逐日安全除法：分母为0或缺失时返回缺失；否则返回分子/分母。"
+            },
+            "inputs": {
+              "TECH_SEGMENT_REV": "个股科技/ICT业务分部收入，货币单位，低频（按报告期），取观察日已公告的最新可得版本；缺失则剔除。",
+              "TOTAL_REV": "个股营业收入合计，货币单位，低频（按报告期），与TECH_SEGMENT_REV同一报告期和口径；缺失则剔除。",
+              "TECH_SECTOR_REL_RET": "A股科技/ICT行业日收益率减全市场日收益率，日频，单位小数；由AShareEODPrices和AShareIndustriesClass按等权或市值权重聚合，具体权重在代码阶段固定；缺失日剔除。"
+            },
+            "daily_update_variables": [
+              "TECH_SECTOR_REL_RET"
+            ],
+            "daily_change_mechanism": "每个交易日科技行业相对全市场的收益变化直接改变信号值；科技收入占比为低频暴露，不随日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；科技收入占比取观察日已公告的最新报告期；科技行业相对收益为1个交易日。",
+            "comparison": "个股科技收入占比与当日科技行业相对收益的交互；高占比在科技行业跑赢时信号更高，在跑输时信号更低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "科技/ICT业务收入占比是原文区域ICT市值权重的个股代理。",
+              "A股科技行业相对收益是原文全球科技周期的本地可观测代理。",
+              "2020-01-01之前数据不读取，窗口不足保留缺失。",
+              "分部收入口径可能与总收入口径不一致，代码阶段需按同一报告期匹配。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按产品/业务分部披露的科技或ICT业务收入",
+                  "营业收入合计",
+                  "报告期与公告日期，按观察日实际可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股及科技行业成分股日频复权收盘价/日收益率",
+                  "全市场日收益率用于计算科技行业相对收益",
+                  "交易日历由调用者提供"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类及归属区间，用于识别科技/ICT行业成分"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0002",
+              "candidate_0013",
+              "candidate_0023",
+              "candidate_0029"
+            ],
+            "definition_sha256": "d2b6d91de6ae5fc7d059bbd962f35b917e3c11ba6f6fd906ccaf3a253a9ccae7"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为1998年后科技产业参与度成为区域相对表现的核心变量：科技权重高的市场在科技周期上行时上涨弹性更大，在周期反转时盈利与估值双杀更重。将区域科技权重迁移为个股科技/ICT业务收入占比，并用A股科技行业相对全市场的日收益作为科技周期冲击；高科技收入占比股票在科技行业相对走强时获得更高截面收益，在相对走弱时承压。个股差异来自科技业务收入占比，日频变化来自科技行业相对收益。",
+      "formula": "SAFE_DIV(TECH_SEGMENT_REV, TOTAL_REV) * TECH_SECTOR_REL_RET",
+      "daily_update_variables": [
+        "TECH_SECTOR_REL_RET"
+      ],
+      "daily_change_mechanism": "每个交易日科技行业相对全市场的收益变化直接改变信号值；科技收入占比为低频暴露，不随日变化。",
+      "candidate_ids": [
+        "candidate_0001",
+        "candidate_0002",
+        "candidate_0013",
+        "candidate_0023",
+        "candidate_0029"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确科技产业暴露在1998年后成为区域相对表现的核心变量，传导链完整；可将市场科技权重替换为个股科技业务暴露，用每日全球科技相对强弱作为周期冲击，形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "科技周期暴露越高，繁荣期相对收益弹性越大，反转期盈利与估值双杀越重。",
+            "generalized_logic": "将区域市场科技权重迁移为个股科技业务暴露；在科技周期上行或反转冲击下，比较高暴露与低暴露股票的同日相对表现。",
+            "removed_constraints": [
+              "解除仅限全球主要股指和区域配置的限制，改为个股层面科技暴露",
+              "解除必须使用ICT市值占比的市场加总口径，允许用个股科技收入占比等业务口径代理"
+            ],
+            "retained_constraints": [
+              "必须保留科技周期冲击方向这一条件",
+              "科技暴露须与公司收入或估值传导相关，不能只用行业标签替代"
+            ],
+            "proxies": [
+              "个股科技或ICT收入占比，捕捉业务暴露；失效于科技标签但收入不依赖科技周期的公司",
+              "科技板块相对市场收益作为周期冲击，捕捉共同科技周期；失效于个股特异性事件主导时"
+            ],
+            "daily_driver": "每日全球科技板块相对强弱、纳指相对收益及科技股估值变化。",
+            "cross_section": "各股科技业务收入占比、ICT产品暴露和前期科技估值扩张程度不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出科技资产超额收益强化资金流入和估值扩张的正反馈，同时提示反转风险；可迁移到个股层面，用科技股相对收益和成交关注度构造每日截面，而非仅限纳指与标普指数。",
+          "generalization": {
+            "core_mechanism": "科技资产超额收益强化资金流入和估值扩张，形成正反馈，但反转期放大回撤。",
+            "generalized_logic": "将美国科技资产虹吸迁移为个股层面科技龙头相对收益与资金关注的正反馈；繁荣期偏多高相对收益科技股，反转期警惕拥挤交易。",
+            "removed_constraints": [
+              "解除仅限纳斯达克和标普指数，改为个股科技相对收益",
+              "解除必须使用总量资金流，允许用成交额占比或换手变化代理资金关注"
+            ],
+            "retained_constraints": [
+              "必须保留正反馈和反转风险的双向条件",
+              "不能把单纯历史收益当作唯一依据"
+            ],
+            "proxies": [
+              "个股相对市场收益、成交额占比或换手率变化代理资金流入；失效于流动性冲击或基本面突变"
+            ],
+            "daily_driver": "每日个股相对收益、成交额或换手变化、美国科技相对强弱。",
+            "cross_section": "各股科技属性、前期相对收益和资金关注度差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明电子板块相对韩国综指走强放大市场上涨，后期科技相对韧性支撑修复；可迁移为个股科技或电子业务暴露与相对收益，用每日板块相对强弱构造截面。",
+          "generalization": {
+            "core_mechanism": "电子或科技板块相对市场走强放大市场上涨，后期科技相对韧性支撑修复。",
+            "generalized_logic": "将韩国电子板块迁移为个股科技或电子业务暴露与相对收益；科技相对强势时高电子暴露股票弹性更大。",
+            "removed_constraints": [
+              "解除仅限KOSPI电子指数，改为个股科技收入暴露",
+              "解除必须用韩国市场"
+            ],
+            "retained_constraints": [
+              "必须保留科技周期和相对强弱条件",
+              "行业暴露不能凭空替代"
+            ],
+            "proxies": [
+              "电子或科技收入占比、科技板块相对收益；失效于个股非科技业务主导"
+            ],
+            "daily_driver": "每日科技或电子板块相对收益、个股相对收益。",
+            "cross_section": "各股电子科技收入占比和相对强弱差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0023",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明台湾科技市值占比快速上升使其股指对科技周期高度敏感，且受亚洲危机冲击较轻时更多体现科技周期；可迁移为个股科技收入占比，用每日全球科技相对收益构造截面。",
+          "generalization": {
+            "core_mechanism": "科技市值占比高使股指对科技周期高度敏感，危机冲击较轻时更体现科技周期本身。",
+            "generalized_logic": "将台湾市场迁移为个股科技收入占比；高科技暴露股票对全球科技周期更敏感。",
+            "removed_constraints": [
+              "解除仅限台湾加权指数，改为个股层面",
+              "解除必须使用ICT市值占比"
+            ],
+            "retained_constraints": [
+              "必须保留科技周期条件",
+              "台湾受危机冲击轻这一背景不作为个股必要条件"
+            ],
+            "proxies": [
+              "科技收入占比、科技板块相对收益；失效于个股非科技业务主导"
+            ],
+            "daily_driver": "每日全球科技相对收益和个股相对收益。",
+            "cross_section": "各股科技暴露差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0029",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文通过韩国电子相对KOSPI与美国科技相对标普的走势差异，说明全球科技内部存在区域轮动和非美科技相对韧性；可迁移为个股科技暴露与国家归属，用每日相对收益构造截面。",
+          "generalization": {
+            "core_mechanism": "美国科技相对收益极端抬升后回落，非美科技相对收益后期上升，全球科技内部存在区域轮动。",
+            "generalized_logic": "将市场板块相对走势迁移为个股国家或科技暴露；美国科技相对回撤时非美科技暴露股票相对占优。",
+            "removed_constraints": [
+              "解除仅限KOSPI电子和纳指与标普，改为个股科技暴露与国家归属",
+              "解除必须使用指数相对走势"
+            ],
+            "retained_constraints": [
+              "必须保留全球科技周期和区域轮动条件",
+              "不能把相对走势当绝对收益"
+            ],
+            "proxies": [
+              "个股科技收入占比、国家或市场归属、相对收益；失效于全球科技同步下跌"
+            ],
+            "daily_driver": "每日美国科技相对收益、非美科技相对收益和个股相对收益。",
+            "cross_section": "各股科技暴露和所属市场差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少公告日期/披露日期字段，当前把 report_period 直接当作 avail_date 向后对齐，会在报告期结束但尚未公告时使用数据并忽略历史修订；应补充公告可得时间映射，按观察日取已公告的最新版本。；科技/ICT 行业和分部识别依赖硬编码 wind_ind_code、文本正则及分部项目正则，属于猜测编码含义，可能误选或漏选（如未覆盖“电子”等）；应使用有依据的行业分类和分部项目映射，不得用猜测编码替代。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "TechValuationCompressionRisk",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "TechValuationCompressionRisk",
+            "entity": "具备日频估值和行情数据的A股股票",
+            "family": "估值压缩风险",
+            "logic": "原文指出2000年3月周期见顶后，前期科技估值扩张越明显、科技暴露越高的市场，在价值重估阶段面临更大的盈利与估值双杀；即使企业维持盈利，高估值市场仍可能大幅下跌。将市场层面迁移为个股估值分位与科技行业相对收益的交互：高估值股票在科技行业相对走弱时承受更大估值压缩，在科技行业相对走强时弹性也更大。个股差异来自估值分位，日频变化来自估值和科技相对收益。",
+            "formula": "RANK(PE_TTM) * TECH_SECTOR_REL_RET",
+            "operators": {
+              "RANK": "逐日横截面百分位排名：对当日所有具备PE_TTM的股票按PE_TTM升序排名并除以有效样本数，得到0到1的分位；PE_TTM越高分位越高；缺失不参与排名并返回缺失；并列取平均秩。"
+            },
+            "inputs": {
+              "PE_TTM": "个股滚动市盈率，日频，单位倍；取观察日收盘后可得值；缺失则剔除。",
+              "TECH_SECTOR_REL_RET": "A股科技/ICT行业日收益率减全市场日收益率，日频，单位小数；由AShareEODPrices和AShareIndustriesClass聚合；缺失日剔除。"
+            },
+            "daily_update_variables": [
+              "PE_TTM",
+              "TECH_SECTOR_REL_RET"
+            ],
+            "daily_change_mechanism": "每日PE_TTM变化改变截面估值分位，科技行业相对收益变化改变周期方向；两者共同驱动信号。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；PE_TTM为当日收盘估值；科技行业相对收益为1个交易日。",
+            "comparison": "个股估值分位与当日科技行业相对收益的交互；高估值在科技行业跑输时信号更低，在跑赢时信号更高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "PE_TTM为负或缺失时剔除，不参与排名。",
+              "估值分位使用全A股横截面，不限定行业。",
+              "科技行业相对收益是原文全球科技周期的本地代理。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股日频市盈率PE(TTM)或市净率PB，用于计算截面估值分位"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股及科技行业日频复权收盘价/日收益率",
+                  "全市场日收益率用于计算科技行业相对收益"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类及归属区间，用于识别科技/ICT行业成分"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0018",
+              "candidate_0019"
+            ],
+            "definition_sha256": "4b7b168443984dddb0cd3e6ce28e66bb6fd4fcb4554205c315a19a8ba0cd7ea3"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文指出2000年3月周期见顶后，前期科技估值扩张越明显、科技暴露越高的市场，在价值重估阶段面临更大的盈利与估值双杀；即使企业维持盈利，高估值市场仍可能大幅下跌。将市场层面迁移为个股估值分位与科技行业相对收益的交互：高估值股票在科技行业相对走弱时承受更大估值压缩，在科技行业相对走强时弹性也更大。个股差异来自估值分位，日频变化来自估值和科技相对收益。",
+      "formula": "RANK(PE_TTM) * TECH_SECTOR_REL_RET",
+      "daily_update_variables": [
+        "PE_TTM",
+        "TECH_SECTOR_REL_RET"
+      ],
+      "daily_change_mechanism": "每日PE_TTM变化改变截面估值分位，科技行业相对收益变化改变周期方向；两者共同驱动信号。",
+      "candidate_ids": [
+        "candidate_0018",
+        "candidate_0019"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0018",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确周期反转时科技暴露由上涨动力转为调整压力，前期估值扩张越明显、暴露越高，双杀越重；可迁移为个股科技暴露和估值扩张，用每日科技相对收益和估值变化构造截面。",
+          "generalization": {
+            "core_mechanism": "周期反转时科技暴露由上涨动力转为调整压力，前期估值扩张越明显、暴露越高，盈利和估值双杀越重。",
+            "generalized_logic": "将市场层面迁移为个股科技暴露和估值扩张；科技周期下行时高暴露高估值股票跌幅更大。",
+            "removed_constraints": [
+              "解除仅限纳斯达克和台湾指数，改为个股层面",
+              "解除必须使用市场ICT权重，允许个股科技收入和估值"
+            ],
+            "retained_constraints": [
+              "必须保留周期反转条件",
+              "必须保留估值扩张条件，不能无条件做空高估值"
+            ],
+            "proxies": [
+              "科技收入占比、估值分位、前期涨幅；失效于盈利上修抵消估值压缩"
+            ],
+            "daily_driver": "每日科技相对收益、估值变化和盈利修正。",
+            "cross_section": "各股科技暴露、估值分位和前期涨幅差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0019",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文指出泡沫出清初期估值压缩和全球科技周期调整仍占主导，盈利不能完全解释跌幅；可迁移为个股高估值与盈利韧性的组合，用每日估值变化和科技周期构造截面。",
+          "generalization": {
+            "core_mechanism": "泡沫出清初期估值压缩和科技周期调整占主导，盈利不能完全解释跌幅。",
+            "generalized_logic": "将市场层面迁移为个股高估值与盈利韧性组合；科技周期下行时高估值股票即使盈利好也可能下跌。",
+            "removed_constraints": [
+              "解除仅限台湾指数和国家盈利，改为个股估值和盈利",
+              "解除必须使用市场净利率，允许个股财务数据"
+            ],
+            "retained_constraints": [
+              "必须保留估值压缩和科技周期下行条件",
+              "盈利不是充分条件"
+            ],
+            "proxies": [
+              "估值分位、净利率、盈利修正；失效于估值已充分出清或盈利加速"
+            ],
+            "daily_driver": "每日估值变化、科技周期和盈利修正。",
+            "cross_section": "各股估值分位与盈利质量差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: TECH_SECTOR_REL_RET 未实现，代码将其全部置为缺失，导致因子全为缺失；需按定义用 AShareEODPrices 的 s_dq_adjclose 计算科技/ICT行业日收益与全市场日收益之差，并按 AShareIndustriesClass 的 entry_dt/remove_dt/cur_sign 确定行业归属；若 wind_ind_code 到科技/ICT 的映射确实无依据，应明确报 [MAPPING] 而非返回全缺失因子。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Only pandas and the Python standard library are allowed"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "name": "CrisisDrawdownRebound",
+      "entity": "具备日频复权价格和融资余额数据的A股股票",
+      "family": "危机后修复弹性",
+      "logic": "原文认为前期受亚洲金融危机冲击越深、跌幅越大的市场，在外部流动性恢复和风险偏好修复时反弹弹性越大；韩国是危机后低基数修复的典型。将市场层面迁移为个股252个交易日滚动最大回撤，并用全市场融资余额20个交易日变化作为流动性修复代理。前期回撤更深的股票在流动性修复时反弹弹性更大。个股差异来自自身回撤深度，日频变化来自价格和融资余额。",
+      "formula": "(-(SAFE_DIV(ADJ_CLOSE, MAX(ADJ_CLOSE, 252)) - 1)) * (SAFE_DIV(MARGIN_BALANCE, MARGIN_BALANCE_LAG20) - 1)",
+      "operators": {
+        "MAX": "逐股滚动最大值：窗口252个交易日，min_periods=120；返回窗口内ADJ_CLOSE最大值；不足120日返回缺失。",
+        "SAFE_DIV": "逐股逐日安全除法：分母为0或缺失时返回缺失；否则返回分子/分母。"
+      },
+      "inputs": {
+        "ADJ_CLOSE": "个股日频复权收盘价，价格单位；取观察日收盘值；缺失日剔除。",
+        "MARGIN_BALANCE": "全市场融资余额，货币单位，日频；取观察日值；缺失日剔除。",
+        "MARGIN_BALANCE_LAG20": "全市场融资余额20个交易日前值，货币单位；由上游按观察日可得版本提供；缺失则剔除。"
+      },
+      "daily_update_variables": [
+        "ADJ_CLOSE",
+        "MARGIN_BALANCE"
+      ],
+      "daily_change_mechanism": "每日复权价格改变滚动回撤，每日融资余额改变流动性修复幅度；两者共同驱动信号。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；回撤窗口252个交易日，min_periods=120；流动性修复窗口20个交易日。",
+      "comparison": "个股滚动回撤深度（取负后为正值）与全市场融资余额20日变化的乘积；回撤越深且流动性修复越强，信号越高。",
+      "expected_direction": 1,
+      "assumptions": [
+        "252日滚动最大回撤是原文危机窗口跌幅的滚动代理。",
+        "全市场融资余额变化是流动性修复的A股日频代理。",
+        "2020-01-01之前数据不读取，窗口不足保留缺失。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "个股日频复权收盘价",
+            "用于计算252个交易日滚动最大回撤"
+          ]
+        },
+        {
+          "table": "AShareMarginTrade",
+          "requirements": [
+            "全市场融资余额日频数据",
+            "用于计算20个交易日融资余额变化作为流动性修复代理"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s312",
+          "line_start": 1837,
+          "line_end": 1837,
+          "quote": "随着亚洲金融危机及俄罗斯危机影响逐步消退，全球流动性和风险偏好改善，叠加互联网、半导体产业景气上行，全球主要市场重新进入共振上涨。除韩国和纳斯达克外，多数主要股指涨幅相对接近；其中，前期受危机冲击较深的韩国表现最为突出，韩国综指累计上涨 175%，体现出较强的危机后修复特征；纳斯达克则上涨 93%，显著领先标普 500，反映科技资产开始获得更明显的超额收益。整体而言，该阶段全球上涨仍以普遍性的风险偏好修复为基础，但韩国的危机后反弹与美国科技资产的加速上涨已开始成为两个突出的结构性方向。 "
+        },
+        {
+          "source_id": "report_s335",
+          "line_start": 1936,
+          "line_end": 1936,
+          "quote": "韩国的特殊性更多来自科技周期与亚洲金融危机后修复的叠加。1997–1998 年韩国经历了较深的金融与经济调整，随着外部流动性恢复、金融条件改善和经济活动反弹，整体市场首先受益于危机后的低基数修复；与此同时，电子板块相对韩国综指明显走强，进一步放大了市场上涨。因此，阶段三韩国综指上涨175%，既反映危机后的整体市场修复，也受到科技板块走强的驱动。进入非理性繁荣阶段后，随着前期修复效应减弱，韩国综指涨幅明显收窄，但电子板块"
+        },
+        {
+          "source_id": "report_s9",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": "阶段三：繁荣期（1998.10–1999.10）。美国货币政策转向宽松、全球经济和风险偏好修复，主要市场共振上涨。其中，受危机冲击较深的韩国反弹显著，累计上涨 175%；纳斯达克上涨 93%，科技资产开始明显跑赢。 "
+        },
+        {
+          "source_id": "report_s126",
+          "line_start": 318,
+          "line_end": 339,
+          "quote": "| | 美国| | 欧洲| | | | 亚太| |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| | 标普500| 纳斯达克综指泛欧斯托克600| | 德国DAX| 日经225| 韩国综指| | 台湾加权指数| 恒生指数 |\n| | | | | 分年度收益率| | | | |  |\n| 1995| 34.1%| 39.9%| 13.3%| 7.3%| 0.7%| | -14.1%| -27.4%|  |\n| 1996| 20.3%| 22.7%| 20.9%| 27.8%| -2.6%| | -26.2%| 34.0%|  |\n| 1997| 31.0%| 21.6%| 37.6%| 47.1%| -21.2%| | -42.2%| 18.1%|  |\n| 1998| 26.7%| 39.6%| 18.5%| 17.7%| -9.3%| | 49.5%| -21.6%|  |\n| 1999| 19.5%| 85.6%| 35.9%| 39.1%|| 36.8%| | 82.8%| 31.6%|  |\n| 2000| -10.1%| -39.3%| -5.2%| -7.5%| -27.2%| | -50.9%| -43.9%|  |\n| 2001| -13.0%| -21.1%| -17.1%| -19.8%| -23.5%| | 37.5%| 17.1%|  |\n| 2002| -23.4%| -31.5%| -31.8%| -43.9%| -18.6%| | -9.5%| -19.8%|  |\n| | | | | 分阶段收益率| | | | |  |\n| 一分化期(1995.01-1997.07)| 96.8%| 93.6%| 75.8%| 85.4%| 2.4%| | -24.3%| 26.3%|  |\n| 二调整期(1997.07-1998.10)| 6.1%| -2.5%| -3.4%| 1.1%| -35.5%| | -60.7%| -22.5%|  |\n| 三繁荣期| 33.7%| 92.9%| 42.2%| 31.5%| 36.0%| | 175.0%| 10.4%|  |\n| (1998.10-1999.10)四非理性繁荣| | | | | | | | |  |\n| (1999.10-2000.03)| 8.8%| 84.5%| 33.4%| 55.6%| 11.5%| | 6.2%| 22.5%|  |\n| 五价值重估(2000.03-2001.09)| -30.8%| -71.8%| -41.4%| -52.5%| -51.6%| | -47.0%| -61.9%|  |\n| 六震荡探底| | | | | | | | |  |\n| | -18.7%| -21.3%| -17.9%| -29.6%| -9.1%| | 32.8%| 9.2%|  |\n> 资料来源：iFinD，招商证券 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文建立危机冲击越深、跌幅越大的市场在流动性和风险偏好修复时反弹弹性越大的逻辑；可迁移为个股在共同危机窗口的累计跌幅，保留危机与流动性修复事件。",
+          "generalization": {
+            "core_mechanism": "前期受危机冲击越深、跌幅越大的主体，在流动性恢复和风险偏好修复时反弹弹性越大。",
+            "generalized_logic": "将市场层面危机跌幅迁移为个股在共同危机窗口的累计跌幅；外部流动性修复时高冲击跌幅股票反弹弹性更大。",
+            "removed_constraints": [
+              "解除仅限韩国综指，改为个股危机窗口跌幅",
+              "解除必须用国家指数收益"
+            ],
+            "retained_constraints": [
+              "必须保留危机冲击和流动性修复事件窗口",
+              "低基数或超跌是条件，不能无条件做多跌幅"
+            ],
+            "proxies": [
+              "危机窗口个股累计跌幅、流动性或融资压力指标；失效于基本面永久性损伤或退市风险"
+            ],
+            "daily_driver": "事件窗口每日个股收益、市场流动性利差和风险偏好指标。",
+            "cross_section": "各股危机期间累计跌幅和流动性敏感度差异。"
+          }
+        }
+      ],
+      "definition_sha256": "557e0499932efb1364bc4cc89c784437ca5bc599c4ba8f5e52ba04e52c5a8bd1",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CrisisDrawdownRebound",
+            "entity": "具备日频复权价格和融资余额数据的A股股票",
+            "family": "危机后修复弹性",
+            "logic": "原文认为前期受亚洲金融危机冲击越深、跌幅越大的市场，在外部流动性恢复和风险偏好修复时反弹弹性越大；韩国是危机后低基数修复的典型。将市场层面迁移为个股252个交易日滚动最大回撤，并用全市场融资余额20个交易日变化作为流动性修复代理。前期回撤更深的股票在流动性修复时反弹弹性更大。个股差异来自自身回撤深度，日频变化来自价格和融资余额。",
+            "formula": "(-(SAFE_DIV(ADJ_CLOSE, MAX(ADJ_CLOSE, 252)) - 1)) * (SAFE_DIV(MARGIN_BALANCE, MARGIN_BALANCE_LAG20) - 1)",
+            "operators": {
+              "MAX": "逐股滚动最大值：窗口252个交易日，min_periods=120；返回窗口内ADJ_CLOSE最大值；不足120日返回缺失。",
+              "SAFE_DIV": "逐股逐日安全除法：分母为0或缺失时返回缺失；否则返回分子/分母。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "个股日频复权收盘价，价格单位；取观察日收盘值；缺失日剔除。",
+              "MARGIN_BALANCE": "全市场融资余额，货币单位，日频；取观察日值；缺失日剔除。",
+              "MARGIN_BALANCE_LAG20": "全市场融资余额20个交易日前值，货币单位；由上游按观察日可得版本提供；缺失则剔除。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE",
+              "MARGIN_BALANCE"
+            ],
+            "daily_change_mechanism": "每日复权价格改变滚动回撤，每日融资余额改变流动性修复幅度；两者共同驱动信号。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；回撤窗口252个交易日，min_periods=120；流动性修复窗口20个交易日。",
+            "comparison": "个股滚动回撤深度（取负后为正值）与全市场融资余额20日变化的乘积；回撤越深且流动性修复越强，信号越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "252日滚动最大回撤是原文危机窗口跌幅的滚动代理。",
+              "全市场融资余额变化是流动性修复的A股日频代理。",
+              "2020-01-01之前数据不读取，窗口不足保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频复权收盘价",
+                  "用于计算252个交易日滚动最大回撤"
+                ]
+              },
+              {
+                "table": "AShareMarginTrade",
+                "requirements": [
+                  "全市场融资余额日频数据",
+                  "用于计算20个交易日融资余额变化作为流动性修复代理"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "557e0499932efb1364bc4cc89c784437ca5bc599c4ba8f5e52ba04e52c5a8bd1"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareMarginTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_margin_tradingbalance"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\ndef compute_CrisisDrawdownRebound(df):\n    \"\"\"\n    计算 CrisisDrawdownRebound 因子。\n\n    因子公式：\n        (-(SAFE_DIV(ADJ_CLOSE, MAX(ADJ_CLOSE, 252)) - 1)) *\n        (SAFE_DIV(MARGIN_BALANCE, MARGIN_BALANCE_LAG20) - 1)\n\n    其中：\n        - ADJ_CLOSE 为个股日频复权收盘价。\n        - MAX(ADJ_CLOSE, 252) 为逐股 252 个交易日滚动最大值，min_periods=120。\n        - MARGIN_BALANCE 为全市场融资余额（按日汇总 AShareMarginTrade）。\n        - MARGIN_BALANCE_LAG20 为全市场融资余额 20 个交易日前值。\n        - SAFE_DIV 在分母为 0 或缺失时返回缺失。\n\n    返回：\n        DataFrame，包含 date、instrument、factor 三列，仅输出 2020-01-01 起的 A 股交易日。\n    \"\"\"\n    # 显式声明所需表和列\n    required_columns = {\n        'AShareEODPrices': ['s_info_windcode', 'trade_dt', 's_dq_adjclose'],\n        'AShareMarginTrade': ['s_info_windcode', 'trade_dt', 's_margin_tradingbalance'],\n        'AShareCalendar': ['trade_days']\n    }\n\n    # 检查表和列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列: {missing}\")\n\n    # 使用独立工作表，保持传入数据不变\n    eod = df['AShareEODPrices'].copy()\n    margin = df['AShareMarginTrade'].copy()\n    cal = df['AShareCalendar'].copy()\n\n    # 类型转换\n    eod['trade_dt'] = pd.to_datetime(eod['trade_dt'], errors='coerce')\n    eod['s_dq_adjclose'] = pd.to_numeric(eod['s_dq_adjclose'], errors='coerce')\n    margin['trade_dt'] = pd.to_datetime(margin['trade_dt'], errors='coerce')\n    margin['s_margin_tradingbalance'] = pd.to_numeric(margin['s_margin_tradingbalance'], errors='coerce')\n    cal['trade_days'] = pd.to_datetime(cal['trade_days'], errors='coerce')\n\n    # 仅保留 2020-01-01 及之后的数据\n    start_date = pd.Timestamp('2020-01-01')\n    eod = eod[eod['trade_dt'] >= start_date].copy()\n    margin = margin[margin['trade_dt'] >= start_date].copy()\n    cal = cal[cal['trade_days'] >= start_date].copy()\n\n    # 建立交易日历\n    trade_days = cal['trade_days'].dropna().drop_duplicates().sort_values().reset_index(drop=True)\n    if trade_days.empty:\n        return pd.DataFrame(columns=['date', 'instrument', 'factor'])\n\n    # 清洗价格数据\n    eod = eod.dropna(subset=['trade_dt', 's_info_windcode', 's_dq_adjclose'])\n    eod = eod[eod['trade_dt'].isin(trade_days)].copy()\n    eod = eod.sort_values(['s_info_windcode', 'trade_dt']).reset_index(drop=True)\n    # 同一股票同一交易日最多保留一条（假设原始数据无冲突重复）\n    eod = eod.drop_duplicates(subset=['s_info_windcode', 'trade_dt'], keep='first')\n\n    # 逐股 252 日滚动最大值，min_periods=120\n    eod['rolling_max'] = eod.groupby('s_info_windcode')['s_dq_adjclose'].transform(\n        lambda x: x.rolling(window=252, min_periods=120).max()\n    )\n\n    # 计算回撤深度：-(SAFE_DIV(ADJ_CLOSE, MAX) - 1) = 1 - ADJ_CLOSE / MAX\n    num_price = eod['s_dq_adjclose']\n    denom_price = eod['rolling_max']\n    safe_div_price = num_price / denom_price\n    safe_div_price = safe_div_price.where(\n        (denom_price != 0) & denom_price.notna() & num_price.notna()\n    )\n    eod['drawdown_depth'] = 1 - safe_div_price\n\n    # 计算全市场融资余额：按日汇总所有股票融资余额\n    margin = margin.dropna(subset=['trade_dt', 's_margin_tradingbalance'])\n    margin = margin.drop_duplicates()  # 去除完全重复行\n    market_margin = margin.groupby('trade_dt', as_index=False)['s_margin_tradingbalance'].sum()\n    market_margin = market_margin.rename(columns={'s_margin_tradingbalance': 'margin_balance'})\n\n    # 对齐到交易日历\n    market_margin = (\n        market_margin.set_index('trade_dt')\n        .reindex(trade_days)\n        .rename_axis('trade_dt')\n        .reset_index()\n    )\n    market_margin = market_margin.sort_values('trade_dt').reset_index(drop=True)\n\n    # 20 个交易日前值\n    market_margin['margin_balance_lag20'] = market_margin['margin_balance'].shift(20)\n\n    # 计算融资余额 20 日变化：SAFE_DIV(MARGIN_BALANCE, MARGIN_BALANCE_LAG20) - 1\n    num_margin = market_margin['margin_balance']\n    denom_margin = market_margin['margin_balance_lag20']\n    safe_div_margin = num_margin / denom_margin\n    safe_div_margin = safe_div_margin.where(\n        (denom_margin != 0) & denom_margin.notna() & num_margin.notna()\n    )\n    market_margin['margin_change'] = safe_div_margin - 1\n\n    # 合并市场融资余额变化到个股日频面板\n    eod = eod.merge(\n        market_margin[['trade_dt', 'margin_change']],\n        on='trade_dt',\n        how='left'\n    )\n\n    # 计算最终因子\n    eod['factor'] = eod['drawdown_depth'] * eod['margin_change']\n    eod['factor'] = eod['factor'].replace([float('inf'), float('-inf')], float('nan'))\n\n    # 整理输出\n    result = eod[['trade_dt', 's_info_windcode', 'factor']].rename(\n        columns={'trade_dt': 'date', 's_info_windcode': 'instrument'}\n    )\n    result = result.sort_values(['date', 'instrument']).reset_index(drop=True)\n    result = result[result['date'] >= start_date]\n\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareMarginTrade",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_margin_tradingbalance"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_margin_tradingbalance AS \"s_margin_tradingbalance\"\nFROM AShareMarginTrade w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "4_eb43c7e8869e491595d1c43e4cfea1bc_8110918323953473386.md",
+      "code_file": "CrisisDrawdownRebound.py",
+      "sql_file": "CrisisDrawdownRebound.sql"
+    },
+    {
+      "name": "LeverageLiquiditySensitivity",
+      "entity": "具备有息债务、权益和日频融资交易数据的A股股票",
+      "family": "杠杆与流动性敏感",
+      "logic": "原文认为金融条件改善和流动性修复会提升风险偏好，但高杠杆主体对融资条件变化更敏感；LTCM等高杠杆机构在流动性利差扩大和去杠杆时被迫抛售，放大市场压力。将机构/国家层面迁移为个股净债务权益比，并用日频融资净买入占全市场成交额比例作为流动性冲击。高杠杆股票在融资净流入时反弹弹性更大，在融资净流出时相对承压。个股差异来自净债务权益比，日频变化来自融资净买入。",
+      "formula": "SAFE_DIV(NET_DEBT, EQUITY) * MARGIN_NET_BUY_RATIO",
+      "operators": {
+        "SAFE_DIV": "逐股逐日安全除法：分母为0或缺失时返回缺失；否则返回分子/分母。"
+      },
+      "inputs": {
+        "NET_DEBT": "个股有息债务合计减货币资金，货币单位，低频（按报告期），取观察日已公告的最新可得版本；缺失则剔除。",
+        "EQUITY": "个股股东权益合计，货币单位，同一报告期；缺失则剔除。",
+        "MARGIN_NET_BUY_RATIO": "日频全市场融资净买入额除以全市场日成交额，单位比例；由AShareMarginTrade和AShareEODPrices聚合；缺失日剔除。"
+      },
+      "daily_update_variables": [
+        "MARGIN_NET_BUY_RATIO"
+      ],
+      "daily_change_mechanism": "每日融资净买入比例变化直接改变信号；净债务权益比为低频暴露。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；净债务和权益取观察日已公告的最新报告期；融资净买入比例为1个交易日。",
+      "comparison": "个股净债务权益比与当日融资净买入比例的交互；高杠杆在融资净流入时信号更高，在净流出时信号更低。",
+      "expected_direction": 1,
+      "assumptions": [
+        "有息债务以短期借款、长期借款和应付债券合计代理。",
+        "股东权益为资产负债表账面权益。",
+        "融资净买入比例是流动性/融资条件的A股日频代理。",
+        "2020-01-01之前数据不读取。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareBalanceSheet",
+          "requirements": [
+            "有息债务合计、货币资金、股东权益",
+            "报告期与公告日期，按观察日实际可得版本对齐"
+          ]
+        },
+        {
+          "table": "AShareMarginTrade",
+          "requirements": [
+            "个股日频融资买入额、融资偿还额、融资余额",
+            "用于计算净融资买入占全市场成交额比例"
+          ]
+        },
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "个股日频成交额",
+            "全市场日成交额用于标准化融资净买入"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s128",
+          "line_start": 343,
+          "line_end": 343,
+          "quote": "金融条件方面，1995 年美联储转向降息，长端利率从高位回落，美国流动性环境改善；与此同时，1995–1997 年美元持续走强，美元资产吸引力上升，并对部分亚洲经济体的出口竞争力和外币融资环境形成压力，加剧其外部失衡。1998 年亚洲金融动荡向俄罗斯及欧美市场扩散后，美联储连续降息，全球流动性与风险偏好迅速修复，推动全球股市重新上行。 "
+        },
+        {
+          "source_id": "report_s141",
+          "line_start": 391,
+          "line_end": 402,
+          "quote": "| 阶段| 政策利率| | 10年美债| | 美元指数| | 金融条件判断 |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| | | 95-96降息三次| | | A| |  |\n| 一、分化期1995.01-1997.07| | (6%→5.25%),-97/3加息一次(5.25%→5.5%)| | 波动下行| | 明显升值| 美国金融条件总体改善,强美元逐步加大外围经济体压力 |\n| 二、调整期1997.07-1998.10| | 前期维持5.5%,98/9开始降息| | 快速下行| | 高位震荡升势放缓后期走弱| 美国长端利率在避险需求下回落,亚洲则因资本外流和汇率压力出现明显金融收紧 |\n| 三、繁荣期1998.10-1999.10| | 98/9-98/11降息三次(5.5%→4.75%),99/7起| | 明显上行| | 重新升值后期回调| 危机后流动性与风险偏好修复,随后经济走强推动利率回升,但股市继续扩张 |\n| | | 重新加息| | | | |  |\n| 四、非理性繁荣1999.10-2000.03| | 持续加息99/6-00/5加息六次(5%-6.5%)| | 整体上行高位震荡| | 震荡上行| 货币条件逐步收紧,但尚未逆转科技股的盈利预期与市场情绪 |\n| 五、价值重估2000.03-2001.09| | 00/5最后一次加息后,2001年快| | 整体下行| | 高位震荡| 政策由主动收紧转向应对增长下行,但宽松未能阻止盈利下修与股市调整 |\n| | | 速降息11次(6.5%| | | | |  |\n| 六、震荡筑底2001.09-2002.10| | →1.75%),2002进一步降至1.25%| | 震荡下行| A| 美元转弱| 金融环境进一步宽松,但经济与企业盈利修复存在滞后,股市逐步完成筑底 |\n> 资料来源：iFinD，招商证券 "
+        },
+        {
+          "source_id": "report_s113",
+          "line_start": 253,
+          "line_end": 253,
+          "quote": "阶段三：繁荣期（1998 年 10 月至 1999 年 10 月）。随着危机逐步缓解，美联储连续降息、全球流动性条件改善，风险偏好快速修复。叠加互联网及信息技术产业景气上行，科技资产重新进入快速上涨阶段。1999 年全球主要市场普遍上行，互联网行情由此前以欧美市场为主，逐渐演变为全球科技资产的共振上涨。 "
+        },
+        {
+          "source_id": "report_s131",
+          "line_start": 355,
+          "line_end": 355,
+          "quote": "向美国科技资产集中，纳指加速上涨，而全球其他主要股指涨幅相对有限，科技资产的资金虹吸效应明显增强。2000 年周期见顶后，长端美债收益率率先回落，美联储则于 2001 年初开启快速降息，以应对经济增长和企业盈利持续走弱，但政策宽松未能立即扭转股市调整。 "
+        },
+        {
+          "source_id": "report_s230",
+          "line_start": 781,
+          "line_end": 781,
+          "quote": "韩国的弱势更多来自出口放缓与国内高杠杆的叠加。1996 年前后韩国出口增速明显回落，企业盈利开始承压；与此同时，企业部门尤其大型财阀杠杆率长期处于高位，制造业及 30 大财阀的债务权益比持续偏高，而短期外债规模及其占GDP 比重快速上升，使企业和金融体系对外部融资条件变化高度敏感。因此，在亚洲金融危机正式爆发前，韩国已经同时面临盈利走弱、高杠杆与短期外债累积的压力，股市表现明显偏弱。 "
+        },
+        {
+          "source_id": "report_s231",
+          "line_start": 783,
+          "line_end": 784,
+          "quote": "#### 图 17：韩国制造业及 30 大财阀债务权益比 \n![图 17：韩国制造业及 30 大财阀债务权益比 ](report-parsed-markdown/research_parsed/20260901/00/cirs_new/figure/figure_5/4_eb43c7e8869e491595d1c43e4cfea1bc_8110918323953473386_17.png, \"图中展示了某国制造业和某集团的折线图，横轴标注年份从91到97，纵轴百分比范围从200%到550%，包含深红色和黄色两条折线及对应图例，另有深红色箭头指向右上方。\")"
+        },
+        {
+          "source_id": "report_s255",
+          "line_start": 865,
+          "line_end": 865,
+          "quote": "韩国和中国香港分别体现了“外债脆弱性”与“联系汇率约束”下的两种典型传导机制。韩国企业高杠杆、银行体系对短期外币融资依赖较高，海外融资骤然收缩后，外汇流动性迅速恶化，本币贬值进一步放大企业和金融机构的外债压力，推动股市深度调整。中国香港外债问题尚且可控，但在区域货币普遍贬值背景下，为维持联系汇率需要承受更紧的本地金融条件，利率上升叠加前期房地产价格高位，使地产和金融板块受到明显冲击，形成“汇率防守、利率上升、地产调整、股市下跌”的传导链条。相比之下，中国台湾凭借较稳健的外部账户、充足的外汇储备和较低的外债压力，受到的资本流动和汇率冲击相对有限；日本外部账户亦较为稳定，但其自身银行体系问题与亚洲需求下滑仍使股市受到明显拖累。 "
+        },
+        {
+          "source_id": "report_s283",
+          "line_start": 992,
+          "line_end": 992,
+          "quote": "LTCM 危机进一步放大了俄罗斯违约后的全球流动性冲击。长期资本管理公司（LTCM）是一家主要依靠高杠杆进行相对价值套利的大型对冲基金，其核心策略是押注不同资产之间的价差最终收敛。1998 年俄罗斯危机后，市场避险和流动性偏好急升，最新发行（on-the-run）美债受到追捧，而非最新发行（off-the-run）美债流动性相对较弱，二者收益率利差明显扩大，导致其亏损严重。1998 年 3–7 月 LTCM 年化收益率降至-35%，杠杆升至 31 倍，随后资本继续缩水并被迫去杠杆，进一步加剧市场流动性压力。同年 9 月，在纽约联储协调下，14 家金融机构参与 LTCM 资本重组；随后美联储于 9 月至 11 月连续三次降息，市场流动性与金融条件逐步趋稳。 "
+        },
+        {
+          "source_id": "report_s284",
+          "line_start": 994,
+          "line_end": 994,
+          "quote": "俄罗斯危机与 LTCM 冲击也直接对应了 1998 年三季度欧美股市的阶段性调整，而随着政策宽松和流动性压力缓解，主要股指于 10 月前后逐步企稳并重新上行。 "
+        },
+        {
+          "source_id": "report_s287",
+          "line_start": 1003,
+          "line_end": 1004,
+          "quote": "#### 图 26：美国国债流动性利差 Off-the-run − On-the-run \n![图 26：美国国债流动性利差 Off-the-run − On-the-run ](report-parsed-markdown/research_parsed/20260901/00/cirs_new/figure/figure_5/4_eb43c7e8869e491595d1c43e4cfea1bc_8110918323953473386_26.png, \"这是一张金融市场走势图表，标题为“Daily”，横轴显示时间从1997年到1999年，纵轴数值范围从7到28。图表中包含多条曲线，分别标注为“Thirty Year”、“Five Year”、“Ten Year”。图表上方有多个垂直线标注的事件节点，依次为“Thailand”、“Equity Pressures”、“Russia”、“LTCM”、“U.S. Rate Cut”。左侧有蓝色箭头标注“三十年”、“十年”、“五年”，右侧有对应曲线的英文标注。图表背景中有一条水平线位于数值0处，整体呈现市场波动趋势。\")"
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0003",
+        "candidate_0007",
+        "candidate_0021",
+        "candidate_0022"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文建立金融条件改善提升风险偏好、但受盈利周期约束的传导；可迁移为个股融资依赖和估值久期敞口，用每日利率、信用利差变化形成截面差异。",
+          "generalization": {
+            "core_mechanism": "利率与流动性变化通过贴现率和融资条件影响风险偏好，盈利周期决定传导强度。",
+            "generalized_logic": "将市场层面金融条件迁移为个股融资依赖或久期敞口；利率下行和流动性改善时高融资依赖、长久期股票弹性更大，但盈利下修时减弱。",
+            "removed_constraints": [
+              "解除全球股指层面限制，改为个股利率敏感敞口",
+              "解除仅用政策利率，允许纳入长端利率和信用利差"
+            ],
+            "retained_constraints": [
+              "必须保留盈利约束条件",
+              "不能把降息直接等同于上涨"
+            ],
+            "proxies": [
+              "个股净负债、利息覆盖、浮动利率债务占比、估值久期；失效于盈利急剧下修或信用风险爆发"
+            ],
+            "daily_driver": "每日政策利率预期、十年美债收益率、信用利差变化。",
+            "cross_section": "各股融资依赖、债务结构和估值久期不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将韩国制造业和大型财阀高债务权益比与出口放缓、外部融资收紧结合，解释危机前股市弱势；可迁移为个股杠杆和海外收入敞口，用每日信用利差、汇率和盈利修正构造截面。",
+          "generalization": {
+            "core_mechanism": "高杠杆叠加出口或盈利走弱，使盈利和偿债能力对外部融资更敏感，危机中跌幅更深。",
+            "generalized_logic": "将韩国财阀层面迁移为个股债务权益比和海外收入敞口；出口放缓与信用收紧时高杠杆高出口暴露企业相对承压。",
+            "removed_constraints": [
+              "解除仅限韩国制造业和三十大财阀，改为具备财务报表的个股",
+              "解除必须使用财阀口径"
+            ],
+            "retained_constraints": [
+              "必须保留出口或盈利走弱和外部融资收紧的触发条件",
+              "高杠杆是必要条件"
+            ],
+            "proxies": [
+              "净负债权益比、利息覆盖、海外收入占比；失效于高杠杆但现金流稳定或存在隐性担保"
+            ],
+            "daily_driver": "每日信用利差、汇率、出口相关高频指标和个股盈利修正。",
+            "cross_section": "各股杠杆、出口收入和偿债能力差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0021",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明避险和流动性偏好上升导致国债流动性利差扩大，高杠杆相对价值策略亏损去杠杆并放大全球流动性压力；可迁移为个股高杠杆和融资依赖敞口，用每日流动性利差和信用利差构造截面。",
+          "generalization": {
+            "core_mechanism": "避险和流动性偏好上升导致国债流动性利差扩大，高杠杆策略亏损去杠杆，放大全球流动性压力。",
+            "generalized_logic": "将LTCM事件迁移为个股高杠杆和融资依赖敞口；流动性利差扩大时高杠杆或高融资依赖股票相对承压。",
+            "removed_constraints": [
+              "解除仅限LTCM机构，改为个股杠杆和融资依赖",
+              "解除必须使用基金杠杆，允许企业杠杆或融资结构代理"
+            ],
+            "retained_constraints": [
+              "必须保留流动性利差扩大和去杠杆冲击",
+              "高杠杆是条件"
+            ],
+            "proxies": [
+              "净负债权益比、短期融资占比、流动性利差；失效于政策救助或现金充足"
+            ],
+            "daily_driver": "每日美债流动性利差、信用利差和回购利率。",
+            "cross_section": "各股杠杆和融资结构差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0022",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文说明流动性冲击后政策救助和降息稳定金融条件并推动风险资产企稳；可迁移为个股融资依赖敞口，用每日流动性利差和降息预期构造截面，同时保留政策救助事件。",
+          "generalization": {
+            "core_mechanism": "流动性冲击后政策救助和降息稳定金融条件，推动风险资产企稳。",
+            "generalized_logic": "将市场层面迁移为个股融资依赖敞口；政策救助和流动性利差收窄时高融资依赖股票反弹更大。",
+            "removed_constraints": [
+              "解除仅限主要股指，改为个股层面",
+              "解除必须使用降息次数，允许流动性利差代理"
+            ],
+            "retained_constraints": [
+              "必须保留政策救助或流动性修复事件",
+              "不能把宽松当无条件利好"
+            ],
+            "proxies": [
+              "融资依赖、流动性利差、降息预期；失效于盈利继续下修"
+            ],
+            "daily_driver": "每日政策利率预期、流动性利差和信用利差。",
+            "cross_section": "各股融资依赖和流动性敏感度差异。"
+          }
+        }
+      ],
+      "definition_sha256": "d0ee69e4e1dd287ca6914743c9d6b1a9540012cc58741b6f375832196dc66ac9",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LeverageLiquiditySensitivity",
+            "entity": "具备有息债务、权益和日频融资交易数据的A股股票",
+            "family": "杠杆与流动性敏感",
+            "logic": "原文认为金融条件改善和流动性修复会提升风险偏好，但高杠杆主体对融资条件变化更敏感；LTCM等高杠杆机构在流动性利差扩大和去杠杆时被迫抛售，放大市场压力。将机构/国家层面迁移为个股净债务权益比，并用日频融资净买入占全市场成交额比例作为流动性冲击。高杠杆股票在融资净流入时反弹弹性更大，在融资净流出时相对承压。个股差异来自净债务权益比，日频变化来自融资净买入。",
+            "formula": "SAFE_DIV(NET_DEBT, EQUITY) * MARGIN_NET_BUY_RATIO",
+            "operators": {
+              "SAFE_DIV": "逐股逐日安全除法：分母为0或缺失时返回缺失；否则返回分子/分母。"
+            },
+            "inputs": {
+              "NET_DEBT": "个股有息债务合计减货币资金，货币单位，低频（按报告期），取观察日已公告的最新可得版本；缺失则剔除。",
+              "EQUITY": "个股股东权益合计，货币单位，同一报告期；缺失则剔除。",
+              "MARGIN_NET_BUY_RATIO": "日频全市场融资净买入额除以全市场日成交额，单位比例；由AShareMarginTrade和AShareEODPrices聚合；缺失日剔除。"
+            },
+            "daily_update_variables": [
+              "MARGIN_NET_BUY_RATIO"
+            ],
+            "daily_change_mechanism": "每日融资净买入比例变化直接改变信号；净债务权益比为低频暴露。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；净债务和权益取观察日已公告的最新报告期；融资净买入比例为1个交易日。",
+            "comparison": "个股净债务权益比与当日融资净买入比例的交互；高杠杆在融资净流入时信号更高，在净流出时信号更低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "有息债务以短期借款、长期借款和应付债券合计代理。",
+              "股东权益为资产负债表账面权益。",
+              "融资净买入比例是流动性/融资条件的A股日频代理。",
+              "2020-01-01之前数据不读取。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "有息债务合计、货币资金、股东权益",
+                  "报告期与公告日期，按观察日实际可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareMarginTrade",
+                "requirements": [
+                  "个股日频融资买入额、融资偿还额、融资余额",
+                  "用于计算净融资买入占全市场成交额比例"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日频成交额",
+                  "全市场日成交额用于标准化融资净买入"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003",
+              "candidate_0007",
+              "candidate_0021",
+              "candidate_0022"
+            ],
+            "definition_sha256": "d0ee69e4e1dd287ca6914743c9d6b1a9540012cc58741b6f375832196dc66ac9"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "st_borrow",
+                  "lt_borrow",
+                  "bonds_payable",
+                  "monetary_cap",
+                  "tot_shrhldr_eqy_incl_min_int"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareMarginTrade",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_margin_purchwithborrowmoney",
+                  "s_margin_repaymenttobroker"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _parse_datetime(s):\n    \"\"\"将 Wind 日期列统一转换为 datetime，兼容整数、字符串及日期格式。\"\"\"\n    if pd.api.types.is_datetime64_any_dtype(s):\n        return pd.to_datetime(s, errors=\"coerce\")\n    s_str = s.astype(\"string\").str.strip()\n    return pd.to_datetime(s_str, errors=\"coerce\", format=\"mixed\")\n\n\ndef _to_numeric(s):\n    \"\"\"将数值列转换为 float，无法转换的置为 NaN。\"\"\"\n    return pd.to_numeric(s, errors=\"coerce\")\n\n\ndef compute_LeverageLiquiditySensitivity(df):\n    \"\"\"\n    计算 LeverageLiquiditySensitivity 因子。\n\n    公式：\n        SAFE_DIV(NET_DEBT, EQUITY) * MARGIN_NET_BUY_RATIO\n\n    其中：\n        NET_DEBT = 短期借款 + 长期借款 + 应付债券 - 货币资金\n        EQUITY = 股东权益合计（含少数股东权益）\n        MARGIN_NET_BUY_RATIO = 全市场融资净买入额 / 全市场日成交额\n\n    财务数据仅保留合并报表口径（Wind statement_type = 408001000），\n    按证券和报告期选择观察日当时已公告的最新报告期及该报告期的最新可得版本；\n    债务分项、货币资金或权益缺失时均保持缺失，不回退到旧报告期，最终因子缺失并剔除。\n    融资净买入比例为日频全市场比例，按交易日对齐。\n    \"\"\"\n    required_columns = {\n        \"AShareBalanceSheet\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"actual_ann_dt\",\n            \"statement_type\",\n            \"st_borrow\",\n            \"lt_borrow\",\n            \"bonds_payable\",\n            \"monetary_cap\",\n            \"tot_shrhldr_eqy_incl_min_int\",\n        ],\n        \"AShareMarginTrade\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_margin_purchwithborrowmoney\",\n            \"s_margin_repaymenttobroker\",\n        ],\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_amount\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少输入表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise KeyError(f\"表 {table} 缺少列: {missing}\")\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # ------------------------------------------------------------------\n    # 1. 交易日历\n    # ------------------------------------------------------------------\n    cal = df[\"AShareCalendar\"].copy()\n    cal[\"trade_days\"] = _parse_datetime(cal[\"trade_days\"])\n    cal = cal.dropna(subset=[\"trade_days\"])\n    cal = cal[cal[\"trade_days\"] >= start_date]\n    calendar_dates = (\n        cal[\"trade_days\"].drop_duplicates().sort_values().reset_index(drop=True)\n    )\n    if calendar_dates.empty:\n        return empty_result\n\n    # ------------------------------------------------------------------\n    # 2. 全市场融资净买入额\n    # ------------------------------------------------------------------\n    margin = df[\"AShareMarginTrade\"].copy()\n    margin[\"trade_dt\"] = _parse_datetime(margin[\"trade_dt\"])\n    margin = margin.dropna(subset=[\"trade_dt\"])\n    margin = margin[margin[\"trade_dt\"] >= start_date]\n    margin[\"s_margin_purchwithborrowmoney\"] = _to_numeric(\n        margin[\"s_margin_purchwithborrowmoney\"]\n    )\n    margin[\"s_margin_repaymenttobroker\"] = _to_numeric(\n        margin[\"s_margin_repaymenttobroker\"]\n    )\n    margin[\"net_buy\"] = (\n        margin[\"s_margin_purchwithborrowmoney\"]\n        - margin[\"s_margin_repaymenttobroker\"]\n    )\n    margin_agg = (\n        margin.groupby(\"trade_dt\", as_index=False)[\"net_buy\"]\n        .sum(min_count=1)\n        .rename(columns={\"net_buy\": \"margin_net_buy\"})\n    )\n\n    # ------------------------------------------------------------------\n    # 3. 全市场日成交额\n    # ------------------------------------------------------------------\n    eod = df[\"AShareEODPrices\"].copy()\n    eod[\"trade_dt\"] = _parse_datetime(eod[\"trade_dt\"])\n    eod = eod.dropna(subset=[\"trade_dt\"])\n    eod = eod[eod[\"trade_dt\"] >= start_date]\n    eod[\"s_dq_amount\"] = _to_numeric(eod[\"s_dq_amount\"])\n    eod_agg = (\n        eod.groupby(\"trade_dt\", as_index=False)[\"s_dq_amount\"]\n        .sum(min_count=1)\n        .rename(columns={\"s_dq_amount\": \"total_amount\"})\n    )\n\n    # ------------------------------------------------------------------\n    # 4. 融资净买入占全市场成交额比例\n    # ------------------------------------------------------------------\n    ratio = margin_agg.merge(eod_agg, on=\"trade_dt\", how=\"inner\")\n    denom = ratio[\"total_amount\"].where(ratio[\"total_amount\"] != 0)\n    ratio[\"margin_ratio\"] = ratio[\"margin_net_buy\"] / denom\n    ratio[\"margin_ratio\"] = ratio[\"margin_ratio\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n    ratio = ratio.dropna(subset=[\"margin_ratio\"])\n    ratio = ratio.rename(columns={\"trade_dt\": \"date\"})[[\"date\", \"margin_ratio\"]]\n\n    # 仅保留交易日历中且融资比例可得的观察日\n    obs = calendar_dates.to_frame(name=\"date\").merge(ratio, on=\"date\", how=\"left\")\n    obs = obs.dropna(subset=[\"margin_ratio\"])\n    obs = obs.sort_values(\"date\").reset_index(drop=True)\n    if obs.empty:\n        return empty_result\n    obs_dates = obs[\"date\"].drop_duplicates().sort_values().reset_index(drop=True)\n\n    # ------------------------------------------------------------------\n    # 5. 资产负债表：合并报表口径、派生 NET_DEBT / EQUITY\n    # ------------------------------------------------------------------\n    bs = df[\"AShareBalanceSheet\"].copy()\n    bs[\"instrument\"] = bs[\"s_info_windcode\"].astype(\"string\").str.strip()\n    bs[\"report_period\"] = _parse_datetime(bs[\"report_period\"])\n    bs[\"ann_dt\"] = _parse_datetime(bs[\"ann_dt\"])\n    bs[\"actual_ann_dt\"] = _parse_datetime(bs[\"actual_ann_dt\"])\n\n    # 明确保留合并报表口径。Wind 合并报表 statement_type 为 408001000。\n    # 先做字符串规范化，避免数值型枚举被 astype 成带 .0 的形式。\n    bs[\"statement_type\"] = (\n        bs[\"statement_type\"]\n        .astype(\"string\")\n        .str.strip()\n        .str.replace(r\"\\.0$\", \"\", regex=True)\n    )\n    bs = bs[bs[\"statement_type\"] == \"408001000\"].copy()\n    if bs.empty:\n        return empty_result\n\n    # 仅使用实际公告日判断已公告可得时间；实际公告日缺失时剔除，不以计划公告日替代。\n    bs = bs.dropna(subset=[\"instrument\", \"report_period\", \"actual_ann_dt\"])\n    bs[\"avail_date\"] = bs[\"actual_ann_dt\"]\n    bs = bs[bs[\"avail_date\"] >= start_date]\n    if bs.empty:\n        return empty_result\n    bs[\"instrument\"] = bs[\"instrument\"].astype(str)\n\n    for c in [\n        \"st_borrow\",\n        \"lt_borrow\",\n        \"bonds_payable\",\n        \"monetary_cap\",\n        \"tot_shrhldr_eqy_incl_min_int\",\n    ]:\n        bs[c] = _to_numeric(bs[c])\n\n    # 债务分项缺失保持缺失，从而 NET_DEBT 缺失；货币资金和权益同样保持缺失语义。\n    bs[\"net_debt\"] = (\n        bs[\"st_borrow\"] + bs[\"lt_borrow\"] + bs[\"bonds_payable\"]\n        - bs[\"monetary_cap\"]\n    )\n    bs[\"equity\"] = bs[\"tot_shrhldr_eqy_incl_min_int\"]\n\n    # 同一报告期同一公告日只保留一个确定性版本\n    bs = bs.sort_values(\n        [\"instrument\", \"report_period\", \"avail_date\", \"ann_dt\"],\n        na_position=\"first\",\n    )\n    bs = bs.drop_duplicates(\n        subset=[\"instrument\", \"report_period\", \"avail_date\"], keep=\"last\"\n    )\n\n    # 按公告时间推进，确保报告期不因旧报告期修正版而倒退。\n    # 同一报告期的后续修正版可以保留，并在日频对齐时按公告时间取最新版本。\n    bs = bs.sort_values(\n        [\"instrument\", \"avail_date\", \"report_period\", \"ann_dt\"],\n        na_position=\"first\",\n    ).reset_index(drop=True)\n    bs[\"_cummax\"] = bs.groupby(\"instrument\", sort=False)[\"report_period\"].cummax()\n    bs[\"_prev_max\"] = bs.groupby(\"instrument\", sort=False)[\"_cummax\"].shift(1)\n    bs_sel = bs.loc[\n        bs[\"_prev_max\"].isna() | (bs[\"report_period\"] >= bs[\"_prev_max\"])\n    ].copy()\n\n    # 同一公告日若出现多个报告期（例如新报告期与旧报告期修正同日），保留报告期最大的版本\n    bs_sel = bs_sel.sort_values(\n        [\"instrument\", \"avail_date\", \"report_period\", \"ann_dt\"],\n        na_position=\"first\",\n    )\n    bs_sel = bs_sel.drop_duplicates(subset=[\"instrument\", \"avail_date\"], keep=\"last\")\n\n    fin_events = bs_sel[\n        [\"instrument\", \"avail_date\", \"report_period\", \"net_debt\", \"equity\"]\n    ].copy()\n    if fin_events.empty:\n        return empty_result\n\n    # ------------------------------------------------------------------\n    # 6. 构建日频面板：仅从每个证券首次可得公告日之后开始\n    # ------------------------------------------------------------------\n    first_avail = (\n        fin_events.groupby(\"instrument\", as_index=False)[\"avail_date\"]\n        .min()\n        .rename(columns={\"avail_date\": \"_first_avail\"})\n    )\n    instruments = (\n        fin_events[\"instrument\"].drop_duplicates().sort_values().reset_index(drop=True)\n    )\n    if instruments.empty:\n        return empty_result\n\n    panel = pd.MultiIndex.from_product(\n        [obs_dates, instruments], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n    panel = panel.merge(first_avail, on=\"instrument\", how=\"left\")\n    panel = panel[panel[\"date\"] >= panel[\"_first_avail\"]].copy()\n    panel = panel.drop(columns=[\"_first_avail\"])\n    if panel.empty:\n        return empty_result\n\n    panel = panel.merge(obs[[\"date\", \"margin_ratio\"]], on=\"date\", how=\"left\")\n\n    # merge_asof 前双方均按时间键第一、证券第二全局升序排列\n    panel = panel.sort_values(\n        [\"date\", \"instrument\"], kind=\"mergesort\"\n    ).reset_index(drop=True)\n    fin_events = fin_events.sort_values(\n        [\"avail_date\", \"instrument\"], kind=\"mergesort\"\n    ).reset_index(drop=True)\n\n    panel = pd.merge_asof(\n        panel,\n        fin_events,\n        left_on=\"date\",\n        right_on=\"avail_date\",\n        by=\"instrument\",\n        direction=\"backward\",\n        allow_exact_matches=True,\n    )\n\n    # ------------------------------------------------------------------\n    # 7. SAFE_DIV(NET_DEBT, EQUITY) * MARGIN_NET_BUY_RATIO\n    # ------------------------------------------------------------------\n    equity_den = panel[\"equity\"].where(panel[\"equity\"] != 0)\n    panel[\"leverage\"] = panel[\"net_debt\"] / equity_den\n    panel[\"leverage\"] = panel[\"leverage\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    panel[\"factor\"] = panel[\"leverage\"] * panel[\"margin_ratio\"]\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 最新已公告报告期若 NET_DEBT 或 EQUITY 缺失，则因子缺失，不回退旧报告期\n    out = panel.dropna(subset=[\"factor\"])[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareBalanceSheet",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "actual_ann_dt",
+              "statement_type",
+              "st_borrow",
+              "lt_borrow",
+              "bonds_payable",
+              "monetary_cap",
+              "tot_shrhldr_eqy_incl_min_int"
+            ],
+            "date_filter_column": "actual_ann_dt"
+          },
+          {
+            "table": "AShareMarginTrade",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_margin_purchwithborrowmoney",
+              "s_margin_repaymenttobroker"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.st_borrow AS \"st_borrow\",\n    w.lt_borrow AS \"lt_borrow\",\n    w.bonds_payable AS \"bonds_payable\",\n    w.monetary_cap AS \"monetary_cap\",\n    w.tot_shrhldr_eqy_incl_min_int AS \"tot_shrhldr_eqy_incl_min_int\"\nFROM AShareBalanceSheet w\nWHERE w.actual_ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_margin_purchwithborrowmoney AS \"s_margin_purchwithborrowmoney\",\n    w.s_margin_repaymenttobroker AS \"s_margin_repaymenttobroker\"\nFROM AShareMarginTrade w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "资产负债表未按 statement_type 统一筛选报表口径，仅靠排序去重可能保留母公司报表或混合口径，导致 NET_DEBT 和 EQUITY 不可比；应依据 Wind 映射明确保留合并报表口径后再选最新报告期。；缺失处理不当：债务分项缺失直接传播为 NET_DEBT 缺失，且先剔除缺失再选最新报告期会回退到旧报告期；应按口径将缺失的短期借款、长期借款、应付债券分项按 0 处理，先确定观察日最新已公告报告期，再仅在其 NET_DEBT 或 EQUITY 确实缺失时剔除。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码将短期借款、长期借款、应付债券的缺失值填充为 0，导致 NET_DEBT 在债务分项缺失时仍被计算，违背“NET_DEBT 缺失则剔除”的定义；应保持债务分项缺失为缺失，使 NET_DEBT 和最终因子缺失并剔除。；代码在 actual_ann_dt 缺失时回退使用 ann_dt 作为可得日期，可能把计划公告日当作实际公告日，引入未来数据；应仅按 actual_ann_dt 判断已公告可得时间，缺失时剔除。"
+          }
+        ]
+      },
+      "source_report": "4_eb43c7e8869e491595d1c43e4cfea1bc_8110918323953473386.md",
+      "code_file": "LeverageLiquiditySensitivity.py",
+      "sql_file": "LeverageLiquiditySensitivity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "95cd2062ac1a12d32676a4fa19923f87cc96be50e6b9d9981a0b3f6ca230f00a",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T061259_208163Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "95cd2062ac1a12d32676a4fa19923f87cc96be50e6b9d9981a0b3f6ca230f00a",
+    "source_line_count": 2524,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 11,
+    "Semantic_Review": 10
+  },
+  "generation_completed": true,
+  "source_report": "4_eb43c7e8869e491595d1c43e4cfea1bc_8110918323953473386.md",
+  "source_index": 300
+}

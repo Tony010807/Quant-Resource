@@ -1,0 +1,476 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 10,
+    "started": 1797492213.9988468,
+    "tokens": "输入 154,888  输出 157,510  合计 312,398"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "圣晖集成在手订单",
+      "mechanism": "在手订单余额同比增长且境外占比高，叠加PCB重大项目合同落地，支撑后续收入转化和收入增长。",
+      "causal_chain": "在手订单增长/新签合同 → 后续施工及收入确认 → 营业收入增长；订单结构（境外占比、PCB）影响收入质量和毛利率。",
+      "observable_variables": [
+        "在手订单余额",
+        "在手订单同比增速",
+        "境内/境外订单金额",
+        "境外订单占比",
+        "新签合同金额",
+        "PCB领域订单"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出“在手订单/新签合同增长→后续施工与收入确认→营业收入与毛利率改善”的明确投资判断与传导链，且以7月签署3.36亿元PCB合同这一具体事件为例，is_investment_logic成立。重大合同/中标在A股为日期明确的临时公告事件，直接反映订单增量并驱动未来收入，构成与机制直接相关的每日新增观测（全体候选股中任意交易日均可出现新公告），故has_daily_signal成立；事件本身驱动收益，不应删除。跨截面上各股当日新签重大合同金额、订单增速、订单/营收覆盖可在同日比较，is_cross_sectional成立。",
+      "generalization": {
+        "core_mechanism": "高毛利新签订单/在手订单增长→后续施工与收入确认→营业收入与毛利率改善",
+        "generalized_logic": "可推广到所有披露重大合同/中标公告的工程、设备、总包类公司：个股在获取订单上的差异形成同日可比信号；合同公告为日期明确事件，直接反映订单驱动，不依赖旧值沿用",
+        "removed_constraints": [
+          "圣晖集成这一特定公司",
+          "PCB/半导体特定下游",
+          "2026H1特定时点与3.36亿元这一具体合同金额"
+        ],
+        "retained_constraints": [
+          "必须有可获取的重大合同/中标或订单公告",
+          "订单须能真实转化为未来收入（工程施工/设备交付类业务口径）"
+        ],
+        "proxies": [
+          "以重大合同/中标临时公告作为日频事件代理，捕捉当日新增订单；失效情形：公司不披露大额合同、框架协议未落地为实际订单、合同被取消或延期"
+        ],
+        "daily_driver": "每日新增的重大合同/中标公告事件，及其金额相对市值或营收的规模",
+        "cross_section": "各股当日新签重大合同金额、订单同比增速、在手订单/营收覆盖率的差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "境外项目毛利率大幅提升，叠加公司加强项目评审及成本管控，带动综合毛利率和归母净利率修复，使利润增长在营收下降时仍维持正增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出“境外项目毛利率提升→综合毛利率上升→归母净利率提升→归母净利润增长”的投资判断与传导链，属于真实经济机制，is_investment_logic成立。但所依赖的境外项目毛利率、综合毛利率、归母净利率、归母净利润均为半年报/定期报告口径的已实现财务变量，只在披露日更新，披露间隙只能沿用旧值或插值，不存在与机制直接相关的每日新增观测，故has_daily_signal=false。若用分析师盈利/毛利率预测修正作日频代理，则实际捕捉的是预期修正而非原文的已实现毛利率机制，属于替换机制，不能作为通过依据。跨截面上，各上市公司的综合毛利率、净利率可在同日按同口径比较，is_cross_sectional成立，但因日频不成立而不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "部分境外在建项目进入竣工结算阶段、新承接项目处于前期施工阶段，导致收入确认同比减少；随着在手订单进入施工密集期，Q3收入增长预计明显提速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文给出“在建项目进入竣工结算/新项目前期施工→可确认收入减少→营收短期承压，在手订单转施工密集期→收入确认恢复”的传导，具备投资含义，is_investment_logic成立。但项目所处阶段（竣工结算/前期施工）是公司内部工程进度信息，外部无每日可得的同口径观测，营业收入亦为季度/半年报口径，无法形成每日新增信号，has_daily_signal=false。且该机制必须依赖公司专属的项目阶段与结算节奏内部事实，难以替换为其他股票各自可得的通用数据，跨截面无法形成同日可比规则，is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "应收账款减少以及商业承兑汇票到期承兑，使资产及信用减值损失同比少计提，坏账准备转回增厚归母净利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出“回款改善/应收减少+商业承兑汇票到期承兑→减值损失少计提→坏账准备转回→归母净利润增厚”的清晰传导，is_investment_logic成立。但应收账款、减值损失、坏账准备均为定期报告财务科目，只在披露日更新，无每日新增观测，has_daily_signal=false。跨截面上应收账款增速、减值/坏账转回可在同日按同口径比较，is_cross_sectional成立，但因日频不成立而不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "回款改善带动经营现金流净流入大幅增加，净现比显著提升，现金流质量改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“回款改善→经营现金流净流入增加→净现比提升→现金流质量改善”构成真实盈利质量机制，is_investment_logic成立。但经营活动现金流净额、净现比来自定期报告，季度更新、间隙沿用旧值，无每日新增观测，has_daily_signal=false。跨截面上经营现金流/净利润（净现比）、应计项可在同日比较，is_cross_sectional成立，但日频不成立故不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "IC半导体业务营收延续高增且占比提升，成为收入增长主引擎；若半导体资本开支下行，则半导体收入增长和整体盈利承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出“半导体客户资本开支/需求→IC半导体收入增长→收入结构倾斜→整体营收增长；资本开支下行则盈利承压”的传导，is_investment_logic成立。跨截面上各股半导体收入敞口不同，可对不同半导体景气冲击形成同日可比差异，is_cross_sectional成立（注意驱动本身为行业共同值，差异来自个股敞口）。但半导体资本开支为月度/季度行业数据，个股半导体收入为定期披露，均无与机制直接相关的每日新增观测，只能沿用旧值，has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "境内/境外收入占比及区域毛利率差异影响综合毛利率；境外毛利率显著高于境内，境外收入占比提升有利于盈利能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "“境外收入占比变化+境内外毛利率差异→综合毛利率变化”是成立的机制，is_investment_logic成立。但境内外收入与分区域毛利率属公司专属的分部披露，披露口径与频率因公司而异，难以普遍替换为其他股票同口径数据，跨截面无法形成通用同日可比规则，is_cross_sectional=false；且分区域收入/毛利率为定期披露，无每日新增观测，has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司坚持“国内外并重、以案件毛利率为优先考虑”的接单策略，优先选择高毛利率项目，提升未来盈利表现。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅陈述“国内外并重、以案件毛利率为优先考虑”的经营策略判断，其可观测变量（新签订单毛利率、项目评审标准）公司并未披露，也不存在可量化的传导到可观测变量的路径，缺乏“投资判断→可观测变量→预期收益”的完整链条，is_investment_logic=false。战略表述既无日频观测（has_daily_signal=false），也无法在不同股票上以同口径构造可比规则（is_cross_sectional=false）。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "销售费用率下降（业务拓展费用减少）和财务费用率上升（上年同期汇兑收益较高）等期间费用变化影响归母净利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“业务拓展费用减少→销售费用率下降；汇兑收益同比减少→财务费用率上升；期间费用率变化→净利率变化”构成费用到净利率的传导，is_investment_logic成立。但销售/管理/研发/财务费用率均为定期报告口径，只在披露日更新，无每日新增观测，has_daily_signal=false；虽汇兑损益与汇率日频变动相关，但其作为财务费用率的一部分仍须待定期报告确认，且仅有外币敞口估计不足以直接刻画该机制。跨截面上期间费用率可同日比较，is_cross_sectional成立，但日频不成立故不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "前期策略性承接的实验室工程项目本期确认收入额较高且毛利率偏低，拉低境内毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文给出“策略性承接低毛利实验室工程项目→本期该类收入确认占比高→境内毛利率下降”的具体机制，is_investment_logic成立。但实验室工程项目收入、项目类型收入结构属公司专属且普遍不披露的结构性数据，难以替换为其他股票各自可得的同口径数据，跨截面无法形成通用规则，is_cross_sectional=false；相关数据亦为定期披露，无每日新增观测，has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "海外市场开拓不及预期将导致境外新签订单和收入下行，影响整体营收和盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将境外收入与整体营收、并提示海外市场开拓风险，构成“海外拓展/境外需求→境外收入→整体营收与盈利”的传导，is_investment_logic成立。跨截面上境外收入占比可作为个股对海外需求冲击的不同敞口，is_cross_sectional成立。但“海外市场开拓进度”无每日或高频可观测口径，境外收入为定期披露，只能沿用旧值，has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "行业竞争加剧可能压低项目毛利率，影响盈利能力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为一句风险提示“行业竞争加剧”，未给出行业竞争程度的可观测变量，也未形成从投资判断到可观测变量再到预期收益的可计算链条，is_investment_logic=false；‘行业竞争程度’为笼统行业属性，既无每日新增观测（has_daily_signal=false），也无法形成个股同日可比差异（is_cross_sectional=false）。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "项目执行及收入确认不及预期会推迟在手订单收入转化，导致营收增长低于预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "“项目执行/收入确认不及预期→在手订单转化为收入放缓→营收增长低于预期”具备一定传导，is_investment_logic成立。但项目执行进度、在手订单转化率为公司内部过程信息，外部无可得的每日同口径观测，收入为定期披露，has_daily_signal=false；该机制依赖公司专属执行事实，难以替换为其他股票各自可得的通用数据形成同日可比，is_cross_sectional=false。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "MajorContractOrderIntensity",
+      "entity": "具备连续60个A股交易日重大合同/中标/订单公告事件计数覆盖和有效前收盘总市值的股票",
+      "family": "Order intake event intensity",
+      "logic": "原文判断在手订单增长和新签重大项目合同将支撑后续施工、收入确认及收入/毛利率改善。由于Wind目录缺少可稳定结构化提取的合同金额和公告时分，本因子改用近期重大合同/中标/订单公告条数作为订单获取活动强度的日频代理：单位市值对应的合格公告条数越多，代表公司近期新增订单获取活动相对自身规模越活跃，未来收入转化和盈利改善的潜在弹性越大。个股差异来自每只股票自身在60个交易日窗口内的合格公告计数及前收盘总市值，不使用行业、指数成分或固定公司名单。",
+      "formula": "safe_divide(sum(MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT, 60), PREV_CLOSE_MARKET_CAP)",
+      "operators": {
+        "SAFE_DIVIDE": "分母 PREV_CLOSE_MARKET_CAP 缺失或小于等于0时返回缺失；分子缺失时返回缺失；否则返回分子/分母；不做截尾、填充或行业调整。",
+        "SUM": "按股票分组，对观察日及前59个A股交易日共60日的 MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT 求和；窗口为60个A股交易日，min_periods=60；若60日内任一必要交易日的事件计数缺失则返回缺失；若公告源覆盖该股该日且无合格公告，输入应为0并参与求和；不填充、不插值、不截尾。"
+      },
+      "inputs": {
+        "MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT": "个股在每个A股交易日生效的、经上游按公告标题或事件类型关键词识别并计数的重大合同/中标/订单公告条数，单位：条/日，日频；由AShareCompanyfilings/AShareMajorEvent的公告标题或事件内容及公告日期生成；公告日期次一交易日生效；识别关键词包括重大合同、中标、中标通知、订单、供货合同、采购合同、工程合同、销售合同等，剔除框架协议、意向、战略合作、终止、解除等非约束性公告；无合格公告且源覆盖时取0，源缺失时保留缺失。",
+        "PREV_CLOSE_MARKET_CAP": "个股观察日前一交易日收盘总市值，人民币元，日频；在观察日开盘前可得，用于将近期订单公告频次缩放为公司规模相对强度；前一交易日停牌、无收盘市值或市值非正时保留缺失，不向前填充。"
+      },
+      "daily_update_variables": [
+        "MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT",
+        "PREV_CLOSE_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每个A股交易日，公告日期次一交易日生效的新合格重大合同/中标/订单公告进入60日窗口计数，超过60个交易日的历史公告退出计数；前收盘总市值按观察日前一交易日更新。新公告、窗口滚动和市值变化均会改变信号值；无合格公告的股票在源覆盖完整时输入为0并参与计算。",
+      "low_frequency_dependency": false,
+      "period": "日频输出，以A股交易日为观察日；事件计数窗口为观察日及前59个A股交易日；公告按公告日期次一交易日生效；前收盘总市值取观察日前一交易日收盘；2020-01-01之前记录不读取；窗口不足60个交易日或公告源覆盖不足时保留缺失。",
+      "comparison": "比较观察日及前59个A股交易日经标题/事件类型识别的重大合同/中标/订单公告条数总和除以前一交易日收盘总市值；该比值越高，代表单位市值对应的近期重大订单公告强度越高，排序越靠前。仅在同一观察日具有完整60日事件计数覆盖和有效前收盘总市值的股票之间横向比较。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文使用在手订单余额、境外占比和单笔合同金额；Wind目录缺少可稳定结构化提取的合同金额和公告时分，因此本因子以合格公告条数作为订单获取活动强度的代理，不等同于合同金额或在手订单余额。",
+        "同等公告条数下，大额合同与小额合同无法区分；若一家公司签署一笔大额合同而另一家签署多笔小额合同，本代理可能产生误判，这是数据限制下的研究约定。",
+        "合格公告由上游基于公告标题或事件类型关键词识别，关键词规则可能产生误纳入或漏纳入；识别规则需在代码阶段固定，不按案例公司或行业调整。",
+        "公告日期次一交易日生效，不区分盘中或盘后公告，以避免依赖不可得的公告时分并降低前视偏差。",
+        "框架协议、意向书、无约束战略合作及终止/解除公告不作为有效订单事件。",
+        "用前收盘总市值作为规模分母是原文未给出的研究约定，用于将公告频次转为相对公司规模的强度；原文未指定该缩放方式。",
+        "60个A股交易日为近期订单获取活动的观察窗口，是研究约定；原文未指定该窗口长度。",
+        "合同公告不保证最终收入确认；合同取消、延期或执行不及预期会使代理信号失效，本因子不额外做净额调整。",
+        "缺失数据不填充、不插值，也不以案例公司数值替代；无合格公告但公告源覆盖完整时取0，公告源未覆盖时保留缺失。",
+        "不设置行业、指数成分或固定公司名单筛选；所有具备所需数据的股票按同一规则逐日计算。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "在手订单稳健增长，PCB 重大项目落地支撑后续收入转化。截至 2026 年6 月底，公司在手订单余额 29.3 亿元（未含税），同比增长 4%。其中境内/境外订单分别为 13.6/15.7 亿元，境外占比 54%。公司 7 月签署庆鼎精密电子（淮安）厂房内装及动力机房一次配工程合同，合同金额 3.36亿元（未税），有望进一步补充 PCB 领域订单储备。随着公司坚持“国内外并重、以案件毛利率为优先考虑”的接单策略，叠加在手订单逐步进入施工及收入确认阶段，收入与毛利率均有望改善。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "adjustment": "Plan 1 failed because Wind lacked structured NEW_CONTRACT_AMOUNT and announcement timestamps. This plan removes contract-amount extraction, replaces it with daily count of qualifying major contract/order announcements identified by announcement title or event-type keywords from AShareCompanyfilings/AShareMajorEvent, aligns each announcement to the next A-share trading day after its announcement date instead of using intraday timestamps, and keeps PREV_CLOSE_MARKET_CAP as the scale denominator. This preserves the order-intake-to-future-revenue mechanism but proxies amount with announcement frequency; limitations are recorded in assumptions.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出“在手订单/新签合同增长→后续施工与收入确认→营业收入与毛利率改善”的明确投资判断与传导链，且以7月签署3.36亿元PCB合同这一具体事件为例，is_investment_logic成立。重大合同/中标在A股为日期明确的临时公告事件，直接反映订单增量并驱动未来收入，构成与机制直接相关的每日新增观测（全体候选股中任意交易日均可出现新公告），故has_daily_signal成立；事件本身驱动收益，不应删除。跨截面上各股当日新签重大合同金额、订单增速、订单/营收覆盖可在同日比较，is_cross_sectional成立。",
+          "generalization": {
+            "core_mechanism": "高毛利新签订单/在手订单增长→后续施工与收入确认→营业收入与毛利率改善",
+            "generalized_logic": "可推广到所有披露重大合同/中标公告的工程、设备、总包类公司：个股在获取订单上的差异形成同日可比信号；合同公告为日期明确事件，直接反映订单驱动，不依赖旧值沿用",
+            "removed_constraints": [
+              "圣晖集成这一特定公司",
+              "PCB/半导体特定下游",
+              "2026H1特定时点与3.36亿元这一具体合同金额"
+            ],
+            "retained_constraints": [
+              "必须有可获取的重大合同/中标或订单公告",
+              "订单须能真实转化为未来收入（工程施工/设备交付类业务口径）"
+            ],
+            "proxies": [
+              "以重大合同/中标临时公告作为日频事件代理，捕捉当日新增订单；失效情形：公司不披露大额合同、框架协议未落地为实际订单、合同被取消或延期"
+            ],
+            "daily_driver": "每日新增的重大合同/中标公告事件，及其金额相对市值或营收的规模",
+            "cross_section": "各股当日新签重大合同金额、订单同比增速、在手订单/营收覆盖率的差异"
+          }
+        }
+      ],
+      "definition_sha256": "ef49b831174d08fe95953a28264b0ac359684ff6860bf9b686db9c56131396c5",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "MajorContractOrderIntensity",
+            "entity": "在观察日存在已披露金额的重大合同/中标/订单公告，且具有有效前收盘总市值的股票",
+            "family": "Order intake / major contract event",
+            "logic": "原报告判断在手订单增长和新签重大项目合同将支撑后续施工、收入确认及收入/毛利率改善。对可将已签合同转化为未来收入的个股，观察日新披露的重大合同/中标金额相对公司前收盘总市值越大，代表增量订单对当前公司规模的相对贡献越高，未来收入转化和盈利改善的潜在弹性越大。个股差异来自当日是否有新增重大合同事件以及合同金额相对自身市值的规模，而非行业或固定公司名单。",
+            "formula": "safe_divide(sum(NEW_CONTRACT_AMOUNT, 1), PREV_CLOSE_MARKET_CAP)",
+            "operators": {
+              "SAFE_DIVIDE": "分母PREV_CLOSE_MARKET_CAP缺失或小于等于0时返回缺失；分子缺失时返回缺失；否则返回分子/分母；不做截尾、填充或行业调整。",
+              "SUM": "按股票和观察日分组，对向上游对齐到该观察日开盘前首次公开可得的新增重大合同/中标/订单公告逐条金额求和；窗口为1个交易日，min_periods=1；同一股票同日多条有效公告金额相加；无有效公告或公告均无可披露金额时返回缺失；缺失金额不插补。"
+            },
+            "inputs": {
+              "NEW_CONTRACT_AMOUNT": "个股重大合同/中标/订单公告中披露的单笔合同或订单金额，人民币元，事件级、不定期频率；仅纳入在观察日开盘前首次公开可得的公告，收盘后公告顺延至下一交易日；无可量化金额的公告不计入有效金额；需从公司公告/重大事件信息中提取，缺失或口径不明时保留缺失。",
+              "PREV_CLOSE_MARKET_CAP": "个股前一交易日收盘总市值，人民币元，日频；在观察日开盘前可得，用于将合同金额缩放为公司规模相对强度；前一交易日停牌、无收盘市值或市值非正时保留缺失，不向前填充。"
+            },
+            "daily_update_variables": [
+              "NEW_CONTRACT_AMOUNT",
+              "PREV_CLOSE_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每个A股交易日检查是否有新的重大合同/中标/订单公告在该日开盘前首次公开可得，并将其中披露的金额纳入当日一日子求和；同时使用该日开盘前已知的前收盘总市值作为规模分母。新公告事件或前收盘市值变化会改变信号值；无有效事件的股票当日不生成有效因子值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出，以A股交易日为观察日；事件窗口为观察日当日开盘前首次可得的重大合同/中标/订单公告，分母为前一交易日收盘总市值；2020-01-01之前记录不读取，窗口或数据不足时保留缺失。",
+            "comparison": "比较观察日新增重大合同/中标/订单金额相对前一交易日收盘总市值的比例；该比例越高，代表当日新增订单对自身公司规模的相对贡献越大，排序越靠前。仅在同一观察日具有有效事件和有效市值的股票之间横向比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "重大合同/中标/订单金额需由上游从公司公告或重大事件信息中结构化提取；若公告只披露合同存在但无金额，或金额口径不清，则该股当日不产生有效值。",
+              "仅使用观察日开盘前已公开的信息；盘后公告顺延至下一交易日，避免前视偏差。",
+              "合同金额优先使用公告披露口径；若未披露未税/含税区分，按公告金额直接使用，可能带来跨公司口径噪声。",
+              "仅纳入有约束力的重大合同、中标或订单公告；框架协议、意向书、无金额战略合作协议不作为有效事件。",
+              "合同公告不保证最终收入确认；合同取消、延期或执行不及预期会使代理信号失效，本文不额外净额调整。",
+              "用前收盘总市值作为规模分母是原文未给出的研究约定，用于将订单金额转为可比的公司规模相对强度；原文使用的是在手订单余额及境外占比等低频/结构性指标，无法完全日频复刻。",
+              "高毛利或订单质量在日频公告中通常不可观测；本因子刻画订单金额相对规模，不直接度量合同毛利率。",
+              "不同业务模式下合同转化为收入的速度和确定性不同；本因子仅以披露事件和市值缩放构造，不设置行业筛选。",
+              "缺失数据不填充、不插值，也不以案例公司数值替代。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "8b9333b2882e4d3b9ac87fbfc2d78a66395066d1425b26a2d1cecfef9431a1b5"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "NEW_CONTRACT_AMOUNT：wind_catalog 中缺少可按个股和公告日结构化提取重大合同/中标/订单金额的数值字段；AShareMajorEvent 仅有 s_event_content 文本，AShareAnnInf/AShareCompanyfilings 仅有标题或摘要，无法可靠重建公式所需的单笔合同/订单金额。",
+              "NEW_CONTRACT_AMOUNT 的开盘前首次可得时点无法表达：目录中的公告字段仅有公告日期，没有公告时分，无法按假设区分开盘前已公开与收盘后公告并顺延至下一交易日。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：NEW_CONTRACT_AMOUNT：wind_catalog 中缺少可按个股和公告日结构化提取重大合同/中标/订单金额的数值字段；AShareMajorEvent 仅有 s_event_content 文本，AShareAnnInf/AShareCompanyfilings 仅有标题或摘要，无法可靠重建公式所需的单笔合同/订单金额。；NEW_CONTRACT_AMOUNT 的开盘前首次可得时点无法表达：目录中的公告字段仅有公告日期，没有公告时分，无法按假设区分开盘前已公开与收盘后公告并顺延至下一交易日。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MajorContractOrderIntensity",
+            "entity": "具备连续60个A股交易日重大合同/中标/订单公告事件计数覆盖和有效前收盘总市值的股票",
+            "family": "Order intake event intensity",
+            "logic": "原文判断在手订单增长和新签重大项目合同将支撑后续施工、收入确认及收入/毛利率改善。由于Wind目录缺少可稳定结构化提取的合同金额和公告时分，本因子改用近期重大合同/中标/订单公告条数作为订单获取活动强度的日频代理：单位市值对应的合格公告条数越多，代表公司近期新增订单获取活动相对自身规模越活跃，未来收入转化和盈利改善的潜在弹性越大。个股差异来自每只股票自身在60个交易日窗口内的合格公告计数及前收盘总市值，不使用行业、指数成分或固定公司名单。",
+            "formula": "safe_divide(sum(MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT, 60), PREV_CLOSE_MARKET_CAP)",
+            "operators": {
+              "SAFE_DIVIDE": "分母 PREV_CLOSE_MARKET_CAP 缺失或小于等于0时返回缺失；分子缺失时返回缺失；否则返回分子/分母；不做截尾、填充或行业调整。",
+              "SUM": "按股票分组，对观察日及前59个A股交易日共60日的 MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT 求和；窗口为60个A股交易日，min_periods=60；若60日内任一必要交易日的事件计数缺失则返回缺失；若公告源覆盖该股该日且无合格公告，输入应为0并参与求和；不填充、不插值、不截尾。"
+            },
+            "inputs": {
+              "MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT": "个股在每个A股交易日生效的、经上游按公告标题或事件类型关键词识别并计数的重大合同/中标/订单公告条数，单位：条/日，日频；由AShareCompanyfilings/AShareMajorEvent的公告标题或事件内容及公告日期生成；公告日期次一交易日生效；识别关键词包括重大合同、中标、中标通知、订单、供货合同、采购合同、工程合同、销售合同等，剔除框架协议、意向、战略合作、终止、解除等非约束性公告；无合格公告且源覆盖时取0，源缺失时保留缺失。",
+              "PREV_CLOSE_MARKET_CAP": "个股观察日前一交易日收盘总市值，人民币元，日频；在观察日开盘前可得，用于将近期订单公告频次缩放为公司规模相对强度；前一交易日停牌、无收盘市值或市值非正时保留缺失，不向前填充。"
+            },
+            "daily_update_variables": [
+              "MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT",
+              "PREV_CLOSE_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每个A股交易日，公告日期次一交易日生效的新合格重大合同/中标/订单公告进入60日窗口计数，超过60个交易日的历史公告退出计数；前收盘总市值按观察日前一交易日更新。新公告、窗口滚动和市值变化均会改变信号值；无合格公告的股票在源覆盖完整时输入为0并参与计算。",
+            "low_frequency_dependency": false,
+            "period": "日频输出，以A股交易日为观察日；事件计数窗口为观察日及前59个A股交易日；公告按公告日期次一交易日生效；前收盘总市值取观察日前一交易日收盘；2020-01-01之前记录不读取；窗口不足60个交易日或公告源覆盖不足时保留缺失。",
+            "comparison": "比较观察日及前59个A股交易日经标题/事件类型识别的重大合同/中标/订单公告条数总和除以前一交易日收盘总市值；该比值越高，代表单位市值对应的近期重大订单公告强度越高，排序越靠前。仅在同一观察日具有完整60日事件计数覆盖和有效前收盘总市值的股票之间横向比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文使用在手订单余额、境外占比和单笔合同金额；Wind目录缺少可稳定结构化提取的合同金额和公告时分，因此本因子以合格公告条数作为订单获取活动强度的代理，不等同于合同金额或在手订单余额。",
+              "同等公告条数下，大额合同与小额合同无法区分；若一家公司签署一笔大额合同而另一家签署多笔小额合同，本代理可能产生误判，这是数据限制下的研究约定。",
+              "合格公告由上游基于公告标题或事件类型关键词识别，关键词规则可能产生误纳入或漏纳入；识别规则需在代码阶段固定，不按案例公司或行业调整。",
+              "公告日期次一交易日生效，不区分盘中或盘后公告，以避免依赖不可得的公告时分并降低前视偏差。",
+              "框架协议、意向书、无约束战略合作及终止/解除公告不作为有效订单事件。",
+              "用前收盘总市值作为规模分母是原文未给出的研究约定，用于将公告频次转为相对公司规模的强度；原文未指定该缩放方式。",
+              "60个A股交易日为近期订单获取活动的观察窗口，是研究约定；原文未指定该窗口长度。",
+              "合同公告不保证最终收入确认；合同取消、延期或执行不及预期会使代理信号失效，本因子不额外做净额调整。",
+              "缺失数据不填充、不插值，也不以案例公司数值替代；无合格公告但公告源覆盖完整时取0，公告源未覆盖时保留缺失。",
+              "不设置行业、指数成分或固定公司名单筛选；所有具备所需数据的股票按同一规则逐日计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "adjustment": "Plan 1 failed because Wind lacked structured NEW_CONTRACT_AMOUNT and announcement timestamps. This plan removes contract-amount extraction, replaces it with daily count of qualifying major contract/order announcements identified by announcement title or event-type keywords from AShareCompanyfilings/AShareMajorEvent, aligns each announcement to the next A-share trading day after its announcement date instead of using intraday timestamps, and keeps PREV_CLOSE_MARKET_CAP as the scale denominator. This preserves the order-intake-to-future-revenue mechanism but proxies amount with announcement frequency; limitations are recorded in assumptions.",
+            "definition_sha256": "ef49b831174d08fe95953a28264b0ac359684ff6860bf9b686db9c56131396c5"
+          },
+          "adjustment": "Plan 1 failed because Wind lacked structured NEW_CONTRACT_AMOUNT and announcement timestamps. This plan removes contract-amount extraction, replaces it with daily count of qualifying major contract/order announcements identified by announcement title or event-type keywords from AShareCompanyfilings/AShareMajorEvent, aligns each announcement to the next A-share trading day after its announcement date instead of using intraday timestamps, and keeps PREV_CLOSE_MARKET_CAP as the scale denominator. This preserves the order-intake-to-future-revenue mechanism but proxies amount with announcement frequency; limitations are recorded in assumptions.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_MajorContractOrderIntensity(df):\n    \"\"\"\n    计算重大合同/中标/订单公告强度因子。\n\n    公式：\n        safe_divide(\n            sum(MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT, 60),\n            PREV_CLOSE_MARKET_CAP\n        )\n\n    变量口径：\n    - MAJOR_CONTRACT_ORDER_ANNOUNCEMENT_COUNT：个股在每个 A 股交易日生效的\n      经公告标题关键词识别的重大合同/中标/订单公告条数。公告按公告日期的\n      次一 A 股交易日生效；无合格公告且源覆盖时取 0。\n    - PREV_CLOSE_MARKET_CAP：观察日前一交易日收盘总市值（人民币元）。\n    - SUM 按股票分组，窗口为观察日及前 59 个 A 股交易日，min_periods=60。\n    - safe_divide：分母缺失或 <=0 返回缺失；分子缺失返回缺失。\n\n    识别与剔除均只依据公告标题，不使用摘要叙述文本做版本判定，避免摘要中的\n    法律套话导致有效公告被误删。\n\n    返回\n    -------\n    pandas.DataFrame\n        恰好包含 date、instrument、factor 三列，日频，仅输出 2020-01-01 起的\n        A 股交易日，每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareCompanyfilings\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"s_est_flstitle_inst\",\n            \"s_est_flsabstract_inst\",\n        ],\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_val_mv\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    # 检查输入表和必要字段是否齐备\n    for table_name, columns in required_columns.items():\n        if table_name not in df:\n            raise ValueError(f\"缺少输入表: {table_name}\")\n        missing_cols = [c for c in columns if c not in df[table_name].columns]\n        if missing_cols:\n            raise ValueError(f\"输入表 {table_name} 缺少列: {missing_cols}\")\n\n    def _parse_date_series(series):\n        \"\"\"将 Wind 日期字段解析为按日归一化的 pandas 日期序列。\"\"\"\n        if pd.api.types.is_datetime64_any_dtype(series):\n            return pd.to_datetime(series, errors=\"coerce\").dt.normalize()\n\n        s = series.astype(\"string\").str.strip()\n        s = s.str.replace(r\"\\.0$\", \"\", regex=True)\n\n        result = pd.Series(pd.NaT, index=series.index, dtype=\"datetime64[ns]\")\n\n        # 优先处理常见的 YYYYMMDD 整数/字符串\n        mask8 = s.str.fullmatch(r\"\\d{8}\", na=False)\n        if mask8.any():\n            result.loc[mask8] = pd.to_datetime(\n                s[mask8], format=\"%Y%m%d\", errors=\"coerce\"\n            )\n\n        # 其余日期格式使用混合解析\n        mask_other = s.notna() & ~mask8\n        if mask_other.any():\n            result.loc[mask_other] = pd.to_datetime(\n                s[mask_other], errors=\"coerce\", format=\"mixed\"\n            )\n\n        return result.dt.normalize()\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 使用 AShareCalendar.trade_days 建立日频观察序列\n    calendar = df[\"AShareCalendar\"].copy()\n    calendar[\"trade_days\"] = _parse_date_series(calendar[\"trade_days\"])\n    trade_days = calendar[\"trade_days\"].dropna()\n    trade_days = trade_days[trade_days >= start_date]\n    trade_days = trade_days.drop_duplicates().sort_values()\n    trade_days = pd.DatetimeIndex(trade_days)\n\n    if len(trade_days) == 0:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 处理 EOD 市值数据\n    eod = df[\"AShareEODDerivativeIndicator\"].copy()\n    eod[\"instrument\"] = eod[\"s_info_windcode\"].astype(\"string\")\n    eod[\"date\"] = _parse_date_series(eod[\"trade_dt\"])\n    eod[\"s_val_mv\"] = pd.to_numeric(eod[\"s_val_mv\"], errors=\"coerce\")\n\n    eod = eod[\n        eod[\"instrument\"].notna()\n        & eod[\"date\"].notna()\n        & (eod[\"date\"] >= start_date)\n    ]\n    eod = eod[[\"instrument\", \"date\", \"s_val_mv\"]].copy()\n    eod = eod.drop_duplicates(subset=[\"instrument\", \"date\"], keep=\"first\")\n\n    if eod.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 每只证券在 EOD 中的覆盖区间。\n    # 以具备 EOD 记录的上市可交易股票作为公告源覆盖基础。\n    eod_span = (\n        eod.groupby(\"instrument\", as_index=False)\n        .agg(first_date=(\"date\", \"min\"), last_date=(\"date\", \"max\"))\n    )\n    instruments = eod_span[\"instrument\"].unique()\n\n    # 构造日频面板：交易日 × 证券，保留每只证券 EOD 覆盖区间内的交易日\n    panel = pd.MultiIndex.from_product(\n        [trade_days, instruments], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n    panel[\"instrument\"] = panel[\"instrument\"].astype(\"string\")\n\n    panel = panel.merge(eod_span, on=\"instrument\", how=\"left\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"first_date\"])\n        & (panel[\"date\"] <= panel[\"last_date\"])\n    ].drop(columns=[\"first_date\", \"last_date\"])\n\n    # 对齐当日收盘总市值；停牌或无记录日为 NaN\n    panel = panel.merge(\n        eod.rename(columns={\"s_val_mv\": \"market_cap\"}),\n        on=[\"instrument\", \"date\"],\n        how=\"left\",\n    )\n\n    # 处理公告数据\n    filings = df[\"AShareCompanyfilings\"].copy()\n    filings[\"instrument\"] = filings[\"s_info_windcode\"].astype(\"string\")\n    filings[\"ann_dt\"] = _parse_date_series(filings[\"ann_dt\"])\n\n    filings = filings[\n        filings[\"instrument\"].notna()\n        & filings[\"ann_dt\"].notna()\n        & (filings[\"ann_dt\"] >= start_date)\n    ].copy()\n\n    # 识别与剔除均仅基于公告标题，避免摘要中的法律套话导致有效公告被误删\n    title_text = filings[\"s_est_flstitle_inst\"].fillna(\"\").astype(str)\n\n    include_pattern = r\"重大合同|中标|订单|供货合同|采购合同|工程合同|销售合同\"\n    exclude_pattern = r\"框架协议|意向|战略合作|终止|解除\"\n\n    mask_include = title_text.str.contains(include_pattern, regex=True, na=False)\n    mask_exclude = title_text.str.contains(exclude_pattern, regex=True, na=False)\n\n    qualified = filings.loc[mask_include & ~mask_exclude].copy()\n\n    # 公告日期次一 A 股交易日生效：严格取大于公告日期的第一个交易日\n    if qualified.empty:\n        event_counts = pd.DataFrame(\n            columns=[\"instrument\", \"effective_date\", \"event_count\"]\n        )\n    else:\n        unique_ann_dates = (\n            qualified[\"ann_dt\"].drop_duplicates().sort_values().reset_index(drop=True)\n        )\n        positions = trade_days.searchsorted(\n            pd.DatetimeIndex(unique_ann_dates), side=\"right\"\n        )\n        valid_mask = positions < len(trade_days)\n\n        date_mapping = pd.DataFrame(\n            {\n                \"ann_dt\": unique_ann_dates[valid_mask].reset_index(drop=True),\n                \"effective_date\": pd.Series(trade_days[positions[valid_mask]]),\n            }\n        )\n\n        qualified = qualified.merge(date_mapping, on=\"ann_dt\", how=\"left\")\n        qualified = qualified[qualified[\"effective_date\"].notna()].copy()\n\n        event_counts = (\n            qualified.groupby([\"instrument\", \"effective_date\"])\n            .size()\n            .reset_index(name=\"event_count\")\n        )\n\n    # 对齐事件计数：面板覆盖即为公告源覆盖基础，无合格公告时计 0\n    panel = panel.merge(\n        event_counts,\n        left_on=[\"instrument\", \"date\"],\n        right_on=[\"instrument\", \"effective_date\"],\n        how=\"left\",\n    )\n    panel = panel.drop(columns=[\"effective_date\"], errors=\"ignore\")\n    panel[\"event_count\"] = panel[\"event_count\"].fillna(0.0)\n\n    # 按证券、交易日排序后做 60 个 A 股交易日滚动求和\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n    panel[\"event_sum_60\"] = panel.groupby(\n        \"instrument\", sort=False\n    )[\"event_count\"].transform(\n        lambda s: s.rolling(window=60, min_periods=60).sum()\n    )\n\n    # 前收盘总市值：取同一证券上一 A 股交易日的收盘总市值。\n    # 市值缺失或非正时置为缺失；停牌日不向前填充。\n    panel[\"market_cap\"] = panel[\"market_cap\"].where(panel[\"market_cap\"] > 0)\n    panel[\"prev_close_market_cap\"] = panel.groupby(\n        \"instrument\", sort=False\n    )[\"market_cap\"].shift(1)\n\n    # safe_divide：分母缺失或 <=0 返回缺失；分子缺失返回缺失\n    panel[\"factor\"] = panel[\"event_sum_60\"] / panel[\"prev_close_market_cap\"]\n    panel.loc[\n        ~(panel[\"prev_close_market_cap\"] > 0), \"factor\"\n    ] = float(\"nan\")\n    panel.loc[panel[\"event_sum_60\"].isna(), \"factor\"] = float(\"nan\")\n\n    # 非有限值转为缺失\n    inf_mask = panel[\"factor\"].isin([float(\"inf\"), float(\"-inf\")])\n    panel.loc[inf_mask, \"factor\"] = float(\"nan\")\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out[out[\"date\"] >= start_date]\n    out = out.drop_duplicates(subset=[\"date\", \"instrument\"])\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareCompanyfilings",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "s_est_flstitle_inst",
+              "s_est_flsabstract_inst"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_mv"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.s_est_flstitle_inst AS \"s_est_flstitle_inst\",\n    w.s_est_flsabstract_inst AS \"s_est_flsabstract_inst\"\nFROM AShareCompanyfilings w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_mv AS \"s_val_mv\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "公告源覆盖判定错误：以“股票是否在公告表中出现过任意公告”作为源覆盖依据，会把区间内无任何公告的上市股票整体判为源缺失，使这些股票 event_count 全为 NaN、factor 也全为 NaN 而被排除；但按口径“无合格公告且源覆盖完整时事件计数应为 0 并参与计算”，这类股票应得到 0。应以具备有效市值的 EOD 股票池（即上市可交易股票）作为源覆盖基础，无合格公告时将事件计数置 0，不应再按是否出现在公告表中二次剔除。；排除关键词（框架协议/意向/战略合作/终止/解除）被同时作用于“标题+摘要”合并文本，摘要中常见的合同法律套话（如“可依法解除”“合同终止风险”等）会把有效的中标/重大合同公告错误剔除，导致事件计数系统性偏低。识别与剔除应依据公告标题/公告类型本身判断，不要用摘要叙述文本来做版本判定，避免把合格公告误删。"
+          }
+        ]
+      },
+      "source_report": "120_2094035770665742337_6069884115886870692.md",
+      "code_file": "MajorContractOrderIntensity.py",
+      "sql_file": "MajorContractOrderIntensity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "b2bb9e417bde932650db6d549f2167cddb4dc2590ba0987764628a6d1450b76c",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T072730_235188Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "b2bb9e417bde932650db6d549f2167cddb4dc2590ba0987764628a6d1450b76c",
+    "source_line_count": 280,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 2,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "120_2094035770665742337_6069884115886870692.md",
+  "source_index": 17
+}

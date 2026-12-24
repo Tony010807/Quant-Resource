@@ -1,0 +1,874 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 4,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797502446.1740637,
+    "tokens": "输入 266,068  输出 254,598  合计 520,666"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "房地产开发企业（预售资金监管与现房销售制度下的房企）",
+      "mechanism": "预售条件由投资进度25%提高至单体建筑主体结构封顶，购房人首付和房贷全额进入监管账户直至具备交付条件，房贷在项目竣工备案后才发放，房企在竣工前无法获得销售回款；预收款减少使房企更依赖外部融资。",
+      "causal_chain": "销售回款时点后移、预收款减少→房企现金流缺口扩大，需要开发贷、债券、股权等外部融资替代→行业出清期金融机构风险偏好不足，融资替代不充分→资金管理能力强、强品牌高竞争力的国央企及部分民企融资相对容易，弱资质房企需支付更高溢价或无法足额融资→行业集中度可能提高，优质房企市场份额逐步提升。",
+      "observable_variables": [
+        "预售条件（单体建筑主体结构封顶）",
+        "预售资金监管账户与全额监管",
+        "房企预收款",
+        "开发贷款余额",
+        "房企债券/ABS/定增/REITs发行量",
+        "房企融资成本或信用利差",
+        "房企所有制、品牌与品质指标",
+        "CR10/CR50销售金额集中度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s45"
+        },
+        {
+          "source_id": "report_s46"
+        },
+        {
+          "source_id": "report_s47"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出预售资金监管收紧→销售回款后移→房企更依赖外部融资→融资可得性和成本分化→资金管理强、品牌品质高的房企份额提升的传导链，属于可投资判断。日频可用发行人信用利差、债券/ABS/定增/REITs发行与审批公告、评级或违约事件刻画融资成本与可得性的每日新增变化；低频预售款、现金短债和所有制/品牌作为敞口调节。截面可按个股预售收入占比、现金覆盖、信用利差、融资事件和资质差异形成同日比较。",
+      "generalization": {
+        "core_mechanism": "预售监管和现房销售使竣工前销售回款减少，房企外部融资依赖上升；出清期融资替代不充分，融资成本与可得性分化，资金管理强、品牌品质高的房企相对占优，弱资质房企承压，行业集中度可能上升。",
+        "generalized_logic": "适用于受预售监管或现房销售影响的房地产开发股票；用个股预售回款敞口、现金短债覆盖、信用利差和融资事件刻画融资缺口与融资能力，不限定特定国央企或案例公司。",
+        "removed_constraints": [
+          "解除中国特定政策文件、25%投资进度和主体结构封顶等具体参数作为必要条件，保留回款后移机制。",
+          "解除仅限国央企及部分民企的案例标签，所有制和品牌品质作为可观测条件而非范围限制。",
+          "解除CR10/CR50行业集中度作为唯一结果，允许用个股融资和销售份额代理。 "
+        ],
+        "retained_constraints": [
+          "预售或现房销售导致竣工前无法获得销售回款是必要条件。",
+          "外部融资替代不充分且融资成本/可得性存在个股差异是核心。",
+          "需有可观测的融资成本、融资事件或现金流暴露数据。"
+        ],
+        "proxies": [
+          "日频发行人信用利差和债券收益率变化，捕捉融资成本与风险溢价；仅覆盖有存续债的房企。",
+          "日频债券、ABS、定增、REITs发行与审批公告，捕捉融资可得性；事件稀疏且可能被提前预期。",
+          "低频预售收入占比、现金短债比、所有制和品牌品质评分作为敞口调节变量；披露存在滞后。"
+        ],
+        "daily_driver": "每日新增的房企信用利差变动、融资发行或审批公告、评级与违约事件，叠加个股预售回款敞口。",
+        "cross_section": "同日比较房企的预售收入占比、现金/短债覆盖、信用利差、融资事件成功率、所有制和品牌品质；高预售敞口且融资能力弱者相对受损，融资能力强或品质高者相对占优。"
+      }
+    },
+    {
+      "entity": "房地产融资与信贷社融结构",
+      "mechanism": "预售资金减少形成资金缺口，需要开发贷、债券、股权融资等外部融资部分替代，但行业出清期金融机构风险偏好不足，融资替代可能并不充分；强品牌高竞争力房企融资相对容易，其余房企需支付更高溢价或无法足额融资；中长期行业主体结构出清后，房地产融资在信贷社融中的比重应逐步稳定。",
+      "causal_chain": "预售回款减少→房企外部融资需求上升→风险偏好不足导致融资供给不充分→房企融资成本分化、弱资质房企信用风险上升→强房企份额提升；房地产融资在信贷社融中的比重先降后稳。",
+      "observable_variables": [
+        "房企预收款",
+        "开发贷款余额",
+        "房企债券/ABS/股权融资发行量",
+        "房企信用利差/融资溢价",
+        "房地产贷款余额/信贷余额",
+        "房地产贷款余额占社融比重",
+        "房企违约与出清进度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s47"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确说明预售回款减少形成资金缺口、需要开发贷/债券/股权融资替代，但出清期风险偏好不足导致替代不充分，强品牌高竞争力房企融资更容易、其余房企需更高溢价或无法足额融资。日频可用房企信用利差、债券/ABS发行、评级和违约事件刻画融资成本与可得性；截面可按外部融资依赖、信用利差、债务到期结构和资质差异比较。宏观信贷社融占比只作背景。",
+      "generalization": {
+        "core_mechanism": "预售回款减少使房企外部融资需求上升，出清期金融机构风险偏好不足导致融资替代不充分，融资成本与可得性分化，强资质房企份额提升，行业融资占比先降后稳。",
+        "generalized_logic": "适用于有外部融资敞口和可观测信用利差的房企；用个股信用利差、融资发行、债务到期结构和预售回款依赖度构造截面信号，宏观信贷占比不作为选股必要条件。",
+        "removed_constraints": [
+          "解除房地产贷款/社融占比等宏观总量作为选股必要条件。",
+          "解除特定政策时点和国央企/民企标签，所有制作为可观测条件。",
+          "解除行业整体融资占比结果，保留个股融资分化机制。 "
+        ],
+        "retained_constraints": [
+          "预售资金减少导致外部融资依赖上升是必要条件。",
+          "金融机构风险偏好不足导致融资替代不完全。",
+          "个股融资成本或可得性差异是收益分化来源。"
+        ],
+        "proxies": [
+          "日频信用利差、债券/ABS发行公告、评级与违约事件。",
+          "低频有息负债期限结构、预售款/收入、现金短债比。",
+          "宏观房地产贷款占比仅作状态变量。"
+        ],
+        "daily_driver": "每日信用利差、融资发行或审批、评级与违约事件。",
+        "cross_section": "房企外部融资依赖度、信用利差、债务到期压力、融资渠道和资质差异。"
+      }
+    },
+    {
+      "entity": "房地产开发融资制度（开发贷与资本市场融资）",
+      "mechanism": "金融支持房地产侧重中端开发建设和后端销售：前端拿地要求自有资金、禁止贷款但允许分期缴纳土地出让款；中端开发贷期限与项目建设、销售周期匹配，预售项目原则上不超过3年、最长5年，现房项目原则上不超过5年、最长7年，首次还本原则上在竣工备案后；资本市场支持上市房企再融资、并购重组、公司债、ABS、CMBS、REITs等。",
+      "causal_chain": "现房销售拉长回款周期→开发贷期限延长、首次还本后置及资本市场融资工具补位→缓解房企期限错配和现金流压力→合规项目、优质上市房企及建筑等密切相关行业公司融资可得性提升→支持开发投资和行业整合。",
+      "observable_variables": [
+        "开发贷款期限",
+        "首次还本日期",
+        "土地出让款分期安排",
+        "上市房企再融资规模",
+        "房企并购重组交易金额",
+        "公司债/ABS/CMBS发行量",
+        "建筑等密切相关行业公司融资"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s34"
+        },
+        {
+          "source_id": "report_s35"
+        },
+        {
+          "source_id": "report_s38"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持现房销售拉长回款周期后，开发贷期限延长、首次还本后置及资本市场融资工具补位缓解期限错配，合规项目、优质上市房企及建筑等密切相关公司融资可得性提升。日频或事件日可用新增开发贷、公司债、ABS/CMBS、定增、并购重组和REITs审批发行公告刻画融资可得性；截面可按项目合规性、到期债务、再融资资格和建筑链关联度区分。",
+      "generalization": {
+        "core_mechanism": "现房销售拉长回款周期，开发贷期限延长、首次还本后置及资本市场融资工具补位缓解期限错配，合规项目、优质上市房企及建筑等密切相关公司融资可得性提升。",
+        "generalized_logic": "适用于有项目融资或资本市场融资需求的上市房企和建筑链公司；用个股融资审批、发行、并购重组事件和项目合规/到期结构构造事件驱动截面。",
+        "removed_constraints": [
+          "解除具体3年、5年、7年期限和首次还本条款作为固定参数，保留期限匹配与还本后置机制。",
+          "解除仅限中国三部委文件的政策范围，迁移至其他融资支持事件。",
+          "解除仅限房地产开发企业，建筑等密切相关行业可按同样融资/项目逻辑纳入。 "
+        ],
+        "retained_constraints": [
+          "项目回款周期拉长导致期限错配是必要条件。",
+          "融资工具可得性和审批/发行事件是每日或事件日新信息。",
+          "合规项目与融资资格是个股差异来源。"
+        ],
+        "proxies": [
+          "日频或事件日的新增开发贷、公司债、ABS/CMBS、定增、并购重组、REITs审批与发行公告。",
+          "低频项目合规性、到期债务、土地款分期安排。",
+          "建筑公司可用订单或项目融资事件代理。 "
+        ],
+        "daily_driver": "每日新增的融资审批、发行、并购重组和项目贷款事件。",
+        "cross_section": "上市公司项目合规性、到期债务压力、融资渠道、再融资资格和建筑链关联度。"
+      }
+    },
+    {
+      "entity": "不动产REITs与存量资产盘活",
+      "mechanism": "推动REITs高质量发展，盘活存量资产，拓宽房地产开发企业等权益融资渠道，支持依托符合条件的租赁住房、城市更新等项目发行REITs或作为扩募资产装入已上市REITs；优化租赁住房原始权益人监管和项目净现金流分派率要求，支持租赁住房体系建设；稳慎推进商业不动产REITs；持续推进不动产私募投资基金试点，引入机构资金。",
+      "causal_chain": "现房销售和融资收紧→房企需要权益融资和存量资产退出渠道→REITs和不动产私募基金盘活租赁住房、城市更新、商业不动产等存量资产→持有优质存量资产的企业融资和周转能力提升→租赁住房、城市更新和商业不动产投资可能加快。",
+      "observable_variables": [
+        "REITs发行数量/规模",
+        "租赁住房REITs",
+        "城市更新REITs",
+        "商业不动产REITs",
+        "不动产私募投资基金规模",
+        "项目净现金流分派率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s40"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持REITs和不动产私募基金盘活存量资产、拓宽房企权益融资渠道，持有优质租赁住房、城市更新和商业不动产的企业融资与周转能力提升。日频或事件日可用REITs发行、审批、扩募公告及REITs二级市场价格变化刻画资产退出和估值；截面可按公司可证券化资产规模、资产类型、发行进度和资产负债压力区分。",
+      "generalization": {
+        "core_mechanism": "现房销售和融资约束下，REITs或不动产私募基金提供权益融资和存量资产退出渠道，持有优质租赁住房、城市更新、商业不动产等资产的企业融资与周转能力提升。",
+        "generalized_logic": "适用于持有可证券化不动产资产的上市公司及已上市REITs；用个股REITs发行、扩募、审批事件和底层资产价格变化构造事件驱动截面。",
+        "removed_constraints": [
+          "解除仅限中国REITs试点和特定资产类型，保留可证券化存量资产盘活机制。",
+          "解除政策文件表述，迁移至其他市场REITs或私募基金事件。",
+          "解除行业整体投资加快作为唯一结果，保留个股资产退出能力差异。 "
+        ],
+        "retained_constraints": [
+          "企业持有可产生稳定现金流的存量不动产是必要条件。",
+          "REITs或私募基金提供权益融资或退出渠道是核心。",
+          "发行、扩募、审批事件和资产价格是每日或事件日新信息。"
+        ],
+        "proxies": [
+          "日频REITs价格、成交和扩募公告；仅覆盖有REITs或相关资产的公司。",
+          "公司公告的REITs发行、审批、扩募事件。",
+          "低频投资性房地产、租赁住房、城市更新项目储备和净现金流分派率。"
+        ],
+        "daily_driver": "每日新增的REITs发行、审批、扩募公告及REITs二级市场价格变化。",
+        "cross_section": "公司可证券化资产规模与质量、REITs发行进度、资产负债压力和资产类型。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "从预售转向现房销售后，居民购房信息不对称下降、能见度提高，房地产从快周转、高杠杆的金融发展模式转向依赖产品品质、运营管理能力的制造业和公用事业混合模式；从拿地到销售回款周期拉长，资金周转速度与使用效率下降，行业ROE可能受到影响。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持现房销售拉长拿地到回款周期、降低周转率和ROE、使高杠杆快周转模式受限、品质运营型房企相对占优，具备投资传导。但核心变量存货/总资产周转率、ROE、杠杆和现金周期均为季度或月度低频，缺乏与机制直接相关的公司级每日新增观测；日频房价或销售数据不能直接刻画个股周转率和ROE。截面可按杠杆、周转和品质区分房企，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "现房销售降低购房者对交付风险的担忧，新房供给短期下降，加快库存去化、改善供求关系，从而有助于全国口径房价环比企稳，并进一步修复居民部门资产负债表预期；房地产销售和投资可能先抑后稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的因果链是全国商品住房供给、库存、房价和房地产开发投资的宏观判断；核心可观测变量为全国房价环比、库存去化、销售和投资同比，主要是月度或行业共同值。日频城市成交数据若要转化为个股信号，需要额外构造房企城市敞口，已超出该候选以全国总量为机制的范围；按候选本身只能得到市场/行业共同值，不能形成同日个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "住房贷款期限上限从30年延长至40年，居民月度总债务支出/收入上限从55%提升至60%，降低月度现金流压力；未交房先还贷情况减少，改善部分家庭尤其是年轻人群现金流，有助于消费；现房销售叠加债务期限拉长，逻辑上提升杠杆偏好。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持按揭期限延长和月供压力下降改善居民现金流、可能托底住房需求和消费的传导，但观测变量主要是按揭余额、月供/收入、社零等宏观或低频指标。政策条款是一次性变化，居民消费和按揭余额缺乏公司级每日新增观测；截面只能落到宏观居民部门或宽泛消费板块，无法形成可复用的个股同日差异规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "住房贷款发放时点从开盘/封顶后置至销售备案/竣工备案后，新房销售短期减少，居民购房创造的新增房贷减少，个人住房贷款余额可能继续下降；更多交易集中在二手房，二手房大部分是贷款置换，不一定会带来净增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持房贷发放后置和新房销售减少导致新增个人住房贷款放缓、银行零售信贷承压的传导，银行可按个人住房贷款占比形成截面差异。但个人住房贷款余额、新增房贷和二手房成交占比主要是月度/季度数据，日频抵押贷款利率是共同价格而非银行个体新增授信观测；缺乏银行级每日新增数据来刻画该机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "随着房地产市场逐步出清，新销售制度下资金管理能力强、高品质、强品牌的房企可能占据更多市场份额，市场集中度可能重新升高；历史CR10从2021年6月27%降至2025年12月19%，CR50从56%降至33%，反映头部房企出风险后的集中度下行。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持行业出清和新销售制度提高资金实力与产品品质权重，弱资质房企退出、强房企份额提升，龙头和优质房企相对占优。截面可按个股销售份额、融资成本和资质区分，但CR10/CR50、销售金额集中度和房企销售排名主要是月度/季度行业数据；日频违约或信用事件只能作为出清代理，不能直接形成每日更新的集中度个股信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "人口周期出现拐点、城镇化速度放缓，住房市场供求关系变化，居民对房子的要求从“有房住”变为“住好房”，预售制特征与这一阶段需求不相匹配。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的核心驱动是城镇化斜率放缓和20-39岁购房人群占比下降等年度人口变量，属于宏观慢变量；对品质房企相对受益的引申缺乏公司级每日新增观测。截面若要落到房企品质需要额外构造评分，但人口和需求结构本身只能得到市场共同值，不能形成同日个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "新规下房企同样现金流能支撑的投资项目减少、周转率下降，房地产开工施工增速逻辑上应下降，对固定资产投资、产业链相关行业和金融行业GDP带来影响；因此今年下半年加快广义财政和“六张网”为代表的基建项目进度、托底固定资产投资的必要性进一步上升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文是从房企现金流周转下降推导新开工和房地产投资承压，再推导广义财政和基建托底的宏观必要性。核心变量新开工、开发投资、广义财政和基建投资均为月度或政策低频数据；个股对“六张网”的敞口需要额外且不稳定的映射，缺乏直接可得的公司级每日新增观测，按候选只能得到宏观或行业共同判断。"
+    }
+  ],
+  "errors": [
+    {
+      "name": "PresaleCashGapFinancingResilience",
+      "stage": "wind_mapping",
+      "error": "ValueError: AShareRightIssue 未收录字段：crncy_code",
+      "candidate_ids": [
+        "candidate_0001",
+        "candidate_0006",
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出预售资金监管收紧→销售回款后移→房企更依赖外部融资→融资可得性和成本分化→资金管理强、品牌品质高的房企份额提升的传导链，属于可投资判断。日频可用发行人信用利差、债券/ABS/定增/REITs发行与审批公告、评级或违约事件刻画融资成本与可得性的每日新增变化；低频预售款、现金短债和所有制/品牌作为敞口调节。截面可按个股预售收入占比、现金覆盖、信用利差、融资事件和资质差异形成同日比较。",
+          "generalization": {
+            "core_mechanism": "预售监管和现房销售使竣工前销售回款减少，房企外部融资依赖上升；出清期融资替代不充分，融资成本与可得性分化，资金管理强、品牌品质高的房企相对占优，弱资质房企承压，行业集中度可能上升。",
+            "generalized_logic": "适用于受预售监管或现房销售影响的房地产开发股票；用个股预售回款敞口、现金短债覆盖、信用利差和融资事件刻画融资缺口与融资能力，不限定特定国央企或案例公司。",
+            "removed_constraints": [
+              "解除中国特定政策文件、25%投资进度和主体结构封顶等具体参数作为必要条件，保留回款后移机制。",
+              "解除仅限国央企及部分民企的案例标签，所有制和品牌品质作为可观测条件而非范围限制。",
+              "解除CR10/CR50行业集中度作为唯一结果，允许用个股融资和销售份额代理。 "
+            ],
+            "retained_constraints": [
+              "预售或现房销售导致竣工前无法获得销售回款是必要条件。",
+              "外部融资替代不充分且融资成本/可得性存在个股差异是核心。",
+              "需有可观测的融资成本、融资事件或现金流暴露数据。"
+            ],
+            "proxies": [
+              "日频发行人信用利差和债券收益率变化，捕捉融资成本与风险溢价；仅覆盖有存续债的房企。",
+              "日频债券、ABS、定增、REITs发行与审批公告，捕捉融资可得性；事件稀疏且可能被提前预期。",
+              "低频预售收入占比、现金短债比、所有制和品牌品质评分作为敞口调节变量；披露存在滞后。"
+            ],
+            "daily_driver": "每日新增的房企信用利差变动、融资发行或审批公告、评级与违约事件，叠加个股预售回款敞口。",
+            "cross_section": "同日比较房企的预售收入占比、现金/短债覆盖、信用利差、融资事件成功率、所有制和品牌品质；高预售敞口且融资能力弱者相对受损，融资能力强或品质高者相对占优。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确说明预售回款减少形成资金缺口、需要开发贷/债券/股权融资替代，但出清期风险偏好不足导致替代不充分，强品牌高竞争力房企融资更容易、其余房企需更高溢价或无法足额融资。日频可用房企信用利差、债券/ABS发行、评级和违约事件刻画融资成本与可得性；截面可按外部融资依赖、信用利差、债务到期结构和资质差异比较。宏观信贷社融占比只作背景。",
+          "generalization": {
+            "core_mechanism": "预售回款减少使房企外部融资需求上升，出清期金融机构风险偏好不足导致融资替代不充分，融资成本与可得性分化，强资质房企份额提升，行业融资占比先降后稳。",
+            "generalized_logic": "适用于有外部融资敞口和可观测信用利差的房企；用个股信用利差、融资发行、债务到期结构和预售回款依赖度构造截面信号，宏观信贷占比不作为选股必要条件。",
+            "removed_constraints": [
+              "解除房地产贷款/社融占比等宏观总量作为选股必要条件。",
+              "解除特定政策时点和国央企/民企标签，所有制作为可观测条件。",
+              "解除行业整体融资占比结果，保留个股融资分化机制。 "
+            ],
+            "retained_constraints": [
+              "预售资金减少导致外部融资依赖上升是必要条件。",
+              "金融机构风险偏好不足导致融资替代不完全。",
+              "个股融资成本或可得性差异是收益分化来源。"
+            ],
+            "proxies": [
+              "日频信用利差、债券/ABS发行公告、评级与违约事件。",
+              "低频有息负债期限结构、预售款/收入、现金短债比。",
+              "宏观房地产贷款占比仅作状态变量。"
+            ],
+            "daily_driver": "每日信用利差、融资发行或审批、评级与违约事件。",
+            "cross_section": "房企外部融资依赖度、信用利差、债务到期压力、融资渠道和资质差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持现房销售拉长回款周期后，开发贷期限延长、首次还本后置及资本市场融资工具补位缓解期限错配，合规项目、优质上市房企及建筑等密切相关公司融资可得性提升。日频或事件日可用新增开发贷、公司债、ABS/CMBS、定增、并购重组和REITs审批发行公告刻画融资可得性；截面可按项目合规性、到期债务、再融资资格和建筑链关联度区分。",
+          "generalization": {
+            "core_mechanism": "现房销售拉长回款周期，开发贷期限延长、首次还本后置及资本市场融资工具补位缓解期限错配，合规项目、优质上市房企及建筑等密切相关公司融资可得性提升。",
+            "generalized_logic": "适用于有项目融资或资本市场融资需求的上市房企和建筑链公司；用个股融资审批、发行、并购重组事件和项目合规/到期结构构造事件驱动截面。",
+            "removed_constraints": [
+              "解除具体3年、5年、7年期限和首次还本条款作为固定参数，保留期限匹配与还本后置机制。",
+              "解除仅限中国三部委文件的政策范围，迁移至其他融资支持事件。",
+              "解除仅限房地产开发企业，建筑等密切相关行业可按同样融资/项目逻辑纳入。 "
+            ],
+            "retained_constraints": [
+              "项目回款周期拉长导致期限错配是必要条件。",
+              "融资工具可得性和审批/发行事件是每日或事件日新信息。",
+              "合规项目与融资资格是个股差异来源。"
+            ],
+            "proxies": [
+              "日频或事件日的新增开发贷、公司债、ABS/CMBS、定增、并购重组、REITs审批与发行公告。",
+              "低频项目合规性、到期债务、土地款分期安排。",
+              "建筑公司可用订单或项目融资事件代理。 "
+            ],
+            "daily_driver": "每日新增的融资审批、发行、并购重组和项目贷款事件。",
+            "cross_section": "上市公司项目合规性、到期债务压力、融资渠道、再融资资格和建筑链关联度。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "PresaleCashGapFinancingResilience",
+            "entity": "A-share listed companies with valid cash, short-term debt, presale receipts (zero only when the company has no presale business and this is known), and public financing event records as of the observation date",
+            "family": "FinancingResilience",
+            "logic": "Presale supervision and the shift toward existing-home sales postpone sales receipts until completion, creating a cash gap and maturity mismatch for developers. Firms must replace the delayed presale cash with external financing such as corporate bonds, ABS/CMBS, SEO, or other capital-market tools. Policy support and capital-market financing can relieve rollover pressure, but access differs across firms. Firms with higher cash plus recent public financing relative to short-term debt plus locked presale receipts have better liquidity and refinancing capacity and should be relatively advantaged; firms with low coverage and no observed financing access are more vulnerable. Cross-sectional differences come from each stock's own cash, short-term debt, presale receipts, and daily public financing announcements.",
+            "formula": "(CASH_AND_EQUIVALENTS + rolling_sum(CORPORATE_BOND_ISSUE_AMOUNT,120) + rolling_sum(ABS_CMBS_ISSUE_AMOUNT,120) + rolling_sum(SEO_AMOUNT,120)) / (SHORT_TERM_DEBT + PRESALE_RECEIPTS)",
+            "operators": {
+              "ROLLING_SUM": "Per stock, trailing 120 A-share trading days including the current observation day; min_periods=1; event amounts are zero on non-event days; no interpolation; only records publicly available on or before the observation date are included; old events leave the window after 120 trading days."
+            },
+            "inputs": {
+              "CASH_AND_EQUIVALENTS": "Per stock, latest publicly available consolidated cash and cash equivalents as of the observation date, CNY, quarterly/semiannual/annual report item; use the version released on or before the observation date; missing means the stock is excluded.",
+              "SHORT_TERM_DEBT": "Per stock, latest publicly available interest-bearing debt due within one year, or short-term borrowings plus the current portion of long-term debt, CNY, report frequency; aligned to the release timestamp available on or before the observation date; missing means the stock is excluded.",
+              "PRESALE_RECEIPTS": "Per stock, latest publicly available contract liabilities or presale receipts from property sales, CNY, report frequency; aligned to the release timestamp available on or before the observation date; recorded as zero only for companies with no presale business where this is known; missing for a presale company means the stock is excluded.",
+              "CORPORATE_BOND_ISSUE_AMOUNT": "Per stock, daily event record of announced or issued corporate bond amount, CNY, event date and public announcement timestamp; zero on non-event days; only records available on or before the observation date are used; duplicate stages of the same event are recorded once.",
+              "ABS_CMBS_ISSUE_AMOUNT": "Per stock, daily event record of announced or issued ABS/CMBS amount, CNY, event date and public announcement timestamp; zero on non-event days; only records available on or before the observation date are used; duplicate stages of the same event are recorded once.",
+              "SEO_AMOUNT": "Per stock, daily event record of announced or issued SEO/private placement amount, CNY, event date and public announcement timestamp; zero on non-event days; only records available on or before the observation date are used; duplicate stages of the same event are recorded once."
+            },
+            "daily_update_variables": [
+              "CORPORATE_BOND_ISSUE_AMOUNT",
+              "ABS_CMBS_ISSUE_AMOUNT",
+              "SEO_AMOUNT"
+            ],
+            "daily_change_mechanism": "Each new public corporate bond, ABS/CMBS, or SEO event on the observation day adds its amount to the 120-day rolling sum; after 120 trading days the amount drops out of the window. New announcements and window expiration therefore change the numerator and the signal; on days without new events the signal may remain unchanged, which is allowed for an event-driven signal.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; 120-trading-day rolling event window; financial statement inputs aligned to the latest public release available at the observation date; pre-2020 records are not read; insufficient or missing data remain missing and exclude the stock from that day's calculation.",
+            "comparison": "Cross-sectional ratio of cash plus the 120-day cumulative public financing amount to short-term debt plus presale receipts; a higher ratio indicates greater financing resilience against the presale cash gap and maturity mismatch.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Brand quality and cash-management skill are not directly observable, so completed or announced public financing access is used as a revealed financing-capability proxy.",
+              "Development loan amounts are generally not publicly observable at the stock-day level; the factor uses capital-market financing events as a partial proxy for the policy-supported financing channel.",
+              "M&A transaction amounts are not included because they may include non-cash consideration and are not a direct cash inflow, even though M&A is one supported capital-market tool in the evidence.",
+              "Event amounts are recorded at the latest public stage and once per event to avoid double counting approvals, issuance announcements, and completion updates.",
+              "A company with no presale business is assigned zero presale receipts only when that fact is known; otherwise missing presale data exclude the stock rather than being filled.",
+              "Window expiration mechanically removes old financing events from the rolling sum; this is part of the defined event window and not interpolation or artificial smoothing.",
+              "Stocks lacking any required input are excluded on that observation date; no coverage is fabricated."
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0006",
+              "candidate_0007"
+            ],
+            "definition_sha256": "57e9de00b9f43d43f5a99fdf311799087b6cec5fe8040bb42534f93dd200f046"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "CORPORATE_BOND_ISSUE_AMOUNT: wind_catalog 中未找到公司债发行金额及公告时点的业务字段",
+              "ABS_CMBS_ISSUE_AMOUNT: wind_catalog 中未找到 ABS/CMBS 发行金额及公告时点的业务字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：CORPORATE_BOND_ISSUE_AMOUNT: wind_catalog 中未找到公司债发行金额及公告时点的业务字段；ABS_CMBS_ISSUE_AMOUNT: wind_catalog 中未找到 ABS/CMBS 发行金额及公告时点的业务字段"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "PresaleCashGapFinancingResilience",
+                "candidate_ids": [
+                  "candidate_0001",
+                  "candidate_0006",
+                  "candidate_0007"
+                ],
+                "entity": "A-share listed stocks with valid latest publicly available cash and cash equivalents, short-term debt, presale receipts or known zero presale receipts, and observable SEO/rights-issue event records as of the observation date",
+                "family": "FinancingResilience",
+                "logic": "When presale supervision tightens or existing-home sales expand, presale receipts are delayed or locked until completion, creating a cash gap and maturity mismatch. Firms must replace the delayed presale cash with external financing such as equity refinancing, debt, ABS/CMBS, REITs, or M&A-related capital-market tools. In an industry workout period, financing access differs across firms: firms with higher cash plus recent observable public equity financing relative to short-term debt plus locked presale receipts have better liquidity and refinancing capacity and should be relatively advantaged; firms with low coverage and no observed financing access are more vulnerable. Cross-sectional differences come from each stock's own cash, short-term debt, presale receipts, and daily SEO/rights-issue financing announcements.",
+                "formula": "(CASH_AND_EQUIVALENTS + rolling_sum(SEO_NET_PROCEEDS,120) + rolling_sum(RIGHT_ISSUE_NET_PROCEEDS,120)) / (SHORT_TERM_DEBT + PRESALE_RECEIPTS)",
+                "operators": {
+                  "ROLLING_SUM": "Per stock, trailing 120 A-share trading days including the current observation day; min_periods=1; event amounts are zero on non-event days; only records publicly available on or before the observation date are included; duplicate stages of the same event are counted once at the latest public amount; old events leave the window after 120 trading days."
+                },
+                "inputs": {
+                  "CASH_AND_EQUIVALENTS": "Per stock, latest publicly available consolidated cash and cash equivalents as of the observation date, CNY, quarterly/semiannual/annual report item; use the version released on or before the observation date; missing means the stock is excluded.",
+                  "SHORT_TERM_DEBT": "Per stock, latest publicly available interest-bearing debt due within one year, or short-term borrowings plus the current portion of long-term debt, CNY, report frequency; aligned to the release timestamp available on or before the observation date; missing means the stock is excluded.",
+                  "PRESALE_RECEIPTS": "Per stock, latest publicly available contract liabilities or presale receipts from property sales, CNY, report frequency; aligned to the release timestamp available on or before the observation date; recorded as zero only for companies with no presale business where this is known; missing for a presale company means the stock is excluded.",
+                  "SEO_NET_PROCEEDS": "Per stock, daily event record of net proceeds from completed or announced SEO/private placement, CNY, event date and public announcement timestamp; zero on non-event days; only records available on or before the observation date are used; duplicate stages of the same event are recorded once.",
+                  "RIGHT_ISSUE_NET_PROCEEDS": "Per stock, daily event record of net proceeds from completed or announced rights issue, CNY, event date and public announcement timestamp; zero on non-event days; only records available on or before the observation date are used; duplicate stages of the same event are recorded once."
+                },
+                "daily_update_variables": [
+                  "SEO_NET_PROCEEDS",
+                  "RIGHT_ISSUE_NET_PROCEEDS"
+                ],
+                "daily_change_mechanism": "Each new public SEO/private-placement or rights-issue event on the observation day adds its net proceeds to the 120-trading-day rolling sum; after 120 trading days the amount drops out of the window. New announcements and window expiration therefore change the numerator and the signal; on days without new events the signal may remain unchanged, which is allowed for an event-driven signal.",
+                "low_frequency_dependency": true,
+                "period": "Daily output on A-share trading days; 120-trading-day rolling event window; financial statement inputs aligned to the latest public release available at the observation date; pre-2020 records are not read; insufficient or missing data remain missing and exclude the stock from that day's calculation.",
+                "comparison": "Cross-sectional ratio of cash plus the 120-day cumulative public equity financing net proceeds to short-term debt plus presale receipts; a higher ratio indicates greater financing resilience against the presale cash gap and maturity mismatch.",
+                "expected_direction": 1,
+                "assumptions": [
+                  "Plan 1 failed because WindFieldsUnmapped found no reliable Wind business fields for corporate bond and ABS/CMBS issuance amounts with public timestamps; this revision replaces those unobservable debt/ABS event amounts with observable cash equity financing events from SEO/private placement and rights issues.",
+                  "Corporate bond, ABS/CMBS, REITs, and M&A transaction amounts are omitted because the available catalog does not reliably provide amount plus public timestamp, and M&A consideration may include non-cash components; the factor therefore captures only the observable public equity financing channel and is a partial proxy for total external financing access.",
+                  "Net proceeds from SEO/rights issues are used as the cash financing amount; if only an announced amount is available, the upstream record must use the latest publicly available stage and count the same event once.",
+                  "Presale receipts are set to zero only when the company is known to have no presale business; otherwise missing presale data exclude the stock rather than being filled.",
+                  "Short-term debt is defined as interest-bearing debt due within one year or short-term borrowings plus the current portion of long-term debt; the exact accounting line used must be consistent across stocks and dates.",
+                  "The denominator must be positive for the ratio to be defined; stocks with missing or non-positive denominators are excluded on that observation date.",
+                  "Window expiration mechanically removes old financing events from the rolling sum; this is part of the defined event window and not interpolation or artificial smoothing.",
+                  "Stocks lacking any required input are excluded on that observation date; no coverage is fabricated."
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s16"
+                  },
+                  {
+                    "source_id": "report_s20"
+                  },
+                  {
+                    "source_id": "report_s32"
+                  },
+                  {
+                    "source_id": "report_s33"
+                  },
+                  {
+                    "source_id": "report_s34"
+                  },
+                  {
+                    "source_id": "report_s35"
+                  },
+                  {
+                    "source_id": "report_s38"
+                  },
+                  {
+                    "source_id": "report_s44"
+                  },
+                  {
+                    "source_id": "report_s47"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        },
+        {
+          "number": 3,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "PresaleCashGapFinancingResilience",
+            "entity": "A-share listed stocks with valid latest publicly available cash and cash equivalents, short-term debt, presale receipts or known zero presale receipts, and SEO/rights-issue event data available as of the observation date, with event amounts set to zero on non-event days",
+            "family": "FinancingResilience",
+            "logic": "When presale supervision tightens or existing-home sales expand, presale receipts are delayed or locked until completion, creating a cash gap and maturity mismatch. Firms must replace the delayed presale cash with external financing such as equity refinancing, debt, ABS/CMBS, REITs, or M&A-related capital-market tools. In an industry workout period, financing access differs across firms: firms with higher cash plus recent observable public equity financing relative to short-term debt plus locked presale receipts have better liquidity and refinancing capacity and should be relatively advantaged; firms with low coverage and no observed financing access are more vulnerable. Cross-sectional differences come from each stock's own cash, short-term debt, presale receipts, and daily SEO/rights-issue financing announcements.",
+            "formula": "(CASH_AND_EQUIVALENTS + rolling_sum(SEO_NET_PROCEEDS,120) + rolling_sum(RIGHT_ISSUE_NET_PROCEEDS,120)) / (SHORT_TERM_DEBT + PRESALE_RECEIPTS)",
+            "operators": {
+              "ROLLING_SUM": "Per stock, trailing 120 A-share trading days including the current observation day; min_periods=1; event amounts are zero on non-event days; only records publicly available on or before the observation date are included; duplicate stages of the same event are counted once at the latest public amount; old events leave the window after 120 trading days."
+            },
+            "inputs": {
+              "CASH_AND_EQUIVALENTS": "Per stock, latest publicly available consolidated cash and cash equivalents as of the observation date, CNY, quarterly/semiannual/annual report item from AShareCashFlow or AShareBalanceSheet; use the version released on or before the observation date; missing means the stock is excluded.",
+              "SHORT_TERM_DEBT": "Per stock, latest publicly available interest-bearing debt due within one year, or short-term borrowings plus the current portion of long-term debt, CNY, report frequency from AShareBalanceSheet; aligned to the release timestamp available on or before the observation date; missing means the stock is excluded.",
+              "PRESALE_RECEIPTS": "Per stock, latest publicly available contract liabilities or presale receipts from property sales, CNY, report frequency from AShareBalanceSheet; aligned to the release timestamp available on or before the observation date; recorded as zero only for companies with no presale business where this is known; missing for a presale company means the stock is excluded.",
+              "SEO_NET_PROCEEDS": "Per stock, daily event record of net proceeds from completed or announced SEO/private placement, CNY, event date and public announcement timestamp from AShareSEO; zero on non-event days; only records available on or before the observation date are used; duplicate stages of the same event are recorded once at the latest public amount.",
+              "RIGHT_ISSUE_NET_PROCEEDS": "Per stock, daily event record of net proceeds from completed or announced rights issue, CNY, event date and public announcement timestamp from AShareRightIssue; zero on non-event days; only records available on or before the observation date are used; duplicate stages of the same event are recorded once at the latest public amount."
+            },
+            "daily_update_variables": [
+              "SEO_NET_PROCEEDS",
+              "RIGHT_ISSUE_NET_PROCEEDS"
+            ],
+            "daily_change_mechanism": "Each new public SEO/private-placement or rights-issue event on the observation day adds its net proceeds to the 120-trading-day rolling sum; after 120 trading days the amount drops out of the window. New announcements and window expiration therefore change the numerator and the signal; on days without new events the signal may remain unchanged, which is allowed for an event-driven signal.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; 120-trading-day rolling event window; financial statement inputs aligned to the latest public release available at the observation date; pre-2020 records are not read; insufficient or missing data remain missing and exclude the stock from that day's calculation.",
+            "comparison": "Cross-sectional ratio of cash plus the 120-day cumulative public equity financing net proceeds to short-term debt plus presale receipts; a higher ratio indicates greater financing resilience against the presale cash gap and maturity mismatch.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Plan 1 failed because WindFieldsUnmapped found no reliable Wind business fields for corporate bond and ABS/CMBS issuance amounts with public timestamps; this revision replaces those unobservable debt/ABS event amounts with observable cash equity financing events from SEO/private placement and rights issues.",
+              "Corporate bond, ABS/CMBS, REITs, and M&A transaction amounts are omitted because the available catalog does not reliably provide amount plus public timestamp, and M&A consideration may include non-cash components; the factor therefore captures only the observable public equity financing channel and is a partial proxy for total external financing access.",
+              "Net proceeds from SEO/rights issues are used as the cash financing amount; if only an announced amount is available, the upstream record must use the latest publicly available stage and count the same event once.",
+              "Presale receipts are set to zero only when the company is known to have no presale business; otherwise missing presale data exclude the stock rather than being filled.",
+              "Short-term debt is defined as interest-bearing debt due within one year or short-term borrowings plus the current portion of long-term debt; the exact accounting line used must be consistent across stocks and dates.",
+              "The denominator must be positive for the ratio to be defined; stocks with missing or non-positive denominators are excluded on that observation date.",
+              "Window expiration mechanically removes old financing events from the rolling sum; this is part of the defined event window and not interpolation or artificial smoothing.",
+              "Stocks lacking any required input are excluded on that observation date; no coverage is fabricated."
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0006",
+              "candidate_0007"
+            ],
+            "adjustment": "Plan 1 failed WindFieldsUnmapped for CORPORATE_BOND_ISSUE_AMOUNT and ABS_CMBS_ISSUE_AMOUNT. Plan 2 replaced those unobservable debt/ABS event amounts with SEO/private-placement and rights-issue net proceeds but was rejected for missing adjustment. Plan 3 keeps the same economic mechanism, name, candidate_ids, and formula as plan 2 and explicitly records the adjustment: use AShareSEO and AShareRightIssue net proceeds with public announcement timestamps as the observable daily financing events; omit corporate bond, ABS/CMBS, REITs, and M&A amounts because the Wind catalog does not reliably provide amount plus public timestamp, and M&A consideration may be non-cash. Cash, short-term debt, and presale receipts remain the low-frequency coverage denominator. No stock filter or new mechanism is introduced.",
+            "definition_sha256": "7c2376ff634fd627ae9e83ece5bc86f9ec274f5d2a1a88b4bd6efe8523922d34"
+          },
+          "adjustment": "Plan 1 failed WindFieldsUnmapped for CORPORATE_BOND_ISSUE_AMOUNT and ABS_CMBS_ISSUE_AMOUNT. Plan 2 replaced those unobservable debt/ABS event amounts with SEO/private-placement and rights-issue net proceeds but was rejected for missing adjustment. Plan 3 keeps the same economic mechanism, name, candidate_ids, and formula as plan 2 and explicitly records the adjustment: use AShareSEO and AShareRightIssue net proceeds with public announcement timestamps as the observable daily financing events; omit corporate bond, ABS/CMBS, REITs, and M&A amounts because the Wind catalog does not reliably provide amount plus public timestamp, and M&A consideration may be non-cash. Cash, short-term debt, and presale receipts remain the low-frequency coverage denominator. No stock filter or new mechanism is introduced.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "crncy_code",
+                  "cash_cash_equ_end_period"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "crncy_code",
+                  "st_borrow",
+                  "non_cur_liab_due_within_1y",
+                  "adv_from_cust"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareSEO",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "event_id",
+                  "s_fellow_collection",
+                  "exp_collection",
+                  "expense",
+                  "s_fellow_date",
+                  "s_fellow_offeringdate",
+                  "s_fellow_progress",
+                  "s_fellow_type",
+                  "crncy_code"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareRightIssue",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_rightsissue_netcollection",
+                  "s_expected_fund_raising",
+                  "s_rightsissue_exdividenddate",
+                  "s_rightsissue_anncedate",
+                  "s_rightsissue_resultdate",
+                  "s_rightsissue_progress",
+                  "crncy_code"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: AShareRightIssue 未收录字段：crncy_code"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "REITsAssetRecyclingCapacity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "REITsAssetRecyclingCapacity",
+            "entity": "A-share listed companies with positive investment property and valid REITs event records as of the observation date",
+            "family": "AssetRecycling",
+            "logic": "When presale cash is delayed and financing is constrained, firms holding stable-income existing real estate assets can use REITs or real estate private funds to raise equity and exit assets. Firms with larger recent REITs issuance, approval, or expansion events relative to their investment property base can recycle capital, reduce leverage, and improve asset turnover; firms without such events remain more dependent on other financing. Cross-sectional differences come from each stock's own REITs event amounts and investment property base.",
+            "formula": "rolling_sum(REITS_EVENT_AMOUNT,120) / INVESTMENT_PROPERTY",
+            "operators": {
+              "ROLLING_SUM": "Per stock, trailing 120 A-share trading days including the current observation day; min_periods=1; event amounts are zero on non-event days; only records publicly available on or before the observation date are included; each REITs event is recorded once at its latest public stage; old events leave the window after 120 trading days."
+            },
+            "inputs": {
+              "REITS_EVENT_AMOUNT": "Per stock, daily event record of announced, approved, or issued REITs initial issuance or expansion amount, CNY, event date and public announcement timestamp; zero on non-event days; only records available on or before the observation date are used; each REITs event is recorded once at its latest public stage to avoid double counting.",
+              "INVESTMENT_PROPERTY": "Per stock, latest publicly available investment property book value as of the observation date, CNY, report frequency; aligned to the release timestamp available on or before the observation date; missing or non-positive values mean the stock is excluded."
+            },
+            "daily_update_variables": [
+              "REITS_EVENT_AMOUNT"
+            ],
+            "daily_change_mechanism": "Each new REITs issuance, approval, or expansion event on the observation day adds its amount to the 120-day rolling sum; after 120 trading days the amount drops out of the window. New announcements and window expiration change the numerator and the signal; on days without new events the signal may remain unchanged, which is allowed for an event-driven signal.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; 120-trading-day rolling event window; investment property aligned to the latest public release available at the observation date; pre-2020 records are not read; insufficient or missing data remain missing and exclude the stock from that day's calculation.",
+            "comparison": "Cross-sectional ratio of the 120-day cumulative REITs event amount to the latest investment property book value; a higher ratio indicates greater capacity to recycle existing assets through REITs.",
+            "expected_direction": 1,
+            "assumptions": [
+              "REITs event amounts are extracted from company announcements and recorded once per event at the latest public stage; approvals without disclosed amounts are not imputed.",
+              "Investment property book value is used as the asset base because it is a public accounting measure of securitizable real estate exposure; missing or zero values exclude the stock.",
+              "REIT secondary-market price returns are not used because mapping a listed REIT price directly to each A-share issuer is not universally available; the issuance/expansion event is a more direct asset-recycling proxy.",
+              "Window expiration mechanically removes old REITs events from the rolling sum; this is part of the defined event window and not interpolation or artificial smoothing.",
+              "Stocks lacking any required input are excluded on that observation date; no coverage is fabricated."
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "fb7acaa3c5487df6c90ab082c7f74852083535bbbfc8922d52d944942907c514"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "REITS_EVENT_AMOUNT: wind_catalog 中未找到 REITs 首次发行或扩募金额及公告时点的业务字段"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：REITS_EVENT_AMOUNT: wind_catalog 中未找到 REITs 首次发行或扩募金额及公告时点的业务字段"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "REITsAssetRecyclingCapacity",
+            "entity": "具备投资性房地产、总负债和日市值有效数据的股票",
+            "family": "AssetRecycling",
+            "logic": "现房销售回款延迟和融资约束下，持有可证券化存量不动产的企业可通过REITs或不动产私募基金获得权益融资并退出资产，从而降低杠杆、改善周转。企业投资性房地产账面价值相对其当前企业价值越高，单位企业价值对应的可证券化资产基础越大，通过REITs盘活资产所能释放的融资与估值空间越大。个股差异来自各公司自身的投资性房地产、总负债和每日总市值；日市值变化使同一资产基础下的相对盘活空间逐日更新，财务字段仅在公告可得后更新。",
+            "formula": "INVESTMENT_PROPERTY / (MARKET_CAP + TOTAL_LIABILITIES)",
+            "operators": {},
+            "inputs": {
+              "INVESTMENT_PROPERTY": "每只股票最近一期公开可得的投资性房地产账面价值，人民币元，报告期频率；按观察日之前已公告的版本对齐；缺失或非正值视为无效并从当日计算中剔除。",
+              "MARKET_CAP": "每只股票观察日收盘总市值，人民币元，日频；由当日收盘价与总股本计算，反映当日市场对企业价值的定价；缺失或分母非正时从当日计算中剔除。",
+              "TOTAL_LIABILITIES": "每只股票最近一期公开可得的负债合计，人民币元，报告期频率；按观察日之前已公告的版本对齐；缺失值从当日计算中剔除。"
+            },
+            "daily_update_variables": [
+              "MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每个A股交易日收盘总市值更新，改变分母（总市值+总负债），从而改变同一投资性房地产资产基础对应的相对盘活空间；因此每日新增市值观测会改变信号值。投资性房地产和总负债仅在新的定期报告公告可得后更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；日收盘市值当日更新；投资性房地产和总负债按观察日实际可得的最新公告版本对齐；2020-01-01之前原始记录不读取；窗口或字段不足时保留缺失并剔除该股当日计算。",
+            "comparison": "横截面比较每只股票最新投资性房地产账面价值与当前企业价值（日总市值加最新总负债）的比率；比率越高表示单位企业价值对应的可证券化不动产资产基础越大，REITs盘活存量资产的相对空间越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "投资性房地产账面价值被用作可证券化存量不动产敞口的会计代理；该字段不能完全刻画资产质量、现金流分派率或实际REITs合格性，因此该因子是可证券化资产基础相对企业价值的容量代理，而非实际发行事件计数。",
+              "总市值加总负债被用作简化的企业价值代理，用于把可证券化资产基础与当前市场定价和杠杆结构放在同一尺度上比较。",
+              "上一方案使用的REITs首次发行或扩募金额及公告时点字段在Wind目录中无法映射，因此改用公开财务资产基础与日市值构造统一可计算的容量口径，避免虚构REITs事件金额。",
+              "分母小于等于零或任一输入缺失时，该股票在当日不参与计算；不进行插值、不回填未来公告版本，也不虚构覆盖。",
+              "投资性房地产和总负债按观察日之前已公开的最新报告期版本对齐；同一报告期后续更正版本仅在公告可得后替换。"
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "adjustment": "上一方案因REITS_EVENT_AMOUNT在Wind目录中无法映射而失败。本方案保留REITs盘活存量资产、拓宽权益融资和改善周转的核心机制，但改用可得的投资性房地产账面价值、总负债和日总市值构造可证券化资产基础相对企业价值的容量比率；日市值提供真实日频变化，避免依赖无法获得的REITs发行/扩募金额字段。",
+            "definition_sha256": "bafcbea51acaf4a968503c0180158c89c30ef83bb376a6ab42a7c567e107affb"
+          },
+          "adjustment": "上一方案因REITS_EVENT_AMOUNT在Wind目录中无法映射而失败。本方案保留REITs盘活存量资产、拓宽权益融资和改善周转的核心机制，但改用可得的投资性房地产账面价值、总负债和日总市值构造可证券化资产基础相对企业价值的容量比率；日市值提供真实日频变化，避免依赖无法获得的REITs发行/扩募金额字段。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "object_id",
+                  "opdate",
+                  "invest_real_estate",
+                  "tot_liab"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv",
+                  "s_dq_close_today",
+                  "tot_shr_today"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "现房销售回款延迟和融资约束下，持有可证券化存量不动产的企业可通过REITs或不动产私募基金获得权益融资并退出资产，从而降低杠杆、改善周转。企业投资性房地产账面价值相对其当前企业价值越高，单位企业价值对应的可证券化资产基础越大，通过REITs盘活资产所能释放的融资与估值空间越大。个股差异来自各公司自身的投资性房地产、总负债和每日总市值；日市值变化使同一资产基础下的相对盘活空间逐日更新，财务字段仅在公告可得后更新。",
+      "formula": "INVESTMENT_PROPERTY / (MARKET_CAP + TOTAL_LIABILITIES)",
+      "daily_update_variables": [
+        "MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每个A股交易日收盘总市值更新，改变分母（总市值+总负债），从而改变同一投资性房地产资产基础对应的相对盘活空间；因此每日新增市值观测会改变信号值。投资性房地产和总负债仅在新的定期报告公告可得后更新。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持REITs和不动产私募基金盘活存量资产、拓宽房企权益融资渠道，持有优质租赁住房、城市更新和商业不动产的企业融资与周转能力提升。日频或事件日可用REITs发行、审批、扩募公告及REITs二级市场价格变化刻画资产退出和估值；截面可按公司可证券化资产规模、资产类型、发行进度和资产负债压力区分。",
+          "generalization": {
+            "core_mechanism": "现房销售和融资约束下，REITs或不动产私募基金提供权益融资和存量资产退出渠道，持有优质租赁住房、城市更新、商业不动产等资产的企业融资与周转能力提升。",
+            "generalized_logic": "适用于持有可证券化不动产资产的上市公司及已上市REITs；用个股REITs发行、扩募、审批事件和底层资产价格变化构造事件驱动截面。",
+            "removed_constraints": [
+              "解除仅限中国REITs试点和特定资产类型，保留可证券化存量资产盘活机制。",
+              "解除政策文件表述，迁移至其他市场REITs或私募基金事件。",
+              "解除行业整体投资加快作为唯一结果，保留个股资产退出能力差异。 "
+            ],
+            "retained_constraints": [
+              "企业持有可产生稳定现金流的存量不动产是必要条件。",
+              "REITs或私募基金提供权益融资或退出渠道是核心。",
+              "发行、扩募、审批事件和资产价格是每日或事件日新信息。"
+            ],
+            "proxies": [
+              "日频REITs价格、成交和扩募公告；仅覆盖有REITs或相关资产的公司。",
+              "公司公告的REITs发行、审批、扩募事件。",
+              "低频投资性房地产、租赁住房、城市更新项目储备和净现金流分派率。"
+            ],
+            "daily_driver": "每日新增的REITs发行、审批、扩募公告及REITs二级市场价格变化。",
+            "cross_section": "公司可证券化资产规模与质量、REITs发行进度、资产负债压力和资产类型。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"使用交易日历与全部证券做笛卡尔积构造面板，导致未上市、无行情或财务数据缺失的日期也生成记录，且最终未剔除因子为 NaN 的行；这违反了“按每日有效数据确定计算对象”和“缺失或非正值视为无效并从当日计算中剔除”的口径。应基于实际行情记录构造日频面板，并在输出前仅保留 MARKET_CAP、TOTAL_LIABILITIES、INVESTMENT_PROPERTY 均有效且分母为正的观测，避免用全量交叉连接制造无效行。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"使用交易日历与全部证券做笛卡尔积构造面板，导致未上市、无行情或财务数据缺失的日期也生成记录，且最终未剔除因子为 NaN 的行；这违反了“按每日有效数据确定计算对象”和“缺失或非正值视为无效并从当日计算中剔除”的口径。应基于实际行情记录构造日频面板，并在输出前仅保留 MARKET_CAP、TOTAL_LIABILITIES、INVESTMENT_PROPERTY 均有效且分母为正的观测，避免用全量交叉连接制造无效行。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "资产负债表未按合并报表口径筛选 `statement_type`，而是在同一证券/报告期/公告日按 `object_id`、`statement_type` 等字符串排序后任意保留最后一条，可能取到母公司报表或混用不同报表口径，导致投资性房地产和总负债取值错误。应先统一筛选 Wind 合并报表类型，并在同一报表口径内做版本对齐；若该枚举映射无法确认则应报 MAPPING，不能任意去重。；日频 MARKET_CAP 直接取 `s_val_mv`，未按人民币元口径用收盘价×总股本计算或做单位换算；若 Wind 市值字段为万元，而投资性房地产和总负债为元，分母量纲不一致会系统性扭曲因子。应按字段单位统一换算为元，或按声明用收盘价×总股本计算并处理其单位，同时在 `s_val_mv` 缺失时允许按声明字段补算。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "MARKET_CAP 被实现为收盘价×总股本，缺失时用 s_val_mv 补算，但因子定义明确要求 MARKET_CAP 由当日收盘价与总股本计算，缺失或分母非正时应剔除；使用 s_val_mv 属于擅自更换代理，会改变输入口径。应删除 s_val_mv 补算逻辑，仅保留收盘价×总股本（按正确单位换算），无法计算时置为缺失并剔除。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "ccdff095a8826f5a6af5d971369c56b2215d25914f456682f2d3172e486cbae6",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T102018_363618Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "ccdff095a8826f5a6af5d971369c56b2215d25914f456682f2d3172e486cbae6",
+    "source_line_count": 253,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 3,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "14_500056218_20260829_6138561675104688871.md",
+  "source_index": 84
+}

@@ -1,0 +1,185 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  3_533320_20260831161000_4171016485122865063.md
+研报编号  253 / 500
+开始时间  2026-12-18 16:06:07
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[16:06:07] 原文读取完成  6,896 字符（全文读取）
+[16:07:24] Discover  进入审核 12 个
+[16:09:20] Generalize_Review  审核通过 3 个
+[16:11:01] Quantify  完成量化 3 个
+
+最终因子
+  01. AnnouncedDividendYield
+  02. MaterialCostShockRelativeAdvantage
+  03. PropertyConsumptionDemandExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  293.52 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+[Wind 字段目录] 3 个因子，5 张表，169 个字段
+
+  [通过] AnnouncedDividendYield
+         → AShareDividend、AShareEODPrices、AShareEXRightDividendRecord
+
+  [通过] MaterialCostShockRelativeAdvantage
+         → AShareEODPrices、AShareIncome、AShareSWIndustriesClass
+
+  [通过] PropertyConsumptionDemandExposure
+         → AShareEODPrices、AShareSWIndustriesClass
+
+[自动分组] 3 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  AnnouncedDividendYield
+    [方案 1/3] Quantify ✓
+      候选表：AShareDividend、AShareEXRightDividendRecord、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  MaterialCostShockRelativeAdvantage
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareSWIndustriesClass、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  PropertyConsumptionDemandExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareSWIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 3｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 57.96 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] AnnouncedDividendYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] AnnouncedDividendYield  字段映射  ReviewBlocked: `s_div_progress` 已提供但未做任何映射或过滤，取消、未通过或未实施的现金分红方案也可能进入 DPS_LTM，与“已公告且可确认的现金分红”不一致；需补充有效状态映射或明确数据仅含有效方案后再计算。
+  因子耗时  387.22 秒
+
+[因子 2/3] MaterialCostShockRelativeAdvantage
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] MaterialCostShockRelativeAdvantage  Python 生成  语义评价，详见 factor.json
+  因子耗时  803.70 秒
+
+[因子 3/3] PropertyConsumptionDemandExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  736.99 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1928.02 秒
+
+四、全量因子计算
+================================================================
+[16:44:07] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] PropertyConsumptionDemandExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] PropertyConsumptionDemandExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  85.60 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 153,379  输出 408,937  合计 562,316
+  总耗时      2365.36 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[14:01:01] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] PropertyConsumptionDemandExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+  [失败] PropertyConsumptionDemandExposure  MemoryError:
+
+  [阶段耗时] 四、全量因子计算  0.83 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 153,379  输出 408,937  合计 562,316
+  总耗时      0.87 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[20:41:29] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] PropertyConsumptionDemandExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] PropertyConsumptionDemandExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  82.71 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 153,379  输出 408,937  合计 562,316
+  总耗时      82.73 秒
+================================================================

@@ -1,0 +1,94 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  9_cde45a3983bc1324a48bad53f31b7f17_3924198780697977293.md
+研报编号  494 / 500
+开始时间  2026-12-19 20:50:06
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[20:50:06] 原文读取完成  76,610 字符（全文读取）
+[20:52:16] Discover  进入审核 22 个
+[20:56:03] Generalize_Review  审核通过 11 个
+[20:57:28] Quantify  完成量化 1 个
+
+最终因子
+  01. CyclicalValuationGrowthResonance
+
+  [阶段耗时] 一、投资逻辑挖掘  442.08 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+
+[通过] 第 1 组 · 1 个因子 · 4 张表
+  因子：CyclicalValuationGrowthResonance
+  表名：AShareCapitalization, AShareEODPrices, AShareIssuingDatePredict,
+        AShareTTMAndMRQ
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  CyclicalValuationGrowthResonance
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODDerivativeIndicator、AShareTTMHistory
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案因 AShareTTMHistory 在 Oracle 预检中报 ORA-00942（表或视图不存在）失败。本次保留原经济机制、名称和 candidate_0019，不再依赖 AShareTTMHistory 与 AShareEODDerivativeIndicator 的 PE_TTM 字段；改用 AShareTTMAndMRQ 提供 TTM 归母净利润及上年同期快照，并用 AShareEODPrices 未复权收盘价 × AShareCapitalization 总股本 / NET_PROFIT_TTM 构造 PE_TTM。公式、窗口和比较口径不变，仅更换物理实现路径。
+      候选表：AShareEODPrices、AShareCapitalization、AShareTTMAndMRQ
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：候选表 AShareTTMAndMRQ 的目录字段中未提供公告日期（ann_dt）或可表达实际可得时点的业务日期，无法按观察日已披露版本对齐 NET_PROFIT_TTM 与 NET_PROFIT_TTM_PRIOR_YEAR；opdate 为更新日期，不能替代公告日。
+      补选后：AShareEODPrices、AShareCapitalization、AShareTTMAndMRQ、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 247.72 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] CyclicalValuationGrowthResonance
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] CyclicalValuationGrowthResonance  Python 生成  语义评价，详见 factor.json
+  因子耗时  3551.45 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3551.50 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 22  审核通过 11  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 286,208  输出 633,743  合计 919,951
+  总耗时      4241.32 秒
+================================================================

@@ -1,0 +1,217 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056269_20260831_86602717693044427.md
+研报编号  100 / 500
+开始时间  2026-12-17 18:48:48
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[18:48:48] 原文读取完成  10,634 字符（全文读取）
+[18:49:16] Discover  进入审核 9 个
+[18:51:20] Generalize_Review  审核通过 7 个
+[18:53:59] Quantify  完成量化 5 个
+
+最终因子
+  01. AdjustedEarningsYield
+  02. NonRecurringEarningsMispricing
+  03. QuarterlyEarningsAcceleration
+  04. RevenueCostControlQuality
+  05. TaxRateShockReversal
+
+  [阶段耗时] 一、投资逻辑挖掘  310.70 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 5 个因子
+
+  [通过] AdjustedEarningsYield
+         → AShareEODDerivativeIndicator、AShareEODPrices、AShareFinancialIndicator
+
+  [通过] NonRecurringEarningsMispricing
+         → AShareEODPrices、AShareIncome
+
+  [通过] QuarterlyEarningsAcceleration
+         → AShareEODPrices、AShareFinancialIndicator、AShareIndustriesClass
+
+  [通过] RevenueCostControlQuality
+         → AShareEODPrices、AShareFinancialIndicator、AShareIncome、AShareIndustriesClass
+
+  [通过] TaxRateShockReversal
+         → AShareEODPrices、AShareIncome
+
+[自动分组] 5 个因子 → 4 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/4 组] 1 个因子
+
+  AdjustedEarningsYield
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/4 组] 2 个因子
+
+  NonRecurringEarningsMispricing
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：Plan 3 adjustment: removed the unavailable MARKET_DAILY_RETURN input and replaced the external broad-market index benchmark in CAR_SINCE_ANNOUNCEMENT with the equal-weighted cross-sectional average of eligible stocks' STOCK_DAILY_RETURN on the same trading day. Basis: the Wind catalog lacks a field for A-share broad-market index daily return, while the report's mechanism requires a market-adjusted post-announcement abnormal return; the equal-weighted eligible-stock average is a transparent daily…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  TaxRateShockReversal
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 replaces the unavailable market index daily return field with CS_MEAN(STOCK_DAILY_RETURN), an equal-weighted cross-sectional mean of stock daily returns, as the market benchmark. This resolves the WindFieldsUnmapped error while retaining the tax-shock reversal mechanism, candidate coverage, event window, and all other definitions.
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/4 组] 1 个因子
+
+  QuarterlyEarningsAcceleration
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。
+
+    [方案 2/3] Quantify ✓
+      调整：将上一版不可映射的 MARKET_DAILY_RETURN 替换为基于 AShareEODPrices 个股日收益与 AShareIndustriesClass 行业代码逐日计算的行业等权平均收益，异常收益改为个股日收益减所属行业当日等权平均收益；其余财务加速机制、窗口和排序口径不变。依据：Wind 目录未提供全市场宽基指数日收益率字段，而行业基准可由可得字段逐股计算并保留公告后异常收益的经济含义。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/4 组] 1 个因子
+
+  RevenueCostControlQuality
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供可表达 A股全市场宽基指数日收益率（MARKET_DAILY_RETURN）的字段或表；该变量为公式必需，故 mapping 返回空数组。
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案将公告后异常收益定义为个股日收益减 A股全市场宽基指数日收益，但 Wind 目录无法确认可表达该指数日收益的字段或表，导致映射失败。本次保持 RevenueCostControlQuality 名称、candidate_0002 及收入增长与成本费用管控改善扣非净利率、若市场反应不足则后续修正的经济机制不变，将异常收益基准改为同日同行业股票等权日收益率，使用个股日收益和行业分类即可逐股计算；该调整解决字段缺失，不改变机制和比较方向。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 5 个因子｜首方案通过 1｜重构通过 4｜跳过 0｜失败 0
+[阶段耗时] 703.23 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/5] AdjustedEarningsYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  470.46 秒
+
+[因子 2/5] NonRecurringEarningsMispricing
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] NonRecurringEarningsMispricing  字段映射  ReviewBlocked: statement_type 的 408001000 和 s_dq_tradestatus 的 1/0 是硬编码猜测，映射未给出编码含义，可能误删有效财务/行情记录；应使用明确的 Wind 映射，或对未知枚举不擅自过滤/置缺失。
+  因子耗时  920.40 秒
+
+[因子 3/5] QuarterlyEarningsAcceleration
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  706.49 秒
+
+[因子 4/5] RevenueCostControlQuality
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] RevenueCostControlQuality  审核回复格式  ReviewBlocked: RD-Agent 审核回复格式无法识别，未放行
+  因子耗时  826.05 秒
+
+[因子 5/5] TaxRateShockReversal
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] TaxRateShockReversal  Python 生成  静态校验，详见 factor.json
+  因子耗时  707.29 秒
+
+已保存 2 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3630.75 秒
+
+四、全量因子计算
+================================================================
+[20:06:13] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] AdjustedEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [Wind 全量取数] AShareEODDerivativeIndicator__trade_dt，12592416 行
+    [Wind 全量取数] AShareFinancialIndicator__ann_dt，91552 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 6,357,463 行  缺失率 23.93%  最高同值占比 0.00%
+  数据读取  1588.67 秒（含缓存）
+  输出文件  AdjustedEarningsYield_factor_values.parquet  8,357,003 行
+  Python 计算  149.622 秒
+  [成功]
+
+[因子 2/2] QuarterlyEarningsAcceleration
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareFinancialIndicator__ann_dt，91552 行
+    [Wind 全量取数] AShareEODPrices__trade_dt，8354131 行
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 1,789,167 行  缺失率 78.58%  最高同值占比 0.00%
+  数据读取  315.73 秒（含缓存）
+  输出文件  QuarterlyEarningsAcceleration_factor_values.parquet  8,354,131 行
+  Python 计算  74.532 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  2165.44 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 9  审核通过 7  量化 5
+  代码生成    保存 2  跳过 1  失败 2
+  因子计算    成功 2  复用 0  失败 0
+  Token用量   输入 468,614  输出 832,405  合计 1,301,019
+  总耗时      6810.17 秒
+================================================================

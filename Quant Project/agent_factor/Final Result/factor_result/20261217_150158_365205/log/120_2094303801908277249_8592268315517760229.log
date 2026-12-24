@@ -1,0 +1,136 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  120_2094303801908277249_8592268315517760229.md
+研报编号  23 / 500
+开始时间  2026-12-17 15:37:18
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:37:19] 原文读取完成  8,783 字符（全文读取）
+[15:38:31] Discover  进入审核 10 个
+[15:40:44] Generalize_Review  审核通过 4 个
+[15:43:10] Quantify  完成量化 3 个
+
+最终因子
+  01. DivestedLossRemovalTurnaround
+  02. PerformanceCompensationShortfallRisk
+  03. PrivatePlacementAcquisitionScale
+
+  [阶段耗时] 一、投资逻辑挖掘  351.76 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+
+  [通过] DivestedLossRemovalTurnaround
+         → AShareEODDerivativeIndicator、AShareIncome、AShareRestructuringEvents
+
+  [未通过] PerformanceCompensationShortfallRisk
+         → 未匹配到表
+
+  [通过] PrivatePlacementAcquisitionScale
+         → AShareEODDerivativeIndicator、AShareIssuingDatePredict、AShareRestructuringEvents、AShareSEO
+
+[自动分组] 3 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  DivestedLossRemovalTurnaround
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 DIVESTED_SEGMENT_NET_PROFIT 对应的置出资产/业务最近一个完整会计年度净利润字段；AShareRestructuringEvents 仅有交易总价值、注入资产净资产/预测净利润等，不是置出资产历史净利润，无法按公式计算。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 attempted to measure the divested segment's historical net loss, but Wind has no such field. This revision keeps the event-driven loss-removal/turnaround mechanism but replaces the unobservable segment loss with an observable proxy: positive year-on-year improvement in consolidated TTM net profit attributable to parent for firms with a completed divestiture, scaled by daily total market cap. The event indicator requires a completed divestiture and at least one post-completion financial re…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✓
+      调整：Plan 2 used AShareTTMHistory for TTM net profit and prior-year TTM base, but Oracle SQL precheck failed with ORA-00942 table or view does not exist. This revision keeps the same economic mechanism and event/market-cap scaling but changes the physical implementation: use the latest available reported net profit attributable to parent and the same-period prior-year snapshot from AShareIncome/AShareFinancialIndicator, aligned point-in-time by announcement date, instead of TTM history. Event status …
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  PerformanceCompensationShortfallRisk
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 COMPENSATION_AMOUNT 对应的并购标的未达业绩承诺触发的应补偿或已收现金补偿金额结构化字段；AShareMajorEvent 仅有事件内容文本/类型代码，wind_catalog 中无业绩承诺补偿明细金额字段，无法按定义提取。
+
+    [方案 2/3] Quantify ✓
+      调整：原计划使用补偿金额/市值，但Wind无结构化补偿金额字段；改用业绩承诺净利润与实际净利润的缺口/市值。依据：原文披露承诺净利润与实际净利润的缺口，补偿金额由缺口按协议计算，缺口是更直接且可得的机制变量。
+    Wind_Mapping ✗
+      原因：缺少 COMMITMENT_PROFIT 对应的并购业绩承诺约定净利润结构化字段；AShareMajorEvent 仅有事件内容文本/类型代码，不能直接提供承诺净利润。；缺少 ACTUAL_PROFIT 对应的该笔业绩承诺承诺期经审计实际归母净利润结构化字段；AShareRestructuringEvents.estimatednetprofit 是预测净利润，不是业绩承诺约定净利润或标的实际净利润，不能按定义计算承诺缺口。
+
+    [方案 3/3] Quantify ✗
+      原因：无法按原机制构造可计算因子：Wind 目录缺少并购业绩承诺约定净利润、对应承诺期经审计实际归母净利润及业绩承诺补偿金额的结构化字段；AShareMajorEvent 仅有事件文本或类型代码，不能提供缺口或补偿金额，AShareRestructuringEvents.estimatednetprofit 是预测净利润而非业绩承诺或实际净利润。若仅用事件是否发生构造 0/1 信号，会丢失原文强调的补偿/缺口相对市值规模这一核心风险暴露，且无法形成有经济依据的日频截面差异，因此拒绝。
+    [跳过] 3 个量化方案均无法匹配
+
+[第 3/3 组] 1 个因子
+
+  PrivatePlacementAcquisitionScale
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."EVENT_ID": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：方案1的SQL预检因 AShareRestructuringEvents/AShareSEO 中 EVENT_ID 字段不存在（ORA-00904: W.EVENT_ID invalid identifier）失败。本方案移除 event_id 及基于 event_id 的表连接，改为按 s_info_windcode 与观察日、公告日/进度字段在个股-日期层面聚合 AShareRestructuringEvents.totalvaluedeals；若需补充定增收购，用 AShareSEO.s_fellow_objective 识别用途并以 s_fellow_collection 或 exp_collection 作金额代理，连接仅按 s_info_windcode 和公告日期/可得日期，不依赖 event_id。公式仍为活跃收购对价/日市值，保持名称、候选和经济机制不变。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 0｜重构通过 2｜跳过 1｜失败 0
+[阶段耗时] 500.55 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] DivestedLossRemovalTurnaround
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] DivestedLossRemovalTurnaround  Python 生成  语义评价，详见 factor.json
+  因子耗时  580.82 秒
+
+[因子 2/2] PrivatePlacementAcquisitionScale
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] PrivatePlacementAcquisitionScale  字段映射  ReviewBlocked: 事件识别和活跃状态没有按定义使用 AShareRestructuringEvents 的 progress、is_m_a、type、purpose 等字段，无法区分定增/资产注入收购与非收购重组，也无法在完成/终止/取消时结束事件；需先补齐 Wind 进度/类型/用途枚举映射并按公告可得版本判断。
+  因子耗时  273.55 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  854.40 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 4  量化 3
+  代码生成    保存 0  跳过 2  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 293,352  输出 272,398  合计 565,750
+  总耗时      1706.72 秒
+================================================================

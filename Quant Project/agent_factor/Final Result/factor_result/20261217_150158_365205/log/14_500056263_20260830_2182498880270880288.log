@@ -1,0 +1,527 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056263_20260830_2182498880270880288.md
+研报编号  97 / 500
+开始时间  2026-12-17 18:39:58
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[18:39:58] 原文读取完成  78,988 字符（全文读取）
+[18:42:30] Discover  进入审核 27 个
+[18:46:01] Generalize_Review  审核通过 15 个
+[18:49:08] Quantify  完成量化 12 个
+
+最终因子
+  01. China_Credit_Impulse_Exposure
+  02. China_Short_Rate_Liquidity_Exposure
+  03. Coking_Coal_Cost_Support_Exposure
+  04. Copper_Inventory_Mismatch_Exposure
+  05. Infrastructure_Policy_Lag_Exposure
+  06. Oil_Geopolitical_Premium_Exposure
+  07. PPI_Reflation_Cyclical_Exposure
+  08. Pork_Oil_CPI_Consumption_Exposure
+  09. RealEstate_Presale_Financing_Exposure
+  10. TMT_Dividend_Crowding_Exposure
+  11. USD_Rate_Sensitive_Exposure
+  12. US_Export_Container_Exposure
+
+  [阶段耗时] 一、投资逻辑挖掘  550.02 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 12 个因子
+
+  [通过] China_Credit_Impulse_Exposure
+         → AShareBalanceSheet、AShareEODPrices、AShareIndustriesClass、AShareIndustriesCode
+
+  [通过] China_Short_Rate_Liquidity_Exposure
+         → AShareBalanceSheet、AShareMarginTradeSum
+
+  [通过] Coking_Coal_Cost_Support_Exposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesCode、AShareSWIndustriesClass、AShareSalesSegment
+
+  [未通过] Copper_Inventory_Mismatch_Exposure
+         → 未匹配到表
+
+  [未通过] Infrastructure_Policy_Lag_Exposure
+         → 未匹配到表
+
+  [未通过] Oil_Geopolitical_Premium_Exposure
+         → 未匹配到表
+
+  [通过] PPI_Reflation_Cyclical_Exposure
+         → AShareEODPrices、AShareIndustriesCode、AShareSWIndustriesClass
+
+  [未通过] Pork_Oil_CPI_Consumption_Exposure
+         → 未匹配到表
+
+  [未通过] RealEstate_Presale_Financing_Exposure
+         → 未匹配到表
+
+  [未通过] TMT_Dividend_Crowding_Exposure
+         → 未匹配到表
+
+  [通过] USD_Rate_Sensitive_Exposure
+         → AShareEODPrices、AShareIndustriesClass、AShareIndustriesCode
+
+  [未通过] US_Export_Container_Exposure
+         → 未匹配到表
+
+[自动分组] 12 个因子 → 6 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/6 组] 1 个因子
+
+  China_Credit_Impulse_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供日频 BILL_RATE（银行承兑汇票票据利率）和 PROPERTY_SALES_YOY（30城商品房成交面积同比）的市场数据表及对应字段。；wind_catalog 未提供个股 CREDIT_SENSITIVE_REVENUE_RATIO（银行信贷/地产链/高杠杆融资依赖收入占比）的原始字段、分类口径和公告日可得版本。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1因Wind字典缺少日频BILL_RATE、PROPERTY_SALES_YOY和个股CREDIT_SENSITIVE_REVENUE_RATIO而失败。Plan 2不再依赖这些缺失字段：改用Wind A股日行情和Wind行业分类构造银行、房地产行业相对全市场的日收益作为市场隐含信用脉冲代理；改用Wind资产负债表的TOTAL_LIABILITIES/TOTAL_ASSETS作为个股融资依赖敞口。该调整保留“信用脉冲×信用敏感敞口”的核心机制，并用真实日频收益驱动共同脉冲变化，同时明确代理与原文机制的差异和数据限制。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✓
+      调整：Plan 2 的 Oracle SQL 预检因表或视图不存在失败；Plan 3 将行业分类来源从 AShareIndustriesClassView 改为基础表 AShareIndustriesClass，保留 AShareEODPrices 与 AShareBalanceSheet，并沿用银行/房地产行业相对全市场日收益构造共同信用脉冲、以总负债/总资产作为个股融资依赖敞口的机制。该调整解决表不存在缺口，不改变因子名称、候选和经济机制。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/6 组] 1 个因子
+
+  China_Short_Rate_Liquidity_Exposure
+    [方案 1/3] Quantify ✗
+      原因：Input columns need English identifiers and nonempty descriptions
+
+    [方案 2/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供日频 DR007_CHANGE（DR007日变化）和 TEN_YIELD_CHANGE（10年期国债收益率日变化）的市场利率字段。；wind_catalog 未提供 FLOATING_RATE_DEBT_RATIO（浮动利率负债占比）和 LONG_DURATION_ASSET_RATIO（长久期资产占比）的原始字段及口径；资产负债表仅列负债/资产科目，无法区分浮动利率和久期。
+
+    [方案 3/3] Quantify ✓
+      调整：上一版使用DR007_CHANGE、TEN_YIELD_CHANGE、FLOATING_RATE_DEBT_RATIO和LONG_DURATION_ASSET_RATIO，但Wind摘要无法映射这些字段。本版保持名称、candidate_0014和经济机制不变，改用AShareMarginTradeSum的日频融资净买入和融资余额作为短端资金面与风险偏好代理，并用AShareBalanceSheet的短期借款、一年内到期非流动负债、长期借款、应付债券、固定资产、在建工程、无形资产和资产总计构造个股短债占比与长久期资产占比。调整依据是原文强调融资流动性和久期敞口，而Wind摘要仅列融资融券、日行情和资产负债表等表；该物理实现路径不把案例值或固定股票池作为常量。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/6 组] 1 个因子
+
+  Coking_Coal_Cost_Support_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 COKING_COAL_FUTURES_RETURN 和 REBAR_FUTURES_RETURN 的期货行情表及字段。；wind_catalog 未提供 COKING_COAL_SELF_SUFFICIENCY、COKING_COAL_PURCHASE_DEPENDENCE、REBAR_REVENUE_RATIO 的个股敞口原始字段及公告日可得版本。
+
+    [方案 2/3] Quantify ✓
+      调整：上一版使用焦煤/螺纹期货收益率和自定义焦煤自给率、焦炭外购依赖、螺纹收入占比字段，但Wind映射无期货行情表且无这些自定义敞口字段。本版保留成本支撑传导机制，改用A股焦煤和钢铁行业等权日收益率（剔除自身）作为日频商品价格冲击代理，并用AShareSalesSegment的焦煤收入、焦炭成本、钢材收入与成本以及AShareIncome营业收入构造个股敞口；所有字段均来自wind_capabilities列出的A股表，不再依赖期货表或未映射自定义字段。
+    Wind_Mapping ✗
+      原因：wind_catalog 中 AShareSalesSegment 未提供公告日期（ann_dt）和报表类型（statement_type）字段，无法按定义要求将 COKING_COAL_SEGMENT_REVENUE、COKE_SEGMENT_COST、STEEL_SEGMENT_REVENUE、STEEL_SEGMENT_COST 按公告日可得版本对齐到观察日。
+
+    [方案 3/3] Quantify ✓
+      调整：上一版因AShareSalesSegment缺少ann_dt和statement_type无法按公告日对齐。本版不再要求该表自带公告字段，改为用报告期匹配AShareAnnInf或AShareCompanyfilings的最早公告时间生成观察日可得快照；同时去掉分部成本字段，改用分部收入和利润表营业成本/营业收入构造外购成本敏感度，保留焦煤自给受益、焦炭/钢材外购成本拖累和钢材价格反弹受益三条机制。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/6 组] 7 个因子
+
+  Copper_Inventory_Mismatch_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 LME_COPPER_INVENTORY_CHANGE 和 COMEX_LME_SPREAD 的跨市场铜库存及价差数据字段。；wind_catalog 未提供 COPPER_REVENUE_RATIO 的个股铜业务收入占比原始字段及公告日可得版本。
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案因Wind目录缺少LME/COMEX铜库存、区域价差及铜业务收入占比字段而失败。本方案改用A股铜行业等权日收益的20日累计收益（由AShareEODPrices与AShareSWIndustriesClass构造）作为铜价支撑的日频代理，并用AShareSalesSegment产品收入占比构造个股铜敞口；保留原经济机制、名称和candidate_0008，不设固定股票池。
+    Wind_Mapping ✗
+      原因：wind_catalog 中 AShareSalesSegment 未提供公告日期（ann_dt）和报表类型（statement_type）字段，无法按定义要求将 SEGMENT_REVENUE 和 SEGMENT_PRODUCT_NAME 按公告日不晚于观察日的最近一期报告对齐。
+
+    [方案 3/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+    [失败] 详见 factor.json
+
+  Infrastructure_Policy_Lag_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 SPECIAL_BOND_ISSUANCE_YOY（专项债发行同比）和 CEMENT_DIRECT_SUPPLY_YOY（基建水泥直供量同比）的日/周频数据字段。；wind_catalog 未提供 INFRA_REVENUE_EXPOSURE（基建/水泥区域收入敞口）的个股原始字段、区域口径和公告日可得版本。
+
+    [方案 2/3] Quantify ✗
+      原因：previous_plan 已确认 Wind 目录缺少 SPECIAL_BOND_ISSUANCE_YOY、CEMENT_DIRECT_SUPPLY_YOY 及按公告日可得的 INFRA_REVENUE_EXPOSURE。该候选的核心机制依赖“专项债发行/项目资金投放”与“水泥直供/出货等实物工作量”之间的真实时滞，并需个股基建或水泥区域收入敞口作为横截面差异来源。Wind 目录未提供可替代的日/周频专项债发行、水泥直供、水泥出货率或区域基建收入敞口原始字段；AShareSalesSegment 只能提供产品/分部收入，不能可靠还原区域基建敞口及公告日可得版本，且缺少原文要求的实物工作量观测。若改用基建/水泥股票日收益、资金流或技术指标作为代理，会把机制替换为市场情绪或价格动量，与原文“政策资金到实物工作量时滞”的经济机制不一致，并存在收益预测收益的循环问题；因此没有不改变机制的合理物理实现路径，予以拒绝。
+    [跳过] 2 个量化方案均无法匹配
+
+  Oil_Geopolitical_Premium_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 BRENT_IMPLIED_VOL_CHANGE 和 BRENT_PRICE_CHANGE 的原油期货及隐含波动率日频字段。；wind_catalog 未提供 REFINING_COST_RATIO 和 OIL_REVENUE_RATIO 的个股敞口原始字段及公告日可得版本。
+
+    [方案 2/3] Quantify ✗
+      原因：该候选的核心传导机制依赖国际原油市场的日频观测：布伦特原油期货价与原油隐含波动率（原文报告_s133 给出布油周跌5.38%收于89.31美元/桶、原油隐含波动率回落至43.49）。Wind 目录为 A 股股票、财务与交易数据，未提供任何国际原油期货价格、原油隐含波动率或霍尔木兹通行量/油轮跟踪的日频字段，无法取得驱动该机制的真实日频观测。个股侧所需的油气收入占比与炼化成本占比亦无直接字段：AShareSalesSegment 仅提供主营业务收入构成（低频、按年报/半年报披露），无法拆出炼化成本占比，且 AShareFinancialExpense 为财务费用明细而非炼化成本。若仅保留低频个股敞口，则因子在两次公告之间为常数，不满足日频截面因子的要求；若改用 A 股油气板块自身价格或资金流作为油价代理，则既需以行业成分筛选（被禁止），又构成用被排序股票自身价格预测自身收益的循环论证，属于更换投资机制而非实现原机制。因此不存在不改变经济机制、不引入行业筛选且可逐日计算的合理替代方案，按规则如实拒绝，不强凑。
+    [跳过] 2 个量化方案均无法匹配
+
+  Pork_Oil_CPI_Consumption_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 PORK_PRICE_CHANGE（农业部猪肉批发价日变化）和 OIL_PRICE_CHANGE（布伦特或国内成品油日变化）的日频价格字段。；wind_catalog 未提供 FOOD_COST_EXPOSURE、ENERGY_REVENUE_RATIO、ENERGY_COST_RATIO 的个股敞口原始字段及公告日可得版本。
+
+    [方案 2/3] Quantify ✗
+      原因：Wind 目录未提供日频猪价、油价序列，也未提供个股食品成本、能源收入/成本敞口字段；若改用行业股票收益或财报科目替代，会改变原文“猪价/油价→CPI食品交通分项与名义社零→个股成本/收入敞口”的传导机制，且无法保证日频截面计算。因此如实拒绝，不强行构造。
+    [跳过] 2 个量化方案均无法匹配
+
+  RealEstate_Presale_Financing_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 PROPERTY_SALES_YOY（30城新房销售面积同比）和 DEVELOPER_BOND_ISSUANCE_YOY（房企债发行同比）的日频数据字段。；wind_catalog 未提供 PRESALE_SALES_RATIO 和 FINANCIAL_FLEXIBILITY 的个股原始字段、定制口径及公告日可得版本。
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：保留第2版因子名称、candidate_0012和经济机制，不改变核心公式口径；本次具体调整是补充此前缺失的 adjustment 字段，并在 inputs、assumptions 中明确将第1版不可得的30城新房销售同比、房企债发行同比、现房销售占比和财务灵活性定制字段，替换为 AShareBalanceSheet 的合同负债、货币资金、流动负债、总负债与 AShareEODPrices 的 PCT_CHG 这一可实现的物理路径。依据 previous_plans：第1版因 WindFieldsUnmapped 缺少上述日频与个股定制字段失败；第2版已用资产负债表和日行情重构，但因缺少具体调整依据 adjustment 被校验拒绝。故本版不重复不可得字段，明确四个资产负债表字段取同一最新已公告报告期并按公告日对齐，PCT_CHG 以20个交易日滚动均值/100作为日频再融资窗口驱动，保留日频截面变化并满足日频更新要求。
+    Wind_Mapping ✗
+      原因：wind_catalog 中 AShareBalanceSheet 未提供 CONTRACT_LIAB（合同负债）字段，无法按定义计算 SAFE_DIV(CONTRACT_LIAB, TOT_LIAB)。
+    [跳过] 3 个量化方案均无法匹配
+
+  TMT_Dividend_Crowding_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 DIVIDEND_TURNOVER_SHARE 和 TMT_TURNOVER_SHARE 的风格成交额占比日频字段；目录仅有个股/行业分类与行情，无法直接还原该风格成交占比口径。；wind_catalog 未提供 TMT_REVENUE_RATIO 的个股TMT业务收入占比原始字段及公告日可得版本；DIVIDEND_YIELD可由分红与价格计算，但风格驱动变量缺失使因子无法按公式重建。
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：针对前次WindFieldsUnmapped：不再要求直接提供DIVIDEND_TURNOVER_SHARE、TMT_TURNOVER_SHARE和TMT_REVENUE_RATIO；改用日行情DAILY_AMOUNT按申万一级行业TMT属性和当日股息率前20%分组逐日汇总构造风格成交额占比，并以申万一级行业TMT 0/1敞口替代不可得的TMT收入占比。依据是原文机制只要求衡量TMT相对红利的交易拥挤度及个股TMT/防御暴露，日频成交额和股息率可直接观测；该替代保留核心机制和横截面差异，但承认行业分类粗化和收入暴露代理误差。本次同时补充adjustment字段，说明前次重构缺少具体调整依据的问题。
+    Wind_Mapping ✗
+      原因：Wind_Mapping 缺少结果或 factor_id 重复
+    [失败] 详见 factor.json
+
+  US_Export_Container_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 US_CONTAINER_SHIPMENTS_YOY（TRV中国对美集装箱发船数量同比）和 PORT_THROUGHPUT_YOY（港口集装箱吞吐量同比）的日/周频数据字段。；wind_catalog 未提供 US_REVENUE_RATIO 和 SHIPPING_PORT_REVENUE_RATIO 的个股收入敞口原始字段及公告日可得版本。
+
+    [方案 2/3] Quantify ✗
+      原因：candidate_0020 的核心机制要求用 TRV 中国对美集装箱发船数量、SHtoLA 世界集装箱指数、港口集装箱吞吐量等真实运量/运价日频观测作为共同冲击，并按个股美国收入占比或航运/港口/集装箱链收入敞口形成横截面差异。wind_capabilities 未提供这些日频运量/运价字段，也未证明 AShareSalesSegment 能按地区可靠拆分出美国收入占比及其公告日可得版本。若改用 A 股航运/港口股票价格或成交量作为日频代理，则违反该候选保留条件“不能只用出口股价格替代运量”，会改变原经济机制；若仅用低频主营构成敞口，则缺少与原文机制直接相关的真实日频观测参与信号计算。因此现有 Wind 数据下无法构造同时满足日频、横截面和原机制的因子。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 5/6 组] 1 个因子
+
+  PPI_Reflation_Cyclical_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供日频 BPI_YOY（生意社BPI指数同比）字段。；wind_catalog 未提供 CYCLICAL_REVENUE_RATIO（周期品收入占比）的个股原始字段及公告日可得版本；主营构成无该周期品分类口径。
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：针对前次量化缺少 adjustment 字段的校验错误，本次保留原经济机制与候选，明确说明：因 Wind 无日频 BPI 同比和周期品收入占比字段，改用上游资源行业等权日收益构造商品周期篮子，以252日累计收益作为再通胀水平代理，以60日滚动beta作为个股周期品敞口代理；行业分类仅用于构造共同冲击基准，不用于筛选目标股票；所有具备日频收益和行业分类的股票按统一公式逐日计算，缺失或窗口不足保留缺失。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 6/6 组] 1 个因子
+
+  USD_Rate_Sensitive_Exposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：wind_catalog 未提供 USD_INDEX_RETURN（美元指数日收益率）和 US_2Y_YIELD_CHANGE（美国2年期国债收益率日变化）的日频市场字段。；wind_catalog 未提供 USD_REVENUE_RATIO 和 FLOATING_RATE_DEBT_RATIO 的个股美元收入/浮动利率负债原始字段及公告日可得版本。
+
+    [方案 2/3] Quantify ✓
+      调整：针对上一轮Wind_Mapping缺口做物理实现路径替换：1）USD_INDEX_RETURN与US_2Y_YIELD_CHANGE在Wind A股目录无对应日频字段，改为GOLD_INDUSTRY_RETURN，即用AShareEODPrices和AShareIndustriesClass计算的黄金/贵金属行业等权日收益率，作为美元/实际利率共同冲击的市场隐含代理；该代理直接对应原文“美元走强、黄金冲高回落”的日频可观测传导。2）USD_REVENUE_RATIO无原始字段，改为OVERSEAS_REVENUE/TOTAL_REVENUE，用AShareSalesSegment海外/境外收入除以AShareIncome同报告期同币种总营业收入。3）FLOATING_RATE_DEBT_RATIO无原始字段，改为SHORT_TERM_BORROWINGS/TOTAL_LIABILITIES，用AShareBalanceSheet短期借款除以同报告期同币种总负债，作为短端利率再定价敞口的可观测代理。因子名称、候选编号和经济机制保持不变。
+    Wind_Mapping ✗
+      原因：wind_catalog 中 AShareSalesSegment 未提供公告日期（ann_dt）和报表类型（statement_type）字段，无法按定义要求将 OVERSEAS_REVENUE 按观察日实际可得版本对齐。
+
+    [方案 3/3] Quantify ✓
+      调整：针对上一轮AShareSalesSegment缺少ann_dt和statement_type、无法按观察日实际可得版本对齐海外收入分段数据的缺口，本轮不再使用海外收入/总营业收入、短期借款/总负债等低频财务字段，改为用个股日收益率对黄金/贵金属行业等权日收益率的60日滚动beta作为对美元/短端利率冲击的市场隐含敞口；共同冲击由当日黄金行业收益表示，二者相乘形成日频横截面信号。因子名称、candidate_0003和经济机制保持不变。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 12 个因子｜首方案通过 0｜重构通过 5｜跳过 5｜失败 2
+[阶段耗时] 2055.61 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/5] China_Credit_Impulse_Exposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] China_Credit_Impulse_Exposure  字段映射  ReviewBlocked: 代码通过 `_consolidated_mask` 猜测 `statement_type` 的合并报表编码为 `408001000`，这属于对 Wind 枚举含义的猜测，缺乏依据。若实际数据使用其他编码，会误删或误留资产负债表记录，导致杠杆计算错误。应基于实际字段格式确定合并报表的识别方式，或明确该映射依据。
+  因子耗时  351.12 秒
+
+[因子 2/5] China_Short_Rate_Liquidity_Exposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] China_Short_Rate_Liquidity_Exposure  字段映射  ReviewBlocked: 资产负债表未使用 statement_type 区分合并/母公司等报表口径，同一报告期多版本记录会被 merge_asof 任意选取，导致短债占比和长久期资产占比可能混用；需依据 Wind 报表类型映射选择唯一合并报表口径并去重，若映射缺失则无法保证正确。
+  因子耗时  230.43 秒
+
+[因子 3/5] Coking_Coal_Cost_Support_Exposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] Coking_Coal_Cost_Support_Exposure  字段映射  ReviewBlocked: 分部收入的公告可得时间定义要求使用 AShareAnnInf/AShareCompanyfilings 的最早公告日，但实现改用 AShareIncome.actual_ann_dt；在缺少指定公告表时不能无依据替换来源，应报映射缺失或按指定表对齐。
+  因子耗时  386.40 秒
+
+[因子 4/5] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  2512.53 秒
+
+[因子 5/5] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  282.54 秒
+
+已保存 2 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3763.14 秒
+
+四、全量因子计算
+================================================================
+[20:26:07] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] PPI_Reflation_Cyclical_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/2] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] USD_Rate_Sensitive_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  215.73 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 15  量化 12
+  代码生成    保存 2  跳过 8  失败 2
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 708,990  输出 1,024,957  合计 1,733,947
+  总耗时      6584.63 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[10:22:54] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] PPI_Reflation_Cyclical_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/2] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] USD_Rate_Sensitive_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  135.56 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 15  量化 12
+  代码生成    保存 2  跳过 8  失败 2
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 708,990  输出 1,024,957  合计 1,733,947
+  总耗时      135.70 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[12:02:42] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] PPI_Reflation_Cyclical_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/2] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] USD_Rate_Sensitive_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  131.63 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 15  量化 12
+  代码生成    保存 2  跳过 8  失败 2
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 708,990  输出 1,024,957  合计 1,733,947
+  总耗时      131.77 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[13:40:17] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] PPI_Reflation_Cyclical_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/2] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] USD_Rate_Sensitive_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  134.47 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 15  量化 12
+  代码生成    保存 2  跳过 8  失败 2
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 708,990  输出 1,024,957  合计 1,733,947
+  总耗时      134.60 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[17:57:07] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] PPI_Reflation_Cyclical_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/2] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] USD_Rate_Sensitive_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  132.46 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 15  量化 12
+  代码生成    保存 2  跳过 8  失败 2
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 708,990  输出 1,024,957  合计 1,733,947
+  总耗时      132.53 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:29:21] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] PPI_Reflation_Cyclical_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/2] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] USD_Rate_Sensitive_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  129.32 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 15  量化 12
+  代码生成    保存 2  跳过 8  失败 2
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 708,990  输出 1,024,957  合计 1,733,947
+  总耗时      129.37 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[19:27:25] 观察截止日  2026-12-17  本次待算 2 个
+
+[因子 1/2] PPI_Reflation_Cyclical_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareSWIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] PPI_Reflation_Cyclical_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/2] USD_Rate_Sensitive_Exposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareIndustriesCode
+    [缓存] AShareCalendar__trade_days
+  [失败] USD_Rate_Sensitive_Exposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  130.25 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 15  量化 12
+  代码生成    保存 2  跳过 8  失败 2
+  因子计算    成功 0  复用 0  失败 2
+  Token用量   输入 708,990  输出 1,024,957  合计 1,733,947
+  总耗时      130.37 秒
+================================================================

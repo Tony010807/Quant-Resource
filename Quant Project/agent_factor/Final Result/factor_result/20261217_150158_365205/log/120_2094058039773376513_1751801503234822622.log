@@ -1,0 +1,347 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  120_2094058039773376513_1751801503234822622.md
+研报编号  18 / 500
+开始时间  2026-12-17 15:29:59
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:29:59] 原文读取完成  8,269 字符（全文读取）
+[15:31:08] Discover  进入审核 8 个
+[15:33:55] Generalize_Review  审核通过 7 个
+[15:35:22] Quantify  完成量化 5 个
+
+最终因子
+  01. EarningsPerShareRevision
+  02. EarningsYieldValuation
+  03. MarginExpansionForecastRevision
+  04. PriceRepairRevenueRevision
+  05. RelativeRevenueRevisionMarketShare
+
+  [阶段耗时] 一、投资逻辑挖掘  322.40 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 5 个因子
+
+  [通过] EarningsPerShareRevision
+         → AShareConsensusRollingData
+
+  [通过] EarningsYieldValuation
+         → AShareConsensusRollingData、AShareEODPrices
+
+  [通过] MarginExpansionForecastRevision
+         → AShareConsensusRollingData
+
+  [通过] PriceRepairRevenueRevision
+         → AShareConsensusRollingData
+
+  [通过] RelativeRevenueRevisionMarketShare
+         → AShareConsensusRollingData、AShareIndustriesClass
+
+[自动分组] 5 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 3 个因子
+
+  EarningsPerShareRevision
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  MarginExpansionForecastRevision
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  PriceRepairRevenueRevision
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  EarningsYieldValuation
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  RelativeRevenueRevisionMarketShare
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 5 个因子｜首方案通过 5｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 43.07 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/5] EarningsPerShareRevision
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] EarningsPerShareRevision  字段映射  ReviewBlocked: 当前财年 FY1 一致预测的选取仅以 benchmark_yr 等于观察日所在年份来判定，完全没有使用 AShareConsensusRollingData 中的 rolling_type。rolling_type 很可能是区分预测年度/口径（如 FY1/FY2）的关键枚举；若不参与筛选并据此定位“当前财年一致预测”，可能混入非 FY1 序列，或使同键多值坍缩为 NaN，造成大面积缺失或取值错误。应结合滚动类型与基准年共同确定 FY1，无编码依据无法实现时按 [MAPPING] 处理。
+  因子耗时  216.89 秒
+
+[因子 2/5] EarningsYieldValuation
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  426.39 秒
+
+[因子 3/5] MarginExpansionForecastRevision
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  260.49 秒
+
+[因子 4/5] PriceRepairRevenueRevision
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  433.79 秒
+
+[因子 5/5] RelativeRevenueRevisionMarketShare
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  254.20 秒
+
+已保存 4 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1591.85 秒
+
+四、全量因子计算
+================================================================
+[16:09:29] 观察截止日  2026-12-17  本次待算 4 个
+
+[因子 1/4] EarningsYieldValuation
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareConsensusRollingData__est_dt，5405370 行
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] EarningsYieldValuation  ValueError: 缺输入：观察范围内没有非空因子值。
+
+[因子 2/4] MarginExpansionForecastRevision
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareConsensusRollingData__est_dt，5405370 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  2,452 个证券代码  有效 396,358 行  缺失率 90.42%  最高同值占比 92.35%
+  数据读取  2317.76 秒（含缓存）
+  输出文件  MarginExpansionForecastRevision_factor_values.parquet  4,136,524 行
+  Python 计算  11.694 秒
+  [成功]
+
+[因子 3/4] PriceRepairRevenueRevision
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  2,445 个证券代码  有效 3,350,863 行  缺失率 0.13%  最高同值占比 99.19%
+  数据读取  1.23 秒（含缓存）
+  输出文件  PriceRepairRevenueRevision_factor_values.parquet  3,355,359 行
+  Python 计算  14.227 秒
+  [成功]
+
+[因子 4/4] RelativeRevenueRevisionMarketShare
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  2,444 个证券代码  有效 371,551 行  缺失率 90.99%  最高同值占比 93.12%
+  数据读取  1.26 秒（含缓存）
+  输出文件  RelativeRevenueRevisionMarketShare_factor_values.parquet  4,123,028 行
+  Python 计算  16.958 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  4646.13 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 7  量化 5
+  代码生成    保存 4  跳过 1  失败 0
+  因子计算    成功 3  复用 0  失败 1
+  Token用量   输入 151,854  输出 321,325  合计 473,179
+  总耗时      7015.81 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[10:19:07] 观察截止日  2026-12-17  本次待算 1 个
+  [复用] MarginExpansionForecastRevision、PriceRepairRevenueRevision、RelativeRevenueRevisionMarketShare
+
+[因子 1/4] EarningsYieldValuation
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] EarningsYieldValuation  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  52.92 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 7  量化 5
+  代码生成    保存 4  跳过 1  失败 0
+  因子计算    成功 0  复用 3  失败 1
+  Token用量   输入 151,854  输出 321,325  合计 473,179
+  总耗时      52.93 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[11:59:03] 观察截止日  2026-12-17  本次待算 1 个
+  [复用] MarginExpansionForecastRevision、PriceRepairRevenueRevision、RelativeRevenueRevisionMarketShare
+
+[因子 1/4] EarningsYieldValuation
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] EarningsYieldValuation  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  54.77 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 7  量化 5
+  代码生成    保存 4  跳过 1  失败 0
+  因子计算    成功 0  复用 3  失败 1
+  Token用量   输入 151,854  输出 321,325  合计 473,179
+  总耗时      54.83 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[13:36:37] 观察截止日  2026-12-17  本次待算 1 个
+  [复用] MarginExpansionForecastRevision、PriceRepairRevenueRevision、RelativeRevenueRevisionMarketShare
+
+[因子 1/4] EarningsYieldValuation
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] EarningsYieldValuation  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  54.52 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 7  量化 5
+  代码生成    保存 4  跳过 1  失败 0
+  因子计算    成功 0  复用 3  失败 1
+  Token用量   输入 151,854  输出 321,325  合计 473,179
+  总耗时      54.52 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[17:51:53] 观察截止日  2026-12-17  本次待算 1 个
+  [复用] MarginExpansionForecastRevision、PriceRepairRevenueRevision、RelativeRevenueRevisionMarketShare
+
+[因子 1/4] EarningsYieldValuation
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] EarningsYieldValuation  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  47.45 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 7  量化 5
+  代码生成    保存 4  跳过 1  失败 0
+  因子计算    成功 0  复用 3  失败 1
+  Token用量   输入 151,854  输出 321,325  合计 473,179
+  总耗时      47.46 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:24:23] 观察截止日  2026-12-17  本次待算 1 个
+  [复用] MarginExpansionForecastRevision、PriceRepairRevenueRevision、RelativeRevenueRevisionMarketShare
+
+[因子 1/4] EarningsYieldValuation
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] EarningsYieldValuation  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  46.54 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 7  量化 5
+  代码生成    保存 4  跳过 1  失败 0
+  因子计算    成功 0  复用 3  失败 1
+  Token用量   输入 151,854  输出 321,325  合计 473,179
+  总耗时      46.55 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[19:17:41] 观察截止日  2026-12-17  本次待算 1 个
+  [复用] MarginExpansionForecastRevision、PriceRepairRevenueRevision、RelativeRevenueRevisionMarketShare
+
+[因子 1/4] EarningsYieldValuation
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusRollingData__est_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] EarningsYieldValuation  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  41.16 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 7  量化 5
+  代码生成    保存 4  跳过 1  失败 0
+  因子计算    成功 0  复用 3  失败 1
+  Token用量   输入 151,854  输出 321,325  合计 473,179
+  总耗时      41.16 秒
+================================================================

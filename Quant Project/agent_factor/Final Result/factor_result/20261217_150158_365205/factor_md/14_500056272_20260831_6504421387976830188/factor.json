@@ -1,0 +1,217 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797505896.4900165,
+    "tokens": "输入 29,883  输出 20,706  合计 50,589"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "千禾味业成本端与低价原材料红利",
+      "mechanism": "26Q2毛利率37.53%，同比+4.90pct，受益于前期低价原材料红利；低成本原材料或库存支撑毛利率。",
+      "causal_chain": "原文判断前期低价原材料红利 → 营业成本压力减轻 → 毛利率提升 → 净利率和利润增长；若原材料价格回升，红利可能减弱。",
+      "observable_variables": [
+        "原材料采购价格或成本",
+        "毛利率",
+        "营业成本及同比增速",
+        "存货中的原材料库存"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s37"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出低价原材料红利→营业成本压力减轻→毛利率提升→净利率和利润弹性的经济机制。原材料价格有日频现货/期货报价，可构造每日成本冲击信号；不同公司原材料成本占比、库存覆盖和定价权不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格下行或低价库存释放，降低营业成本压力，提升毛利率，进而放大净利率和利润弹性。",
+        "generalized_logic": "可迁移至原材料成本占营业成本较高、产品价格调整存在粘性的食品饮料、调味品等制造企业；按个股原材料敞口、库存覆盖和成本转嫁能力构造差异。",
+        "removed_constraints": [
+          "千禾味业单一公司",
+          "调味品行业",
+          "2026Q2特定报告期",
+          "前期低价原材料红利的具体时点"
+        ],
+        "retained_constraints": [
+          "公司需披露或可合理估计原材料成本占比和库存覆盖",
+          "原材料需有可获得的日频现货或期货价格",
+          "成本传导需存在一定滞后和价格粘性",
+          "若公司套期保值或成本转嫁能力极强，则代理可能失效"
+        ],
+        "proxies": [
+          "日频大豆/小麦/包材等商品价格指数、原材料库存覆盖月数、历史毛利率对原材料价格的敏感度；捕捉成本端冲击及传导，失效于套保、长协锁价、快速调价或需求崩塌。"
+        ],
+        "daily_driver": "每日原材料现货/期货价格变化，以及库存覆盖和采购合同价格调整带来的边际成本变化。",
+        "cross_section": "各股原材料成本占比、库存覆盖、采购锁价、产品定价权和毛利率敏感度不同，导致同日原材料价格冲击下盈利预期差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "报告判断“业绩向好，拐点可期”，26Q2收入同比+19.9%、归母净利润同比+313.0%，在经营驻底后出现收入与利润加速；收入恢复带来产能利用率提升，叠加前期低价原材料红利和产品结构改善，毛利率上行，费用率边际下降进一步放大净利率和利润弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有明确投资判断和传导链：收入恢复→产能利用率/原材料/产品结构→毛利率→费用率→净利率与利润弹性。但核心观测为单季收入、毛利率、费用率、净利率等季度财务数据，日频只能沿用旧值或等待季报，无法用每日新增观测直接刻画；分析师预测修正等代理过于泛化且非原文机制。截面可按具备季报数据的公司比较收入增速和利润率变化，故 is_cross_sectional 为 true，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "26Q2酱油收入同比+25.47%，恢复力度领先食醋和其他产品；酱油主业占比高，其恢复不仅拉动收入，还通过产品结构改善提升毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文论证酱油主业恢复领先、产品结构改善并提升毛利率，具备投资判断和传导机制。但产品收入及占比为季度/半年度披露，日频无法获得直接新增观测；截面可比较具备分产品收入披露的食品企业，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "26Q2线上收入同比+17.65%，结束前期调整、重新恢复增长；线上业务恢复是下半年收入增长的重要驱动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文判断线上渠道结束调整、恢复增长并驱动收入，具备投资逻辑。但线上收入及占比为季度披露，电商平台日频数据不具普遍可得性且非原文机制；截面可比较具备线上收入披露的消费企业，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "26Q2线下收入同比+22.75%，受益于渠道定制、即时零售和网点运营效率提升；线下渠道延续较好表现。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文判断线下渠道受益于渠道定制、即时零售和网点效率提升而增长，具备投资逻辑。但线下收入、网点数和单点产出为季度/半年度披露，日频无法直接刻画；截面可比较具备线下渠道数据的消费企业，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "26Q2西部和北部收入同比+42.89%/+26.18%，西部大本营和北部市场改善突出；区域市场改善驱动整体收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文判断西部大本营和北部市场改善突出并拉动整体收入，具备区域增长传导逻辑。但区域收入及占比为定期披露，日频无法直接获得；截面可比较具备区域收入披露的公司，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "26H1末经销商3207家，较年初净减少99家，Q2净减少89家，渠道仍处结构优化阶段；同期线下收入增长，反映渠道定制、即时零售和网点效率提升可能抵消经销商减少。投资判断：渠道结构优化利于长期效率，但需观察经销商减少是否伴随单商收入提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提出经销商减少但渠道结构优化、单商效率可能提升的投资观察，具备渠道质量改善逻辑。但经销商数量为半年度披露，单商收入为低频计算，日频无法直接刻画；截面可比较具备经销商和线下收入数据的消费企业，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "26H1销售费用率同比+0.92pct至17.05%，因品牌修复和市场投入增加；但26Q2销售费用率同比-1.48pct至20.90%，边际费效改善；管理/研发费用率同比下降，期间费用率同比-3.42pct，带动净利率提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文论证销售费用率边际改善、管理/研发费用率下降带动期间费用率下降和净利率提升，具备费用效率改善逻辑。但费用率为季度披露，日频无法直接刻画；截面可比较具备费用率数据的公司，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "报告展望下半年认为低基数效应仍有支撑；叠加线上业务恢复、渠道定制与即时零售拓展，有望驱动收入增长。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "低基数效应是同比增速的算术现象，不是企业盈利、现金流或竞争格局的经济机制；原文未论证低基数如何改变企业基本面。即使可计算，也只是机械同比基数，不能形成有经济含义的截面差异。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "26Q2毛利率37.53%，同比+4.90pct，受益于前期低价原材料红利；低成本原材料或库存支撑毛利率。",
+      "reason": "候选的核心机制是日频原材料价格冲击通过个股原材料成本敞口、库存覆盖和成本转嫁能力传导至毛利率与利润弹性。wind_capabilities 仅提供A股公司财务、行情、资金流、公告等表，未提供大豆、小麦、包材等原材料现货或期货日频价格序列，也无法从现有表逐日识别各公司原材料采购价格、库存覆盖月数和锁价合同。若仅使用季度毛利率、存货和日频股价，无法构造与原文成本传导机制直接相关的日频截面信号；用上游公司股票收益替代商品价格会改变经济机制且噪声较高。因此该候选缺少可实现的真实日频驱动变量，予以拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出低价原材料红利→营业成本压力减轻→毛利率提升→净利率和利润弹性的经济机制。原材料价格有日频现货/期货报价，可构造每日成本冲击信号；不同公司原材料成本占比、库存覆盖和定价权不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格下行或低价库存释放，降低营业成本压力，提升毛利率，进而放大净利率和利润弹性。",
+            "generalized_logic": "可迁移至原材料成本占营业成本较高、产品价格调整存在粘性的食品饮料、调味品等制造企业；按个股原材料敞口、库存覆盖和成本转嫁能力构造差异。",
+            "removed_constraints": [
+              "千禾味业单一公司",
+              "调味品行业",
+              "2026Q2特定报告期",
+              "前期低价原材料红利的具体时点"
+            ],
+            "retained_constraints": [
+              "公司需披露或可合理估计原材料成本占比和库存覆盖",
+              "原材料需有可获得的日频现货或期货价格",
+              "成本传导需存在一定滞后和价格粘性",
+              "若公司套期保值或成本转嫁能力极强，则代理可能失效"
+            ],
+            "proxies": [
+              "日频大豆/小麦/包材等商品价格指数、原材料库存覆盖月数、历史毛利率对原材料价格的敏感度；捕捉成本端冲击及传导，失效于套保、长协锁价、快速调价或需求崩塌。"
+            ],
+            "daily_driver": "每日原材料现货/期货价格变化，以及库存覆盖和采购合同价格调整带来的边际成本变化。",
+            "cross_section": "各股原材料成本占比、库存覆盖、采购锁价、产品定价权和毛利率敏感度不同，导致同日原材料价格冲击下盈利预期差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "da60d14687e3e96c73b315903d5cb6e4998f9cf3d37c11f906c97bbe9f6548a0",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T111347_172630Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "da60d14687e3e96c73b315903d5cb6e4998f9cf3d37c11f906c97bbe9f6548a0",
+    "source_line_count": 330,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "14_500056272_20260831_6504421387976830188.md",
+  "source_index": 103
+}

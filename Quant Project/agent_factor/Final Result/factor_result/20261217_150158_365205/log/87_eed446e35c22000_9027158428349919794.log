@@ -1,0 +1,198 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  87_eed446e35c22000_9027158428349919794.md
+研报编号  456 / 500
+开始时间  2026-12-19 19:17:28
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[19:17:28] 原文读取完成  59,671 字符（全文读取）
+[19:20:13] Discover  进入审核 30 个
+[19:21:50] Generalize_Review  审核通过 12 个
+[19:23:34] Quantify  完成量化 5 个
+
+最终因子
+  01. BrokerageTurnoverSensitivity
+  02. EquityUnderwritingFlowSensitivity
+  03. IPOPipelineReserveSensitivity
+  04. MarginFinancingBalanceSensitivity
+  05. ProprietaryInvestmentMarketSensitivity
+
+  [阶段耗时] 一、投资逻辑挖掘  365.65 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 5 个因子
+
+[通过] 第 1 组 · 1 个因子 · 2 张表
+  因子：BrokerageTurnoverSensitivity
+  表名：AShareEODPrices, AShareIncome
+
+[通过] 第 2 组 · 1 个因子 · 5 张表
+  因子：EquityUnderwritingFlowSensitivity
+  表名：AShareDescription, AShareIPO, AShareLeadUnderwriter, AShareRightIssue,
+        AShareSEO
+
+[通过] 第 3 组 · 1 个因子 · 2 张表
+  因子：MarginFinancingBalanceSensitivity
+  表名：AShareIncome, AShareMarginTradeSum
+
+[通过] 第 4 组 · 1 个因子 · 3 张表
+  因子：ProprietaryInvestmentMarketSensitivity
+  表名：AShareBalanceSheet, AShareEODPrices, AShareIncome
+
+[未匹配] 1 个因子
+  因子：IPOPipelineReserveSensitivity
+  原因：未找到满足因子计算需求的 Wind 候选表
+
+[自动分组] 4 个因子 → 4 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/5 组] 1 个因子
+
+  BrokerageTurnoverSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/5 组] 1 个因子
+
+  EquityUnderwritingFlowSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareIPO、AShareSEO、AShareRightIssue、AShareLeadUnderwriter
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 failed because AShareLeadUnderwriter physical field s_info_compcod does not exist. Plan 2 keeps the same economic mechanism, name, candidate_ids and formula logic but changes the physical implementation: compute daily project flow separately from AShareIPO, AShareSEO and AShareRightIssue; derive historical underwriting share from the project tables' own lead-underwriter name or code fields and map names to listed brokers via AShareDescription; if AShareLeadUnderwriter is used, use only Wi…
+      候选表：AShareIPO、AShareSEO、AShareRightIssue、AShareLeadUnderwriter、AShareDescription
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/5 组] 1 个因子
+
+  IPOPipelineReserveSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareIssueCommAudit、AShareIPO、AShareLeadUnderwriter
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案在AShareLeadUnderwriter使用s_info_compcod触发ORA-00904；本方案移除该字段依赖，改由AShareIPO的保荐机构或主承销商项目记录按个股统计滚动12个月保荐项目数，并以AShareIssueCommAudit的受理或审核事件日汇总每日新增项目数；保留原经济机制和日频项目流乘历史保荐份额的结构，仅更换物理实现路径。
+      候选表：AShareIssueCommAudit、AShareIPO
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：BROKER_IPO_PROJECT_COUNT_12M 与 MARKET_IPO_PROJECT_COUNT_12M 需要按保荐机构/主承销商归属统计滚动12个月IPO保荐项目数，但本因子候选表 AShareIssueCommAudit 与 AShareIPO 均无保荐机构或主承销商名称/代码字段（AShareIssueCommAudit 仅有 s_info_companyname、s_info_windcode 等发行人字段，AShareIPO 无承销/保荐机构字段），且 AShareLeadUnderwriter 不在本因子候选表内、其 s_info_compcod 已确认不可用，无法将项目归属到个股，历史保荐份额及全市场同期项目数分母无法计算
+      补选后：AShareIssueCommAudit、AShareIPO、AShareLeadUnderwriter、AShareAgency
+    补选表 ✓ → Wind_Mapping ✗
+      原因：BROKER_IPO_PROJECT_COUNT_12M：需要按保荐机构/主承销商将IPO项目归属到对应A股个股（券商）。AShareLeadUnderwriter 的 s_info_compcod 已确认不可用；s_lu_name 仅为参与主承销商名称，缺少对应A股证券代码；AShareAgency 的 s_agency_nameid 仅为机构名称ID，缺少对应A股证券代码；AShareIPO 与 AShareIssueCommAudit 均无保荐机构或主承销商字段，无法按个股统计滚动12个月保荐项目数。；MARKET_IPO_PROJECT_COUNT_12M：全市场同期保荐项目数需要与个股份额相同的保荐机构项目归属口径；候选表缺少可将保荐机构关联到A股证券标识的字段，无法计算公共分母。；DAILY_IPO_PIPELINE_COUNT：AShareIssueCommAudit 可提供 s_ic_date、s_ic_audittype、s_ic_auditocetype 等事件日期和审核类型用于日频项目流计数，但因上述保荐份额变量无法映射，按定义所需完整输入不足，未单独输出部分映射…
+
+    [方案 3/3] Quantify ✗
+      原因：该候选在本次重构中仍无法量化，拒绝原因不在日频机制缺失，而在横截面上无法把IPO项目流归属到具体上市券商个股。机制链条为“IPO排队储备项目→未来IPO承销收入→投行收入份额向头部集中”，其个股差异变量必须是各股自身的保荐储备项目数或保荐市占率。此前方案1在AShareLeadUnderwriter使用s_info_compcod触发ORA-00904（该字段不可用）；方案2改用AShareIPO/AShareIssueCommAudit的保荐机构字段失败，Wind字典确认这两张表只有发行人侧字段（发行人的证券代码、公司名称、审核日期与审核类型），没有保荐机构或主承销商字段；方案3补选AShareAgency与AShareLeadUnderwriter后仍失败，因为AShareLeadUnderwriter仅有主承销商名称s_lu_name，AShareAgency仅有中介机构名称ID s_agency_nameid，均缺少可与A股证券代码连接的稳定键，全市场同期项目分母与个股份额都无法在同一口径下计算。名称模糊匹配也不能作为替代：同一项目常有多家主承销商，且承销主体多为子公司名称，例…
+    [跳过] 3 个量化方案均无法匹配
+
+[第 4/5 组] 1 个因子
+
+  MarginFinancingBalanceSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareMarginTradeSum、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 5/5 组] 1 个因子
+
+  ProprietaryInvestmentMarketSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareIncome、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 5 个因子｜首方案通过 3｜重构通过 1｜跳过 1｜失败 0
+[阶段耗时] 359.04 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/4] BrokerageTurnoverSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  381.40 秒
+
+[因子 2/4] EquityUnderwritingFlowSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] EquityUnderwritingFlowSensitivity  字段映射  ReviewBlocked: 缺少 AShareLeadUnderwriter.s_lu_name 到上市券商证券代码的 Wind_Mapping 表/字段依据，且 s_lu_issuetype 的 IPO/增发/配股枚举与原始募集金额字段单位未给出；这些必要业务映射不能靠猜，需补充确认口径或明确报缺失。
+  因子耗时  360.73 秒
+
+[因子 3/4] MarginFinancingBalanceSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] MarginFinancingBalanceSensitivity  Python 生成  语义评价，详见 factor.json
+  因子耗时  1791.46 秒
+
+[因子 4/4] ProprietaryInvestmentMarketSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] ProprietaryInvestmentMarketSensitivity  字段映射  ReviewBlocked: 缺少构造全A股市值加权日收益率所需的流通市值或全市场指数收益字段，当前将 MARKET_RETURN 全部置为 NaN，导致因子全缺失；应补充必要字段或按定义使用可得的全市场指数收益计算。；未处理 statement_type 枚举，同一证券、报告期、公告日存在多张报表时按排序保留最后一条会任意选取合并/母公司口径，导致 INVESTMENT_INCOME 和 REVENUE 可能错误；应明确所需报表类型或按定义处理。
+  因子耗时  159.69 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2693.40 秒
+
+四、全量因子计算
+================================================================
+[22:24:47] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] BrokerageTurnoverSensitivity
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [Wind 全量取数] AShareIncome__ann_dt，608055 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 108,202 行  缺失率 98.71%  最高同值占比 79.87%
+  数据读取  15.11 秒（含缓存）
+  输出文件  BrokerageTurnoverSensitivity_factor_values.parquet  8,359,713 行
+  Python 计算  30.079 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  60.57 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 30  审核通过 12  量化 5
+  代码生成    保存 1  跳过 3  失败 1
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 292,898  输出 499,841  合计 792,739
+  总耗时      11299.13 秒
+================================================================

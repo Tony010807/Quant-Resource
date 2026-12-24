@@ -1,0 +1,513 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 4,
+    "started": 1797560991.0336957,
+    "tokens": "输入 245,710  输出 414,264  合计 659,974"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "以岭药业呼吸系统产品（清瘟、清咳）",
+      "mechanism": "呼吸发病率下降导致清瘟收入大幅下降；秋冬呼吸发病率提升有望使清瘟全年降幅收窄；长期预防流感、儿童应用推动清瘟回归20~30亿元；清咳受益于医院准入和OTC拓展，全年收入维持20~30%增长至2亿元。",
+      "causal_chain": "呼吸发病率与秋冬季节变化 → 清瘟终端需求和渠道去库存 → 清瘟收入降幅收窄或恢复；医院准入与OTC覆盖提升 → 清咳放量 → 呼吸线收入回暖。",
+      "observable_variables": [
+        "呼吸发病率",
+        "秋冬季节",
+        "清瘟收入及同比",
+        "清咳收入及同比",
+        "医院准入",
+        "OTC拓展",
+        "呼吸系统收入及同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确“呼吸发病率下降→清瘟收入下降；秋冬发病率提升→降幅收窄；医院准入与OTC拓展→清咳放量”，并指向呼吸线收入回暖的投资含义，传导链完整。呼吸道疾病活动度存在日频或周频公开代理（搜索指数、气温、流感监测），可与个股呼吸类产品收入占比相乘形成每日更新的敞口信号；周频监测按周对齐、不插值即可。不同公司呼吸类中成药收入占比、品种结构和渠道结构不同，能形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "呼吸道传染病发病率与季节性需求变化改变呼吸类中成药终端需求和渠道库存，进而影响呼吸线收入增速；医院准入和零售覆盖扩张推动特定品种放量。",
+        "generalized_logic": "适用于有呼吸类中成药收入披露或可识别业务敞口的上市公司，不限以岭药业及清瘟、清咳品种。以区域或全国呼吸道疾病活动度日频代理乘以个股呼吸线收入占比，构造需求冲击敞口；长期准入扩张作为低频辅助。",
+        "removed_constraints": [
+          "解除仅限以岭药业的公司限制",
+          "解除清瘟、清咳等具体品种限制",
+          "解除20~30亿元峰值等公司专属预测常数"
+        ],
+        "retained_constraints": [
+          "必须能识别个股呼吸类产品收入敞口或业务占比",
+          "必须保留发病率变化→终端需求→收入的传导链",
+          "呼吸道疾病需求冲击需真实存在，不能以无关价格动量替代"
+        ],
+        "proxies": [
+          "呼吸道相关搜索指数日频变化，捕捉居民关注和购药行为，局限是易受新闻与舆情扰动",
+          "流感样病例监测周报，按周对齐不插值，局限是频率较低且为区域汇总",
+          "气温与季节变量，局限是不能区分病种和用药结构",
+          "零售药店终端销售数据，若有则更直接但覆盖有限"
+        ],
+        "daily_driver": "每日呼吸道相关搜索指数、气温变化及区域疾病监测更新，与个股呼吸线收入占比相乘得到敞口信号。",
+        "cross_section": "各公司呼吸类中成药收入占比、抗病毒与止咳化痰品种结构、OTC与医院渠道占比不同，对同一发病率冲击的收入弹性不同。"
+      }
+    },
+    {
+      "entity": "以岭药业盈利能力",
+      "mechanism": "药材价格回落使营业成本下降，毛利率提升，进而带动净利率回升；销售费用率上升形成部分抵消，但净利率仍同比提升。",
+      "causal_chain": "药材价格回落 → 营业成本下降 → 毛利率提升 → 净利率回升 → 利润增长。",
+      "observable_variables": [
+        "药材价格",
+        "营业成本",
+        "毛利率及同比",
+        "净利率及同比",
+        "销售费用率",
+        "管理费用率",
+        "研发费用率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s52"
+        },
+        {
+          "source_id": "report_s8"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文“药材价格回落→营业成本下降→毛利率提升→净利率回升→利润增长”构成成本端到盈利的投资传导，且有买入判断背景。中药材价格存在日频或周频公开指数，可作为每日新增成本冲击观测；个股中药材成本占比、主要药材品种和库存周期不同，可将共同价格冲击映射为个股毛利率敏感度，形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "中药材价格回落降低营业成本，在产品售价短期刚性时提升毛利率，并传导至净利率和利润修复。",
+        "generalized_logic": "适用于中药材成本占营业成本较高、产品售价短期刚性的中药制造企业，不限以岭药业和具体药材品种。以中药材价格指数日变动乘以个股成本敞口或历史毛利率敏感度，构造成本端信号；库存和长协采购会滞后传导，需要调整。",
+        "removed_constraints": [
+          "解除仅限以岭药业的公司限制",
+          "解除具体药材品种和具体报告期限制",
+          "解除研报给出的毛利率和净利率预测值"
+        ],
+        "retained_constraints": [
+          "必须存在药材价格→营业成本→毛利率的会计传导路径",
+          "必须能识别个股中药材成本敞口或估计毛利率敏感度",
+          "产品售价短期不能完全跟随成本同步调整，否则毛利率传导失效"
+        ],
+        "proxies": [
+          "中药材综合价格指数日频变动，捕捉原料成本冲击，局限是指数覆盖品种与公司实际采购结构不完全一致",
+          "个股历史毛利率对药材价格指数的滚动敏感度，局限是样本期短且受产品结构变化干扰",
+          "存货周转与长协锁价调整，局限是数据低频"
+        ],
+        "daily_driver": "中药材价格指数每日变动，经个股成本敞口或敏感度映射为毛利率预期变化。",
+        "cross_section": "各公司中药材成本占营业成本比例、主要药材品种、库存水平和产品定价能力不同，同一药材价格冲击下的毛利率弹性不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "产品组合富有韧性，呼吸用药行业性承压时，心脑产品放量和新药持续放量可对冲呼吸产品下滑，使公司整体收入和利润保持增长，并支持盈利修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“呼吸产品承压→心脑与新药放量对冲→整体收入利润增长→盈利修复”的投资传导，属于投资逻辑。但核心观测量是半年报/季报的分产品线收入与归母净利，产品线权重和对冲结果只能随财报低频更新；呼吸发病率可找到日频或周频代理，却只能刻画单一产品线，无法用每日新增观测刻画“组合对冲后整体利润修复”这一机制，因此日频信号不成立。截面层面，不同公司的产品线分散度、各线收入占比和增长弹性不同，具备同日可比差异的构造空间。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "学术改革及注射剂竞品受损推动心脑血管产品放量，1H26收入增长25%，全年有望实现双位数增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文“学术改革及注射剂竞品受损→心脑血管产品收入增长25%→全年双位数增长”具备增长传导和投资含义。但“学术改革进展”不可直接观测，“注射剂竞品受损”是偶发事件，心脑血管终端销售和公司收入均为季度或月度低频数据，无法形成与机制直接相关的每日新增观测；只能依赖财报旧值或稀疏事件，因此日频不成立。不同公司心脑血管产品收入占比和竞品重叠度不同，截面构造方向存在。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "解郁除烦新入基药目录，峰值有望突破20亿元；益肾养心、通络明目、芪防鼻通、苯胺洛芬等新药处于快速爬坡期，推动其他专利产品收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文“新入基药目录或医院准入→新药终端覆盖与销售提升→其他专利产品收入增长”有清晰的增量业绩传导。但基药目录调整、医院准入和品种获批均为低频政策或审批事件，单个新药收入爬坡数据按季度或年度披露，无法构造每日新增观测；只能依赖事件公告和财报旧值，日频不成立。不同公司新药收入占比和准入进度不同，截面差异存在。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "存货环比增加、应收账款及融资环比基本持平，生产经营平稳；销售所得现金/营业收入和现金流净额/净利润处于较高水平，现金流持续向好，反映盈利质量改善。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅陈述存货、应收账款和现金流比率数据，并称生产经营平稳、现金流向好，没有把现金流质量与投资判断、预期收益或估值变化连接起来，传导链不完整，不能仅凭财务指标陈述构成投资逻辑。即使按盈利质量机制理解，存货、应收账款和经营现金流均为季度低频数据，无法形成每日新增观测。不同公司现金流质量存在截面差异，但不足以弥补前两项缺失。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "公司维持中药、化药、生物药高研发投入，多个品种报产或处于临床III期、II期，管线推进为未来产品上市和增长提供期权，并构成估值溢价理由之一。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文“高研发投入→管线品种报产或临床推进→未来获批上市→创新产品收入增量→长期增长与估值溢价”具备长期增长期权传导，属于投资逻辑。但报产、临床进展和获批是稀疏事件，研发费用按季度披露，无法用每日新增观测刻画管线推进；只能依赖事件公告或财报旧值，日频不成立。不同公司管线数量、阶段和研发费用率不同，截面差异存在。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "预计2026至2028年归母净利增长20%、18%、15%，经营改善和创新管线增长潜力使公司获得高于可比公司中位数的PE溢价，目标价上调。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文核心是给出盈利预测、目标PE和目标价并维持评级，属于分析师目标价推导，不是“投资判断→传导机制→可观测变量→预期投资含义”的可检验逻辑；其中目标PE是分析师给定常数，不能作为个股可复用的截面差异来源。PE虽为日频，但原文未论证估值倍数变化到未来收益的传导，不能据此构造日频因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "可比公司一致预期中位数19x，公司给予2026年22x PE；目标价由19.38元上调至20.31元，上调主因可比公司估值上升。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文描述可比公司估值中位数上升导致目标价上调，属于相对估值锚的机械调整，没有论证该估值锚变化如何通过基本面或风险溢价传导至个股未来收益。可比公司PE中位数是行业共同值，个股目标PE为分析师设定常数，无法形成个股同日可比差异，也不构成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "医保政策变化、药品消费不及预期、集采超预期可能压制产品价格、销量和利润率，导致盈利和估值承压。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该段仅为风险提示，列举医保政策变化、药品消费不及预期和集采超预期，没有给出明确的投资判断、可观测变量口径和可检验传导方向；“药品消费不及预期”接近循环定义，医保政策和集采为低频政策事件，未定义个股敞口。因此不构成投资逻辑，也无法构造日频或截面因子。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "HerbalCostPassThrough",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HerbalCostPassThrough",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "CostPassThrough",
+            "logic": "中药材价格回落会降低中药制造企业的营业成本，在产品售价短期刚性的条件下提升毛利率，并进一步传导至净利率和利润修复。原文以药材价格回落解释毛利率提升、以毛利率提升解释净利率回升。将每日中药材价格指数的负向变化乘以个股中药材成本占营业成本比例，可把共同原料价格冲击映射为个股毛利率敏感度；中药材成本占比越高的公司，对同一药材价格回落的毛利率改善越大。",
+            "formula": "-1 * (HERBAL_PRICE_INDEX / DELAY(HERBAL_PRICE_INDEX, 1) - 1) * HERBAL_COST_SHARE",
+            "operators": {
+              "DELAY": "按股票和观察日分组，取HERBAL_PRICE_INDEX在上一A股交易日的值；不填充、不插值；若当前日或上一交易日任一值缺失，则结果缺失。"
+            },
+            "inputs": {
+              "HERBAL_PRICE_INDEX": "每日中药材原料价格指数，可为综合中药材价格指数或与公司主要采购品种匹配的日频价格篮子指数；单位为指数点；每个A股交易日收盘后可得，最晚下一交易日开盘前可用；非交易日或数据缺口记为缺失。",
+              "HERBAL_COST_SHARE": "个股最新披露的直接中药材原料成本除以同期营业成本或营业成本中的直接材料成本，单位为小数；来自定期报告或成本明细披露，按公告日对齐，公告前使用上一可得版本；若公司未披露中药材成本占比则记为缺失。"
+            },
+            "daily_update_variables": [
+              "HERBAL_PRICE_INDEX"
+            ],
+            "daily_change_mechanism": "每个交易日新增的HERBAL_PRICE_INDEX观测改变日度药材价格变化项；价格下跌时该项为正，再乘以该股中药材成本占比，使不同成本敞口的股票在同一日得到不同毛利率改善信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；使用当日与上一A股交易日的中药材价格指数计算日变化；个股中药材成本占比使用观察日已公告的最新报告期数据，不插值；2020-01-01之前不读取，窗口不足或缺失则保留缺失。",
+            "comparison": "按个股中药材成本占比加权的负向药材价格日变化进行截面比较；数值越高表示该股从药材价格回落中获得的预期毛利率改善越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频中药材价格指数，本研究约定使用公开日频中药材价格指数作为原料成本冲击代理。",
+              "假设产品售价短期刚性，药材价格回落不会立即被终端降价完全抵消；若售价同步下调，则毛利率传导会弱化。",
+              "中药材成本占比来自最新公告口径，若公司未披露该口径或采购品种与指数覆盖差异较大，则信号缺失或存在测量误差。",
+              "库存和长协采购会造成成本传导滞后，本因子只捕捉日频价格冲击的即期方向，不额外构造滞后窗口。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "504ab3b2f2a22b1dd46506cd80ecc0d1ec2ab477c1fc9c55148f9afeabd4c766"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少每日中药材价格指数（HERBAL_PRICE_INDEX）字段；wind_catalog 中没有对应日频中药材价格指数表或可一致映射的指数字段。",
+              "缺少个股直接中药材原料成本除以营业成本的比例（HERBAL_COST_SHARE）及公告日/报告期明细；wind_catalog 中没有中药材成本明细字段，无法按定义重建该个股成本敞口。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少每日中药材价格指数（HERBAL_PRICE_INDEX）字段；wind_catalog 中没有对应日频中药材价格指数表或可一致映射的指数字段。；缺少个股直接中药材原料成本除以营业成本的比例（HERBAL_COST_SHARE）及公告日/报告期明细；wind_catalog 中没有中药材成本明细字段，无法按定义重建该个股成本敞口。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "HerbalCostPassThrough",
+            "entity": "具备公式所需有效TCM成本占比且当日药材上游篮子收益可计算的A股股票",
+            "family": "CostPassThrough",
+            "logic": "原文判断为中药材价格回落降低营业成本，在产品售价短期刚性时提升毛利率，并进一步带动净利率和利润修复。由于Wind目录缺少直接日频中药材价格指数和直接中药材原料成本占比，改用A股中药材种植、加工或中药饮片等上游生产企业股票的等权日收益作为药材价格冲击的市场代理：上游药材生产企业股价整体下跌时，将其视为药材价格回落的代理信号，再乘以个股披露的中药产品营业成本占比，构造该股从药材成本回落中获得的预期毛利率改善。个股差异来自各公司中药产品营业成本占比不同，同一药材价格代理冲击下，成本敞口越高的公司信号越强。",
+            "formula": "-1 * HERBAL_BASKET_MEAN(DAILY_RETURN, HERBAL_PRODUCER_FLAG) * TCM_COST_SHARE",
+            "operators": {
+              "HERBAL_BASKET_MEAN": "按A股交易日横截面分组：每个观察日取所有HERBAL_PRODUCER_FLAG=1且DAILY_RETURN非缺失的股票，计算等权算术平均日收益（小数），作为当日药材上游企业篮子收益；不做填充或插值；有效成分股少于5只时结果缺失；使用当日收盘后可得的close-to-close收益，不引入未来数据；等权且不剔除极端值，但通过最少成分股数量控制稳定性。"
+            },
+            "inputs": {
+              "DAILY_RETURN": "每只A股股票的日收盘到次日收盘收益率（小数），由AShareEODPrices的复权收盘价计算；每个交易日收盘后可得；停牌或无有效前后收盘价时缺失。",
+              "HERBAL_PRODUCER_FLAG": "每只A股股票是否为中药材种植、加工或中药饮片等上游药材生产企业的分类标记，1为是、0为否，由AShareSalesSegment/AShareIndustriesClass的最新已披露主营业务构成或行业分类按公告日对齐生成；公告前使用上一可得版本；无披露时缺失。该标记仅用于构造公共上游篮子，不用于筛选目标股票。",
+              "TCM_COST_SHARE": "每只A股股票最新披露的中药产品（中成药、中药饮片或公司披露的中药类产品）营业成本除以同期总营业成本，单位为小数，来自AShareSalesSegment主营业务构成；按公告日对齐，公告前使用上一可得版本，不插值；无中药产品成本拆分或总营业成本缺失时缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的上游药材生产企业close-to-close收益改变HERBAL_BASKET_MEAN；当篮子收益为负（药材价格回落代理）时，经-1反转后信号为正，并按个股TCM_COST_SHARE放大或缩小；因此即使TCM_COST_SHARE为低频更新，新增日频收益仍会每日改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；DAILY_RETURN使用当日与上一A股交易日复权收盘价计算；HERBAL_PRODUCER_FLAG与TCM_COST_SHARE使用观察日已公告的最新版本，不插值；2020-01-01之前不读取，窗口不足、上游篮子有效成分股少于5只或个股成本占比缺失时保留缺失。",
+            "comparison": "按“负的上游药材企业等权日收益 × 个股中药产品成本占比”进行截面比较；数值越高表示该股从药材价格回落代理冲击中获得的预期毛利率改善越大，数值为负表示药材价格上涨代理冲击下的成本压力。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频中药材价格指数；本研究约定以A股中药材种植、加工或中药饮片等上游生产企业股票的等权日收益作为药材价格变化的市场代理，假设其股价收益与药材价格同向变动。",
+              "原文未披露个股直接中药材原料成本占营业成本比例；本研究以中药产品营业成本占总营业成本比例作为成本敞口代理，假设中药产品成本占比越高的公司，中药材成本敞口通常也越高。",
+              "假设产品售价短期刚性，药材成本下降不会立即被终端降价完全抵消，否则毛利率传导会弱化。",
+              "上游药材企业篮子的等权平均和最少5只有效成分股为研究约定，用于降低小样本和极端个股噪声；若有效成分股不足则信号缺失。",
+              "库存和长协采购会造成成本传导滞后，本因子只捕捉日频代理冲击的即期方向，不额外构造滞后窗口。",
+              "中药产品成本拆分和分类标记来自公告日可得版本；未披露中药产品成本或行业/主营业务分类缺失的股票不计算，避免虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "adjustment": "上一方案直接使用日频中药材价格指数和直接中药材原料成本占营业成本比例，但Wind目录无对应字段。本次保留“药材成本回落→毛利率改善→利润修复”的同一经济机制，改用可实现的物理路径：以A股中药材上游生产企业等权日收益作为药材价格冲击的市场代理，以公司披露的中药产品营业成本占比作为个股成本敞口；两者分别由日行情和主营业务构成数据构造，不指定固定公司、行业成分或代码清单，解决原字段不可得问题并保留共同冲击×个股敞口的截面差异。",
+            "definition_sha256": "be655dfb84018e602a00dd5875786b37d37b3476880b239f14d7d3ca8db18ba8"
+          },
+          "adjustment": "上一方案直接使用日频中药材价格指数和直接中药材原料成本占营业成本比例，但Wind目录无对应字段。本次保留“药材成本回落→毛利率改善→利润修复”的同一经济机制，改用可实现的物理路径：以A股中药材上游生产企业等权日收益作为药材价格冲击的市场代理，以公司披露的中药产品营业成本占比作为个股成本敞口；两者分别由日行情和主营业务构成数据构造，不指定固定公司、行业成分或代码清单，解决原字段不可得问题并保留共同冲击×个股敞口的截面差异。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_cost"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断为中药材价格回落降低营业成本，在产品售价短期刚性时提升毛利率，并进一步带动净利率和利润修复。由于Wind目录缺少直接日频中药材价格指数和直接中药材原料成本占比，改用A股中药材种植、加工或中药饮片等上游生产企业股票的等权日收益作为药材价格冲击的市场代理：上游药材生产企业股价整体下跌时，将其视为药材价格回落的代理信号，再乘以个股披露的中药产品营业成本占比，构造该股从药材成本回落中获得的预期毛利率改善。个股差异来自各公司中药产品营业成本占比不同，同一药材价格代理冲击下，成本敞口越高的公司信号越强。",
+      "formula": "-1 * HERBAL_BASKET_MEAN(DAILY_RETURN, HERBAL_PRODUCER_FLAG) * TCM_COST_SHARE",
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的上游药材生产企业close-to-close收益改变HERBAL_BASKET_MEAN；当篮子收益为负（药材价格回落代理）时，经-1反转后信号为正，并按个股TCM_COST_SHARE放大或缩小；因此即使TCM_COST_SHARE为低频更新，新增日频收益仍会每日改变信号值。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文“药材价格回落→营业成本下降→毛利率提升→净利率回升→利润增长”构成成本端到盈利的投资传导，且有买入判断背景。中药材价格存在日频或周频公开指数，可作为每日新增成本冲击观测；个股中药材成本占比、主要药材品种和库存周期不同，可将共同价格冲击映射为个股毛利率敏感度，形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "中药材价格回落降低营业成本，在产品售价短期刚性时提升毛利率，并传导至净利率和利润修复。",
+            "generalized_logic": "适用于中药材成本占营业成本较高、产品售价短期刚性的中药制造企业，不限以岭药业和具体药材品种。以中药材价格指数日变动乘以个股成本敞口或历史毛利率敏感度，构造成本端信号；库存和长协采购会滞后传导，需要调整。",
+            "removed_constraints": [
+              "解除仅限以岭药业的公司限制",
+              "解除具体药材品种和具体报告期限制",
+              "解除研报给出的毛利率和净利率预测值"
+            ],
+            "retained_constraints": [
+              "必须存在药材价格→营业成本→毛利率的会计传导路径",
+              "必须能识别个股中药材成本敞口或估计毛利率敏感度",
+              "产品售价短期不能完全跟随成本同步调整，否则毛利率传导失效"
+            ],
+            "proxies": [
+              "中药材综合价格指数日频变动，捕捉原料成本冲击，局限是指数覆盖品种与公司实际采购结构不完全一致",
+              "个股历史毛利率对药材价格指数的滚动敏感度，局限是样本期短且受产品结构变化干扰",
+              "存货周转与长协锁价调整，局限是数据低频"
+            ],
+            "daily_driver": "中药材价格指数每日变动，经个股成本敞口或敏感度映射为毛利率预期变化。",
+            "cross_section": "各公司中药材成本占营业成本比例、主要药材品种、库存水平和产品定价能力不同，同一药材价格冲击下的毛利率弹性不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"TCM成本汇总首次合并 tcm_generic 后列名仍为 cost_sum/present，并未生成 cost_sum_generic/present_generic，后续引用这两个列会触发 KeyError，导致因子无法计算；应在首次合并后统一将 generic 汇总列重命名为 _generic 后缀，或在后续选择时使用无后缀的 generic 列。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"TCM成本汇总首次合并 tcm_generic 后列名仍为 cost_sum/present，并未生成 cost_sum_generic/present_generic，后续引用这两个列会触发 KeyError，导致因子无法计算；应在首次合并后统一将 generic 汇总列重命名为 _generic 后缀，或在后续选择时使用无后缀的 generic 列。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码在构造公告事件前对 AShareSalesSegment 按 s_segment_cost 非缺失整体 dropna，导致新公告期若缺少成本数据不会形成事件，merge_asof 会继续沿用旧期 TCM_COST_SHARE 和 HERBAL_PRODUCER_FLAG；同时 HERBAL_PRODUCER_FLAG 被错误地依赖成本可得性。应基于全部主营业务构成/行业分类行建立公告时间线和上游标记，仅当最新公告期缺少完整中药产品成本或总营业成本时把 TCM_COST_SHARE 置为缺失。；代码为每只曾在 EODPrices 出现的股票生成 2020 至全样本末交易日的完整日历面板，并用 merge_asof 将 TCM_COST_SHARE 无限向后填充；退市或未上市后仍可能因篮子收益和旧成本占比得到非缺失因子。应按个股有效上市/行情区间（如首个至最后一个有效 EOD 日期，停牌日可保留在区间内）限制因子计算，区间外置为缺失或不出现在输出中。；TCM 成本合计和总营业成本均用 groupby.max 聚合，当同一报告期存在多个中药产品合计行（如中成药合计、中药饮片合计）或多个总成本合计行时会少计成本，导致 TCM_COST_SHARE 错误。应正确加总各中药产品分项成本（或使用单一合并合计行），并对总营业成本识别唯一整体合计，不能用 max 代替加总。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "DAILY_RETURN 使用“上一有效价格”而非“上一A股交易日复权收盘价”计算：代码在有效价格序列内 shift(1)，停牌复牌日会得到跨多日的累计收益，而因子定义要求“当日与上一A股交易日复权收盘价”计算、停牌或无有效前收盘时缺失。这会让复牌日的多日收益进入 HERBAL_BASKET_MEAN，扭曲篮子均值并影响当日所有个股因子值。建议按交易日历对齐，仅当前一交易日存在有效复权收盘价时才计算日收益，否则置为缺失。；总营业成本识别用多个 OR 条件（含“营业成本”且含合计/总计、fullmatch 合计/总计、含营业总成本/营业成本合计）后对匹配行求和，若同一报告期同时存在“合计”和“营业成本合计”等行会被重复累加，导致 total_cost 偏大、TCM_COST_SHARE 偏小。建议明确唯一的总营业成本行选取规则，避免多行求和重复计数。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "RespiratoryDemandExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在不改变原文机制的前提下构造日频可计算信号：Wind 能力清单中没有每日呼吸道疾病活动度、流感样病例监测或呼吸相关搜索指数等日频需求冲击代理；个股呼吸类/呼吸系统中成药产品收入占营业收入比例及公告日也没有明确可得字段，AShareSalesSegment 仅提供主营业务分部且缺少可识别的呼吸类产品口径和公告时点。若改用股价动量、资金流或行业分类等日频变量，将不再是原文的发病率变化→终端需求→呼吸线收入机制，且无法形成有经济依据的个股呼吸需求敞口。因此 RespiratoryDemandExposure 候选拒绝，不重复上一方案。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确“呼吸发病率下降→清瘟收入下降；秋冬发病率提升→降幅收窄；医院准入与OTC拓展→清咳放量”，并指向呼吸线收入回暖的投资含义，传导链完整。呼吸道疾病活动度存在日频或周频公开代理（搜索指数、气温、流感监测），可与个股呼吸类产品收入占比相乘形成每日更新的敞口信号；周频监测按周对齐、不插值即可。不同公司呼吸类中成药收入占比、品种结构和渠道结构不同，能形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "呼吸道传染病发病率与季节性需求变化改变呼吸类中成药终端需求和渠道库存，进而影响呼吸线收入增速；医院准入和零售覆盖扩张推动特定品种放量。",
+            "generalized_logic": "适用于有呼吸类中成药收入披露或可识别业务敞口的上市公司，不限以岭药业及清瘟、清咳品种。以区域或全国呼吸道疾病活动度日频代理乘以个股呼吸线收入占比，构造需求冲击敞口；长期准入扩张作为低频辅助。",
+            "removed_constraints": [
+              "解除仅限以岭药业的公司限制",
+              "解除清瘟、清咳等具体品种限制",
+              "解除20~30亿元峰值等公司专属预测常数"
+            ],
+            "retained_constraints": [
+              "必须能识别个股呼吸类产品收入敞口或业务占比",
+              "必须保留发病率变化→终端需求→收入的传导链",
+              "呼吸道疾病需求冲击需真实存在，不能以无关价格动量替代"
+            ],
+            "proxies": [
+              "呼吸道相关搜索指数日频变化，捕捉居民关注和购药行为，局限是易受新闻与舆情扰动",
+              "流感样病例监测周报，按周对齐不插值，局限是频率较低且为区域汇总",
+              "气温与季节变量，局限是不能区分病种和用药结构",
+              "零售药店终端销售数据，若有则更直接但覆盖有限"
+            ],
+            "daily_driver": "每日呼吸道相关搜索指数、气温变化及区域疾病监测更新，与个股呼吸线收入占比相乘得到敞口信号。",
+            "cross_section": "各公司呼吸类中成药收入占比、抗病毒与止咳化痰品种结构、OTC与医院渠道占比不同，对同一发病率冲击的收入弹性不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "RespiratoryDemandExposure",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "DemandExposure",
+            "logic": "呼吸道疾病活动度上升会提升呼吸类中成药终端需求和渠道补库意愿，从而改善具有呼吸类产品收入敞口公司的收入预期。原文以呼吸发病率下降解释清瘟收入下降、以秋冬发病率提升解释降幅收窄，并指出医院准入和OTC拓展推动清咳放量。将每日呼吸道活动度代理的日变化乘以个股最新披露的呼吸类产品收入占比，可把共同需求冲击映射为个股收入弹性；呼吸类收入占比越高的公司，对同一呼吸道活动度变化的预期收入影响越大。",
+            "formula": "(RESP_ACTIVITY_INDEX / DELAY(RESP_ACTIVITY_INDEX, 1) - 1) * RESP_REVENUE_SHARE",
+            "operators": {
+              "DELAY": "按股票和观察日分组，取RESP_ACTIVITY_INDEX在上一A股交易日的值；不填充、不插值；若当前日或上一交易日任一值缺失，则结果缺失。"
+            },
+            "inputs": {
+              "RESP_ACTIVITY_INDEX": "每日公开的呼吸道疾病活动度或居民呼吸相关关注度代理指数，例如日频呼吸相关搜索指数或日频编制的流感样病例活动指数；单位为指数点；每个A股交易日收盘后可得，最晚下一交易日开盘前可用；非交易日或数据缺口记为缺失。",
+              "RESP_REVENUE_SHARE": "个股最新披露的呼吸类/呼吸系统中成药产品收入除以同期营业收入，单位为小数；来自定期报告或业务分部披露，按公告日对齐，公告前使用上一可得版本；若公司未单独披露呼吸类收入则记为缺失。"
+            },
+            "daily_update_variables": [
+              "RESP_ACTIVITY_INDEX"
+            ],
+            "daily_change_mechanism": "每个交易日新增的RESP_ACTIVITY_INDEX观测改变日度活动度变化项，再乘以该股最新可得的呼吸类收入占比，使不同呼吸业务敞口的股票在同一日得到不同信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；使用当日与上一A股交易日的呼吸道活动度指数计算日变化；个股呼吸类收入占比使用观察日已公告的最新报告期数据，不插值；2020-01-01之前不读取，窗口不足或缺失则保留缺失。",
+            "comparison": "按个股呼吸类收入占比加权的呼吸道活动度日变化进行截面比较；数值越高表示该股对呼吸道需求改善的收入弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频呼吸道活动度指标，本研究约定使用公开日频搜索指数或日频疾病活动度代理作为发病率与购药行为的代理。",
+              "假设呼吸道活动度变化会较快影响终端需求和渠道补库，但医院准入和OTC拓展为低频信息，仅通过收入占比敞口间接体现，不单独构造日频变量。",
+              "呼吸类收入占比来自最新公告口径，若公司业务分类变化或未披露该口径，则信号缺失，不做行业统一填充。",
+              "日频代理可能受新闻、舆情和季节噪声影响，且全国或区域指数与公司实际销售区域不完全匹配。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "24b3aeb0ff1ad2a4391d075e95882c03f9ea6aa9d434850f98062bfb79e73e58"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少每日呼吸道疾病活动度或呼吸相关搜索指数（RESP_ACTIVITY_INDEX）字段；wind_catalog 中没有对应日频指标。",
+              "缺少个股呼吸类/呼吸系统中成药产品收入占营业收入比例（RESP_REVENUE_SHARE）的明确披露字段及公告日；AShareSalesSegment 仅有主营业务分部收入，没有呼吸类产品分类口径，且缺少公告日期，无法按定义重建该比例。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少每日呼吸道疾病活动度或呼吸相关搜索指数（RESP_ACTIVITY_INDEX）字段；wind_catalog 中没有对应日频指标。；缺少个股呼吸类/呼吸系统中成药产品收入占营业收入比例（RESP_REVENUE_SHARE）的明确披露字段及公告日；AShareSalesSegment 仅有主营业务分部收入，没有呼吸类产品分类口径，且缺少公告日期，无法按定义重建该比例。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在不改变原文机制的前提下构造日频可计算信号：Wind 能力清单中没有每日呼吸道疾病活动度、流感样病例监测或呼吸相关搜索指数等日频需求冲击代理；个股呼吸类/呼吸系统中成药产品收入占营业收入比例及公告日也没有明确可得字段，AShareSalesSegment 仅提供主营业务分部且缺少可识别的呼吸类产品口径和公告时点。若改用股价动量、资金流或行业分类等日频变量，将不再是原文的发病率变化→终端需求→呼吸线收入机制，且无法形成有经济依据的个股呼吸需求敞口。因此 RespiratoryDemandExposure 候选拒绝，不重复上一方案。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "f2160e6ef2c5062be779197b6af57d68c4dd08b3d4afb2245cb8edbcd6e09120",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T023254_533574Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "f2160e6ef2c5062be779197b6af57d68c4dd08b3d4afb2245cb8edbcd6e09120",
+    "source_line_count": 481,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "16_4545284887_001_572148235813323157.md",
+  "source_index": 131
+}

@@ -1,0 +1,257 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 11,
+    "started": 1797585011.4610806,
+    "tokens": "输入 34,539  输出 32,936  合计 67,475"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "拓普集团盈利能力",
+      "mechanism": "研发投入持续加码、产能扩张费用前置、原材料价格上涨及汇兑损失共同侵蚀盈利能力。",
+      "causal_chain": "研发投入/产能前置费用/原材料涨价/汇兑损失→毛利率和净利率下降、期间费用率上升→归母净利润承压，预期短期利润率与盈利增速下行。",
+      "observable_variables": [
+        "2Q26毛利率",
+        "2Q26净利率",
+        "研发费用率",
+        "管理费用率",
+        "销售费用率",
+        "财务费用率",
+        "整体期间费用率",
+        "原材料价格",
+        "汇兑损失"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s58"
+        },
+        {
+          "source_id": "report_s62"
+        },
+        {
+          "source_id": "report_s68"
+        },
+        {
+          "source_id": "report_s73"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确成本压力压缩毛利率和净利率、推高费用率并拖累利润。可把成本压力抽象为个股对原材料价格和汇率冲击的敞口：每日商品价格和汇率变动是直接相关的日频新增信息；不同公司成本占比、外销/外币负债敞口、套保和传导能力不同，形成横截面差异。研发投入和产能前置费用可作为低频控制变量。三项成立。",
+      "generalization": {
+        "core_mechanism": "投入成本上升与汇率不利变动通过毛利率、费用率和汇兑损益压缩净利率，进而拖累盈利增速。",
+        "generalized_logic": "对制造业等存在可识别投入品成本和外汇敞口的股票，按成本结构和外币敞口构建每日成本冲击信号；成本上升或本币贬值对高敞口公司形成相对负面盈利预期，低敞口或套保充分公司受影响较小。",
+        "removed_constraints": [
+          "拓普集团单一公司限制",
+          "1H26/2Q26特定报告期限制",
+          "汽车零部件行业限制，可扩展至其他具有类似成本结构的制造业",
+          "具体产品线、客户和业务板块限制"
+        ],
+        "retained_constraints": [
+          "必须能识别公司主要投入品及其成本占比",
+          "必须存在外汇敞口或汇兑损益敏感性",
+          "成本传导不完全或存在时滞，才能影响利润率",
+          "需控制研发投入、产能前置费用等低频因素，避免把非成本冲击误归因"
+        ],
+        "proxies": [
+          "商品期货或现货价格日收益按公司投入成本占比映射，如钢、铝、铜、橡胶、塑料等",
+          "汇率日变动按海外收入、外币负债或汇兑损益敞口映射",
+          "财报毛利率、费用率、汇兑损益用于估计敞口和低频验证",
+          "公告的套保比例、产品调价可作为调节变量；代理在套保充分、成本转嫁强或投入品价格与公司实际采购价脱节时失效"
+        ],
+        "daily_driver": "每日原材料价格变动、汇率变动及相关的盈利预期修正；套保和调价公告为补充。",
+        "cross_section": "各股票投入成本占营业成本比重、外销收入和外币负债占比、套保比例、成本传导能力和费用刚性不同，导致同日成本或汇率冲击下盈利敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "行业下行导致营收增速放缓、盈利能力边际下降，短期业绩承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有“行业下行→营收增速放缓→盈利边际下降→短期业绩承压”的传导，属于投资逻辑。但核心观测是1H26/2Q26营业收入、归母净利润和扣非归母净利润同比，均为半年/季度财报口径，只在定期报告披露时更新；行业下行缺少直接覆盖全股票的日频公司级观测，若用行业指数或旧财报值会变成共同值或沿用旧值，故日频不成立。横截面上可用不同公司对行业下行的收入弹性和盈利敏感度构造差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "八大业务协同、Tier0.5级合作模式与系统研发能力提升客户覆盖和配套份额，驱动销售收入逆势增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持业务协同和平台化能力提升客户覆盖、配套份额并推动收入增长的成长逻辑。但“八大业务协同”“Tier0.5”“客户覆盖”“配套份额”多为定性或低频披露，新增定点公告零散且非标准化，难以形成每日新增、可比的个股信号；用分部收入或客户集中度只能低频更新。横截面上可抽象为多产品/平台化程度、客户集中度和新增订单差异，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "海内外产能建设持续推进，为中长期发展奠定产能基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产能扩张支撑中长期收入是投资逻辑。但工厂建设、投产、设备调试、资本开支和固定资产均为季度或项目公告口径，没有覆盖全股票的日频观测；用资本开支旧值或公告日哑变量会依赖低频、稀疏事件。横截面上可按资本开支强度、在建工程、已公告产能和投产节奏区分公司，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "机器人产业链关键产品进入小批量交付并推进量产能力建设，打造具身智能新增长极。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机器人部件小批量交付和量产能力建设指向新增长极，具备投资逻辑。但交付进度、订单和基地建设是低频里程碑或公告事件，缺少标准化日频来源；机器人业务收入对多数公司也未日频披露。横截面上可用机器人业务敞口、订单或交付公告和量产进度区分，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "热管理技术及产品在液冷服务器、储能、机器人等新兴领域落地，相关业务订单增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "热管理技术向液冷服务器、储能、机器人迁移并带来订单增长，属于新业务扩张逻辑。但累计订单17.5亿元和落地进度是低频、累计口径，不能提供每日新增订单流；依赖公告事件又稀疏且非标准化。横截面上可按新兴领域订单或收入敞口区分，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "悬架系统构建全栈自研能力并提升产能，增强产品竞争力和规模交付能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "全栈自研和产能提升增强悬架竞争力，具备投资逻辑。但产能130万套/年、自研能力和配套量均为静态或季度披露，缺少每日新增观测；用产能旧值或项目公告不能形成日频信号。横截面上可按产能、单车配套价值、客户定点等区分，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "智能刹车系统多个项目实现规模化量产，形成新产品收入贡献。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "IBS项目规模化量产带来增量收入，逻辑成立。但量产项目数、产量和收入是低频经营数据，量产里程碑公告稀疏且非标准化，无法构造每日连续可比信号。横截面上可按新产品量产进度和定点数区分，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "MOFs材料批量生产及马来西亚密封条项目投产在即，推动内外饰业务扩张。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "MOFs材料批产和马来西亚密封条项目投产指向内外饰扩张，逻辑成立。但批产进度、海外项目投产和订单均为低频或事件披露，缺少真实日频来源；用项目公告日哑变量会稀疏且不可比。横截面上可按新材料或海外产能敞口区分，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "底盘系统新增欧洲豪华品牌定点，拓展客户和订单。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "新增欧洲豪华品牌定点可提升客户结构和订单储备，属于订单驱动逻辑。但原文未给订单金额、量产时间和披露频率；新增定点是零散一次性事件，大量定点不单独公告，难以形成覆盖全股票的每日新增、可比观测。若只用公告日哑变量，信号稀疏且无法按订单规模横截面比较。因此日频不成立；横截面上理论上可按新增定点或客户升级构造，但需订单金额等数据。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "全球首款车规级制氧机搭载零跑D19实现量产，新产品商业化落地。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "车规级制氧机搭载零跑D19量产指向新产品商业化，逻辑成立。但产品收入、车型销量和量产进度为低频数据；车型销量通常月度、产品收入季度，且该产品高度特定，缺少每日新增可比观测。横截面上可抽象为新产品量产或新客户导入，但日频不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "研发投入持续加码、产能扩张费用前置、原材料价格上涨及汇兑损失共同侵蚀盈利能力。",
+      "reason": "该候选的核心日频驱动是原材料价格与汇率变动按个股投入成本占比和外币敞口映射，但本次 Wind A 股表索引未提供商品期货/现货价格、汇率或个股投入品成本构成数据，无法构造每日更新的成本冲击敞口；仅能使用财报中的毛利率、净利率、研发/管理/销售/财务费用率等低频指标，它们只在定期报告披露时更新，若逐日沿用旧值则不满足真实日频观测参与信号计算的要求。若改用日行情、成交额或资金流等日频变量，则与原文的成本上升和汇兑损失压缩利润率机制无直接关系，属于无关变量拼接，不能保留原投资逻辑。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确成本压力压缩毛利率和净利率、推高费用率并拖累利润。可把成本压力抽象为个股对原材料价格和汇率冲击的敞口：每日商品价格和汇率变动是直接相关的日频新增信息；不同公司成本占比、外销/外币负债敞口、套保和传导能力不同，形成横截面差异。研发投入和产能前置费用可作为低频控制变量。三项成立。",
+          "generalization": {
+            "core_mechanism": "投入成本上升与汇率不利变动通过毛利率、费用率和汇兑损益压缩净利率，进而拖累盈利增速。",
+            "generalized_logic": "对制造业等存在可识别投入品成本和外汇敞口的股票，按成本结构和外币敞口构建每日成本冲击信号；成本上升或本币贬值对高敞口公司形成相对负面盈利预期，低敞口或套保充分公司受影响较小。",
+            "removed_constraints": [
+              "拓普集团单一公司限制",
+              "1H26/2Q26特定报告期限制",
+              "汽车零部件行业限制，可扩展至其他具有类似成本结构的制造业",
+              "具体产品线、客户和业务板块限制"
+            ],
+            "retained_constraints": [
+              "必须能识别公司主要投入品及其成本占比",
+              "必须存在外汇敞口或汇兑损益敏感性",
+              "成本传导不完全或存在时滞，才能影响利润率",
+              "需控制研发投入、产能前置费用等低频因素，避免把非成本冲击误归因"
+            ],
+            "proxies": [
+              "商品期货或现货价格日收益按公司投入成本占比映射，如钢、铝、铜、橡胶、塑料等",
+              "汇率日变动按海外收入、外币负债或汇兑损益敞口映射",
+              "财报毛利率、费用率、汇兑损益用于估计敞口和低频验证",
+              "公告的套保比例、产品调价可作为调节变量；代理在套保充分、成本转嫁强或投入品价格与公司实际采购价脱节时失效"
+            ],
+            "daily_driver": "每日原材料价格变动、汇率变动及相关的盈利预期修正；套保和调价公告为补充。",
+            "cross_section": "各股票投入成本占营业成本比重、外销收入和外币负债占比、套保比例、成本传导能力和费用刚性不同，导致同日成本或汇率冲击下盈利敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "c2f027368b18bd9c32c03b0f2be3c657f432eec23c13dab4c6c63ebe0f854c4a",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T091347_228580Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c2f027368b18bd9c32c03b0f2be3c657f432eec23c13dab4c6c63ebe0f854c4a",
+    "source_line_count": 469,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "4_2bf76c1b37e64cd8a05244893cc51999_8602815793583902525.md",
+  "source_index": 278
+}

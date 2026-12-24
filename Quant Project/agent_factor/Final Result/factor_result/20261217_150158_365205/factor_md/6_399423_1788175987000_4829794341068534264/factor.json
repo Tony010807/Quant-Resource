@@ -1,0 +1,835 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 5,
+    "sql": 2,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 6,
+    "started": 1797663241.5607653,
+    "tokens": "输入 137,545  输出 205,630  合计 343,175"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "渝农商行净息差与利息净收入",
+      "mechanism": "负债成本管控（尤其是客户存款付息率下降）抵消资产端收益率下行，推动净息差逆势提升，并带动利息净收入高增。",
+      "causal_chain": "原文判断公司1H26净利息收入同比高增15.2%至135.3亿元、2Q26单季同比+15.3%，是营收增长的核心驱动力；传导路径为计息负债成本率同比降30bp至1.34%、客户存款付息率降28bp至1.24%，有效对冲资产端收益率下行，使1H26净息差同比提升6bp至1.66%；可观测变量包括净息差、计息负债成本率、客户存款付息率、生息资产收益率、利息净收入及同比增速；预期投资含义是存款基础深厚、负债成本管控能力强的银行更易实现息差企稳和利息净收入增长，从而支撑营收与利润。",
+      "observable_variables": [
+        "净息差(NIM)",
+        "计息负债成本率",
+        "客户存款付息率",
+        "生息资产收益率",
+        "利息净收入",
+        "利息净收入同比增速",
+        "2Q26单季利息净收入同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出负债成本下降对冲资产端收益率下行、净息差企稳改善并带动利息净收入增长的传导链，构成可检验的银行盈利投资逻辑。虽然净息差和存款付息率为低频披露，但可用日频政策利率、市场利率曲线和银行负债结构代理边际重定价压力，并形成个股间差异，因此具备日频构造空间。",
+      "generalization": {
+        "core_mechanism": "存款与计息负债成本下行→净息差企稳或改善→利息净收入与营收增长。",
+        "generalized_logic": "适用于具备存贷款业务和可获取负债结构的上市银行；将渝农商行案例替换为各银行自身存款占比、活期存款占比、重定价缺口和资产久期，结合市场利率变化推断净息差压力与利息净收入弹性。",
+        "removed_constraints": [
+          "解除渝农商行单一公司限制，机制可复用于其他具备存贷款业务的银行。",
+          "解除1H26案例期和30bp、28bp、6bp等具体数值限制，保留负债成本对冲资产收益下行的机制。",
+          "解除A/H股和具体评级限制，价格与财务数据可按各市场可得口径使用。"
+        ],
+        "retained_constraints": [
+          "银行需有存款和生息资产，净息差由资产收益率与负债成本共同决定。",
+          "存款成本管控和负债重定价是机制核心，不能替换为与负债成本无关的指标。",
+          "需能获得或代理各银行负债结构，否则无法形成个股差异。"
+        ],
+        "proxies": [
+          "日频LPR、OMO/MLF利率、同业存单利率和国债收益率曲线，用于代理资产端与负债端边际定价环境。",
+          "以最新财报的存款占比、活期存款占比、重定价缺口和资产久期作为个股敞口。局限：存款成本具有粘性，市场利率向客户存款付息率的传导有时滞，且非完全传导。"
+        ],
+        "daily_driver": "每日利率曲线、政策利率和存款利率调整事件，以及由此计算的银行边际负债成本和资产收益率变化。",
+        "cross_section": "各银行存款占比、活期存款占比、负债久期、资产久期和重定价缺口不同，对同一利率冲击的净息差敏感度不同。"
+      }
+    },
+    {
+      "entity": "渝农商行信贷投放（政信类与基建领域）",
+      "mechanism": "公司迎合财政加杠杆趋势，信贷增量集中于政信类与基建领域，推动贷款规模高增。",
+      "causal_chain": "原文判断1H26信贷实现同比10.4%的高增速，信贷增量集中于政信类与基建领域；传导路径为财政加杠杆→政信/基建项目融资需求→银行贷款投放增加；可观测变量包括总贷款余额及同比增速、政信类贷款增量、基建领域贷款增量、贷款增量结构；预期投资含义是财政加杠杆和基建投资发力阶段，相关银行信贷增长更具支撑，进而支撑利息收入和营收。",
+      "observable_variables": [
+        "总贷款余额",
+        "贷款同比增速",
+        "政信类贷款增量",
+        "基建领域贷款增量",
+        "贷款增量结构"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出财政加杠杆→政信和基建项目融资需求→银行贷款投放增加→生息资产和利息收入增长的传导链，具备投资逻辑。可用日频地方债发行、财政支出进度和基建高频数据代理需求侧变化，并结合银行区域与行业贷款敞口形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "财政扩张与基建项目融资需求增加→银行对公信贷投放加快→生息资产规模扩张→利息收入增长。",
+        "generalized_logic": "不限定渝农商行；对具有政信或基建贷款敞口的银行，用其区域财政强度、地方债发行和基建投资高频数据作为需求侧代理，结合贷款行业与区域结构形成个股暴露。",
+        "removed_constraints": [
+          "解除渝农商行单一案例限制，可推广至具有政信或基建贷款敞口的银行。",
+          "解除1H26和10.4%案例增速限制，保留财政与基建需求驱动信贷投放的机制。",
+          "解除具体政信类、基建类增量数字限制，允许使用行业和区域敞口代理。"
+        ],
+        "retained_constraints": [
+          "银行需有对公贷款业务和可识别的区域或行业敞口。",
+          "财政和基建项目需形成有效信贷需求，贷款增长需能转化为生息资产和利息收入。",
+          "政信和基建敞口是机制必要条件，不能替换为与信贷需求无关的指标。"
+        ],
+        "proxies": [
+          "日频地方债发行与项目申报、财政支出进度、基建相关高频开工或大宗需求数据。",
+          "以银行贷款行业占比和区域布局作为个股敞口。局限：地方债发行不等于银行贷款投放，项目资本金、银行风险偏好和审批节奏会影响转化。"
+        ],
+        "daily_driver": "每日地方债发行、财政政策与基建项目开工等新增信息。",
+        "cross_section": "各银行区域布局、政信和基建贷款占比、对公贷款投向及项目储备不同，对财政脉冲的信贷弹性不同。"
+      }
+    },
+    {
+      "entity": "渝农商行手续费及佣金收入",
+      "mechanism": "资本市场活跃度提升带动净手续费及佣金收入企稳回升。",
+      "causal_chain": "原文判断1H26净手续费及佣金收入同比增长5.2%至8.2亿元、2Q26同比增长7.1%，主要受益于资本市场活跃度提升；传导路径为资本市场交易/融资活跃→银行代理、结算、财富管理等手续费收入增加；可观测变量包括净手续费及佣金收入及同比增速、2Q26单季增速、资本市场活跃度指标；预期投资含义是资本市场活跃期，手续费收入占比高或财富管理业务强的银行收入弹性更大。",
+      "observable_variables": [
+        "净手续费及佣金收入",
+        "净手续费及佣金收入同比增速",
+        "2Q26单季净手续费及佣金收入同比增速",
+        "资本市场活跃度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出资本市场活跃度提升→银行代理、结算和财富管理手续费收入增加→非息收入改善的传导，具备投资逻辑。日频市场成交额、基金发行、IPO和再融资规模可直接代理资本市场活跃度，并按银行手续费收入占比和财富管理业务强度形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "资本市场交易与融资活跃度提升→银行代理、结算、财富管理等手续费收入增加→非息收入与营收改善。",
+        "generalized_logic": "适用于有财富管理或代理业务的上市银行；用日频市场成交、基金发行、IPO和再融资规模作为共同冲击，按各银行手续费收入占比和业务结构构造敞口。",
+        "removed_constraints": [
+          "解除渝农商行单一公司限制，可推广至具有手续费及佣金业务的银行。",
+          "解除1H26和5.2%、7.1%案例增速限制，保留资本市场活跃度驱动手续费收入的机制。",
+          "解除具体业务案例限制，允许用财富管理、代理和结算等业务敞口代理。"
+        ],
+        "retained_constraints": [
+          "银行需有手续费及佣金业务，尤其是与资本市场相关的代理、财富管理或结算业务。",
+          "资本市场活跃度需能传导至银行手续费收入。",
+          "手续费收入占比或业务结构是形成个股弹性的必要条件。"
+        ],
+        "proxies": [
+          "日频A股成交额、基金新发规模、IPO和再融资规模、两融余额。",
+          "以净手续费收入占营收比例、财富管理收入占比作为个股敞口。局限：银行手续费收入还受费率、产品结构和客户风险偏好影响，市场活跃度并非唯一驱动。"
+        ],
+        "daily_driver": "每日市场成交额、基金发行、IPO和再融资规模及两融余额变化。",
+        "cross_section": "各银行手续费收入占比、财富管理和代理业务强度及客户基础不同，对资本市场活跃度的收入弹性不同。"
+      }
+    },
+    {
+      "entity": "渝农商行其他非息收入与债券止盈调节",
+      "mechanism": "在主营业务表现强劲时主动调整债券止盈规模，实现其他非息收入的逆周期调节和业绩平稳。",
+      "causal_chain": "原文判断1H26其他非息净收入同比下降30.4%，主要系公司在主营业务表现强劲的背景下主动调整债券止盈规模，实现逆周期的业绩平稳调节；传导路径为核心业务强弱→债券止盈兑现节奏→其他非息收入波动→整体营收/利润平滑；可观测变量包括其他非息净收入及同比增速、债券投资余额、债券投资收益/止盈规模、净利息收入与净手续费收入；预期投资含义是核心业务强的银行可通过债券浮盈兑现调节非息收入，降低营收波动，但需关注非息收入质量和可持续性。",
+      "observable_variables": [
+        "其他非息净收入",
+        "其他非息净收入同比增速",
+        "债券投资余额",
+        "债券投资收益",
+        "债券止盈规模",
+        "净利息收入",
+        "净手续费及佣金收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s39"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出核心业务强弱→债券止盈兑现节奏→其他非息收入波动→营收和利润平滑的传导，具备投资逻辑。可用日频债券收益率变化与银行债券投资余额、久期构造潜在浮盈敞口，并形成个股差异；但止盈时点由管理层相机决定，需要通过潜在浮盈和核心营收强弱作有条件代理。",
+      "generalization": {
+        "core_mechanism": "核心业务强弱与债券组合浮盈→债券止盈兑现节奏→其他非息收入波动→营收和利润平滑。",
+        "generalized_logic": "适用于持有债券投资组合的上市银行；以最新债券投资余额、久期和日频收益率变化估计浮盈浮亏，结合净利息收入和手续费收入强弱判断银行是否有能力和动机进行逆周期止盈。",
+        "removed_constraints": [
+          "解除渝农商行单一公司限制，可推广至持有债券投资组合的银行。",
+          "解除1H26和30.4%案例降幅限制，保留债券止盈调节非息收入的机制。",
+          "解除具体债券止盈规模限制，允许用债券组合浮盈和核心营收强弱代理。"
+        ],
+        "retained_constraints": [
+          "银行需持有债券投资组合，且债券浮盈或浮亏能够影响其他非息收入或权益。",
+          "核心业务强弱是判断止盈动机的必要条件。",
+          "不能把债券收益率变化直接等同于已实现的止盈规模，只能作为潜在浮盈代理。"
+        ],
+        "proxies": [
+          "日频国债和信用债收益率曲线变化乘以债券投资余额与久期，估计潜在浮盈变动。",
+          "以其他综合收益、债券投资占比和核心营收波动作为个股敞口。局限：止盈时点由管理层相机决定，收益率变化只代理潜在浮盈，不保证兑现。"
+        ],
+        "daily_driver": "每日债券收益率曲线变化及由此计算的银行债券组合潜在浮盈变动。",
+        "cross_section": "各银行债券投资规模、久期、会计分类和核心营收强弱不同，止盈调节空间与动机不同。"
+      }
+    },
+    {
+      "entity": "渝农商行估值（P/B、P/E、股息率）",
+      "mechanism": "当前 A/H 股价对应较低 P/B，维持盈利预测和目标价，目标 P/B 高于当前，带来估值修复空间；高股息收益率提供总回报支撑。",
+      "causal_chain": "原文判断当前 A/H 股价对应0.5x/0.5x 2026E/2027E P/B、0.4x/0.4x 2026E/2027E P/B，维持跑赢行业评级和目标价不变，目标价对应A股0.8x/0.7x、H股0.6x/0.6x 2026E/2027E P/B，以及43%、46%的上行空间；传导路径为盈利预测稳定/ROE与股息率支撑→估值向目标P/B修复→股价上行；可观测变量包括P/B、P/E、ROE、每股净资产、每股净利润、股息收益率、目标价；预期投资含义是低估值、高股息且盈利稳定的银行具备估值修复和总回报机会。",
+      "observable_variables": [
+        "P/B",
+        "P/E",
+        "ROE",
+        "每股净资产",
+        "每股净利润",
+        "股息收益率",
+        "目标价",
+        "上行空间"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s42"
+        },
+        {
+          "source_id": "report_s61"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以低P/B、高股息和稳定盈利解释估值修复与总回报机会，具备投资逻辑。P/B和股息率可用每日股价与最新净资产、分红数据计算，形成日频变化，并按各银行估值、ROE和股息率形成横截面差异；应剔除单一目标价和评级，保留估值与盈利质量机制。",
+      "generalization": {
+        "core_mechanism": "低P/B、高股息与稳定ROE→估值修复和总回报。",
+        "generalized_logic": "适用于有每日价格和最新净资产、盈利、分红数据的上市银行；将案例目标价替换为市场对P/B与可持续ROE、股息率的相对比较，不依赖单一分析师目标价或评级。",
+        "removed_constraints": [
+          "解除渝农商行单一公司限制，可推广至具备估值和分红数据的上市银行。",
+          "解除A/H具体报价、目标价、评级和43%、46%上行空间限制，保留低估值与高股息驱动估值修复的机制。",
+          "解除具体目标P/B倍数限制，允许使用市场截面相对估值。"
+        ],
+        "retained_constraints": [
+          "银行需有可比较的P/B、ROE、每股净资产和股息率数据。",
+          "低估值需结合盈利和分红可持续性，不能只看P/B。",
+          "估值修复机制需以盈利稳定和股息回报为必要条件。"
+        ],
+        "proxies": [
+          "日频P/B等于股价除以最新每股净资产；日频股息率等于最近年度每股股利除以股价。",
+          "以P/E、ROE和资产质量作为质量与价值条件。局限：账面价值按季度更新，分红预期可能变化，低P/B也可能是价值陷阱。"
+        ],
+        "daily_driver": "每日股价变化及最新财报净资产、盈利和分红数据更新。",
+        "cross_section": "各银行P/B、ROE、股息率、资产质量和盈利稳定性不同，估值修复空间和总回报吸引力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "不良率连续下降、关注类占比下降且拨备覆盖率维持高位，风险抵补能力充足，支撑盈利稳定。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持资产质量改善和高拨备覆盖→信用成本可控→盈利稳定和估值支撑的投资逻辑，且各银行可用不良率、关注类占比、拨备覆盖率形成截面差异；但这些指标均为季度或半年披露，没有与机制直接相关的每日新增观测，日频只能依赖旧值或无关行情，故不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "零售行业不良暴露推升贷款不良净生成率，虽仍处同业较低水平，但构成资产质量边际压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持零售不良暴露→不良净生成率上升→信用成本和拨备计提压力→利润与估值承压的传导，且可按银行零售贷款占比和资产质量形成截面差异；但零售不良率、不良净生成率和信用风险成本均为低频披露，缺乏直接相关的每日新增观测，故不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "逾期率较年初提升，虽不良率下降，但逾期指标抬头可能预示未来不良确认压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持逾期率抬头→未来不良确认和核销压力→信用成本上升的传导，且各行逾期和不良确认节奏不同，具备截面构造空间；但逾期贷款占比、逾期90天以上占比等均为季度披露，没有直接可用的每日新增数据，故不通过日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "不良生成风险超预期或宏观经济复苏不及预期，会通过信用成本和信贷需求压制盈利与估值。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为风险提示，未给出可检验的个股敞口、收益方向或横截面规则；GDP增速和信贷需求并非日频，不良净生成率和逾期率为季度披露，无法形成每日新增截面信号。该候选不满足投资逻辑、日频信号和截面构造要求。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "负债成本管控（尤其是客户存款付息率下降）抵消资产端收益率下行，推动净息差逆势提升，并带动利息净收入高增。",
+      "reason": "原文机制依赖净息差、计息负债成本率和客户存款付息率，但这些均为低频财报字段；Wind索引未提供日频政策利率、市场利率曲线、银行重定价缺口或存款期限结构。若用日频股价或估值缩放低频净息差，日变化不来自负债成本机制，属于为凑频率引入无关变量或机械缩放，不能形成真实日频截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出负债成本下降对冲资产端收益率下行、净息差企稳改善并带动利息净收入增长的传导链，构成可检验的银行盈利投资逻辑。虽然净息差和存款付息率为低频披露，但可用日频政策利率、市场利率曲线和银行负债结构代理边际重定价压力，并形成个股间差异，因此具备日频构造空间。",
+          "generalization": {
+            "core_mechanism": "存款与计息负债成本下行→净息差企稳或改善→利息净收入与营收增长。",
+            "generalized_logic": "适用于具备存贷款业务和可获取负债结构的上市银行；将渝农商行案例替换为各银行自身存款占比、活期存款占比、重定价缺口和资产久期，结合市场利率变化推断净息差压力与利息净收入弹性。",
+            "removed_constraints": [
+              "解除渝农商行单一公司限制，机制可复用于其他具备存贷款业务的银行。",
+              "解除1H26案例期和30bp、28bp、6bp等具体数值限制，保留负债成本对冲资产收益下行的机制。",
+              "解除A/H股和具体评级限制，价格与财务数据可按各市场可得口径使用。"
+            ],
+            "retained_constraints": [
+              "银行需有存款和生息资产，净息差由资产收益率与负债成本共同决定。",
+              "存款成本管控和负债重定价是机制核心，不能替换为与负债成本无关的指标。",
+              "需能获得或代理各银行负债结构，否则无法形成个股差异。"
+            ],
+            "proxies": [
+              "日频LPR、OMO/MLF利率、同业存单利率和国债收益率曲线，用于代理资产端与负债端边际定价环境。",
+              "以最新财报的存款占比、活期存款占比、重定价缺口和资产久期作为个股敞口。局限：存款成本具有粘性，市场利率向客户存款付息率的传导有时滞，且非完全传导。"
+            ],
+            "daily_driver": "每日利率曲线、政策利率和存款利率调整事件，以及由此计算的银行边际负债成本和资产收益率变化。",
+            "cross_section": "各银行存款占比、活期存款占比、负债久期、资产久期和重定价缺口不同，对同一利率冲击的净息差敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司迎合财政加杠杆趋势，信贷增量集中于政信类与基建领域，推动贷款规模高增。",
+      "reason": "原文机制需要政信类与基建领域贷款增量、银行贷款行业投向或区域敞口，以及日频财政支出、地方债发行和基建项目数据；Wind索引仅有低频贷款总额和财务数据，未提供地方债发行、财政支出或贷款行业投向明细。无法识别各银行对财政脉冲的个股敞口，也无法用真实日频观测改变信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出财政加杠杆→政信和基建项目融资需求→银行贷款投放增加→生息资产和利息收入增长的传导链，具备投资逻辑。可用日频地方债发行、财政支出进度和基建高频数据代理需求侧变化，并结合银行区域与行业贷款敞口形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "财政扩张与基建项目融资需求增加→银行对公信贷投放加快→生息资产规模扩张→利息收入增长。",
+            "generalized_logic": "不限定渝农商行；对具有政信或基建贷款敞口的银行，用其区域财政强度、地方债发行和基建投资高频数据作为需求侧代理，结合贷款行业与区域结构形成个股暴露。",
+            "removed_constraints": [
+              "解除渝农商行单一案例限制，可推广至具有政信或基建贷款敞口的银行。",
+              "解除1H26和10.4%案例增速限制，保留财政与基建需求驱动信贷投放的机制。",
+              "解除具体政信类、基建类增量数字限制，允许使用行业和区域敞口代理。"
+            ],
+            "retained_constraints": [
+              "银行需有对公贷款业务和可识别的区域或行业敞口。",
+              "财政和基建项目需形成有效信贷需求，贷款增长需能转化为生息资产和利息收入。",
+              "政信和基建敞口是机制必要条件，不能替换为与信贷需求无关的指标。"
+            ],
+            "proxies": [
+              "日频地方债发行与项目申报、财政支出进度、基建相关高频开工或大宗需求数据。",
+              "以银行贷款行业占比和区域布局作为个股敞口。局限：地方债发行不等于银行贷款投放，项目资本金、银行风险偏好和审批节奏会影响转化。"
+            ],
+            "daily_driver": "每日地方债发行、财政政策与基建项目开工等新增信息。",
+            "cross_section": "各银行区域布局、政信和基建贷款占比、对公贷款投向及项目储备不同，对财政脉冲的信贷弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "在主营业务表现强劲时主动调整债券止盈规模，实现其他非息收入的逆周期调节和业绩平稳。",
+      "reason": "原文机制需要债券投资余额、久期、会计分类和日频债券收益率曲线来估计潜在止盈空间和管理层调节动机；Wind索引未提供日频债券收益率曲线或银行债券组合久期与会计分类明细。仅有低频债券投资余额，无法计算每日潜在浮盈变动；用股价或其他日频变量替代会偏离债券止盈机制。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出核心业务强弱→债券止盈兑现节奏→其他非息收入波动→营收和利润平滑的传导，具备投资逻辑。可用日频债券收益率变化与银行债券投资余额、久期构造潜在浮盈敞口，并形成个股差异；但止盈时点由管理层相机决定，需要通过潜在浮盈和核心营收强弱作有条件代理。",
+          "generalization": {
+            "core_mechanism": "核心业务强弱与债券组合浮盈→债券止盈兑现节奏→其他非息收入波动→营收和利润平滑。",
+            "generalized_logic": "适用于持有债券投资组合的上市银行；以最新债券投资余额、久期和日频收益率变化估计浮盈浮亏，结合净利息收入和手续费收入强弱判断银行是否有能力和动机进行逆周期止盈。",
+            "removed_constraints": [
+              "解除渝农商行单一公司限制，可推广至持有债券投资组合的银行。",
+              "解除1H26和30.4%案例降幅限制，保留债券止盈调节非息收入的机制。",
+              "解除具体债券止盈规模限制，允许用债券组合浮盈和核心营收强弱代理。"
+            ],
+            "retained_constraints": [
+              "银行需持有债券投资组合，且债券浮盈或浮亏能够影响其他非息收入或权益。",
+              "核心业务强弱是判断止盈动机的必要条件。",
+              "不能把债券收益率变化直接等同于已实现的止盈规模，只能作为潜在浮盈代理。"
+            ],
+            "proxies": [
+              "日频国债和信用债收益率曲线变化乘以债券投资余额与久期，估计潜在浮盈变动。",
+              "以其他综合收益、债券投资占比和核心营收波动作为个股敞口。局限：止盈时点由管理层相机决定，收益率变化只代理潜在浮盈，不保证兑现。"
+            ],
+            "daily_driver": "每日债券收益率曲线变化及由此计算的银行债券组合潜在浮盈变动。",
+            "cross_section": "各银行债券投资规模、久期、会计分类和核心营收强弱不同，止盈调节空间与动机不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "BankValueDividendQualityYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BankValueDividendQualityYield",
+            "entity": "具备收盘价、最新可得净资产收益率、每股净资产和每股现金股利数据的股票",
+            "family": "价值-股息-盈利质量",
+            "logic": "原文判断低P/B、高股息率且盈利稳定的银行存在估值修复和总回报机会。将目标价和评级剔除后，保留可观测的估值、盈利与分红机制：低P/B意味着每股净资产相对股价更高，ROE/PB可写成ROE乘以每股净资产除以股价，反映单位股价对应的盈利能力；每股股利除以股价反映股息收益率。个股差异来自各股自身ROE、每股净资产、每股股利和股价；每日股价变化直接改变盈利收益率和股息收益率，形成日频截面信号。",
+            "formula": "ROE * BOOK_VALUE_PER_SHARE / CLOSE + DIVIDEND_PER_SHARE / CLOSE",
+            "operators": {},
+            "inputs": {
+              "ROE": "单只股票最新可得报告期净资产收益率，小数，低频财务数据，按公告日对齐，公告前不可用；缺失则因子缺失。",
+              "BOOK_VALUE_PER_SHARE": "单只股票最新可得报告期每股净资产，人民币元/股，低频财务数据，按公告日对齐，公告前不可用；缺失则因子缺失。",
+              "CLOSE": "单只股票观察日收盘价，未复权，人民币元/股，日频，交易日可得；用于计算盈利收益率和股息收益率的当日价格分母。",
+              "DIVIDEND_PER_SHARE": "单只股票最近一个已完成财年每股现金股利，税前，人民币元/股，按公告日对齐；缺失且无法确认无分红时因子缺失。"
+            },
+            "daily_update_variables": [
+              "CLOSE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化直接改变 ROE*BOOK_VALUE_PER_SHARE/CLOSE 和 DIVIDEND_PER_SHARE/CLOSE 两项；ROE、每股净资产和每股股利仅在公告日更新。价格下跌会提高两项收益率，价格上升会降低，从而形成每日截面变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为A股交易日；收盘价取当日，ROE和每股净资产取观察日可得最新报告期，每股股利取最近一个已完成财年，公告前均不使用。",
+            "comparison": "按观察日收盘价计算盈利收益率与股息收益率之和：ROE乘以每股净资产除以股价，加上每股股利除以股价；同截面比较，越高表示低估值、高股息和盈利质量的综合吸引力越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为渝农商行案例，本因子将其推广为具备收盘价、ROE、每股净资产和每股股利数据的股票，不按公司、行业、指数成分或固定代码筛选。",
+              "不使用原文目标价、评级或盈利预测；ROE、每股净资产和每股股利使用观察日已披露的实际数据。",
+              "以ROE水平作为盈利质量与稳定性的代理，未直接估计ROE历史波动或未来可持续性。",
+              "每股股利采用最近一个已完成财年的税前现金股利；无分红记录不直接默认为零，除非上游能明确确认该股票当期无现金分红。",
+              "收盘价未复权，并与每股净资产、每股股利保持同口径；若发生除权除息导致口径不一致，由上游按股本调整处理。",
+              "低P/B也可能是价值陷阱，本因子保留ROE与股息条件但未完全建模资产质量和分红可持续性；数据缺失时因子缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股观察日收盘价，未复权，人民币元/股，日频，交易日可得；用于与每股净资产和每股股利保持同口径"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "单只股票最新可得报告期净资产收益率和每股净资产，按公告日对齐，使用观察日已披露版本，不使用未来修订值；缺失则因子缺失"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "单只股票最近一个已完成财年的每股现金股利，税前，人民币元/股，按公告日对齐；缺失且上游不能明确确认无分红时因子缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "e78e42a3c8f0fac100a43a681b0b136fe518e0baa4932cc5d4810851381598b9"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "s_fa_roe",
+                  "s_fa_bps",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_progress",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断低P/B、高股息率且盈利稳定的银行存在估值修复和总回报机会。将目标价和评级剔除后，保留可观测的估值、盈利与分红机制：低P/B意味着每股净资产相对股价更高，ROE/PB可写成ROE乘以每股净资产除以股价，反映单位股价对应的盈利能力；每股股利除以股价反映股息收益率。个股差异来自各股自身ROE、每股净资产、每股股利和股价；每日股价变化直接改变盈利收益率和股息收益率，形成日频截面信号。",
+      "formula": "ROE * BOOK_VALUE_PER_SHARE / CLOSE + DIVIDEND_PER_SHARE / CLOSE",
+      "daily_update_variables": [
+        "CLOSE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化直接改变 ROE*BOOK_VALUE_PER_SHARE/CLOSE 和 DIVIDEND_PER_SHARE/CLOSE 两项；ROE、每股净资产和每股股利仅在公告日更新。价格下跌会提高两项收益率，价格上升会降低，从而形成每日截面变化。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以低P/B、高股息和稳定盈利解释估值修复与总回报机会，具备投资逻辑。P/B和股息率可用每日股价与最新净资产、分红数据计算，形成日频变化，并按各银行估值、ROE和股息率形成横截面差异；应剔除单一目标价和评级，保留估值与盈利质量机制。",
+          "generalization": {
+            "core_mechanism": "低P/B、高股息与稳定ROE→估值修复和总回报。",
+            "generalized_logic": "适用于有每日价格和最新净资产、盈利、分红数据的上市银行；将案例目标价替换为市场对P/B与可持续ROE、股息率的相对比较，不依赖单一分析师目标价或评级。",
+            "removed_constraints": [
+              "解除渝农商行单一公司限制，可推广至具备估值和分红数据的上市银行。",
+              "解除A/H具体报价、目标价、评级和43%、46%上行空间限制，保留低估值与高股息驱动估值修复的机制。",
+              "解除具体目标P/B倍数限制，允许使用市场截面相对估值。"
+            ],
+            "retained_constraints": [
+              "银行需有可比较的P/B、ROE、每股净资产和股息率数据。",
+              "低估值需结合盈利和分红可持续性，不能只看P/B。",
+              "估值修复机制需以盈利稳定和股息回报为必要条件。"
+            ],
+            "proxies": [
+              "日频P/B等于股价除以最新每股净资产；日频股息率等于最近年度每股股利除以股价。",
+              "以P/E、ROE和资产质量作为质量与价值条件。局限：账面价值按季度更新，分红预期可能变化，低P/B也可能是价值陷阱。"
+            ],
+            "daily_driver": "每日股价变化及最新财报净资产、盈利和分红数据更新。",
+            "cross_section": "各银行P/B、ROE、股息率、资产质量和盈利稳定性不同，估值修复空间和总回报吸引力不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 股利表未使用 s_div_progress 判断分红方案是否有效，可能把未实施、取消或仅预案的现金股利计入；需要补充分红进度状态到有效现金股利的映射并据此过滤，无法确定映射时应按 [MAPPING] 处理而非直接使用。"
+    }
+  ],
+  "factors": [
+    {
+      "name": "FeeIncomeMarketActivityElasticity",
+      "entity": "具备净手续费及佣金收入、营业收入且当日全市场总成交额有效的股票",
+      "family": "资本市场活跃度敞口",
+      "logic": "原文判断资本市场活跃度提升会带动银行代理、结算和财富管理等净手续费及佣金收入回升，进而改善非息收入和营收。将该机制一般化为：全市场日成交额相对其近期均值的升降是资本市场活跃度的公共日频冲击；个股净手续费及佣金收入占营业收入的比例衡量其手续费业务敞口。同一市场活跃度冲击下，手续费收入占比越高的股票，收入弹性越大。个股差异来自各股自身的手续费收入占比，日变化来自全市场成交额每日更新。",
+      "formula": "(NET_FEE_INCOME / OPERATING_REVENUE) * (MARKET_TOTAL_TURNOVER / mean(MARKET_TOTAL_TURNOVER, 20))",
+      "operators": {
+        "MEAN": "对全市场日成交额时间序列取过去20个A股交易日简单算术平均，min_periods=15，包含当日，不分组，不使用未来数据；有效值少于15个时结果缺失。"
+      },
+      "inputs": {
+        "NET_FEE_INCOME": "单只股票最新可得报告期的净手续费及佣金收入，人民币元，低频财务数据，按公告日对齐，公告前不可用；缺失则因子缺失。",
+        "OPERATING_REVENUE": "单只股票同一报告期的营业收入，人民币元，低频财务数据，按公告日对齐，公告前不可用；缺失或非正时因子缺失。",
+        "MARKET_TOTAL_TURNOVER": "全部A股观察日成交金额合计，人民币元，日频公共基准，由当日各股成交金额加总，交易日收盘后可得；用于衡量资本市场交易活跃度。"
+      },
+      "daily_update_variables": [
+        "MARKET_TOTAL_TURNOVER"
+      ],
+      "daily_change_mechanism": "每个交易日全市场总成交额更新后，MARKET_TOTAL_TURNOVER及其20日均值变化，直接改变市场活跃度乘数；个股手续费收入占比仅在财报公告日更新。即使占比不变，新交易日的成交额仍会改变因子值和截面排序。",
+      "low_frequency_dependency": true,
+      "period": "日频输出，观察日为A股交易日；市场活跃度采用过去20个交易日窗口，min_periods=15；财务字段使用观察日可得最新报告期，公告前不使用。",
+      "comparison": "以个股净手续费及佣金收入占营业收入的比例乘以全市场日成交额相对其20日均值的比值；越高表示手续费业务敞口越大且当前资本市场活跃度越强。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文为渝农商行案例，本因子将其推广为具有净手续费及佣金收入数据的股票，不按公司、行业、指数成分或固定代码筛选。",
+        "净手续费及佣金收入和营业收入使用观察日已披露的最新报告期，不使用分析师预测或未来修订值。",
+        "以全A股日成交额合计作为资本市场活跃度的日频公共代理；它不直接等于银行代理、财富管理等业务收入，但能反映交易活跃环境。",
+        "以净手续费收入占营业收入比例作为个股业务敞口代理，未直接建模费率、产品结构和客户风险偏好。",
+        "市场总成交额缺失或财报字段缺失时保留缺失，不填充、不插值；窗口不足15个交易日时因子缺失。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "全部A股观察日成交金额，日频，人民币元，用于加总全市场日成交额；停牌或缺失不计入总和，若当日有效股票数不足则市场总成交额缺失"
+          ]
+        },
+        {
+          "table": "AShareIncome",
+          "requirements": [
+            "单只股票最新可得报告期净手续费及佣金收入与营业收入，按公告日对齐，使用观察日已披露版本，不使用未来修订值；缺失或营业收入非正时该股因子缺失"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29",
+          "line_start": 73,
+          "line_end": 73,
+          "quote": "手续费收入企稳回升，其他非息收入实现逆周期调节。公司 1H26净手续费及佣金收入同比增长 5.2%至 8.2 亿元，2Q26 同比增长7.1%，主要受益于资本市场活跃度提升。1H26 其他非息净收入同比下降 30.4%，主要系公司在主营业务表现强劲的背景下主动调整债券止盈规模，实现逆周期的业绩平稳调节。 "
+        },
+        {
+          "source_id": "report_s44",
+          "line_start": 195,
+          "line_end": 241,
+          "quote": "| 渝农商行| 累计分析| | | | | | 季度分析| | |  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| (百万元)| 1H25| 1H26| 1H26YoY(%)| 2Q25| 3Q25| 4Q25| 1Q26| 2Q26| 2Q26YoY(%)|  |\n| 总资产| 1,630,131| 1,788,247| 9.7| 1,630,131| 1,655,810| 1,665,744| 1,766,322| 1,788,247| 9.7|  |\n| 总贷款| 765,245| 844,746| 10.4| 765,245| 777,973| 797,287| 830,095| 844,746| 10.4|  |\n| 生息资产| 1,531,205| 1,693,188| 10.6| 1,531,205| 1,526,901| 1,588,567| 1,663,095| 1,693,188| 10.6|  |\n| 总存款| 1,025,195| 1,089,055| 6.2| 1,025,195| 1,027,092| 1,028,728| 1,107,905| 1,089,055| 6.2|  |\n| 付息负债| 1,463,408| 1,605,490| 9.7| 1,463,408| 1,487,189| 1,493,445| 1,588,085| 1,605,490| 9.7|  |\n| 总股东权益| 138,855| 148,267| 6.8| 138,855| 139,676| 139,296| 144,222| 148,267| 6.8|  |\n| 损益表| | | | | | | | | |  |\n| 利息收入| 23,145| 23,788| 2.8| 11,642| 11,614| 11,706| 11,770| 12,018| 3.2| 2.1 |\n| 利息支出| 11,401| 10,259| (10.0)| 5,709| 5,508| 5,295| 5,082| 5,177| (9.3)|  |\n| 净利息收入| 11,744| 13,529| 15.2| 5,932| 6,106| 6,411| 6,688| 6,841| 15.3|  |\n| 非利息收入| 2,997| 2,363| (21.1)| 1,585| 811| 580| 1,142| 1,221| (23.0)|  |\n| 净手续费收入| 780| 821| 5.2| 273| 278| 237| 528| 293| 7.1|  |\n| 其他非利息收入| 2,217| 1,542| (30.4)| 1,311| 534| 343| 614| 928| (29.2)|  |\n| 营业收入| 14,741| 15,892| 7.8| 7,517| 6,917| 6,991| 7,830| 8,062| 7.2|  |\n| 营业费用| 3,918| 3,789| (3.3)| 2,078| 1,974| 3,051| 1,754| 2,035| (2.1)|  |\n| 拨备前利润| 10,657| 11,896| 11.6| 5,340| 4,876| 3,690| 6,002| 5,894| 10.4|  |\n| 计提资产减值准备| 1,783| 1,997| 12.0| 705| 1,488| 2,215| 1,253| 744| 5.5|  |\n| 税前利润| 8,870| 9,889| 11.5| 4,631| 3,392| 1,419| 4,746| 5,143| 11.1|  |\n| 所得税| 1,023| 1,546| 51.2| 601| 314| -48| 726| 820| 36.5|  |\n| 有效税率(%)| 11.5%| 15.6%| | 13.0%| 9.3%| -3.4%| 15.3%| 15.9%| 22.9|  |\n| 净利润| 7,847| 8,343| 6.3| 4,030| 3,078| 1,495| 4,021| 4,322| 7.2|  |\n| 归属母公司普通股股东净利润| 7,699| 8,168| 6.1| 3,954| 2995| 1,435| 3,935| 4,233| 7.1|  |\n| 财务比率(%)| | | | | | | | | |  |\n| 核心资本充足率| 13.3%| 12.3%| -1.0ppt| 13.3%| 13.0%| 12.7%| 12.3%| 12.3%| -1.0ppt|  |\n| 资本充足率| 15.1%| 14.1%| -1.0ppt| 15.1%| 14.8%| 14.5%| 14.0%| 14.1%| -1.0ppt|  |\n| 日均余额净息差| 1.60%| 1.66%| 6bp| | | | | | |  |\n| 期初期末生息资产收益率| 3.12%| 2.90%| -22bp| 3.05%| 3.04%| 3.01%| 2.90%| 2.86%| -19bp|  |\n| 期初期末付息负债成本率| 1.62%| 1.32%| -29bp| 1.57%| 1.49%| 1.42%| 1.32%| 1.30%| -27bp|  |\n| 期初期末余额净息差| 1.58%| 1.65%| 7bp| 1.56%| 1.60%| 1.65%| 1.65%| 1.63%| 8bp|  |\n| 净手续费收入/营业收入| 5.3%| 5.2%| -0.1ppt| 3.6%| 4.0%| 3.4%| 6.7%| 3.6%| -0.0ppt|  |\n| 成本收入比(不含税金及附加)| 26.6%| 23.8%| -2.7ppt| 27.6%| 28.5%| 43.7%| 22.4%| 25.2%| -2.4ppt|  |\n| 贷存比| 74.6%| 77.6%| 2.9ppt| 74.6%| 75.7%| 77.5%| 74.9%| 77.6%| 2.9ppt|  |\n| 期初期末平均总资产收益率| 1.00%| 0.97%| -3bp| 0.99%| 0.75%| 0.36%| 0.94%| 0.97%| -2bp|  |\n| 期初期末平均净资产收益率| 11.47%| 11.54%| 0.1ppt| 11.54%| 8.60%| 4.11%| 11.10%| 11.58%| 0.0ppt|  |\n| 不良贷款率| 1.17%| 1.05%| -12bp| 1.17%| 1.12%| 1.08%| 1.07%| 1.05%| -12bp|  |\n| 不良贷款净形成率| 0.78%| 0.94%| 17bp| 1.32%| 0.68%| 1.39%| 0.32%| 1.51%| 19bp|  |\n| 关注类贷款占比| 1.48%| 1.40%| -8bp| 1.48%| | 1.42%| | 1.40%| -8bp|  |\n| 逾期贷款占比| 1.41%| 1.25%| -16bp| 1.41%| | 1.19%| | 1.25%| -16bp|  |\n| 逾期90天以上贷款占比| 0.99%| 0.76%| -23bp| 0.99%| | 0.72%| | 0.76%| -23bp|  |\n| 不良/逾期| 83.1%| 83.6%| 0.5ppt| 83.1%| | 90.7%| | 83.6%| 0.5ppt|  |\n| 不良/逾期90天以上| 117.9%| 138.2%| 20.4ppt| 117.9%| | 148.9%| | 138.2%| 20.4ppt|  |\n| 准备金覆盖率| 355.6%| 357.5%| 1.9ppt| 355.6%| 364.8%| 367.3%| 365.7%| 357.5%| 1.9ppt|  |\n| 信用风险成本| 0.48%| 0.49%| Obp| 0.37%| 0.77%| 1.13%| 0.62%| 0.36%| -2bp|  |\n> 资料来源：公司公告，Wind，中金公司研究部 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出资本市场活跃度提升→银行代理、结算和财富管理手续费收入增加→非息收入改善的传导，具备投资逻辑。日频市场成交额、基金发行、IPO和再融资规模可直接代理资本市场活跃度，并按银行手续费收入占比和财富管理业务强度形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "资本市场交易与融资活跃度提升→银行代理、结算、财富管理等手续费收入增加→非息收入与营收改善。",
+            "generalized_logic": "适用于有财富管理或代理业务的上市银行；用日频市场成交、基金发行、IPO和再融资规模作为共同冲击，按各银行手续费收入占比和业务结构构造敞口。",
+            "removed_constraints": [
+              "解除渝农商行单一公司限制，可推广至具有手续费及佣金业务的银行。",
+              "解除1H26和5.2%、7.1%案例增速限制，保留资本市场活跃度驱动手续费收入的机制。",
+              "解除具体业务案例限制，允许用财富管理、代理和结算等业务敞口代理。"
+            ],
+            "retained_constraints": [
+              "银行需有手续费及佣金业务，尤其是与资本市场相关的代理、财富管理或结算业务。",
+              "资本市场活跃度需能传导至银行手续费收入。",
+              "手续费收入占比或业务结构是形成个股弹性的必要条件。"
+            ],
+            "proxies": [
+              "日频A股成交额、基金新发规模、IPO和再融资规模、两融余额。",
+              "以净手续费收入占营收比例、财富管理收入占比作为个股敞口。局限：银行手续费收入还受费率、产品结构和客户风险偏好影响，市场活跃度并非唯一驱动。"
+            ],
+            "daily_driver": "每日市场成交额、基金发行、IPO和再融资规模及两融余额变化。",
+            "cross_section": "各银行手续费收入占比、财富管理和代理业务强度及客户基础不同，对资本市场活跃度的收入弹性不同。"
+          }
+        }
+      ],
+      "definition_sha256": "56b93104eb0c655cb055187f61e01160ffc0aece354271faaad00c756c140c53",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FeeIncomeMarketActivityElasticity",
+            "entity": "具备净手续费及佣金收入、营业收入且当日全市场总成交额有效的股票",
+            "family": "资本市场活跃度敞口",
+            "logic": "原文判断资本市场活跃度提升会带动银行代理、结算和财富管理等净手续费及佣金收入回升，进而改善非息收入和营收。将该机制一般化为：全市场日成交额相对其近期均值的升降是资本市场活跃度的公共日频冲击；个股净手续费及佣金收入占营业收入的比例衡量其手续费业务敞口。同一市场活跃度冲击下，手续费收入占比越高的股票，收入弹性越大。个股差异来自各股自身的手续费收入占比，日变化来自全市场成交额每日更新。",
+            "formula": "(NET_FEE_INCOME / OPERATING_REVENUE) * (MARKET_TOTAL_TURNOVER / mean(MARKET_TOTAL_TURNOVER, 20))",
+            "operators": {
+              "MEAN": "对全市场日成交额时间序列取过去20个A股交易日简单算术平均，min_periods=15，包含当日，不分组，不使用未来数据；有效值少于15个时结果缺失。"
+            },
+            "inputs": {
+              "NET_FEE_INCOME": "单只股票最新可得报告期的净手续费及佣金收入，人民币元，低频财务数据，按公告日对齐，公告前不可用；缺失则因子缺失。",
+              "OPERATING_REVENUE": "单只股票同一报告期的营业收入，人民币元，低频财务数据，按公告日对齐，公告前不可用；缺失或非正时因子缺失。",
+              "MARKET_TOTAL_TURNOVER": "全部A股观察日成交金额合计，人民币元，日频公共基准，由当日各股成交金额加总，交易日收盘后可得；用于衡量资本市场交易活跃度。"
+            },
+            "daily_update_variables": [
+              "MARKET_TOTAL_TURNOVER"
+            ],
+            "daily_change_mechanism": "每个交易日全市场总成交额更新后，MARKET_TOTAL_TURNOVER及其20日均值变化，直接改变市场活跃度乘数；个股手续费收入占比仅在财报公告日更新。即使占比不变，新交易日的成交额仍会改变因子值和截面排序。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为A股交易日；市场活跃度采用过去20个交易日窗口，min_periods=15；财务字段使用观察日可得最新报告期，公告前不使用。",
+            "comparison": "以个股净手续费及佣金收入占营业收入的比例乘以全市场日成交额相对其20日均值的比值；越高表示手续费业务敞口越大且当前资本市场活跃度越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文为渝农商行案例，本因子将其推广为具有净手续费及佣金收入数据的股票，不按公司、行业、指数成分或固定代码筛选。",
+              "净手续费及佣金收入和营业收入使用观察日已披露的最新报告期，不使用分析师预测或未来修订值。",
+              "以全A股日成交额合计作为资本市场活跃度的日频公共代理；它不直接等于银行代理、财富管理等业务收入，但能反映交易活跃环境。",
+              "以净手续费收入占营业收入比例作为个股业务敞口代理，未直接建模费率、产品结构和客户风险偏好。",
+              "市场总成交额缺失或财报字段缺失时保留缺失，不填充、不插值；窗口不足15个交易日时因子缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股观察日成交金额，日频，人民币元，用于加总全市场日成交额；停牌或缺失不计入总和，若当日有效股票数不足则市场总成交额缺失"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "单只股票最新可得报告期净手续费及佣金收入与营业收入，按公告日对齐，使用观察日已披露版本，不使用未来修订值；缺失或营业收入非正时该股因子缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "56b93104eb0c655cb055187f61e01160ffc0aece354271faaad00c756c140c53"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "statement_type",
+                  "net_handling_chrg_comm_inc",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_FeeIncomeMarketActivityElasticity(df):\n    \"\"\"\n    计算 FeeIncomeMarketActivityElasticity 因子。\n\n    公式：\n        (NET_FEE_INCOME / OPERATING_REVENUE) *\n        (MARKET_TOTAL_TURNOVER / mean(MARKET_TOTAL_TURNOVER, 20))\n\n    其中：\n    - NET_FEE_INCOME、OPERATING_REVENUE 为个股观察日已披露的最新报告期财务字段；\n    - MARKET_TOTAL_TURNOVER 为全部 A 股当日成交金额合计；\n    - 市场成交额 20 日均值使用过去 20 个 A 股交易日，min_periods=15，包含当日；\n    - 财务数据仅使用观察日之前已公告的版本，公告前不可用；\n    - 报表口径统一锁定为同一 statement_type，优先合并报表（408 开头），\n      否则选择双字段非空记录最多的口径；\n    - 按数据实际覆盖的 A 股交易日输出，不额外截断起始日期。\n\n    返回日频 DataFrame，仅包含 date、instrument、factor 三列。\n    \"\"\"\n\n    required_columns = {\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_amount\",\n            \"s_dq_tradestatus\",\n        ],\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"report_period\",\n            \"statement_type\",\n            \"net_handling_chrg_comm_inc\",\n            \"oper_rev\",\n            \"opdate\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表和字段是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表: {table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少字段: {missing_cols}\")\n\n    # 独立工作表，保持传入数据不变\n    eod = df[\"AShareEODPrices\"].copy()\n    income = df[\"AShareIncome\"].copy()\n    cal = df[\"AShareCalendar\"].copy()\n\n    def _to_datetime(series):\n        \"\"\"将 Wind 常见日期格式（YYYYMMDD、日期字符串、datetime）统一转换为 datetime。\"\"\"\n        s = series.astype(\"string\").str.strip()\n        s = s.str.replace(r\"\\.0$\", \"\", regex=True)\n        d = pd.to_datetime(s, format=\"%Y%m%d\", errors=\"coerce\")\n        mask = d.isna() & s.notna()\n        if mask.any():\n            d2 = pd.to_datetime(s.where(mask), errors=\"coerce\")\n            d = d.fillna(d2)\n        return d\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 交易日历：使用传入日历建立完整日频观察序列\n    cal[\"date\"] = _to_datetime(cal[\"trade_days\"])\n    cal_dates = (\n        cal[\"date\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if cal_dates.empty:\n        return empty_result\n    cal_df = pd.DataFrame({\"date\": cal_dates})\n\n    # 行情数据清洗\n    eod[\"date\"] = _to_datetime(eod[\"trade_dt\"])\n    eod[\"instrument\"] = eod[\"s_info_windcode\"].astype(\"string\")\n    eod[\"s_dq_amount\"] = pd.to_numeric(eod[\"s_dq_amount\"], errors=\"coerce\")\n    eod = eod.dropna(subset=[\"date\", \"instrument\"]).copy()\n    eod = eod.drop_duplicates()\n\n    # EOD 原始表按证券和交易日应唯一；若仍有重复，优先保留成交额非空记录\n    eod[\"_amount_nonnull\"] = eod[\"s_dq_amount\"].notna().astype(int)\n    eod = eod.sort_values(\n        [\"date\", \"instrument\", \"_amount_nonnull\"],\n        ascending=[True, True, False],\n    )\n    eod = eod.drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"first\")\n    if eod.empty:\n        return empty_result\n\n    # 全市场日成交额合计：按交易日对当日各股成交金额加总，全部缺失时保留 NaN\n    market = (\n        eod.groupby(\"date\", as_index=False)[\"s_dq_amount\"]\n        .sum(min_count=1)\n        .rename(columns={\"s_dq_amount\": \"MARKET_TOTAL_TURNOVER\"})\n    )\n\n    # 市场活跃度使用全部交易日历计算，保证窗口可回溯\n    market_cal = cal_df.merge(market, on=\"date\", how=\"left\")\n    market_cal = market_cal.sort_values(\"date\").reset_index(drop=True)\n    market_cal[\"market_mean20\"] = (\n        market_cal[\"MARKET_TOTAL_TURNOVER\"]\n        .rolling(window=20, min_periods=15)\n        .mean()\n    )\n    market_cal[\"market_ratio\"] = (\n        market_cal[\"MARKET_TOTAL_TURNOVER\"] / market_cal[\"market_mean20\"]\n    )\n\n    # 财务数据清洗\n    income[\"instrument\"] = income[\"s_info_windcode\"].astype(\"string\")\n    income[\"ann_dt\"] = _to_datetime(income[\"ann_dt\"])\n    income[\"report_period\"] = _to_datetime(income[\"report_period\"])\n    income[\"net_handling_chrg_comm_inc\"] = pd.to_numeric(\n        income[\"net_handling_chrg_comm_inc\"], errors=\"coerce\"\n    )\n    income[\"oper_rev\"] = pd.to_numeric(income[\"oper_rev\"], errors=\"coerce\")\n    income = income.dropna(\n        subset=[\"instrument\", \"ann_dt\", \"report_period\", \"statement_type\"]\n    ).copy()\n\n    if income.empty:\n        panel = eod[[\"date\", \"instrument\"]].drop_duplicates().copy()\n        panel = panel[panel[\"date\"].isin(cal_df[\"date\"])].copy()\n        panel[\"factor\"] = float(\"nan\")\n        result = (\n            panel[[\"date\", \"instrument\", \"factor\"]]\n            .sort_values([\"date\", \"instrument\"])\n            .reset_index(drop=True)\n        )\n        return result\n\n    # 统一锁定同一报表口径：优先 408 开头（合并报表），否则取双字段非空记录最多的口径\n    income[\"_both_nonnull\"] = (\n        income[\"net_handling_chrg_comm_inc\"].notna()\n        & income[\"oper_rev\"].notna()\n    ).astype(int)\n    st_stats = income.groupby(\"statement_type\", dropna=False)[\"_both_nonnull\"].sum()\n    st_stats = st_stats.sort_values(ascending=False)\n    st_str = st_stats.index.astype(\"string\")\n    mask_408 = st_str.str.startswith(\"408\", na=False)\n    if mask_408.any():\n        candidates = st_stats[mask_408]\n        selected_st = candidates.index[0]\n    else:\n        selected_st = st_stats.index[0]\n    income = income[income[\"statement_type\"] == selected_st].copy()\n\n    # 每个证券、报告期的首次公告时间\n    first_avail = (\n        income.groupby([\"instrument\", \"report_period\"], as_index=False)[\"ann_dt\"]\n        .min()\n        .rename(columns={\"ann_dt\": \"first_ann_dt\"})\n    )\n    first_avail = first_avail.sort_values(\n        [\"instrument\", \"first_ann_dt\", \"report_period\"]\n    ).reset_index(drop=True)\n\n    # 截至每个首次公告时点，该证券已可得的最大报告期\n    first_avail[\"cummax_report_period\"] = first_avail.groupby(\"instrument\")[\n        \"report_period\"\n    ].cummax()\n    first_state = (\n        first_avail.groupby([\"instrument\", \"first_ann_dt\"], as_index=False)\n        .agg(current_report_period=(\"cummax_report_period\", \"max\"))\n    )\n\n    # 观察面板：所有有行情的证券和交易日\n    panel = eod[[\"date\", \"instrument\"]].drop_duplicates().copy()\n    panel = panel[panel[\"date\"].isin(cal_df[\"date\"])].copy()\n    if panel.empty:\n        return empty_result\n\n    # 第一步：对齐到观察日可得的最新报告期\n    left = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    right = first_state.sort_values(\n        [\"first_ann_dt\", \"instrument\"]\n    ).reset_index(drop=True)\n    panel_rep = pd.merge_asof(\n        left,\n        right,\n        left_on=\"date\",\n        right_on=\"first_ann_dt\",\n        by=\"instrument\",\n        direction=\"backward\",\n        allow_exact_matches=True,\n    )\n\n    # 第二步：对已确定报告期，取观察日之前的最新公告版本\n    left2 = (\n        panel_rep[[\"date\", \"instrument\", \"current_report_period\"]]\n        .dropna(subset=[\"current_report_period\"])\n        .rename(columns={\"current_report_period\": \"report_period\"})\n        .copy()\n    )\n    left2 = left2.sort_values(\n        [\"date\", \"instrument\", \"report_period\"]\n    ).reset_index(drop=True)\n\n    right2 = income[\n        [\n            \"instrument\",\n            \"report_period\",\n            \"ann_dt\",\n            \"net_handling_chrg_comm_inc\",\n            \"oper_rev\",\n        ]\n    ].sort_values(\n        [\"ann_dt\", \"instrument\", \"report_period\"]\n    ).reset_index(drop=True)\n\n    fin_asof = pd.merge_asof(\n        left2,\n        right2,\n        left_on=\"date\",\n        right_on=\"ann_dt\",\n        by=[\"instrument\", \"report_period\"],\n        direction=\"backward\",\n        allow_exact_matches=True,\n    )\n\n    # 合并回面板\n    panel_out = panel.merge(\n        fin_asof[\n            [\n                \"date\",\n                \"instrument\",\n                \"net_handling_chrg_comm_inc\",\n                \"oper_rev\",\n            ]\n        ],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n\n    # 合并市场活跃度乘数\n    panel_out = panel_out.merge(\n        market_cal[[\"date\", \"market_ratio\"]],\n        on=\"date\",\n        how=\"left\",\n    )\n\n    # 计算个股手续费收入占比与市场活跃度乘数\n    net_fee = pd.to_numeric(\n        panel_out[\"net_handling_chrg_comm_inc\"], errors=\"coerce\"\n    )\n    oper_rev = pd.to_numeric(panel_out[\"oper_rev\"], errors=\"coerce\")\n\n    fee_ratio = net_fee / oper_rev.where(oper_rev > 0)\n    factor = fee_ratio * panel_out[\"market_ratio\"]\n\n    # 非有限值转为缺失\n    factor = factor.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n    factor = factor.where(pd.notna(factor), float(\"nan\"))\n\n    panel_out[\"factor\"] = factor\n    result = panel_out[[\"date\", \"instrument\", \"factor\"]].copy()\n    result = result.drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"first\")\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount",
+              "s_dq_tradestatus"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "report_period",
+              "statement_type",
+              "net_handling_chrg_comm_inc",
+              "oper_rev",
+              "opdate"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\",\n    w.s_dq_tradestatus AS \"s_dq_tradestatus\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.report_period AS \"report_period\",\n    w.statement_type AS \"statement_type\",\n    w.net_handling_chrg_comm_inc AS \"net_handling_chrg_comm_inc\",\n    w.oper_rev AS \"oper_rev\",\n    w.opdate AS \"opdate\"\nFROM AShareIncome w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码中硬编码了 `start_date = \"2020-01-01\"` 并据此过滤 panel，导致仅输出 2020 年及以后的观察日，丢弃了更早的 A股交易日。因子定义未规定任何起始日期下限，属于无依据地缩小输出范围，应移除该日期限制，按全部 A股交易日确定计算对象。；当同一证券、同一报告期存在多个 `statement_type` 时，代码将 `net_handling_chrg_comm_inc` 与 `oper_rev` 全部置为 NaN。Wind `AShareIncome` 每个报告期通常同时存在合并报表与母公司报表等多种口径，这种处理会把绝大多数有效财务记录误删，导致净手续费占比几乎全部缺失、因子整体退化为缺失值并丧失个股截面差异。应按数据映射关系确定性地选取口径（不臆测编码含义），而不是遇到多 `statement_type` 就置空。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "报表口径选择不正确：在去重时只按 statement_type 的字符串升序保留一条，会优先选中母公司口径（如 407 开头）而非合并报表口径（408 开头）；而且不同报告期可能因可选记录不同而选到不同口径，导致净手续费收入与营业收入口径不一致，个股手续费占比及截面排序出错。应先统一锁定为同一报表口径（如合并报表）再取观察日可得的最新公告版本。；硬编码仅输出 2020-01-01 起的观测，该起始日在因子的最终公式、输入和算子中均无依据；若行情或交易日历数据早于该日期，会丢失本可计算的交易日。应按数据实际覆盖范围输出，不应无条件截断起始日期。"
+          }
+        ]
+      },
+      "source_report": "6_399423_1788175987000_4829794341068534264.md",
+      "code_file": "FeeIncomeMarketActivityElasticity.py",
+      "sql_file": "FeeIncomeMarketActivityElasticity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "452d083fdea3fe0458c400f1dd2eeed83170f2a5c5d3787648d08b7e8d6c89fe",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T065811_654869Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "452d083fdea3fe0458c400f1dd2eeed83170f2a5c5d3787648d08b7e8d6c89fe",
+    "source_line_count": 554,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 4,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "6_399423_1788175987000_4829794341068534264.md",
+  "source_index": 321
+}

@@ -1,0 +1,608 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 9,
+    "started": 1797568703.0003734,
+    "tokens": "输入 99,653  输出 238,925  合计 338,578"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "伊之密（300415）2026H1利润表现",
+      "mechanism": "汇兑损失等非经营因素压低表观归母净利润，剔除汇兑损益后核心经营利润仍增长，表观利润与核心盈利存在背离。",
+      "causal_chain": "2026H1归母净利润同比下降7.05%，财务费用因汇兑损失约5400.90万元及利息支出增加而大幅上升；剔除汇兑损益后归母净利润同比增长12.88%，经营趋势逐季向好→表观利润下滑主要由汇兑扰动造成，并不代表经营恶化→关注汇兑损失与核心利润的背离，预期核心盈利改善被重新定价。",
+      "observable_variables": [
+        "归母净利润同比",
+        "扣非归母净利润同比",
+        "财务费用",
+        "财务费用率",
+        "汇兑损失",
+        "剔除汇兑损益后的归母净利润同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出表观归母净利润受汇兑损失拖累、剔除汇兑后核心利润仍增长，属于可检验的暂时性损益与核心盈利背离机制；日频可用汇率变动乘以个股外汇敞口近似更新汇兑冲击，截面可按外汇敞口和核心盈利趋势区分。",
+      "generalization": {
+        "core_mechanism": "暂时性汇兑损失压低表观净利润，但核心经营利润未恶化；市场若过度反应表观利润下滑，后续存在对核心盈利的重新定价。",
+        "generalized_logic": "推广到有显著外币收入、成本、负债或汇兑损益披露的上市公司；在盈利披露后识别表观利润与剔除汇兑后核心利润的背离，并用日频汇率变化更新汇兑冲击强度。",
+        "removed_constraints": [
+          "伊之密单一公司",
+          "2026H1单一报告期",
+          "工程机械或注塑机行业",
+          "约5400.90万元的具体汇兑损失金额"
+        ],
+        "retained_constraints": [
+          "必须有可估计的外汇敞口或汇兑损益披露",
+          "必须能区分表观利润与核心经营利润",
+          "汇兑冲击需对利润有实质影响",
+          "盈利披露事件仍是背离识别点"
+        ],
+        "proxies": [
+          "日频人民币兑美元等主要货币汇率变化乘以上一期外币净敞口作为汇兑冲击代理；局限是套保、折算与交易损益、敞口滞后和币种加总误差",
+          "财务费用中的汇兑损益披露作为低频校准"
+        ],
+        "daily_driver": "每日汇率变动按个股外汇敞口折算的预期汇兑损益冲击；盈利公告更新核心利润趋势。",
+        "cross_section": "各股外币收入占比、外币负债或借款、套保比例和核心盈利趋势不同，同一汇率变动产生不同表观利润冲击和背离程度。"
+      }
+    },
+    {
+      "entity": "主要原材料价格",
+      "mechanism": "主要原材料价格波动通过营业成本影响毛利率和利润。",
+      "causal_chain": "报告在维持“买入”评级的同时提示主要原材料价格波动风险→原材料价格上涨会抬升营业成本、压缩毛利率→利润承压；原材料价格回落则相反。",
+      "observable_variables": [
+        "主要原材料价格",
+        "营业成本",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文把主要原材料价格波动列为风险，经济机制是原材料价格通过营业成本影响毛利率和利润；日频可用相关商品期货或现货价格变化乘以个股原材料成本敞口更新，截面可按成本占比和传导能力区分。",
+      "generalization": {
+        "core_mechanism": "原材料价格上涨抬升营业成本、压缩毛利率和利润；价格下跌则相反。",
+        "generalized_logic": "推广到原材料成本占比较高且价格可日频观测的制造业公司；用日频投入品价格变化和个股材料成本敞口构造预期毛利压力，截面比较受影响程度。",
+        "removed_constraints": [
+          "伊之密单一公司",
+          "2026H1",
+          "未披露的具体原材料品种",
+          "工程机械或注塑机行业"
+        ],
+        "retained_constraints": [
+          "需要原材料成本敞口或营业成本结构",
+          "需要对应原材料日频价格序列",
+          "原材料价格需能传导至营业成本和毛利率",
+          "库存、套保和定价能力会改变传导强度"
+        ],
+        "proxies": [
+          "日频商品期货或现货价格指数按行业投入映射到公司；以营业成本占营收、原材料占比或投入产出表估计敞口；局限是原材料篮子和套保不透明，价格传导有滞后"
+        ],
+        "daily_driver": "每日相关原材料期货或现货价格变动，按个股材料成本敞口折算为预期成本冲击。",
+        "cross_section": "各公司原材料成本占比、投入品种类、库存、套保和定价能力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "新能源汽车轻量化需求与半固态镁合金注射成型机等产品放量带动压铸机收入高增，成为公司营收增长和长期成长的主要产品驱动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持压铸机需求放量拉动收入增长，但压铸机收入、订单和产品放量均为半年、季度或公司公告低频信息；新能源汽车轻量化需求最多有月度行业数据，不能形成与个股机制直接相关的日频新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "海外渠道、平台和生产服务网络建设短期抬升销售及管理费用率、压制利润，但完善全球布局支撑长期成长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文说明全球化投入短期抬高费用率、长期完善网络，属于投资取舍；但销售和管理费用率、海外网络进展为半年、季度或事件信息，没有日频直接观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "持续研发投入和研发体系建设提升产品技术能力，驱动长期成长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提到研发投入增长和三级研发体系支持长期成长，属于投资逻辑；但研发投入为半年或年度披露，研发体系进度为定性事件，缺乏与机制直接相关的日频新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "行业竞争激烈导致毛利率承压，并进一步压低净利率和利润增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确行业竞争导致毛利率承压并传导至净利率和利润，投资逻辑成立；但竞争强度和毛利率为季度或半年变量，缺少直接日频观测，用产品价格或成本价差构造需额外假设且原文未提供，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "制造基地建设推进并计划投产形成新增产能，支撑后续订单交付和收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提到南浔基地建设推进并预计投产，资本开支或在建工程可视为未来产能和收入增长的代理，投资逻辑可成立；但建设进度和投产为项目公告或季度数据，日频无直接新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "产品线增长分化，压铸机高增、注塑机稳增、橡胶注射机下滑，产品结构变化影响整体营收增速和盈利结构。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出分产品收入增速分化，高增长压铸机占比上升可影响总营收结构，投资逻辑成立；但分产品收入为半年或季度披露，缺乏日频新增观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "一体化压铸产业发展进度影响压铸机需求；产业发展不及预期会压制压铸机业务增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文将一体化压铸产业发展不及预期列为风险，且压铸机增长与下游需求相关，风险传导逻辑可成立；但产业发展进度缺乏日频系统观测，日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "下游汽车、3C等行业周期性波动影响设备需求，进而影响公司收入和利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文提示下游汽车、3C行业周期性波动风险，景气通过设备需求传导至收入和利润，投资逻辑成立；但下游景气为月度、季度或行业数据，日频只能拼接行情或低频数据，不满足日频要求。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "主要原材料价格波动通过营业成本影响毛利率和利润。",
+      "reason": "原文机制需要日频原材料价格变动乘以个股原材料成本敞口，但 Wind 表索引未提供商品期货、现货价格或投入品价格序列，也没有可逐日观测的个股原材料投入结构字段；仅能使用低频营业成本或毛利率。若用个股日收益替代原材料价格变化，则不再是原材料价格向成本传导的机制，无法满足日频驱动和截面差异要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文把主要原材料价格波动列为风险，经济机制是原材料价格通过营业成本影响毛利率和利润；日频可用相关商品期货或现货价格变化乘以个股原材料成本敞口更新，截面可按成本占比和传导能力区分。",
+          "generalization": {
+            "core_mechanism": "原材料价格上涨抬升营业成本、压缩毛利率和利润；价格下跌则相反。",
+            "generalized_logic": "推广到原材料成本占比较高且价格可日频观测的制造业公司；用日频投入品价格变化和个股材料成本敞口构造预期毛利压力，截面比较受影响程度。",
+            "removed_constraints": [
+              "伊之密单一公司",
+              "2026H1",
+              "未披露的具体原材料品种",
+              "工程机械或注塑机行业"
+            ],
+            "retained_constraints": [
+              "需要原材料成本敞口或营业成本结构",
+              "需要对应原材料日频价格序列",
+              "原材料价格需能传导至营业成本和毛利率",
+              "库存、套保和定价能力会改变传导强度"
+            ],
+            "proxies": [
+              "日频商品期货或现货价格指数按行业投入映射到公司；以营业成本占营收、原材料占比或投入产出表估计敞口；局限是原材料篮子和套保不透明，价格传导有滞后"
+            ],
+            "daily_driver": "每日相关原材料期货或现货价格变动，按个股材料成本敞口折算为预期成本冲击。",
+            "cross_section": "各公司原材料成本占比、投入品种类、库存、套保和定价能力不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "FX_Distorted_Earnings_Repricing",
+      "entity": "具备最新报告期及上年同期归母净利润、汇兑损益、实际披露日期和日度收益数据的 A 股股票",
+      "family": "Earnings distortion repricing",
+      "logic": "原文显示表观归母净利润受汇兑损失拖累而下降，但剔除汇兑损益后核心利润仍增长，经营趋势逐季向好。将该机制推广为：当某公司最新报告期因汇兑损失导致表观利润增速低于加回汇兑损益后的核心利润增速时，市场可能对表观利润下滑过度反应；若公告后个股相对市场的累计收益越弱，后续对核心盈利的重新定价空间越大。个股差异来自汇兑损失相对净利润的规模、表观与核心利润增速差，以及公告后相对市场的价格反应；同一汇率或同一报告期对不同外汇敞口和不同核心盈利趋势的公司影响不同。",
+      "formula": "MAX(0, (NET_PROFIT_CURRENT + FX_LOSS_CURRENT) / (NET_PROFIT_PRIOR_YOY + FX_LOSS_PRIOR_YOY) - NET_PROFIT_CURRENT / NET_PROFIT_PRIOR_YOY) * (-EXCESS_CAR_SINCE_EVENT(STOCK_RET, EVENT_DATE))",
+      "operators": {
+        "EXCESS_CAR_SINCE_EVENT": "对每只股票和观察日 t，取 EVENT_DATE=e；若 e 缺失、t 早于 e、或 t 距 e 超过 60 个交易日，则返回缺失。否则窗口为 e 之后第一个交易日至 t 的交易日集合，要求窗口内个股 STOCK_RET 完整有效；计算个股窗口累计总收益 prod(1+STOCK_RET)-1，减去同一窗口每日等权截面平均收益构造的基准累计收益 prod(1+cross_section_mean(STOCK_RET))-1；返回二者之差，单位为小数。min_periods 为 1 个交易日，最多 60 个交易日；不分组，不做行业中性化，不涉及排名方向与并列处理。",
+        "MAX": "逐元素取最大值：MAX(0, x) 在 x 有效时返回 max(0, x)，x 缺失时返回缺失；不分组，不涉及排名或并列处理。"
+      },
+      "inputs": {
+        "NET_PROFIT_CURRENT": "每只股票最新可得报告期的归母净利润年初至今累计值，货币金额，季度/半年频率，按公告日实际可得快照对齐；缺失则因子缺失。",
+        "FX_LOSS_CURRENT": "每只股票同一最新报告期的累计汇兑损益，正数表示汇兑损失、负数表示汇兑收益，货币金额，低频，按公告日实际可得快照对齐；缺失则因子缺失。",
+        "NET_PROFIT_PRIOR_YOY": "每只股票上年同期同口径归母净利润年初至今累计值，货币金额，低频，由上游按观察日实际可得版本提供；不得用最新修正值回填；缺失或非正时因子缺失。",
+        "FX_LOSS_PRIOR_YOY": "每只股票上年同期同口径累计汇兑损益，正数表示汇兑损失、负数表示汇兑收益，货币金额，低频，由上游按观察日实际可得版本提供；缺失或使上年同期核心利润非正时因子缺失。",
+        "STOCK_RET": "每只股票每个 A 股交易日的日总收益率，小数，日频，由复权收盘价计算；停牌或缺失日不参与窗口累计，若事件窗口内个股收益缺失则因子缺失。",
+        "EVENT_DATE": "每只股票最新报告期的实际披露日期，日期型，低频事件字段，用于确定公告后事件窗口；缺失则因子缺失。"
+      },
+      "daily_update_variables": [
+        "STOCK_RET"
+      ],
+      "daily_change_mechanism": "在公告后 60 个交易日窗口内，每个新交易日的 STOCK_RET 进入 EXCESS_CAR_SINCE_EVENT，改变个股相对等权市场基准的累计超额收益，从而改变因子值；窗口外或事件缺失时因子缺失。",
+      "low_frequency_dependency": true,
+      "period": "日频输出，观察日为 A 股交易日；财务与汇兑损益使用最新可得报告期及上年同期快照；事件后累计收益窗口为公告后最多 60 个交易日；2020-01-01 前记录不读取，窗口不足保留缺失。",
+      "comparison": "同一观察日对每只具备有效数据的股票计算因子并横向比较；因子值越高表示表观利润相对核心利润被汇兑损失压低的幅度越大，且公告后相对等权市场基准的累计收益越弱，即潜在核心盈利重新定价空间越大。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文仅给出单一公司半年报案例；本因子将机制推广到有汇兑损益披露且能计算表观与核心利润增速差的 A 股公司。",
+        "核心利润代理为归母净利润加回汇兑损益，未调整所得税、少数股东损益及其他非经常性项目；汇兑损益正数表示损失、负数表示收益。",
+        "要求上年同期归母净利润和上年同期加回汇兑损益后的核心利润均为正，以避免增速分母符号造成不可比；不满足时因子缺失。",
+        "公告后负向超额收益被解释为市场可能过度反应表观利润下滑，这是原文未直接验证的研究假设，不是原文事实。",
+        "事件窗口采用公告后 60 个交易日为研究约定；窗口外不更新信号，因子缺失。",
+        "超额收益基准为每日等权截面平均收益，不采用行业中性化或指数基准；这是统一且可逐股计算的简单约定。",
+        "Wind 表索引未提供日频汇率表，因此不直接构造日频汇率冲击乘以敞口，而使用公告后市场相对收益作为日频重定价观测；汇兑扰动由低频披露识别。",
+        "财务数据必须按观察日已披露版本对齐；若报告期、汇兑损益或实际披露日期缺失，该股票当日因子缺失。",
+        "不把案例公司、行业或具体汇兑损失金额作为筛选条件、常量或缺失替代值。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareIncome",
+          "requirements": [
+            "归母净利润：最新可得报告期及上年同期的年初至今累计值，按公告日实际可得快照对齐，单位为货币金额",
+            "报告期、报表类型与公告日期标识；若同一报告期存在更正版本，仅使用观察日已披露版本",
+            "上年同期字段需由上游按观察日可得版本提供，不得用最新修正值回填"
+          ]
+        },
+        {
+          "table": "AShareFinancialExpense",
+          "requirements": [
+            "汇兑损益：同一报告期及上年同期的累计汇兑损益，正数表示汇兑损失、负数表示汇兑收益",
+            "报告期与公告日期标识；按观察日实际可得快照对齐"
+          ]
+        },
+        {
+          "table": "AShareIssuingDatePredict",
+          "requirements": [
+            "定期报告实际披露日期：报告期对应的实际披露日，用作事件日；缺失时该股票事件窗口不可计算",
+            "预计、实际及更正披露日期字段，用于确定信息可得时点"
+          ]
+        },
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "A 股日行情：个股日度复权收盘价或日总收益率，交易日频率，用于计算公告后累计超额收益",
+            "交易日期、证券代码与停牌状态；不采用分钟、逐笔或盘口数据"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9",
+          "line_start": 17,
+          "line_end": 17,
+          "quote": "[Table_Summary]    事件：公司公布 2026 年半年报，2026H1 公司实现营收 31.02 亿元，同比增长12.97%；归母净利润 3.20 亿元，同比下降 7.05%；扣非归母净利润 3.09 亿元，同比下降 8.54%。2026Q2 实现营收 18.06 亿元，同比增长 15.82%；归母净利润 1.85 亿元，同比下降 12.71%。压铸机表现亮眼，收入稳健增长，汇兑扰动影响短期利润，持续加大研发投入驱动长期成长。 "
+        },
+        {
+          "source_id": "report_s10",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "  2026H1 利润端承压，期间费用率上升及汇兑损失拖累。2026H1 公司毛利率30.55%，同比下降 0.53pp；净利率 10.29%，同比下降 2.61pp。归母净利润同比下降主要受三方面影响：一是行业竞争激烈致毛利率承压；二是全球化运营战略推进下，海外渠道建设及平台搭建投入加大，销售费用率同比增长 0.34pp，管理费用率同比增长 0.09pp；三是财务费用同比大幅增加至 8563.97 万元，财务费用率同比增长 2.90pp，主要受汇兑损失约 5400.90 万元及利息支出增加影响。剔除汇兑损益影响，归母净利润同比增长 12.88%，经营趋势逐季向好。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出表观归母净利润受汇兑损失拖累、剔除汇兑后核心利润仍增长，属于可检验的暂时性损益与核心盈利背离机制；日频可用汇率变动乘以个股外汇敞口近似更新汇兑冲击，截面可按外汇敞口和核心盈利趋势区分。",
+          "generalization": {
+            "core_mechanism": "暂时性汇兑损失压低表观净利润，但核心经营利润未恶化；市场若过度反应表观利润下滑，后续存在对核心盈利的重新定价。",
+            "generalized_logic": "推广到有显著外币收入、成本、负债或汇兑损益披露的上市公司；在盈利披露后识别表观利润与剔除汇兑后核心利润的背离，并用日频汇率变化更新汇兑冲击强度。",
+            "removed_constraints": [
+              "伊之密单一公司",
+              "2026H1单一报告期",
+              "工程机械或注塑机行业",
+              "约5400.90万元的具体汇兑损失金额"
+            ],
+            "retained_constraints": [
+              "必须有可估计的外汇敞口或汇兑损益披露",
+              "必须能区分表观利润与核心经营利润",
+              "汇兑冲击需对利润有实质影响",
+              "盈利披露事件仍是背离识别点"
+            ],
+            "proxies": [
+              "日频人民币兑美元等主要货币汇率变化乘以上一期外币净敞口作为汇兑冲击代理；局限是套保、折算与交易损益、敞口滞后和币种加总误差",
+              "财务费用中的汇兑损益披露作为低频校准"
+            ],
+            "daily_driver": "每日汇率变动按个股外汇敞口折算的预期汇兑损益冲击；盈利公告更新核心利润趋势。",
+            "cross_section": "各股外币收入占比、外币负债或借款、套保比例和核心盈利趋势不同，同一汇率变动产生不同表观利润冲击和背离程度。"
+          }
+        }
+      ],
+      "definition_sha256": "e0536dcc6f53705890efd2f6f069fcd697a1258d5701b2b6ae57d2161ea8c5c8",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FX_Distorted_Earnings_Repricing",
+            "entity": "具备最新报告期及上年同期归母净利润、汇兑损益、实际披露日期和日度收益数据的 A 股股票",
+            "family": "Earnings distortion repricing",
+            "logic": "原文显示表观归母净利润受汇兑损失拖累而下降，但剔除汇兑损益后核心利润仍增长，经营趋势逐季向好。将该机制推广为：当某公司最新报告期因汇兑损失导致表观利润增速低于加回汇兑损益后的核心利润增速时，市场可能对表观利润下滑过度反应；若公告后个股相对市场的累计收益越弱，后续对核心盈利的重新定价空间越大。个股差异来自汇兑损失相对净利润的规模、表观与核心利润增速差，以及公告后相对市场的价格反应；同一汇率或同一报告期对不同外汇敞口和不同核心盈利趋势的公司影响不同。",
+            "formula": "MAX(0, (NET_PROFIT_CURRENT + FX_LOSS_CURRENT) / (NET_PROFIT_PRIOR_YOY + FX_LOSS_PRIOR_YOY) - NET_PROFIT_CURRENT / NET_PROFIT_PRIOR_YOY) * (-EXCESS_CAR_SINCE_EVENT(STOCK_RET, EVENT_DATE))",
+            "operators": {
+              "EXCESS_CAR_SINCE_EVENT": "对每只股票和观察日 t，取 EVENT_DATE=e；若 e 缺失、t 早于 e、或 t 距 e 超过 60 个交易日，则返回缺失。否则窗口为 e 之后第一个交易日至 t 的交易日集合，要求窗口内个股 STOCK_RET 完整有效；计算个股窗口累计总收益 prod(1+STOCK_RET)-1，减去同一窗口每日等权截面平均收益构造的基准累计收益 prod(1+cross_section_mean(STOCK_RET))-1；返回二者之差，单位为小数。min_periods 为 1 个交易日，最多 60 个交易日；不分组，不做行业中性化，不涉及排名方向与并列处理。",
+              "MAX": "逐元素取最大值：MAX(0, x) 在 x 有效时返回 max(0, x)，x 缺失时返回缺失；不分组，不涉及排名或并列处理。"
+            },
+            "inputs": {
+              "NET_PROFIT_CURRENT": "每只股票最新可得报告期的归母净利润年初至今累计值，货币金额，季度/半年频率，按公告日实际可得快照对齐；缺失则因子缺失。",
+              "FX_LOSS_CURRENT": "每只股票同一最新报告期的累计汇兑损益，正数表示汇兑损失、负数表示汇兑收益，货币金额，低频，按公告日实际可得快照对齐；缺失则因子缺失。",
+              "NET_PROFIT_PRIOR_YOY": "每只股票上年同期同口径归母净利润年初至今累计值，货币金额，低频，由上游按观察日实际可得版本提供；不得用最新修正值回填；缺失或非正时因子缺失。",
+              "FX_LOSS_PRIOR_YOY": "每只股票上年同期同口径累计汇兑损益，正数表示汇兑损失、负数表示汇兑收益，货币金额，低频，由上游按观察日实际可得版本提供；缺失或使上年同期核心利润非正时因子缺失。",
+              "STOCK_RET": "每只股票每个 A 股交易日的日总收益率，小数，日频，由复权收盘价计算；停牌或缺失日不参与窗口累计，若事件窗口内个股收益缺失则因子缺失。",
+              "EVENT_DATE": "每只股票最新报告期的实际披露日期，日期型，低频事件字段，用于确定公告后事件窗口；缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_RET"
+            ],
+            "daily_change_mechanism": "在公告后 60 个交易日窗口内，每个新交易日的 STOCK_RET 进入 EXCESS_CAR_SINCE_EVENT，改变个股相对等权市场基准的累计超额收益，从而改变因子值；窗口外或事件缺失时因子缺失。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为 A 股交易日；财务与汇兑损益使用最新可得报告期及上年同期快照；事件后累计收益窗口为公告后最多 60 个交易日；2020-01-01 前记录不读取，窗口不足保留缺失。",
+            "comparison": "同一观察日对每只具备有效数据的股票计算因子并横向比较；因子值越高表示表观利润相对核心利润被汇兑损失压低的幅度越大，且公告后相对等权市场基准的累计收益越弱，即潜在核心盈利重新定价空间越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文仅给出单一公司半年报案例；本因子将机制推广到有汇兑损益披露且能计算表观与核心利润增速差的 A 股公司。",
+              "核心利润代理为归母净利润加回汇兑损益，未调整所得税、少数股东损益及其他非经常性项目；汇兑损益正数表示损失、负数表示收益。",
+              "要求上年同期归母净利润和上年同期加回汇兑损益后的核心利润均为正，以避免增速分母符号造成不可比；不满足时因子缺失。",
+              "公告后负向超额收益被解释为市场可能过度反应表观利润下滑，这是原文未直接验证的研究假设，不是原文事实。",
+              "事件窗口采用公告后 60 个交易日为研究约定；窗口外不更新信号，因子缺失。",
+              "超额收益基准为每日等权截面平均收益，不采用行业中性化或指数基准；这是统一且可逐股计算的简单约定。",
+              "Wind 表索引未提供日频汇率表，因此不直接构造日频汇率冲击乘以敞口，而使用公告后市场相对收益作为日频重定价观测；汇兑扰动由低频披露识别。",
+              "财务数据必须按观察日已披露版本对齐；若报告期、汇兑损益或实际披露日期缺失，该股票当日因子缺失。",
+              "不把案例公司、行业或具体汇兑损失金额作为筛选条件、常量或缺失替代值。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "归母净利润：最新可得报告期及上年同期的年初至今累计值，按公告日实际可得快照对齐，单位为货币金额",
+                  "报告期、报表类型与公告日期标识；若同一报告期存在更正版本，仅使用观察日已披露版本",
+                  "上年同期字段需由上游按观察日可得版本提供，不得用最新修正值回填"
+                ]
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "requirements": [
+                  "汇兑损益：同一报告期及上年同期的累计汇兑损益，正数表示汇兑损失、负数表示汇兑收益",
+                  "报告期与公告日期标识；按观察日实际可得快照对齐"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期：报告期对应的实际披露日，用作事件日；缺失时该股票事件窗口不可计算",
+                  "预计、实际及更正披露日期字段，用于确定信息可得时点"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A 股日行情：个股日度复权收盘价或日总收益率，交易日频率，用于计算公告后累计超额收益",
+                  "交易日期、证券代码与停牌状态；不采用分钟、逐笔或盘口数据"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "e0536dcc6f53705890efd2f6f069fcd697a1258d5701b2b6ae57d2161ea8c5c8"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareFinancialExpense",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_typecode",
+                  "ann_dt",
+                  "opdate",
+                  "s_stmnote_exch"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "s_stm_predict_issuingdate",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\ndef compute_FX_Distorted_Earnings_Repricing(df):\n    \"\"\"\n    计算 FX_Distorted_Earnings_Repricing 因子。\n\n    因子定义：\n        MAX(0, (NET_PROFIT_CURRENT + FX_LOSS_CURRENT)\n                / (NET_PROFIT_PRIOR_YOY + FX_LOSS_PRIOR_YOY)\n                - NET_PROFIT_CURRENT / NET_PROFIT_PRIOR_YOY)\n        * (-EXCESS_CAR_SINCE_EVENT(STOCK_RET, EVENT_DATE))\n\n    其中：\n        - 最新报告期按归母净利润的实际披露日期确定；同一报告期的汇兑损益若在观察日\n          尚未披露或缺失，则因子缺失，不回退到更早报告期。\n        - 上年同期使用相同会计口径，且两个输入在观察日均已可得。\n        - 上一年同期归母净利润和加回汇兑损益后的核心利润均须为正。\n        - 事件后累计超额收益窗口为公告后第一个交易日至观察日，最多 60 个交易日。\n        - 市场基准为每日等权截面平均收益。\n        - 停牌或交易状态异常日的个股收益视为缺失，不进入窗口累计。\n        - 输出日频，仅保留 2020-01-01 起的 A 股交易日。\n    \"\"\"\n    # 1. 显式声明所需表与列，并检查完整性\n    required_columns = {\n        'AShareIncome': [\n            's_info_windcode', 'report_period', 'statement_type', 'ann_dt',\n            'actual_ann_dt', 'opdate', 'net_profit_excl_min_int_inc'\n        ],\n        'AShareFinancialExpense': [\n            's_info_windcode', 'report_period', 'statement_typecode', 'ann_dt',\n            'opdate', 's_stmnote_exch'\n        ],\n        'AShareIssuingDatePredict': [\n            's_info_windcode', 'report_period', 'ann_dt', 'opdate',\n            's_stm_predict_issuingdate', 's_stm_actual_issuingdate',\n            's_stm_correct_issuingdate', 's_stm_correct_num'\n        ],\n        'AShareEODPrices': [\n            's_info_windcode', 'trade_dt', 's_dq_adjclose', 's_dq_tradestatus'\n        ],\n        'AShareCalendar': ['trade_days']\n    }\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表：{table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列：{missing}\")\n\n    # 独立副本，避免修改传入数据\n    inc = df['AShareIncome'].copy()\n    fx = df['AShareFinancialExpense'].copy()\n    idp = df['AShareIssuingDatePredict'].copy()\n    eod = df['AShareEODPrices'].copy()\n    cal = df['AShareCalendar'].copy()\n\n    def to_date(s):\n        \"\"\"将字符串、整数或日期型字段统一转换为 pandas 日期。\"\"\"\n        return pd.to_datetime(s.astype('string'), errors='coerce')\n\n    # 2. 交易日历（仅保留 2020-01-01 起的 A 股交易日）\n    cal['trade_days'] = to_date(cal['trade_days'])\n    cal = cal[cal['trade_days'].notna() & (cal['trade_days'] >= pd.Timestamp('2020-01-01'))]\n    trade_days = cal['trade_days'].drop_duplicates().sort_values().reset_index(drop=True)\n    if trade_days.empty:\n        return pd.DataFrame(columns=['date', 'instrument', 'factor'])\n    n_cal = len(trade_days)\n    cal_dates = pd.DatetimeIndex(trade_days)\n\n    # 3. 归母净利润表：按 Wind 约定 1 为合并报表口径\n    inc['actual_ann_dt'] = to_date(inc['actual_ann_dt'])\n    inc['report_period'] = to_date(inc['report_period'])\n    inc['net_profit_excl_min_int_inc'] = pd.to_numeric(\n        inc['net_profit_excl_min_int_inc'], errors='coerce'\n    )\n    inc_stmt = inc['statement_type'].astype('string').str.strip().str.replace(r'\\.0$', '', regex=True)\n    inc = inc[inc_stmt.eq('1')].copy()\n    inc = inc[\n        inc['actual_ann_dt'].notna()\n        & inc['report_period'].notna()\n        & inc['net_profit_excl_min_int_inc'].notna()\n    ].copy()\n    inc = inc.rename(columns={'s_info_windcode': 'instrument'})\n    inc = inc.sort_values(['instrument', 'report_period', 'actual_ann_dt']).drop_duplicates(\n        ['instrument', 'report_period', 'actual_ann_dt'], keep='last'\n    )\n    inc = inc[['instrument', 'report_period', 'actual_ann_dt', 'net_profit_excl_min_int_inc']]\n\n    # 4. 汇兑损益表：按 Wind 约定 1 为合并报表口径\n    fx['ann_dt'] = to_date(fx['ann_dt'])\n    fx['report_period'] = to_date(fx['report_period'])\n    fx['s_stmnote_exch'] = pd.to_numeric(fx['s_stmnote_exch'], errors='coerce')\n    fx_stmt = fx['statement_typecode'].astype('string').str.strip().str.replace(r'\\.0$', '', regex=True)\n    fx = fx[fx_stmt.eq('1')].copy()\n    fx = fx[\n        fx['ann_dt'].notna()\n        & fx['report_period'].notna()\n        & fx['s_stmnote_exch'].notna()\n    ].copy()\n    fx = fx.rename(columns={'s_info_windcode': 'instrument'})\n    fx = fx.sort_values(['instrument', 'report_period', 'ann_dt']).drop_duplicates(\n        ['instrument', 'report_period', 'ann_dt'], keep='last'\n    )\n    fx = fx[['instrument', 'report_period', 'ann_dt', 's_stmnote_exch']]\n\n    # 5. 实际披露日期（EVENT_DATE）\n    idp['report_period'] = to_date(idp['report_period'])\n    idp['s_stm_actual_issuingdate'] = to_date(idp['s_stm_actual_issuingdate'])\n    idp = idp[\n        idp['report_period'].notna() & idp['s_stm_actual_issuingdate'].notna()\n    ].copy()\n    idp = idp.rename(columns={'s_info_windcode': 'instrument'})\n    event_df = idp.groupby(\n        ['instrument', 'report_period'], as_index=False\n    )['s_stm_actual_issuingdate'].max()\n    event_df = event_df.rename(columns={'s_stm_actual_issuingdate': 'event_date'})\n\n    # 6. 日行情与个股收益\n    eod['trade_dt'] = to_date(eod['trade_dt'])\n    eod['s_dq_adjclose'] = pd.to_numeric(eod['s_dq_adjclose'], errors='coerce')\n    eod = eod[\n        eod['trade_dt'].notna() & (eod['trade_dt'] >= pd.Timestamp('2020-01-01'))\n    ].copy()\n    eod = eod[eod['trade_dt'].isin(trade_days)].copy()\n    eod = eod.rename(columns={'s_info_windcode': 'instrument'})\n\n    # 交易状态：Wind 约定 1 为正常交易，其余（含停牌、缺失）不参与收益计算\n    status_str = eod['s_dq_tradestatus'].astype('string').str.strip().str.replace(r'\\.0$', '', regex=True)\n    eod['is_normal_trade'] = status_str.eq('1')\n    eod = eod.sort_values(['instrument', 'trade_dt']).drop_duplicates(\n        ['instrument', 'trade_dt'], keep='last'\n    )\n    eod['prev_adjclose'] = eod.groupby('instrument')['s_dq_adjclose'].shift(1)\n    eod['STOCK_RET'] = eod['s_dq_adjclose'] / eod['prev_adjclose'] - 1\n    eod['STOCK_RET'] = eod['STOCK_RET'].replace([float('inf'), float('-inf')], float('nan'))\n    eod.loc[~eod['is_normal_trade'], 'STOCK_RET'] = float('nan')\n    eod.loc[eod['prev_adjclose'].isna() | (eod['prev_adjclose'] <= 0), 'STOCK_RET'] = float('nan')\n    stock_ret_df = eod[['instrument', 'trade_dt', 'STOCK_RET']].rename(\n        columns={'trade_dt': 'date'}\n    )\n\n    # 7. 构建日频面板（交易日 × 股票池）\n    instruments = eod['instrument'].unique()\n    if len(instruments) == 0:\n        return pd.DataFrame(columns=['date', 'instrument', 'factor'])\n\n    cal_df = pd.DataFrame({'date': trade_days, 'date_idx': range(n_cal)})\n    panel = pd.MultiIndex.from_product(\n        [trade_days, instruments], names=['date', 'instrument']\n    ).to_frame(index=False)\n    panel = panel.merge(cal_df, on='date', how='left')\n    panel = panel.merge(stock_ret_df, on=['date', 'instrument'], how='left')\n\n    # 每日等权截面平均收益\n    mkt_ret = stock_ret_df.groupby('date', as_index=False)['STOCK_RET'].mean().rename(\n        columns={'STOCK_RET': 'mkt_ret'}\n    )\n    panel = panel.merge(mkt_ret, on='date', how='left')\n    panel = panel.sort_values(['date', 'instrument']).reset_index(drop=True)\n    panel['_row_id'] = range(len(panel))\n\n    # 8. 按净利润披露确定最新报告期\n    inc_sorted = inc.sort_values(['actual_ann_dt', 'instrument']).copy()\n    panel_sorted = panel.sort_values(['date', 'instrument']).copy()\n    panel_sorted = pd.merge_asof(\n        panel_sorted,\n        inc_sorted[['actual_ann_dt', 'instrument', 'report_period', 'net_profit_excl_min_int_inc']],\n        left_on='date',\n        right_on='actual_ann_dt',\n        by='instrument',\n        direction='backward'\n    )\n    panel_sorted = panel_sorted.rename(columns={\n        'report_period': 'current_report_period',\n        'net_profit_excl_min_int_inc': 'current_net_profit'\n    })\n    panel_sorted = panel_sorted.drop(columns=['actual_ann_dt'])\n    panel = panel.merge(\n        panel_sorted[['_row_id', 'current_report_period', 'current_net_profit']],\n        on='_row_id', how='left'\n    )\n\n    # 9. 当前期汇兑损益（同一报告期，观察日当时可得的最新版本）\n    mask_cur = panel['current_report_period'].notna()\n    if mask_cur.any():\n        left_cur = panel.loc[\n            mask_cur, ['_row_id', 'date', 'instrument', 'current_report_period']\n        ].copy()\n        left_cur = left_cur.rename(columns={'current_report_period': 'report_period'})\n        left_cur = left_cur.sort_values(['date', 'instrument', 'report_period'])\n        right_fx = fx.sort_values(['ann_dt', 'instrument', 'report_period']).copy()\n        cur_fx = pd.merge_asof(\n            left_cur,\n            right_fx,\n            left_on='date',\n            right_on='ann_dt',\n            by=['instrument', 'report_period'],\n            direction='backward'\n        )\n        cur_fx = cur_fx[['_row_id', 's_stmnote_exch']].rename(\n            columns={'s_stmnote_exch': 'current_fx_loss'}\n        )\n        panel = panel.merge(cur_fx, on='_row_id', how='left')\n    else:\n        panel['current_fx_loss'] = float('nan')\n\n    # 10. 上年同期报告期\n    panel['prior_report_period'] = panel['current_report_period'] - pd.DateOffset(years=1)\n    mask_prior = panel['prior_report_period'].notna()\n\n    # 上年同期归母净利润\n    if mask_prior.any():\n        left_prior = panel.loc[\n            mask_prior, ['_row_id', 'date', 'instrument', 'prior_report_period']\n        ].copy()\n        left_prior = left_prior.rename(columns={'prior_report_period': 'report_period'})\n        left_prior = left_prior.sort_values(['date', 'instrument', 'report_period'])\n        right_inc = inc.sort_values(['actual_ann_dt', 'instrument', 'report_period']).copy()\n        prior_net = pd.merge_asof(\n            left_prior,\n            right_inc,\n            left_on='date',\n            right_on='actual_ann_dt',\n            by=['instrument', 'report_period'],\n            direction='backward'\n        )\n        prior_net = prior_net[['_row_id', 'net_profit_excl_min_int_inc']].rename(\n            columns={'net_profit_excl_min_int_inc': 'prior_net_profit'}\n        )\n        panel = panel.merge(prior_net, on='_row_id', how='left')\n    else:\n        panel['prior_net_profit'] = float('nan')\n\n    # 上年同期汇兑损益\n    if mask_prior.any():\n        left_prior_fx = panel.loc[\n            mask_prior, ['_row_id', 'date', 'instrument', 'prior_report_period']\n        ].copy()\n        left_prior_fx = left_prior_fx.rename(columns={'prior_report_period': 'report_period'})\n        left_prior_fx = left_prior_fx.sort_values(['date', 'instrument', 'report_period'])\n        right_fx = fx.sort_values(['ann_dt', 'instrument', 'report_period']).copy()\n        prior_fx = pd.merge_asof(\n            left_prior_fx,\n            right_fx,\n            left_on='date',\n            right_on='ann_dt',\n            by=['instrument', 'report_period'],\n            direction='backward'\n        )\n        prior_fx = prior_fx[['_row_id', 's_stmnote_exch']].rename(\n            columns={'s_stmnote_exch': 'prior_fx_loss'}\n        )\n        panel = panel.merge(prior_fx, on='_row_id', how='left')\n    else:\n        panel['prior_fx_loss'] = float('nan')\n\n    # 11. 关联最新报告期的实际披露日期\n    panel = panel.merge(\n        event_df,\n        left_on=['instrument', 'current_report_period'],\n        right_on=['instrument', 'report_period'],\n        how='left'\n    )\n    panel = panel.drop(columns=['report_period'])\n\n    # 12. 计算表观利润增速与加回汇兑后的核心利润增速之差\n    for col in ['current_net_profit', 'current_fx_loss', 'prior_net_profit', 'prior_fx_loss']:\n        panel[col] = pd.to_numeric(panel[col], errors='coerce')\n\n    valid_fin = panel[\n        ['current_net_profit', 'current_fx_loss', 'prior_net_profit', 'prior_fx_loss']\n    ].notna().all(axis=1)\n    prior_net = panel['prior_net_profit']\n    prior_core = panel['prior_net_profit'] + panel['prior_fx_loss']\n    valid_denom = (prior_net > 0) & (prior_core > 0)\n    current_core = panel['current_net_profit'] + panel['current_fx_loss']\n\n    growth_diff = pd.Series(float('nan'), index=panel.index, dtype='float64')\n    valid_mask = valid_fin & valid_denom\n    if valid_mask.any():\n        growth_diff.loc[valid_mask] = (\n            current_core.loc[valid_mask] / prior_core.loc[valid_mask]\n            - panel.loc[valid_mask, 'current_net_profit'] / panel.loc[valid_mask, 'prior_net_profit']\n        )\n    panel['max_growth'] = growth_diff.clip(lower=0)\n\n    # 13. 计算事件后累计超额收益 EXCESS_CAR_SINCE_EVENT\n    panel['s0_idx'] = -1\n    mask_event = panel['event_date'].notna() & (panel['event_date'] >= cal_dates[0])\n    if mask_event.any():\n        s0_vals = cal_dates.searchsorted(\n            panel.loc[mask_event, 'event_date'].values, side='right'\n        )\n        panel.loc[mask_event, 's0_idx'] = s0_vals\n\n    # 按证券和交易日排序，计算累计乘积与缺失计数\n    panel = panel.sort_values(['instrument', 'date_idx']).reset_index(drop=True)\n    panel['ret_plus1'] = 1 + panel['STOCK_RET']\n    panel['ret_plus1_filled'] = panel['ret_plus1'].fillna(1.0)\n    panel['cum_prod'] = panel.groupby('instrument')['ret_plus1_filled'].cumprod()\n    panel['is_missing'] = panel['STOCK_RET'].isna().astype(int)\n    panel['missing_cum'] = panel.groupby('instrument')['is_missing'].cumsum()\n\n    # 市场基准累计乘积与缺失计数\n    mkt_df = panel[['date_idx', 'mkt_ret']].drop_duplicates('date_idx').sort_values('date_idx').copy()\n    mkt_df['mkt_plus1_filled'] = (1 + mkt_df['mkt_ret']).fillna(1.0)\n    mkt_df['mkt_cum_prod'] = mkt_df['mkt_plus1_filled'].cumprod()\n    mkt_df['mkt_is_missing'] = mkt_df['mkt_ret'].isna().astype(int)\n    mkt_df['mkt_missing_cum'] = mkt_df['mkt_is_missing'].cumsum()\n    panel = panel.merge(\n        mkt_df[['date_idx', 'mkt_cum_prod', 'mkt_missing_cum']],\n        on='date_idx', how='left'\n    )\n\n    # 查找窗口起点前一日（s0_idx - 1）的累计值\n    panel['prev_idx'] = panel['s0_idx'] - 1\n    cum_lookup = panel[['instrument', 'date_idx', 'cum_prod', 'missing_cum']].copy()\n    panel['cum_prod_prev'] = float('nan')\n    panel['missing_prev'] = float('nan')\n    mask_prev = panel['prev_idx'] >= 0\n    if mask_prev.any():\n        prev_df = panel.loc[mask_prev, ['_row_id', 'instrument', 'prev_idx']].copy()\n        prev_df = prev_df.rename(columns={'prev_idx': 'date_idx'})\n        prev_vals = prev_df.merge(cum_lookup, on=['instrument', 'date_idx'], how='left')\n        prev_vals.index = prev_df.index\n        panel.loc[mask_prev, 'cum_prod_prev'] = prev_vals['cum_prod']\n        panel.loc[mask_prev, 'missing_prev'] = prev_vals['missing_cum']\n    panel.loc[panel['prev_idx'] < 0, 'cum_prod_prev'] = 1.0\n    panel.loc[panel['prev_idx'] < 0, 'missing_prev'] = 0\n\n    # 个股窗口累计收益\n    panel['window_missing'] = panel['missing_cum'] - panel['missing_prev']\n    panel['stock_cum'] = panel['cum_prod'] / panel['cum_prod_prev'] - 1\n    panel.loc[panel['window_missing'] > 0, 'stock_cum'] = float('nan')\n\n    # 市场基准窗口累计收益\n    mkt_lookup = mkt_df[['date_idx', 'mkt_cum_prod', 'mkt_missing_cum']].copy()\n    panel['mkt_cum_prod_prev'] = float('nan')\n    panel['mkt_missing_prev'] = float('nan')\n    if mask_prev.any():\n        prev_mkt_df = panel.loc[mask_prev, ['_row_id', 'prev_idx']].copy()\n        prev_mkt_df = prev_mkt_df.rename(columns={'prev_idx': 'date_idx'})\n        prev_mkt_vals = prev_mkt_df.merge(mkt_lookup, on='date_idx', how='left')\n        prev_mkt_vals.index = prev_mkt_df.index\n        panel.loc[mask_prev, 'mkt_cum_prod_prev'] = prev_mkt_vals['mkt_cum_prod']\n        panel.loc[mask_prev, 'mkt_missing_prev'] = prev_mkt_vals['mkt_missing_cum']\n    panel.loc[panel['prev_idx'] < 0, 'mkt_cum_prod_prev'] = 1.0\n    panel.loc[panel['prev_idx'] < 0, 'mkt_missing_prev'] = 0\n\n    panel['mkt_window_missing'] = panel['mkt_missing_cum'] - panel['mkt_missing_prev']\n    panel['mkt_cum'] = panel['mkt_cum_prod'] / panel['mkt_cum_prod_prev'] - 1\n    panel.loc[panel['mkt_window_missing'] > 0, 'mkt_cum'] = float('nan')\n\n    # 有效窗口：事件后第一个交易日至观察日，最多 60 个交易日\n    valid_window = (\n        (panel['s0_idx'] >= 0)\n        & (panel['s0_idx'] < n_cal)\n        & (panel['date_idx'] >= panel['s0_idx'])\n        & (panel['date_idx'] < panel['s0_idx'] + 60)\n    )\n    panel['excess'] = panel['stock_cum'] - panel['mkt_cum']\n    panel.loc[~valid_window, 'excess'] = float('nan')\n\n    # 14. 最终因子\n    panel['factor'] = panel['max_growth'] * (-panel['excess'])\n    panel['factor'] = panel['factor'].replace([float('inf'), float('-inf')], float('nan'))\n    panel['factor'] = pd.to_numeric(panel['factor'], errors='coerce')\n\n    # 15. 输出\n    result = panel[['date', 'instrument', 'factor']].copy()\n    result = result.drop_duplicates(['date', 'instrument'])\n    result = result.sort_values(['date', 'instrument']).reset_index(drop=True)\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "statement_type",
+              "ann_dt",
+              "actual_ann_dt",
+              "opdate",
+              "net_profit_excl_min_int_inc"
+            ],
+            "date_filter_column": "actual_ann_dt"
+          },
+          {
+            "table": "AShareFinancialExpense",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "statement_typecode",
+              "ann_dt",
+              "opdate",
+              "s_stmnote_exch"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareIssuingDatePredict",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "opdate",
+              "s_stm_predict_issuingdate",
+              "s_stm_actual_issuingdate",
+              "s_stm_correct_issuingdate",
+              "s_stm_correct_num"
+            ],
+            "date_filter_column": "s_stm_actual_issuingdate"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose",
+              "s_dq_tradestatus"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.statement_type AS \"statement_type\",\n    w.ann_dt AS \"ann_dt\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.opdate AS \"opdate\",\n    w.net_profit_excl_min_int_inc AS \"net_profit_excl_min_int_inc\"\nFROM AShareIncome w\nWHERE w.actual_ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.statement_typecode AS \"statement_typecode\",\n    w.ann_dt AS \"ann_dt\",\n    w.opdate AS \"opdate\",\n    w.s_stmnote_exch AS \"s_stmnote_exch\"\nFROM AShareFinancialExpense w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.opdate AS \"opdate\",\n    w.s_stm_predict_issuingdate AS \"s_stm_predict_issuingdate\",\n    w.s_stm_actual_issuingdate AS \"s_stm_actual_issuingdate\",\n    w.s_stm_correct_issuingdate AS \"s_stm_correct_issuingdate\",\n    w.s_stm_correct_num AS \"s_stm_correct_num\"\nFROM AShareIssuingDatePredict w\nWHERE w.s_stm_actual_issuingdate >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\",\n    w.s_dq_tradestatus AS \"s_dq_tradestatus\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "财务表匹配时按 statement_type 与 statement_typecode 相等后，又要求同一 instrument/report_period 只能有一个 statement_type（n_statements==1），会丢弃同时含合并报表、母公司报表等有效记录的报告期，导致大量股票因子缺失。应固定使用同一报表口径（如合并报表）或按 Wind 口径正确映射，不能以唯一性条件误删报告期。；已声明 s_dq_tradestatus 但未参与任何条件判断；停牌或非正常交易日可能仍保留价格并被计算为有效日收益，进入事件窗口累计，违反“停牌或缺失日不参与窗口累计/窗口内缺失则因子缺失”。应先按交易状态将停牌等非正常日收益置为缺失，再进行窗口累计和有效性判断。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "当前报告期的确定方式把“净利润首次可得日”和“汇兑损益首次可得日”取较大值、并要求同一报告期两者都存在才切换，导致最新报告期有净利润但缺汇兑损益时会回退到更早报告期继续计算；而公式以“最新可得报告期”的归母净利润为准，该期 FX_LOSS_CURRENT（或上年同期同口径）缺失时因子应为缺失。应按净利润披露确定最新报告期，再对同一报告期取汇兑损益，缺失则置空，而非回退。；直接以 AShareIncome.statement_type 与 AShareFinancialExpense.statement_typecode 做等值关联、并按“共同覆盖报告期数”取众数选报表口径，隐含假设两张表共用同一套报表类型编码；该假设缺乏依据时可能选错报表口径甚至使交集为空而整体缺失。应按两张表各自已知的报表类型约定对齐，不要假设跨表编码一致。；以 s_dq_tradestatus 全样本众数作为“正常交易”状态属于对枚举编码含义的猜测；若该众数并非真实交易状态、或状态为数值且含义相反，会错误地把有效收益置空或把停牌日当作有效，污染 STOCK_RET 及等权基准。应按已知交易/停牌标志的取值显式判断，而不是用众数推断。"
+          }
+        ]
+      },
+      "source_report": "22_166944_4867206671349006605.md",
+      "code_file": "FX_Distorted_Earnings_Repricing.py",
+      "sql_file": "FX_Distorted_Earnings_Repricing.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "cf7586ce0233fb2e1b126e4331f77a4221a5df403ecdc5c0d5efe8a08eb134d2",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T044153_751880Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "cf7586ce0233fb2e1b126e4331f77a4221a5df403ecdc5c0d5efe8a08eb134d2",
+    "source_line_count": 307,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "22_166944_4867206671349006605.md",
+  "source_index": 151
+}

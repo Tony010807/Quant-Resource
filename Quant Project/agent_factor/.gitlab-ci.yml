@@ -1,0 +1,36 @@
+stages:
+  - build
+
+# 环境变量
+variables:
+  # 蓝鲸制品库地址域名
+  DOCKER_REGISTRY: ""
+
+  # 项目路径
+  DOCKER_PROJECT_PATH: ""
+
+  # 用户名
+  DOCKER_USERNAME: ""
+
+  # 密码 PERSONAL_ACCESS_TOKEN
+  DOCKER_PASSWORD: ""
+
+  # 镜像名称
+  IMAGE_NAME: "agent_factor"
+
+  # 镜像版本号
+  IMAGE_VERSION: "v2026122402"
+
+
+before_script:
+  # 登录蓝鲸制品库11
+  - sudo docker login -u "$DOCKER_USERNAME" -p "$DOCKER_PASSWORD" "$DOCKER_REGISTRY"
+
+build:
+  stage: build
+  script:
+    # 构建docker
+    - sudo docker build -t "$DOCKER_REGISTRY/$DOCKER_PROJECT_PATH/$IMAGE_NAME:$IMAGE_VERSION" .
+    # 推送docker
+    - sudo docker push "$DOCKER_REGISTRY/$DOCKER_PROJECT_PATH/$IMAGE_NAME:$IMAGE_VERSION"
+

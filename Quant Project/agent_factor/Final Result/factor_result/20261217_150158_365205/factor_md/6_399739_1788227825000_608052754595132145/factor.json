@@ -1,0 +1,519 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 4,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797669894.383134,
+    "tokens": "输入 49,924  输出 77,889  合计 127,813"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "上能电气汇兑损益及财务费用",
+      "mechanism": "汇率变动导致汇兑损失增加，财务费用大幅上升，使净利润增速低于收入增速，并触发盈利预测下修。",
+      "causal_chain": "汇率变动 → 汇兑损失增加 → 财务费用同比+895.54%至1.39亿元 → 净利润增速（+7.7%）低于收入增速（+30.84%） → 2026/2027盈利预测下调 → 短期利润和估值承压。",
+      "observable_variables": [
+        "汇兑损失",
+        "财务费用",
+        "财务费用同比",
+        "汇率变动",
+        "营业收入增速",
+        "净利润增速",
+        "盈利预测调整幅度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出汇率变动导致汇兑损失增加、财务费用大幅上升、净利润增速低于收入增速并触发盈利预测下修的传导链；每日汇率变化是直接可观测的日频冲击，且不同公司外币敞口和对冲程度不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "汇率变动通过汇兑损益和财务费用影响净利润，使净利润增速与收入增速背离，并影响盈利预期和估值。",
+        "generalized_logic": "适用于有未对冲外币资产、负债或海外收入成本的上市公司；本币升贬值与公司净外币敞口交互，形成盈利压力和股价调整。",
+        "removed_constraints": [
+          "解除上能电气单一公司限制，按所有具有外币敞口的股票构造。",
+          "解除2026/2027年具体预测和评级限制，保留汇率冲击到财务费用和利润的传导。"
+        ],
+        "retained_constraints": [
+          "必须能识别公司净外币敞口或汇兑损益敏感性。",
+          "汇率变动需为可观测的每日新增信息。",
+          "财务费用或汇兑损失对利润的传导需有披露或合理代理。"
+        ],
+        "proxies": [
+          "以外币收入占比、外币货币性资产与负债净额、海外债务和外汇衍生品披露衡量敞口；局限是披露频率低、对冲行为未知。",
+          "以人民币对主要货币即期或远期汇率日度变化作为共同冲击；局限是不能完全刻画公司实际记账币种和套保。"
+        ],
+        "daily_driver": "每日人民币及主要货币汇率变化，与公司净外币敞口交互。",
+        "cross_section": "各公司外币收入、外币负债、海外资产和套保比例不同，导致对同一汇率冲击的汇兑损益和财务费用敏感度不同。"
+      }
+    },
+    {
+      "entity": "上能电气储能系统毛利率",
+      "mechanism": "在电芯价格波动较大时，户用储能系统可部分传导成本，且海外出货占比提升帮助平滑成本压力，使储能系统毛利率保持相对稳定。",
+      "causal_chain": "电芯价格上涨/波动 → 户用储能系统部分传导成本 + 海外高毛利出货占比提升 → 成本压力被平滑 → 储能系统毛利率相对稳定 → 盈利韧性。",
+      "observable_variables": [
+        "电芯价格",
+        "户用储能系统售价",
+        "户用储能系统成本传导",
+        "海外出货占比",
+        "储能系统毛利率",
+        "毛利率同比变化"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s27"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出电芯价格波动下，户用储能成本传导和海外高毛利出货占比提升共同平滑成本压力、维持储能系统毛利率稳定的盈利韧性机制；电芯及电池材料价格存在日频或准日频来源，且不同公司储能收入暴露、海外占比和成本传导能力不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "电芯等原材料价格波动时，具备成本传导能力和较高海外高毛利出货占比的储能系统企业可平滑毛利率，形成盈利韧性。",
+        "generalized_logic": "适用于储能系统集成商和户用储能产品企业；日度电池材料或电芯价格变化与公司成本传导、海外收入占比交互，影响毛利率稳定性和盈利预期。",
+        "removed_constraints": [
+          "解除上能电气单一公司和1H2026具体期间限制。",
+          "解除仅户用储能场景限制，保留储能系统成本传导和海外出货结构机制。"
+        ],
+        "retained_constraints": [
+          "公司需有储能系统收入暴露和电芯成本暴露。",
+          "需能代理成本传导能力，如合同定价、户用占比、海外收入占比。",
+          "电芯价格上行时毛利率稳定机制需可检验。"
+        ],
+        "proxies": [
+          "以碳酸锂期货或现货、电芯价格指数日度变化代理原材料成本；局限是电芯价格非完全日频且合同价存在滞后。",
+          "以海外收入占比、户用储能收入占比、合同负债或预收款变化代理成本传导和海外结构；局限是披露频率低。"
+        ],
+        "daily_driver": "每日电池材料或电芯价格变化及汇率变化，与公司储能收入暴露和成本传导能力交互。",
+        "cross_section": "各公司储能收入占比、户用与海外收入结构、合同定价和成本传导能力不同，毛利率对电芯价格波动的敏感度不同。"
+      }
+    },
+    {
+      "entity": "上能电气储能系统出口/出货",
+      "mechanism": "电池出口退税结束前，储能系统存在抢出口倾向，出货增加带动营收上涨。",
+      "causal_chain": "电池出口退税政策结束预期 → 下游抢出口 → 储能系统出货量增加 → 营业收入上涨 → 短期业绩正面。",
+      "observable_variables": [
+        "电池出口退税政策结束时点",
+        "储能系统出货量",
+        "储能系统出口收入",
+        "营业收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s27"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出电池出口退税结束预期触发下游抢出口、储能系统出货和收入在政策截止前被提前释放的事件驱动机制；政策截止日倒计时和政策新闻可日频更新，且不同公司储能出口收入占比和对退税敏感度不同，可形成截面差异。需保留电芯涨价导致利润率收窄的抵消条件。",
+      "generalization": {
+        "core_mechanism": "电池出口退税结束预期触发下游抢出口，储能系统出货和收入在政策截止前被提前释放。",
+        "generalized_logic": "适用于有储能系统出口暴露的企业；政策截止日前后，出口收入占比高、对退税敏感的公司出现短期出货和收入脉冲，事件本身必须保留。",
+        "removed_constraints": [
+          "解除上能电气单一公司限制。",
+          "解除具体1H期间限制，保留政策截止日事件。"
+        ],
+        "retained_constraints": [
+          "必须保留电池出口退税政策及结束时点。",
+          "公司需有储能系统出口收入暴露。",
+          "需区分抢出口的收入脉冲与电芯涨价导致的利润率压力。"
+        ],
+        "proxies": [
+          "以政策公告和截止日倒计时作为事件时间代理；局限是政策可能延期或调整。",
+          "以海关出口数据、出口收入占比、出口订单或公告作为暴露代理；局限是海关数据月度、公司出口披露低频。"
+        ],
+        "daily_driver": "每日距政策截止日的时间变化及政策新闻更新，与公司储能出口暴露交互。",
+        "cross_section": "各公司储能系统出口收入占比、对退税政策敏感度和海外渠道不同，抢出口脉冲的受益程度不同。"
+      }
+    },
+    {
+      "entity": "上能电气储能系统成本/利润率",
+      "mechanism": "电芯价格因供给偏紧上行，导致储能系统成本上升，利润率存在收窄预期。",
+      "causal_chain": "电芯供给偏紧 → 电芯价格上行 → 储能系统成本增加 → 储能系统利润率收窄 → 盈利负面。",
+      "observable_variables": [
+        "电芯价格",
+        "电芯供给紧张程度",
+        "储能系统成本",
+        "储能系统毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s27"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出电芯供给偏紧推升电芯价格、增加储能系统成本并在成本传导不足时压缩利润率的负面传导链；电芯及电池材料价格存在日频或准日频来源，且不同公司储能收入暴露、采购敞口和成本传导能力不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "电芯供给偏紧推升电芯价格，增加储能系统成本；在成本传导不足时压缩储能系统毛利率和盈利。",
+        "generalized_logic": "适用于储能系统集成商和电池系统产品企业；日度电芯或材料价格上行与低成本传导、高储能收入暴露交互，形成毛利率收窄压力。",
+        "removed_constraints": [
+          "解除上能电气单一公司和具体预测期限制。",
+          "解除仅户用储能限制，保留电芯成本到储能系统利润率的传导。"
+        ],
+        "retained_constraints": [
+          "公司需有储能系统收入暴露和电芯成本暴露。",
+          "需能代理成本传导能力不足或合同价格滞后。",
+          "电芯价格上行需为可观测成本冲击。"
+        ],
+        "proxies": [
+          "以碳酸锂期货或现货、电芯价格指数日度变化代理电芯成本；局限是实际采购价和库存成本滞后。",
+          "以储能收入占比、合同定价周期、毛利率历史敏感度代理传导不足；局限是披露频率低。"
+        ],
+        "daily_driver": "每日电芯或电池材料价格变化，与公司储能收入暴露和成本传导能力交互。",
+        "cross_section": "各公司储能收入占比、电芯采购敞口、合同定价和成本传导能力不同，毛利率对电芯价格上涨的敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "海外销售快速增长且海外销售利润率一般优于国内，带动收入增长和利润中枢上移；逆变器毛利率同比提升，未来仍有上行空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备清晰的海外收入占比提升、海外高利润率收入占比上升、逆变器毛利率提升并带动利润中枢上移的投资传导链；但海外营收、海外出货和逆变器毛利率均为定期披露或低频行业数据，日频只能依赖月度装机、海关或事件公告，需插值或拼接无关行情，缺乏与机制直接相关的每日新增观测，故 has_daily_signal=false。海外收入占比和毛利率可按公司披露形成截面差异，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "储能双向变流器及系统集成产品销售增加，直接支撑营业收入和业绩持续增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持储能双向变流器及系统集成产品销售增加、板块收入增长并支撑整体业绩的投资逻辑；但板块收入、出货量和销售数据为定期披露，日频只能依赖月度招标、装机或公司公告，非每日新增观测，故 has_daily_signal=false。储能收入占比可按公司披露形成截面差异，故 is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "新兴市场拓展表现较好，未来有望实现稳定出货增长，支撑维持跑赢行业评级和目标价。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文核心机制是新兴市场拓展较好、未来出货稳定增长并支撑盈利预期，具备投资逻辑；但新兴市场拓展表现和海外出货增长为定性或定期信息，日频只能依赖新闻或月度区域数据，评级和目标价本身不是因子，故 has_daily_signal=false。新兴市场收入暴露可按公司披露形成截面差异，故 is_cross_sectional=true。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "汇率变动导致汇兑损失增加，财务费用大幅上升，使净利润增速低于收入增速，并触发盈利预测下修。",
+      "reason": "原文机制需要日度汇率变动与个股外币敞口交互，但给定Wind A股表索引没有日频汇率表，也没有可确认的个股净外币货币性资产/负债字段；财务费用和汇兑损益仅为低频披露。缺少真实日频汇率观测时，信号只能在报告期更新，使用日历或股价代理汇率会改变原文机制，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出汇率变动导致汇兑损失增加、财务费用大幅上升、净利润增速低于收入增速并触发盈利预测下修的传导链；每日汇率变化是直接可观测的日频冲击，且不同公司外币敞口和对冲程度不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "汇率变动通过汇兑损益和财务费用影响净利润，使净利润增速与收入增速背离，并影响盈利预期和估值。",
+            "generalized_logic": "适用于有未对冲外币资产、负债或海外收入成本的上市公司；本币升贬值与公司净外币敞口交互，形成盈利压力和股价调整。",
+            "removed_constraints": [
+              "解除上能电气单一公司限制，按所有具有外币敞口的股票构造。",
+              "解除2026/2027年具体预测和评级限制，保留汇率冲击到财务费用和利润的传导。"
+            ],
+            "retained_constraints": [
+              "必须能识别公司净外币敞口或汇兑损益敏感性。",
+              "汇率变动需为可观测的每日新增信息。",
+              "财务费用或汇兑损失对利润的传导需有披露或合理代理。"
+            ],
+            "proxies": [
+              "以外币收入占比、外币货币性资产与负债净额、海外债务和外汇衍生品披露衡量敞口；局限是披露频率低、对冲行为未知。",
+              "以人民币对主要货币即期或远期汇率日度变化作为共同冲击；局限是不能完全刻画公司实际记账币种和套保。"
+            ],
+            "daily_driver": "每日人民币及主要货币汇率变化，与公司净外币敞口交互。",
+            "cross_section": "各公司外币收入、外币负债、海外资产和套保比例不同，导致对同一汇率冲击的汇兑损益和财务费用敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "电池出口退税结束前，储能系统存在抢出口倾向，出货增加带动营收上涨。",
+      "reason": "原文机制依赖电池出口退税政策截止日、政策新闻和个股储能出口出货数据。给定Wind A股表索引没有政策事件日历或日频出口出货表，储能出口收入占比为低频披露；仅用日历倒计时制造日频变化属于机械时间变量，不能构成有效日频观测，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出电池出口退税结束预期触发下游抢出口、储能系统出货和收入在政策截止前被提前释放的事件驱动机制；政策截止日倒计时和政策新闻可日频更新，且不同公司储能出口收入占比和对退税敏感度不同，可形成截面差异。需保留电芯涨价导致利润率收窄的抵消条件。",
+          "generalization": {
+            "core_mechanism": "电池出口退税结束预期触发下游抢出口，储能系统出货和收入在政策截止前被提前释放。",
+            "generalized_logic": "适用于有储能系统出口暴露的企业；政策截止日前后，出口收入占比高、对退税敏感的公司出现短期出货和收入脉冲，事件本身必须保留。",
+            "removed_constraints": [
+              "解除上能电气单一公司限制。",
+              "解除具体1H期间限制，保留政策截止日事件。"
+            ],
+            "retained_constraints": [
+              "必须保留电池出口退税政策及结束时点。",
+              "公司需有储能系统出口收入暴露。",
+              "需区分抢出口的收入脉冲与电芯涨价导致的利润率压力。"
+            ],
+            "proxies": [
+              "以政策公告和截止日倒计时作为事件时间代理；局限是政策可能延期或调整。",
+              "以海关出口数据、出口收入占比、出口订单或公告作为暴露代理；局限是海关数据月度、公司出口披露低频。"
+            ],
+            "daily_driver": "每日距政策截止日的时间变化及政策新闻更新，与公司储能出口暴露交互。",
+            "cross_section": "各公司储能系统出口收入占比、对退税政策敏感度和海外渠道不同，抢出口脉冲的受益程度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "StorageMarginMaterialCostPressure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "StorageMarginMaterialCostPressure",
+            "entity": "具备储能收入、海外收入、营业收入及同日上游电池材料行业收益数据条件的股票",
+            "family": "储能成本冲击与毛利率韧性",
+            "logic": "原文证据表明电芯价格波动会通过成本端影响储能系统毛利率，而户用储能的部分成本传导能力和海外高毛利出货占比提升可平滑成本压力。将该机制推广为：储能收入占比越高的公司，对电池材料成本冲击越敏感；海外收入占比越高，越能部分代表成本传导和海外高毛利结构，从而降低同一材料成本冲击下的毛利率挤压。个股差异来自储能收入占比和海外收入占比，同一个日度上游电池材料行业收益冲击乘以不同个股敞口后形成横截面差异。因子值越高表示材料成本上升对储能毛利率的挤压越强，预期收益越低。",
+            "formula": "(STORAGE_SEGMENT_REVENUE / TOTAL_REVENUE) * (1 - OVERSEAS_SEGMENT_REVENUE / TOTAL_REVENUE) * UPSTREAM_MATERIAL_MEAN_RETURN(DAILY_RETURN, WIND_INDUSTRY_CODE)",
+            "operators": {
+              "UPSTREAM_MATERIAL_MEAN_RETURN": "在每个A股交易日，对WIND_INDUSTRY_CODE属于上游电池材料相关Wind行业集合（锂矿、正极材料、负极材料、电解液、隔膜等电池材料相关行业，按观察日有效分类）的股票计算DAILY_RETURN的等权算术平均；至少5只有效股票才输出，否则缺失；缺失值剔除，不设目标股票自身行业限制。"
+            },
+            "inputs": {
+              "STORAGE_SEGMENT_REVENUE": "目标股票最新可得报告中主营业务构成下储能系统/储能产品对应的营业收入，CNY，低频；按公告日不晚于观察日取最新版本，无该分部则缺失。",
+              "OVERSEAS_SEGMENT_REVENUE": "目标股票同一最新可得报告中的境外/海外地区营业收入，CNY，低频；按公告日不晚于观察日取最新版本，无地区拆分则缺失。",
+              "TOTAL_REVENUE": "目标股票同一报告期的营业收入合计，CNY，低频；按公告日不晚于观察日取最新版本。",
+              "DAILY_RETURN": "全部A股股票日度复权收益率，小数，日频；计算日为观察日，使用当日收盘价相对前一交易日收盘价；缺失不参与上游行业均值。",
+              "WIND_INDUSTRY_CODE": "全部A股股票在观察日有效的Wind行业分类代码，区间快照；用于筛选上游电池材料行业，缺失不参与均值。"
+            },
+            "daily_update_variables": [
+              "DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日上游电池材料行业成分股的复权收益率重新计算行业等权均值；该均值乘以目标股票低频储能收入占比和(1-海外收入占比)后改变因子值；财务比率仅在公告日更新，日度材料行业收益每日实际参与计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；观察日按A股交易日；财务分部/收入取公告日不晚于观察日的最新报告，2020-01-01之前不读取；上游材料行业日收益使用当日及前一交易日复权收盘价，无未来信息；有效上游股票少于5只或财务字段缺失时保留缺失。",
+            "comparison": "目标股票自身储能收入占比乘以(1-海外收入占比)，再乘以同日上游电池材料行业等权日收益；数值越高表示材料成本上升对储能毛利率的挤压越强，按日横截面排序。",
+            "expected_direction": -1,
+            "assumptions": [
+              "Wind A股表索引中没有直接日频电芯或电池材料现货价格表，因此以上游电池材料相关行业A股股票的等权日收益作为材料成本冲击的日频代理；该代理会受股票市场情绪和估值变化影响，不等同于物理电芯价格。",
+              "储能系统收入占比来自主营业务构成；海外收入占比来自地区收入拆分，二者均按公告日可得版本对齐，无拆分或未披露时保留缺失。",
+              "海外收入占比只是成本传导能力和海外高毛利出货结构的代理，不能完全刻画合同定价、库存成本和套期保值差异。",
+              "上游电池材料行业集合按Wind行业分类及观察日有效归属动态确定，不构成固定股票池；行业均值至少5只有效股票才计算，避免极端小样本。",
+              "因子仅覆盖同时具备储能分部收入、海外收入、营业收入和上游行业日收益数据的股票；覆盖数量随日期和披露情况变化。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按产品/地区拆分的营业收入、报告期和公告日期；用于取储能系统收入与海外收入，按观察日可得的最新报告版本对齐，缺失保留缺失。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入合计、报告期和公告日期；与分部收入同报告期对齐，缺失保留缺失。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股日度复权收盘价及日收益率、交易日期；用于构造上游电池材料行业等权日收益，仅使用观察日收盘可得数据。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "全部A股Wind行业代码及归属区间；用于识别上游电池材料相关行业，按观察日有效分类，不预设固定股票清单。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004",
+              "candidate_0006"
+            ],
+            "definition_sha256": "116fcba11a8e36ea08d88ad8ef72013362ff9e13c8644d741fd8e0a2c48e065d"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "opdate",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "crncy_code"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文证据表明电芯价格波动会通过成本端影响储能系统毛利率，而户用储能的部分成本传导能力和海外高毛利出货占比提升可平滑成本压力。将该机制推广为：储能收入占比越高的公司，对电池材料成本冲击越敏感；海外收入占比越高，越能部分代表成本传导和海外高毛利结构，从而降低同一材料成本冲击下的毛利率挤压。个股差异来自储能收入占比和海外收入占比，同一个日度上游电池材料行业收益冲击乘以不同个股敞口后形成横截面差异。因子值越高表示材料成本上升对储能毛利率的挤压越强，预期收益越低。",
+      "formula": "(STORAGE_SEGMENT_REVENUE / TOTAL_REVENUE) * (1 - OVERSEAS_SEGMENT_REVENUE / TOTAL_REVENUE) * UPSTREAM_MATERIAL_MEAN_RETURN(DAILY_RETURN, WIND_INDUSTRY_CODE)",
+      "daily_update_variables": [
+        "DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日上游电池材料行业成分股的复权收益率重新计算行业等权均值；该均值乘以目标股票低频储能收入占比和(1-海外收入占比)后改变因子值；财务比率仅在公告日更新，日度材料行业收益每日实际参与计算。",
+      "candidate_ids": [
+        "candidate_0004",
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出电芯价格波动下，户用储能成本传导和海外高毛利出货占比提升共同平滑成本压力、维持储能系统毛利率稳定的盈利韧性机制；电芯及电池材料价格存在日频或准日频来源，且不同公司储能收入暴露、海外占比和成本传导能力不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "电芯等原材料价格波动时，具备成本传导能力和较高海外高毛利出货占比的储能系统企业可平滑毛利率，形成盈利韧性。",
+            "generalized_logic": "适用于储能系统集成商和户用储能产品企业；日度电池材料或电芯价格变化与公司成本传导、海外收入占比交互，影响毛利率稳定性和盈利预期。",
+            "removed_constraints": [
+              "解除上能电气单一公司和1H2026具体期间限制。",
+              "解除仅户用储能场景限制，保留储能系统成本传导和海外出货结构机制。"
+            ],
+            "retained_constraints": [
+              "公司需有储能系统收入暴露和电芯成本暴露。",
+              "需能代理成本传导能力，如合同定价、户用占比、海外收入占比。",
+              "电芯价格上行时毛利率稳定机制需可检验。"
+            ],
+            "proxies": [
+              "以碳酸锂期货或现货、电芯价格指数日度变化代理原材料成本；局限是电芯价格非完全日频且合同价存在滞后。",
+              "以海外收入占比、户用储能收入占比、合同负债或预收款变化代理成本传导和海外结构；局限是披露频率低。"
+            ],
+            "daily_driver": "每日电池材料或电芯价格变化及汇率变化，与公司储能收入暴露和成本传导能力交互。",
+            "cross_section": "各公司储能收入占比、户用与海外收入结构、合同定价和成本传导能力不同，毛利率对电芯价格波动的敏感度不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出电芯供给偏紧推升电芯价格、增加储能系统成本并在成本传导不足时压缩利润率的负面传导链；电芯及电池材料价格存在日频或准日频来源，且不同公司储能收入暴露、采购敞口和成本传导能力不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "电芯供给偏紧推升电芯价格，增加储能系统成本；在成本传导不足时压缩储能系统毛利率和盈利。",
+            "generalized_logic": "适用于储能系统集成商和电池系统产品企业；日度电芯或材料价格上行与低成本传导、高储能收入暴露交互，形成毛利率收窄压力。",
+            "removed_constraints": [
+              "解除上能电气单一公司和具体预测期限制。",
+              "解除仅户用储能限制，保留电芯成本到储能系统利润率的传导。"
+            ],
+            "retained_constraints": [
+              "公司需有储能系统收入暴露和电芯成本暴露。",
+              "需能代理成本传导能力不足或合同价格滞后。",
+              "电芯价格上行需为可观测成本冲击。"
+            ],
+            "proxies": [
+              "以碳酸锂期货或现货、电芯价格指数日度变化代理电芯成本；局限是实际采购价和库存成本滞后。",
+              "以储能收入占比、合同定价周期、毛利率历史敏感度代理传导不足；局限是披露频率低。"
+            ],
+            "daily_driver": "每日电芯或电池材料价格变化，与公司储能收入暴露和成本传导能力交互。",
+            "cross_section": "各公司储能收入占比、电芯采购敞口、合同定价和成本传导能力不同，毛利率对电芯价格上涨的敏感度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 实现将 UPSTREAM_MATERIAL_MEAN_RETURN 硬编码为 NaN，导致日频驱动完全未参与、因子全为缺失；需按观察日有效行业分类筛选上游电池材料行业股票，计算 DAILY_RETURN 的等权均值并要求至少5只有效股票。若 wind_ind_code 到行业名称的映射确实缺失，应报 [MAPPING] 并补充该映射，而不是直接返回全缺失。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "66c2f16529a322d5736903066868d66fe00958b8505888ceab2f91329ce3c0d9",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T084856_055716Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "66c2f16529a322d5736903066868d66fe00958b8505888ceab2f91329ce3c0d9",
+    "source_line_count": 467,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399739_1788227825000_608052754595132145.md",
+  "source_index": 381
+}

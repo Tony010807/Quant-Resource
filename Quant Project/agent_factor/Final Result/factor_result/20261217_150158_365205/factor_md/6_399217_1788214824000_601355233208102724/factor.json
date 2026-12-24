@@ -1,0 +1,1090 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 4,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797662544.3128183,
+    "tokens": "输入 234,860  输出 286,060  合计 520,920"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "银行房地产贷款余额与融资需求",
+      "mechanism": "截至2Q26个人住房贷款、房地产开发贷款余额分别同比下降3.8%和8.5%；新规有望减缓降幅，但在整体融资需求偏弱背景下，预计房地产贷款维持负增长。",
+      "causal_chain": "房地产销售和融资需求偏弱→个人住房贷款和开发贷余额继续负增长（新规仅减缓降幅）→银行房地产信贷投放和利息收入增长承压；预期房地产贷款敞口高、投放依赖房地产的银行信贷增长压力更大，而房地产贷款余额降幅收窄可边际缓解资产质量担忧。",
+      "observable_variables": [
+        "个人住房贷款余额同比",
+        "房地产开发贷款余额同比",
+        "房地产贷款余额同比",
+        "房地产贷款需求"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s47"
+        },
+        {
+          "source_id": "report_s48"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确论证房地产销售与融资需求偏弱→个人住房贷款和开发贷余额同比负增长→银行房地产信贷投放和利息收入增长承压，具备投资判断与传导机制。每日商品房成交/销售数据可直接刻画销售与融资需求的边际变化，属与机制直接相关的每日新增观测；各银行房地产贷款（按揭+开发贷）敞口不同，可形成同日截面差异，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "房地产销售与融资需求走弱→个人住房贷款和开发贷余额同比负增长→银行房地产信贷投放与利息收入承压；销售降幅收窄可边际缓解资产质量担忧。",
+        "generalized_logic": "将原文的行业总量观测迁移为：以每日商品房成交/销售数据刻画房地产需求边际变化，按各银行房地产贷款（按揭+开发贷）敞口构造敏感度，预期高敞口银行在销售走弱时信贷增长与资产质量压力更大。",
+        "removed_constraints": [
+          "解除对特定上市银行名单的限制，改为按房地产贷款敞口排序的全市场银行",
+          "解除对2Q26单一时点的依赖，改为每日更新的销售数据"
+        ],
+        "retained_constraints": [
+          "必须保留房地产销售/需求作为驱动变量",
+          "必须保留银行房地产贷款敞口作为截面差异来源",
+          "贷款余额同比为低频确认变量"
+        ],
+        "proxies": [
+          "每日30城商品房成交面积/套数作为销售与融资需求的日频代理；局限：城市样本与口径差异，销售向贷款余额传导有时滞",
+          "银行房地产贷款敞口（按揭+开发贷/总贷款）作为截面敏感度；局限：季报披露，需低频更新"
+        ],
+        "daily_driver": "每日商品房成交面积/销售额的边际变化",
+        "cross_section": "各银行房地产贷款（按揭+开发贷）敞口占比不同，对销售边际变化的敏感度不同"
+      }
+    },
+    {
+      "entity": "商品房销售与个人按揭贷款增速",
+      "mechanism": "图表2将商品房销售面积TTM同比与按揭贷余额同比对照，显示住房销售下行阶段按揭贷增速下行；报告同时指出当前房贷需求仍然偏弱。",
+      "causal_chain": "商品房销售面积TTM同比走弱→个人按揭贷款余额同比增速下行→银行按揭投放承压；预期住房销售未改善时，按揭贷款增长难以明显反弹，按揭敞口高的银行零售信贷增长受限。",
+      "observable_variables": [
+        "商品房销售面积TTM同比",
+        "按揭贷余额同比",
+        "个人住房贷款余额同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s56"
+        },
+        {
+          "source_id": "report_s57"
+        },
+        {
+          "source_id": "report_s47"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文论证商品房销售面积TTM同比走弱→个人按揭贷款余额同比增速下行→银行按揭投放承压，并指出当前房贷需求偏弱，具备投资判断与传导机制。每日商品房销售数据可直接刻画住房销售边际变化，属与机制直接相关的每日新增观测；各银行个人按揭贷款敞口不同，可形成同日截面差异，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "商品房销售走弱→个人按揭贷款余额同比增速下行→银行按揭投放与零售信贷增长受限；销售未改善时按揭增长难反弹。",
+        "generalized_logic": "以每日商品房销售数据刻画住房销售边际变化，按各银行个人按揭贷款敞口构造敏感度，预期高按揭敞口银行在销售走弱时零售信贷增长更承压。",
+        "removed_constraints": [
+          "解除对特定上市银行名单的限制",
+          "解除对TTM单一窗口的依赖，改为每日销售边际变化"
+        ],
+        "retained_constraints": [
+          "必须保留商品房销售作为驱动变量",
+          "必须保留银行按揭敞口作为截面差异来源",
+          "按揭余额同比为低频确认变量"
+        ],
+        "proxies": [
+          "每日30城商品房成交面积作为住房销售的日频代理；局限：城市样本与口径差异",
+          "银行个人按揭贷款余额/总贷款作为截面敞口；局限：季报披露"
+        ],
+        "daily_driver": "每日商品房成交面积/销售额的边际变化",
+        "cross_section": "各银行个人按揭贷款敞口占比不同，对销售边际变化的敏感度不同"
+      }
+    },
+    {
+      "entity": "房地产企业销售额与项目现金流",
+      "mechanism": "旧模式下房地产融资依赖预售回款；销售回款下降而银行仍按原安排要求偿还本金，可能导致项目有限现金优先用于还债而非继续施工，增加项目停工风险；图表3显示房地产企业销售额下行、开发贷余额微降。",
+      "causal_chain": "房企销售额下行→预售回款和项目现金流减少→若银行仍按原安排抽本，项目停工和开发贷违约风险上升；新规先保竣工后还本可缓解该链条。预期销售未改善时，房企现金流和开发贷资产质量压力仍存。",
+      "observable_variables": [
+        "商品房销售额（过去12个月）",
+        "房地产开发贷余额（12个月平均）",
+        "房企销售回款",
+        "项目现金流",
+        "开发贷违约率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s43"
+        },
+        {
+          "source_id": "report_s64"
+        },
+        {
+          "source_id": "report_s65"
+        },
+        {
+          "source_id": "report_s68"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文论证房企销售额下行→预售回款和项目现金流减少→若银行仍按原安排抽本则项目停工和开发贷违约风险上升，并指出新规先保竣工后还本可缓解该链条，具备投资判断与传导机制。每日商品房销售数据可直接刻画房企销售回款边际变化，属与机制直接相关的每日新增观测；各银行开发贷敞口不同，可形成同日截面差异，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "房企销售下行→预售回款与项目现金流减少→项目停工和开发贷违约风险上升；新规先保竣工后还本可缓解该链条。",
+        "generalized_logic": "以每日商品房销售数据刻画房企销售回款边际变化，按各银行开发贷敞口构造敏感度，预期高开发贷敞口银行在销售走弱时资产质量压力更大。",
+        "removed_constraints": [
+          "解除对特定上市银行名单的限制",
+          "解除对12个月平均单一窗口的依赖，改为每日销售边际变化"
+        ],
+        "retained_constraints": [
+          "必须保留房企销售/回款作为驱动变量",
+          "必须保留银行开发贷敞口作为截面差异来源",
+          "开发贷余额为低频确认变量"
+        ],
+        "proxies": [
+          "每日30城商品房成交面积作为房企销售回款的日频代理；局限：城市样本与口径差异，回款到现金流有时滞",
+          "银行开发贷余额/总贷款作为截面敞口；局限：季报披露"
+        ],
+        "daily_driver": "每日商品房成交面积/销售额的边际变化",
+        "cross_section": "各银行开发贷敞口占比不同，对房企销售边际变化的敏感度不同"
+      }
+    },
+    {
+      "entity": "上市银行房地产贷款资产质量",
+      "mechanism": "图表5展示上市银行对公房地产贷款和个人住房按揭贷款不良率趋势，可用于跟踪房地产风险向银行体系传导；新规降低房地产尾部风险，但两类不良率仍是银行资产质量的核心观测变量。",
+      "causal_chain": "房地产风险事件→对公房地产贷款不良率和个人住房按揭不良率变化→银行拨备和盈利压力；新规通过项目封闭、交付后按揭、期限匹配降低尾部风险→不良率升幅放缓或趋势改善的银行资产质量压力较小。",
+      "observable_variables": [
+        "上市银行对公房地产贷款不良率",
+        "上市银行个人住房按揭贷款不良率",
+        "房地产贷款不良率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s79"
+        },
+        {
+          "source_id": "report_s80"
+        },
+        {
+          "source_id": "report_s84"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以图表5论证房地产风险事件→对公房地产贷款和个人住房按揭不良率变化→银行拨备和盈利压力，并指出新规降低尾部风险，具备投资判断与传导机制。每日房地产销售/价格数据可作为房地产风险边际变化的领先代理，属与机制直接相关的每日新增观测；各银行房地产贷款不良率与敞口不同，可形成同日截面差异，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "房地产风险事件→对公房地产贷款和个人住房按揭不良率变化→银行拨备和盈利压力；新规降低尾部风险→不良率升幅放缓的银行资产质量压力较小。",
+        "generalized_logic": "以每日房地产销售/价格数据刻画房地产风险边际变化，按各银行房地产贷款不良率与敞口构造敏感度，预期高不良/高敞口银行在风险上升时拨备压力更大。",
+        "removed_constraints": [
+          "解除对特定上市银行名单的限制",
+          "解除对季度披露的依赖，改为每日房地产风险代理"
+        ],
+        "retained_constraints": [
+          "必须保留房地产风险作为驱动变量",
+          "必须保留银行房地产贷款不良率/敞口作为截面差异来源",
+          "不良率为低频确认变量"
+        ],
+        "proxies": [
+          "每日30城商品房成交面积/价格作为房地产风险的日频代理；局限：销售到不良生成有时滞，不良率季度披露",
+          "银行对公房地产贷款不良率、个人按揭不良率作为截面敏感度；局限：季报披露"
+        ],
+        "daily_driver": "每日商品房成交面积/价格及房地产风险事件的边际变化",
+        "cross_section": "各银行房地产贷款不良率与敞口不同，对房地产风险边际变化的敏感度不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "新规推动房地产融资从“集团授信”转向“项目授信”，并建立开发贷款主办银行制度，围绕单一项目集中管理；银行能更完整掌握项目资金来源和使用，减少开发企业跨项目调拨和资金挪用。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确论证项目授信与开发贷款主办银行制度→限制集团资金池跨项目调拨、增强项目资金闭环→降低资金挪用风险→降低房地产风险向银行体系传导的尾部风险，具备投资判断与传导机制。但该机制属制度性/结构性变化，其结果（开发贷资产质量、不良率）为季度披露，缺乏与机制直接相关的每日新增观测；每日房地产销售无法直接刻画资金挪用或主办行角色，只能作为弱代理，故has_daily_signal=false。各银行开发贷敞口与主办行角色不同，可形成截面差异，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "新规将预售住房个人按揭贷款的发放时点后移至项目竣工备案后，切断“项目交付困难—购房人断供—个人房贷不良”的风险链条。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文论证按揭发放时点后移至竣工备案后→切断“项目交付困难—购房人断供—个人房贷不良”链条→按揭资产质量尾部风险下降，具备投资判断与传导机制。但机制属政策时点安排，结果（按揭不良率、断供）为季度披露，缺乏与机制直接相关的每日新增观测，故has_daily_signal=false。各银行按揭敞口不同可形成截面差异，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "新规延长开发贷款期限，并将首次还本时点原则上安排在项目竣工备案以后，更加匹配项目完整建设周期，明确先保竣工、后还本，避免银行在建设阶段集中抽贷。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文论证开发贷期限延长、首次还本后移→项目有限现金优先用于施工而非提前还债→项目停工和流动性风险下降，同时银行资金占用与风险周期拉长→投放更谨慎、向中大型房企和优质项目集中，具备投资判断与传导机制。但机制属政策条款，结果（流动性风险、开发贷余额、客户集中度）为季度/月度披露，缺乏每日新增观测，故has_daily_signal=false。各银行开发贷敞口与客户结构不同可形成截面差异，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "新规将个人住房贷款最长期限由30年延长至40年，允许银行对阶段性还款困难借款人展期、延迟还本、调整还款计划，并将月全部债务支出占收入比例上限由55%提高至60%，以降低存量房贷违约风险、避免法拍增加压低二手房价格和抵押品价值的负反馈；但政策更多是风险托底，而非大幅刺激新增购房需求。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文论证贷款期限延长、DTI上限提高与展期安排→避免具长期偿债能力的居民因阶段性收入波动被迫违约→法拍和二手房价下跌负反馈减弱→按揭不良生成下降，具备投资判断与传导机制。但机制属政策条款，核心结果（按揭不良、违约率）为季度披露；二手房价虽可日频但为间接代理，缺乏与机制直接相关的每日新增观测，故has_daily_signal=false。各银行按揭敞口不同可形成截面差异，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "开发贷期限延长、还本时点后移，意味着银行资金占用时间更长、承担项目风险周期更完整，银行对开发贷投放预计更加谨慎，客群进一步向资金实力较强的中大型房企和优质项目集中；项目资金封闭管理、减少建设期抽贷也有助于降低烂尾和最终损失风险，整体风险暴露期限拉长但尾部信用风险下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文论证开发贷期限延长、还本后移→银行资金占用和风险暴露周期拉长→资本和拨备压力上升、投放更谨慎→向中大型房企和优质项目集中，同时资金封闭降低烂尾和最终损失，具备投资判断与传导机制。但机制属政策条款，结果（资本占用、拨备、不良率）为季度披露，缺乏每日新增观测，故has_daily_signal=false。各银行开发贷敞口与资本/拨备水平不同可形成截面差异，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "新规下房地产信贷将进一步向优质房企、优质项目和优质个人客户集中；大型银行和头部股份制银行在客户质量和风险控制方面更具优势。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文论证房地产融资转向项目信用、资金封闭和期限匹配→银行风险识别和项目管理要求提高→信贷资源向优质客户集中→客户质量好、风控能力强的大型银行和头部股份制银行相对占优，具备投资判断与传导机制。但银行类型为静态分类，缺乏与机制直接相关的每日新增观测，故has_daily_signal=false。银行类型与客户结构不同可形成截面差异，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "图表4显示新增贷款投向占比中基建+制造+科技+小微为99%，房地产+消费为-12.7%，房地产在新增贷款占比下降，信贷资源从房地产和消费转向基建、制造、科技、小微。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文以图表4论证房地产和消费新增贷款占比下降、基建/制造/科技/小微占比上升→银行资产投放结构从房地产+消费转向对公实体领域，具备投资判断与传导机制。但该机制属信贷配置结构，数据为月度/季度披露，缺乏与机制直接相关的每日新增观测，故has_daily_signal=false。各银行新增贷款投向结构不同可形成截面差异，is_cross_sectional=true。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "图表1以“房地产新开工面积TTM同比（6个月后）”与“开发贷余额同比”对照，显示房地产新开工下行周期对应/领先开发贷余额同比增速下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文以图表1论证房地产新开工面积TTM同比（6个月后）与开发贷余额同比对照，显示新开工下行周期领先开发贷增速下降，具备投资判断与传导机制。但新开工面积为月度数据，缺乏与机制直接相关的每日新增观测；每日商品房销售虽领先新开工，但属替换指标且多一步传导，故has_daily_signal=false。各银行开发贷敞口不同可形成截面差异，is_cross_sectional=true。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "BankRealEstateLoanExposureToPropertyRisk",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "BankRealEstateLoanExposureToPropertyRisk",
+            "entity": "A-share listed banks with disclosed personal housing loan balance, development loan balance and total loans, and with available property sector return",
+            "family": "Bank Real Estate Credit Exposure",
+            "logic": "Original reports argue that weak property sales and financing demand reduce personal housing and development loan growth, pressuring bank real estate credit and interest income; high real estate loan exposure banks are more sensitive. Separately, developer sales weakness reduces project cash flow and raises development loan default risk. We use daily A-share real estate sector return as a market-implied proxy for property demand/risk. Banks with higher (personal housing + development loan)/total loans have greater sensitivity: when property sector return is high, they benefit more; when it is low, they underperform. Cross-sectional variation comes from bank-specific exposure.",
+            "formula": "SAFE_DIVIDE(PERSONAL_HOUSING_LOAN_BALANCE + DEVELOPMENT_LOAN_BALANCE, TOTAL_LOANS) * PROPERTY_SECTOR_DAILY_RETURN",
+            "operators": {
+              "SAFE_DIVIDE": "Returns numerator/denominator when denominator is positive and both numerator and denominator are non-missing; otherwise returns missing. No grouping."
+            },
+            "inputs": {
+              "PERSONAL_HOUSING_LOAN_BALANCE": "Bank-specific personal housing loan balance, RMB, quarterly; latest disclosed report available on observation date; missing if not disclosed.",
+              "DEVELOPMENT_LOAN_BALANCE": "Bank-specific real estate development loan balance, RMB, quarterly; latest disclosed report available on observation date; missing if not disclosed.",
+              "TOTAL_LOANS": "Bank-specific total loan balance, RMB, quarterly; latest disclosed report available on observation date; missing if not disclosed or non-positive.",
+              "PROPERTY_SECTOR_DAILY_RETURN": "Equal-weighted daily return of A-share real estate industry (Wind industry classification), decimal, daily; computed from adjusted close and industry membership at market close; missing if no constituents."
+            },
+            "daily_update_variables": [
+              "PROPERTY_SECTOR_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "Each trading day, the equal-weighted property sector return is recomputed from daily prices; multiplied by the latest disclosed bank exposure, so the factor changes daily even when exposure is unchanged.",
+            "low_frequency_dependency": true,
+            "period": "Daily output; exposure from latest disclosed quarterly report as of observation date; property return daily; no look-ahead.",
+            "comparison": "Cross-sectional comparison of bank sensitivity to property sector return; higher factor means higher expected return when property sector performs well and lower when it performs poorly.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Daily city-level commodity housing sales are not available in the Wind A-share table index; the equal-weighted A-share real estate industry return is used as a market-implied daily proxy for property demand/risk.",
+              "Bank real estate loan balances and total loans are quarterly and aligned to the latest disclosed report available on the observation date; no look-ahead.",
+              "Total loans must be positive; otherwise factor is missing.",
+              "Property sector return is equal-weighted across A-share real estate industry constituents; membership from Wind industry classification; missing if no constituents.",
+              "The factor is a conditional exposure factor; it does not use fixed stock lists or case-specific values.",
+              "Low-frequency exposure is carried forward between reports; daily property return changes the factor value."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareBankIndicator",
+                "requirements": [
+                  "Bank-specific personal housing loan balance, development loan balance, total loans, and report/announcement dates; quarterly frequency; latest disclosed report available on each observation date; missing if not disclosed."
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Daily adjusted close for A-share real estate industry stocks to compute equal-weighted property sector return; daily frequency; available at market close."
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind industry classification and effective dates to identify real estate industry constituents on each observation date; daily membership."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006",
+              "candidate_0010",
+              "candidate_0011"
+            ],
+            "definition_sha256": "ea0a97e343e83e0d27e4719cc8308b50a991d3cb8720ff47b482879d9b606b7a"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareBankIndicator 缺少 PERSONAL_HOUSING_LOAN_BALANCE（个人住房贷款余额）字段，无法按定义构造银行房地产贷款敞口。",
+                "AShareBankIndicator 缺少 DEVELOPMENT_LOAN_BALANCE（房地产开发贷款余额）字段；total_loan 仅为贷款总额，不能替代个人住房贷款与开发贷余额。",
+                "缺少上述银行房地产贷款敞口变量时，无法按公式 (个人住房贷款余额 + 开发贷余额)/总贷款 * 房地产行业日收益 计算因子。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 缺少 PERSONAL_HOUSING_LOAN_BALANCE（个人住房贷款余额）字段，无法按定义构造银行房地产贷款敞口。；AShareBankIndicator 缺少 DEVELOPMENT_LOAN_BALANCE（房地产开发贷款余额）字段；total_loan 仅为贷款总额，不能替代个人住房贷款与开发贷余额。；缺少上述银行房地产贷款敞口变量时，无法按公式 (个人住房贷款余额 + 开发贷余额)/总贷款 * 房地产行业日收益 计算因子。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareBankIndicator",
+              "requirements": [
+                "银行层面个人住房贷款余额、房地产开发贷款余额、总贷款余额及报告/公告日期；人民币；季度频率；每个观察日仅使用当时已披露的最新报告；未披露或总贷款非正则缺失。"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "A股房地产行业成分股的日复权收盘价；日频；收盘可得；用于计算等权日收益率；无成分股时缺失。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "Wind行业分类代码、名称及归属区间/调整日期；按观察日有效成分识别房地产行业成分股；无成分股时缺失。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "AShareBankIndicator 候选字段中缺少 PERSONAL_HOUSING_LOAN_BALANCE（个人住房贷款余额），无法构造个人住房贷款敞口。",
+              "AShareBankIndicator 候选字段中缺少 DEVELOPMENT_LOAN_BALANCE（房地产开发贷款余额）；total_loan 仅为贷款总额，不能替代个人住房贷款余额与开发贷余额。",
+              "缺少上述必要银行房地产贷款敞口变量时，无法按公式 (个人住房贷款余额 + 开发贷余额)/总贷款 * 房地产行业日收益 计算因子。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 候选字段中缺少 PERSONAL_HOUSING_LOAN_BALANCE（个人住房贷款余额），无法构造个人住房贷款敞口。；AShareBankIndicator 候选字段中缺少 DEVELOPMENT_LOAN_BALANCE（房地产开发贷款余额）；total_loan 仅为贷款总额，不能替代个人住房贷款余额与开发贷余额。；缺少上述必要银行房地产贷款敞口变量时，无法按公式 (个人住房贷款余额 + 开发贷余额)/总贷款 * 房地产行业日收益 计算因子。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "BankRealEstateLoanExposureToPropertyRisk",
+                "candidate_ids": [
+                  "candidate_0006",
+                  "candidate_0010",
+                  "candidate_0011"
+                ],
+                "candidate_tables": [
+                  {
+                    "table": "AShareBankIndicator",
+                    "requirements": [
+                      "Bank-specific total loan balance and report/announcement date; RMB; quarterly; latest disclosed report available as of each observation date; positive; missing if not disclosed or non-positive."
+                    ]
+                  },
+                  {
+                    "table": "AShareEODPrices",
+                    "requirements": [
+                      "Daily adjusted close or daily return for A-share bank stocks and A-share real estate industry constituents; daily frequency; available at market close; used to compute bank daily returns and equal-weighted property sector daily return; missing if no valid price/return."
+                    ]
+                  },
+                  {
+                    "table": "AShareIndustriesClass",
+                    "requirements": [
+                      "Wind industry classification code, name and effective/change dates; used to identify A-share real estate industry constituents effective on each observation date; no fixed constituent list."
+                    ]
+                  }
+                ],
+                "entity": "Stocks with positive bank-specific total loan balance and sufficient daily return history for the bank and the equal-weighted A-share real estate sector.",
+                "family": "Bank Property-Risk Sensitivity",
+                "logic": "The original reports argue that weak property sales and financing demand reduce personal housing and development loan growth, pressuring banks with high real estate credit exposure through lower credit growth, interest income and higher asset-quality risk; new rules may ease tail risk but not drive a property credit rebound. The three candidates share this bank real estate credit exposure mechanism: overall property loans (candidate_0006), mortgage exposure (candidate_0010) and development-loan exposure (candidate_0011). Because the Wind A-share table index does not provide the required split personal housing and development loan balances, each bank's property-credit exposure is proxied by the market-implied sensitivity of its daily stock return to the equal-weighted A-share real estate sector return over a trailing 60-trading-day window. This beta is bank-specific and observable daily; it captures how strongly the bank is perceived to be tied to property conditions and aggregates the mortgage and development-loan channels. Multiplying this exposure by the current property sector daily return creates a conditional factor: banks with higher beta have more positive values when the property sector rises and more negative values when it falls. Cross-sectional differences come from each bank's own return covariance with the property sector, while the property sector return is a common daily shock; total loans are used only to identify banks with a positive loan book and do not enter the value beyond eligibility.",
+                "formula": "VALID_IF_POSITIVE(TOTAL_LOANS, ROLLING_BETA(BANK_DAILY_RETURN, PROPERTY_SECTOR_DAILY_RETURN, 60) * PROPERTY_SECTOR_DAILY_RETURN)",
+                "operators": {
+                  "VALID_IF_POSITIVE": "Returns the second argument when the first argument is non-missing and strictly positive; otherwise returns missing. No grouping or ranking.",
+                  "ROLLING_BETA": "For each stock, over the trailing 60 trading days ending one trading day before the observation date (lag 1) with min_periods=40, compute the sample covariance of BANK_DAILY_RETURN and PROPERTY_SECTOR_DAILY_RETURN divided by the sample variance of PROPERTY_SECTOR_DAILY_RETURN, both with ddof=1. If the variance is zero or there are fewer than 40 valid paired observations, return missing. No cross-sectional grouping or ranking."
+                },
+                "inputs": {
+                  "TOTAL_LOANS": "Bank-specific total loan balance, RMB, quarterly; latest disclosed report available on the observation date; positive; missing if not disclosed or non-positive. Used as a bank-applicability condition.",
+                  "BANK_DAILY_RETURN": "Bank-specific daily stock return, decimal, daily; computed from adjusted close at market close; missing if no valid current or previous adjusted close.",
+                  "PROPERTY_SECTOR_DAILY_RETURN": "Equal-weighted daily return of A-share real estate industry constituents, decimal, daily; computed from adjusted close and industry membership effective at market close; missing if there are no constituents."
+                },
+                "daily_update_variables": [
+                  "BANK_DAILY_RETURN",
+                  "PROPERTY_SECTOR_DAILY_RETURN"
+                ],
+                "daily_change_mechanism": "Each trading day, the bank's own daily return and the equal-weighted property sector daily return update. The bank's rolling beta is re-estimated from the trailing 60-day return history ending the previous day, and the current property sector return is multiplied by that beta; therefore new daily returns change both the exposure estimate and the conditional shock.",
+                "low_frequency_dependency": true,
+                "period": "Daily output; beta window is trailing 60 trading days ending one trading day before the observation date with min_periods=40; property sector return is daily; TOTAL_LOANS uses the latest disclosed quarterly report available as of the observation date; records before 2020-01-01 are not read; missing when windows or disclosures are insufficient.",
+                "comparison": "Cross-sectional comparison of bank market-implied property-risk exposure conditional on the daily equal-weighted property sector return. A higher factor indicates greater positive sensitivity when the property sector rises and greater negative sensitivity when it falls. TOTAL_LOANS is an eligibility condition, not a ranking variable.",
+                "expected_direction": 1,
+                "assumptions": [
+                  "Direct personal housing loan and development loan balances are unavailable in the Wind A-share table index after the prior mapping failure; trailing beta of each bank's daily return to the real estate sector return is used as a market-implied proxy for bank-specific property credit exposure, not as an actual loan-balance measurement.",
+                  "The three candidate mechanisms are combined into one bank property-credit exposure factor because the target is a single bank real estate loan exposure factor and the split loan channels cannot be separately observed in the available Wind tables.",
+                  "TOTAL_LOANS is used only to require that the stock has a positive bank loan book; it does not otherwise scale or rank the factor.",
+                  "Beta is estimated from returns through the previous trading day to avoid look-ahead; insufficient history or zero property-sector return variance yields missing.",
+                  "The property sector return is equal-weighted across A-share real estate industry constituents identified by effective Wind industry membership on the observation date; no fixed list is used.",
+                  "Quarterly loan data are aligned to the latest report disclosed as of the observation date and carried forward between reports; no look-ahead or backfilling with later revisions.",
+                  "The factor is conditional: its sign depends on the current property sector return. Expected direction 1 reflects that higher exposure should benefit more from positive property shocks and underperform more under negative shocks."
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s47"
+                  },
+                  {
+                    "source_id": "report_s48"
+                  },
+                  {
+                    "source_id": "report_s56"
+                  },
+                  {
+                    "source_id": "report_s57"
+                  },
+                  {
+                    "source_id": "report_s43"
+                  },
+                  {
+                    "source_id": "report_s64"
+                  },
+                  {
+                    "source_id": "report_s65"
+                  },
+                  {
+                    "source_id": "report_s68"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BankRealEstateLoanExposureToPropertyRisk",
+            "entity": "Stocks with positive bank-specific total loan balance and sufficient daily return history for the stock and the equal-weighted A-share real estate sector.",
+            "family": "Bank Property-Risk Sensitivity",
+            "logic": "原文论证房地产销售与融资需求偏弱会通过个人住房贷款增长放缓、开发贷余额下降以及房企项目现金流恶化，使房地产贷款敞口较高的银行承受更大的信贷投放、利息收入和资产质量压力。三个候选分别对应房地产贷款总敞口、个人按揭敞口和开发贷敞口，但共享同一经济机制：银行对房地产风险的敏感度随其房地产信用敞口上升而上升。由于前轮确认Wind表索引无法提供个人住房贷款余额与房地产开发贷款余额的拆分字段，本轮改用银行个股日收益对等权房地产行业日收益的60日滚动beta作为市场隐含的房地产信用敞口代理。该beta由每只股票自身的日收益与房地产行业收益协方差计算，能够解释同一房地产行业冲击为何对不同银行产生不同影响。将其乘以当日房地产行业收益，形成条件敏感度因子：高beta银行在房地产行业上涨时因子更高，在房地产行业下跌时因子更低。TOTAL_LOANS仅用于识别具有正贷款余额的银行，不参与截面排序。",
+            "formula": "VALID_IF_POSITIVE(TOTAL_LOANS, ROLLING_BETA(BANK_DAILY_RETURN, PROPERTY_SECTOR_DAILY_RETURN, 60) * PROPERTY_SECTOR_DAILY_RETURN)",
+            "operators": {
+              "ROLLING_BETA": "对每只股票，在截至观察日前一交易日的过去60个交易日窗口内，计算BANK_DAILY_RETURN与PROPERTY_SECTOR_DAILY_RETURN的样本协方差除以PROPERTY_SECTOR_DAILY_RETURN的样本方差，二者均使用ddof=1。窗口最少40个有效配对观测；若配对观测不足40个或房地产行业收益方差为0，则返回缺失。滞后1个交易日以避免未来信息。不进行截面分组或排名。",
+              "VALID_IF_POSITIVE": "当第一参数非缺失且严格大于0时返回第二参数，否则返回缺失。不分组、不排名。"
+            },
+            "inputs": {
+              "TOTAL_LOANS": "银行个股总贷款余额，人民币，季度频率；取观察日当时已披露的最新报告版本；必须为正；未披露或非正则缺失。仅作为银行适用性条件。",
+              "BANK_DAILY_RETURN": "银行个股日股票收益率，小数，日频；由当日及前一日复权收盘价计算；收盘可得；当前或前一日有效复权收盘价缺失时该日收益缺失。",
+              "PROPERTY_SECTOR_DAILY_RETURN": "A股房地产行业成分股等权日收益率，小数，日频；由成分股复权收盘价和观察日有效的Wind行业归属计算；收盘可得；无有效成分股时缺失。"
+            },
+            "daily_update_variables": [
+              "BANK_DAILY_RETURN",
+              "PROPERTY_SECTOR_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日，银行个股日收益和房地产行业等权日收益更新；银行滚动beta使用截至前一交易日的最近60个交易日收益重新估计，当前房地产行业日收益再与beta相乘。因此新增日频收益既改变敞口估计，也改变当日房地产行业冲击的条件暴露值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；beta窗口为截至观察日前一交易日的过去60个交易日，min_periods=40；房地产行业日收益为日频；TOTAL_LOANS使用观察日当时已披露的最新季度报告；2020-01-01之前的原始记录不读取；窗口不足或披露不足时保留缺失。",
+            "comparison": "按同日截面比较银行市场隐含的房地产风险敞口在当日房地产行业收益条件下的敏感度。因子值越高表示该银行对房地产行业上涨的正向敏感度越高，对房地产行业下跌的负向敏感度也越高。TOTAL_LOANS仅作为适用性条件，不参与截面排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "前轮Wind映射确认AShareBankIndicator缺少个人住房贷款余额与房地产开发贷款余额拆分字段，因此不能直接构造原文中的按揭敞口和开发贷敞口；本轮以银行个股日收益对房地产行业日收益的滚动beta作为市场隐含房地产信用敞口代理，并不等同于实际贷款余额口径。",
+              "三个候选共享银行房地产信用敞口机制，合并为一个银行房地产风险敏感度因子；拆分按揭与开发贷渠道在可得Wind表索引下不可单独观测。",
+              "TOTAL_LOANS只用于要求股票具有正的银行总贷款余额，不用于缩放、排序或替代房地产贷款敞口。",
+              "Beta使用截至观察日前一交易日的收益估计，避免使用未来信息；有效配对观测少于40个或房地产行业收益方差为0时因子缺失。",
+              "房地产行业日收益按观察日有效的Wind房地产行业成分股等权计算，不使用固定成分股清单。",
+              "季度总贷款数据按观察日已披露的最新报告对齐并在两次披露之间沿用，不使用后续修订值回填。",
+              "因子为条件敏感度：其符号取决于当日房地产行业收益，expected_direction=1表示在给定房地产行业冲击下，高敞口银行应获得更高的条件暴露值。",
+              "银行个股日收益由复权收盘价计算；价格缺失或停牌导致收益缺失时，按缺失处理，不做插值。",
+              "2020-01-01之前的原始记录不读取；上市或收益历史不足60个交易日时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareBankIndicator",
+                "requirements": [
+                  "银行层面总贷款余额，人民币，季度频率；同时提供报告期或公告日期以按观察日只取当时已披露的最新报告；总贷款余额必须为正；未披露或非正则缺失。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "银行个股与A股房地产行业成分股的日复权收盘价及由此计算的日收益率；日频，收盘可得；用于计算银行个股日收益和房地产行业等权日收益；当前或前一日有效价格缺失时该日收益缺失。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类代码、名称及归属区间/调整日期；按观察日有效的行业归属识别A股房地产行业成分股；无有效成分股时房地产行业日收益缺失。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006",
+              "candidate_0010",
+              "candidate_0011"
+            ],
+            "adjustment": "前两轮直接使用AShareBankIndicator的个人住房贷款余额和房地产开发贷款余额字段失败，Wind表索引确认这些拆分字段不可得，无法按(个人住房贷款余额+开发贷款余额)/总贷款构造直接敞口。本轮保持名称、全部candidate_ids和“银行房地产贷款敞口上升→对房地产风险更敏感”的核心机制，仅将物理实现路径改为：用银行个股日收益对等权房地产行业日收益的60个交易日滚动beta作为市场隐含房地产信用敞口，并乘以当日房地产行业收益形成条件敏感度。TOTAL_LOANS仅作为银行适用性条件，不用于截面排序。依据是前次mapping_failure明确缺少个人住房贷款和开发贷款余额字段；调整后用AShareEODPrices和AShareIndustriesClass的日频收益与行业归属计算个股敞口，保留同一房地产行业冲击下高敞口银行与低敞口银行的条件差异。",
+            "definition_sha256": "eb1e75ff0aaa7b5b924d92eb0dd9ef956d9196952d9ca33e3dc652d2d9116f19"
+          },
+          "adjustment": "前两轮直接使用AShareBankIndicator的个人住房贷款余额和房地产开发贷款余额字段失败，Wind表索引确认这些拆分字段不可得，无法按(个人住房贷款余额+开发贷款余额)/总贷款构造直接敞口。本轮保持名称、全部candidate_ids和“银行房地产贷款敞口上升→对房地产风险更敏感”的核心机制，仅将物理实现路径改为：用银行个股日收益对等权房地产行业日收益的60个交易日滚动beta作为市场隐含房地产信用敞口，并乘以当日房地产行业收益形成条件敏感度。TOTAL_LOANS仅作为银行适用性条件，不用于截面排序。依据是前次mapping_failure明确缺少个人住房贷款和开发贷款余额字段；调整后用AShareEODPrices和AShareIndustriesClass的日频收益与行业归属计算个股敞口，保留同一房地产行业冲击下高敞口银行与低敞口银行的条件差异。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBankIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "total_loan"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文论证房地产销售与融资需求偏弱会通过个人住房贷款增长放缓、开发贷余额下降以及房企项目现金流恶化，使房地产贷款敞口较高的银行承受更大的信贷投放、利息收入和资产质量压力。三个候选分别对应房地产贷款总敞口、个人按揭敞口和开发贷敞口，但共享同一经济机制：银行对房地产风险的敏感度随其房地产信用敞口上升而上升。由于前轮确认Wind表索引无法提供个人住房贷款余额与房地产开发贷款余额的拆分字段，本轮改用银行个股日收益对等权房地产行业日收益的60日滚动beta作为市场隐含的房地产信用敞口代理。该beta由每只股票自身的日收益与房地产行业收益协方差计算，能够解释同一房地产行业冲击为何对不同银行产生不同影响。将其乘以当日房地产行业收益，形成条件敏感度因子：高beta银行在房地产行业上涨时因子更高，在房地产行业下跌时因子更低。TOTAL_LOANS仅用于识别具有正贷款余额的银行，不参与截面排序。",
+      "formula": "VALID_IF_POSITIVE(TOTAL_LOANS, ROLLING_BETA(BANK_DAILY_RETURN, PROPERTY_SECTOR_DAILY_RETURN, 60) * PROPERTY_SECTOR_DAILY_RETURN)",
+      "daily_update_variables": [
+        "BANK_DAILY_RETURN",
+        "PROPERTY_SECTOR_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日，银行个股日收益和房地产行业等权日收益更新；银行滚动beta使用截至前一交易日的最近60个交易日收益重新估计，当前房地产行业日收益再与beta相乘。因此新增日频收益既改变敞口估计，也改变当日房地产行业冲击的条件暴露值。",
+      "candidate_ids": [
+        "candidate_0006",
+        "candidate_0010",
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确论证房地产销售与融资需求偏弱→个人住房贷款和开发贷余额同比负增长→银行房地产信贷投放和利息收入增长承压，具备投资判断与传导机制。每日商品房成交/销售数据可直接刻画销售与融资需求的边际变化，属与机制直接相关的每日新增观测；各银行房地产贷款（按揭+开发贷）敞口不同，可形成同日截面差异，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "房地产销售与融资需求走弱→个人住房贷款和开发贷余额同比负增长→银行房地产信贷投放与利息收入承压；销售降幅收窄可边际缓解资产质量担忧。",
+            "generalized_logic": "将原文的行业总量观测迁移为：以每日商品房成交/销售数据刻画房地产需求边际变化，按各银行房地产贷款（按揭+开发贷）敞口构造敏感度，预期高敞口银行在销售走弱时信贷增长与资产质量压力更大。",
+            "removed_constraints": [
+              "解除对特定上市银行名单的限制，改为按房地产贷款敞口排序的全市场银行",
+              "解除对2Q26单一时点的依赖，改为每日更新的销售数据"
+            ],
+            "retained_constraints": [
+              "必须保留房地产销售/需求作为驱动变量",
+              "必须保留银行房地产贷款敞口作为截面差异来源",
+              "贷款余额同比为低频确认变量"
+            ],
+            "proxies": [
+              "每日30城商品房成交面积/套数作为销售与融资需求的日频代理；局限：城市样本与口径差异，销售向贷款余额传导有时滞",
+              "银行房地产贷款敞口（按揭+开发贷/总贷款）作为截面敏感度；局限：季报披露，需低频更新"
+            ],
+            "daily_driver": "每日商品房成交面积/销售额的边际变化",
+            "cross_section": "各银行房地产贷款（按揭+开发贷）敞口占比不同，对销售边际变化的敏感度不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文论证商品房销售面积TTM同比走弱→个人按揭贷款余额同比增速下行→银行按揭投放承压，并指出当前房贷需求偏弱，具备投资判断与传导机制。每日商品房销售数据可直接刻画住房销售边际变化，属与机制直接相关的每日新增观测；各银行个人按揭贷款敞口不同，可形成同日截面差异，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "商品房销售走弱→个人按揭贷款余额同比增速下行→银行按揭投放与零售信贷增长受限；销售未改善时按揭增长难反弹。",
+            "generalized_logic": "以每日商品房销售数据刻画住房销售边际变化，按各银行个人按揭贷款敞口构造敏感度，预期高按揭敞口银行在销售走弱时零售信贷增长更承压。",
+            "removed_constraints": [
+              "解除对特定上市银行名单的限制",
+              "解除对TTM单一窗口的依赖，改为每日销售边际变化"
+            ],
+            "retained_constraints": [
+              "必须保留商品房销售作为驱动变量",
+              "必须保留银行按揭敞口作为截面差异来源",
+              "按揭余额同比为低频确认变量"
+            ],
+            "proxies": [
+              "每日30城商品房成交面积作为住房销售的日频代理；局限：城市样本与口径差异",
+              "银行个人按揭贷款余额/总贷款作为截面敞口；局限：季报披露"
+            ],
+            "daily_driver": "每日商品房成交面积/销售额的边际变化",
+            "cross_section": "各银行个人按揭贷款敞口占比不同，对销售边际变化的敏感度不同"
+          }
+        },
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文论证房企销售额下行→预售回款和项目现金流减少→若银行仍按原安排抽本则项目停工和开发贷违约风险上升，并指出新规先保竣工后还本可缓解该链条，具备投资判断与传导机制。每日商品房销售数据可直接刻画房企销售回款边际变化，属与机制直接相关的每日新增观测；各银行开发贷敞口不同，可形成同日截面差异，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "房企销售下行→预售回款与项目现金流减少→项目停工和开发贷违约风险上升；新规先保竣工后还本可缓解该链条。",
+            "generalized_logic": "以每日商品房销售数据刻画房企销售回款边际变化，按各银行开发贷敞口构造敏感度，预期高开发贷敞口银行在销售走弱时资产质量压力更大。",
+            "removed_constraints": [
+              "解除对特定上市银行名单的限制",
+              "解除对12个月平均单一窗口的依赖，改为每日销售边际变化"
+            ],
+            "retained_constraints": [
+              "必须保留房企销售/回款作为驱动变量",
+              "必须保留银行开发贷敞口作为截面差异来源",
+              "开发贷余额为低频确认变量"
+            ],
+            "proxies": [
+              "每日30城商品房成交面积作为房企销售回款的日频代理；局限：城市样本与口径差异，回款到现金流有时滞",
+              "银行开发贷余额/总贷款作为截面敞口；局限：季报披露"
+            ],
+            "daily_driver": "每日商品房成交面积/销售额的边际变化",
+            "cross_section": "各银行开发贷敞口占比不同，对房企销售边际变化的敏感度不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码硬编码房地产行业代码 601011100，未使用可验证的 Wind 行业映射；若该代码与数据口径不一致，房地产行业收益和全部因子均错误。应使用输入中可确认的 Wind 行业映射或映射表确定房地产行业代码。；AShareBankIndicator 已包含 statement_type，但实现完全忽略该字段，可能将合并报表、母公司报表等不同版本混用，导致 TOTAL_LOANS 取错。应按 Wind 口径筛选正确的 statement_type（如合并报表）或明确处理多报表类型。；TOTAL_LOANS 最新版本处理不正确：对同一 report_period 使用 ffill 会在后续修订 total_loan 为缺失时沿用旧值，且同一公告日多 report_period 时 drop_duplicates 可能随机保留旧报告期，违反“取观察日当时已披露的最新报告版本”。应按证券和公告日保留最高 report_period 的最新公告值，缺失也应覆盖为缺失。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码硬编码房地产行业代码 601011100，未使用可验证的 Wind 行业映射；若该代码与数据口径不一致，房地产行业收益和全部因子均错误。应使用输入中可确认的 Wind 行业映射或映射表确定房地产行业代码。\", \"AShareBankIndicator 已包含 statement_type，但实现完全忽略该字段，可能将合并报表、母公司报表等不同版本混用，导致 TOTAL_LOANS 取错。应按 Wind 口径筛选正确的 statement_type（如合并报表）或明确处理多报表类型。\", \"TOTAL_LOANS 最新版本处理不正确：对同一 report_period 使用 ffill 会在后续修订 total_loan 为缺失时沿用旧值，且同一公告日多 report_period 时 drop_duplicates 可能随机保留旧报告期，违反“取观察日当时已披露的最新报告版本”。应按证券和公告日保留最高 report_period 的最新公告值，缺失也应覆盖为缺失。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "实现把 PROPERTY_SECTOR_DAILY_RETURN 直接置为全缺失，导致 ROLLING_BETA 与最终因子对所有证券、所有日期恒为 NaN，声明为日频驱动的房地产行业收益因此完全没有参与实际计算。应基于 AShareIndustriesClass 中观察日有效的 Wind 房地产行业成分股（用 entry_dt、remove_dt、cur_sign 判定有效期），以成分股复权收盘价计算个股日收益并按等权合成房地产行业日收益，再按日期并入个股面板参与 beta 估计与当期行业冲击的乘积；若确实无法从 wind_ind_code 得到房地产行业映射（不得猜测编码），应作为业务映射缺失明确报告，而不能以全缺失因子静默代替。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务数据版本处理错误：先按报告期去重只保留最新公告版本，再按公告日筛选最新报告期，导致报告期修订公告晚于下一报告期时，原始版本被丢弃；观察日在新报告期公告前无法取到当时已披露的旧版本（例如 Q2 原公告后、修订公告前会错误沿用 Q1）。应保留所有公告版本，在每个观察日按 ann_dt<=date 选择当时可得的最高 report_period 及其最新 ann_dt 版本，避免未来信息并正确使用历史可用值。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "BankRealEstateNPLExposureToPropertyRisk",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "BankRealEstateNPLExposureToPropertyRisk",
+            "entity": "A-share listed banks with disclosed real estate NPL ratio and available property sector return",
+            "family": "Bank Real Estate Asset Quality",
+            "logic": "Original reports show real estate risk events affect corporate real estate and personal mortgage NPL ratios, increasing provisioning and earnings pressure. Banks with higher real estate NPL ratios are more exposed. Using daily property sector return as a proxy for property risk, the factor is NPL ratio times property return. High NPL banks are more sensitive: they outperform when property risk falls and underperform when it rises. Cross-sectional variation comes from bank-specific NPL ratio.",
+            "formula": "REAL_ESTATE_NPL_RATIO * PROPERTY_SECTOR_DAILY_RETURN",
+            "operators": {},
+            "inputs": {
+              "REAL_ESTATE_NPL_RATIO": "Bank-specific real estate NPL ratio (corporate real estate and personal mortgage combined or weighted), decimal, quarterly; latest disclosed report available on observation date; missing if not disclosed.",
+              "PROPERTY_SECTOR_DAILY_RETURN": "Equal-weighted daily return of A-share real estate industry (Wind industry classification), decimal, daily; computed from adjusted close and industry membership at market close; missing if no constituents."
+            },
+            "daily_update_variables": [
+              "PROPERTY_SECTOR_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "Each trading day, the equal-weighted property sector return is recomputed from daily prices; multiplied by the latest disclosed bank NPL ratio, so the factor changes daily even when the NPL ratio is unchanged.",
+            "low_frequency_dependency": true,
+            "period": "Daily output; NPL ratio from latest disclosed quarterly report as of observation date; property return daily; no look-ahead.",
+            "comparison": "Cross-sectional comparison of bank asset-quality sensitivity to property sector return; higher factor means higher expected return when property sector performs well and lower when it performs poorly.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Daily city-level commodity housing sales are not available in the Wind A-share table index; the equal-weighted A-share real estate industry return is used as a market-implied daily proxy for property risk.",
+              "Bank real estate NPL ratios are quarterly and aligned to the latest disclosed report available on the observation date; no look-ahead.",
+              "Property sector return is equal-weighted across A-share real estate industry constituents; membership from Wind industry classification; missing if no constituents.",
+              "The factor is a conditional exposure factor; it does not use fixed stock lists or case-specific values.",
+              "Low-frequency NPL ratio is carried forward between reports; daily property return changes the factor value."
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareBankIndicator",
+                "requirements": [
+                  "Bank-specific real estate NPL ratio (corporate real estate and personal mortgage), and report/announcement dates; quarterly frequency; latest disclosed report available on each observation date; missing if not disclosed."
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Daily adjusted close for A-share real estate industry stocks to compute equal-weighted property sector return; daily frequency; available at market close."
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind industry classification and effective dates to identify real estate industry constituents on each observation date; daily membership."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "4e2afcc4ba45bdaa96ee076fe38d08d3bfe37f319776b9a220d269f97c43843e"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareBankIndicator 缺少 REAL_ESTATE_NPL_RATIO（房地产贷款不良率，含对公房地产与个人按揭口径）字段，无法按定义构造银行房地产不良敞口。",
+                "npl_ratio 为整体不良贷款比例，不是房地产贷款不良率，不能替代 REAL_ESTATE_NPL_RATIO。",
+                "缺少房地产贷款不良率时，无法按公式 房地产贷款不良率 * 房地产行业日收益 计算因子。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 缺少 REAL_ESTATE_NPL_RATIO（房地产贷款不良率，含对公房地产与个人按揭口径）字段，无法按定义构造银行房地产不良敞口。；npl_ratio 为整体不良贷款比例，不是房地产贷款不良率，不能替代 REAL_ESTATE_NPL_RATIO。；缺少房地产贷款不良率时，无法按公式 房地产贷款不良率 * 房地产行业日收益 计算因子。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareBankIndicator",
+              "requirements": [
+                "银行层面房地产贷款不良率（对公房地产与个人按揭合并或加权口径）及报告/公告日期；小数；季度频率；每个观察日仅使用当时已披露的最新报告；未披露则缺失。"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "A股房地产行业成分股的日复权收盘价；日频；收盘可得；用于计算等权日收益率；无成分股时缺失。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "Wind行业分类代码、名称及归属区间/调整日期；按观察日有效成分识别房地产行业成分股；无成分股时缺失。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "AShareBankIndicator 候选字段中缺少 REAL_ESTATE_NPL_RATIO（房地产贷款不良率，含对公房地产与个人按揭合并或加权口径），无法构造银行房地产不良敞口。",
+              "npl_ratio 为整体不良贷款比例，不是房地产贷款不良率，不能替代 REAL_ESTATE_NPL_RATIO。",
+              "缺少房地产贷款不良率时，无法按公式 房地产贷款不良率 * 房地产行业日收益 计算因子。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 候选字段中缺少 REAL_ESTATE_NPL_RATIO（房地产贷款不良率，含对公房地产与个人按揭合并或加权口径），无法构造银行房地产不良敞口。；npl_ratio 为整体不良贷款比例，不是房地产贷款不良率，不能替代 REAL_ESTATE_NPL_RATIO。；缺少房地产贷款不良率时，无法按公式 房地产贷款不良率 * 房地产行业日收益 计算因子。"
+        },
+        {
+          "number": 2,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "BankRealEstateNPLExposureToPropertyRisk",
+            "entity": "具备有效披露的银行房地产相关贷款敞口比例及房地产行业等权日收益率数据的股票",
+            "family": "Bank Real Estate Asset Quality",
+            "logic": "原文证据表明房地产风险事件会通过对公房地产贷款和个人住房按揭贷款向银行资产质量传导，抬高不良率并形成拨备和盈利压力；新规降低尾部风险则对应资产质量压力缓和。由于所选Wind表缺少房地产贷款不良率字段且整体不良率不是房地产专属口径，本重构把银行侧敏感度改为各银行房地产相关贷款敞口比例（对公房地产业贷款与个人住房按揭贷款合计/总贷款），把日频房地产风险冲击改为A股房地产行业等权日收益率。房地产行业收益高时表示市场隐含的房地产风险下降，高房地产贷款敞口银行受益更大；收益低时表示风险上升，高敞口银行承压更大。个股差异来自各银行自身披露的房地产相关贷款敞口比例，日频差异来自共同房地产行业收益与个股敞口的乘积，不使用固定银行名单或案例值。",
+            "formula": "BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO * PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN",
+            "operators": {},
+            "inputs": {
+              "BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO": "每只银行股自身披露的房地产相关贷款敞口比例，等于对公房地产业贷款余额与个人住房按揭贷款余额合计除以总贷款余额，小数；季度频率；按观察日仅使用当时已披露的最新报告，公告前不可见；未披露或分母缺失则该股票当日缺失。",
+              "PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN": "A股房地产行业（Wind行业分类）成分股等权日收益率，小数；日频；由当日复权收盘价和当日有效行业成分计算，收盘后可得；无有效成分股时缺失。"
+            },
+            "daily_update_variables": [
+              "PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日根据房地产行业成分股当日复权收盘价重新计算等权日收益率，再与观察日已披露的最新银行房地产相关贷款敞口比例相乘；即使季度敞口不变，新增日频房地产行业收益仍会改变因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；银行房地产相关贷款敞口使用观察日可得的最新季度报告，报告间沿用该值；房地产行业收益使用当日收盘数据；不使用未来信息；2020-01-01之前原始记录不读取，窗口或披露不足时保留缺失。",
+            "comparison": "同一观察日对具备有效数据的股票按统一公式计算并横向比较银行房地产贷款敞口对共同房地产行业日收益的敏感度；因子越高表示房地产行业表现好时条件预期收益越高、表现差时条件预期收益越低。",
+            "expected_direction": 1,
+            "assumptions": [
+              "所选Wind表不假定存在房地产贷款不良率字段；本重构使用房地产相关贷款敞口比例作为银行侧敏感度，整体不良率不作为替代，因为其不是房地产专属口径。",
+              "房地产相关贷款敞口比例优先使用对公房地产业贷款与个人住房按揭贷款合计除以总贷款；若银行仅披露合并的房地产相关贷款比例，则直接使用该合并口径；若均未披露则缺失。",
+              "A股房地产行业等权日收益率作为房地产风险的日频市场隐含代理；Wind A股表索引不保证提供每日城市商品房成交面积或价格数据。",
+              "房地产行业成分按观察日有效的Wind行业分类确定；等权计算不区分市值，缺少有效成分股时该日房地产行业收益缺失。",
+              "银行季度敞口按公告时点对齐，公告前不可见，报告间沿用旧值；日频房地产行业收益是实际参与公式的日频观测。",
+              "因子为条件敞口型定义，不使用固定股票池、案例公司代码或案例数值；缺少有效敞口或房地产行业收益的股票在当日不参与计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareBankIndicator",
+                "requirements": [
+                  "银行对公房地产业贷款余额、个人住房按揭贷款余额，或两者合并的房地产相关贷款余额/占比，以及报告期和公告日期；季度频率；每个观察日仅使用当时已披露的最新报告；用于构造银行房地产相关贷款敞口；未披露则缺失。"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "银行发放贷款及垫款总额（总贷款）及报告期、公告日期；季度频率；与房地产相关贷款余额按同一报告期匹配；用于计算房地产相关贷款占总贷款比例；缺分母时该股票缺失。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A股房地产行业成分股的日复权收盘价；日频；收盘后可得；用于计算房地产行业等权日收益率；无有效成分股时缺失。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类代码、名称及归属区间/调整日期；按观察日有效成分识别房地产行业成分股；无成分股时缺失。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "adjustment": "上一方案因AShareBankIndicator缺少房地产贷款不良率字段而失败，且整体不良率不能替代。本次保留房地产风险向银行资产质量传导的同一经济机制，但更换银行侧物理实现：不再要求房地产贷款不良率，改用各银行房地产相关贷款敞口比例（对公房地产业贷款与个人住房按揭贷款合计/总贷款）作为未来不良压力的敏感度；同时增加AShareBalanceSheet用于总贷款分母。日频房地产行业等权收益仍作为共同房地产风险冲击，个股差异由银行自身敞口比例产生。",
+            "definition_sha256": "ec58fb8e9f13722fe9ce6caedeea6073f66a288cb1d925073ee7afaf95d615c9"
+          },
+          "adjustment": "上一方案因AShareBankIndicator缺少房地产贷款不良率字段而失败，且整体不良率不能替代。本次保留房地产风险向银行资产质量传导的同一经济机制，但更换银行侧物理实现：不再要求房地产贷款不良率，改用各银行房地产相关贷款敞口比例（对公房地产业贷款与个人住房按揭贷款合计/总贷款）作为未来不良压力的敏感度；同时增加AShareBalanceSheet用于总贷款分母。日频房地产行业等权收益仍作为共同房地产风险冲击，个股差异由银行自身敞口比例产生。",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareBankIndicator 候选字段中缺少对公房地产业贷款余额、个人住房按揭贷款余额或两者合并的房地产相关贷款余额字段，无法构造 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 的分子。",
+                "AShareBankIndicator 的 total_loan 可作为总贷款分母，AShareBalanceSheet 的 loans_and_adv_granted 可作为发放贷款及垫款总额，但均不能提供房地产相关贷款拆分，无法单独重建房地产相关贷款敞口比例。",
+                "npl_ratio 是整体不良贷款比例，不是房地产相关贷款敞口比例，不能替代 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO。",
+                "由于公式必需的银行侧敏感度变量 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 缺少必要业务字段，无法按定义完成映射。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 候选字段中缺少对公房地产业贷款余额、个人住房按揭贷款余额或两者合并的房地产相关贷款余额字段，无法构造 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 的分子。；AShareBankIndicator 的 total_loan 可作为总贷款分母，AShareBalanceSheet 的 loans_and_adv_granted 可作为发放贷款及垫款总额，但均不能提供房地产相关贷款拆分，无法单独重建房地产相关贷款敞口比例。；npl_ratio 是整体不良贷款比例，不是房地产相关贷款敞口比例，不能替代 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO。；由于公式必需的银行侧敏感度变量 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 缺少必要业务字段，无法按定义完成映射。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareBankIndicator",
+              "requirements": [
+                "银行对公房地产业贷款余额、个人住房按揭贷款余额，或两者合并的房地产相关贷款余额/占比，以及报告期和公告日期；季度频率；每个观察日仅使用当时已披露的最新报告；用于构造BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO的分子；未披露或口径不完整则缺失；不得以整体不良率替代。"
+              ]
+            },
+            {
+              "table": "AShareBalanceSheet",
+              "requirements": [
+                "银行发放贷款及垫款总额或总贷款余额，以及报告期和公告日期；季度频率；与房地产相关贷款余额按同一报告期匹配；用于计算房地产相关贷款占总贷款比例的分母；缺分母时该股票当日缺失。"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "A股房地产行业成分股的日复权收盘价；日频；收盘后可得；用于计算PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN的等权日收益率；无有效成分股价格时缺失。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "Wind行业分类代码、名称及归属区间/调整日期；按观察日有效成分识别A股房地产行业成分股；用于确定等权收益率的股票范围；无有效成分股时缺失。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "AShareBankIndicator 候选字段中缺少对公房地产业贷款余额、个人住房按揭贷款余额或两者合并的房地产相关贷款余额，无法构造 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 的分子。",
+              "AShareBankIndicator.total_loan 与 AShareBalanceSheet.loans_and_adv_granted 只能作为总贷款/发放贷款及垫款分母，不能提供房地产相关贷款拆分。",
+              "AShareBankIndicator.npl_ratio 是整体不良贷款比例，不是房地产相关贷款敞口比例，不能替代 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO。",
+              "由于公式必需的银行侧敏感度变量 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 缺少必要业务字段，无法按定义完成映射。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 候选字段中缺少对公房地产业贷款余额、个人住房按揭贷款余额或两者合并的房地产相关贷款余额，无法构造 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 的分子。；AShareBankIndicator.total_loan 与 AShareBalanceSheet.loans_and_adv_granted 只能作为总贷款/发放贷款及垫款分母，不能提供房地产相关贷款拆分。；AShareBankIndicator.npl_ratio 是整体不良贷款比例，不是房地产相关贷款敞口比例，不能替代 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO。；由于公式必需的银行侧敏感度变量 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 缺少必要业务字段，无法按定义完成映射。"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BankRealEstateNPLExposureToPropertyRisk",
+            "entity": "观察日按Wind行业分类属于银行、且具有足够日复权收盘价历史以估计60日滚动贝塔、并存在有效房地产行业等权日收益率的A股股票；历史不足或房地产行业无有效成分股时缺失。",
+            "family": "Bank Real Estate Asset Quality",
+            "logic": "原文图表5表明房地产风险事件会通过对公房地产贷款和个人住房按揭贷款不良率向银行资产质量传导，抬高不良率并形成拨备和盈利压力；新规降低尾部风险则对应资产质量压力缓和。由于Wind表缺少银行房地产贷款不良率和房地产相关贷款拆分字段，且整体不良率不是房地产专属口径，本重构保留“房地产风险冲击×银行个体房地产风险敏感度”的条件敞口机制，但把不可观测的银行侧房地产不良敞口替换为可日频观测的市场隐含敏感度：以每只银行股自身日收益率对A股房地产行业等权日收益率的60日滚动贝塔作为该行房地产风险敞口代理。贝塔越高，银行股对房地产行业冲击越敏感。因子再乘以当日房地产行业等权日收益率：房地产行业收益为正（市场隐含房地产风险下降）时，高贝塔银行因子值更高，预期相对受益；房地产行业收益为负（风险上升）时，高贝塔银行因子值更低，预期相对承压。个股差异来自各银行自身滚动贝塔，日频变化来自银行收益率、房地产行业收益率和滚动窗口更新，不使用固定银行名单或案例数值。",
+            "formula": "ROLLING_BETA(RET(BANK_ADJ_CLOSE), PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN) * PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN",
+            "operators": {
+              "RET": "由个股日复权收盘价计算日简单收益率：close_t / close_{t-1} - 1；不分组；滞后1个交易日；前一日价格缺失或为零时缺失。",
+              "ROLLING_BETA": "对每只银行股，用其自身日收益率序列与公共房地产行业等权日收益率序列，在截至观察日的60个A股交易日窗口内计算滚动贝塔，min_periods=40，协方差和方差均采用样本口径（ddof=1）；不分组；无额外滞后；窗口内有效观测不足40个或房地产行业收益率方差为零时缺失。"
+            },
+            "inputs": {
+              "BANK_ADJ_CLOSE": "每只银行股自身的日复权收盘价，人民币元，日频；观察日收盘后可得；用于计算银行个股日收益率；停牌、未上市或价格缺失时该股票当日缺失。",
+              "PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN": "A股房地产行业（按观察日有效Wind行业分类识别成分股）成分股等权日收益率，小数，日频；由成分股当日复权收盘价和前一交易日复权收盘价计算后等权平均，收盘后可得；无有效成分股或价格时缺失。该序列为公共基准，不随银行个股变化。"
+            },
+            "daily_update_variables": [
+              "BANK_ADJ_CLOSE",
+              "PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日，银行股复权收盘价更新其日收益率，房地产行业成分股复权收盘价更新公共房地产行业等权日收益率；60日滚动贝塔随窗口内收益率更新，因子再乘以当日房地产行业等权日收益率，因此即使银行基本面低频信息不变，新增日频价格观测仍会改变因子值。",
+            "low_frequency_dependency": false,
+            "period": "日频输出，以A股交易日为观察日；滚动贝塔窗口为截至观察日的60个交易日，min_periods=40；房地产行业等权日收益率使用观察日当日数据；银行日收益率使用观察日及前一交易日复权收盘价；不使用未来信息；2020-01-01之前原始记录不读取，窗口或披露不足时保留缺失。",
+            "comparison": "同一观察日对具备有效数据的银行股按统一公式计算并横向比较其房地产风险条件敞口：因子值等于个股自身滚动贝塔乘以当日房地产行业等权日收益率；贝塔越高，在房地产行业收益为正时因子值越高、收益为负时因子值越低。贝塔由各银行自身收益率与公共房地产行业收益率估计，个股差异来源明确。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind A股表索引不保证提供银行房地产贷款不良率或房地产相关贷款拆分字段；本方案不使用整体不良率替代房地产专属口径，也不虚构该类字段。",
+              "以银行股日收益率对房地产行业等权日收益率的60日滚动贝塔作为银行房地产风险敞口的市场隐含日频代理；该代理反映权益价格对房地产行业冲击的敏感度，不等同于会计口径的房地产贷款不良率。",
+              "房地产行业成分按观察日有效的Wind行业分类确定，等权计算不区分市值；无有效成分股时该日房地产行业收益率缺失。",
+              "银行范围按观察日有效的Wind行业分类识别，不使用原文案例公司、固定代码清单或固定银行名单。",
+              "滚动贝塔窗口60日、min_periods=40为研究约定；窗口不足或方差为零时该股票当日缺失。",
+              "所有价格按观察日收盘后可得版本对齐，不使用未来信息；2020-01-01之前原始记录不读取。",
+              "因子为条件敞口型信号，不单独构成收益预测；预期方向1表示房地产行业收益为正时高贝塔银行因子值更高，收益为负时更低。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A股银行股与房地产行业成分股的日复权收盘价；日频；收盘后可得；用于计算银行个股日收益率和房地产行业等权日收益率；无有效价格时缺失。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类代码、名称及归属区间/调整日期；按观察日有效分类识别A股银行股和房地产行业成分股；不使用固定名单；无有效分类时缺失。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "adjustment": "前两轮方案均因AShareBankIndicator缺少房地产贷款不良率及房地产相关贷款拆分字段而失败，且整体不良率不能替代房地产专属口径。本方案保留同一经济机制和条件敞口结构，但更换银行侧物理实现：不再要求房地产贷款不良率或贷款拆分，改用每只银行股日收益率对A股房地产行业等权日收益率的60日滚动贝塔作为银行房地产风险敞口的市场隐含日频代理，再乘以当日房地产行业等权日收益率。该调整使用可得的AShareEODPrices和AShareIndustriesClass，避免重复缺失字段，同时保持个股差异来自各银行自身贝塔、日频变化来自价格和行业收益更新。",
+            "definition_sha256": "0f1f109646c6683d2844d712caa4bea97bb67e50cceaad3b2b3f58e0c97091c1"
+          },
+          "adjustment": "前两轮方案均因AShareBankIndicator缺少房地产贷款不良率及房地产相关贷款拆分字段而失败，且整体不良率不能替代房地产专属口径。本方案保留同一经济机制和条件敞口结构，但更换银行侧物理实现：不再要求房地产贷款不良率或贷款拆分，改用每只银行股日收益率对A股房地产行业等权日收益率的60日滚动贝塔作为银行房地产风险敞口的市场隐含日频代理，再乘以当日房地产行业等权日收益率。该调整使用可得的AShareEODPrices和AShareIndustriesClass，避免重复缺失字段，同时保持个股差异来自各银行自身贝塔、日频变化来自价格和行业收益更新。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文图表5表明房地产风险事件会通过对公房地产贷款和个人住房按揭贷款不良率向银行资产质量传导，抬高不良率并形成拨备和盈利压力；新规降低尾部风险则对应资产质量压力缓和。由于Wind表缺少银行房地产贷款不良率和房地产相关贷款拆分字段，且整体不良率不是房地产专属口径，本重构保留“房地产风险冲击×银行个体房地产风险敏感度”的条件敞口机制，但把不可观测的银行侧房地产不良敞口替换为可日频观测的市场隐含敏感度：以每只银行股自身日收益率对A股房地产行业等权日收益率的60日滚动贝塔作为该行房地产风险敞口代理。贝塔越高，银行股对房地产行业冲击越敏感。因子再乘以当日房地产行业等权日收益率：房地产行业收益为正（市场隐含房地产风险下降）时，高贝塔银行因子值更高，预期相对受益；房地产行业收益为负（风险上升）时，高贝塔银行因子值更低，预期相对承压。个股差异来自各银行自身滚动贝塔，日频变化来自银行收益率、房地产行业收益率和滚动窗口更新，不使用固定银行名单或案例数值。",
+      "formula": "ROLLING_BETA(RET(BANK_ADJ_CLOSE), PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN) * PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN",
+      "daily_update_variables": [
+        "BANK_ADJ_CLOSE",
+        "PROPERTY_SECTOR_EQUAL_WEIGHTED_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日，银行股复权收盘价更新其日收益率，房地产行业成分股复权收盘价更新公共房地产行业等权日收益率；60日滚动贝塔随窗口内收益率更新，因子再乘以当日房地产行业等权日收益率，因此即使银行基本面低频信息不变，新增日频价格观测仍会改变因子值。",
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以图表5论证房地产风险事件→对公房地产贷款和个人住房按揭不良率变化→银行拨备和盈利压力，并指出新规降低尾部风险，具备投资判断与传导机制。每日房地产销售/价格数据可作为房地产风险边际变化的领先代理，属与机制直接相关的每日新增观测；各银行房地产贷款不良率与敞口不同，可形成同日截面差异，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "房地产风险事件→对公房地产贷款和个人住房按揭不良率变化→银行拨备和盈利压力；新规降低尾部风险→不良率升幅放缓的银行资产质量压力较小。",
+            "generalized_logic": "以每日房地产销售/价格数据刻画房地产风险边际变化，按各银行房地产贷款不良率与敞口构造敏感度，预期高不良/高敞口银行在风险上升时拨备压力更大。",
+            "removed_constraints": [
+              "解除对特定上市银行名单的限制",
+              "解除对季度披露的依赖，改为每日房地产风险代理"
+            ],
+            "retained_constraints": [
+              "必须保留房地产风险作为驱动变量",
+              "必须保留银行房地产贷款不良率/敞口作为截面差异来源",
+              "不良率为低频确认变量"
+            ],
+            "proxies": [
+              "每日30城商品房成交面积/价格作为房地产风险的日频代理；局限：销售到不良生成有时滞，不良率季度披露",
+              "银行对公房地产贷款不良率、个人按揭不良率作为截面敏感度；局限：季报披露"
+            ],
+            "daily_driver": "每日商品房成交面积/价格及房地产风险事件的边际变化",
+            "cross_section": "各银行房地产贷款不良率与敞口不同，对房地产风险边际变化的敏感度不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: Wind 行业分类仅给出 wind_ind_code，缺少将其对应到“银行”与“房地产”行业的必要业务映射依据；应按可获得的 Wind 行业代码体系（或行业分类层级/名称字段）建立该映射后识别成分股，而不是以映射缺失为由放弃整个因子计算；如确认数据中确实无任何可用依据，需明确按字段缺口处理。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "e153175a262db5385ee282a3ecd4a1230c599abb00fc4fb7c7aa24aa66c37945",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T064759_823417Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "e153175a262db5385ee282a3ecd4a1230c599abb00fc4fb7c7aa24aa66c37945",
+    "source_line_count": 684,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 5,
+    "Wind_Mapping": 5,
+    "Python_Generation": 4,
+    "Semantic_Review": 4,
+    "Wind_Reselect": 2
+  },
+  "generation_completed": true,
+  "source_report": "6_399217_1788214824000_601355233208102724.md",
+  "source_index": 313
+}

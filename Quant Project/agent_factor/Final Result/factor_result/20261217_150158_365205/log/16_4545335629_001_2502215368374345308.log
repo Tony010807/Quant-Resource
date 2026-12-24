@@ -1,0 +1,253 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  16_4545335629_001_2502215368374345308.md
+研报编号  132 / 500
+开始时间  2026-12-18 11:59:46
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[11:59:46] 原文读取完成  16,250 字符（全文读取）
+[12:00:31] Discover  进入审核 8 个
+[12:02:11] Generalize_Review  审核通过 5 个
+[12:04:09] Quantify  完成量化 3 个
+
+最终因子
+  01. CentralizedProcurementExposure
+  02. MedicalInsuranceAccessExposure
+  03. RDPipelineStageValue
+
+  [阶段耗时] 一、投资逻辑挖掘  263.19 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+[Wind 字段目录] 3 个因子，6 张表，173 个字段
+
+  [通过] CentralizedProcurementExposure
+         → AShareAnnInf、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareIncome、AShareMajorEvent、AShareSalesSegment
+
+  [通过] MedicalInsuranceAccessExposure
+         → AShareAnnInf、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareIncome、AShareMajorEvent、AShareSalesSegment
+
+  [通过] RDPipelineStageValue
+         → AShareAnnInf、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareMajorEvent
+
+[自动分组] 3 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 2 个因子
+
+  CentralizedProcurementExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareAnnInf、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareSalesSegment、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  MedicalInsuranceAccessExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareAnnInf、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareSalesSegment、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  RDPipelineStageValue
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareAnnInf、AShareCompanyfilings、AShareEODDerivativeIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 3｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 124.19 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] CentralizedProcurementExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  1041.80 秒
+
+[因子 2/3] MedicalInsuranceAccessExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [跳过] MedicalInsuranceAccessExposure  字段映射  ReviewBlocked: AShareIncome.statement_type 硬编码为 408001000 作为合并口径，但给定数据口径未提供该枚举映射；若该代码不是确定可用映射，会误删收入记录，需明确合并报表口径映射。
+  因子耗时  867.50 秒
+
+[因子 3/3] RDPipelineStageValue
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] RDPipelineStageValue  Python 生成  语义评价，详见 factor.json
+  因子耗时  840.12 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2749.63 秒
+
+四、全量因子计算
+================================================================
+[12:52:04] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CentralizedProcurementExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareMajorEvent__s_event_anncedate，212332 行
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIncome__ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] CentralizedProcurementExposure  MemoryError: Unable to allocate 107. MiB for an array with shape (3, 4673677) and data type object
+
+  [阶段耗时] 四、全量因子计算  68.03 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 5  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 248,118  输出 569,819  合计 817,937
+  总耗时      3206.06 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[13:41:54] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CentralizedProcurementExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIncome__ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] CentralizedProcurementExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  293.70 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 5  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 248,118  输出 569,819  合计 817,937
+  总耗时      293.71 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[17:59:53] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CentralizedProcurementExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIncome__ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] CentralizedProcurementExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  1041.64 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 5  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 248,118  输出 569,819  合计 817,937
+  总耗时      1041.65 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:32:03] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CentralizedProcurementExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+  [失败] CentralizedProcurementExposure  MemoryError: Unable to allocate 192. MiB for an array with shape (2, 12592416) and data type object
+
+  [阶段耗时] 四、全量因子计算  732.37 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 5  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 248,118  输出 569,819  合计 817,937
+  总耗时      732.39 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[19:32:11] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CentralizedProcurementExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareAnnInf__ann_dt
+    [缓存] AShareCompanyfilings__ann_dt
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIncome__ann_dt
+    [缓存] AShareCalendar__trade_days
+  [失败] CentralizedProcurementExposure  ValueError: 缺输入：观察范围内没有非空因子值。
+
+  [阶段耗时] 四、全量因子计算  256.48 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 5  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 248,118  输出 569,819  合计 817,937
+  总耗时      256.48 秒
+================================================================

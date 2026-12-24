@@ -1,0 +1,2824 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 37,
+    "reviewed": 15,
+    "sql": 7,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 22,
+    "started": 1797666853.2740428,
+    "tokens": "输入 409,877  输出 622,465  合计 1,032,342"
+  },
+  "candidate_count": 7,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "非银金融板块（证券、保险）",
+      "mechanism": "资本市场交易持续活跃、权益市场上涨以及保险去年入市规模加大，推动证券和保险盈利高增，非银金融盈利弹性显著。",
+      "causal_chain": "原文投资判断是非银金融二季度盈利高增；传导路径为市场交易活跃和权益上涨提升券商经纪与投资收入、提升保险投资收益，进而推高非银盈利；预期含义是市场活跃度和权益表现上行时非银盈利弹性较大，市场转弱时反向。",
+      "observable_variables": [
+        "资本市场交易活跃度",
+        "权益市场指数收益",
+        "保险公司权益入市规模",
+        "证券净利润同比",
+        "保险净利润同比",
+        "非银金融净利润同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s42"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "资本市场交易活跃和权益上涨提升券商经纪、投资收入与保险投资收益，非银盈利弹性放大；日度成交额、换手率和股指收益可直接刻画，且可按个股对市场活跃度和权益收益的敏感度形成截面差异。",
+      "generalization": {
+        "core_mechanism": "资本市场交易活跃和权益上涨提升券商经纪、投资收入与保险投资收益，非银盈利弹性放大。",
+        "generalized_logic": "将非银板块盈利弹性推广到证券、保险等个股，以个股对市场成交额和权益收益的敏感度构造敞口；市场活跃或上涨时盈利预期上修，转弱时下修。",
+        "removed_constraints": [
+          "解除非银金融板块作为整体案例的限制，允许覆盖证券、保险及其他非银个股。",
+          "解除特定报告期2Q26，改为滚动可用期。"
+        ],
+        "retained_constraints": [
+          "保留市场交易活跃度和权益收益是核心驱动。",
+          "保留非银盈利对市场beta的必要条件，不把银行等非直接受益主体纳入。"
+        ],
+        "proxies": [
+          "日度成交额、换手率、主要股指收益、两融余额。",
+          "个股券商自营和经纪收入占比、保险权益投资占比。",
+          "代理捕捉市场活跃与权益收益对盈利的传导，失效于监管费率变化、投资收益会计分类差异或市场活跃但费率下降。"
+        ],
+        "daily_driver": "每日市场成交额、换手率、股指收益、两融余额等新增观测。",
+        "cross_section": "各股对成交额和权益收益的beta及收入暴露不同，券商与保险敏感度不同。"
+      }
+    },
+    {
+      "entity": "出口/出海收入占比较高的A股非金融企业",
+      "mechanism": "人民币升值导致汇兑损失增加、财务费用上升，对出口出海企业净利润形成侵蚀；海外收入占比越高，汇兑损益对盈利影响越大。",
+      "causal_chain": "原文投资判断是人民币升值背景下非金融企业汇兑损益规模快速增长、对出海企业盈利影响较大；传导路径为汇率升值形成汇兑损失，推升财务费用并压低净利润率；预期含义是人民币升值放缓或转为贬值时，汇兑拖累缓解，外需行业存在交易机会。",
+      "observable_variables": [
+        "人民币汇率及升值幅度",
+        "汇兑损益",
+        "汇兑损益/归母净利润",
+        "汇兑损益/营业收入",
+        "海外收入占比",
+        "财务费用"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s97"
+        },
+        {
+          "source_id": "report_s99"
+        },
+        {
+          "source_id": "report_s100"
+        },
+        {
+          "source_id": "report_s103"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "人民币升值产生汇兑损失、推升财务费用并侵蚀出口出海企业净利润，海外收入占比越高影响越大；日度汇率可直接刻画，且可按个股海外收入占比和外币资产负债形成截面差异。",
+      "generalization": {
+        "core_mechanism": "人民币升值产生汇兑损失，财务费用上升，侵蚀出口或出海企业净利润；海外收入占比越高影响越大。",
+        "generalized_logic": "用个股海外收入占比和汇率变动构造汇兑敞口，升值时高海外收入股票盈利承压，升值放缓或贬值时缓解。",
+        "removed_constraints": [
+          "解除A股非金融企业整体和特定行业案例，允许所有有海外收入披露的个股。",
+          "解除2Q26窗口，改为滚动可用期。"
+        ],
+        "retained_constraints": [
+          "保留人民币汇率变动、汇兑损益和财务费用、海外收入占比的必要条件。",
+          "保留出口或出海业务口径。"
+        ],
+        "proxies": [
+          "日度人民币即期和远期汇率。",
+          "个股海外收入占比、汇兑损益/营收、财务费用率。",
+          "代理捕捉汇兑侵蚀，失效于自然对冲、外币负债结构、套保会计和海外收入币种不匹配。"
+        ],
+        "daily_driver": "每日人民币汇率及升值幅度。",
+        "cross_section": "各股海外收入占比、外币资产负债和套保比例不同。"
+      }
+    },
+    {
+      "entity": "上游能源原材料行业",
+      "mechanism": "地缘冲突推升原油及部分化工品价格，AI等新兴产业需求扩张叠加供给约束支撑铜、铝价格，煤炭供给弹性有限，上游资源品价格和利润率上行，带动上游ROE和净利润率大幅回升。",
+      "causal_chain": "原文投资判断是上游行业利润率创近10年新高、上游ROE大幅回升；传导路径为资源品价格和供给约束推升上游收入与利润率，进而提升ROE；预期含义是上游盈利占优，价格或供给约束逆转时盈利弹性反向。",
+      "observable_variables": [
+        "原油价格",
+        "铜价",
+        "铝价",
+        "煤炭价格",
+        "供给弹性/供给约束",
+        "上游净利润增速",
+        "上游净利润率",
+        "上游ROE",
+        "能源原材料盈利占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s107"
+        },
+        {
+          "source_id": "report_s108"
+        },
+        {
+          "source_id": "report_s109"
+        },
+        {
+          "source_id": "report_s110"
+        },
+        {
+          "source_id": "report_s111"
+        },
+        {
+          "source_id": "report_s112"
+        },
+        {
+          "source_id": "report_s113"
+        },
+        {
+          "source_id": "report_s114"
+        },
+        {
+          "source_id": "report_s115"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "地缘冲突和AI需求推升原油、铜铝等资源品价格，供给约束放大价格和利润率，上游ROE和净利润率上行；日度商品价格可直接刻画，且可按个股资源品收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "地缘冲突和AI需求推升原油、铜铝等资源品价格，供给约束放大价格和利润率，上游ROE和净利润率上行。",
+        "generalized_logic": "用个股资源品收入暴露和商品价格构造上游盈利弹性；商品价格上行且供给受限时上游盈利占优，价格或供给逆转时反向。",
+        "removed_constraints": [
+          "解除上游能源原材料行业整体和特定报告期，允许覆盖有资源品收入的公司。",
+          "解除行业指数成分限制。"
+        ],
+        "retained_constraints": [
+          "保留商品价格、供给约束、上游利润率和ROE传导。",
+          "保留资源品生产或销售业务口径。"
+        ],
+        "proxies": [
+          "日度原油、铜、铝、煤炭、化工品价格。",
+          "个股商品收入占比、产量或储量、成本曲线。",
+          "代理捕捉价格到利润率的弹性，失效于套保、长协价、资源税和成本滞后。"
+        ],
+        "daily_driver": "每日原油、铜、铝、煤炭及化工品价格。",
+        "cross_section": "各股商品品种、产量、成本、套保和收入占比不同。"
+      }
+    },
+    {
+      "entity": "石油石化与基础化工行业",
+      "mechanism": "美伊冲突等地缘局势变化推升原油及部分化工品价格，带动石油石化、基础化工盈利增长。",
+      "causal_chain": "原文投资判断是地缘冲突推升油价和部分化工品价格；传导路径为原油和化工品价格上行改善行业收入与利润；预期含义是油价或化工品价格上行时相关行业盈利受益，价格回落时盈利支撑减弱。",
+      "observable_variables": [
+        "美伊冲突/地缘局势",
+        "原油价格",
+        "化工品价格",
+        "石油石化盈利同比",
+        "基础化工盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "美伊冲突等推升原油和部分化工品价格，石油石化和基础化工收入与利润改善；日度原油和化工品价格可直接刻画，且可按个股产品收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "美伊冲突等推升原油和部分化工品价格，石油石化和基础化工收入与利润改善。",
+        "generalized_logic": "用个股产品价格暴露和价差构造盈利弹性；油价或化工品价格上涨时相关公司盈利上修，价格回落时下修。",
+        "removed_constraints": [
+          "解除石油石化与基础化工行业整体和2Q26案例，允许覆盖有对应产品收入的公司。"
+        ],
+        "retained_constraints": [
+          "保留原油和化工品价格是核心驱动。",
+          "保留产品价差和成本传导的必要条件。"
+        ],
+        "proxies": [
+          "日度原油、石脑油、乙烯、PTA、纯碱等价格及价差。",
+          "个股产品收入占比。",
+          "代理捕捉产品价格和价差，失效于长协、库存收益、套保和产能事故。"
+        ],
+        "daily_driver": "每日原油及化工品价格和价差。",
+        "cross_section": "各股产品结构、价差敏感度和成本端不同。"
+      }
+    },
+    {
+      "entity": "工业金属（铜、铝）",
+      "mechanism": "AI等新兴产业需求扩张叠加供给约束，铜、铝价格维持高位，工业金属盈利增长超过80%。",
+      "causal_chain": "原文投资判断是AI需求和供给约束共同支撑铜铝价格；传导路径为需求扩张与供给受限推升铜铝价格，进而改善工业金属盈利；预期含义是铜铝价格高位时工业金属盈利占优，供给约束缓解或需求转弱时反向。",
+      "observable_variables": [
+        "AI等新兴产业需求",
+        "铜价",
+        "铝价",
+        "供给约束",
+        "工业金属盈利增速",
+        "有色金属盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "AI等新兴产业需求扩张叠加供给约束，铜铝价格维持高位，工业金属盈利增长；日度铜铝价格可直接刻画，且可按个股铜铝产量和收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "AI等新兴产业需求扩张叠加供给约束，铜铝价格维持高位，工业金属盈利增长。",
+        "generalized_logic": "用个股铜铝产量和价格暴露构造盈利弹性；铜铝价格高位且供给受限时盈利占优，供给释放或需求转弱时反向。",
+        "removed_constraints": [
+          "解除工业金属铜铝行业案例和报告期，允许覆盖铜铝生产商及加工商。"
+        ],
+        "retained_constraints": [
+          "保留铜铝价格、供给约束、需求扩张的必要条件。",
+          "保留工业金属业务口径。"
+        ],
+        "proxies": [
+          "日度铜价、铝价、库存、加工费。",
+          "个股铜铝产量或收入占比。",
+          "代理捕捉价格到利润弹性，失效于套保、加工费模式、库存和电力成本。"
+        ],
+        "daily_driver": "每日铜价、铝价及库存。",
+        "cross_section": "各股铜铝产量、自给率、成本与套保不同。"
+      }
+    },
+    {
+      "entity": "贵金属行业",
+      "mechanism": "金价二季度回落导致贵金属盈利增速从一季度高位明显回落。",
+      "causal_chain": "原文投资判断是金价回落拖累贵金属盈利增速；传导路径为金价下跌影响贵金属价格和利润，进而使盈利同比增速回落；预期含义是金价上行时贵金属盈利弹性改善，金价下行时盈利增速承压。",
+      "observable_variables": [
+        "金价",
+        "贵金属盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "金价回落导致贵金属盈利增速从高位回落，金价上行时盈利弹性改善；日度金价可直接刻画，且可按个股黄金产量和收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "金价回落导致贵金属盈利增速从高位回落，金价上行时盈利弹性改善。",
+        "generalized_logic": "用个股黄金产量或收入暴露和日度金价构造盈利弹性；金价上行时贵金属盈利上修，下行时承压。",
+        "removed_constraints": [
+          "解除贵金属行业案例和2Q26窗口，允许覆盖黄金和白银生产商。"
+        ],
+        "retained_constraints": [
+          "保留金价是核心驱动。",
+          "保留贵金属生产或销售业务口径。"
+        ],
+        "proxies": [
+          "日度金价、银价。",
+          "个股黄金产量或收入占比、成本。",
+          "代理捕捉金价到利润弹性，失效于套保、副产品收益和成本滞后。"
+        ],
+        "daily_driver": "每日金价、银价。",
+        "cross_section": "各股金价暴露、产量和成本不同。"
+      }
+    },
+    {
+      "entity": "煤炭行业",
+      "mechanism": "煤炭供给弹性仍然有限，叠加低基数影响，煤炭盈利同比增长62.5%。",
+      "causal_chain": "原文投资判断是煤炭供给受限叠加低基数支撑盈利；传导路径为供给弹性有限使煤价和利润维持韧性，低基数放大同比增速；预期含义是供给约束延续时煤炭盈利有支撑，供给释放或需求走弱时反向。",
+      "observable_variables": [
+        "煤炭供给弹性",
+        "煤炭价格",
+        "基数",
+        "煤炭盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "煤炭供给弹性有限叠加低基数，煤价和利润有支撑，煤炭盈利增长；日度煤价可直接刻画，且可按个股煤炭产量和收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "煤炭供给弹性有限叠加低基数，煤价和利润有支撑，煤炭盈利增长。",
+        "generalized_logic": "用个股煤炭产量或收入暴露和日度煤价构造盈利弹性；供给受限、煤价上行时盈利占优，供给释放或需求走弱时反向。",
+        "removed_constraints": [
+          "解除煤炭行业案例和报告期，允许覆盖煤炭生产商。"
+        ],
+        "retained_constraints": [
+          "保留煤价、供给弹性、低基数影响。",
+          "保留煤炭业务口径。"
+        ],
+        "proxies": [
+          "日度动力煤和焦煤价格、库存、运费。",
+          "个股煤炭产量或收入占比。",
+          "代理捕捉煤价到利润弹性，失效于长协比例、资源税、安全生产和库存。"
+        ],
+        "daily_driver": "每日动力煤和焦煤价格及库存。",
+        "cross_section": "各股煤种、长协比例、成本和产量不同。"
+      }
+    },
+    {
+      "entity": "地产链上游钢铁与建材行业",
+      "mechanism": "地产链上游需求偏弱，钢铁、建材盈利同比分别下滑9.6%和32.7%。",
+      "causal_chain": "原文投资判断是地产链上游表现偏弱；传导路径为地产需求偏弱压制钢铁、建材量价和盈利；预期含义是地产链修复前相关行业盈利承压，地产需求改善时存在修复弹性。",
+      "observable_variables": [
+        "地产链需求",
+        "钢铁盈利同比",
+        "建材盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "地产链需求偏弱压制钢铁、建材量价和盈利，钢铁和建材盈利同比下滑；日度钢价和水泥价格可作直接价格代理，且可按个股地产链收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "地产链需求偏弱压制钢铁、建材量价和盈利，钢铁和建材盈利同比下滑。",
+        "generalized_logic": "用个股地产链收入暴露和日度钢价、水泥价格构造盈利弹性；地产需求弱、价格下行时承压，需求或价格修复时改善。",
+        "removed_constraints": [
+          "解除地产链上游钢铁与建材行业案例和报告期，允许覆盖钢铁、水泥、玻璃等公司。"
+        ],
+        "retained_constraints": [
+          "保留地产需求、钢价和建材价格、盈利传导。",
+          "保留地产链上游业务口径。"
+        ],
+        "proxies": [
+          "日度螺纹钢、热卷、水泥、玻璃价格。",
+          "地产销售和开工低频数据辅助。",
+          "个股地产链收入占比。",
+          "代理捕捉需求到价格到利润，失效于基建对冲、限产、成本滞后和区域差异。"
+        ],
+        "daily_driver": "每日钢材、水泥、玻璃价格。",
+        "cross_section": "各股产品结构、区域需求和地产收入占比不同。"
+      }
+    },
+    {
+      "entity": "交通运输中的航运与航空",
+      "mechanism": "航运受运价上行带动盈利同比增长近30%，航空业绩亏损拖累交运盈利同比回落14.6%。",
+      "causal_chain": "原文投资判断是交运内部航运与航空分化；传导路径为运价上行改善航运收入与利润，航空亏损拖累整体交运盈利；预期含义是运价上行时航运盈利占优，航空修复依赖需求和成本改善。",
+      "observable_variables": [
+        "运价",
+        "航运盈利同比",
+        "航空盈利",
+        "交运盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "运价上行改善航运收入利润，航空亏损拖累交运盈利，航运与航空分化；日度运价和油价可直接刻画，且可按个股航运或航空业务暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "运价上行改善航运收入利润，航空亏损拖累交运盈利，航运与航空分化。",
+        "generalized_logic": "用个股运价和油价暴露构造盈利弹性；运价上行时航运盈利占优，航空受油价和需求影响；运价或油价逆转时反向。",
+        "removed_constraints": [
+          "解除交通运输中的航运与航空案例和报告期，允许覆盖航运、航空及物流公司。"
+        ],
+        "retained_constraints": [
+          "保留运价、油价、需求是核心驱动。",
+          "保留运输业务口径。"
+        ],
+        "proxies": [
+          "日度BDI、SCFI、集运指数、油价。",
+          "航空客座率低频数据辅助。",
+          "个股运价和燃油成本暴露。",
+          "代理捕捉运价到利润和油价到成本，失效于长协运价、套保和航线结构。"
+        ],
+        "daily_driver": "每日运价指数和油价。",
+        "cross_section": "各股航运或航空业务占比、运价和燃油暴露不同。"
+      }
+    },
+    {
+      "entity": "火电与电力及公用事业",
+      "mechanism": "火电点火价差显著收窄，同比下滑约35%，拖累电力及公用事业盈利同比下滑14%。",
+      "causal_chain": "原文投资判断是火电点火价差收窄导致公用事业盈利偏弱；传导路径为点火价差收窄压缩火电利润，进而拖累电力及公用事业盈利；预期含义是点火价差扩大时火电盈利修复，收窄时承压。",
+      "observable_variables": [
+        "火电点火价差",
+        "电力及公用事业盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "火电点火价差收窄压缩火电利润，拖累电力及公用事业盈利，价差扩大时修复；日度煤价和电价代理可直接刻画，且可按个股火电装机或收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "火电点火价差收窄压缩火电利润，拖累电力及公用事业盈利，价差扩大时修复。",
+        "generalized_logic": "用个股火电容量或收入暴露和日度煤价、电价构造点火价差敞口；煤价下行或电价上行时火电盈利改善，价差收窄时承压。",
+        "removed_constraints": [
+          "解除火电与电力及公用事业案例和报告期，允许覆盖火电、水电、新能源运营商。"
+        ],
+        "retained_constraints": [
+          "保留点火价差、煤价、电价是核心驱动。",
+          "保留火电业务口径。"
+        ],
+        "proxies": [
+          "日度动力煤价格、电价或代理电价。",
+          "利用小时低频数据辅助。",
+          "个股火电装机或收入占比。",
+          "代理捕捉价差到利润，失效于电价管制、长协煤比例和容量电价。"
+        ],
+        "daily_driver": "每日动力煤价格及电价代理。",
+        "cross_section": "各股火电装机、煤电占比和电价机制不同。"
+      }
+    },
+    {
+      "entity": "农林牧渔与畜牧业",
+      "mechanism": "猪价下行导致畜牧业亏损，农林牧渔二季度延续亏损，盈利同比大幅下滑。",
+      "causal_chain": "原文投资判断是猪价下行拖累农林牧渔盈利；传导路径为猪价下跌压缩养殖利润，进而使农林牧渔盈利大幅下滑；预期含义是猪价上行时养殖盈利修复，猪价下行时继续承压。",
+      "observable_variables": [
+        "猪价",
+        "畜牧业盈利",
+        "农林牧渔盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "猪价下行压缩养殖利润，畜牧业亏损，农林牧渔盈利大幅下滑，猪价上行时修复；日度猪价可直接刻画，且可按个股出栏量和收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "猪价下行压缩养殖利润，畜牧业亏损，农林牧渔盈利大幅下滑，猪价上行时修复。",
+        "generalized_logic": "用个股生猪出栏或收入暴露和日度猪价构造盈利弹性；猪价上行时养殖盈利改善，下行时承压。",
+        "removed_constraints": [
+          "解除农林牧渔与畜牧业案例和报告期，允许覆盖生猪养殖、饲料、动保等公司。"
+        ],
+        "retained_constraints": [
+          "保留猪价、养殖成本、出栏量是核心驱动。",
+          "保留养殖业务口径。"
+        ],
+        "proxies": [
+          "日度生猪价格、仔猪价格、饲料成本。",
+          "个股出栏量或收入占比。",
+          "代理捕捉猪价到利润，失效于成本滞后、疫病、压栏和期货套保。"
+        ],
+        "daily_driver": "每日生猪价格。",
+        "cross_section": "各股出栏量、成本、养殖结构和区域不同。"
+      }
+    },
+    {
+      "entity": "AI算力硬件产业链（电子、半导体、光模块、PCB、计算机等）",
+      "mechanism": "AI算力需求旺盛，产业链硬件产品价格持续上涨、供不应求，带动电子、半导体、光模块、PCB、计算机等盈利高增。",
+      "causal_chain": "原文投资判断是AI硬件环节业绩普遍高增长；传导路径为AI算力需求推升硬件订单和价格，改善收入与利润率；预期含义是AI硬件景气延续时盈利占优，但未来将因壁垒和产能投放差异而分化。",
+      "observable_variables": [
+        "AI算力需求",
+        "硬件产品价格",
+        "电子盈利同比",
+        "半导体盈利同比",
+        "元件盈利同比",
+        "光学光电盈利同比",
+        "科创芯片盈利同比",
+        "光模块盈利同比",
+        "PCB盈利同比",
+        "计算机盈利同比",
+        "计算机设备盈利同比",
+        "互联网盈利同比",
+        "传媒盈利同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s106"
+        }
+      ],
+      "candidate_id": "candidate_0016",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "AI算力需求旺盛推升硬件产品价格和订单，电子、半导体、光模块、PCB、计算机盈利高增，未来因壁垒和产能投放分化；日度存储和元器件现货价格可作直接价格代理，且可按个股AI硬件收入暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "AI算力需求旺盛推升硬件产品价格和订单，电子、半导体、光模块、PCB、计算机盈利高增，未来因壁垒和产能投放分化。",
+        "generalized_logic": "用个股AI硬件收入暴露和日度硬件价格或订单代理构造盈利弹性；AI需求强、供给紧时高暴露股票占优，产能投放或需求放缓时分化。",
+        "removed_constraints": [
+          "解除AI算力硬件产业链行业案例和2Q26窗口，允许覆盖有AI硬件收入的公司。",
+          "解除指数成分限制。"
+        ],
+        "retained_constraints": [
+          "保留AI算力需求、硬件价格和供需、盈利传导。",
+          "保留AI硬件业务口径。"
+        ],
+        "proxies": [
+          "日度DRAM、NAND、面板、元器件现货价。",
+          "半导体指数仅作辅助。",
+          "服务器和光模块订单低频数据辅助。",
+          "个股AI收入占比。",
+          "代理捕捉价格到订单到利润，失效于技术路线变化、库存周期和订单确认时点。"
+        ],
+        "daily_driver": "每日存储和元器件现货价格及半导体产品价格。",
+        "cross_section": "各股AI收入占比、产品壁垒、产能投放和客户结构不同。"
+      }
+    },
+    {
+      "entity": "上游、中游、下游行业利润分配",
+      "mechanism": "二季度上游、中游、下游盈利同比分别增长74.6%、1.0%、12.4%，上游利润率和ROE大幅提升，中下游改善有限，产业链利润向上游集中。",
+      "causal_chain": "原文投资判断是上下游盈利分化进一步走阔；传导路径为资源品价格和供给约束推升上游利润占比，中下游受成本和需求约束改善有限；预期含义是上游盈利和ROE占优，中下游修复依赖需求或成本改善。",
+      "observable_variables": [
+        "上游盈利同比",
+        "中游盈利同比",
+        "下游盈利同比",
+        "上游净利润率",
+        "中游净利润率",
+        "下游净利润率",
+        "上游ROE",
+        "中游ROE",
+        "下游ROE",
+        "能源原材料盈利占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s72"
+        },
+        {
+          "source_id": "report_s73"
+        },
+        {
+          "source_id": "report_s74"
+        },
+        {
+          "source_id": "report_s75"
+        },
+        {
+          "source_id": "report_s76"
+        },
+        {
+          "source_id": "report_s77"
+        },
+        {
+          "source_id": "report_s78"
+        },
+        {
+          "source_id": "report_s79"
+        },
+        {
+          "source_id": "report_s80"
+        },
+        {
+          "source_id": "report_s81"
+        },
+        {
+          "source_id": "report_s82"
+        },
+        {
+          "source_id": "report_s107"
+        },
+        {
+          "source_id": "report_s108"
+        },
+        {
+          "source_id": "report_s109"
+        },
+        {
+          "source_id": "report_s110"
+        },
+        {
+          "source_id": "report_s111"
+        },
+        {
+          "source_id": "report_s112"
+        },
+        {
+          "source_id": "report_s113"
+        },
+        {
+          "source_id": "report_s114"
+        },
+        {
+          "source_id": "report_s115"
+        }
+      ],
+      "candidate_id": "candidate_0018",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "资源品价格和供给约束推升上游利润占比，中下游受成本和需求约束改善有限，上下游利润分化；日度资源品价格可直接刻画，且可按个股价值链位置和商品暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "资源品价格和供给约束推升上游利润占比，中下游受成本和需求约束改善有限，上下游利润分化。",
+        "generalized_logic": "用个股价值链位置和商品价格暴露构造相对盈利弹性；商品价格上行时上游占优，中下游成本承压；价格回落时反向。",
+        "removed_constraints": [
+          "解除上游、中游、下游行业利润分配整体案例和报告期，允许覆盖各链条公司。"
+        ],
+        "retained_constraints": [
+          "保留商品价格、供给约束、利润率和ROE传导。",
+          "保留上中下游业务分类。"
+        ],
+        "proxies": [
+          "日度原油、铜、铝、煤、化工品价格。",
+          "个股上游收入占比、成本转嫁能力。",
+          "代理捕捉利润分配，失效于产业链一体化、长协和需求弹性差异。"
+        ],
+        "daily_driver": "每日资源品价格。",
+        "cross_section": "各股链条位置、商品暴露和成本转嫁能力不同。"
+      }
+    },
+    {
+      "entity": "A股非金融企业ROE与上游利润率",
+      "mechanism": "2Q26非金融ROE（ttm）环比反弹约0.5个百分点，上游ROE大幅回升是主要贡献；上游净利润率连续两个季度反弹，累计提升1.2个百分点至7.15%，超过2022年高点，中下游利润率仍偏弱。",
+      "causal_chain": "原文投资判断是非金融ROE阶段底部可能得到确认但内部分化显著；传导路径为上游价格和利润率改善推升上游ROE，中下游受需求和成本约束改善有限；预期含义是上游ROE和利润率占优，传统内需消费相关行业ROE仍弱。",
+      "observable_variables": [
+        "非金融ROE(ttm)",
+        "上游ROE",
+        "中游ROE",
+        "下游ROE",
+        "非金融净利润率(ttm)",
+        "上游净利润率",
+        "中下游净利润率",
+        "汇兑损益对净利润率影响"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s107"
+        },
+        {
+          "source_id": "report_s108"
+        },
+        {
+          "source_id": "report_s109"
+        },
+        {
+          "source_id": "report_s110"
+        },
+        {
+          "source_id": "report_s111"
+        },
+        {
+          "source_id": "report_s112"
+        },
+        {
+          "source_id": "report_s113"
+        },
+        {
+          "source_id": "report_s114"
+        },
+        {
+          "source_id": "report_s115"
+        }
+      ],
+      "candidate_id": "candidate_0020",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "上游价格和利润率改善推升非金融ROE，中下游利润率偏弱，ROE反弹主要由上游贡献；日度资源品价格可作上游利润率代理，且可按个股上游暴露和ROE形成截面差异。",
+      "generalization": {
+        "core_mechanism": "上游价格和利润率改善推升非金融ROE，中下游利润率偏弱，ROE反弹主要由上游贡献。",
+        "generalized_logic": "用个股ROE、净利润率和上游收入暴露构造盈利质量敞口；上游利润率上行时高暴露股票ROE改善，中下游弱。",
+        "removed_constraints": [
+          "解除A股非金融企业ROE与上游利润率整体案例和报告期，允许覆盖有财务数据的个股。"
+        ],
+        "retained_constraints": [
+          "保留ROE、净利润率、上游价格和利润率传导。",
+          "保留非金融业务口径。"
+        ],
+        "proxies": [
+          "日度资源品价格。",
+          "个股ROE和净利润率低频数据、上游收入占比。",
+          "代理捕捉利润率到ROE，失效于杠杆、周转率和会计口径变化。"
+        ],
+        "daily_driver": "每日资源品价格作为上游利润率代理。",
+        "cross_section": "各股上游暴露、利润率和ROE不同。"
+      }
+    },
+    {
+      "entity": "有色金属的金融属性",
+      "mechanism": "有色金属各领域基本面较好，但需关注美联储紧缩风险对金融属性的影响。",
+      "causal_chain": "原文投资判断是有色金属基本面较好但存在金融属性风险；传导路径为美联储紧缩通过实际利率和美元影响有色金属价格和金融属性，进而影响盈利与估值；预期含义是紧缩预期升温时有色金属价格和板块表现可能承压，宽松或紧缩放缓时金融属性支撑修复。",
+      "observable_variables": [
+        "美联储紧缩预期",
+        "实际利率",
+        "美元指数",
+        "有色金属价格",
+        "有色金属盈利"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s29"
+        }
+      ],
+      "candidate_id": "candidate_0031",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "美联储紧缩通过实际利率和美元影响有色金属金融属性，进而影响价格和板块表现；日度实际利率、美元和金属价格可直接刻画，且可按个股有色品种暴露形成截面差异。",
+      "generalization": {
+        "core_mechanism": "美联储紧缩通过实际利率和美元影响有色金属金融属性，进而影响价格和板块表现。",
+        "generalized_logic": "用个股有色金属暴露和日度实际利率、美元构造金融属性敞口；紧缩升温时高暴露股票承压，紧缩放缓时修复。",
+        "removed_constraints": [
+          "解除有色金属的金融属性行业案例和报告期，允许覆盖有色金属公司。"
+        ],
+        "retained_constraints": [
+          "保留美联储紧缩、实际利率、美元、金属价格传导。",
+          "保留有色金属业务口径。"
+        ],
+        "proxies": [
+          "日度实际利率、美元指数、金铜价格。",
+          "个股有色收入占比。",
+          "代理捕捉金融属性，失效于供需主导、套保和品种差异。"
+        ],
+        "daily_driver": "每日实际利率、美元指数和金属价格。",
+        "cross_section": "各股有色品种和金融属性敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "上市公司基本面自4Q24进入改善通道，2Q26非金融企业盈利增长20%为近5年最高单季，盈利改善由收入增长和净利润率提升共同驱动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文是A股非金融整体盈利的季度总量判断，日频只能靠宏观或商品价格间接拼接，无法直接刻画该总量；截面只能得到市场共同值，不能形成个股同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "锂电排产环比改善、储能受海外需求和数据中心订单增长带动，电池盈利同比增长73.3%；风电设备盈利同比下滑57%，光伏产业链延续亏损且跌幅走阔。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "电池、风电、光伏景气分化机制成立且可按业务暴露分股，但核心驱动是排产、储能订单和产业链供需，属于月度、季度或订单事件，缺乏与机制直接相关的每日新增观测；日频价格代理不能完整刻画订单驱动。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "内需偏淡和政策退坡导致消费行业盈利趋弱，食品饮料、汽车、商贸零售、家电盈利同比分别下滑；纺织服装和消费者服务在偏低基数下同比增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "消费盈利趋弱机制成立且可按子行业或收入暴露分股，但内需偏淡和政策退坡缺乏直接日频观测，日度消费数据不足以稳定刻画盈利传导。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "创新药受益于BD与国际化趋势，CXO订单预期改善，中证创新药指数成分二季度盈利同比增长38.7%，医药板块盈利同比增长10.6%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "创新药和CXO景气机制成立且可按管线或订单暴露分股，但BD授权和订单预期是事件或季度信息，缺乏直接日频来源；用股价或指数收益替代会变成行情动量而非原文机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "整体盈利增速较高，但单季度盈利增速达到20%时仍有40%行业盈利同比下滑，业绩增长超过20%或30%的行业占比未明显扩散，电子、有色金属、石油石化、基础化工贡献了非金融二季度大部分盈利增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "盈利增长集中度和扩散度是季度财报统计的市场广度指标，没有直接日频观测；且为市场层面共同值，不能形成个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "二季度科创板、创业板、主板非金融盈利同比分别增长103.5%、40.8%、15.1%，成长板块盈利弹性更高。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "板块盈利增速是季度财报的板块共同值，缺乏日频驱动；按板块归属只能得到板块共同值，不能形成个股同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "ROE（TTM）连续两个季度改善的一级行业包括电力设备及新能源、计算机、电子、基础化工、消费者服务、石油石化和有色金属，其中有色金属累计提升4.9个百分点至18.7%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "ROE连续改善是季度财务趋势，缺乏直接日频观测；虽可按个股ROE计算截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0022",
+      "mechanism": "非金融净利润率企稳反弹，但资产周转率基本环比持平，ROE反弹更多由价格因素驱动；新老经济资产周转率均变化不大，老经济过去两年下滑更明显。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "净利润率和资产周转率是季度财务指标，日频只能靠价格间接推断，不能直接刻画周转率和利润率；截面可算但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0023",
+      "mechanism": "非金融企业资产负债率同比基本持平，但新经济行业资产负债率明显提升，或与AI产业链加杠杆扩张有关；TMT板块短期借款、长期借款和负债增速较明显。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "资产负债率和借款增速是季度资产负债表数据，缺乏日频来源；杠杆变化不能由日度行情直接替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0024",
+      "mechanism": "非金融企业资本开支自4Q25转为同比正增长，上半年同比增长3.8%；筹资现金流/营业收入是资本开支的领先指标，该指标自2025年初企稳、降幅收窄，反映融资状态改善并支撑后续资本开支。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "筹资现金流与营收和资本开支是季度现金流数据，领先关系是低频；没有直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0025",
+      "mechanism": "经营现金流/营业收入回落并非代表基本面走弱，可能主要反映企业营运资本占用提升和补库存；自由现金流水平下降，但自由现金流/所有者权益仍在历史较高水平。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经营现金流、营运资本和自由现金流是季度财务数据，缺乏日频来源；库存和现金流不能由日度价格稳定替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0026",
+      "mechanism": "预收账款和合同负债对收入增长有一定前瞻意义，2Q26增速进一步抬升至9.2%且未明显走弱；预付款项回升至21.8%，TMT板块预付款项同比增长55.5%，企业经营活力改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "预收账款、合同负债和预付款项是季度资产负债表项目，虽有前瞻性但非日频；没有直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0027",
+      "mechanism": "非金融企业2Q26存货增速上升至15.2%，TMT板块存货增速上升至29.2%，进入快速补货阶段；补库存会占用经营现金流。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "存货增速是季度资产负债表数据，补库存是低频过程；缺乏直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0028",
+      "mechanism": "非金融企业在建工程增速由前期负增长转为增长2.6%，固定资产扩张速度放缓，符合产能周期规律；资本开支结构分化，房地产链、汽车链和光伏等仍在收缩资本开支。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "在建工程和资本开支是季度数据，产能周期变化缓慢；没有直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0029",
+      "mechanism": "A股大量行业经历过去数年去产能，越来越多行业逐渐实现供需缺口收敛和产能出清，传统行业基础好于2023-2024年，产能周期改善是未来一到两年重要的自下而上选行业线索。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产能出清和供需缺口收敛是中期产业变量，依赖季度资本开支和产能数据；日度商品价格只能间接辅助，不能直接刻画产能周期。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0030",
+      "mechanism": "AI产业链硬件环节资本开支普遍快速增长，部分壁垒不高、产能投放进展较快的环节若需求增长放缓，可能存在较大供需失衡风险；需求确定性高且产能瓶颈难缓解的领域有望继续受益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "资本开支、产能投放和行业壁垒多为季度或定性信息，缺乏直接日频观测；日度价格不能稳定刻画壁垒和产能投放。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0032",
+      "mechanism": "纯内需行业的基本面回升进展仍然相对偏缓，仍需要进一步观察。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "纯内需基本面回升偏缓是低频宏观和行业判断，缺乏直接日频观测；按内需收入占比可分股但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0033",
+      "mechanism": "基数抬升、PPI涨价因素逐步消退、传统行业基本面仍偏弱，并且预收账款增速改善放缓，预计下半年盈利增长可能较二季度有所回落，而AI产业链可能保持较高景气度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "下半年盈利增速是季度或年度总量预测，没有直接日频观测；且为市场层面共同值，不能形成个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0034",
+      "mechanism": "2Q26交通运输、建材、有色金属资本开支增速分别为51.5%、37.1%、36.2%，基础化工、煤炭和石油石化由负转正；房地产、汽车和钢铁资本开支降幅超过20%；AI产业链计算机和电子资本开支增速分别为45%和25%，元件、通信设备、半导体分别同比增长125%、82%和47%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业资本开支增速是季度数据，缺乏直接日频观测；虽可按个股资本开支分股，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0035",
+      "mechanism": "2Q26上游资本开支增速明显反弹，中下游略有下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "上中下游资本开支分化是季度数据，缺乏直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0036",
+      "mechanism": "2Q26汽车产业链资本开支增速延续负增长，其余大类行业资本开支同比增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "汽车产业链资本开支是季度数据，缺乏直接日频观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0037",
+      "mechanism": "A股上市公司资产负债表重回扩张状态，非金融企业总资产增速自3Q24见底以来持续反弹，剔除房地产后增速由最低5.0%反弹至2Q26的7.0%；金融板块总资产增速回落至9%左右。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "总资产增速是季度资产负债表数据，缺乏直接日频观测。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "人民币升值导致汇兑损失增加、财务费用上升，对出口出海企业净利润形成侵蚀；海外收入占比越高，汇兑损益对盈利影响越大。",
+      "reason": "需要日频人民币汇率作为核心驱动，但候选Wind A股表索引没有汇率表或可用的日频汇率字段；仅用A股个股收益或低频汇兑损益无法构造与原文一致的日频截面信号，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "人民币升值产生汇兑损失、推升财务费用并侵蚀出口出海企业净利润，海外收入占比越高影响越大；日度汇率可直接刻画，且可按个股海外收入占比和外币资产负债形成截面差异。",
+          "generalization": {
+            "core_mechanism": "人民币升值产生汇兑损失，财务费用上升，侵蚀出口或出海企业净利润；海外收入占比越高影响越大。",
+            "generalized_logic": "用个股海外收入占比和汇率变动构造汇兑敞口，升值时高海外收入股票盈利承压，升值放缓或贬值时缓解。",
+            "removed_constraints": [
+              "解除A股非金融企业整体和特定行业案例，允许所有有海外收入披露的个股。",
+              "解除2Q26窗口，改为滚动可用期。"
+            ],
+            "retained_constraints": [
+              "保留人民币汇率变动、汇兑损益和财务费用、海外收入占比的必要条件。",
+              "保留出口或出海业务口径。"
+            ],
+            "proxies": [
+              "日度人民币即期和远期汇率。",
+              "个股海外收入占比、汇兑损益/营收、财务费用率。",
+              "代理捕捉汇兑侵蚀，失效于自然对冲、外币负债结构、套保会计和海外收入币种不匹配。"
+            ],
+            "daily_driver": "每日人民币汇率及升值幅度。",
+            "cross_section": "各股海外收入占比、外币资产负债和套保比例不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0031",
+      "mechanism": "有色金属各领域基本面较好，但需关注美联储紧缩风险对金融属性的影响。",
+      "reason": "需要日频实际利率和美元指数作为有色金属金融属性驱动，但候选Wind A股表索引没有宏观利率或美元日频表；用有色金属行业收益替代会退化为价格动量，改变原文机制，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0031",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "美联储紧缩通过实际利率和美元影响有色金属金融属性，进而影响价格和板块表现；日度实际利率、美元和金属价格可直接刻画，且可按个股有色品种暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "美联储紧缩通过实际利率和美元影响有色金属金融属性，进而影响价格和板块表现。",
+            "generalized_logic": "用个股有色金属暴露和日度实际利率、美元构造金融属性敞口；紧缩升温时高暴露股票承压，紧缩放缓时修复。",
+            "removed_constraints": [
+              "解除有色金属的金融属性行业案例和报告期，允许覆盖有色金属公司。"
+            ],
+            "retained_constraints": [
+              "保留美联储紧缩、实际利率、美元、金属价格传导。",
+              "保留有色金属业务口径。"
+            ],
+            "proxies": [
+              "日度实际利率、美元指数、金铜价格。",
+              "个股有色收入占比。",
+              "代理捕捉金融属性，失效于供需主导、套保和品种差异。"
+            ],
+            "daily_driver": "每日实际利率、美元指数和金属价格。",
+            "cross_section": "各股有色品种和金融属性敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "NonBankMarketActivityExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "NonBankMarketActivityExposure",
+            "entity": "具备非银金融业务收入占比、市场日成交额和市场日收益数据的股票",
+            "family": "MarketActivityExposure",
+            "logic": "原文判断是资本市场交易活跃和权益上涨会显著提升证券、保险等非银金融盈利。传导机制为市场成交活跃提高券商经纪与投资收入，权益上涨提高保险投资收益，进而推高非银盈利。个股差异来自非银金融收入占比：同一市场活跃度和市场收益下，非银收入占比越高的股票盈利弹性越大，预期收益越高；市场转弱时反向。",
+            "formula": "NONBANK_FIN_REVENUE_SHARE * (zscore(MARKET_TURNOVER_1D, 20) + rolling_sum(MARKET_RET_1D, 20))",
+            "operators": {
+              "ROLLING_SUM": "对公共市场日收益序列在观察日及前19个交易日窗口内求和，min_periods=15，不分组；窗口内缺失超过5日返回缺失。",
+              "ZSCORE": "对公共市场日成交额序列在观察日及前19个交易日窗口内计算z分数，min_periods=15，ddof=0，不分组；标准差为0时返回0；并列不影响。"
+            },
+            "inputs": {
+              "NONBANK_FIN_REVENUE_SHARE": "个股最近一期已披露主营业务构成中证券、保险等非银金融业务收入占营业收入的比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "MARKET_TURNOVER_1D": "全A股当日成交金额合计，日频，收盘可得，单位亿元，公共基准；缺失当日不计算。",
+              "MARKET_RET_1D": "全A股当日等权平均收益率，小数，日频，收盘可得，公共基准；缺失当日不计算。"
+            },
+            "daily_update_variables": [
+              "MARKET_TURNOVER_1D",
+              "MARKET_RET_1D"
+            ],
+            "daily_change_mechanism": "每日市场成交额和等权收益进入zscore和rolling_sum，改变市场活跃度与权益收益状态；个股非银收入占比固定低频，但同一市场状态下高占比股票信号更高。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场活跃度窗口20个交易日，min_periods=15；非银收入占比取观察日已披露最新报告期快照；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "以个股非银金融收入占比乘以市场成交额20日z分数与市场20日等权收益之和，横截面比较；市场变量为公共基准，个股差异来自非银收入占比。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文非银盈利弹性来自交易活跃和权益上涨；用全A成交额和等权收益作为日频代理，未直接观测券商经纪或保险投资收益。",
+              "非银金融业务口径包括证券、保险等，收入占比来自主营业务构成；缺失不填充。",
+              "市场活跃度zscore和20日收益为研究约定窗口，用于捕捉近期状态；窗口不足保留缺失。",
+              "不按行业筛选，非银收入占比为0的股票信号为0，仍可参与排序。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全A股日行情：个股日收益、日成交金额，按观察日收盘可得，用于构造市场等权收益和总成交额。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：证券、保险等非银金融业务收入及营业收入，按公告可得日对齐，计算非银金融收入占比。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "ee34c98730036177b139e336094cd012ea9506bb0bf4e296b8fe04be1ccde77c"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。",
+                "在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 NONBANK_FIN_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。；在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 NONBANK_FIN_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "全A股个股日收益、日成交金额，按观察日收盘可得，用于构造市场等权收益和总成交额。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项收入（s_segment_sales）及报告期，按证券代码和报告期关联，用于识别证券、保险等非银金融业务收入；公告日和营业收入合计由补充表匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际及更正披露日期，按证券代码和报告期匹配，作为主营业务构成及营业收入合计的公告可得日；禁止用报告期或更新日期代替公告日。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业收入合计数，按证券代码和报告期匹配，并按公告可得日对齐，作为非银金融收入占比的分母。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是资本市场交易活跃和权益上涨会显著提升证券、保险等非银金融盈利。传导机制为市场成交活跃提高券商经纪与投资收入，权益上涨提高保险投资收益，进而推高非银盈利。个股差异来自非银金融收入占比：同一市场活跃度和市场收益下，非银收入占比越高的股票盈利弹性越大，预期收益越高；市场转弱时反向。",
+      "formula": "NONBANK_FIN_REVENUE_SHARE * (zscore(MARKET_TURNOVER_1D, 20) + rolling_sum(MARKET_RET_1D, 20))",
+      "daily_update_variables": [
+        "MARKET_TURNOVER_1D",
+        "MARKET_RET_1D"
+      ],
+      "daily_change_mechanism": "每日市场成交额和等权收益进入zscore和rolling_sum，改变市场活跃度与权益收益状态；个股非银收入占比固定低频，但同一市场状态下高占比股票信号更高。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "资本市场交易活跃和权益上涨提升券商经纪、投资收入与保险投资收益，非银盈利弹性放大；日度成交额、换手率和股指收益可直接刻画，且可按个股对市场活跃度和权益收益的敏感度形成截面差异。",
+          "generalization": {
+            "core_mechanism": "资本市场交易活跃和权益上涨提升券商经纪、投资收入与保险投资收益，非银盈利弹性放大。",
+            "generalized_logic": "将非银板块盈利弹性推广到证券、保险等个股，以个股对市场成交额和权益收益的敏感度构造敞口；市场活跃或上涨时盈利预期上修，转弱时下修。",
+            "removed_constraints": [
+              "解除非银金融板块作为整体案例的限制，允许覆盖证券、保险及其他非银个股。",
+              "解除特定报告期2Q26，改为滚动可用期。"
+            ],
+            "retained_constraints": [
+              "保留市场交易活跃度和权益收益是核心驱动。",
+              "保留非银盈利对市场beta的必要条件，不把银行等非直接受益主体纳入。"
+            ],
+            "proxies": [
+              "日度成交额、换手率、主要股指收益、两融余额。",
+              "个股券商自营和经纪收入占比、保险权益投资占比。",
+              "代理捕捉市场活跃与权益收益对盈利的传导，失效于监管费率变化、投资收益会计分类差异或市场活跃但费率下降。"
+            ],
+            "daily_driver": "每日市场成交额、换手率、股指收益、两融余额等新增观测。",
+            "cross_section": "各股对成交额和权益收益的beta及收入暴露不同，券商与保险敏感度不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"非银业务识别使用过宽的“租赁”文本，并用“银行”排除所有含银行词项，会把设备/房屋租赁等非金融租赁计入非银收入，也可能漏掉“银行保险”等保险业务；应只保留证券、保险、信托、期货、金融/融资租赁等明确非银金融口径，或依据可靠分项代码映射，避免改变分子。；主营业务分项在汇总前未剔除“合计/总计/小计”等汇总行，若表中同时存在明细与汇总行，会把非银收入重复加总；并且当仅有汇总行、无法确认明细完整性时，不能将“无非银分项”直接判为0，应保留缺失。应先过滤汇总行再按分项汇总，并仅在明细分项完整可识别时判定非银收入为0。；当同一股票同一公告日存在多个报告期的主营业务分项时，merge_asof 未按报告期排序/去重，可能选到较旧报告期，违背“最近一期已披露”的口径；应在同一 instrument+公告日上保留最新 report_period 后再对齐。；输出股票池仅由有效非银收入占比事件与交易日历交叉生成，未与个股上市/行情有效日期约束，可能在未上市或退市后的日期仍输出因子值；应按每日有行情或可交易的股票范围限制最终 instrument-date。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"非银业务识别使用过宽的“租赁”文本，并用“银行”排除所有含银行词项，会把设备/房屋租赁等非金融租赁计入非银收入，也可能漏掉“银行保险”等保险业务；应只保留证券、保险、信托、期货、金融/融资租赁等明确非银金融口径，或依据可靠分项代码映射，避免改变分子。\", \"主营业务分项在汇总前未剔除“合计/总计/小计”等汇总行，若表中同时存在明细与汇总行，会把非银收入重复加总；并且当仅有汇总行、无法确认明细完整性时，不能将“无非银分项”直接判为0，应保留缺失。应先过滤汇总行再按分项汇总，并仅在明细分项完整可识别时判定非银收入为0。\", \"当同一股票同一公告日存在多个报告期的主营业务分项时，merge_asof 未按报告期排序/去重，可能选到较旧报告期，违背“最近一期已披露”的口径；应在同一 instrument+公告日上保留最新 report_period 后再对齐。\", \"输出股票池仅由有效非银收入占比事件与交易日历交叉生成，未与个股上市/行情有效日期约束，可能在未上市或退市后的日期仍输出因子值；应按每日有行情或可交易的股票范围限制最终 instrument-date。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 中同一证券-报告期通常存在多个 statement_type，代码用 nunique>1 将 oper_rev 全部置缺失，会导致绝大多数股票因子为 NaN。应按定义选择统一报表口径（如合并报表）或明确业务映射；若无法确定应报 [MAPPING]，不能直接置缺失。；输出股票池取自 AShareEODPrices 的 date-instrument，仅保留有个股行情记录的股票；因子公式只依赖 NONBANK_FIN_REVENUE_SHARE 和公共市场变量，不需要个股行情。停牌或无行情但非银占比可得的股票会被误删。应以非银占比可得股票为输出主体，再关联市场变量。；非银业务识别仅用 s_segment_item 包含“证券|保险”，遗漏“等非银金融业务”（如信托、期货、租赁等），导致 NONBANK_FIN_REVENUE_SHARE 低估。应按定义覆盖全部非银金融业务；若缺少可靠映射，应报 [MAPPING] 而不是只匹配两个词。；AShareSalesSegment 按 instrument-report_period 直接 sum 所有匹配 segment_sales，未按 segment_item/code 去重或取最新修订；若同一报告期存在多次披露/更正，会重复加总。应按最新可得披露选择各非银分项收入后再汇总。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "最新已披露报告期的非银收入占比缺失时，代码在构建事件前删除了缺失记录，merge_asof 会继续沿用上一有效报告期的占比，违反“最近一期已披露”及“缺失则该股当日不计算”；应将每个已披露报告期（包括占比缺失）作为事件，用缺失值覆盖旧占比。；营业收入未按 statement_type 固定为合并报表口径，而是同一公告日取 oper_rev 最大值，可能在母公司/合并报表或调整前后报表间选错分母，改变非银收入占比；应按合并报表枚举筛选，若无可靠枚举映射应报告 [MAPPING]。；非银业务识别关键词过宽，包含“经纪、自营、财富管理、股权投资”等可能属于房地产经纪、一般投资或银行理财的业务，容易把非金融或银行收入计入分子；应使用明确的非银金融业务分类/枚举匹配，无法可靠映射的项应保留缺失或报告 [MAPPING]。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "PropertyChainDemandExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PropertyChainDemandExposure",
+            "entity": "具备地产链上游业务收入占比、所属行业分类和日行情数据的股票",
+            "family": "PropertyChainDemandExposure",
+            "logic": "原文判断是地产链上游需求偏弱，钢铁、建材盈利同比下滑。传导机制为地产需求偏弱压制钢铁、水泥、玻璃等量价和盈利，需求或价格修复时改善。个股差异来自地产链上游收入占比：同一行业价格/需求冲击下，地产链收入占比越高的股票盈利弹性越大；行业收益上行时信号更高，下行时承压。",
+            "formula": "PROPERTY_CHAIN_REVENUE_SHARE * industry_mean_return(STOCK_RET_1D, INDUSTRY_CODE, 20)",
+            "operators": {
+              "INDUSTRY_MEAN_RETURN": "按INDUSTRY_CODE分组，在每个交易日对组内STOCK_RET_1D等权求均值得到行业日收益，再对观察日及前19个交易日复合为20日收益；min_periods=15；缺失股票不参与当日均值；组内不足5只股票时该组返回缺失；不做排名。"
+            },
+            "inputs": {
+              "PROPERTY_CHAIN_REVENUE_SHARE": "个股最近一期已披露主营业务构成中钢铁、水泥、玻璃等地产链上游产品收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "STOCK_RET_1D": "个股当日复权收益率，小数，日频，收盘可得；用于计算所属行业等权收益。",
+              "INDUSTRY_CODE": "个股观察日所属Wind行业分类代码，日频快照/区间对齐，作为行业分组变量；缺失则不计算。"
+            },
+            "daily_update_variables": [
+              "STOCK_RET_1D"
+            ],
+            "daily_change_mechanism": "每日个股收益更新所属行业等权收益，改变地产链产品价格/需求代理；收入占比固定低频，高地产链暴露股票对行业收益更敏感。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；行业收益窗口20个交易日，min_periods=15；地产链收入占比取观察日已披露最新报告期快照；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "以个股地产链收入占比乘以所属行业20日等权收益，横截面比较；行业收益作为钢价、水泥/玻璃价格和地产需求的日频代理。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文地产链需求偏弱压制钢铁、建材盈利；用所属行业等权收益作为产品价格/需求日频代理，未直接使用钢材、水泥、玻璃现货价。",
+              "地产链收入占比来自主营业务构成，覆盖钢铁、水泥、玻璃等；缺失不填充。",
+              "行业收益可能受基建对冲、限产等影响，不能完全代表地产需求；背离时信号失效。",
+              "不按固定行业筛选，地产链收入占比为0的股票信号为0。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日复权收益率，按观察日收盘可得，用于计算所属行业等权日收益和20日行业收益。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股行业分类及有效区间，按观察日对齐，作为行业分组变量构造行业等权收益。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：钢铁、水泥、玻璃等地产链上游产品收入及营业收入，按公告可得日对齐，计算地产链收入占比。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "3f5613bf2c66f196b20858d48a67bfffc2c8d30e5ea398f48dc38f68a7a95ddd"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。",
+                "在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 PROPERTY_CHAIN_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。；在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 PROPERTY_CHAIN_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日复权收益率，按观察日收盘可得，用于计算所属行业等权日收益和20日行业收益。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类代码及有效区间，按观察日对齐，作为行业分组变量构造行业等权收益。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项收入（s_segment_sales）及报告期，按证券代码和报告期关联，用于识别钢铁、水泥、玻璃等地产链上游产品收入；公告日和营业收入合计由补充表匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际及更正披露日期，按证券代码和报告期匹配，作为主营业务构成及营业收入合计的公告可得日；禁止用报告期或更新日期代替公告日。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业收入合计数，按证券代码和报告期匹配，并按公告可得日对齐，作为地产链收入占比的分母。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是地产链上游需求偏弱，钢铁、建材盈利同比下滑。传导机制为地产需求偏弱压制钢铁、水泥、玻璃等量价和盈利，需求或价格修复时改善。个股差异来自地产链上游收入占比：同一行业价格/需求冲击下，地产链收入占比越高的股票盈利弹性越大；行业收益上行时信号更高，下行时承压。",
+      "formula": "PROPERTY_CHAIN_REVENUE_SHARE * industry_mean_return(STOCK_RET_1D, INDUSTRY_CODE, 20)",
+      "daily_update_variables": [
+        "STOCK_RET_1D"
+      ],
+      "daily_change_mechanism": "每日个股收益更新所属行业等权收益，改变地产链产品价格/需求代理；收入占比固定低频，高地产链暴露股票对行业收益更敏感。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "地产链需求偏弱压制钢铁、建材量价和盈利，钢铁和建材盈利同比下滑；日度钢价和水泥价格可作直接价格代理，且可按个股地产链收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "地产链需求偏弱压制钢铁、建材量价和盈利，钢铁和建材盈利同比下滑。",
+            "generalized_logic": "用个股地产链收入暴露和日度钢价、水泥价格构造盈利弹性；地产需求弱、价格下行时承压，需求或价格修复时改善。",
+            "removed_constraints": [
+              "解除地产链上游钢铁与建材行业案例和报告期，允许覆盖钢铁、水泥、玻璃等公司。"
+            ],
+            "retained_constraints": [
+              "保留地产需求、钢价和建材价格、盈利传导。",
+              "保留地产链上游业务口径。"
+            ],
+            "proxies": [
+              "日度螺纹钢、热卷、水泥、玻璃价格。",
+              "地产销售和开工低频数据辅助。",
+              "个股地产链收入占比。",
+              "代理捕捉需求到价格到利润，失效于基建对冲、限产、成本滞后和区域差异。"
+            ],
+            "daily_driver": "每日钢材、水泥、玻璃价格。",
+            "cross_section": "各股产品结构、区域需求和地产收入占比不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"报表类型（statement_type）用字符串包含“合并”判断合并报表不可靠，Wind 该字段通常是数字编码，条件基本恒为假，导致合并报表筛选失效；再叠加“同一公告日 oper_rev 必须唯一”的限制，会把同时披露合并报表与母公司报表的公司大量剔除，使 PROPERTY_CHAIN_REVENUE_SHARE 大面积为空、因子失真。应按官方 statement_type 枚举确定合并报表口径（或对每个报告期确定性地只保留一条营业收入），不要猜测编码含义。；分部产品仅用 s_segment_item 关键词“钢铁|钢材|水泥|玻璃”匹配地产链口径，会把“玻璃纤维”等非地产链产品计入，且未用 s_segment_itemcode 精确区分，同一产品多条明细可能被重复累计，导致收入占比被高估或误纳入非地产链公司；应依据分部项目编码或明确的产品清单确定口径并去重后再汇总。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"报表类型（statement_type）用字符串包含“合并”判断合并报表不可靠，Wind 该字段通常是数字编码，条件基本恒为假，导致合并报表筛选失效；再叠加“同一公告日 oper_rev 必须唯一”的限制，会把同时披露合并报表与母公司报表的公司大量剔除，使 PROPERTY_CHAIN_REVENUE_SHARE 大面积为空、因子失真。应按官方 statement_type 枚举确定合并报表口径（或对每个报告期确定性地只保留一条营业收入），不要猜测编码含义。\", \"分部产品仅用 s_segment_item 关键词“钢铁|钢材|水泥|玻璃”匹配地产链口径，会把“玻璃纤维”等非地产链产品计入，且未用 s_segment_itemcode 精确区分，同一产品多条明细可能被重复累计，导致收入占比被高估或误纳入非地产链公司；应依据分部项目编码或明确的产品清单确定口径并去重后再汇总。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "statement_type == 1 属于未经验证的枚举假设。若实际合并报表编码并非数值 1（如为 “408001000” 之类字符串），会把全部 AShareIncome 记录误删导致因子全缺失；即便命中，也可能选到单季而非累计口径，使营业收入分母与分部收入口径不一致。应按实际编码识别“合并报表且累计口径”的营业收入，并明确累计/单季处理。；地产链产品识别仅对 s_segment_item 做关键词包含，且关键词含“建材”口径过宽（建材多为下游，非钢铁/水泥/玻璃等上游），可能把非上游业务误计入或漏掉产品名不含关键词的品类，导致地产链收入占比截面错误。应收窄为仅覆盖钢铁、水泥、玻璃等地产链上游产品的口径。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 的 statement_type 处理过严导致营业收入分母大面积缺失：代码要求同一 (instrument, report_period) 的 statement_type 唯一，否则把 oper_rev 置为缺失；但 Wind 财务报表同一报告期通常同时存在合并报表与母公司报表等多种类型，这会使分母几乎全被丢弃，revenue_share 与最终因子大面积缺失、横截面上失去可排序差异。应按口径选取合并报表（依据有文档依据的 statement_type 映射）确定营业收入；若该映射无法确定，应报 [MAPPING] 而不是因存在多种报表类型而整体丢弃有效数据。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "AIHardwarePriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "AIHardwarePriceExposure",
+            "entity": "具备AI算力硬件业务收入占比及日行情数据的股票",
+            "family": "AIHardwarePriceExposure",
+            "logic": "原文判断是AI算力需求旺盛推升硬件产品价格和订单，电子、半导体、光模块、PCB、计算机等盈利高增。传导机制为AI需求强、供给紧时硬件价格和订单上行，改善收入与利润率；需求放缓或产能投放时分化。个股差异来自AI硬件收入占比：同一行业景气变化下，AI硬件收入占比越高的股票盈利弹性越大。",
+            "formula": "AI_HARDWARE_REVENUE_SHARE * rolling_sum(AI_HARDWARE_BENCHMARK_RET_1D, 20)",
+            "operators": {
+              "ROLLING_SUM": "对公共日收益序列在观察日及前19个交易日窗口内求和，min_periods=15，不分组；窗口内缺失超过5日返回缺失。"
+            },
+            "inputs": {
+              "AI_HARDWARE_REVENUE_SHARE": "个股最近一期已披露主营业务构成中AI算力硬件相关业务收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "AI_HARDWARE_BENCHMARK_RET_1D": "AI硬件相关行业日等权收益，小数，日频，收盘可得，公共基准；由电子、半导体、光模块、PCB、计算机等AI硬件相关行业日行情等权复合，缺失当日不计算。"
+            },
+            "daily_update_variables": [
+              "AI_HARDWARE_BENCHMARK_RET_1D"
+            ],
+            "daily_change_mechanism": "每日AI硬件相关行业等权收益更新20日累计收益，改变硬件价格/订单景气代理；个股AI硬件收入占比固定低频，高占比股票对景气变化更敏感。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；基准收益窗口20个交易日，min_periods=15；AI硬件收入占比取最新披露报告期；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "以个股AI硬件收入占比乘以AI硬件相关行业20日等权收益，横截面比较；行业收益作为硬件价格和订单景气日频代理。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文AI算力需求推升硬件价格和盈利；用AI硬件相关行业等权收益作为价格/订单景气日频代理，未直接使用DRAM/NAND/面板现货价。",
+              "AI硬件收入占比来自主营业务构成；具体行业映射由上游按公司披露完成；缺失不填充。",
+              "行业收益可能受技术路线、库存周期和订单确认时点影响，不能完全代表硬件价格；背离时失效。",
+              "不按固定指数成分筛选，收入占比为0的股票信号为0；行业组合仅作公共基准。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日复权收益率和成交额，按观察日收盘可得，用于构造AI硬件相关行业等权日收益基准。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股行业分类及有效区间，按观察日对齐，用于构造电子、半导体、光模块、PCB、计算机等AI硬件相关行业公共收益基准。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：AI算力硬件相关业务收入及营业收入，按公告可得日对齐，计算AI硬件收入占比。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0016"
+            ],
+            "definition_sha256": "3dba2fe173de12c2fab922c3343d53544464cb5995231adf569c4a4394448eb8"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。",
+                "在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 AI_HARDWARE_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。；在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 AI_HARDWARE_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日复权收益率和成交额，按观察日收盘可得，用于构造AI硬件相关行业等权日收益基准。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类代码及有效区间，按观察日对齐，用于构造电子、半导体、光模块、PCB、计算机等AI硬件相关行业公共收益基准。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项收入（s_segment_sales）及报告期，按证券代码和报告期关联，用于识别AI算力硬件相关业务收入；公告日和营业收入合计由AShareIssuingDatePredict与AShareIncome补充匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际及更正披露日期，按证券代码和报告期匹配，作为主营业务构成及营业收入合计的公告可得日；禁止用报告期或更新日期代替公告日。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业收入合计数，按证券代码和报告期匹配，并按公告可得日对齐，作为AI硬件收入占比的分母。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是AI算力需求旺盛推升硬件产品价格和订单，电子、半导体、光模块、PCB、计算机等盈利高增。传导机制为AI需求强、供给紧时硬件价格和订单上行，改善收入与利润率；需求放缓或产能投放时分化。个股差异来自AI硬件收入占比：同一行业景气变化下，AI硬件收入占比越高的股票盈利弹性越大。",
+      "formula": "AI_HARDWARE_REVENUE_SHARE * rolling_sum(AI_HARDWARE_BENCHMARK_RET_1D, 20)",
+      "daily_update_variables": [
+        "AI_HARDWARE_BENCHMARK_RET_1D"
+      ],
+      "daily_change_mechanism": "每日AI硬件相关行业等权收益更新20日累计收益，改变硬件价格/订单景气代理；个股AI硬件收入占比固定低频，高占比股票对景气变化更敏感。",
+      "candidate_ids": [
+        "candidate_0016"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0016",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "AI算力需求旺盛推升硬件产品价格和订单，电子、半导体、光模块、PCB、计算机盈利高增，未来因壁垒和产能投放分化；日度存储和元器件现货价格可作直接价格代理，且可按个股AI硬件收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "AI算力需求旺盛推升硬件产品价格和订单，电子、半导体、光模块、PCB、计算机盈利高增，未来因壁垒和产能投放分化。",
+            "generalized_logic": "用个股AI硬件收入暴露和日度硬件价格或订单代理构造盈利弹性；AI需求强、供给紧时高暴露股票占优，产能投放或需求放缓时分化。",
+            "removed_constraints": [
+              "解除AI算力硬件产业链行业案例和2Q26窗口，允许覆盖有AI硬件收入的公司。",
+              "解除指数成分限制。"
+            ],
+            "retained_constraints": [
+              "保留AI算力需求、硬件价格和供需、盈利传导。",
+              "保留AI硬件业务口径。"
+            ],
+            "proxies": [
+              "日度DRAM、NAND、面板、元器件现货价。",
+              "半导体指数仅作辅助。",
+              "服务器和光模块订单低频数据辅助。",
+              "个股AI收入占比。",
+              "代理捕捉价格到订单到利润，失效于技术路线变化、库存周期和订单确认时点。"
+            ],
+            "daily_driver": "每日存储和元器件现货价格及半导体产品价格。",
+            "cross_section": "各股AI收入占比、产品壁垒、产能投放和客户结构不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AI硬件收入识别使用硬编码关键词（含“电子设备”“通信设备”“传感器”“连接器”等宽泛词）猜测分部归属，可能误纳非AI硬件收入。应使用上游提供的AI硬件业务分部映射/代码，不得用关键词猜测业务口径。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "实现只输出全 NaN，等于完全没有实现因子：AI_HARDWARE_BENCHMARK_RET_1D 可基于 AShareEODPrices 的复权收盘价与 AShareIndustriesClass 的行业归属（wind_ind_code、entry_dt/remove_dt/cur_sign 时点有效）构造电子、半导体、光模块、PCB、计算机等行业股票的日等权收益，再按 min_periods=15、窗口内缺失超过 5 日返回缺失的规则做 20 日滚动求和；代码以“缺少映射”为由放弃计算是不成立的，应改为按上述既有表与字段实现。；AI_HARDWARE_REVENUE_SHARE 未计算：需用 AShareSalesSegment 的 s_segment_item/s_segment_itemcode 识别 AI 硬件相关业务分部收入，除以 AShareIncome 的 oper_rev（注意 statement_type 口径与同一 report_period 匹配），并按 actual_ann_dt/s_stm_actual_issuingdate 的公告可得日对齐取最新一期已披露报告期，禁止使用未披露报告期造成未来数据；代码仅做了列存在性检查即返回缺失，属实现缺失。；因子未真正执行乘法与日频驱动：最终值应为收入占比乘以滚动 20 日行业等权收益，代码既未让日频驱动字段参与计算，也未产生任何个股截面差异（全部同值缺失），应补齐低频占比对齐、日频基准滚动求和及相乘，并对缺失当日不计算处理，使结果仅覆盖具备所需数据的股票。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "CommodityRevenuePriceElasticity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CommodityRevenuePriceElasticity",
+            "entity": "具备商品/资源品业务收入占比、所属行业分类和日行情数据的股票",
+            "family": "CommodityPriceExposure",
+            "logic": "原文判断是地缘冲突和AI等需求推升原油、化工品、铜铝、金、煤等资源品价格，供给约束放大价格和利润率，上游资源品盈利、利润率和ROE上行。传导机制为商品价格上行提高资源品收入与利润率，价格下行时反向。个股差异来自商品/资源品收入占比及所属行业价格暴露：同一行业价格冲击下，商品收入占比越高的股票盈利弹性越大，预期收益越高。",
+            "formula": "COMMODITY_REVENUE_SHARE * industry_mean_return(STOCK_RET_1D, INDUSTRY_CODE, 20)",
+            "operators": {
+              "INDUSTRY_MEAN_RETURN": "按INDUSTRY_CODE分组，在每个交易日对组内STOCK_RET_1D等权求均值得到行业日收益，再对观察日及前19个交易日复合为20日收益；min_periods=15；缺失股票不参与当日均值；组内不足5只股票时该组返回缺失；不做排名。"
+            },
+            "inputs": {
+              "COMMODITY_REVENUE_SHARE": "个股最近一期已披露主营业务构成中资源/商品相关业务收入占营业收入的比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "STOCK_RET_1D": "个股当日复权收益率，小数，日频，收盘可得；用于计算所属行业等权收益。",
+              "INDUSTRY_CODE": "个股观察日所属Wind行业分类代码，日频快照/区间对齐，作为行业分组变量；缺失则不计算。"
+            },
+            "daily_update_variables": [
+              "STOCK_RET_1D"
+            ],
+            "daily_change_mechanism": "每日个股收益更新所属行业等权日收益，进而改变20日行业收益；商品收入占比固定低频，但同一行业价格冲击下高占比股票信号更高。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；行业收益窗口20个交易日，min_periods=15；商品收入占比取观察日已披露最新报告期快照；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "以个股商品收入占比乘以所属行业20日等权收益，横截面比较；行业等权收益作为商品价格/景气的日频代理，个股差异来自商品收入占比和所属行业。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文资源品涨价和供给约束推升上游利润率/ROE；用所属行业等权收益作为商品价格和景气的日频代理，未直接使用商品期货价格。",
+              "商品收入占比来自主营业务构成，覆盖原油、化工品、铜、铝、金、煤等，具体产品口径由上游按公司披露映射；缺失不填充。",
+              "行业等权收益可能受市场风险偏好影响，不能完全代表商品价格；行业收益与商品价格背离时信号失效。",
+              "不按固定行业筛选，商品收入占比为0的股票信号为0；行业分组仅作基准。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日复权收益率，按观察日收盘可得，用于计算所属行业等权日收益和20日行业收益。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股行业分类及有效区间，按观察日对齐，作为行业分组变量构造行业等权收益。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：原油、化工品、铜、铝、金、煤等资源/商品相关业务收入及营业收入，按公告可得日对齐，计算商品收入占比。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004",
+              "candidate_0005",
+              "candidate_0006",
+              "candidate_0007",
+              "candidate_0008",
+              "candidate_0018",
+              "candidate_0020"
+            ],
+            "definition_sha256": "37b88b863286e9a9def861eca9eb1a17c4b3931cd7bb66a0a67a021e90ffc835"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。",
+                "在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 COMMODITY_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。；在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 COMMODITY_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日复权收益率，按观察日收盘可得，用于计算所属行业等权日收益和20日行业收益。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类代码及有效区间，按观察日对齐，作为行业分组变量构造行业等权收益。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项收入（s_segment_sales）及报告期，按证券代码和报告期关联，用于识别原油、化工品、铜、铝、金、煤等资源/商品相关业务收入；公告日和营业收入合计由补充表匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际及更正披露日期，按证券代码和报告期匹配，作为主营业务构成及营业收入合计的公告可得日；禁止用报告期或更新日期代替公告日。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业收入合计数，按证券代码和报告期匹配，并按公告可得日对齐，作为商品收入占比的分母。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是地缘冲突和AI等需求推升原油、化工品、铜铝、金、煤等资源品价格，供给约束放大价格和利润率，上游资源品盈利、利润率和ROE上行。传导机制为商品价格上行提高资源品收入与利润率，价格下行时反向。个股差异来自商品/资源品收入占比及所属行业价格暴露：同一行业价格冲击下，商品收入占比越高的股票盈利弹性越大，预期收益越高。",
+      "formula": "COMMODITY_REVENUE_SHARE * industry_mean_return(STOCK_RET_1D, INDUSTRY_CODE, 20)",
+      "daily_update_variables": [
+        "STOCK_RET_1D"
+      ],
+      "daily_change_mechanism": "每日个股收益更新所属行业等权日收益，进而改变20日行业收益；商品收入占比固定低频，但同一行业价格冲击下高占比股票信号更高。",
+      "candidate_ids": [
+        "candidate_0004",
+        "candidate_0005",
+        "candidate_0006",
+        "candidate_0007",
+        "candidate_0008",
+        "candidate_0018",
+        "candidate_0020"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "地缘冲突和AI需求推升原油、铜铝等资源品价格，供给约束放大价格和利润率，上游ROE和净利润率上行；日度商品价格可直接刻画，且可按个股资源品收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "地缘冲突和AI需求推升原油、铜铝等资源品价格，供给约束放大价格和利润率，上游ROE和净利润率上行。",
+            "generalized_logic": "用个股资源品收入暴露和商品价格构造上游盈利弹性；商品价格上行且供给受限时上游盈利占优，价格或供给逆转时反向。",
+            "removed_constraints": [
+              "解除上游能源原材料行业整体和特定报告期，允许覆盖有资源品收入的公司。",
+              "解除行业指数成分限制。"
+            ],
+            "retained_constraints": [
+              "保留商品价格、供给约束、上游利润率和ROE传导。",
+              "保留资源品生产或销售业务口径。"
+            ],
+            "proxies": [
+              "日度原油、铜、铝、煤炭、化工品价格。",
+              "个股商品收入占比、产量或储量、成本曲线。",
+              "代理捕捉价格到利润率的弹性，失效于套保、长协价、资源税和成本滞后。"
+            ],
+            "daily_driver": "每日原油、铜、铝、煤炭及化工品价格。",
+            "cross_section": "各股商品品种、产量、成本、套保和收入占比不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "美伊冲突等推升原油和部分化工品价格，石油石化和基础化工收入与利润改善；日度原油和化工品价格可直接刻画，且可按个股产品收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "美伊冲突等推升原油和部分化工品价格，石油石化和基础化工收入与利润改善。",
+            "generalized_logic": "用个股产品价格暴露和价差构造盈利弹性；油价或化工品价格上涨时相关公司盈利上修，价格回落时下修。",
+            "removed_constraints": [
+              "解除石油石化与基础化工行业整体和2Q26案例，允许覆盖有对应产品收入的公司。"
+            ],
+            "retained_constraints": [
+              "保留原油和化工品价格是核心驱动。",
+              "保留产品价差和成本传导的必要条件。"
+            ],
+            "proxies": [
+              "日度原油、石脑油、乙烯、PTA、纯碱等价格及价差。",
+              "个股产品收入占比。",
+              "代理捕捉产品价格和价差，失效于长协、库存收益、套保和产能事故。"
+            ],
+            "daily_driver": "每日原油及化工品价格和价差。",
+            "cross_section": "各股产品结构、价差敏感度和成本端不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "AI等新兴产业需求扩张叠加供给约束，铜铝价格维持高位，工业金属盈利增长；日度铜铝价格可直接刻画，且可按个股铜铝产量和收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "AI等新兴产业需求扩张叠加供给约束，铜铝价格维持高位，工业金属盈利增长。",
+            "generalized_logic": "用个股铜铝产量和价格暴露构造盈利弹性；铜铝价格高位且供给受限时盈利占优，供给释放或需求转弱时反向。",
+            "removed_constraints": [
+              "解除工业金属铜铝行业案例和报告期，允许覆盖铜铝生产商及加工商。"
+            ],
+            "retained_constraints": [
+              "保留铜铝价格、供给约束、需求扩张的必要条件。",
+              "保留工业金属业务口径。"
+            ],
+            "proxies": [
+              "日度铜价、铝价、库存、加工费。",
+              "个股铜铝产量或收入占比。",
+              "代理捕捉价格到利润弹性，失效于套保、加工费模式、库存和电力成本。"
+            ],
+            "daily_driver": "每日铜价、铝价及库存。",
+            "cross_section": "各股铜铝产量、自给率、成本与套保不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "金价回落导致贵金属盈利增速从高位回落，金价上行时盈利弹性改善；日度金价可直接刻画，且可按个股黄金产量和收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "金价回落导致贵金属盈利增速从高位回落，金价上行时盈利弹性改善。",
+            "generalized_logic": "用个股黄金产量或收入暴露和日度金价构造盈利弹性；金价上行时贵金属盈利上修，下行时承压。",
+            "removed_constraints": [
+              "解除贵金属行业案例和2Q26窗口，允许覆盖黄金和白银生产商。"
+            ],
+            "retained_constraints": [
+              "保留金价是核心驱动。",
+              "保留贵金属生产或销售业务口径。"
+            ],
+            "proxies": [
+              "日度金价、银价。",
+              "个股黄金产量或收入占比、成本。",
+              "代理捕捉金价到利润弹性，失效于套保、副产品收益和成本滞后。"
+            ],
+            "daily_driver": "每日金价、银价。",
+            "cross_section": "各股金价暴露、产量和成本不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "煤炭供给弹性有限叠加低基数，煤价和利润有支撑，煤炭盈利增长；日度煤价可直接刻画，且可按个股煤炭产量和收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "煤炭供给弹性有限叠加低基数，煤价和利润有支撑，煤炭盈利增长。",
+            "generalized_logic": "用个股煤炭产量或收入暴露和日度煤价构造盈利弹性；供给受限、煤价上行时盈利占优，供给释放或需求走弱时反向。",
+            "removed_constraints": [
+              "解除煤炭行业案例和报告期，允许覆盖煤炭生产商。"
+            ],
+            "retained_constraints": [
+              "保留煤价、供给弹性、低基数影响。",
+              "保留煤炭业务口径。"
+            ],
+            "proxies": [
+              "日度动力煤和焦煤价格、库存、运费。",
+              "个股煤炭产量或收入占比。",
+              "代理捕捉煤价到利润弹性，失效于长协比例、资源税、安全生产和库存。"
+            ],
+            "daily_driver": "每日动力煤和焦煤价格及库存。",
+            "cross_section": "各股煤种、长协比例、成本和产量不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0018",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "资源品价格和供给约束推升上游利润占比，中下游受成本和需求约束改善有限，上下游利润分化；日度资源品价格可直接刻画，且可按个股价值链位置和商品暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "资源品价格和供给约束推升上游利润占比，中下游受成本和需求约束改善有限，上下游利润分化。",
+            "generalized_logic": "用个股价值链位置和商品价格暴露构造相对盈利弹性；商品价格上行时上游占优，中下游成本承压；价格回落时反向。",
+            "removed_constraints": [
+              "解除上游、中游、下游行业利润分配整体案例和报告期，允许覆盖各链条公司。"
+            ],
+            "retained_constraints": [
+              "保留商品价格、供给约束、利润率和ROE传导。",
+              "保留上中下游业务分类。"
+            ],
+            "proxies": [
+              "日度原油、铜、铝、煤、化工品价格。",
+              "个股上游收入占比、成本转嫁能力。",
+              "代理捕捉利润分配，失效于产业链一体化、长协和需求弹性差异。"
+            ],
+            "daily_driver": "每日资源品价格。",
+            "cross_section": "各股链条位置、商品暴露和成本转嫁能力不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0020",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "上游价格和利润率改善推升非金融ROE，中下游利润率偏弱，ROE反弹主要由上游贡献；日度资源品价格可作上游利润率代理，且可按个股上游暴露和ROE形成截面差异。",
+          "generalization": {
+            "core_mechanism": "上游价格和利润率改善推升非金融ROE，中下游利润率偏弱，ROE反弹主要由上游贡献。",
+            "generalized_logic": "用个股ROE、净利润率和上游收入暴露构造盈利质量敞口；上游利润率上行时高暴露股票ROE改善，中下游弱。",
+            "removed_constraints": [
+              "解除A股非金融企业ROE与上游利润率整体案例和报告期，允许覆盖有财务数据的个股。"
+            ],
+            "retained_constraints": [
+              "保留ROE、净利润率、上游价格和利润率传导。",
+              "保留非金融业务口径。"
+            ],
+            "proxies": [
+              "日度资源品价格。",
+              "个股ROE和净利润率低频数据、上游收入占比。",
+              "代理捕捉利润率到ROE，失效于杠杆、周转率和会计口径变化。"
+            ],
+            "daily_driver": "每日资源品价格作为上游利润率代理。",
+            "cross_section": "各股上游暴露、利润率和ROE不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 代码将 COMMODITY_REVENUE_SHARE 整体置为缺失，导致因子全为空，未实现个股商品收入占比的截面差异；需基于 AShareSalesSegment 的 s_segment_item/s_segment_itemcode 与 s_segment_sales、AShareIncome 的 oper_rev，并按 AShareIssuingDatePredict/AShareIncome 的公告可得日取观察日已披露最新报告期，构造资源/商品业务收入占营业收入比例；若业务映射确无依据，应明确报 [MAPPING] 而不是返回全缺失因子。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "HogPriceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "HogPriceExposure",
+            "entity": "具备生猪/畜牧业务收入占比及日行情数据的股票",
+            "family": "HogPriceExposure",
+            "logic": "原文判断是猪价下行压缩养殖利润，畜牧业亏损，农林牧渔盈利大幅下滑。传导机制为猪价上行改善养殖收入和利润，猪价下行时承压。个股差异来自生猪/畜牧收入占比：同一猪价变化下，养殖收入占比越高的股票盈利弹性越大。",
+            "formula": "HOG_REVENUE_SHARE * rolling_sum(HOG_PRICE_BENCHMARK_RET_1D, 20)",
+            "operators": {
+              "ROLLING_SUM": "对公共日收益序列在观察日及前19个交易日窗口内求和，min_periods=15，不分组；窗口内缺失超过5日返回缺失。"
+            },
+            "inputs": {
+              "HOG_REVENUE_SHARE": "个股最近一期已披露主营业务构成中生猪养殖/畜牧业务收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "HOG_PRICE_BENCHMARK_RET_1D": "畜牧业行业日等权收益，小数，日频，收盘可得，公共基准，作为猪价/养殖景气代理；缺失当日不计算。"
+            },
+            "daily_update_variables": [
+              "HOG_PRICE_BENCHMARK_RET_1D"
+            ],
+            "daily_change_mechanism": "每日畜牧业行业收益更新20日累计收益，改变猪价景气代理；个股猪/畜牧收入占比固定低频，高占比股票对猪价变化更敏感。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；基准收益窗口20个交易日，min_periods=15；猪/畜牧收入占比取最新披露报告期；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "以个股生猪/畜牧收入占比乘以畜牧业20日等权收益，横截面比较；行业收益作为猪价日频代理。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文猪价下行导致畜牧业亏损；用畜牧业行业等权收益作为猪价日频代理，未直接使用生猪现货价。",
+              "收入占比来自主营业务构成；养殖、饲料、动保等口径由上游映射；缺失不填充。",
+              "行业收益可能受成本、疫病和压栏影响，不能完全代表猪价；背离时失效。",
+              "不按行业筛选，猪/畜牧收入占比为0的股票信号为0。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日复权收益率和成交额，按观察日收盘可得，用于构造畜牧业行业等权日收益基准。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股行业分类及有效区间，按观察日对齐，用于构造畜牧业公共收益基准。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：生猪养殖/畜牧业务收入及营业收入，按公告可得日对齐，计算猪/畜牧收入占比。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0013"
+            ],
+            "definition_sha256": "0702e61942cd6c9f7e93cb6fbd64f98a3e86fcbcd392cef42b0b0d54b0646d2c"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。",
+                "在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 HOG_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。；在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 HOG_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日复权收益率和成交额，按观察日收盘可得，用于构造畜牧业行业等权日收益基准。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类代码及有效区间，按观察日对齐，用于构造畜牧业公共收益基准。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项收入（s_segment_sales）及报告期，按证券代码和报告期关联，用于识别生猪养殖/畜牧业务收入；公告日和营业收入合计由补充表匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际及更正披露日期，按证券代码和报告期匹配，作为主营业务构成及营业收入合计的公告可得日；禁止用报告期或更新日期代替公告日。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业收入合计数，按证券代码和报告期匹配，并按公告可得日对齐，作为猪/畜牧收入占比的分母。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是猪价下行压缩养殖利润，畜牧业亏损，农林牧渔盈利大幅下滑。传导机制为猪价上行改善养殖收入和利润，猪价下行时承压。个股差异来自生猪/畜牧收入占比：同一猪价变化下，养殖收入占比越高的股票盈利弹性越大。",
+      "formula": "HOG_REVENUE_SHARE * rolling_sum(HOG_PRICE_BENCHMARK_RET_1D, 20)",
+      "daily_update_variables": [
+        "HOG_PRICE_BENCHMARK_RET_1D"
+      ],
+      "daily_change_mechanism": "每日畜牧业行业收益更新20日累计收益，改变猪价景气代理；个股猪/畜牧收入占比固定低频，高占比股票对猪价变化更敏感。",
+      "candidate_ids": [
+        "candidate_0013"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "猪价下行压缩养殖利润，畜牧业亏损，农林牧渔盈利大幅下滑，猪价上行时修复；日度猪价可直接刻画，且可按个股出栏量和收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "猪价下行压缩养殖利润，畜牧业亏损，农林牧渔盈利大幅下滑，猪价上行时修复。",
+            "generalized_logic": "用个股生猪出栏或收入暴露和日度猪价构造盈利弹性；猪价上行时养殖盈利改善，下行时承压。",
+            "removed_constraints": [
+              "解除农林牧渔与畜牧业案例和报告期，允许覆盖生猪养殖、饲料、动保等公司。"
+            ],
+            "retained_constraints": [
+              "保留猪价、养殖成本、出栏量是核心驱动。",
+              "保留养殖业务口径。"
+            ],
+            "proxies": [
+              "日度生猪价格、仔猪价格、饲料成本。",
+              "个股出栏量或收入占比。",
+              "代理捕捉猪价到利润，失效于成本滞后、疫病、压栏和期货套保。"
+            ],
+            "daily_driver": "每日生猪价格。",
+            "cross_section": "各股出栏量、成本、养殖结构和区域不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 代码以\"行业名称/业务口径无法确认\"为由整体放弃计算，但畜牧业行业分类及生猪养殖/畜牧业务分部口径属于定义明确要求的必要业务映射，须按上游 Wind 标准映射实现；若确有字段或映射缺失，应给出具体的、有依据的映射缺口说明并仅对受影响部分缺失，而非全表置 NaN。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "ShippingFreightFuelExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ShippingFreightFuelExposure",
+            "entity": "具备航运或航空业务收入占比及日行情数据的股票",
+            "family": "TransportFreightFuelExposure",
+            "logic": "原文判断是交运内部航运与航空分化：运价上行改善航运收入利润，航空亏损拖累交运盈利。传导机制为运价上行提高航运收入与利润，燃油成本上行或需求偏弱压制航空盈利。个股差异来自航运和航空收入占比：航运收入占比越高，对运价上行的盈利弹性越大；航空收入占比越高，对燃油成本上行的压力越大。",
+            "formula": "SHIPPING_REVENUE_SHARE * rolling_sum(SHIPPING_FREIGHT_BENCHMARK_RET_1D, 20) - AIRLINE_REVENUE_SHARE * rolling_sum(ENERGY_COST_BENCHMARK_RET_1D, 20)",
+            "operators": {
+              "ROLLING_SUM": "对公共日收益序列在观察日及前19个交易日窗口内求和，min_periods=15，不分组；窗口内缺失超过5日返回缺失。"
+            },
+            "inputs": {
+              "SHIPPING_REVENUE_SHARE": "个股最近一期已披露主营业务构成中航运业务收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "AIRLINE_REVENUE_SHARE": "个股最近一期已披露主营业务构成中航空业务收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "SHIPPING_FREIGHT_BENCHMARK_RET_1D": "航运业日等权收益，小数，日频，收盘可得，公共基准；由行业分类与个股日行情等权复合，缺失当日不计算。",
+              "ENERGY_COST_BENCHMARK_RET_1D": "能源业日等权收益，小数，日频，收盘可得，公共基准，作为航空燃油成本代理；缺失当日不计算。"
+            },
+            "daily_update_variables": [
+              "SHIPPING_FREIGHT_BENCHMARK_RET_1D",
+              "ENERGY_COST_BENCHMARK_RET_1D"
+            ],
+            "daily_change_mechanism": "每日航运业和能源业等权收益更新20日累计收益，改变航运收入弹性和航空燃油成本压力；个股业务占比固定低频，高航运占比受益于运价上行，高航空占比受损于能源成本上行。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；基准收益窗口20个交易日，min_periods=15；收入占比取最新披露报告期；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "以航运收入占比乘航运业20日收益减去航空收入占比乘能源业20日收益，横截面比较；航运业收益代理运价，能源业收益代理燃油成本。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文航运受运价上行改善、航空亏损拖累交运；用行业等权收益代理运价和燃油成本，未直接使用BDI/SCFI或油价。",
+              "业务收入占比来自主营业务构成；航运、航空口径由上游按公司披露映射；缺失不填充。",
+              "行业收益可能受市场情绪影响，不能完全代表运价/油价；背离时失效。",
+              "不按行业筛选，业务占比为0的股票对应项为0。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日复权收益率和成交额，按观察日收盘可得，用于构造航运业、能源业等权日收益基准。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股行业分类及有效区间，按观察日对齐，用于构造航运业和能源业公共行业收益基准。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：航运业务收入、航空业务收入及营业收入，按公告可得日对齐，计算航运和航空收入占比。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "955af1c4fe3f4a4dba4d847b7f4c2d538f03667466e243521f45e9e5d0cc4638"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。",
+                "在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 SHIPPING_REVENUE_SHARE 和 AIRLINE_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。；在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 SHIPPING_REVENUE_SHARE 和 AIRLINE_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日复权收益率和成交额，按观察日收盘可得，用于构造航运业、能源业等权日收益基准。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类代码及有效区间，按观察日对齐，用于构造航运业和能源业公共行业收益基准。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项收入（s_segment_sales）及报告期，按证券代码和报告期关联，用于识别航运业务收入、航空业务收入；公告日和营业收入合计由补充表匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际及更正披露日期，按证券代码和报告期匹配，作为主营业务构成及营业收入合计的公告可得日；禁止用报告期或更新日期代替公告日。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业收入合计数，按证券代码和报告期匹配，并按公告可得日对齐，作为航运和航空收入占比的分母。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是交运内部航运与航空分化：运价上行改善航运收入利润，航空亏损拖累交运盈利。传导机制为运价上行提高航运收入与利润，燃油成本上行或需求偏弱压制航空盈利。个股差异来自航运和航空收入占比：航运收入占比越高，对运价上行的盈利弹性越大；航空收入占比越高，对燃油成本上行的压力越大。",
+      "formula": "SHIPPING_REVENUE_SHARE * rolling_sum(SHIPPING_FREIGHT_BENCHMARK_RET_1D, 20) - AIRLINE_REVENUE_SHARE * rolling_sum(ENERGY_COST_BENCHMARK_RET_1D, 20)",
+      "daily_update_variables": [
+        "SHIPPING_FREIGHT_BENCHMARK_RET_1D",
+        "ENERGY_COST_BENCHMARK_RET_1D"
+      ],
+      "daily_change_mechanism": "每日航运业和能源业等权收益更新20日累计收益，改变航运收入弹性和航空燃油成本压力；个股业务占比固定低频，高航运占比受益于运价上行，高航空占比受损于能源成本上行。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "运价上行改善航运收入利润，航空亏损拖累交运盈利，航运与航空分化；日度运价和油价可直接刻画，且可按个股航运或航空业务暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "运价上行改善航运收入利润，航空亏损拖累交运盈利，航运与航空分化。",
+            "generalized_logic": "用个股运价和油价暴露构造盈利弹性；运价上行时航运盈利占优，航空受油价和需求影响；运价或油价逆转时反向。",
+            "removed_constraints": [
+              "解除交通运输中的航运与航空案例和报告期，允许覆盖航运、航空及物流公司。"
+            ],
+            "retained_constraints": [
+              "保留运价、油价、需求是核心驱动。",
+              "保留运输业务口径。"
+            ],
+            "proxies": [
+              "日度BDI、SCFI、集运指数、油价。",
+              "航空客座率低频数据辅助。",
+              "个股运价和燃油成本暴露。",
+              "代理捕捉运价到利润和油价到成本，失效于长协运价、套保和航线结构。"
+            ],
+            "daily_driver": "每日运价指数和油价。",
+            "cross_section": "各股航运或航空业务占比、运价和燃油暴露不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少 wind_ind_code 到航运/能源行业的必要映射，当前实现将两类基准收益直接置为缺失，导致日频驱动未参与计算且因子全为缺失；需补充该映射并基于行业成分与个股日行情等权复合日收益，再按20日窗口求和。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "ThermalPowerSparkSpread",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ThermalPowerSparkSpread",
+            "entity": "具备火电业务收入占比及日行情数据的股票",
+            "family": "PowerSparkSpread",
+            "logic": "原文判断是火电点火价差收窄压缩火电利润，拖累电力及公用事业盈利。传导机制为电价上行或煤价下行扩大点火价差，改善火电盈利；价差收窄时承压。个股差异来自火电收入占比：同一价差变化下，火电收入占比越高的股票盈利弹性越大。",
+            "formula": "THERMAL_POWER_REVENUE_SHARE * (rolling_sum(POWER_PRICE_BENCHMARK_RET_1D, 20) - rolling_sum(COAL_COST_BENCHMARK_RET_1D, 20))",
+            "operators": {
+              "ROLLING_SUM": "对公共日收益序列在观察日及前19个交易日窗口内求和，min_periods=15，不分组；窗口内缺失超过5日返回缺失。"
+            },
+            "inputs": {
+              "THERMAL_POWER_REVENUE_SHARE": "个股最近一期已披露主营业务构成中火电业务收入占营业收入比例，小数，低频，按公告可得日对齐；缺失则该股当日不计算。",
+              "POWER_PRICE_BENCHMARK_RET_1D": "电力及公用事业行业日等权收益，小数，日频，收盘可得，公共基准，作为电价/电力景气代理；缺失当日不计算。",
+              "COAL_COST_BENCHMARK_RET_1D": "煤炭行业日等权收益，小数，日频，收盘可得，公共基准，作为燃料成本代理；缺失当日不计算。"
+            },
+            "daily_update_variables": [
+              "POWER_PRICE_BENCHMARK_RET_1D",
+              "COAL_COST_BENCHMARK_RET_1D"
+            ],
+            "daily_change_mechanism": "每日电力行业和煤炭行业收益更新20日累计值，改变点火价差代理；火电收入占比固定低频，高占比股票对价差变化更敏感。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；基准收益窗口20个交易日，min_periods=15；火电收入占比取最新披露报告期；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "以火电收入占比乘以电力行业20日收益与煤炭行业20日收益之差，横截面比较；价差扩大时高火电暴露股票信号更高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文火电点火价差收窄拖累公用事业盈利；用电力行业收益减煤炭行业收益作为点火价差日频代理，未直接使用电价和煤价。",
+              "火电收入占比来自主营业务构成；缺失不填充。",
+              "电价管制、长协煤比例和容量电价会使行业收益与点火价差背离。",
+              "不按行业筛选，火电收入占比为0的股票信号为0。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日复权收益率和成交额，按观察日收盘可得，用于构造电力及公用事业、煤炭行业等权日收益基准。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股行业分类及有效区间，按观察日对齐，用于构造电力及公用事业和煤炭行业公共收益基准。"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成：火电业务收入及营业收入，按公告可得日对齐，计算火电收入占比。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "e8eded540da002977c5ed756ec0fefef9e8063d8f437113037d0214f0f1c769c"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。",
+                "在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 THERMAL_POWER_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：在 wind_catalog 的 AShareSalesSegment 中未提供公告日/实际可得日期字段，无法按公告可得日对齐最近一期已披露主营业务构成；report_period 不能替代公告日，opdate 为更新日期不能使用。；在 wind_catalog 的 AShareSalesSegment 中未提供营业收入合计数（分母）字段，无法计算 THERMAL_POWER_REVENUE_SHARE；仅有分项主营业务收入 s_segment_sales。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日复权收益率和成交额，按观察日收盘可得，用于构造电力及公用事业、煤炭行业等权日收益基准。"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类代码及有效区间，按观察日对齐，用于构造电力及公用事业和煤炭行业公共收益基准。"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成分项收入（s_segment_sales）及报告期，按证券代码和报告期关联，用于识别火电业务收入；公告日和营业收入合计由补充表匹配。"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际及更正披露日期，按证券代码和报告期匹配，作为主营业务构成及营业收入合计的公告可得日；禁止用报告期或更新日期代替公告日。"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "同一报告期营业收入合计数，按证券代码和报告期匹配，并按公告可得日对齐，作为火电收入占比的分母。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是火电点火价差收窄压缩火电利润，拖累电力及公用事业盈利。传导机制为电价上行或煤价下行扩大点火价差，改善火电盈利；价差收窄时承压。个股差异来自火电收入占比：同一价差变化下，火电收入占比越高的股票盈利弹性越大。",
+      "formula": "THERMAL_POWER_REVENUE_SHARE * (rolling_sum(POWER_PRICE_BENCHMARK_RET_1D, 20) - rolling_sum(COAL_COST_BENCHMARK_RET_1D, 20))",
+      "daily_update_variables": [
+        "POWER_PRICE_BENCHMARK_RET_1D",
+        "COAL_COST_BENCHMARK_RET_1D"
+      ],
+      "daily_change_mechanism": "每日电力行业和煤炭行业收益更新20日累计值，改变点火价差代理；火电收入占比固定低频，高占比股票对价差变化更敏感。",
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "火电点火价差收窄压缩火电利润，拖累电力及公用事业盈利，价差扩大时修复；日度煤价和电价代理可直接刻画，且可按个股火电装机或收入暴露形成截面差异。",
+          "generalization": {
+            "core_mechanism": "火电点火价差收窄压缩火电利润，拖累电力及公用事业盈利，价差扩大时修复。",
+            "generalized_logic": "用个股火电容量或收入暴露和日度煤价、电价构造点火价差敞口；煤价下行或电价上行时火电盈利改善，价差收窄时承压。",
+            "removed_constraints": [
+              "解除火电与电力及公用事业案例和报告期，允许覆盖火电、水电、新能源运营商。"
+            ],
+            "retained_constraints": [
+              "保留点火价差、煤价、电价是核心驱动。",
+              "保留火电业务口径。"
+            ],
+            "proxies": [
+              "日度动力煤价格、电价或代理电价。",
+              "利用小时低频数据辅助。",
+              "个股火电装机或收入占比。",
+              "代理捕捉价差到利润，失效于电价管制、长协煤比例和容量电价。"
+            ],
+            "daily_driver": "每日动力煤价格及电价代理。",
+            "cross_section": "各股火电装机、煤电占比和电价机制不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少行业名称到 wind_ind_code 的映射，代码将 POWER_PRICE_BENCHMARK_RET_1D 与 COAL_COST_BENCHMARK_RET_1D 整列置为缺失，导致 spread 与 factor 全为缺失、无任何截面差异；需补充行业名称或明确的行业编码映射，并据此用行业分类与日行情构造电力及公用事业、煤炭两个行业的等权日收益及 20 日滚动和，而不是让核心日频驱动整体失效。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "50e685871427a34eab874c11bcbba1be97bb049928b6c4d86a261ce667eff4ea",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T080404_711214Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "50e685871427a34eab874c11bcbba1be97bb049928b6c4d86a261ce667eff4ea",
+    "source_line_count": 1383,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 12,
+    "Semantic_Review": 12,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399665_1788171605000_2332023860372124806.md",
+  "source_index": 345
+}

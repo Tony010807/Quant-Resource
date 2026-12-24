@@ -1,0 +1,174 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  87_eef117d59022000_9055332756472183815.md
+研报编号  467 / 500
+开始时间  2026-12-19 19:17:28
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[19:17:28] 原文读取完成  17,669 字符（全文读取）
+[19:19:00] Discover  进入审核 15 个
+[19:21:12] Generalize_Review  审核通过 14 个
+[19:22:57] Quantify  完成量化 3 个
+
+最终因子
+  01. ComputeInfrastructureOrderExposure
+  02. InfrastructureContractExposure
+  03. RealEstateFinancingExitExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  328.43 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+
+[通过] 第 1 组 · 2 个因子 · 4 张表
+  因子：ComputeInfrastructureOrderExposure, InfrastructureContractExposure
+  表名：AShareEODDerivativeIndicator, AShareIssuingDatePredict, AShareMajorEvent,
+        AShareSalesSegment
+
+[通过] 第 2 组 · 1 个因子 · 5 张表
+  因子：RealEstateFinancingExitExposure
+  表名：AShareBalanceSheet, AShareEODDerivativeIndicator, AShareIssuingDatePredict,
+        AShareMergersAcquisitions, AShareSEO
+
+[自动分组] 3 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 2 个因子
+
+  ComputeInfrastructureOrderExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareEODDerivativeIndicator、AShareSalesSegment
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少IDC_COMPUTE_ORDER_EVENT_AMOUNT：候选表AShareMajorEvent在给定目录中未提供结构化的算力/IDC订单、中标或开工事件金额字段；s_event_content为事件文本，不能替代数值金额字段。；缺少COMPUTE_INFRASTRUCTURE_REVENUE_SHARE的可得时点：候选表AShareSalesSegment仅有report_period，未提供公告日或实际可得日字段，无法按观察日对齐最新已披露分部收入占比。
+      补选后：AShareMajorEvent、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareSalesSegment、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少IDC_COMPUTE_ORDER_EVENT_AMOUNT：AShareMajorEvent 未提供结构化的算力/IDC订单、中标或开工事件金额字段；s_event_content 为事件文本，不能替代数值金额字段。；AShareCompanyfilings 仅有公告标题/摘要文本，不能作为结构化事件金额字段。
+
+    [方案 2/3] Quantify ✓
+      调整：将不可得的结构化订单金额替换为按披露日识别的算力或IDC订单、中标或开工事件计数，保留订单需求传导与收入占比缩放；用AShareIssuingDatePredict的实际披露日对齐分部收入占比，解决前视和时点缺失；不再要求结构化金额字段。
+      候选表：AShareMajorEvent、AShareEODDerivativeIndicator、AShareSalesSegment、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  InfrastructureContractExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareEODDerivativeIndicator、AShareSalesSegment
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少INFRA_PROJECT_EVENT_AMOUNT：候选表AShareMajorEvent在给定目录中未提供结构化的重大基础设施合同、中标或开工事件金额字段；s_event_content为事件文本，不能替代数值金额字段。；缺少INFRASTRUCTURE_REVENUE_SHARE的可得时点：候选表AShareSalesSegment仅有report_period，未提供公告日或实际可得日字段，无法按观察日对齐最新已披露分部收入占比。
+      补选后：AShareMajorEvent、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareSalesSegment、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少INFRA_PROJECT_EVENT_AMOUNT：AShareMajorEvent 未提供结构化的重大基础设施合同、中标或开工事件金额字段；s_event_content 为事件文本，不能替代数值金额字段。；AShareCompanyfilings 仅有公告标题/摘要文本，不能作为结构化事件金额字段。
+
+    [方案 2/3] Quantify ✓
+      调整：针对上一轮缺口：不再要求结构化合同金额，改用AShareMajorEvent中可识别的基础设施合同/中标/开工事件计数作为订单流频率代理；分部收入占比通过AShareSalesSegment报告期与AShareIssuingDatePredict实际披露日对齐，缺失披露日则置缺失，避免前视。保留原机制、名称和candidate_0012。
+      候选表：AShareMajorEvent、AShareEODDerivativeIndicator、AShareSalesSegment、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  RealEstateFinancingExitExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSEO、AShareMergersAcquisitions、AShareMajorEvent、AShareEODDerivativeIndicator、AShareBalanceSheet、AShareSalesSegment
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少REIT_EVENT_AMOUNT：候选表AShareMajorEvent在给定目录中未提供结构化的REIT发行、资产退出或涉房资产注入事件金额字段；s_event_content为事件文本，不能替代数值金额字段。；缺少RESIDENTIAL_DEVELOPMENT_REVENUE_SHARE的可得时点：候选表AShareSalesSegment仅有report_period，未提供公告日或实际可得日字段，无法按观察日对齐最新已披露分部收入占比。
+      补选后：AShareSEO、AShareMergersAcquisitions、AShareMajorEvent、AShareCompanyfilings、AShareEODDerivativeIndicator、AShareBalanceSheet、AShareSalesSegment、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少REIT_EVENT_AMOUNT：AShareMajorEvent 未提供结构化的REIT发行、资产退出或涉房资产注入事件金额字段；s_event_content 为事件文本，不能替代数值金额字段。；AShareCompanyfilings 仅有公告标题/摘要文本，不能作为结构化REIT事件金额字段。；AShareSEO 与 AShareMergersAcquisitions 可提供SEO/MA金额，但REIT金额缺失使公式无法完整重建。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 removes REIT_EVENT_AMOUNT and RESIDENTIAL_DEVELOPMENT_REVENUE_SHARE because previous Wind_Mapping showed no structured REIT amount and no announcement-date field for segment revenue. The revised formula uses only observable SEO and M&A event amounts, daily float market cap, and latest disclosed cash/short-term debt coverage; AShareIssuingDatePredict is added to align financial statements by actual disclosure date. This preserves the financing/exit-channel mechanism while avoiding unavaila…
+      候选表：AShareSEO、AShareMergersAcquisitions、AShareEODDerivativeIndicator、AShareBalanceSheet、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 0｜重构通过 3｜跳过 0｜失败 0
+[阶段耗时] 374.87 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] ComputeInfrastructureOrderExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  846.40 秒
+
+[因子 2/3] InfrastructureContractExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] InfrastructureContractExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  580.60 秒
+
+[因子 3/3] RealEstateFinancingExitExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] RealEstateFinancingExitExposure  字段映射  ReviewBlocked: AShareBalanceSheet 的 statement_type 未按业务口径筛选，多个报表类型并存时按行序保留最后一条，可能混用合并/母公司报表；需明确并应用 statement_type 映射，否则应报缺失映射。
+  因子耗时  1324.78 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2751.96 秒
+
+四、全量因子计算
+================================================================
+[22:25:47] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] ComputeInfrastructureOrderExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareMajorEvent__s_event_anncedate
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareIssuingDatePredict__s_stm_actual_issuingdate
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 4,958,475 行  缺失率 40.67%  最高同值占比 100.00%
+  数据读取  2.42 秒（含缓存）
+  输出文件  ComputeInfrastructureOrderExposure_factor_values.parquet  8,357,980 行
+  Python 计算  54.048 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  72.19 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 15  审核通过 14  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 304,700  输出 593,792  合计 898,492
+  总耗时      11371.06 秒
+================================================================

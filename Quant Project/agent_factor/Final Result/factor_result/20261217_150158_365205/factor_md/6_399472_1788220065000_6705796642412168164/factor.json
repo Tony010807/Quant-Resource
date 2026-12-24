@@ -1,0 +1,821 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 4,
+    "sql": 2,
+    "first": 0,
+    "retried": 2,
+    "daily_rejected": 8,
+    "started": 1797664330.2735882,
+    "tokens": "输入 112,918  输出 215,002  合计 327,920"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "锦泓集团 TW 品牌线上渠道定价策略（线上线下同款同价、新品折扣率）",
+      "mechanism": "原文明确说明，线上收入同比-11% 的主因是公司提高新品折扣率、推动线上线下同款同价，从而影响线上短期收入；即定价与渠道一体化策略以短期线上收入为代价。",
+      "causal_chain": "投资判断：线上收入下滑部分来自公司主动的定价与渠道一体化调整，并非单纯需求恶化 → 传导路径：提高新品折扣率、推行线上线下同款同价 → 线上价格竞争力/促销力度变化，短期线上成交减少 → 预期投资含义：需要区分主动渠道调整导致的线上下滑与需求端下滑，并观察该策略对毛利率和品牌定价的后续影响。",
+      "observable_variables": [
+        "TW 线上收入同比增速",
+        "新品折扣率",
+        "线上线下同款同价执行情况",
+        "整体毛利率与 TW 毛利率",
+        "线上收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s28"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“提高新品折扣率、推行线上线下同款同价→短期线上成交减少但可能保护品牌定价和毛利率”的投资传导；可用每日电商SKU价格、折扣率和线上线下价差刻画信号，且不同消费公司折扣深度与价格一体化程度存在截面差异。",
+      "generalization": {
+        "core_mechanism": "提高折扣深度或推行线上线下同款同价，会短期压降线上成交，但可能保护品牌定价和毛利率。",
+        "generalized_logic": "适用于有线上SKU价格和折扣数据的消费/零售公司，用每日SKU折扣率、线上线下载同款价差和促销强度构建截面信号。",
+        "removed_constraints": [
+          "解除对锦泓集团TW品牌的限定，推广到有线上价格披露的消费品牌。"
+        ],
+        "retained_constraints": [
+          "必须获取可比SKU的每日价格、折扣和线上销售数据；否则无法区分主动定价调整与需求下滑。"
+        ],
+        "proxies": [
+          "每日电商平台SKU折扣率、划线价与实际成交价差、线上线下同款价差、促销标签；局限是覆盖不全、产品结构变化和季节性促销扰动。"
+        ],
+        "daily_driver": "每日SKU折扣深度、线上线下载同款价差和促销强度的变化。",
+        "cross_section": "各公司平均折扣深度、线上线下载价差和促销强度相对同业的差异。"
+      }
+    },
+    {
+      "entity": "锦泓集团盈利预测的收入与利润非对称调整",
+      "mechanism": "原文盈利预测调整表显示，2026E 营业收入由 4,489 百万元下调 6.6% 至 4,194 百万元、2027E 同样下调 6.6%，但归属母公司净利润仅下调 0.2%/0.6%，毛利率小幅上调 0.1ppt；正文称“基本维持 26/27 年盈利预测”。即收入下修被毛利率与费用/财务费用改善抵消，利润对收入下修不敏感。",
+      "causal_chain": "投资判断：收入承压但利润预测基本维持，利润端具备抗压性 → 传导路径：收入预测下修同时毛利率小幅上修、财务费用大幅下降，使净利润预测几乎不变 → 净利润增速高于收入增速 → 预期投资含义：跟踪收入预测调整与净利润预测调整的偏离，可作为判断利润弹性来源与预测可靠性的观测角度。",
+      "observable_variables": [
+        "营业收入预测调整幅度",
+        "归属母公司净利润预测调整幅度",
+        "毛利率预测调整幅度",
+        "财务费用预测值",
+        "营业收入增速与净利润增速之差"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s43"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s29"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“收入预测下修但毛利率和财务费用改善对冲→利润预测基本维持→利润端抗压”的传导；可用每日分析师一致预期收入修正与EPS修正的偏离构造信号，且不同股票的收入-利润修正不对称程度存在截面差异。",
+      "generalization": {
+        "core_mechanism": "收入预测下修若被毛利率、费用或财务费用改善抵消，利润预测保持稳定，反映利润端抗压能力。",
+        "generalized_logic": "适用于有分析师覆盖和一致预期的股票，用每日收入预测修正率与EPS预测修正率的偏离构建截面信号。",
+        "removed_constraints": [
+          "解除对锦泓集团单一盈利预测表的限定，推广到有共识预测的股票。"
+        ],
+        "retained_constraints": [
+          "必须有可比的收入与利润一致预期及更新频率；否则无法计算修正偏离。"
+        ],
+        "proxies": [
+          "一致预期收入修正率、EPS修正率、两者差值、毛利率或财务费用预测变化；局限是分析师覆盖偏差、预测更新滞后和口径不一致。"
+        ],
+        "daily_driver": "每日分析师一致预期收入和EPS修正的新增信息。",
+        "cross_section": "各股票收入下修与利润下修的偏离程度不同。"
+      }
+    },
+    {
+      "entity": "锦泓集团相对可比公司的估值折价（休闲服装板块）",
+      "mechanism": "原文可比公司估值表将锦泓集团与森马服饰、太平鸟、歌力思、江南布衣等休闲服装公司并列给出 2025A/2026E/2027E 的 P/E，锦泓 2026E P/E 为 9.4 倍，低于多数休闲板块可比公司；结合目标价对应 11/10 倍 P/E，隐含以可比公司估值作为定价参照。",
+      "causal_chain": "投资判断：在维持跑赢行业的框架下，以可比公司估值作为相对定价参照 → 传导路径：锦泓当前 P/E 相对休闲服装可比公司存在折价，目标倍数向行业中枢靠拢 → 若折价收敛则存在估值修复空间，若行业中枢继续下移则折价难以收敛 → 预期投资含义：相对 P/E 折价幅度与可比公司估值变化是判断相对收益的观测变量。",
+      "observable_variables": [
+        "锦泓集团 2026E/2027E P/E",
+        "休闲服装可比公司 2026E/2027E P/E",
+        "可比公司 P/E 中位数",
+        "锦泓相对可比公司的 P/E 折价幅度",
+        "可比公司收盘价与盈利预测"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s56"
+        },
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以可比公司P/E和目标倍数作为相对定价参照，具备“个股相对行业估值折价→若向行业中枢收敛则存在相对收益”的投资传导；个股P/E、行业中位P/E和一致预期均可日频更新，且不同股票的相对折价幅度存在截面差异。",
+      "generalization": {
+        "core_mechanism": "个股相对同行业可比公司的估值折价，若向行业估值中枢收敛，可能带来相对收益。",
+        "generalized_logic": "适用于有正盈利和一致预期的股票，用个股P/E或EV/EBITDA相对行业中位数的折价或历史百分位构建截面信号。",
+        "removed_constraints": [
+          "解除对锦泓集团及休闲服装样本的限定，推广到同行业有估值数据的股票。"
+        ],
+        "retained_constraints": [
+          "必须使用同口径盈利预测和行业分类；亏损、预测缺失或估值口径不可比股票不纳入。"
+        ],
+        "proxies": [
+          "相对P/E折价、相对P/B折价、行业中位数P/E；局限是行业分类与会计口径差异，折价也可能反映基本面风险。"
+        ],
+        "daily_driver": "每日股价与一致预期变化导致个股相对行业估值折价变化。",
+        "cross_section": "各股票相对行业中位估值的折价幅度不同。"
+      }
+    },
+    {
+      "entity": "锦泓集团品牌零售趋势与行业零售恢复",
+      "mechanism": "原文称 8 月以来品牌整体企稳，并预计 TW 渠道调整带动下半年经营好转、VG 收入降幅继续缩窄、元先新博物馆和 IP 授权持续贡献增量；风险部分明确列出零售恢复不及预期、渠道优化不及预期、新业务拓展不及预期。即品牌零售景气与公司渠道/新业务执行是决定业绩兑现的两类驱动。",
+      "causal_chain": "投资判断：2H26 经营好转依赖品牌零售企稳与渠道、新业务推进 → 传导路径：终端零售恢复带动流水与收入，渠道优化与新业务按计划落地贡献增量；若零售恢复或渠道优化不及预期则收入继续承压 → 预期投资含义：月度终端流水/零售景气与开店、新馆、授权等执行进度是判断预测能否兑现的前置变量。",
+      "observable_variables": [
+        "品牌月度零售流水",
+        "服装类社会消费品零售额增速",
+        "渠道优化执行进度",
+        "新业务（博物馆新馆、IP 授权）拓展进度",
+        "公司季度收入同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s20"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“终端零售企稳与渠道优化/新业务执行→品牌收入兑现”的投资传导；可用每日电商GMV、门店客流或搜索热度等高频代理刻画品牌零售趋势，月度社零辅助，且各品牌对零售恢复的敞口和执行进度存在截面差异。",
+      "generalization": {
+        "core_mechanism": "终端零售景气恢复与公司渠道优化、新业务执行共同决定品牌收入兑现。",
+        "generalized_logic": "适用于有高频零售代理的消费品牌，用每日电商GMV、门店客流、搜索热度或月度社零构建品牌零售趋势信号。",
+        "removed_constraints": [
+          "解除对锦泓集团及特定品牌的限定，推广到有高频销售代理的消费公司。"
+        ],
+        "retained_constraints": [
+          "必须有与品牌销售直接相关的高频数据或可验证的零售暴露；否则只剩宏观共同值。"
+        ],
+        "proxies": [
+          "每日电商平台GMV或排名、门店客流、搜索指数、月度服装社零；局限是线上覆盖不全、促销扰动和代理误差。"
+        ],
+        "daily_driver": "每日品牌销售、客流或搜索热度的新增变化，以及零售景气新增信息。",
+        "cross_section": "各品牌每日销售增长、客流或对零售恢复的敞口差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文认为，TW 渠道调整深化体现为新开旗舰店及复合店，且“新业态店效显著高于传统门店”，因此门店结构向新业态切换可以提升单店产出并带动线下收入增长；公司预计 TW 渠道调整有望带动下半年经营好转。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“门店结构升级→新业态店效更高→线下收入提升”的投资传导，且可推广到有门店业态数据的零售公司；但旗舰店/复合店开店与店效属于季度或稀疏事件数据，日频只能依赖陈旧门店数、插值或稀疏开业公告，无法形成稳定的每日新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文指出 IP 授权收入同比+22.6% 至 0.14 亿元，主要受家纺、家居服及童鞋等品类扩张，以及精细化授权管理推动；即授权品类扩张与授权管理精细化是 IP 授权收入高增的驱动，并被列为持续贡献增量的业务。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“IP授权品类扩张与精细化授权管理→高毛利授权收入增长”的投资传导，且可在有IP授权业务的公司间比较；但授权收入、授权品类和新签被授权方属于季度披露或稀疏事件，新增授权公告不足以形成稳定的每日新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文指出 2Q26 VG 收入同比-0.2%，下滑幅度较 1Q 继续收窄，主因公司通过聚焦核心品类、升级核心门店提升经营质量；同时 VG 毛利率有所提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“聚焦核心品类、升级核心门店→经营质量与毛利率改善→收入降幅收窄”的投资传导，且可推广到有门店和品类数据的服装零售公司；但核心品类占比、门店升级数量和分品牌毛利率均为季度披露，无法构造每日新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文指出 2Q26 元先收入同比-4.2%，主因 B 端客户订单确认错期影响，并预计 2H26 博物馆新馆开业有望贡献增量；即收入波动来自订单确认节奏，而新馆开业是后续增量来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的元先收入波动来自B端客户订单确认错期，后续增量依赖公司专属博物馆新馆开业；订单确认时点和新馆开业均非每日可复用的通用观测，且该机制高度依赖单一公司的B端订单与场馆事件，难以形成同日可比截面，故日频和截面均不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文指出 2Q26 财务费用率同比-0.3ppt，主因贷款减少及贷款成本降低；财务预测表中财务费用由 2025A 的 0.79 亿元降至 2026E 的 0.37 亿元、2027E 的 0.24 亿元，同时短期借款与长期借款和应付债券下降，说明降杠杆与融资成本下行将释放利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“偿还借款、降低贷款成本→财务费用率下降→归母净利率增厚”的投资传导，且可用不同公司有息负债率和融资成本差异做截面比较；但有息负债规模和实际贷款成本主要为季度或合同数据，日频仅利率变化不能直接刻画公司降杠杆，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文指出 2Q26 政府补助 2,644 万元（对比 1H25 其他收益 256 万元），并明确将“政府补助增厚利润”与毛利率提升、财务费用优化并列为 2Q26 归母净利率同比+1.3ppt 至 4.1% 的原因。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“政府补助计入其他收益→直接增厚净利润，但可持续性低”的盈利质量判断；但补助金额和其他收益主要为季度披露或非定期公告，无法形成每日新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文指出 2Q26 整体毛利率同比+0.2ppt 至 67.6%，其中 TW 毛利率略有下滑、VG 毛利率有所提升；即整体毛利率是分品牌毛利率反向变动的净结果，品牌结构决定整体毛利率方向。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文只是将整体毛利率变动拆分为TW与VG分品牌毛利率的反向变化，属于事后会计分解，没有给出明确的未来投资判断、可检验传导或预期收益含义；且分品牌毛利率为季度数据，无法形成日频信号，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文指出 2Q26 销售/管理费用率同比+0.5/+1.1ppt，同时毛利率仅小幅提升、财务费用率下降与政府补助增厚利润；即费用率上升对利润形成对冲，净利率改善主要不来自经营费用效率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“销售/管理费用率上升侵蚀毛利改善→净利率改善更多依赖财务费用和政府补助→盈利质量需拆分”的投资传导；但费用率、营业利润率和净利率均为季度披露，无法构造每日新增观测，故日频不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文称考虑行业估值中枢下行及集团收入仍有一定压力，下调目标价 17% 至 9.76 元，对应 26/27 年 11/10 倍 P/E，较当前股价有 21% 上行空间，并维持跑赢行业评级；即目标估值倍数锚定行业估值中枢，行业中枢下移会压缩目标价，而当前 9/8 倍 P/E 与目标倍数之差构成上行空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选主要是目标价和评级的推导：行业估值中枢下行导致分析师下调目标P/E与目标价，属于估值结论而非可复用的公司经营机制；目标P/E是分析师设定值，不能直接作为每日截面原始变量，否则是在复刻研报估值结论。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0014",
+      "mechanism": "原文公司简介指出公司旗下 VGRASS、元先和 TEENIE WEENIE 三品牌“协调共享、优势互补，共同推动公司创新发展”，正文按 TW、VG、元先分品牌披露 2Q26 收入增速（-4%/-0.2%/-4.2%），即公司整体收入是分品牌增速的加权结果，品牌结构决定整体收入弹性。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文只是说明公司整体收入是TW、VG、元先分品牌收入的加权结果，属于会计恒等分解，没有给出明确的未来投资判断、因果传导或预期收益含义；且分品牌收入按季度披露，无法形成日频信号，故不通过。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文明确说明，线上收入同比-11% 的主因是公司提高新品折扣率、推动线上线下同款同价，从而影响线上短期收入；即定价与渠道一体化策略以短期线上收入为代价。",
+      "reason": "该机制需要每日电商SKU价格、折扣率、划线价与实际成交价差、线上线下载同款价差等高频价格数据，Wind A股表索引中没有对应日频字段；财务毛利率和收入占比为低频且无法识别每日折扣深度或同款同价执行情况，不能构造可检验的日频截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“提高新品折扣率、推行线上线下同款同价→短期线上成交减少但可能保护品牌定价和毛利率”的投资传导；可用每日电商SKU价格、折扣率和线上线下价差刻画信号，且不同消费公司折扣深度与价格一体化程度存在截面差异。",
+          "generalization": {
+            "core_mechanism": "提高折扣深度或推行线上线下同款同价，会短期压降线上成交，但可能保护品牌定价和毛利率。",
+            "generalized_logic": "适用于有线上SKU价格和折扣数据的消费/零售公司，用每日SKU折扣率、线上线下载同款价差和促销强度构建截面信号。",
+            "removed_constraints": [
+              "解除对锦泓集团TW品牌的限定，推广到有线上价格披露的消费品牌。"
+            ],
+            "retained_constraints": [
+              "必须获取可比SKU的每日价格、折扣和线上销售数据；否则无法区分主动定价调整与需求下滑。"
+            ],
+            "proxies": [
+              "每日电商平台SKU折扣率、划线价与实际成交价差、线上线下同款价差、促销标签；局限是覆盖不全、产品结构变化和季节性促销扰动。"
+            ],
+            "daily_driver": "每日SKU折扣深度、线上线下载同款价差和促销强度的变化。",
+            "cross_section": "各公司平均折扣深度、线上线下载价差和促销强度相对同业的差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原文称 8 月以来品牌整体企稳，并预计 TW 渠道调整带动下半年经营好转、VG 收入降幅继续缩窄、元先新博物馆和 IP 授权持续贡献增量；风险部分明确列出零售恢复不及预期、渠道优化不及预期、新业务拓展不及预期。即品牌零售景气与公司渠道/新业务执行是决定业绩兑现的两类驱动。",
+      "reason": "该机制依赖品牌每日电商GMV、门店客流、搜索热度等高频零售代理，Wind A股表索引中没有对应日频数据；月度社零和季度收入为低频共同或滞后信息，无法形成每日更新的个股截面零售趋势信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“终端零售企稳与渠道优化/新业务执行→品牌收入兑现”的投资传导；可用每日电商GMV、门店客流或搜索热度等高频代理刻画品牌零售趋势，月度社零辅助，且各品牌对零售恢复的敞口和执行进度存在截面差异。",
+          "generalization": {
+            "core_mechanism": "终端零售景气恢复与公司渠道优化、新业务执行共同决定品牌收入兑现。",
+            "generalized_logic": "适用于有高频零售代理的消费品牌，用每日电商GMV、门店客流、搜索热度或月度社零构建品牌零售趋势信号。",
+            "removed_constraints": [
+              "解除对锦泓集团及特定品牌的限定，推广到有高频销售代理的消费公司。"
+            ],
+            "retained_constraints": [
+              "必须有与品牌销售直接相关的高频数据或可验证的零售暴露；否则只剩宏观共同值。"
+            ],
+            "proxies": [
+              "每日电商平台GMV或排名、门店客流、搜索指数、月度服装社零；局限是线上覆盖不全、促销扰动和代理误差。"
+            ],
+            "daily_driver": "每日品牌销售、客流或搜索热度的新增变化，以及零售景气新增信息。",
+            "cross_section": "各品牌每日销售增长、客流或对零售恢复的敞口差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "ConsensusProfitRevenueRevisionSpread",
+      "entity": "具有至少21个交易日一致预期营业收入和净利润FY1快照且两者均为正的A股股票",
+      "family": "ForecastRevision",
+      "logic": "原文显示营业收入预测下修6.6%而归属母公司净利润预测仅下修0.2%/0.6%，毛利率小幅上修、财务费用下降，利润端对收入下修不敏感。将该机制推广为：每日一致预期净利润FY1修正率高于营业收入FY1修正率的股票，反映利润端抗压或成本费用改善对收入下修的对冲；该偏离在个股间存在截面差异，偏离越大预期相对收益越强。",
+      "formula": "(NET_PROFIT_FY1 / LAG(NET_PROFIT_FY1, 20) - 1) - (REVENUE_FY1 / LAG(REVENUE_FY1, 20) - 1)",
+      "operators": {
+        "LAG": "按股票分组，取20个交易日前同一预测年度的值；min_periods=21；缺失则信号缺失；不填充、不前向回填"
+      },
+      "inputs": {
+        "REVENUE_FY1": "每只股票每日可得的一致预期营业收入（当前预测年度FY1，财报货币，日频快照，按公告/更新时点对齐）",
+        "NET_PROFIT_FY1": "每只股票每日可得的一致预期归属母公司净利润（当前预测年度FY1，财报货币，日频快照，按公告/更新时点对齐）"
+      },
+      "daily_update_variables": [
+        "REVENUE_FY1",
+        "NET_PROFIT_FY1"
+      ],
+      "daily_change_mechanism": "每日一致预期快照更新会改变当前值和20个交易日前值，从而改变净利润修正率与营业收入修正率之差；无更新时沿用当日快照，信号可保持不变。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；使用当日及20个交易日前的一致预期FY1快照，至少21个交易日历史；预测年度取当前FY1。",
+      "comparison": "个股20个交易日一致预期净利润FY1修正率减去营业收入FY1修正率，横截面比较。",
+      "expected_direction": 1,
+      "assumptions": [
+        "一致预期数据按观察日实际可得版本对齐，不使用事后修正值回填。",
+        "仅当FY1营业收入和净利润一致预期均为正时计算比率，否则保留缺失。",
+        "至少需要21个交易日历史快照；分析师覆盖不足或预测年度不明确时保留缺失。",
+        "不将案例公司数值、行业或固定股票池作为计算常量或筛选条件。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareConsensusData",
+          "requirements": [
+            "按股票、交易日和预测年度提供一致预期营业收入与归属母公司净利润的均值/当前值及历史快照",
+            "提供预测更新日期或公告时点，以按观察日实际可得版本对齐",
+            "缺失或分析师覆盖不足时保留缺失"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s43",
+          "line_start": 225,
+          "line_end": 233,
+          "quote": "| 百万人民币| | 2026E| | | 2027E|  |\n| --- | --- | --- | --- | --- | --- | --- |\n| | 调整前| 调整后| 变化| 调整前| 调整后| 变化 |\n| 营业收入| 4,489| 4,194| -6.6%| 4,773| 4,456| -6.6% |\n| 毛利| 3,031| 2,836| -6.4%| 3,204| 2,996| -6.5% |\n| 归属母公司净利润| 296| 296| -0.2%| 339| 337| -0.6% |\n| 毛利率| 67.5%| 67.6%| 0.1ppt| 67.1%| 67.2%| 0.1ppt |\n| 净利润率| 6.6%| | 0.4ppt| | |  |\n> 资料来源：公司公告，中金公司研究部 "
+        },
+        {
+          "source_id": "report_s32",
+          "line_start": 103,
+          "line_end": 103,
+          "quote": "我们基本维持 26/27 年盈利预测 3.0/3.4 亿元，当前股价对应 26/27 年 9/8 倍 P/E。维持跑赢行业评级。考虑行业估值中枢下行及集团收入仍有一定压力，下调目标价 17%至 9.76 元，对应26/27 年 11/10 倍 P/E，较当前股价有 21%的上行空间。 "
+        },
+        {
+          "source_id": "report_s29",
+          "line_start": 79,
+          "line_end": 97,
+          "quote": "| (人民币  百万)| 2024A| 2025A| 2026E| 2027E |\n| --- | --- | --- | --- | --- |\n| 营业收入| 4,395| 4,202| 4,194| 4,456 |\n| 增速| -3.3%| -4.4%| -0.2%| 6.3% |\n| 归属母公司净利润| 306| 226| 296| 337 |\n| 增速| 2.9%| -26.1%| 30.6%| 14.0% |\n| 扣非后净利润| 278| 208| 268| 314 |\n| 增速| 2.8%| -25.0%| 28.5%| 17.5% |\n| 每股净利润| 0.89| 0.66| 0.86| 0.98 |\n| 每股净资产| 10.47| 10.81| 11.46| 12.18 |\n| 每股股利| 0.31| 0.20| 0.26| 0.30 |\n| 每股经营现金流| 2.23| 1.53| 2.11| 2.10 |\n| 市盈率| 9.1| 12.3| 9.4| 8.3 |\n| 市净率| 0.8| 0.7| 0.7| 0.7 |\n| EV/EBITDA| 4.4| 4.5| 3.9| 3.5 |\n| 股息收益率| 3.9%| 2.5%| 3.2%| 3.7% |\n| 平均总资产收益率| 5.3%| 3.9%| 5.3%| 6.0% |\n| 平均净资产收益率| 8.7%| 6.2%| 7.7%| 8.3% |\n## 发展趋势 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“收入预测下修但毛利率和财务费用改善对冲→利润预测基本维持→利润端抗压”的传导；可用每日分析师一致预期收入修正与EPS修正的偏离构造信号，且不同股票的收入-利润修正不对称程度存在截面差异。",
+          "generalization": {
+            "core_mechanism": "收入预测下修若被毛利率、费用或财务费用改善抵消，利润预测保持稳定，反映利润端抗压能力。",
+            "generalized_logic": "适用于有分析师覆盖和一致预期的股票，用每日收入预测修正率与EPS预测修正率的偏离构建截面信号。",
+            "removed_constraints": [
+              "解除对锦泓集团单一盈利预测表的限定，推广到有共识预测的股票。"
+            ],
+            "retained_constraints": [
+              "必须有可比的收入与利润一致预期及更新频率；否则无法计算修正偏离。"
+            ],
+            "proxies": [
+              "一致预期收入修正率、EPS修正率、两者差值、毛利率或财务费用预测变化；局限是分析师覆盖偏差、预测更新滞后和口径不一致。"
+            ],
+            "daily_driver": "每日分析师一致预期收入和EPS修正的新增信息。",
+            "cross_section": "各股票收入下修与利润下修的偏离程度不同。"
+          }
+        }
+      ],
+      "definition_sha256": "b6352a952a15a2fe27bda7c866b1540585092880fcf220c49cdd7c1c77e14ae6",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ConsensusProfitRevenueRevisionSpread",
+            "entity": "具有至少21个交易日一致预期营业收入和净利润FY1快照且两者均为正的A股股票",
+            "family": "ForecastRevision",
+            "logic": "原文显示营业收入预测下修6.6%而归属母公司净利润预测仅下修0.2%/0.6%，毛利率小幅上修、财务费用下降，利润端对收入下修不敏感。将该机制推广为：每日一致预期净利润FY1修正率高于营业收入FY1修正率的股票，反映利润端抗压或成本费用改善对收入下修的对冲；该偏离在个股间存在截面差异，偏离越大预期相对收益越强。",
+            "formula": "(NET_PROFIT_FY1 / LAG(NET_PROFIT_FY1, 20) - 1) - (REVENUE_FY1 / LAG(REVENUE_FY1, 20) - 1)",
+            "operators": {
+              "LAG": "按股票分组，取20个交易日前同一预测年度的值；min_periods=21；缺失则信号缺失；不填充、不前向回填"
+            },
+            "inputs": {
+              "REVENUE_FY1": "每只股票每日可得的一致预期营业收入（当前预测年度FY1，财报货币，日频快照，按公告/更新时点对齐）",
+              "NET_PROFIT_FY1": "每只股票每日可得的一致预期归属母公司净利润（当前预测年度FY1，财报货币，日频快照，按公告/更新时点对齐）"
+            },
+            "daily_update_variables": [
+              "REVENUE_FY1",
+              "NET_PROFIT_FY1"
+            ],
+            "daily_change_mechanism": "每日一致预期快照更新会改变当前值和20个交易日前值，从而改变净利润修正率与营业收入修正率之差；无更新时沿用当日快照，信号可保持不变。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；使用当日及20个交易日前的一致预期FY1快照，至少21个交易日历史；预测年度取当前FY1。",
+            "comparison": "个股20个交易日一致预期净利润FY1修正率减去营业收入FY1修正率，横截面比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "一致预期数据按观察日实际可得版本对齐，不使用事后修正值回填。",
+              "仅当FY1营业收入和净利润一致预期均为正时计算比率，否则保留缺失。",
+              "至少需要21个交易日历史快照；分析师覆盖不足或预测年度不明确时保留缺失。",
+              "不将案例公司数值、行业或固定股票池作为计算常量或筛选条件。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "按股票、交易日和预测年度提供一致预期营业收入与归属母公司净利润的均值/当前值及历史快照",
+                  "提供预测更新日期或公告时点，以按观察日实际可得版本对齐",
+                  "缺失或分析师覆盖不足时保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "b6352a952a15a2fe27bda7c866b1540585092880fcf220c49cdd7c1c77e14ae6"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "s_est_yeartype",
+                  "main_bus_inc_avg",
+                  "net_profit_avg",
+                  "num_est_inst"
+                ],
+                "date_filter_column": "est_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_ConsensusProfitRevenueRevisionSpread(df):\n    \"\"\"\n    计算一致预期净利润FY1修正率与营业收入FY1修正率之差。\n\n    因子公式：\n        (NET_PROFIT_FY1 / LAG(NET_PROFIT_FY1, 20) - 1)\n        - (REVENUE_FY1 / LAG(REVENUE_FY1, 20) - 1)\n\n    口径说明：\n    - REVENUE_FY1 来自 AShareConsensusData.main_bus_inc_avg；\n    - NET_PROFIT_FY1 来自 AShareConsensusData.net_profit_avg；\n    - 仅使用 s_est_yeartype 为 FY1 的一致预期；\n    - 按证券、交易日排序后取 20 个交易日前值，且要求前后预测年度一致；\n    - 当前值与 20 个交易日前值均须为正，否则保留 NaN；\n    - 使用传入的 A 股交易日历构建日频观察序列，不对日期范围做额外硬编码截断；\n    - 一致预期按 est_dt 的可得时间向后对齐，不使用未来可得信息。\n    \"\"\"\n\n    required_columns = {\n        \"AShareConsensusData\": [\n            \"s_info_windcode\",\n            \"est_dt\",\n            \"est_report_dt\",\n            \"s_est_yeartype\",\n            \"main_bus_inc_avg\",\n            \"net_profit_avg\",\n            \"num_est_inst\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表与字段是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表: {table}\")\n        table_cols = set(df[table].columns)\n        missing = [c for c in cols if c not in table_cols]\n        if missing:\n            raise ValueError(f\"输入表 {table} 缺少列: {missing}\")\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 独立复制，保持传入数据不变\n    consensus_raw = df[\"AShareConsensusData\"].copy()\n    calendar_raw = df[\"AShareCalendar\"].copy()\n\n    # 建立交易日历\n    trade_days = pd.to_datetime(calendar_raw[\"trade_days\"], errors=\"coerce\")\n    trade_days = (\n        trade_days.dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if trade_days.empty:\n        return empty_result\n\n    # 解析一致预期数据\n    consensus_raw[\"est_dt\"] = pd.to_datetime(\n        consensus_raw[\"est_dt\"], errors=\"coerce\"\n    )\n    consensus_raw[\"est_report_dt\"] = pd.to_datetime(\n        consensus_raw[\"est_report_dt\"], errors=\"coerce\"\n    )\n    consensus_raw[\"instrument\"] = (\n        consensus_raw[\"s_info_windcode\"].astype(\"string\").str.strip()\n    )\n    consensus_raw[\"REVENUE_FY1\"] = pd.to_numeric(\n        consensus_raw[\"main_bus_inc_avg\"], errors=\"coerce\"\n    )\n    consensus_raw[\"NET_PROFIT_FY1\"] = pd.to_numeric(\n        consensus_raw[\"net_profit_avg\"], errors=\"coerce\"\n    )\n\n    # 仅保留 FY1（当前预测年度）；按字段定义使用 Wind 的 s_est_yeartype\n    yeartype = (\n        consensus_raw[\"s_est_yeartype\"]\n        .astype(\"string\")\n        .str.strip()\n        .str.upper()\n    )\n    fy1_mask = yeartype.eq(\"FY1\").fillna(False)\n    consensus = consensus_raw.loc[fy1_mask].copy()\n\n    # 记录预测年度，用于约束 LAG 必须为同一预测年度\n    consensus[\"forecast_year\"] = consensus[\"est_report_dt\"].dt.year\n\n    # 丢弃无法用于时间对齐的观测\n    consensus = consensus.loc[\n        consensus[\"est_dt\"].notna() & consensus[\"instrument\"].notna()\n    ].copy()\n\n    if consensus.empty:\n        return empty_result\n\n    # 确定性排序，不依赖查询返回顺序；同一证券同一 est_dt 若有多条 FY1，\n    # 按预测年度排序后保留最后一条。\n    consensus = consensus.sort_values(\n        [\"est_dt\", \"instrument\", \"forecast_year\"],\n        na_position=\"last\",\n    ).reset_index(drop=True)\n    consensus = consensus.drop_duplicates(\n        subset=[\"instrument\", \"est_dt\"],\n        keep=\"last\",\n    )\n\n    events = consensus[\n        [\n            \"est_dt\",\n            \"instrument\",\n            \"REVENUE_FY1\",\n            \"NET_PROFIT_FY1\",\n            \"forecast_year\",\n        ]\n    ].copy()\n\n    # merge_asof 右表必须按时间键第一、证券键第二全局升序\n    events = events.sort_values([\"est_dt\", \"instrument\"]).reset_index(drop=True)\n\n    if events.empty:\n        return empty_result\n\n    instruments = events[\"instrument\"].dropna().unique()\n    if len(instruments) == 0:\n        return empty_result\n\n    # 观察范围：从最早一致预期可得日开始，到交易日历末尾。\n    first_event_date = events[\"est_dt\"].min()\n    first_pos = trade_days.searchsorted(first_event_date, side=\"left\")\n    if first_pos >= len(trade_days):\n        return empty_result\n    panel_dates = trade_days.iloc[first_pos:].reset_index(drop=True)\n\n    if panel_dates.empty:\n        return empty_result\n\n    # 构造日频面板：交易日 × 证券\n    panel = pd.MultiIndex.from_product(\n        [panel_dates, instruments],\n        names=[\"date\", \"instrument\"],\n    ).to_frame(index=False)\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    # 按可得时间对齐：每个交易日取不超过该日的最新一致预期快照\n    panel = pd.merge_asof(\n        panel,\n        events,\n        left_on=\"date\",\n        right_on=\"est_dt\",\n        by=\"instrument\",\n        direction=\"backward\",\n        allow_exact_matches=True,\n    )\n    panel = panel.drop(columns=[\"est_dt\"])\n\n    # 按证券、交易日排序后计算 20 个交易日前值\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n    grouped = panel.groupby(\"instrument\", sort=False)\n    panel[\"REVENUE_LAG20\"] = grouped[\"REVENUE_FY1\"].shift(20)\n    panel[\"NET_PROFIT_LAG20\"] = grouped[\"NET_PROFIT_FY1\"].shift(20)\n    panel[\"forecast_year_lag20\"] = grouped[\"forecast_year\"].shift(20)\n\n    # LAG 必须为同一预测年度\n    same_year = (\n        panel[\"forecast_year\"].notna()\n        & panel[\"forecast_year_lag20\"].notna()\n        & (panel[\"forecast_year\"] == panel[\"forecast_year_lag20\"])\n    )\n\n    rev_cur = panel[\"REVENUE_FY1\"]\n    rev_lag = panel[\"REVENUE_LAG20\"]\n    net_cur = panel[\"NET_PROFIT_FY1\"]\n    net_lag = panel[\"NET_PROFIT_LAG20\"]\n\n    # 当前值与 20 个交易日前值均须为正\n    valid = (\n        same_year\n        & (rev_cur > 0)\n        & (rev_lag > 0)\n        & (net_cur > 0)\n        & (net_lag > 0)\n    )\n\n    # 避免分母为零时触发除零告警\n    rev_lag_safe = rev_lag.where(rev_lag > 0)\n    net_lag_safe = net_lag.where(net_lag > 0)\n\n    factor = (net_cur / net_lag_safe - 1.0) - (rev_cur / rev_lag_safe - 1.0)\n    factor = factor.where(valid)\n    factor = factor.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n    panel[\"factor\"] = factor\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareConsensusData",
+            "columns": [
+              "s_info_windcode",
+              "est_dt",
+              "est_report_dt",
+              "s_est_yeartype",
+              "main_bus_inc_avg",
+              "net_profit_avg",
+              "num_est_inst"
+            ],
+            "date_filter_column": "est_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.est_dt AS \"est_dt\",\n    w.est_report_dt AS \"est_report_dt\",\n    w.s_est_yeartype AS \"s_est_yeartype\",\n    w.main_bus_inc_avg AS \"main_bus_inc_avg\",\n    w.net_profit_avg AS \"net_profit_avg\",\n    w.num_est_inst AS \"num_est_inst\"\nFROM AShareConsensusData w\nWHERE w.est_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码硬编码只输出 2020-01-01 之后的交易日，因子定义未包含该起始日期限制，会误删 2020 年前所有可计算的有效样本；应移除该日期截断，按交易日历和至少 21 个交易日历史自然输出所有可计算日期。"
+          }
+        ]
+      },
+      "source_report": "6_399472_1788220065000_6705796642412168164.md",
+      "code_file": "ConsensusProfitRevenueRevisionSpread.py",
+      "sql_file": "ConsensusProfitRevenueRevisionSpread.sql"
+    },
+    {
+      "name": "IndustryRelativePEDiscount",
+      "entity": "具有正PE_TTM和有效中信行业分类的A股股票",
+      "family": "RelativeValuation",
+      "logic": "原文以休闲服装可比公司P/E作为相对定价参照，锦泓2026E P/E为9.4倍，低于多数可比公司，目标价对应11/10倍P/E，隐含相对行业估值折价收敛可带来相对收益。将该机制推广为：个股PE_TTM低于其所属中信行业当日PE_TTM中位数的程度越大，相对估值折价越深；若折价向行业中枢收敛，预期相对收益越高。个股差异来自自身PE_TTM与行业截面的相对位置。",
+      "formula": "IND_MEDIAN(PE_TTM, INDUSTRY_CODE) / PE_TTM - 1",
+      "operators": {
+        "IND_MEDIAN": "按交易日和行业代码分组，计算PE_TTM中位数；仅纳入PE_TTM>0的股票；组内有效股票数min_periods=5；缺失行业或不足5只时信号缺失；并列不特殊处理"
+      },
+      "inputs": {
+        "PE_TTM": "每只股票每日收盘后的市盈率TTM（倍，日频，交易时点可得）",
+        "INDUSTRY_CODE": "每只股票每日有效的中信行业分类代码（日频，按生效日期对齐）"
+      },
+      "daily_update_variables": [
+        "PE_TTM",
+        "INDUSTRY_CODE"
+      ],
+      "daily_change_mechanism": "每日收盘PE_TTM变化及行业分类生效变化会改变个股相对行业中位PE的折价率；行业截面中位数随成分股每日估值变化而更新。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；当日PE_TTM与当日有效行业分类；行业截面至少5只正PE_TTM股票。",
+      "comparison": "个股PE_TTM相对其所属中信行业当日PE_TTM中位数的折价率，横截面比较。",
+      "expected_direction": 1,
+      "assumptions": [
+        "仅当PE_TTM为正且行业分类有效时计算，负值或缺失保留缺失。",
+        "行业分类使用中信行业代码，并按生效日期匹配观察日有效归属。",
+        "行业组内正PE_TTM股票数少于5只时信号缺失，不填充。",
+        "不将案例公司、可比公司名单或固定行业样本作为筛选条件或计算常量。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "按股票和交易日提供市盈率TTM（PE_TTM）及收盘后估值快照",
+            "缺失或非正PE_TTM保留缺失"
+          ]
+        },
+        {
+          "table": "AShareIndustriesClassCITICS",
+          "requirements": [
+            "按股票和生效日期提供中信行业分类代码",
+            "用于按交易日匹配有效行业归属"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s56",
+          "line_start": 329,
+          "line_end": 380,
+          "quote": "| | | 收盘价| | | 营业收入| | | 净利润| | | 市盈率|  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 股票代码公司名称| 交易货币| | 财报货币| | (财报货币百万)| | | (财报货币百万)| | | |  |\n| | | 08-28| | | | 2025A2026E2027E| | | 2025A2026E2027E| | 2026E2025A| 2027E |\n| 运动户外| | | | | | | | | | | |  |\n| 02020.HK安踏体育*| HKD| 77.40| CNY| 80,219| 87,401| 94,644| 13,588| 16,064| | 15,725| 14.311.6| 11.5 |\n| 02331.HK李宁*| HKD| 13.65| CNY| 29,598| 30,192| 31,722| 2,936| 2,235| | 2.477| 10.813.6| 11.9 |\n| 01368.HK特步国际*| HKD| 3.78| CNY| 14,151| 13,869| 14,706| 1,372| 1,188| | 1,323| 6.97.7| 6.7 |\n| 01361.HK361度*| HKD| 4.57| CNY| 11,146| 12,042| 13,060| 1,309| 1,436| | 1,576| 6.85.9| 5.3 |\n| 06110.HK滔搏*| HKD| 1.13| CNY| | | 25,740(a) 22,240(a) 19,782(a) 1,267(a)| | 1,052(a)| | 918(a)| 4.7(a)5.5(a)| 6.7(a) |\n| AS.US亚玛芬体育*| USD| 31.05| USD| 6,566| 8,181| 9,574| 427| 685| | 917| 40.926.4| 19.7 |\n| NKE.US耐克*| USD| 39.60| USD| | | 46,398(a) 45,026(a) 45,762(a) 3,108(a)| | 2,412(a)| | 2,685(a)| 18.9(a)24.3(a)| 21.8(a) |\n| ADS.GR阿迪达斯公司*| EUR| 153.55| EUR| 24,811| 26,655| 28,616| 1,340| 1,618| | 1,956| 20.516.6| 13.5 |\n| LULU.US 露露乐蒙*| USD| 120.81| USD| | | 11,103(a)11,004(a)11,360(a)| 1,579(a)| 1,249(a)| | 1,293(a)| 8.7(a)11.0(a)| 10.6(a) |\n| 603908.SH牧高笛*| CNY| 19.49| CNY| 1,984| 2,293| 2,642| 158| 165| | 190| 7.98.3| 6.8 |\n| 002832.SZ比音勒芬*| CNY| 24.47| CNY| 4,314| 5,188| 5,969| 551| 745| | 954| 18.725.4| 14.6 |\n| 300005.SZ探路者*| CNY| 11.41| CNY| 1,381| 1,934| 2,267| 79| 131| | 160| 127.776.9| 63.1 |\n| 羽绒服| | | | | | | | | | | |  |\n| 03998.HK波司登*| HKD| 4.42| CNY| | | 27,350(a)29,131(a) 30,945(a)| 3,994(a)| 4,293(a)| | 4,603(a)| 11.1(a)10.1(a)| 9.8(a) |\n| 纺织| | | | | | | | | | | |  |\n| 02313.HK申洲国际*| HKD| 36.52| CNY| 30,994| 30,324| 31,189| 5,825| 4,487| | 5,344| 8.510.5| 8.6 |\n| 02232.HK晶苑国际*| HKD| 7.07| USD| 2,641| 2,871| 3,084| 225| 253| | 27| 11.510.3| 9.3 |\n| 00551.HK裕元集团*| HKD| 13.67| USD| 8,031| 7,703| 7,575| 381| 202| | 236| 7.413.9| 12.0 |\n| 300979.SZ华利集团*| CNY| 33.69| CNY| 24,980| 23,115| 24,998| 3,207| 2,171| | 2,902| 18.112.3| 13.5 |\n| 000726.SZ鲁泰A*| CNY| 6.02| CNY| 5,904| 6,093| 6,276| 594| 467| | 504| 8.310.5| 9.8 |\n| 002003.SZ伟星股份*| CNY| 12.05| CNY| 4,800| 5,372| 5,846| 645| 721| | 802| 22.219.9| 17.9 |\n| 300918.SZ南山智尚*| CNY| 10.68| CNY| 1,793| 2,241| 2,618| 128| 160| | 201| 42.233.8| 26.9 |\n| 603558.SH健盛集团*| CNY| 11.98| CNY| 2,589| 2,771| 2,939| 405| 405| | 442| 10.110.1| 9.3 |\n| 601339.SH百隆东方*| CNY| 7.66| CNY| 7,861| 8,227| 8,541| 656| 957| | 1,008| 17.512.0| 11.4 |\n| 02678.HK天虹国际集团*| HKD| 6.63| CNY| 22,716| 25,220| 25,788| 913| 1,301| | 1,332| 6.04.0| 3.8 |\n| 休闲| | | | | | | | | | | |  |\n| 002563.SZ森马服饰*| CNY| 5.98| CNY| 15,090| 16,347| 17,325| 892| 1,103| | 1,188| 18.114.6| 13.6 |\n| 603877.SH太平鸟*| CNY| 12.60| CNY| 6,334| 6,389| 6,725| 174| 252| | 358| 34.023.5| 16.5 |\n| 603808.SH歌力思*| CNY| 8.82| CNY| 2,857| 2,948| 3,094| 165| 220| | 264| 19.514.6| 12.2 |\n| 603518.SH锦泓集团*| CNY| 8.08| CNY| 4,202| 4,194| 4,456| 226| 296| | 337| 9.412.3| 8.3 |\n| 03306.HK江南布衣*| HKD| 19.86| CNY| 5,548| 6,014| 6,420| 893| 988| | 1,069| 10.79.2| 8.3 |\n| 男装| | | | | | | | | | | |  |\n| 600398.SH海澜之家*| CNY| 5.95| CNY| 21,626| 23,220| 24,957| 2,166| 2,082| | 2,331| 13.213.7| 12.3 |\n| 601566.SH九牧王*| CNY| 8.40| CNY| 2,975| 3,119| 3,358| 294| 274| | 308| 17.616.4| 15.7 |\n| 002154.SZ报喜鸟*| CNY| 4.11| CNY| 5,169| 5,634| 6,094| 342| 465| | 517| 12.917.6| 11.6 |\n| 家纺| | | | | | | | | | | |  |\n| 002293.SZ罗莱生活*| CNY| 11.54| CNY| 4,839| 5,059| 5,256| 520| 620| | 669| 18.615.6| 14.4 |\n| 002327.SZ富安娜*| CNY| 6.36| CNY| 2,585| 2,934| 3,228| 336| 400| | 440| 15.813.3| 12.1 |\n| 内衣| | | | | | | | | | | |  |\n| 02111.HK超盈国际控股*| HKD| 2.63| HKD| 5,021| 5,670| 6,158| 551| 562| | 617| 5.04.9| 4.4 |\n| 02199.HK维珍妮*| HKD| 2.60| HKD| 7,718(a)| 8,225(a)| 8,717(a)| 283(a)| 313(a)| | 611(a)| 11.2(a)10.2(a)| 5.2(a) |\n| 其他| | | | | | | | | | | |  |\n| 09896.HK名创优品*| HKD| 21.24| CNY| 21,444| 24,552| 27,869| 1,205| 1,651| | 2,230| 19.213.5| 9.7 |\n| MNSO.US名创优品*| USD| 10.33| CNY| 21,444| 24,552| 27,869| 2,898| 2,349| | 2,785| 7.68.9| 7.3 |\n| 01086.HK好孩子国际*| HKD| 0.93| HKD| 8,659| 9,177| 9,737| 219| 447| | 505| 7.33.5| 3.1 |\n| 301078.SZ孩子王*| | | | 10,273| 10,861| 11,603| | | | | |  |\n注：标*公司为中金覆盖，采用中金预测数据 "
+        },
+        {
+          "source_id": "report_s32",
+          "line_start": 103,
+          "line_end": 103,
+          "quote": "我们基本维持 26/27 年盈利预测 3.0/3.4 亿元，当前股价对应 26/27 年 9/8 倍 P/E。维持跑赢行业评级。考虑行业估值中枢下行及集团收入仍有一定压力，下调目标价 17%至 9.76 元，对应26/27 年 11/10 倍 P/E，较当前股价有 21%的上行空间。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以可比公司P/E和目标倍数作为相对定价参照，具备“个股相对行业估值折价→若向行业中枢收敛则存在相对收益”的投资传导；个股P/E、行业中位P/E和一致预期均可日频更新，且不同股票的相对折价幅度存在截面差异。",
+          "generalization": {
+            "core_mechanism": "个股相对同行业可比公司的估值折价，若向行业估值中枢收敛，可能带来相对收益。",
+            "generalized_logic": "适用于有正盈利和一致预期的股票，用个股P/E或EV/EBITDA相对行业中位数的折价或历史百分位构建截面信号。",
+            "removed_constraints": [
+              "解除对锦泓集团及休闲服装样本的限定，推广到同行业有估值数据的股票。"
+            ],
+            "retained_constraints": [
+              "必须使用同口径盈利预测和行业分类；亏损、预测缺失或估值口径不可比股票不纳入。"
+            ],
+            "proxies": [
+              "相对P/E折价、相对P/B折价、行业中位数P/E；局限是行业分类与会计口径差异，折价也可能反映基本面风险。"
+            ],
+            "daily_driver": "每日股价与一致预期变化导致个股相对行业估值折价变化。",
+            "cross_section": "各股票相对行业中位估值的折价幅度不同。"
+          }
+        }
+      ],
+      "definition_sha256": "d8fe7f8f9bf0c06a2d8b26cc2c3201d68a91584f40fba350a4a5410d050a8d48",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "IndustryRelativePEDiscount",
+            "entity": "具有正PE_TTM和有效中信行业分类的A股股票",
+            "family": "RelativeValuation",
+            "logic": "原文以休闲服装可比公司P/E作为相对定价参照，锦泓2026E P/E为9.4倍，低于多数可比公司，目标价对应11/10倍P/E，隐含相对行业估值折价收敛可带来相对收益。将该机制推广为：个股PE_TTM低于其所属中信行业当日PE_TTM中位数的程度越大，相对估值折价越深；若折价向行业中枢收敛，预期相对收益越高。个股差异来自自身PE_TTM与行业截面的相对位置。",
+            "formula": "IND_MEDIAN(PE_TTM, INDUSTRY_CODE) / PE_TTM - 1",
+            "operators": {
+              "IND_MEDIAN": "按交易日和行业代码分组，计算PE_TTM中位数；仅纳入PE_TTM>0的股票；组内有效股票数min_periods=5；缺失行业或不足5只时信号缺失；并列不特殊处理"
+            },
+            "inputs": {
+              "PE_TTM": "每只股票每日收盘后的市盈率TTM（倍，日频，交易时点可得）",
+              "INDUSTRY_CODE": "每只股票每日有效的中信行业分类代码（日频，按生效日期对齐）"
+            },
+            "daily_update_variables": [
+              "PE_TTM",
+              "INDUSTRY_CODE"
+            ],
+            "daily_change_mechanism": "每日收盘PE_TTM变化及行业分类生效变化会改变个股相对行业中位PE的折价率；行业截面中位数随成分股每日估值变化而更新。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；当日PE_TTM与当日有效行业分类；行业截面至少5只正PE_TTM股票。",
+            "comparison": "个股PE_TTM相对其所属中信行业当日PE_TTM中位数的折价率，横截面比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "仅当PE_TTM为正且行业分类有效时计算，负值或缺失保留缺失。",
+              "行业分类使用中信行业代码，并按生效日期匹配观察日有效归属。",
+              "行业组内正PE_TTM股票数少于5只时信号缺失，不填充。",
+              "不将案例公司、可比公司名单或固定行业样本作为筛选条件或计算常量。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "按股票和交易日提供市盈率TTM（PE_TTM）及收盘后估值快照",
+                  "缺失或非正PE_TTM保留缺失"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClassCITICS",
+                "requirements": [
+                  "按股票和生效日期提供中信行业分类代码",
+                  "用于按交易日匹配有效行业归属"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "d8fe7f8f9bf0c06a2d8b26cc2c3201d68a91584f40fba350a4a5410d050a8d48"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassCITICS",
+                "columns": [
+                  "s_info_windcode",
+                  "citics_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _parse_wind_date(s):\n    \"\"\"将 Wind 日期列稳妥转换为 pandas datetime，无法解析的日期转为 NaT。\"\"\"\n    if pd.api.types.is_datetime64_any_dtype(s):\n        return pd.to_datetime(s, errors=\"coerce\")\n\n    s_str = s.astype(\"string\").str.strip()\n    s_str = s_str.str.replace(r\"\\.0$\", \"\", regex=True)\n    s_str = s_str.mask(s_str.isin([\"\", \"nan\", \"None\", \"<NA>\"]))\n\n    dt = pd.to_datetime(s_str, format=\"%Y%m%d\", errors=\"coerce\")\n    mask = dt.isna() & s_str.notna()\n    if mask.any():\n        dt2 = pd.to_datetime(s_str[mask], errors=\"coerce\")\n        dt.loc[mask] = dt2\n    return pd.to_datetime(dt, errors=\"coerce\")\n\n\ndef _to_code(s):\n    \"\"\"将证券代码统一为去空格字符串，并保留缺失。\"\"\"\n    out = s.astype(\"string\").str.strip()\n    out = out.mask(out.isin([\"\", \"nan\", \"None\", \"<NA>\"]))\n    return out\n\n\ndef compute_IndustryRelativePEDiscount(df):\n    \"\"\"\n    计算行业相对 PE 折价因子。\n\n    公式：\n        IND_MEDIAN(PE_TTM, INDUSTRY_CODE) / PE_TTM - 1\n\n    口径：\n        1. PE_TTM 为当日收盘后估值数据，仅 PE_TTM > 0 的股票参与行业截面中位数；\n        2. 行业分类使用中信行业代码，并按 entry_dt 向后对齐观察日，\n           同时检查 remove_dt 是否覆盖观察日；\n        3. 行业组内有效正 PE_TTM 股票数少于 5 只时，行业中位数与因子均缺失；\n        4. 不填充、不回填，非有限值转为 NaN。\n    \"\"\"\n    required_columns = {\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_val_pe_ttm\",\n        ],\n        \"AShareIndustriesClassCITICS\": [\n            \"s_info_windcode\",\n            \"citics_ind_code\",\n            \"entry_dt\",\n            \"remove_dt\",\n            \"cur_sign\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise ValueError(\"输入 df 必须为字典\")\n\n    # 检查表与字段是否齐备。\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表: {table}\")\n        if not isinstance(df[table], pd.DataFrame):\n            raise ValueError(f\"表 {table} 不是 DataFrame\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列: {missing}\")\n\n    # 使用独立工作表，避免修改传入数据。\n    val = df[\"AShareEODDerivativeIndicator\"].copy()\n    ind = df[\"AShareIndustriesClassCITICS\"].copy()\n    cal = df[\"AShareCalendar\"].copy()\n\n    # 严格使用传入的 A 股交易日历建立观察日序列。\n    cal[\"trade_days\"] = _parse_wind_date(cal[\"trade_days\"])\n    cal_days = (\n        cal[\"trade_days\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n\n    if cal_days.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 日频估值数据：每只股票每日收盘后的 PE_TTM。\n    val[\"date\"] = _parse_wind_date(val[\"trade_dt\"])\n    val[\"instrument\"] = _to_code(val[\"s_info_windcode\"])\n    val[\"pe\"] = pd.to_numeric(val[\"s_val_pe_ttm\"], errors=\"coerce\")\n    val[\"pe\"] = val[\"pe\"].where(\n        ~val[\"pe\"].isin([float(\"inf\"), float(\"-inf\")])\n    )\n    val = val.dropna(subset=[\"date\", \"instrument\"])\n\n    # 仅保留传入交易日历上的估值观测。\n    val = val[val[\"date\"].isin(cal_days)]\n    if val.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 同一证券同一交易日最多保留一条日频估值记录。\n    val = val.sort_values([\"date\", \"instrument\"]).drop_duplicates(\n        [\"date\", \"instrument\"], keep=\"last\"\n    )\n\n    # 中信行业分类区间数据。\n    ind[\"instrument\"] = _to_code(ind[\"s_info_windcode\"])\n    ind[\"entry_date\"] = _parse_wind_date(ind[\"entry_dt\"])\n    ind[\"remove_date\"] = _parse_wind_date(ind[\"remove_dt\"])\n    ind[\"industry\"] = ind[\"citics_ind_code\"].astype(\"string\").str.strip()\n    ind[\"industry\"] = ind[\"industry\"].mask(\n        ind[\"industry\"].isin([\"\", \"nan\", \"None\", \"<NA>\"])\n    )\n    ind = ind.dropna(subset=[\"instrument\", \"entry_date\"])\n\n    # 同一证券同一生效日若存在多条记录，保留 remove_date 最晚的一条，\n    # 避免依赖查询返回顺序。\n    ind = ind.sort_values(\n        [\"entry_date\", \"instrument\", \"remove_date\"], na_position=\"last\"\n    )\n    ind = ind.drop_duplicates([\"instrument\", \"entry_date\"], keep=\"last\")\n\n    # 按证券和观察日向后对齐最近一次生效的行业分类。\n    panel = val[[\"date\", \"instrument\", \"pe\"]].copy()\n    panel = panel.sort_values([\"date\", \"instrument\"])\n\n    ind_sorted = ind[\n        [\"instrument\", \"entry_date\", \"remove_date\", \"industry\"]\n    ].sort_values([\"entry_date\", \"instrument\"])\n\n    merged = pd.merge_asof(\n        panel,\n        ind_sorted,\n        left_on=\"date\",\n        right_on=\"entry_date\",\n        by=\"instrument\",\n        direction=\"backward\",\n    )\n\n    # remove_dt 缺失或观察日早于 remove_dt 时，行业分类有效。\n    active = merged[\"remove_date\"].isna() | (\n        merged[\"date\"] < merged[\"remove_date\"]\n    )\n    merged[\"industry\"] = merged[\"industry\"].where(active)\n\n    # 行业中位数仅纳入 PE_TTM > 0 且行业有效的股票。\n    base = merged[[\"date\", \"instrument\", \"industry\", \"pe\"]].copy()\n    valid_pe = (\n        base[\"pe\"].notna()\n        & (base[\"pe\"] > 0)\n        & base[\"industry\"].notna()\n    )\n    base_valid = base.loc[valid_pe]\n\n    if base_valid.empty:\n        merged[\"factor\"] = float(\"nan\")\n    else:\n        agg = (\n            base_valid.groupby([\"date\", \"industry\"], dropna=True)[\"pe\"]\n            .agg([\"count\", \"median\"])\n            .reset_index()\n        )\n        # 组内有效正 PE_TTM 股票数少于 5 只时，行业中位数缺失。\n        agg[\"industry_median\"] = agg[\"median\"].where(agg[\"count\"] >= 5)\n\n        merged = merged.merge(\n            agg[[\"date\", \"industry\", \"industry_median\"]],\n            on=[\"date\", \"industry\"],\n            how=\"left\",\n        )\n\n        factor = merged[\"industry_median\"] / merged[\"pe\"] - 1.0\n        valid_factor = (\n            merged[\"pe\"].notna()\n            & (merged[\"pe\"] > 0)\n            & merged[\"industry\"].notna()\n            & merged[\"industry_median\"].notna()\n        )\n        factor = factor.where(valid_factor)\n        factor = factor.where(\n            ~factor.isin([float(\"inf\"), float(\"-inf\")])\n        )\n        merged[\"factor\"] = factor\n\n    out = merged[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out.dropna(subset=[\"date\", \"instrument\"])\n    out = out.sort_values([\"date\", \"instrument\"]).drop_duplicates(\n        [\"date\", \"instrument\"], keep=\"last\"\n    )\n    out = out.reset_index(drop=True)\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_pe_ttm"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIndustriesClassCITICS",
+            "columns": [
+              "s_info_windcode",
+              "citics_ind_code",
+              "entry_dt",
+              "remove_dt",
+              "cur_sign"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_pe_ttm AS \"s_val_pe_ttm\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.citics_ind_code AS \"citics_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\",\n    w.cur_sign AS \"cur_sign\"\nFROM AShareIndustriesClassCITICS w;\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "代码硬编码过滤 trade_dt/trade_days >= 2020-01-01，会丢弃 2020 年以前全部有效股票日并缩小因子输出范围；应移除该固定起始日期，直接使用输入数据中全部可用交易日及估值/行业有效记录。"
+          }
+        ]
+      },
+      "source_report": "6_399472_1788220065000_6705796642412168164.md",
+      "code_file": "IndustryRelativePEDiscount.py",
+      "sql_file": "IndustryRelativePEDiscount.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "182f358134f1f2c12cf401bf7fef27370f9f6a65782287a447b86e380bbace48",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T071523_225070Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "182f358134f1f2c12cf401bf7fef27370f9f6a65782287a447b86e380bbace48",
+    "source_line_count": 585,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 4,
+    "Semantic_Review": 4
+  },
+  "generation_completed": true,
+  "source_report": "6_399472_1788220065000_6705796642412168164.md",
+  "source_index": 325
+}

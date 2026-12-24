@@ -1,0 +1,2090 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 30,
+    "reviewed": 12,
+    "sql": 4,
+    "first": 1,
+    "retried": 0,
+    "daily_rejected": 14,
+    "started": 1797679048.604874,
+    "tokens": "输入 292,898  输出 499,841  合计 792,739"
+  },
+  "candidate_count": 5,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "上市券商经纪业务",
+      "mechanism": "沪深股基成交额放量直接带动经纪业务收入增长，市场交投活跃度是经纪业务的核心驱动。",
+      "causal_chain": "市场成交额上升→券商代理买卖证券佣金及代销收入增加→经纪业务收入增长→经纪业务占营收比重提升；成交额是经纪收入的领先/同步观测变量。",
+      "observable_variables": [
+        "沪深股基成交额累计值及同比",
+        "沪深股基日均成交额及同比",
+        "经纪业务收入及同比",
+        "经纪业务收入占营业收入比重"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s92"
+        },
+        {
+          "source_id": "report_s174"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确市场成交额放量会带动经纪业务收入增长，且可用每日沪深股基成交额与个股经纪业务收入占比或佣金收入敞口构造日频信号；不同券商经纪收入占比不同，形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "市场交投活跃度上升→代理买卖证券佣金及代销收入增加→经纪业务收入增长。",
+        "generalized_logic": "适用于所有披露经纪业务收入或佣金收入的上市券商；以每日市场成交额变化乘以个股经纪业务敞口作为信号，保留成交额是经纪收入领先或同步变量的必要条件。",
+        "removed_constraints": [
+          "解除39家上市券商样本限制，改为所有具备经纪收入披露的上市券商",
+          "解除2026H1案例窗口，改为任意有日频成交额和财报数据的时期"
+        ],
+        "retained_constraints": [
+          "必须能获得个股经纪业务收入或佣金收入占比作为敞口",
+          "市场成交额需为沪深股基成交额等同口径日频数据"
+        ],
+        "proxies": [
+          "个股经纪业务收入占营收比重，财报滞后使用",
+          "佣金收入或代理买卖证券业务收入占比",
+          "若缺经纪收入拆分，可用经纪业务收入同比与市场成交额同比的滚动敏感度作为代理；代理在业务结构剧变时失效"
+        ],
+        "daily_driver": "每日沪深股基成交额的新增变化及同比或环比",
+        "cross_section": "各券商经纪业务收入占营收比重或佣金收入敞口不同，导致对同一成交额冲击的敏感度不同。"
+      }
+    },
+    {
+      "entity": "自营配置积极、权益仓位偏重的上市券商",
+      "mechanism": "自营投资收入增速与归母净利增速高度相关；自营配置相对积极、权益仓位偏重的券商，向上弹性更突出。",
+      "causal_chain": "市场上涨或结构性行情→自营投资收益与公允价值变动增加→归母净利润增速提升；自营收入增速和权益仓位是利润弹性的观测变量。",
+      "observable_variables": [
+        "自营投资收入及同比",
+        "投资业务收入及同比",
+        "归母净利润及同比",
+        "权益仓位或交易性金融资产中的权益配置",
+        "投资业务收入占营业收入比重"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s301"
+        },
+        {
+          "source_id": "report_s302"
+        },
+        {
+          "source_id": "report_s307"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确自营投资收入与归母净利增速高度相关，权益仓位偏重的券商向上弹性更突出；每日市场收益乘以个股权益敞口可构造日频信号，截面差异来自自营权益仓位和投资收入占比。",
+      "generalization": {
+        "core_mechanism": "市场上涨或结构性行情→自营投资收益与公允价值变动增加→归母净利润增速提升。",
+        "generalized_logic": "适用于披露自营投资收入、交易性金融资产或权益仓位的上市券商；以每日市场或权益指数收益乘以个股自营权益敞口作为信号。",
+        "removed_constraints": [
+          "解除案例中招商、国泰海通、广发等具体公司限制",
+          "解除2026H1窗口限制"
+        ],
+        "retained_constraints": [
+          "需有自营投资收入或权益仓位、交易性金融资产结构数据",
+          "市场收益需与自营权益资产口径匹配"
+        ],
+        "proxies": [
+          "自营投资收入占营收比重",
+          "交易性金融资产中权益配置比例或权益OCI占比",
+          "自营收入同比对市场收益的滚动beta；代理在仓位快速调整或对冲策略变化时失效"
+        ],
+        "daily_driver": "每日市场或权益指数收益及个股权益敞口变化",
+        "cross_section": "各券商自营权益仓位、投资收入占比不同，利润弹性不同。"
+      }
+    },
+    {
+      "entity": "财富管理优势券商",
+      "mechanism": "财富管理能力是经纪业务分化的观察维度；客户基础与渠道相对占优的券商，经纪业务增速靠前。",
+      "causal_chain": "财富管理能力、客户基础与渠道优势→经纪业务收入增长更快→经纪业务份额提升；经纪收入增速和排名是观测变量。",
+      "observable_variables": [
+        "经纪业务收入及同比",
+        "经纪业务收入排名",
+        "客户基础与渠道优势（原文定性）",
+        "财富管理产品保有或销售规模（原文未给具体数值）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s42"
+        },
+        {
+          "source_id": "report_s175"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "财富管理能力可通过每日基金销售或保有规模等代理，个股渠道和客户基础差异形成截面；可构造日频代销流量信号。",
+      "generalization": {
+        "core_mechanism": "财富管理能力、客户基础与渠道优势→经纪业务及代销收入增长更快。",
+        "generalized_logic": "适用于有财富管理或基金销售业务的上市券商；以每日新发基金销售、保有规模或代销收入敞口作为日频代理，保留渠道与客户基础带来经纪增量的机制。",
+        "removed_constraints": [
+          "解除案例中西部、国泰海通、广发等具体公司限制",
+          "解除经纪收入前十样本限制"
+        ],
+        "retained_constraints": [
+          "需能获得个股财富管理或基金销售规模、代销收入敞口",
+          "日频代理需与经纪或代销收入口径相关"
+        ],
+        "proxies": [
+          "每日新发基金销售规模乘以个股代销市占率",
+          "基金保有规模或代销收入占营收比重",
+          "代理在渠道政策变化或费率改革时失效"
+        ],
+        "daily_driver": "每日新发基金销售、基金保有规模或代销流量",
+        "cross_section": "各券商渠道、客户基础和财富管理规模不同，代销收入弹性不同。"
+      }
+    },
+    {
+      "entity": "上市券商投资业务",
+      "mechanism": "投资业务占营收46.41%且仍在提升，成为券商业绩基本盘；投资业务占比越高，券商业绩对市场行情和自营收益越敏感。",
+      "causal_chain": "投资业务收入占比上升→券商利润更依赖自营和市场贝塔→市场波动对业绩影响放大；投资收入占比是观测业绩敏感度的变量。",
+      "observable_variables": [
+        "投资业务收入及同比",
+        "投资业务收入占营业收入比重",
+        "交易性金融资产规模及占比",
+        "金融投资资产规模"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s92"
+        },
+        {
+          "source_id": "report_s301"
+        },
+        {
+          "source_id": "report_s308"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "投资业务收入占比越高，对市场行情越敏感；每日市场收益乘以投资收入占比可构造日频信号，截面差异来自投资业务占比。",
+      "generalization": {
+        "core_mechanism": "投资业务收入占比上升→利润更依赖自营和市场贝塔→市场波动对业绩影响放大。",
+        "generalized_logic": "适用于披露投资业务收入或金融投资资产的上市券商；以每日市场收益乘以投资业务收入占比或金融投资资产占比作为敏感度信号。",
+        "removed_constraints": [
+          "解除39家样本和2026H1窗口限制",
+          "解除投资业务占营收46.41%的行业整体常数限制"
+        ],
+        "retained_constraints": [
+          "需有投资业务收入或金融投资资产规模数据",
+          "市场收益需与自营资产口径匹配"
+        ],
+        "proxies": [
+          "投资业务收入除以营业收入",
+          "交易性金融资产除以净资产",
+          "金融投资资产除以总资产；代理在自营对冲或会计分类变化时失效"
+        ],
+        "daily_driver": "每日市场收益及个股投资业务敞口",
+        "cross_section": "各券商投资业务收入占比、金融投资资产占比不同，业绩敏感度不同。"
+      }
+    },
+    {
+      "entity": "上市券商金融投资资产结构",
+      "mechanism": "交易性金融资产占比上升、其他债权投资占比下降，权益OCI规模小幅扩容但配置占比未显著抬升；金融投资资产结构影响自营收益对市场的敏感度和波动。",
+      "causal_chain": "交易性金融资产配置增加→公允价值变动直接进入利润→自营收益弹性上升；资产结构是观测自营收益弹性的变量。",
+      "observable_variables": [
+        "金融投资资产规模及较年初增速",
+        "交易性金融资产规模及占比",
+        "其他债权投资规模及占比",
+        "其他权益工具投资或权益OCI规模及占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s308"
+        },
+        {
+          "source_id": "report_s309"
+        },
+        {
+          "source_id": "report_s331"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "交易性金融资产占比影响公允价值变动对利润的传导；每日市场收益乘以交易性资产占比可构造日频信号，截面差异来自资产结构。",
+      "generalization": {
+        "core_mechanism": "交易性金融资产配置增加→公允价值变动直接进入利润→自营收益弹性上升。",
+        "generalized_logic": "适用于披露金融投资资产结构的上市券商；以每日市场收益乘以交易性金融资产占比作为弹性信号。",
+        "removed_constraints": [
+          "解除行业汇总口径限制",
+          "解除2026H1时点限制"
+        ],
+        "retained_constraints": [
+          "需有交易性金融资产、其他债权投资、权益OCI等结构数据",
+          "市场收益需与资产类别匹配"
+        ],
+        "proxies": [
+          "交易性金融资产除以金融投资资产",
+          "交易性金融资产除以净资产",
+          "权益OCI占比；代理在会计分类调整或对冲策略变化时失效"
+        ],
+        "daily_driver": "每日市场、债券或权益收益及个股资产结构敞口",
+        "cross_section": "各券商交易性金融资产占比不同，公允价值变动弹性不同。"
+      }
+    },
+    {
+      "entity": "券商投行业务",
+      "mechanism": "IPO发行节奏加快、首发募资增长，但再融资规模明显下降，股权融资总规模下滑；债券承销维持稳定增长。投行收入由IPO、再融资和债券承销共同驱动。",
+      "causal_chain": "IPO与债券承销增长→承销保荐收入增加；再融资下降→部分抵消；投行收入增速取决于业务结构；IPO、再融资和债券承销数据是观测变量。",
+      "observable_variables": [
+        "IPO发行数量",
+        "首发募集资金及同比",
+        "再融资规模及同比",
+        "股权融资总规模及同比",
+        "债券承销规模及同比",
+        "投行业务收入及同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s213"
+        },
+        {
+          "source_id": "report_s234"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "IPO、再融资和债券承销为每日新增项目流，个股承销份额形成截面差异；可构造日频承销流量信号。",
+      "generalization": {
+        "core_mechanism": "IPO与债券承销增长→承销保荐收入增加；再融资下降部分抵消；投行收入由业务结构决定。",
+        "generalized_logic": "适用于有投行业务的上市券商；以每日新增IPO、再融资、债券承销项目金额乘以个股历史承销份额作为日频信号。",
+        "removed_constraints": [
+          "解除39家样本和2026H1窗口限制",
+          "解除股权融资总规模下滑的案例结论限制"
+        ],
+        "retained_constraints": [
+          "需有每日新增IPO、再融资、债券承销项目数据",
+          "需有券商承销份额或项目储备映射"
+        ],
+        "proxies": [
+          "每日新增承销项目金额乘以个股承销市占率",
+          "IPO、再融资、债券承销规模同比",
+          "投行收入对承销规模的滚动敏感度；代理在项目集中度或费率变化时失效"
+        ],
+        "daily_driver": "每日新增IPO、再融资、债券承销项目及金额",
+        "cross_section": "各券商承销份额、项目储备和业务结构不同，投行收入弹性不同。"
+      }
+    },
+    {
+      "entity": "头部券商投行业务",
+      "mechanism": "IPO储备项目向头部集中，监管趋严下头部合规券商优势或进一步巩固；储备项目可转化为未来承销收入。",
+      "causal_chain": "IPO排队项目储备→未来IPO承销收入→投行收入份额向头部集中；储备项目数是投行收入的领先观测变量。",
+      "observable_variables": [
+        "IPO排队审核项目数",
+        "投行业务收入及排名",
+        "投行业务收入份额",
+        "行业集中度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s46"
+        },
+        {
+          "source_id": "report_s249"
+        },
+        {
+          "source_id": "report_s252"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "IPO排队项目是未来承销收入的领先指标，每日新增受理或审核项目形成日频流量，个股储备差异形成截面；可构造日频项目储备信号。",
+      "generalization": {
+        "core_mechanism": "IPO排队项目储备→未来IPO承销收入→投行收入份额向头部集中。",
+        "generalized_logic": "适用于有IPO保荐承销业务的上市券商；以每日新增IPO受理或审核项目数乘以个股历史保荐份额作为日频信号。",
+        "removed_constraints": [
+          "解除头部券商范围限制，改为所有有IPO储备的券商",
+          "解除2026年8月26日快照限制"
+        ],
+        "retained_constraints": [
+          "需有每日IPO受理或审核项目及保荐机构数据",
+          "需有券商项目储备或历史承销份额"
+        ],
+        "proxies": [
+          "每日新增IPO受理项目数乘以个股保荐市占率",
+          "IPO排队项目数除以总资产",
+          "项目储备转化为收入的滚动敏感度；代理在审核节奏或撤否率变化时失效"
+        ],
+        "daily_driver": "每日新增IPO受理、审核、注册项目",
+        "cross_section": "各券商IPO储备项目数和保荐份额不同，未来承销收入潜力不同。"
+      }
+    },
+    {
+      "entity": "券商系公募及参控股公募的券商",
+      "mechanism": "券商系公募依托股东在投研、渠道及客户资源方面的协同优势快速扩张，规模增速显著高于行业平均，成为推动公募行业扩容的重要力量。",
+      "causal_chain": "股东协同优势→券商系公募管理规模增长→公募管理费或资管收入贡献提升；管理规模和非货币基金占比是观测变量。",
+      "observable_variables": [
+        "券商系公募管理规模及较2025年末变化",
+        "非货币基金规模及占比",
+        "公募基金净值及同比",
+        "券商系公募管理规模占全市场比重"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s279"
+        },
+        {
+          "source_id": "report_s282"
+        },
+        {
+          "source_id": "report_s283"
+        },
+        {
+          "source_id": "report_s284"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "券商系公募管理规模可由每日基金净值或份额数据更新，个股参控股比例形成截面差异；可构造日频AUM变化信号。",
+      "generalization": {
+        "core_mechanism": "股东协同优势→券商系公募管理规模增长→公募管理费或资管收入贡献提升。",
+        "generalized_logic": "适用于参股或控股公募基金的上市券商；以每日关联公募基金AUM变化乘以持股比例作为日频信号。",
+        "removed_constraints": [
+          "解除54家券商系公募样本限制",
+          "解除2026Q2时点限制"
+        ],
+        "retained_constraints": [
+          "需有上市券商对公募基金的持股比例",
+          "需有每日基金净值或份额数据"
+        ],
+        "proxies": [
+          "每日关联基金AUM乘以持股比例",
+          "非货币基金规模占比",
+          "公募管理费收入除以营收；代理在费率调整或持股比例变化时失效"
+        ],
+        "daily_driver": "每日关联公募基金净值、份额和AUM变化",
+        "cross_section": "各券商参控股公募的持股比例、基金规模和产品结构不同，费收贡献不同。"
+      }
+    },
+    {
+      "entity": "券商财富管理及基金销售业务",
+      "mechanism": "新发基金总份额增长但股票型基金份额下降，新发产品以硬科技成长和港股通为主；权益产品发行疲弱压制财富管理收入，结构性热点提供部分支撑。",
+      "causal_chain": "新发基金结构变化→代销、托管或销售服务收入变化→财富管理业务分化；新发份额和股票型占比是观测变量。",
+      "observable_variables": [
+        "新成立基金份额及同比",
+        "新发股票型基金份额及同比",
+        "股票型基金发行占比",
+        "新发基金主题分布"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s79"
+        },
+        {
+          "source_id": "report_s184"
+        }
+      ],
+      "candidate_id": "candidate_0015",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "新发基金份额和结构每日更新，个股代销或销售份额形成截面差异；可构造日频新发基金结构信号。",
+      "generalization": {
+        "core_mechanism": "新发基金结构变化→代销、托管或销售服务收入变化→财富管理业务分化。",
+        "generalized_logic": "适用于有基金代销或托管业务的上市券商；以每日新发基金份额，尤其股票型占比，乘以个股代销市占率作为日频信号。",
+        "removed_constraints": [
+          "解除2026H1窗口限制",
+          "解除新发基金以硬科技和港股通为主的案例主题限制"
+        ],
+        "retained_constraints": [
+          "需有每日新成立基金份额和类型数据",
+          "需有券商代销市占率或代销收入敞口"
+        ],
+        "proxies": [
+          "每日新发股票型基金份额乘以个股代销市占率",
+          "股票型基金发行占比",
+          "新发基金主题分布；代理在渠道政策或费率改革时失效"
+        ],
+        "daily_driver": "每日新成立基金份额、类型和主题",
+        "cross_section": "各券商基金代销市占率和收入敞口不同，新发结构影响不同。"
+      }
+    },
+    {
+      "entity": "ETF市场及券商财富管理业务",
+      "mechanism": "宽基ETF大额净赎回导致ETF总规模收缩，但行业、主题、策略、风格ETF逆势增长；产品结构此消彼长影响基金销售和管理费收入。",
+      "causal_chain": "宽基ETF赎回与行业主题ETF增长→ETF规模与结构变化→基金公司或代销机构收入结构变化；ETF规模、净申赎和分类型规模是观测变量。",
+      "observable_variables": [
+        "ETF总规模",
+        "宽基ETF规模及净赎回",
+        "行业、主题、策略、风格ETF规模及增速",
+        "跨境ETF、债券ETF、商品ETF规模"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s48"
+        },
+        {
+          "source_id": "report_s200"
+        },
+        {
+          "source_id": "report_s203"
+        }
+      ],
+      "candidate_id": "candidate_0016",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "ETF规模、净申赎和分类型规模每日更新，个股ETF管理或代销敞口形成截面差异；可构造日频ETF结构信号。",
+      "generalization": {
+        "core_mechanism": "宽基ETF赎回与行业主题ETF增长→ETF规模与结构变化→基金公司或代销机构收入结构变化。",
+        "generalized_logic": "适用于有ETF管理或代销业务的上市券商或基金公司；以每日分类型ETF净申赎和规模变化乘以个股敞口作为日频信号。",
+        "removed_constraints": [
+          "解除2026H1时点限制",
+          "解除宽基大幅净赎回的案例结论限制"
+        ],
+        "retained_constraints": [
+          "需有每日ETF规模、净申赎和分类型数据",
+          "需有券商ETF管理或代销敞口"
+        ],
+        "proxies": [
+          "每日宽基或行业主题ETF净申赎乘以个股敞口",
+          "ETF管理费收入除以营收",
+          "ETF代销保有规模；代理在ETF费率或产品分类变化时失效"
+        ],
+        "daily_driver": "每日ETF规模、净申赎和分类型资金流",
+        "cross_section": "各券商ETF管理或代销敞口和产品结构不同，收入影响不同。"
+      }
+    },
+    {
+      "entity": "上市券商信用业务",
+      "mechanism": "两融余额创新高带动利息净收入增长，股票质押市值下降形成拖累；利息净收入由两融和股票质押等信用业务共同驱动。",
+      "causal_chain": "两融余额上升→融资利息收入增加；股票质押市值下降→质押利息收入减少；净效应看利息净收入；两融和质押数据是观测变量。",
+      "observable_variables": [
+        "两融余额及同比",
+        "两融余额占A股流通市值",
+        "股票质押市值及同比",
+        "利息净收入及同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s339"
+        },
+        {
+          "source_id": "report_s359"
+        }
+      ],
+      "candidate_id": "candidate_0020",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "两融余额每日更新，个股两融业务份额或利息收入敞口形成截面差异；可构造日频两融余额变化信号。",
+      "generalization": {
+        "core_mechanism": "两融余额上升→融资利息收入增加；股票质押市值下降→质押利息收入减少；净效应看利息净收入。",
+        "generalized_logic": "适用于有信用业务的上市券商；以每日两融余额变化乘以个股两融份额，叠加质押市值变化作为日频信号。",
+        "removed_constraints": [
+          "解除39家样本和2026H1窗口限制",
+          "解除两融余额突破3万亿的案例水平限制"
+        ],
+        "retained_constraints": [
+          "需有每日两融余额数据",
+          "需有券商两融份额或利息收入敞口",
+          "质押数据可低频辅助"
+        ],
+        "proxies": [
+          "每日两融余额乘以个股两融市占率",
+          "两融余额除以流通市值",
+          "利息净收入对两融余额的滚动敏感度；代理在费率或质押业务变化时失效"
+        ],
+        "daily_driver": "每日两融余额变化及个股两融份额",
+        "cross_section": "各券商两融业务份额和利息收入敞口不同，信用业务弹性不同。"
+      }
+    },
+    {
+      "entity": "公募基金发行市场",
+      "mechanism": "A股结构性行情、赚钱效应分化压制认购热情；严监管推动发行逆周期管理常态化，压降借行情冲规模行为，弱化“牛市大卖权益新基”旧模式。",
+      "causal_chain": "需求收缩叠加供给管控→新发股票型基金份额下降→基金销售或管理费增长受限；新发份额和监管政策是观测变量。",
+      "observable_variables": [
+        "新发股票型基金份额及同比",
+        "股票型基金发行占比",
+        "基金发行监管政策"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s79"
+        },
+        {
+          "source_id": "report_s184"
+        }
+      ],
+      "candidate_id": "candidate_0030",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "新发股票型基金份额每日更新，个股基金销售或管理敞口形成截面差异；可构造日频新发权益基金信号。",
+      "generalization": {
+        "core_mechanism": "需求收缩叠加供给管控→新发股票型基金份额下降→基金销售或管理费增长受限。",
+        "generalized_logic": "适用于有基金销售或公募管理业务的上市券商或基金公司；以每日新发股票型基金份额变化乘以个股销售或管理敞口作为日频信号。",
+        "removed_constraints": [
+          "解除2026H1窗口限制",
+          "解除牛市大卖权益新基旧模式的案例叙事限制"
+        ],
+        "retained_constraints": [
+          "需有每日新发股票型基金份额和占比数据",
+          "需有券商基金销售或公募管理敞口"
+        ],
+        "proxies": [
+          "每日新发股票型基金份额乘以个股代销市占率",
+          "股票型基金发行占比",
+          "基金销售或管理费收入占营收比重；代理在费率改革或发行监管变化时失效"
+        ],
+        "daily_driver": "每日新发股票型基金份额、占比和发行结构",
+        "cross_section": "各券商基金销售或公募管理敞口不同，新发权益基金变化影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "权益乘数提升推动ROE增幅扩大；ROE与杠杆水平在一定程度上拉开盈利质量差距。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "权益乘数与ROE为财报低频变量，原文未给出日频新增观测；只能按季度更新或插值，不能构造日频信号。截面可比较但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "中小券商在低基数与高杠杆叠加下，利润增速普遍更快，阶段性领先于头部券商。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "低基数、权益乘数和利润增速均为低频财报变量，无法用每日新增观测刻画；用旧值或插值不满足日频要求。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "投资业务内部正在分化为行情贝塔与科创股权投资两条腿；科创股权投资通过直投、另类投资、科创板跟投、私募股权基金出资等路径，若通过IPO、并购退出持续兑现，或成为可持续收益来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "科创股权投资收益依赖直投、另类投资、跟投等非日频披露，IPO或并购退出为稀疏事件，难以形成每日新增观测；且个股持仓映射不完整。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "行业资源向头部集中、并购整合加快，行业格局重塑；监管趋严下头部合规券商的优势或进一步巩固。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "并购整合与行业集中度是低频结构变量，并购事件稀疏且原文未给出每日新增观测；无法用日频信号刻画资源向头部集中的连续变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "券商资管规模保持稳步扩张，集合资管、单一资管与私募子资管规模增长，带动资管业务收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "券商资管规模包括集合、单一、私募子资管，为季度披露，非日频；资管收入也是低频财报变量，无法构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "销售费用管理规定调降认申购费、销售服务费并取消长期持有份额的销售服务费，行业综合费率下降约20%；短期压降渠道收入，长期推动从规模扩张转向价值创造。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "费率调降是政策一次性事件，费率本身非日频新增观测；只能做事件研究或低频费率暴露，不能构造每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0017",
+      "mechanism": "板块PB、PE估值处于历史低分位，低于3年、5年、10年中位数和最大值；低估值提供估值修复空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文是证券Ⅱ板块整体PB或PE历史分位，属于行业共同值；无法从原文得到个股同日可比差异，若直接套用个股估值分位则属于原文未论证的个股价值机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "市场认为盈利提升多来自自营、跟投等阶段性收益，对业绩可持续性存疑，导致业绩改善但估值下修；传统牛市旗手效应弱化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "自营或跟投收益占利润比重为低频财报变量，市场对可持续性的折价是慢变量；原文未给出每日新增观测，无法构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0019",
+      "mechanism": "资金极致结构性分化，AI、半导体、算力等硬科技主线虹吸资金，压制券商这类β型板块的估值溢价。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "成长赛道虹吸资金是市场或板块层面的轮动解释，原文只给出券商板块相对宽基的整体表现；无法得到个股同日可比差异，除非另造个股对成长风格的beta，原文未论证。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "投行收入头部格局稳定，中信证券、中金公司、国泰海通等居前；项目储备和合规优势强化头部地位。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "投行收入排名和IPO储备项目为低频或快照数据，项目储备变化非每日连续观测；无法构造日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0022",
+      "mechanism": "参公大集合改造基本完成，产品转为公募、移交或清盘，资管产品结构以混合型为主、债券型为辅；改造影响资管规模和收入结构。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "参公大集合改造是产品生命周期事件，存续数量和改造路径为低频披露；无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0023",
+      "mechanism": "创业板深化改革、科创板制度优化提升IPO质量与包容性，支持未盈利及新兴产业企业上市；有利于券商投行和科创股权退出。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "创业板或科创板改革是政策一次性事件，原文未给出每日新增观测；IPO数据虽可日频，但该候选核心是政策事件，不能把政策常数当日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0024",
+      "mechanism": "私募监管顶层设计鼓励培育耐心资本、支持“投早投小投长期投硬科技”的创投基金；利于券商科创股权投资布局。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "私募监管政策是低频政策事件，创投基金投向和退出事件稀疏；无法构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0025",
+      "mechanism": "短线交易监管对公募、社保、养老金等长期资金作出差异化安排，降低合规成本，促进中长期资金入市，优化投资者结构，增强市场稳定性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "短线交易监管是政策事件，长期资金入市和投资者结构为低频变量；且原文是市场层面稳定性，无法得到个股同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0026",
+      "mechanism": "衍生品交易监督管理办法统一监管、完善场外衍生品制度，防范风险跨市场传导，提供清晰制度预期，推动衍生品市场服务实体。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "衍生品监管是政策一次性事件，场外衍生品规模和收入为低频披露；无法构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0027",
+      "mechanism": "八部门整治非法跨境证券期货基金经营，取缔增量、化解存量，推动跨境投融资回归持牌合规路径，利好合规券商。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "跨境整治是政策事件，跨境业务规模为低频披露；无法构造每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0028",
+      "mechanism": "业绩比较基准指引强调基准严肃性和稳定性，要求与产品风格匹配，减少风格漂移，推动管理人注重业绩与基准匹配。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文讨论公募基金产品基准约束和风格漂移，未形成对上市股票的投资判断与收益传导；且政策为一次性事件，无日频个股信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0029",
+      "mechanism": "私募信息披露办法确立穿透式披露要求，构建管理人、托管人、实控人全链条责任体系，缓解信息不对称，促进行业优胜劣汰。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文讨论私募基金行业信息披露和优胜劣汰，未形成对上市股票的投资判断与收益传导；且政策为一次性事件，无日频个股信号。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "财富管理能力是经纪业务分化的观察维度；客户基础与渠道相对占优的券商，经纪业务增速靠前。",
+      "reason": "Wind索引无基金销售、保有规模或代销收入表，无法构造独立于市场成交额的日频财富管理信号；若改用经纪收入敞口则与candidate_0001重复，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "财富管理能力可通过每日基金销售或保有规模等代理，个股渠道和客户基础差异形成截面；可构造日频代销流量信号。",
+          "generalization": {
+            "core_mechanism": "财富管理能力、客户基础与渠道优势→经纪业务及代销收入增长更快。",
+            "generalized_logic": "适用于有财富管理或基金销售业务的上市券商；以每日新发基金销售、保有规模或代销收入敞口作为日频代理，保留渠道与客户基础带来经纪增量的机制。",
+            "removed_constraints": [
+              "解除案例中西部、国泰海通、广发等具体公司限制",
+              "解除经纪收入前十样本限制"
+            ],
+            "retained_constraints": [
+              "需能获得个股财富管理或基金销售规模、代销收入敞口",
+              "日频代理需与经纪或代销收入口径相关"
+            ],
+            "proxies": [
+              "每日新发基金销售规模乘以个股代销市占率",
+              "基金保有规模或代销收入占营收比重",
+              "代理在渠道政策变化或费率改革时失效"
+            ],
+            "daily_driver": "每日新发基金销售、基金保有规模或代销流量",
+            "cross_section": "各券商渠道、客户基础和财富管理规模不同，代销收入弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "券商系公募依托股东在投研、渠道及客户资源方面的协同优势快速扩张，规模增速显著高于行业平均，成为推动公募行业扩容的重要力量。",
+      "reason": "Wind索引无公募基金净值、份额或AUM表，无法获得每日关联基金AUM变化；仅持股比例无法形成日频截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "券商系公募管理规模可由每日基金净值或份额数据更新，个股参控股比例形成截面差异；可构造日频AUM变化信号。",
+          "generalization": {
+            "core_mechanism": "股东协同优势→券商系公募管理规模增长→公募管理费或资管收入贡献提升。",
+            "generalized_logic": "适用于参股或控股公募基金的上市券商；以每日关联公募基金AUM变化乘以持股比例作为日频信号。",
+            "removed_constraints": [
+              "解除54家券商系公募样本限制",
+              "解除2026Q2时点限制"
+            ],
+            "retained_constraints": [
+              "需有上市券商对公募基金的持股比例",
+              "需有每日基金净值或份额数据"
+            ],
+            "proxies": [
+              "每日关联基金AUM乘以持股比例",
+              "非货币基金规模占比",
+              "公募管理费收入除以营收；代理在费率调整或持股比例变化时失效"
+            ],
+            "daily_driver": "每日关联公募基金净值、份额和AUM变化",
+            "cross_section": "各券商参控股公募的持股比例、基金规模和产品结构不同，费收贡献不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0015",
+      "mechanism": "新发基金总份额增长但股票型基金份额下降，新发产品以硬科技成长和港股通为主；权益产品发行疲弱压制财富管理收入，结构性热点提供部分支撑。",
+      "reason": "Wind索引无新成立基金份额及类型表，无法计算每日新发基金结构；代销市占率亦无日频数据。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0015",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "新发基金份额和结构每日更新，个股代销或销售份额形成截面差异；可构造日频新发基金结构信号。",
+          "generalization": {
+            "core_mechanism": "新发基金结构变化→代销、托管或销售服务收入变化→财富管理业务分化。",
+            "generalized_logic": "适用于有基金代销或托管业务的上市券商；以每日新发基金份额，尤其股票型占比，乘以个股代销市占率作为日频信号。",
+            "removed_constraints": [
+              "解除2026H1窗口限制",
+              "解除新发基金以硬科技和港股通为主的案例主题限制"
+            ],
+            "retained_constraints": [
+              "需有每日新成立基金份额和类型数据",
+              "需有券商代销市占率或代销收入敞口"
+            ],
+            "proxies": [
+              "每日新发股票型基金份额乘以个股代销市占率",
+              "股票型基金发行占比",
+              "新发基金主题分布；代理在渠道政策或费率改革时失效"
+            ],
+            "daily_driver": "每日新成立基金份额、类型和主题",
+            "cross_section": "各券商基金代销市占率和收入敞口不同，新发结构影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0016",
+      "mechanism": "宽基ETF大额净赎回导致ETF总规模收缩，但行业、主题、策略、风格ETF逆势增长；产品结构此消彼长影响基金销售和管理费收入。",
+      "reason": "Wind索引无ETF规模、净申赎及分类型数据表，无法构造日频ETF结构信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0016",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "ETF规模、净申赎和分类型规模每日更新，个股ETF管理或代销敞口形成截面差异；可构造日频ETF结构信号。",
+          "generalization": {
+            "core_mechanism": "宽基ETF赎回与行业主题ETF增长→ETF规模与结构变化→基金公司或代销机构收入结构变化。",
+            "generalized_logic": "适用于有ETF管理或代销业务的上市券商或基金公司；以每日分类型ETF净申赎和规模变化乘以个股敞口作为日频信号。",
+            "removed_constraints": [
+              "解除2026H1时点限制",
+              "解除宽基大幅净赎回的案例结论限制"
+            ],
+            "retained_constraints": [
+              "需有每日ETF规模、净申赎和分类型数据",
+              "需有券商ETF管理或代销敞口"
+            ],
+            "proxies": [
+              "每日宽基或行业主题ETF净申赎乘以个股敞口",
+              "ETF管理费收入除以营收",
+              "ETF代销保有规模；代理在ETF费率或产品分类变化时失效"
+            ],
+            "daily_driver": "每日ETF规模、净申赎和分类型资金流",
+            "cross_section": "各券商ETF管理或代销敞口和产品结构不同，收入影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0030",
+      "mechanism": "A股结构性行情、赚钱效应分化压制认购热情；严监管推动发行逆周期管理常态化，压降借行情冲规模行为，弱化“牛市大卖权益新基”旧模式。",
+      "reason": "Wind索引无新发股票型基金份额及占比表，无法构造日频发行需求信号；与candidate_0015同源缺失。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0030",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "新发股票型基金份额每日更新，个股基金销售或管理敞口形成截面差异；可构造日频新发权益基金信号。",
+          "generalization": {
+            "core_mechanism": "需求收缩叠加供给管控→新发股票型基金份额下降→基金销售或管理费增长受限。",
+            "generalized_logic": "适用于有基金销售或公募管理业务的上市券商或基金公司；以每日新发股票型基金份额变化乘以个股销售或管理敞口作为日频信号。",
+            "removed_constraints": [
+              "解除2026H1窗口限制",
+              "解除牛市大卖权益新基旧模式的案例叙事限制"
+            ],
+            "retained_constraints": [
+              "需有每日新发股票型基金份额和占比数据",
+              "需有券商基金销售或公募管理敞口"
+            ],
+            "proxies": [
+              "每日新发股票型基金份额乘以个股代销市占率",
+              "股票型基金发行占比",
+              "基金销售或管理费收入占营收比重；代理在费率改革或发行监管变化时失效"
+            ],
+            "daily_driver": "每日新发股票型基金份额、占比和发行结构",
+            "cross_section": "各券商基金销售或公募管理敞口不同，新发权益基金变化影响不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "MarginFinancingBalanceSensitivity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MarginFinancingBalanceSensitivity",
+            "entity": "具备日频两融余额及公告日可得利息净收入敞口的股票；财务敞口字段仅对披露信用业务或利息收入的发行人有效",
+            "family": "BrokerCreditBusinessSensitivity",
+            "logic": "两融余额上升会带动融资利息收入增加，股票质押市值下降则形成拖累；净效应取决于券商信用业务结构。以市场两融余额相对20日滚动均值的偏离乘以个股利息净收入占营业收入比重，构造信用业务对两融余额变化的日频敞口信号。",
+            "formula": "(MARGIN_BALANCE / TS_MEAN(MARGIN_BALANCE, 20, 10) - 1) * (INTEREST_NET_INCOME / REVENUE)",
+            "operators": {
+              "TS_MEAN": "对输入序列按时间计算滚动算术平均；窗口20个交易日，min_periods=10，ddof不适用；不分组，市场变量为全市场公共序列；缺失日不填充，窗口不足返回缺失；不滞后。"
+            },
+            "inputs": {
+              "MARGIN_BALANCE": "交易所两融余额日度汇总，单位亿元，日频；每个交易日更新，用于度量信用业务市场环境；缺失日不填充。",
+              "INTEREST_NET_INCOME": "个股最近公告日可得的利息净收入，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。",
+              "REVENUE": "个股最近公告日可得的营业收入，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。"
+            },
+            "daily_update_variables": [
+              "MARGIN_BALANCE"
+            ],
+            "daily_change_mechanism": "每个交易日更新市场两融余额，并计算其相对20日滚动均值的偏离；财务敞口在公告日更新，非公告日沿用最近可得值；两者相乘得到当日信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；两融余额使用20日滚动均值，min_periods=10；财务敞口按公告日可得的最新报告期对齐；2020-01-01之前不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股信号值；市场两融余额偏离为公共基准，个股差异来自利息净收入占营业收入比重。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以交易所两融余额汇总作为市场两融余额；若Wind无汇总字段，则按个股融资融券明细加总。",
+              "个股两融份额不可得，改用利息净收入占营收比重作为信用业务敞口；股票质押数据低频且不进入主公式。",
+              "财务数据按公告日实际可得版本对齐，不使用全样本最新修正值回填；缺失不填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMarginTradeSum",
+                "requirements": [
+                  "交易所两融余额日度汇总，用于计算市场两融余额变化"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "个股利息净收入、营业收入，按公告日实际可得的最新报告期对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0020"
+            ],
+            "definition_sha256": "620b0faa882a8ee6553d43e2a8e9d77b51ced517be5a97f1c44967dbbbb639ab"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMarginTradeSum",
+                "columns": [
+                  "trade_dt",
+                  "s_marsum_exchmarket",
+                  "s_marsum_margintradebalance"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "net_int_inc",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "两融余额上升会带动融资利息收入增加，股票质押市值下降则形成拖累；净效应取决于券商信用业务结构。以市场两融余额相对20日滚动均值的偏离乘以个股利息净收入占营业收入比重，构造信用业务对两融余额变化的日频敞口信号。",
+      "formula": "(MARGIN_BALANCE / TS_MEAN(MARGIN_BALANCE, 20, 10) - 1) * (INTEREST_NET_INCOME / REVENUE)",
+      "daily_update_variables": [
+        "MARGIN_BALANCE"
+      ],
+      "daily_change_mechanism": "每个交易日更新市场两融余额，并计算其相对20日滚动均值的偏离；财务敞口在公告日更新，非公告日沿用最近可得值；两者相乘得到当日信号。",
+      "candidate_ids": [
+        "candidate_0020"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0020",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "两融余额每日更新，个股两融业务份额或利息收入敞口形成截面差异；可构造日频两融余额变化信号。",
+          "generalization": {
+            "core_mechanism": "两融余额上升→融资利息收入增加；股票质押市值下降→质押利息收入减少；净效应看利息净收入。",
+            "generalized_logic": "适用于有信用业务的上市券商；以每日两融余额变化乘以个股两融份额，叠加质押市值变化作为日频信号。",
+            "removed_constraints": [
+              "解除39家样本和2026H1窗口限制",
+              "解除两融余额突破3万亿的案例水平限制"
+            ],
+            "retained_constraints": [
+              "需有每日两融余额数据",
+              "需有券商两融份额或利息收入敞口",
+              "质押数据可低频辅助"
+            ],
+            "proxies": [
+              "每日两融余额乘以个股两融市占率",
+              "两融余额除以流通市值",
+              "利息净收入对两融余额的滚动敏感度；代理在费率或质押业务变化时失效"
+            ],
+            "daily_driver": "每日两融余额变化及个股两融份额",
+            "cross_section": "各券商两融业务份额和利息收入敞口不同，信用业务弹性不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"财务表的报表口径与同键去重未处理：AShareIncome 校验了 statement_type 却完全未按其筛选，且对同一 (s_info_windcode, actual_ann_dt/报告期) 可能存在的多条记录（合并/母公司、累计/单季，以及后续修订）未做唯一化。merge_asof 在多个候选上按不稳定的排序取最后一条，会导致同一 (证券,公告日) 选中口径不一致或不确定的 net_int_inc/oper_rev，使“利息净收入/营业收入”口径混乱、截面排序不可复现。应在对齐前统一到一个报表口径（如单一 statement_type），并对每证券每报告期去重为唯一记录；当同一天存在多个报告期时，按报告期取最新一条以保证确定性，再以公告可得日做 as-of。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"财务表的报表口径与同键去重未处理：AShareIncome 校验了 statement_type 却完全未按其筛选，且对同一 (s_info_windcode, actual_ann_dt/报告期) 可能存在的多条记录（合并/母公司、累计/单季，以及后续修订）未做唯一化。merge_asof 在多个候选上按不稳定的排序取最后一条，会导致同一 (证券,公告日) 选中口径不一致或不确定的 net_int_inc/oper_rev，使“利息净收入/营业收入”口径混乱、截面排序不可复现。应在对齐前统一到一个报表口径（如单一 statement_type），并对每证券每报告期去重为唯一记录；当同一天存在多个报告期时，按报告期取最新一条以保证确定性，再以公告可得日做 as-of。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务数据在按公告日对齐前未剔除财务比率缺失的事件，导致最近公告日若缺失 net_int_inc 或 oper_rev 会覆盖此前有效值并使因子变为缺失；应仅保留 financial_ratio 非缺失的公告事件后再做 as-of 对齐。；财务数据未明确筛选报表类型，仅按 statement_type 排序后保留最后一条，可能混用合并报表与母公司报表，导致利息净收入/营业收入比率错误；应显式选择与因子定义一致的报表类型，若无法确定应报 MAPPING。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "statement_type 合并口径识别依赖猜测编码（中文“合并”/408001000）并直接 raise：当数据存在多个口径但不含 408001000 时会抛错中断整个因子；且在存在任一非空口径时会用 `income[st == unique[0]]` / `income[st == \"408001000\"]` 把 statement_type 为空的记录一并丢弃，可能误删有效的利息净收入/营业收入行。应仅依据最终数据实际存在的口径做安全对齐，不猜测编码、不因缺失枚举删行、也不因多口径直接抛错中断。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "IPOPipelineReserveSensitivity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选在本次重构中仍无法量化，拒绝原因不在日频机制缺失，而在横截面上无法把IPO项目流归属到具体上市券商个股。机制链条为“IPO排队储备项目→未来IPO承销收入→投行收入份额向头部集中”，其个股差异变量必须是各股自身的保荐储备项目数或保荐市占率。此前方案1在AShareLeadUnderwriter使用s_info_compcod触发ORA-00904（该字段不可用）；方案2改用AShareIPO/AShareIssueCommAudit的保荐机构字段失败，Wind字典确认这两张表只有发行人侧字段（发行人的证券代码、公司名称、审核日期与审核类型），没有保荐机构或主承销商字段；方案3补选AShareAgency与AShareLeadUnderwriter后仍失败，因为AShareLeadUnderwriter仅有主承销商名称s_lu_name，AShareAgency仅有中介机构名称ID s_agency_nameid，均缺少可与A股证券代码连接的稳定键，全市场同期项目分母与个股份额都无法在同一口径下计算。名称模糊匹配也不能作为替代：同一项目常有多家主承销商，且承销主体多为子公司名称，例如原文图表列出的是“华泰联合”而非上市主体“华泰证券”，用文本名称回连上市券商代码会引入无法验证的归因错误并等同于虚构归属关系，违反不得虚构数据可得性的要求。另一个可得的替代路径是用个股投行业务收入占营业收入比重（AShareSalesSegment分业务收入）作为承销收入敞口，与每日新增IPO受理/审核项目数相乘，但这会把核心指标从“个股自身IPO储备项目/保荐份额”替换为静态的收入结构，横截面排序退化为与IPO排队项目无关的收入结构排序，属于为扩大覆盖更换指标并改变原始投资逻辑，规则明确禁止；且该结构在两次财报之间不变，与原文“储备项目向头部集中”的机制不再对应。因此不存在既能保留核心机制、又能逐股按统一公式计算的物理实现，按规则如实拒绝，不再以改名、改窗口或换分母的方式重复失败方案。",
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "IPO排队项目是未来承销收入的领先指标，每日新增受理或审核项目形成日频流量，个股储备差异形成截面；可构造日频项目储备信号。",
+          "generalization": {
+            "core_mechanism": "IPO排队项目储备→未来IPO承销收入→投行收入份额向头部集中。",
+            "generalized_logic": "适用于有IPO保荐承销业务的上市券商；以每日新增IPO受理或审核项目数乘以个股历史保荐份额作为日频信号。",
+            "removed_constraints": [
+              "解除头部券商范围限制，改为所有有IPO储备的券商",
+              "解除2026年8月26日快照限制"
+            ],
+            "retained_constraints": [
+              "需有每日IPO受理或审核项目及保荐机构数据",
+              "需有券商项目储备或历史承销份额"
+            ],
+            "proxies": [
+              "每日新增IPO受理项目数乘以个股保荐市占率",
+              "IPO排队项目数除以总资产",
+              "项目储备转化为收入的滚动敏感度；代理在审核节奏或撤否率变化时失效"
+            ],
+            "daily_driver": "每日新增IPO受理、审核、注册项目",
+            "cross_section": "各券商IPO储备项目数和保荐份额不同，未来承销收入潜力不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "IPOPipelineReserveSensitivity",
+            "entity": "具备日频IPO在审/受理项目流及公告日可得历史保荐份额的股票；仅对披露投行业务或承销收入的发行人有效",
+            "family": "BrokerInvestmentBankingPipeline",
+            "logic": "IPO排队项目储备是未来IPO承销收入的领先观测变量。每日新增IPO受理或审核项目越多，具有更高历史保荐份额的券商未来承销收入潜力越大。以每日新增IPO在审/受理项目数乘以个股滚动12个月保荐份额构造日频项目储备信号。",
+            "formula": "DAILY_IPO_PIPELINE_COUNT * BROKER_IPO_PIPELINE_SHARE",
+            "operators": {},
+            "inputs": {
+              "DAILY_IPO_PIPELINE_COUNT": "每日新增IPO受理、在审或审核项目数，单位个，日频；按受理日或审核事件日汇总；缺失日不填充。",
+              "BROKER_IPO_PIPELINE_SHARE": "个股滚动12个月IPO保荐项目数占全市场同期IPO保荐项目数的比重，单位小数，低频敞口；按公告日更新，未公告时沿用最近可得值。"
+            },
+            "daily_update_variables": [
+              "DAILY_IPO_PIPELINE_COUNT"
+            ],
+            "daily_change_mechanism": "每个交易日汇总新增IPO受理或在审项目数，并乘以个股历史保荐份额；新增项目数变化会改变当日信号，保荐份额在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每日新增IPO在审/受理项目数按事件日汇总；保荐份额使用滚动12个月历史项目数计算，公告日更新；2020-01-01之前不读取。",
+            "comparison": "横截面比较个股信号值；每日新增IPO项目数为公共项目流，个股差异来自历史保荐份额。",
+            "expected_direction": 1,
+            "assumptions": [
+              "IPO在审项目数及保荐机构字段需由Wind_Mapping确认；若仅有发行审核结果而无保荐机构，则无法计算个股份额。",
+              "保荐份额用滚动12个月历史IPO项目数计算；若项目数不可得，则用承销金额或承销费用替代，并在Wind_Mapping中确认。",
+              "项目数按受理日或审核事件日实际可得时点对齐；缺失不填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIssueCommAudit",
+                "requirements": [
+                  "每日IPO受理、在审、审核结果及保荐机构信息"
+                ]
+              },
+              {
+                "table": "AShareIPO",
+                "requirements": [
+                  "IPO项目发行及保荐机构信息，用于计算历史保荐份额"
+                ]
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "requirements": [
+                  "个股历史IPO主承销项目数及金额，用于计算滚动12个月保荐份额"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "db8ca816e8b2c57fc07609b84c917f489d075852cad0d3628d644ba0194cf5e3"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIssueCommAudit",
+                "columns": [
+                  "s_info_windcode",
+                  "s_ic_date",
+                  "s_ic_announcementdate",
+                  "s_ic_auditannocedate",
+                  "s_ic_audittype",
+                  "s_ic_auditocetype"
+                ],
+                "date_filter_column": "s_ic_date"
+              },
+              {
+                "table": "AShareIPO",
+                "columns": [
+                  "s_info_windcode",
+                  "s_ipo_anncedate",
+                  "s_ipo_listdate",
+                  "s_ipo_amount"
+                ],
+                "date_filter_column": "s_ipo_anncedate"
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "columns": [
+                  "s_info_compcod",
+                  "s_info_windcode",
+                  "s_lu_issuedate",
+                  "s_lu_issuetype"
+                ],
+                "date_filter_column": "s_lu_issuedate"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00904: \"W\".\"S_INFO_COMPCOD\": invalid identifier"
+        },
+        {
+          "number": 2,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "IPOPipelineReserveSensitivity",
+            "entity": "具备日频IPO受理或审核项目流，且具备可计算历史保荐项目数所需保荐机构字段的股票；仅对披露投行业务或承销收入的发行人有效。",
+            "family": "BrokerInvestmentBankingPipeline",
+            "logic": "IPO排队项目储备是未来IPO承销收入的领先观测变量。每日新增IPO受理或审核项目越多，具有更高历史保荐份额的券商未来承销收入潜力越大。每日新增项目数是公共项目流，个股差异来自各股自身历史保荐项目数占全市场同期项目数的比重；该比重由个股自身历史保荐记录计算，不借用案例公司数值。",
+            "formula": "DAILY_IPO_PIPELINE_COUNT * BROKER_IPO_PROJECT_COUNT_12M / MARKET_IPO_PROJECT_COUNT_12M",
+            "operators": {},
+            "inputs": {
+              "DAILY_IPO_PIPELINE_COUNT": "每日新增IPO受理、在审或审核项目数，单位个，日频；按受理日或审核事件日汇总；缺失日不填充。",
+              "BROKER_IPO_PROJECT_COUNT_12M": "个股滚动12个月IPO保荐项目数，单位个，低频；按公告日更新，未公告时沿用最近可得值；由AShareIPO历史项目保荐机构字段按个股统计。",
+              "MARKET_IPO_PROJECT_COUNT_12M": "全市场同期滚动12个月IPO保荐项目数，单位个，低频；按公告日更新；作为计算个股历史保荐份额的公共分母。"
+            },
+            "daily_update_variables": [
+              "DAILY_IPO_PIPELINE_COUNT"
+            ],
+            "daily_change_mechanism": "每个交易日汇总新增IPO受理或在审项目数，并乘以个股历史保荐项目数占全市场同期项目数的比重；新增项目数变化会改变当日信号，历史保荐项目数在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每日新增IPO在审或受理项目数按事件日汇总；个股及全市场保荐项目数使用滚动12个月历史项目数，公告日更新；2020-01-01之前不读取。",
+            "comparison": "横截面比较个股信号值；每日新增IPO项目数为公共项目流，个股差异来自BROKER_IPO_PROJECT_COUNT_12M / MARKET_IPO_PROJECT_COUNT_12M所度量的历史保荐份额。",
+            "expected_direction": 1,
+            "assumptions": [
+              "AShareIssueCommAudit需提供受理或审核事件日、项目标识及保荐机构字段；AShareIPO需提供保荐机构或主承销商字段及项目日期；字段名由Wind_Mapping确认。",
+              "若AShareIPO缺少可关联到个股的保荐机构或主承销商字段，则无法计算历史保荐项目数，该股信号保留缺失。",
+              "全市场同期保荐项目数使用与个股相同的滚动12个月窗口和项目口径计算。",
+              "项目数按受理日或审核事件日实际可得时点对齐；缺失不填充，不用案例公司数值作为常量或缺失替代值。",
+              "同一交易日对具备所需数据的股票应用统一公式，覆盖名单随日期和个股数据可得性变化。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIssueCommAudit",
+                "requirements": [
+                  "每日新增IPO受理、在审或审核项目的事件日期、项目标识及保荐机构字段，用于按事件日汇总日频项目流计数；字段名由Wind_Mapping确认。"
+                ]
+              },
+              {
+                "table": "AShareIPO",
+                "requirements": [
+                  "历史IPO项目的保荐机构或主承销商字段及项目日期，用于按个股统计滚动12个月保荐项目数，并计算全市场同期保荐项目数；字段名由Wind_Mapping确认。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "adjustment": "上一方案在AShareLeadUnderwriter使用s_info_compcod触发ORA-00904；本方案移除该字段依赖，改由AShareIPO的保荐机构或主承销商项目记录按个股统计滚动12个月保荐项目数，并以AShareIssueCommAudit的受理或审核事件日汇总每日新增项目数；保留原经济机制和日频项目流乘历史保荐份额的结构，仅更换物理实现路径。",
+            "definition_sha256": "8b7560ec2aa682a68fe331ea246c18aa9d6bdf0243ae24601905083e56f2084e"
+          },
+          "adjustment": "上一方案在AShareLeadUnderwriter使用s_info_compcod触发ORA-00904；本方案移除该字段依赖，改由AShareIPO的保荐机构或主承销商项目记录按个股统计滚动12个月保荐项目数，并以AShareIssueCommAudit的受理或审核事件日汇总每日新增项目数；保留原经济机制和日频项目流乘历史保荐份额的结构，仅更换物理实现路径。",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "BROKER_IPO_PROJECT_COUNT_12M 与 MARKET_IPO_PROJECT_COUNT_12M 需要按保荐机构/主承销商归属统计滚动12个月IPO保荐项目数，但本因子候选表 AShareIssueCommAudit 与 AShareIPO 均无保荐机构或主承销商名称/代码字段（AShareIssueCommAudit 仅有 s_info_companyname、s_info_windcode 等发行人字段，AShareIPO 无承销/保荐机构字段），且 AShareLeadUnderwriter 不在本因子候选表内、其 s_info_compcod 已确认不可用，无法将项目归属到个股，历史保荐份额及全市场同期项目数分母无法计算"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：BROKER_IPO_PROJECT_COUNT_12M 与 MARKET_IPO_PROJECT_COUNT_12M 需要按保荐机构/主承销商归属统计滚动12个月IPO保荐项目数，但本因子候选表 AShareIssueCommAudit 与 AShareIPO 均无保荐机构或主承销商名称/代码字段（AShareIssueCommAudit 仅有 s_info_companyname、s_info_windcode 等发行人字段，AShareIPO 无承销/保荐机构字段），且 AShareLeadUnderwriter 不在本因子候选表内、其 s_info_compcod 已确认不可用，无法将项目归属到个股，历史保荐份额及全市场同期项目数分母无法计算"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareIssueCommAudit",
+              "requirements": [
+                "每日新增IPO受理、在审或审核项目的事件日期、项目标识及发行人证券代码，用于按事件日汇总日频项目流计数。",
+                "审核类型、审核状态或审核结果字段，用于识别受理、在审、审核事件及项目口径。",
+                "若存在保荐机构或中介机构字段，用于项目归属核实；字段名由Wind_Mapping确认，缺失时保留该表供核实。"
+              ]
+            },
+            {
+              "table": "AShareIPO",
+              "requirements": [
+                "历史IPO项目标识、发行人证券代码、公告日、发行日或上市日，用于按项目日期构造滚动12个月窗口。",
+                "发行金额字段用于项目口径核对及缺失时的补充核实。",
+                "若存在保荐机构或主承销商名称或代码字段，用于按个股统计BROKER_IPO_PROJECT_COUNT_12M及全市场同期项目数；字段名由Wind_Mapping确认。"
+              ]
+            },
+            {
+              "table": "AShareLeadUnderwriter",
+              "requirements": [
+                "主承销商或保荐机构名称或代码、对应项目或发行人证券代码、发行日期及发行类型，用于将IPO项目按保荐机构归属到个股。",
+                "承销金额或承销费用字段用于项目口径交叉核实及份额计算补充核实。",
+                "不使用已确认不可用的s_info_compcod字段；具体可用字段名由Wind_Mapping确认。"
+              ]
+            },
+            {
+              "table": "AShareAgency",
+              "requirements": [
+                "发行中介机构名称或代码、机构角色（保荐机构或主承销商）、对应项目或发行人标识及合作区间，用于补充或交叉核实IPO项目的保荐机构归属。",
+                "字段名由Wind_Mapping确认，用于在AShareLeadUnderwriter字段不足时保留最相关候选表供核实。"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "BROKER_IPO_PROJECT_COUNT_12M：需要按保荐机构/主承销商将IPO项目归属到对应A股个股（券商）。AShareLeadUnderwriter 的 s_info_compcod 已确认不可用；s_lu_name 仅为参与主承销商名称，缺少对应A股证券代码；AShareAgency 的 s_agency_nameid 仅为机构名称ID，缺少对应A股证券代码；AShareIPO 与 AShareIssueCommAudit 均无保荐机构或主承销商字段，无法按个股统计滚动12个月保荐项目数。",
+              "MARKET_IPO_PROJECT_COUNT_12M：全市场同期保荐项目数需要与个股份额相同的保荐机构项目归属口径；候选表缺少可将保荐机构关联到A股证券标识的字段，无法计算公共分母。",
+              "DAILY_IPO_PIPELINE_COUNT：AShareIssueCommAudit 可提供 s_ic_date、s_ic_audittype、s_ic_auditocetype 等事件日期和审核类型用于日频项目流计数，但因上述保荐份额变量无法映射，按定义所需完整输入不足，未单独输出部分映射。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：BROKER_IPO_PROJECT_COUNT_12M：需要按保荐机构/主承销商将IPO项目归属到对应A股个股（券商）。AShareLeadUnderwriter 的 s_info_compcod 已确认不可用；s_lu_name 仅为参与主承销商名称，缺少对应A股证券代码；AShareAgency 的 s_agency_nameid 仅为机构名称ID，缺少对应A股证券代码；AShareIPO 与 AShareIssueCommAudit 均无保荐机构或主承销商字段，无法按个股统计滚动12个月保荐项目数。；MARKET_IPO_PROJECT_COUNT_12M：全市场同期保荐项目数需要与个股份额相同的保荐机构项目归属口径；候选表缺少可将保荐机构关联到A股证券标识的字段，无法计算公共分母。；DAILY_IPO_PIPELINE_COUNT：AShareIssueCommAudit 可提供 s_ic_date、s_ic_audittype、s_ic_auditocetype 等事件日期和审核类型用于日频项目流计数，但因上述保荐份额变量无法映射，按定义所需完整输入不足，未单独输出部分映射。"
+        },
+        {
+          "number": 3,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选在本次重构中仍无法量化，拒绝原因不在日频机制缺失，而在横截面上无法把IPO项目流归属到具体上市券商个股。机制链条为“IPO排队储备项目→未来IPO承销收入→投行收入份额向头部集中”，其个股差异变量必须是各股自身的保荐储备项目数或保荐市占率。此前方案1在AShareLeadUnderwriter使用s_info_compcod触发ORA-00904（该字段不可用）；方案2改用AShareIPO/AShareIssueCommAudit的保荐机构字段失败，Wind字典确认这两张表只有发行人侧字段（发行人的证券代码、公司名称、审核日期与审核类型），没有保荐机构或主承销商字段；方案3补选AShareAgency与AShareLeadUnderwriter后仍失败，因为AShareLeadUnderwriter仅有主承销商名称s_lu_name，AShareAgency仅有中介机构名称ID s_agency_nameid，均缺少可与A股证券代码连接的稳定键，全市场同期项目分母与个股份额都无法在同一口径下计算。名称模糊匹配也不能作为替代：同一项目常有多家主承销商，且承销主体多为子公司名称，例如原文图表列出的是“华泰联合”而非上市主体“华泰证券”，用文本名称回连上市券商代码会引入无法验证的归因错误并等同于虚构归属关系，违反不得虚构数据可得性的要求。另一个可得的替代路径是用个股投行业务收入占营业收入比重（AShareSalesSegment分业务收入）作为承销收入敞口，与每日新增IPO受理/审核项目数相乘，但这会把核心指标从“个股自身IPO储备项目/保荐份额”替换为静态的收入结构，横截面排序退化为与IPO排队项目无关的收入结构排序，属于为扩大覆盖更换指标并改变原始投资逻辑，规则明确禁止；且该结构在两次财报之间不变，与原文“储备项目向头部集中”的机制不再对应。因此不存在既能保留核心机制、又能逐股按统一公式计算的物理实现，按规则如实拒绝，不再以改名、改窗口或换分母的方式重复失败方案。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "EquityUnderwritingFlowSensitivity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "EquityUnderwritingFlowSensitivity",
+            "entity": "具备日频股权承销项目流及公告日可得历史承销份额的股票；仅对披露投行业务或承销收入的发行人有效",
+            "family": "BrokerInvestmentBankingSensitivity",
+            "logic": "IPO、再融资和债券承销等投行业务项目流会转化为承销保荐收入。每日新增股权承销项目金额越高，具有更高历史承销份额的券商获得的收入弹性越大。以每日新增股权承销项目金额乘以个股滚动12个月承销份额构造日频投行收入敞口信号。Wind索引无债券承销明细表，主公式仅覆盖股权承销，债券承销缺失在假设中说明。",
+            "formula": "DAILY_EQUITY_UNDERWRITING_AMOUNT * BROKER_UNDERWRITING_SHARE",
+            "operators": {},
+            "inputs": {
+              "DAILY_EQUITY_UNDERWRITING_AMOUNT": "每日新增IPO、增发、配股等股权承销项目金额汇总，单位亿元，日频；按项目发行日或公告日可得时点汇总；缺失日不填充。",
+              "BROKER_UNDERWRITING_SHARE": "个股滚动12个月股权承销项目金额占全市场同期股权承销金额的比重，单位小数，低频敞口；按公告日更新，未公告时沿用最近可得值。"
+            },
+            "daily_update_variables": [
+              "DAILY_EQUITY_UNDERWRITING_AMOUNT"
+            ],
+            "daily_change_mechanism": "每个交易日汇总新增股权承销项目金额，并乘以个股历史承销份额；新增项目金额变化会改变当日信号，承销份额在公告日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每日新增股权承销项目金额按事件日汇总；承销份额使用滚动12个月历史项目金额计算，公告日更新；2020-01-01之前不读取。",
+            "comparison": "横截面比较个股信号值；每日新增股权承销项目金额为公共项目流，个股差异来自历史承销份额。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind索引无债券承销明细表，主公式仅覆盖IPO、增发和配股等股权承销；债券承销部分缺失，不虚构数据。",
+              "承销份额用滚动12个月历史项目金额计算；若项目金额字段不可得，则用承销项目数或承销费用替代，并在Wind_Mapping中确认。",
+              "项目金额按发行日或公告日实际可得时点对齐；缺失不填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIPO",
+                "requirements": [
+                  "每日新增IPO项目、发行金额、发行日期及主承销商信息"
+                ]
+              },
+              {
+                "table": "AShareSEO",
+                "requirements": [
+                  "每日新增增发项目、募集金额、发行日期及主承销商信息"
+                ]
+              },
+              {
+                "table": "AShareRightIssue",
+                "requirements": [
+                  "每日新增配股项目、募集金额、发行日期及主承销商信息"
+                ]
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "requirements": [
+                  "个股历史主承销项目金额及承销费用，用于计算滚动12个月承销份额"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "ce081887e87720b707b6cbcd857b93287a604326273598aab10eeccda6e86376"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIPO",
+                "columns": [
+                  "s_info_windcode",
+                  "s_ipo_anncedate",
+                  "s_ipo_collection",
+                  "s_ipo_amount"
+                ],
+                "date_filter_column": "s_ipo_anncedate"
+              },
+              {
+                "table": "AShareSEO",
+                "columns": [
+                  "s_info_windcode",
+                  "s_fellow_anncedate",
+                  "s_fellow_collection",
+                  "s_fellow_amount"
+                ],
+                "date_filter_column": "s_fellow_anncedate"
+              },
+              {
+                "table": "AShareRightIssue",
+                "columns": [
+                  "s_info_windcode",
+                  "s_rightsissue_anncedate",
+                  "s_rightsissue_netcollection",
+                  "s_rightsissue_amountact"
+                ],
+                "date_filter_column": "s_rightsissue_anncedate"
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "columns": [
+                  "s_info_compcod",
+                  "s_info_windcode",
+                  "s_lu_issuedate",
+                  "s_lu_issuetype",
+                  "s_lu_totalissuecollection"
+                ],
+                "date_filter_column": "s_lu_issuedate"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00904: \"W\".\"S_INFO_COMPCOD\": invalid identifier"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "EquityUnderwritingFlowSensitivity",
+            "entity": "具有可观测股权承销主承销商记录并能映射到自身证券代码的上市券商；其他股票因无承销份额缺失。",
+            "family": "BrokerInvestmentBankingSensitivity",
+            "logic": "IPO、增发和配股等股权承销项目流会转化为承销保荐收入。每日新公告的股权承销项目金额越高，具有更高历史承销份额的券商未来投行收入弹性越大。以每日新增股权承销项目金额乘以个股滚动12个月承销份额构造日频投行收入敞口信号。个股差异来自各券商历史承销份额；公共项目流与个股敞口结合，避免所有股票共享同一信号。Wind索引无债券承销明细表，主公式仅覆盖股权承销，债券承销缺失在假设中说明。",
+            "formula": "(DAILY_IPO_UNDERWRITING_AMOUNT + DAILY_SEO_UNDERWRITING_AMOUNT + DAILY_RIGHT_ISSUE_UNDERWRITING_AMOUNT) * BROKER_UNDERWRITING_SHARE",
+            "operators": {},
+            "inputs": {
+              "DAILY_IPO_UNDERWRITING_AMOUNT": "观察日新可得的IPO项目募集金额合计，单位亿元，日频；按公告日（非交易日顺延至下一交易日）汇总；无新增项目记0，原始记录缺失不记0。",
+              "DAILY_SEO_UNDERWRITING_AMOUNT": "观察日新可得的增发项目募集金额合计，单位亿元，日频；按公告日（非交易日顺延至下一交易日）汇总；无新增项目记0，原始记录缺失不记0。",
+              "DAILY_RIGHT_ISSUE_UNDERWRITING_AMOUNT": "观察日新可得的配股项目募集金额合计，单位亿元，日频；按公告日（非交易日顺延至下一交易日）汇总；无新增项目记0，原始记录缺失不记0。",
+              "BROKER_UNDERWRITING_SHARE": "个股滚动12个月作为主承销商参与的股权承销项目金额占全市场同期股权承销项目金额的比重，单位小数，日频快照；仅使用公告日不晚于观察日的项目；联合主承销按项目金额等分；分母为0时缺失；按公告日更新，未更新时沿用最近可得值。"
+            },
+            "daily_update_variables": [
+              "DAILY_IPO_UNDERWRITING_AMOUNT",
+              "DAILY_SEO_UNDERWRITING_AMOUNT",
+              "DAILY_RIGHT_ISSUE_UNDERWRITING_AMOUNT"
+            ],
+            "daily_change_mechanism": "每个交易日分别汇总当日新公告的IPO、增发和配股项目金额，三者相加后乘以个股最近可得滚动12个月承销份额；任一项目流变化都会改变信号；无新增项目时对应分项为0。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每日新增IPO、增发、配股项目金额按公告日汇总，非交易日顺延至下一交易日；承销份额使用截至观察日已公告的滚动12个月项目金额计算，按公告日更新；2020-01-01之前原始记录不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股信号值；每日新增股权承销项目金额为全市场公共项目流，个股差异来自各券商滚动12个月股权承销份额；份额以全市场同期股权承销金额为分母。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind索引无债券承销明细表，主公式仅覆盖IPO、增发和配股等股权承销；债券承销部分缺失，不虚构数据。",
+              "承销份额用滚动12个月已公告项目金额计算；联合主承销按项目金额等分，避免重复计算；项目金额优先使用公告时可得口径，缺失时用计划或预计募资，不采用未来修正值。",
+              "主承销商名称或代码到上市券商证券代码的映射以Wind_Mapping确认的字段为准；无法映射的股票不计算份额，保留缺失。",
+              "公告日用于信息可得性判断；非交易日公告顺延至下一交易日；无新增项目记0，原始记录缺失不记0。",
+              "分母为0或窗口不足12个月时份额缺失，不填充。",
+              "该因子适用于具有可观测股权承销主承销商记录的上市券商；其他股票因无承销份额缺失，不构成固定股票池限制。",
+              "信号为事件驱动，无新项目日可能为0；不添加日历、插值或机械衰减制造变化。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareIPO",
+                "requirements": [
+                  "IPO项目发行人证券代码、公告日期、计划或实际募集资金、主承销商名称或机构代码；用于计算每日新增IPO承销金额及历史承销份额。"
+                ]
+              },
+              {
+                "table": "AShareSEO",
+                "requirements": [
+                  "增发项目发行人证券代码、公告日期、募集资金、主承销商名称或机构代码；用于计算每日新增增发承销金额及历史承销份额。"
+                ]
+              },
+              {
+                "table": "AShareRightIssue",
+                "requirements": [
+                  "配股项目发行人证券代码、公告日期、预计或实际募资、主承销商名称或机构代码；用于计算每日新增配股承销金额及历史承销份额。"
+                ]
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "requirements": [
+                  "主承销商机构代码或名称、发行人证券代码、发行日期、承销金额；仅使用Wind_Mapping确认存在的字段，不使用不存在的s_info_compcod；用于历史承销份额。"
+                ]
+              },
+              {
+                "table": "AShareDescription",
+                "requirements": [
+                  "上市券商公司名称、证券代码、上市日期及有效状态；用于将主承销商名称匹配到个股证券代码，缺失映射的股票不计算承销份额。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "adjustment": "Plan 1 failed because AShareLeadUnderwriter physical field s_info_compcod does not exist. Plan 2 keeps the same economic mechanism, name, candidate_ids and formula logic but changes the physical implementation: compute daily project flow separately from AShareIPO, AShareSEO and AShareRightIssue; derive historical underwriting share from the project tables' own lead-underwriter name or code fields and map names to listed brokers via AShareDescription; if AShareLeadUnderwriter is used, use only Wind_Mapping-confirmed issuer and underwriter identifiers and never s_info_compcod. No change to signal logic, universe rule, or daily event-flow mechanism.",
+            "definition_sha256": "8fa030299bc275054d337312d79395e8b4a93d4c07231aeb50ad0cfe18910fb2"
+          },
+          "adjustment": "Plan 1 failed because AShareLeadUnderwriter physical field s_info_compcod does not exist. Plan 2 keeps the same economic mechanism, name, candidate_ids and formula logic but changes the physical implementation: compute daily project flow separately from AShareIPO, AShareSEO and AShareRightIssue; derive historical underwriting share from the project tables' own lead-underwriter name or code fields and map names to listed brokers via AShareDescription; if AShareLeadUnderwriter is used, use only Wind_Mapping-confirmed issuer and underwriter identifiers and never s_info_compcod. No change to signal logic, universe rule, or daily event-flow mechanism.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareIPO",
+                "columns": [
+                  "s_info_windcode",
+                  "s_ipo_anncedate",
+                  "s_ipo_collection",
+                  "s_ipo_expectedcollection"
+                ],
+                "date_filter_column": "s_ipo_anncedate"
+              },
+              {
+                "table": "AShareSEO",
+                "columns": [
+                  "s_info_windcode",
+                  "s_fellow_anncedate",
+                  "s_fellow_collection",
+                  "exp_collection"
+                ],
+                "date_filter_column": "s_fellow_anncedate"
+              },
+              {
+                "table": "AShareRightIssue",
+                "columns": [
+                  "s_info_windcode",
+                  "s_rightsissue_anncedate",
+                  "s_rightsissue_netcollection",
+                  "s_expected_fund_raising"
+                ],
+                "date_filter_column": "s_rightsissue_anncedate"
+              },
+              {
+                "table": "AShareLeadUnderwriter",
+                "columns": [
+                  "s_info_windcode",
+                  "s_lu_name",
+                  "s_lu_issuedate",
+                  "s_lu_annissuedate",
+                  "s_lu_issuetype",
+                  "s_lu_totalissuecollection"
+                ],
+                "date_filter_column": "s_lu_issuedate"
+              },
+              {
+                "table": "AShareDescription",
+                "columns": [
+                  "s_info_windcode",
+                  "s_info_compname",
+                  "s_info_listdate",
+                  "s_info_delistdate"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "IPO、增发和配股等股权承销项目流会转化为承销保荐收入。每日新公告的股权承销项目金额越高，具有更高历史承销份额的券商未来投行收入弹性越大。以每日新增股权承销项目金额乘以个股滚动12个月承销份额构造日频投行收入敞口信号。个股差异来自各券商历史承销份额；公共项目流与个股敞口结合，避免所有股票共享同一信号。Wind索引无债券承销明细表，主公式仅覆盖股权承销，债券承销缺失在假设中说明。",
+      "formula": "(DAILY_IPO_UNDERWRITING_AMOUNT + DAILY_SEO_UNDERWRITING_AMOUNT + DAILY_RIGHT_ISSUE_UNDERWRITING_AMOUNT) * BROKER_UNDERWRITING_SHARE",
+      "daily_update_variables": [
+        "DAILY_IPO_UNDERWRITING_AMOUNT",
+        "DAILY_SEO_UNDERWRITING_AMOUNT",
+        "DAILY_RIGHT_ISSUE_UNDERWRITING_AMOUNT"
+      ],
+      "daily_change_mechanism": "每个交易日分别汇总当日新公告的IPO、增发和配股项目金额，三者相加后乘以个股最近可得滚动12个月承销份额；任一项目流变化都会改变信号；无新增项目时对应分项为0。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "IPO、再融资和债券承销为每日新增项目流，个股承销份额形成截面差异；可构造日频承销流量信号。",
+          "generalization": {
+            "core_mechanism": "IPO与债券承销增长→承销保荐收入增加；再融资下降部分抵消；投行收入由业务结构决定。",
+            "generalized_logic": "适用于有投行业务的上市券商；以每日新增IPO、再融资、债券承销项目金额乘以个股历史承销份额作为日频信号。",
+            "removed_constraints": [
+              "解除39家样本和2026H1窗口限制",
+              "解除股权融资总规模下滑的案例结论限制"
+            ],
+            "retained_constraints": [
+              "需有每日新增IPO、再融资、债券承销项目数据",
+              "需有券商承销份额或项目储备映射"
+            ],
+            "proxies": [
+              "每日新增承销项目金额乘以个股承销市占率",
+              "IPO、再融资、债券承销规模同比",
+              "投行收入对承销规模的滚动敏感度；代理在项目集中度或费率变化时失效"
+            ],
+            "daily_driver": "每日新增IPO、再融资、债券承销项目及金额",
+            "cross_section": "各券商承销份额、项目储备和业务结构不同，投行收入弹性不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少 AShareLeadUnderwriter.s_lu_name 到上市券商证券代码的 Wind_Mapping 表/字段依据，且 s_lu_issuetype 的 IPO/增发/配股枚举与原始募集金额字段单位未给出；这些必要业务映射不能靠猜，需补充确认口径或明确报缺失。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "滚动承销份额的分子是用项目表（AShareIPO/SEO/RightIssue）与 AShareLeadUnderwriter 按公告日精确相等（项目 `*_anncedate` == `s_lu_annissuedate`）内连接得到的，且完全没有使用承销商表已提供的 `s_lu_issuedate`、`s_lu_issuetype`、`s_lu_totalissuecollection` 字段。不同表间公告日口径不一致时会静默丢失有效主承销商记录（尤其增发/配股），导致个股份额被低估甚至缺失。应直接以 AShareLeadUnderwriter 自身的证券代码+发行日作为项目键、用其金额字段计算每家券商承销金额，再按联合主承销等分。；主承销商名称到券商证券代码的映射仅靠与 AShareDescription.s_info_compname 的完全字符串相等匹配，既不是因子声明要求的 Wind_Mapping 确认字段，也无法处理 `s_lu_name` 多为简称、`s_info_compname` 为全称的情况；多数承销商会匹配失败，使 `alloc` 为空或份额大面积为缺失，因子几乎不产出可排序截面差异。应改用能正确把主承销商名称/代码翻译为上市券商证券代码的映射来源，并保证同一券商多名称可归并。；原始项目金额统一按“万元”除以 10000 换算成亿元（`amount_yi = amount / 10000`），但输入列仅规定日频派生量为亿元、未给出原始字段单位；若 Wind 募集资金字段实际以元计，则日频项目流（进而因子值）整体量级会差 1e4 倍，与定义不符。应依据字段真实单位换算，而非硬编码假设。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "ProprietaryInvestmentMarketSensitivity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ProprietaryInvestmentMarketSensitivity",
+            "entity": "具备日频市场收益率及公告日可得投资业务收入或金融投资资产敞口的股票；财务敞口字段仅对披露相应证券业务收入的发行人有效",
+            "family": "BrokerProprietarySensitivity",
+            "logic": "市场上涨或结构性行情会提升券商自营投资收益与公允价值变动，进而放大归母净利润弹性。投资业务收入占营业收入比重越高、交易性金融资产或权益敞口越大的券商，对市场收益的敏感度越高。以市场日收益率乘以个股投资业务收入占营收比重作为主信号，保留自营收益对市场行情敏感的核心机制；交易性金融资产占比作为同一机制的替代敞口，不进入主公式以避免双重计数。",
+            "formula": "MARKET_RETURN * (INVESTMENT_INCOME / REVENUE)",
+            "operators": {},
+            "inputs": {
+              "MARKET_RETURN": "全A股市值加权日收益率，单位小数，日频；每个交易日更新，作为市场行情公共基准；缺失日不填充。",
+              "INVESTMENT_INCOME": "个股最近公告日可得的投资业务收入或投资净收益，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。",
+              "REVENUE": "个股最近公告日可得的营业收入，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。"
+            },
+            "daily_update_variables": [
+              "MARKET_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日更新市场收益率，并与个股投资业务收入占营收比重相乘；财务敞口在公告日更新，非公告日沿用最近可得值；市场收益变化会改变当日信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场收益率按当日计算；财务敞口按公告日可得的最新报告期对齐；2020-01-01之前不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股信号值；市场收益率为公共基准，个股差异来自投资业务收入占营业收入比重。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以全A股市值加权日收益率作为市场收益代理；若Wind无全市场指数收益字段，则按A股日行情复权收盘价和流通市值加权计算。",
+              "投资业务收入优先采用投资净收益加公允价值变动损益减联营合营投资收益的口径；若字段不可得，则用投资净收益或自营收入替代。",
+              "交易性金融资产占比是同一自营敞口机制的替代度量，主公式采用投资收入占比以保持收入口径一致；财务数据按公告日对齐，缺失不填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全A股日度复权收盘价，用于计算市值加权市场日收益率"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "个股投资业务收入、投资净收益、公允价值变动损益、营业收入，按公告日实际可得的最新报告期对齐"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "个股交易性金融资产、金融投资资产、总资产，按公告日实际可得的最新报告期对齐；用于确认自营权益敞口口径"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002",
+              "candidate_0007",
+              "candidate_0008"
+            ],
+            "definition_sha256": "f44499e5246e0ace2d62a8fee8cb77810d98c987ae4a03ebb96c0c824e8433f6"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjfactor"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "plus_net_invest_inc",
+                  "plus_net_gain_chg_fv",
+                  "incl_inc_invest_assoc_jv_entp",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "tradable_fin_assets",
+                  "tot_assets"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "市场上涨或结构性行情会提升券商自营投资收益与公允价值变动，进而放大归母净利润弹性。投资业务收入占营业收入比重越高、交易性金融资产或权益敞口越大的券商，对市场收益的敏感度越高。以市场日收益率乘以个股投资业务收入占营收比重作为主信号，保留自营收益对市场行情敏感的核心机制；交易性金融资产占比作为同一机制的替代敞口，不进入主公式以避免双重计数。",
+      "formula": "MARKET_RETURN * (INVESTMENT_INCOME / REVENUE)",
+      "daily_update_variables": [
+        "MARKET_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日更新市场收益率，并与个股投资业务收入占营收比重相乘；财务敞口在公告日更新，非公告日沿用最近可得值；市场收益变化会改变当日信号。",
+      "candidate_ids": [
+        "candidate_0002",
+        "candidate_0007",
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确自营投资收入与归母净利增速高度相关，权益仓位偏重的券商向上弹性更突出；每日市场收益乘以个股权益敞口可构造日频信号，截面差异来自自营权益仓位和投资收入占比。",
+          "generalization": {
+            "core_mechanism": "市场上涨或结构性行情→自营投资收益与公允价值变动增加→归母净利润增速提升。",
+            "generalized_logic": "适用于披露自营投资收入、交易性金融资产或权益仓位的上市券商；以每日市场或权益指数收益乘以个股自营权益敞口作为信号。",
+            "removed_constraints": [
+              "解除案例中招商、国泰海通、广发等具体公司限制",
+              "解除2026H1窗口限制"
+            ],
+            "retained_constraints": [
+              "需有自营投资收入或权益仓位、交易性金融资产结构数据",
+              "市场收益需与自营权益资产口径匹配"
+            ],
+            "proxies": [
+              "自营投资收入占营收比重",
+              "交易性金融资产中权益配置比例或权益OCI占比",
+              "自营收入同比对市场收益的滚动beta；代理在仓位快速调整或对冲策略变化时失效"
+            ],
+            "daily_driver": "每日市场或权益指数收益及个股权益敞口变化",
+            "cross_section": "各券商自营权益仓位、投资收入占比不同，利润弹性不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "投资业务收入占比越高，对市场行情越敏感；每日市场收益乘以投资收入占比可构造日频信号，截面差异来自投资业务占比。",
+          "generalization": {
+            "core_mechanism": "投资业务收入占比上升→利润更依赖自营和市场贝塔→市场波动对业绩影响放大。",
+            "generalized_logic": "适用于披露投资业务收入或金融投资资产的上市券商；以每日市场收益乘以投资业务收入占比或金融投资资产占比作为敏感度信号。",
+            "removed_constraints": [
+              "解除39家样本和2026H1窗口限制",
+              "解除投资业务占营收46.41%的行业整体常数限制"
+            ],
+            "retained_constraints": [
+              "需有投资业务收入或金融投资资产规模数据",
+              "市场收益需与自营资产口径匹配"
+            ],
+            "proxies": [
+              "投资业务收入除以营业收入",
+              "交易性金融资产除以净资产",
+              "金融投资资产除以总资产；代理在自营对冲或会计分类变化时失效"
+            ],
+            "daily_driver": "每日市场收益及个股投资业务敞口",
+            "cross_section": "各券商投资业务收入占比、金融投资资产占比不同，业绩敏感度不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "交易性金融资产占比影响公允价值变动对利润的传导；每日市场收益乘以交易性资产占比可构造日频信号，截面差异来自资产结构。",
+          "generalization": {
+            "core_mechanism": "交易性金融资产配置增加→公允价值变动直接进入利润→自营收益弹性上升。",
+            "generalized_logic": "适用于披露金融投资资产结构的上市券商；以每日市场收益乘以交易性金融资产占比作为弹性信号。",
+            "removed_constraints": [
+              "解除行业汇总口径限制",
+              "解除2026H1时点限制"
+            ],
+            "retained_constraints": [
+              "需有交易性金融资产、其他债权投资、权益OCI等结构数据",
+              "市场收益需与资产类别匹配"
+            ],
+            "proxies": [
+              "交易性金融资产除以金融投资资产",
+              "交易性金融资产除以净资产",
+              "权益OCI占比；代理在会计分类调整或对冲策略变化时失效"
+            ],
+            "daily_driver": "每日市场、债券或权益收益及个股资产结构敞口",
+            "cross_section": "各券商交易性金融资产占比不同，公允价值变动弹性不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少构造全A股市值加权日收益率所需的流通市值或全市场指数收益字段，当前将 MARKET_RETURN 全部置为 NaN，导致因子全缺失；应补充必要字段或按定义使用可得的全市场指数收益计算。；未处理 statement_type 枚举，同一证券、报告期、公告日存在多张报表时按排序保留最后一条会任意选取合并/母公司口径，导致 INVESTMENT_INCOME 和 REVENUE 可能错误；应明确所需报表类型或按定义处理。"
+    }
+  ],
+  "factors": [
+    {
+      "name": "BrokerageTurnoverSensitivity",
+      "entity": "具备日频市场成交额及公告日可得经纪业务收入敞口的股票；财务敞口字段仅对披露相应证券业务收入的发行人有效",
+      "family": "BrokerBusinessSensitivity",
+      "logic": "市场交投活跃度上升会带动代理买卖证券佣金及代销收入增加，进而提升经纪业务收入。不同券商经纪业务收入占营业收入比重不同，因此同一市场成交额冲击对个股业绩的边际影响不同。以全市场日成交额相对其252日滚动均值的偏离乘以个股经纪业务收入占营收比重，构造对市场交投活跃度的日频敞口信号。",
+      "formula": "(MARKET_TURNOVER / TS_MEAN(MARKET_TURNOVER, 252, 60) - 1) * (BROKERAGE_REVENUE / REVENUE)",
+      "operators": {
+        "TS_MEAN": "对输入序列按时间计算滚动算术平均；窗口252个交易日，min_periods=60，ddof不适用；不分组，市场变量为全市场公共序列；缺失日不填充，窗口不足返回缺失；不滞后。"
+      },
+      "inputs": {
+        "MARKET_TURNOVER": "全A股日度成交金额汇总，单位亿元，日频；每个交易日更新，用于度量市场交投活跃度；缺失日不填充。",
+        "BROKERAGE_REVENUE": "个股最近公告日可得的经纪业务收入或手续费及佣金收入，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。",
+        "REVENUE": "个股最近公告日可得的营业收入，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。"
+      },
+      "daily_update_variables": [
+        "MARKET_TURNOVER"
+      ],
+      "daily_change_mechanism": "每个交易日更新全市场成交额，并计算其相对252日滚动均值的偏离；财务敞口在公告日更新，非公告日沿用最近可得值；两者相乘得到当日信号。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；市场成交额使用252日滚动均值，min_periods=60；财务敞口按公告日可得的最新报告期对齐；2020-01-01之前不读取，窗口不足保留缺失。",
+      "comparison": "横截面比较个股信号值；市场成交额偏离为公共基准，个股差异来自经纪业务收入占营业收入比重。",
+      "expected_direction": 1,
+      "assumptions": [
+        "以全A股日成交金额汇总作为沪深股基成交额的代理；若Wind无全市场汇总字段，则按A股日行情成交金额加总。",
+        "经纪业务收入使用利润表或财务指标中可得口径；若仅披露手续费及佣金收入，则以其作为经纪收入代理。",
+        "财务数据按公告日实际可得版本对齐，不使用全样本最新修正值回填；缺失不填充。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "全A股日度成交金额，按交易日汇总为市场成交额；用于计算市场交投活跃度相对252日滚动均值的偏离"
+          ]
+        },
+        {
+          "table": "AShareIncome",
+          "requirements": [
+            "个股利润表营业收入、经纪业务收入或手续费及佣金收入，按公告日实际可得的最新报告期对齐"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11",
+          "line_start": 21,
+          "line_end": 21,
+          "quote": "2、市场交投活跃对经纪与两融形成明显拉动。沪深股基成交额累计 376.16 万亿元，同比增长 136.30%，日均 3.24 万亿元；两融余额突破 3 万亿关口至 30203.96 亿元。经纪业务收入 954.7亿元、同比增长 54.2%，利息净收入 294.8 亿元、同比增长 50.3%，均处于近年同期的较高水平。 "
+        },
+        {
+          "source_id": "report_s92",
+          "line_start": 260,
+          "line_end": 260,
+          "quote": "自营投资稳定经营基本盘，经纪业务弹性持续超预期。据 Wind 统计，39 家上市券商合计实现营收 3554.2亿元，同比增长 49.9%；实现归母净利润 1520.2 亿元，同比增加 45.1%。经纪、投行、资管、投资、利息净收入，分别实现 954.7、185.3、271.9、1649.5、294.8 亿元，占营业收入的比例为 26.86%、5.21%、7.65%、46.41%、8.29%。与去年同期相比，主营业务全线增长，经纪、投资业务成为营收增长主要支撑，分别同比+54.2%、同比+51.9%；投行业务的收入持续改善，同比+26.3%；融资融券业务有所改善，同比大增 50.3%。 @lingxireport.chinaamc.com @lingxireport.chinaamc.com @lingxireport.chinaamc.com @lingxireport.chinaamc.com"
+        },
+        {
+          "source_id": "report_s174",
+          "line_start": 738,
+          "line_end": 738,
+          "quote": "经纪业务是上半年券商业绩的主要增量。2026 年上半年 39 家上市券商经纪业务收入实现 954.7 亿元，同比增长 54.2%，占营收的比重为 26.86%，较去年同期增加 1.59pct，主要系市场成交额同比高增，2026 年上半年沪深股基成交额累计实现 376.16 万亿元，同比+136.30%，日均股基交易额实现 3.24 万亿元，同比+138.33%。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确市场成交额放量会带动经纪业务收入增长，且可用每日沪深股基成交额与个股经纪业务收入占比或佣金收入敞口构造日频信号；不同券商经纪收入占比不同，形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "市场交投活跃度上升→代理买卖证券佣金及代销收入增加→经纪业务收入增长。",
+            "generalized_logic": "适用于所有披露经纪业务收入或佣金收入的上市券商；以每日市场成交额变化乘以个股经纪业务敞口作为信号，保留成交额是经纪收入领先或同步变量的必要条件。",
+            "removed_constraints": [
+              "解除39家上市券商样本限制，改为所有具备经纪收入披露的上市券商",
+              "解除2026H1案例窗口，改为任意有日频成交额和财报数据的时期"
+            ],
+            "retained_constraints": [
+              "必须能获得个股经纪业务收入或佣金收入占比作为敞口",
+              "市场成交额需为沪深股基成交额等同口径日频数据"
+            ],
+            "proxies": [
+              "个股经纪业务收入占营收比重，财报滞后使用",
+              "佣金收入或代理买卖证券业务收入占比",
+              "若缺经纪收入拆分，可用经纪业务收入同比与市场成交额同比的滚动敏感度作为代理；代理在业务结构剧变时失效"
+            ],
+            "daily_driver": "每日沪深股基成交额的新增变化及同比或环比",
+            "cross_section": "各券商经纪业务收入占营收比重或佣金收入敞口不同，导致对同一成交额冲击的敏感度不同。"
+          }
+        }
+      ],
+      "definition_sha256": "77757816068eaf26801b38840d68e6e7083714e0fbb2d5e0bb37496a534b2e53",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BrokerageTurnoverSensitivity",
+            "entity": "具备日频市场成交额及公告日可得经纪业务收入敞口的股票；财务敞口字段仅对披露相应证券业务收入的发行人有效",
+            "family": "BrokerBusinessSensitivity",
+            "logic": "市场交投活跃度上升会带动代理买卖证券佣金及代销收入增加，进而提升经纪业务收入。不同券商经纪业务收入占营业收入比重不同，因此同一市场成交额冲击对个股业绩的边际影响不同。以全市场日成交额相对其252日滚动均值的偏离乘以个股经纪业务收入占营收比重，构造对市场交投活跃度的日频敞口信号。",
+            "formula": "(MARKET_TURNOVER / TS_MEAN(MARKET_TURNOVER, 252, 60) - 1) * (BROKERAGE_REVENUE / REVENUE)",
+            "operators": {
+              "TS_MEAN": "对输入序列按时间计算滚动算术平均；窗口252个交易日，min_periods=60，ddof不适用；不分组，市场变量为全市场公共序列；缺失日不填充，窗口不足返回缺失；不滞后。"
+            },
+            "inputs": {
+              "MARKET_TURNOVER": "全A股日度成交金额汇总，单位亿元，日频；每个交易日更新，用于度量市场交投活跃度；缺失日不填充。",
+              "BROKERAGE_REVENUE": "个股最近公告日可得的经纪业务收入或手续费及佣金收入，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。",
+              "REVENUE": "个股最近公告日可得的营业收入，单位亿元，低频财务数据；按公告日对齐，未公告时沿用最近可得值。"
+            },
+            "daily_update_variables": [
+              "MARKET_TURNOVER"
+            ],
+            "daily_change_mechanism": "每个交易日更新全市场成交额，并计算其相对252日滚动均值的偏离；财务敞口在公告日更新，非公告日沿用最近可得值；两者相乘得到当日信号。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场成交额使用252日滚动均值，min_periods=60；财务敞口按公告日可得的最新报告期对齐；2020-01-01之前不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较个股信号值；市场成交额偏离为公共基准，个股差异来自经纪业务收入占营业收入比重。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以全A股日成交金额汇总作为沪深股基成交额的代理；若Wind无全市场汇总字段，则按A股日行情成交金额加总。",
+              "经纪业务收入使用利润表或财务指标中可得口径；若仅披露手续费及佣金收入，则以其作为经纪收入代理。",
+              "财务数据按公告日实际可得版本对齐，不使用全样本最新修正值回填；缺失不填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全A股日度成交金额，按交易日汇总为市场成交额；用于计算市场交投活跃度相对252日滚动均值的偏离"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "个股利润表营业收入、经纪业务收入或手续费及佣金收入，按公告日实际可得的最新报告期对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "77757816068eaf26801b38840d68e6e7083714e0fbb2d5e0bb37496a534b2e53"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "handling_chrg_comm_inc",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_BrokerageTurnoverSensitivity(df):\n    \"\"\"\n    计算经纪业务收入敞口对市场交投活跃度的日频敏感度因子。\n\n    因子公式：\n        (MARKET_TURNOVER / TS_MEAN(MARKET_TURNOVER, 252, 60) - 1)\n        * (BROKERAGE_REVENUE / REVENUE)\n\n    其中：\n    - MARKET_TURNOVER 为全 A 股日度成交金额汇总（亿元），按交易日历对齐；\n    - TS_MEAN 为 252 个交易日滚动均值，min_periods=60，不分组、不滞后；\n    - BROKERAGE_REVENUE 使用手续费及佣金收入，REVENUE 使用营业收入；\n    - 财务数据按实际公告日（缺失时用公告日）向后对齐，未公告时沿用最近可得值；\n    - 仅输出 2020-01-01 起的 A 股交易日，每个交易日和证券最多一行。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_amount\"],\n        \"AShareIncome\": [\n            \"s_info_windcode\",\n            \"report_period\",\n            \"ann_dt\",\n            \"actual_ann_dt\",\n            \"statement_type\",\n            \"handling_chrg_comm_inc\",\n            \"oper_rev\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise ValueError(\"df 必须是包含 Wind 原始表的字典。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表：{table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列：{missing}\")\n\n    empty_result = pd.DataFrame(\n        {\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"instrument\": pd.Series(dtype=\"object\"),\n            \"factor\": pd.Series(dtype=\"float64\"),\n        }\n    )\n\n    # 独立工作表，避免修改传入数据。\n    eod = df[\"AShareEODPrices\"].copy()\n    income = df[\"AShareIncome\"].copy()\n    calendar = df[\"AShareCalendar\"].copy()\n\n    # 日期与数值类型转换。\n    eod[\"trade_dt\"] = pd.to_datetime(eod[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    eod[\"s_dq_amount\"] = pd.to_numeric(eod[\"s_dq_amount\"], errors=\"coerce\")\n    eod = eod.dropna(subset=[\"trade_dt\", \"s_info_windcode\"])\n    eod = eod[eod[\"trade_dt\"] >= pd.Timestamp(\"2020-01-01\")]\n\n    calendar[\"trade_days\"] = pd.to_datetime(\n        calendar[\"trade_days\"], errors=\"coerce\"\n    ).dt.normalize()\n    calendar = calendar.dropna(subset=[\"trade_days\"])\n    calendar = calendar[calendar[\"trade_days\"] >= pd.Timestamp(\"2020-01-01\")]\n\n    if eod.empty or calendar.empty:\n        return empty_result\n\n    max_date = eod[\"trade_dt\"].max()\n    if pd.isna(max_date):\n        return empty_result\n\n    trade_days = (\n        calendar.loc[calendar[\"trade_days\"] <= max_date, \"trade_days\"]\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if trade_days.empty:\n        return empty_result\n\n    eod = eod[eod[\"trade_dt\"].isin(trade_days)].copy()\n    if eod.empty:\n        return empty_result\n\n    # 全 A 股日度成交金额汇总，单位由元转为亿元。\n    market = (\n        eod.groupby(\"trade_dt\", as_index=False)[\"s_dq_amount\"]\n        .sum(min_count=1)\n        .rename(columns={\"trade_dt\": \"date\"})\n    )\n    market[\"MARKET_TURNOVER\"] = market[\"s_dq_amount\"] / 1e8\n\n    # 按交易日历保留每个交易日，缺失日不填充。\n    market = (\n        market.set_index(\"date\")\n        .reindex(pd.Index(trade_days))\n        .rename_axis(\"date\")\n        .reset_index()\n    )\n\n    # TS_MEAN：252 个交易日滚动均值，min_periods=60，不分组、不滞后。\n    market[\"TS_MEAN\"] = market[\"MARKET_TURNOVER\"].rolling(\n        window=252, min_periods=60\n    ).mean()\n    market[\"market_dev\"] = market[\"MARKET_TURNOVER\"] / market[\"TS_MEAN\"] - 1\n    market[\"market_dev\"] = market[\"market_dev\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    # 财务数据：实际公告日优先，缺失时使用公告日。\n    income[\"report_period\"] = pd.to_datetime(\n        income[\"report_period\"], errors=\"coerce\"\n    ).dt.normalize()\n    income[\"ann_dt\"] = pd.to_datetime(\n        income[\"ann_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    income[\"actual_ann_dt\"] = pd.to_datetime(\n        income[\"actual_ann_dt\"], errors=\"coerce\"\n    ).dt.normalize()\n    income[\"avail_date\"] = income[\"actual_ann_dt\"].fillna(income[\"ann_dt\"])\n    income[\"handling_chrg_comm_inc\"] = pd.to_numeric(\n        income[\"handling_chrg_comm_inc\"], errors=\"coerce\"\n    )\n    income[\"oper_rev\"] = pd.to_numeric(income[\"oper_rev\"], errors=\"coerce\")\n\n    income = income.dropna(subset=[\"s_info_windcode\", \"report_period\", \"avail_date\"])\n    income = income[income[\"avail_date\"] >= pd.Timestamp(\"2020-01-01\")].copy()\n\n    if income.empty:\n        events = pd.DataFrame(columns=[\"avail_date\", \"instrument\", \"ratio\"])\n    else:\n        # 同一证券、同一报告期、同一报表口径内计算经纪收入占营业收入比重。\n        income[\"ratio\"] = income[\"handling_chrg_comm_inc\"] / income[\n            \"oper_rev\"\n        ].replace(0, float(\"nan\"))\n        income[\"ratio\"] = income[\"ratio\"].replace(\n            [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n        )\n\n        # 同一公告日若披露多个报告期，选择最新报告期。\n        income[\"max_report_period\"] = income.groupby(\n            [\"s_info_windcode\", \"avail_date\"]\n        )[\"report_period\"].transform(\"max\")\n        latest = income[\n            income[\"report_period\"] == income[\"max_report_period\"]\n        ].copy()\n\n        # 同一公告日、同一最新报告期若存在多个不同报表口径，无法确定统一口径，按缺失处理。\n        def _pick_ratio(s):\n            vals = s.dropna().unique()\n            if len(vals) == 1:\n                return vals[0]\n            return float(\"nan\")\n\n        events = (\n            latest.groupby([\"s_info_windcode\", \"avail_date\"], as_index=False)\n            .agg(ratio=(\"ratio\", _pick_ratio))\n            .rename(columns={\"s_info_windcode\": \"instrument\"})\n        )\n        events = (\n            events[[\"avail_date\", \"instrument\", \"ratio\"]]\n            .sort_values([\"avail_date\", \"instrument\"])\n            .reset_index(drop=True)\n        )\n\n    # 个股日频观察面板：以当时可得的 A 股日行情证券和交易日确定范围。\n    panel = (\n        eod[[\"trade_dt\", \"s_info_windcode\"]]\n        .drop_duplicates()\n        .rename(columns={\"trade_dt\": \"date\", \"s_info_windcode\": \"instrument\"})\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    panel = panel.merge(market[[\"date\", \"market_dev\"]], on=\"date\", how=\"left\")\n\n    if events.empty:\n        panel[\"ratio\"] = float(\"nan\")\n    else:\n        panel = pd.merge_asof(\n            panel.sort_values([\"date\", \"instrument\"]),\n            events.sort_values([\"avail_date\", \"instrument\"]),\n            left_on=\"date\",\n            right_on=\"avail_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n\n    panel[\"factor\"] = panel[\"market_dev\"] * panel[\"ratio\"]\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    result = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_amount"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIncome",
+            "columns": [
+              "s_info_windcode",
+              "report_period",
+              "ann_dt",
+              "actual_ann_dt",
+              "statement_type",
+              "handling_chrg_comm_inc",
+              "oper_rev"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_amount AS \"s_dq_amount\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.report_period AS \"report_period\",\n    w.ann_dt AS \"ann_dt\",\n    w.actual_ann_dt AS \"actual_ann_dt\",\n    w.statement_type AS \"statement_type\",\n    w.handling_chrg_comm_inc AS \"handling_chrg_comm_inc\",\n    w.oper_rev AS \"oper_rev\"\nFROM AShareIncome w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "87_eed446e35c22000_9027158428349919794.md",
+      "code_file": "BrokerageTurnoverSensitivity.py",
+      "sql_file": "BrokerageTurnoverSensitivity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "c716a45391a83c3c21e036e8ce6902f275ec7ec8623aad84f1721f707fb9784f",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T112334_241017Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c716a45391a83c3c21e036e8ce6902f275ec7ec8623aad84f1721f707fb9784f",
+    "source_line_count": 1939,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 3,
+    "Python_Generation": 7,
+    "Semantic_Review": 7,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "87_eed446e35c22000_9027158428349919794.md",
+  "source_index": 456
+}

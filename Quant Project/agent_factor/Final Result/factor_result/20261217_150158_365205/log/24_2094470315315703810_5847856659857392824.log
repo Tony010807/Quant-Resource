@@ -1,0 +1,139 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  24_2094470315315703810_5847856659857392824.md
+研报编号  186 / 500
+开始时间  2026-12-18 13:50:38
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:50:38] 原文读取完成  70,541 字符（全文读取）
+[13:52:45] Discover  进入审核 34 个
+[13:55:37] Generalize_Review  审核通过 13 个
+[13:57:12] Quantify  完成量化 3 个
+
+最终因子
+  01. DefenseMajorContractAwardExposure
+  02. HazardousProductionSafetyIncidentExposure
+  03. MilitaryPriceReviewEventExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  393.93 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+[Wind 字段目录] 3 个因子，3 张表，113 个字段
+[Wind 字段目录] 3 个因子，5 张表，134 个字段
+
+  [通过] DefenseMajorContractAwardExposure
+         → AShareAnnInf、AShareCompanyfilings、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+  [通过] HazardousProductionSafetyIncidentExposure
+         → AShareAnnInf、AShareCompanyfilings、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+  [通过] MilitaryPriceReviewEventExposure
+         → AShareAnnInf、AShareCompanyfilings、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 3 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 3 个因子
+
+  DefenseMajorContractAwardExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareCompanyfilings、AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期/披露时间字段，无法将 DEFENSE_SEGMENT_REVENUE 按公告日对齐到观察日；opdate 为更新日期，不能替代公告日。；AShareCompanyfilings 仅有 ann_dt，缺少披露时间字段，无法按公告日期和披露时间精确对齐 MAJOR_CONTRACT_EVENT_FLAG。；AShareIncome 可提供 TOTAL_OPERATING_REVENUE 的报告期和公告日，但无法弥补分部收入公告时点缺失。
+      补选后：AShareCompanyfilings、AShareAnnInf、AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  HazardousProductionSafetyIncidentExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareCompanyfilings、AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期/披露时间字段，无法将 HAZARDOUS_SEGMENT_REVENUE 按公告日对齐到观察日；opdate 为更新日期，不能替代公告日。；AShareCompanyfilings 仅有 ann_dt，缺少披露时间字段，无法按公告日期和披露时间精确对齐 SAFETY_INCIDENT_EVENT_FLAG。；AShareIncome 可提供 TOTAL_OPERATING_REVENUE 的报告期和公告日，但无法弥补危险品分部收入公告时点缺失。
+      补选后：AShareCompanyfilings、AShareAnnInf、AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  MilitaryPriceReviewEventExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareCompanyfilings、AShareSalesSegment、AShareIncome
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期/披露时间字段，无法将 MILITARY_SEGMENT_REVENUE 按公告日对齐到观察日；opdate 为更新日期，不能替代公告日。；AShareCompanyfilings 仅有 ann_dt，缺少披露时间字段，无法按公告日期和披露时间精确对齐 REVIEW_EVENT_SIGN。；AShareIncome 可提供 TOTAL_OPERATING_REVENUE 的报告期和公告日，但无法弥补军品分部收入公告时点缺失。
+      补选后：AShareCompanyfilings、AShareAnnInf、AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 3｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 105.78 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] DefenseMajorContractAwardExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] DefenseMajorContractAwardExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  691.70 秒
+
+[因子 2/3] HazardousProductionSafetyIncidentExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] HazardousProductionSafetyIncidentExposure  字段映射  ReviewBlocked: 总营业收入未按合并报表口径筛选：AShareIncome 同一报告期可能存在多个 statement_type，代码按 inc_avail 任意保留一条，可能取到母公司或错误报表。需明确 statement_type 的合并报表映射并据此筛选；若无法确定映射，应报 [MAPPING] 而不是任意去重。
+  因子耗时  876.90 秒
+
+[因子 3/3] MilitaryPriceReviewEventExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] MilitaryPriceReviewEventExposure  字段映射  ReviewBlocked: AShareIncome 的 statement_type 未映射合并/母公司等报表口径，代码在存在多个不同 tot_oper_rev 时一律将总营业收入置缺失，可能导致军品收入占比大范围无效；需明确并采用营业收入总额所需的报表口径映射进行筛选，不能仅依赖同日值唯一。
+  因子耗时  610.63 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2179.30 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 34  审核通过 13  量化 3
+  代码生成    保存 0  跳过 2  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 266,997  输出 458,167  合计 725,164
+  总耗时      2679.03 秒
+================================================================

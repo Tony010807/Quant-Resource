@@ -1,0 +1,175 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  22_166941_3924775035311663130.md
+研报编号  150 / 500
+开始时间  2026-12-18 12:38:11
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[12:38:11] 原文读取完成  23,909 字符（全文读取）
+[12:39:26] Discover  进入审核 17 个
+[12:42:35] Generalize_Review  审核通过 7 个
+[12:44:40] Quantify  完成量化 4 个
+
+最终因子
+  01. CommissionedWasteCapacityIntensity
+  02. IndustryRelativePEGDiscount
+  03. NonCoreDivestitureRevenueShare
+  04. OverseasEngineeringOrderIntensity
+
+  [阶段耗时] 一、投资逻辑挖掘  388.76 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 4 个因子
+[Wind 字段目录] 4 个因子，7 张表，266 个字段
+[Wind 字段目录] 1 个因子，5 张表，49 个字段
+[Wind 字段目录] 1 个因子，3 张表，31 个字段
+
+  [通过] CommissionedWasteCapacityIntensity
+         → AShareCompanyfilings、AShareEODDerivativeIndicator、AShareMajorEvent
+
+  [通过] IndustryRelativePEGDiscount
+         → AShareConsensusData、AShareEODDerivativeIndicator、AShareIndustriesClass
+
+  [通过] NonCoreDivestitureRevenueShare
+         → AShareCompanyfilings、AShareIncome、AShareMajorEvent
+
+  [通过] OverseasEngineeringOrderIntensity
+         → AShareIssuingDatePredict、AShareMajorEvent、AShareSalesSegment
+
+[自动分组] 4 个因子 → 4 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/4 组] 1 个因子
+
+  CommissionedWasteCapacityIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareCompanyfilings、AShareEODDerivativeIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/4 组] 1 个因子
+
+  IndustryRelativePEGDiscount
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODDerivativeIndicator、AShareConsensusData、AShareIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/4 组] 1 个因子
+
+  NonCoreDivestitureRevenueShare
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareCompanyfilings、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/4 组] 1 个因子
+
+  OverseasEngineeringOrderIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareCompanyfilings、AShareSalesSegment
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 只有报告期 report_period 和入库更新时间 opdate，缺少披露日/实际可得日期，无法按观察日时点构造 ENGINEERING_REVENUE_TTM 并保证不使用未来信息（opdate 为入库时间不可替代业务可得时点）；同时 AShareMajorEvent 无结构化的境外工程/设备订单金额及项目所在地字段，仅有自由文本 s_event_content，OVERSEAS_ENGINEERING_ORDER_AMOUNT 的金额口径与可得时点不可可靠表达，故 denominator 与 numerator 均缺必要业务字段。
+      补选后：AShareMajorEvent、AShareCompanyfilings、AShareAnnInf、AShareSalesSegment、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：OVERSEAS_ENGINEERING_ORDER_AMOUNT 缺少结构化字段：AShareMajorEvent 仅有自由文本 s_event_content，AShareCompanyfilings/AShareAnnInf 仅有标题或摘要文本，均无境外工程/设备合同、中标或订单的金额、币种及项目所在地字段，无法按公告披露日可靠计算境外订单金额。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 replaces the previously unmapped structured overseas order amount with a count of overseas engineering/equipment order events from AShareMajorEvent, using event type, event content and actual disclosure date. It aligns AShareSalesSegment report periods to actual disclosure dates via AShareIssuingDatePredict to avoid look-ahead, and scales engineering revenue TTM by 100 million yuan. This addresses the prior gaps in structured order amount and segment disclosure timing while preserving the…
+      候选表：AShareMajorEvent、AShareSalesSegment、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 4 个因子｜首方案通过 3｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 170.91 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/4] CommissionedWasteCapacityIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] CommissionedWasteCapacityIntensity  Python 生成  语义评价，详见 factor.json
+  因子耗时  766.55 秒
+
+[因子 2/4] IndustryRelativePEGDiscount
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] IndustryRelativePEGDiscount  Python 生成  语义评价，详见 factor.json
+  因子耗时  996.52 秒
+
+[因子 3/4] NonCoreDivestitureRevenueShare
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] NonCoreDivestitureRevenueShare  Python 生成  语义评价，详见 factor.json
+  因子耗时  419.84 秒
+
+[因子 4/4] OverseasEngineeringOrderIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] OverseasEngineeringOrderIntensity  Python 生成  语义评价，详见 factor.json
+  因子耗时  900.75 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3083.72 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 17  审核通过 7  量化 4
+  代码生成    保存 0  跳过 0  失败 4
+  因子计算    无已保存因子
+  Token用量   输入 281,270  输出 677,763  合计 959,033
+  总耗时      3643.40 秒
+================================================================

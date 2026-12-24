@@ -1,0 +1,280 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056097_20260831_4677848941323686371.md
+研报编号  64 / 500
+开始时间  2026-12-17 17:35:09
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[17:35:09] 原文读取完成  10,970 字符（全文读取）
+[17:36:03] Discover  进入审核 16 个
+[17:38:07] Generalize_Review  审核通过 3 个
+[17:39:13] Quantify  完成量化 3 个
+
+最终因子
+  01. DividendYieldTTM
+  02. GasCostShockExposure
+  03. IndustryRelativeEarningsYield
+
+  [阶段耗时] 一、投资逻辑挖掘  243.98 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+
+  [通过] DividendYieldTTM
+         → AShareDividend、AShareEODPrices
+
+  [通过] GasCostShockExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode、AShareIssuingDatePredict、AShareSalesSegment
+
+  [通过] IndustryRelativeEarningsYield
+         → AShareEODDerivativeIndicator、AShareIndustriesClass
+
+[自动分组] 3 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  DividendYieldTTM
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  GasCostShockExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：GAS_PRICE_INDEX 所需的日频天然气/LNG价格指数或代表性现货/期货收盘价在 wind_catalog 中无对应表字段，无法构建20个A股交易日气价收益窗口。；AShareSalesSegment 提供 s_segment_sales、s_segment_item、s_segment_itemcode 和 report_period，但缺少分部披露公告日/实际可得时点字段，无法按定义将燃气分部收入对齐到公告可得时点。
+
+    [方案 2/3] Quantify ✓
+      调整：计划1因Wind无日频天然气/LNG价格指数且AShareSalesSegment缺少公告日字段失败。本版将直接气价指数替换为可由AShareEODPrices与行业分类日频构造的上游天然气生产/开采类A股等权价格指数，用其1日收益作为气价成本冲击代理；并用AShareIssuingDatePredict的定期报告实际披露日期对分部收入和营业收入做可得时点对齐。保留燃气分销收入占比×气价成本冲击的核心机制、个股差异来源和预期负向方向，不再依赖不可映射的商品价格字段。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  IndustryRelativeEarningsYield
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 2｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 153.04 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] DividendYieldTTM
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+  [失败] DividendYieldTTM  Python 生成  静态校验，详见 factor.json
+  因子耗时  891.43 秒
+
+[因子 2/3] GasCostShockExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] GasCostShockExposure  字段映射  ReviewBlocked: AShareIncome 的 statement_type 未按定义确定合并报表口径，代码以最大 oper_rev 猜测报表类型，属于猜测枚举含义，可能取错 TOTAL_REVENUE；应使用明确的合并报表类型映射，无法确定时不应以最大值替代。
+  因子耗时  746.52 秒
+
+[因子 3/3] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  197.68 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1835.68 秒
+
+四、全量因子计算
+================================================================
+[18:12:22] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareEODDerivativeIndicator__trade_dt，12592416 行
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] IndustryRelativeEarningsYield  MergeError: incompatible merge keys [0] dtype('O') and string[python], must be the same type
+
+  [阶段耗时] 四、全量因子计算  2084.06 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 16  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 254,341  输出 413,954  合计 668,295
+  总耗时      4316.81 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[10:22:51] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] IndustryRelativeEarningsYield  MergeError: incompatible merge keys [0] dtype('O') and string[python], must be the same type
+
+  [阶段耗时] 四、全量因子计算  49.88 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 16  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 254,341  输出 413,954  合计 668,295
+  总耗时      49.89 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[12:02:39] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] IndustryRelativeEarningsYield  MergeError: incompatible merge keys [0] dtype('O') and string[python], must be the same type
+
+  [阶段耗时] 四、全量因子计算  46.07 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 16  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 254,341  输出 413,954  合计 668,295
+  总耗时      46.07 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[13:40:15] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] IndustryRelativeEarningsYield  MergeError: incompatible merge keys [0] dtype('O') and string[python], must be the same type
+
+  [阶段耗时] 四、全量因子计算  46.59 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 16  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 254,341  输出 413,954  合计 668,295
+  总耗时      46.60 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[17:57:01] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] IndustryRelativeEarningsYield  MergeError: incompatible merge keys [0] dtype('O') and string[python], must be the same type
+
+  [阶段耗时] 四、全量因子计算  45.71 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 16  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 254,341  输出 413,954  合计 668,295
+  总耗时      45.72 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:29:18] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] IndustryRelativeEarningsYield  MergeError: incompatible merge keys [0] dtype('O') and string[python], must be the same type
+
+  [阶段耗时] 四、全量因子计算  45.04 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 16  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 254,341  输出 413,954  合计 668,295
+  总耗时      45.05 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[19:26:40] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] IndustryRelativeEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareIndustriesClass
+    [缓存] AShareCalendar__trade_days
+  [失败] IndustryRelativeEarningsYield  MergeError: incompatible merge keys [0] dtype('O') and string[python], must be the same type
+
+  [阶段耗时] 四、全量因子计算  44.80 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 16  审核通过 3  量化 3
+  代码生成    保存 1  跳过 1  失败 1
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 254,341  输出 413,954  合计 668,295
+  总耗时      44.81 秒
+================================================================

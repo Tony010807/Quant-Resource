@@ -1,0 +1,103 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399819_1788250191000_245285030468977654.md
+研报编号  411 / 500
+开始时间  2026-12-19 17:19:24
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[17:19:24] 原文读取完成  16,231 字符（全文读取）
+[17:21:16] Discover  进入审核 9 个
+[17:22:24] Generalize_Review  审核通过 3 个
+[17:24:11] Quantify  完成量化 2 个
+
+最终因子
+  01. FXExposureEarningsSensitivity
+  02. GreenShippingTransitionExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  287.54 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+[Wind 字段目录] 2 个因子，4 张表，130 个字段
+[Wind 字段目录] 2 个因子，4 张表，130 个字段
+[Wind 字段目录] 1 个因子，6 张表，157 个字段
+
+  [未通过] FXExposureEarningsSensitivity
+         → 未匹配到表
+
+  [通过] GreenShippingTransitionExposure
+         → AShareConseption、AShareEODPrices、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  FXExposureEarningsSensitivity
+    [方案 1/3] Quantify ✓
+      候选表：AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少汇率日频驱动变量 FX_DAILY_RETURN 与 FX_PERIOD_RETURN：Wind 表索引未列人民币有效汇率或美元兑人民币的日频行情/宏观序列表，无法取得观察日对数收益率及与报告期一致的累计对数收益率，公式 safe_divide(EXCHANGE_GAIN_LOSS * FX_DAILY_RETURN, FX_PERIOD_RETURN * REVENUE) 无法重建。；虽然 AShareFinancialExpense 可提供 s_stmnote_exch（汇兑损益）、report_period、ann_dt、s_info_windcode、statement_typecode，AShareIncome 可提供 oper_rev（营业收入）、report_period、ann_dt、s_info_windcode、statement_type，AShareIssuingDatePredict 可提供 s_stm_actual_issuingdate 等可得时点，但核心日频汇率输入缺失，按规则 mapp…
+      补选后：AShareFinancialExpense、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频汇率驱动变量 FX_DAILY_RETURN 与 FX_PERIOD_RETURN：wind_catalog 未提供人民币有效汇率或美元兑人民币的日频行情/宏观序列表，无法取得观察日对数收益率及与报告期一致的累计对数收益率，公式 safe_divide(EXCHANGE_GAIN_LOSS * FX_DAILY_RETURN, FX_PERIOD_RETURN * REVENUE) 无法重建。
+
+    [方案 2/3] Quantify ✗
+      原因：无法在本次 Wind 表索引内取得与汇兑损益报告期匹配的日频汇率变动及累计汇率收益。AShareFinancialExpense 可提供汇兑损益，AShareIncome 可提供营业收入，AShareIssuingDatePredict 可提供财务数据可得日，但核心日频驱动变量 FX_DAILY_RETURN 与 FX_PERIOD_RETURN 缺失；若仅使用低频财务数据更新，或改用股价收益、行业收益、资金流等作为汇率替代，会改变原文“汇率变动→汇兑损益→归母净利润和净利率承压”的经济机制，并引入无法验证的代理误差。上一方案的日频汇率缺口未能在不虚构数据的情况下解决，故拒绝该候选。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 2/2 组] 1 个因子
+
+  GreenShippingTransitionExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：缺少碳价与清洁燃料价差日频驱动变量 CARBON_PRICE_RETURN 与 CLEAN_FUEL_COST_ADVANTAGE_RETURN：Wind 表索引未列 EU ETS 碳配额价格及 LNG/甲醇等清洁船用燃料相对 VLSFO 的日频价格序列表，无法计算观察日对数收益率，公式 (CARBON_PRICE_RETURN + CLEAN_FUEL_COST_ADVANTAGE_RETURN) * safe_divide(CLEAN_ENERGY_REVENUE, TOTAL_REVENUE) 无法重建。；虽然 AShareSalesSegment 可提供 s_segment_sales、s_segment_item、report_period、s_info_windcode，AShareIncome 可提供 oper_rev（营业收入合计）、report_period、ann_dt、s_info_windcode、statement_type，AShareIssuingDatePredict 可提供 s_stm_a…
+      补选后：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict
+    补选表 ✓ → Wind_Mapping ✗
+      原因：缺少日频碳价与清洁燃料价差驱动变量 CARBON_PRICE_RETURN 与 CLEAN_FUEL_COST_ADVANTAGE_RETURN：wind_catalog 未提供 EU ETS 碳配额价格及 LNG/甲醇等清洁船用燃料相对 VLSFO 的日频价格序列表，无法计算观察日对数收益率，公式 (CARBON_PRICE_RETURN + CLEAN_FUEL_COST_ADVANTAGE_RETURN) * safe_divide(CLEAN_ENERGY_REVENUE, TOTAL_REVENUE) 无法重建。
+
+    [方案 2/3] Quantify ✓
+      调整：上一版使用外部 EU ETS 碳价收益率和清洁船用燃料相对 VLSFO 的成本优势变化率，Wind 表索引无法提供对应日频序列，导致 Wind_Mapping 失败。本版保留名称、candidate_0003、航运绿色转型提升清洁能源船海装备需求的核心机制和个股清洁能源收入敞口，将日频驱动改为可由 AShareEODPrices 与 AShareConseption/AShareIndustriesClass 构建的绿色航运/清洁能源船舶主题等权日收益，以市场隐含的转型需求变化替代不可得的碳价和燃料价差；个股差异仍由清洁能源相关收入占营业收入比例提供。该调整解决外部商品序列缺失问题，但主题收益是代理变量，需在假设中注明。
+      候选表：AShareSalesSegment、AShareIncome、AShareIssuingDatePredict、AShareEODPrices、AShareConseption、AShareIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 1｜跳过 1｜失败 0
+[阶段耗时] 199.84 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] GreenShippingTransitionExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] GreenShippingTransitionExposure  字段映射  ReviewBlocked: 停牌日收益未处理：DAILY_RETURN 定义要求停牌或缺失保留缺失，但代码未使用 s_dq_tradestatus 将停牌日收益置缺失，可能把停牌日 0 收益计入主题等权平均。需补充 s_dq_tradestatus 的停牌枚举映射；若无法确定映射则报 [MAPPING]。
+  因子耗时  523.96 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  523.99 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 9  审核通过 3  量化 2
+  代码生成    保存 0  跳过 2  失败 0
+  因子计算    无已保存因子
+  Token用量   输入 116,473  输出 165,726  合计 282,199
+  总耗时      1011.36 秒
+================================================================

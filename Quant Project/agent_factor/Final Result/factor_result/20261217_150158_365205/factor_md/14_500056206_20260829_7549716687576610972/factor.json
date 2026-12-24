@@ -1,0 +1,451 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 17,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 16,
+    "started": 1797501467.8929513,
+    "tokens": "输入 223,644  输出 207,370  合计 431,014"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国财险投资组合（FVTPL资产）",
+      "mechanism": "权益市场上行推动FVTPL类资产公允价值上升，总投资收益和总投资收益率大幅提升，成为利润增长的另一驱动。",
+      "causal_chain": "沪深300/中证800/科创50上涨→FVTPL资产公允价值上升→总投资收益增长→归母净利润和ROE提升；市场震荡则反向。",
+      "observable_variables": [
+        "沪深300涨幅",
+        "中证800涨幅",
+        "科创50涨幅",
+        "FVTPL资产规模/占比",
+        "总投资收益",
+        "总投资收益率",
+        "归母净利润",
+        "ROE"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s136"
+        },
+        {
+          "source_id": "report_s158"
+        },
+        {
+          "source_id": "report_s159"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "机制完整：权益市场上行→FVTPL类资产公允价值上升→总投资收益/总投资收益率提升→归母净利润与ROE提升（市场震荡则反向）。与机制直接相关的每日新增观测是股票市场指数日收益率（沪深300/中证800/科创50等），各保险公司FVTPL资产规模与权益配置比例不同，可构造'市场日收益×个股FVTPL权益敞口'的日频个股信号，形成同日横截面差异。允许用FVTPL占比作有经济依据的敞口代理。三项均成立，进入量化。",
+      "generalization": {
+        "core_mechanism": "权益市场日涨跌→FVTPL类权益资产公允价值变动→总投资收益变化→净利润与ROE变化→估值与股价",
+        "generalized_logic": "推广至持有FVTPL权益敞口的保险及各类金融机构：以各公司FVTPL资产规模/净资产及权益配置比例作为对市场日收益的敞口，构造'市场日收益×个股敞口'的预期投资收益日频代理，横截面比较各股当日投资端利润弹性。市场平稳或个股权益敞口接近0时信号弱；若敞口数据缺失则以财报口径低频校准。",
+        "removed_constraints": [
+          "解除中国财险单一主体限制，可推广到披露FVTPL/权益配置的保险及金融同业",
+          "解除仅用中报期数据的时间限制，改用每日市场收益驱动"
+        ],
+        "retained_constraints": [
+          "必须保留'市场涨跌→FVTPL公允价值→总投资收益→利润'的传导口径",
+          "需个股具备FVTPL权益敞口或可校准的权益配置比例",
+          "不得用与机制无关的行情拼接代替敞口"
+        ],
+        "proxies": [
+          "FVTPL资产规模/净资产或权益配置比例作为对市场日收益的敞口代理；捕捉投资端公允价值对利润的敏感度",
+          "权益beta作为敞口校验代理；局限在于敞口随调仓变化、财报滞后"
+        ],
+        "daily_driver": "股票市场指数每日收益率（沪深300、中证800、科创50等）乘以个股FVTPL权益敞口",
+        "cross_section": "各保险公司FVTPL资产规模、权益配置比例及beta不同，导致同一市场日收益下预期投资收益与利润弹性不同，形成同日横截面差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "行业持续推进报行合一及非车险综合治理，降低车险和非车险费用率，推动综合成本率（COR）下降，承保利润改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持投资机制：报行合一→车险/非车险费用率下降→COR下降→承保利润增长→归母净利润与ROE提升→公司投资价值改善，传导链完整。但核心驱动变量综合费用率、车险/非车险COR、承保利润均为半年度披露的低频财务指标；报行合一政策属于一次性监管事件，并非每日新增观测，无法用与机制直接相关的日频增量刻画信号。各财险公司COR确有差异（横截面概念成立），但仅在报告期更新，无法形成同日有效变动。按三项须同时成立，拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "上半年自然灾害经济损失同比下降，农险、企财险等非车险赔付减少，推动非车险COR改善和承保利润增长；但人伤、工时费、零部件价格等可能抵消赔付率下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：自然灾害损失减少→农险/企财险赔付下降→非车险COR改善→承保利润增长（大灾频发则反向）。但自然灾害经济损失由应急管理部半年度/事后统计，个股的灾损敞口与赔付影响无日频来源，COR亦为半年度披露。事件本身虽驱动承保结果，但传导到个股损益仅在报告期显现，无法形成日频信号。横截面上各公司农险/企财险业务占比不同可区分敞口，但缺乏日频数据支撑。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "新车销量下滑导致车险保费增速承压；下半年新车销量回暖有望带动车险保费增速回升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：乘用车销量下滑→承保数量/车险保费增长放缓→车险保费增速收窄；销量回暖则回升。但乘用车销量为月度数据，车险保费为月度/季度披露，缺乏与机制直接相关的每日新增观测，日频层面只能沿用旧值。横截面上各公司车险占比不同可区分弹性，但无日频数据。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "报行合一推进导致车均保费同比下降，压制车险保费增速；但同时降低车险费用率，改善车险COR。需区分“价”下降对保费收入的负面与费用率改善的正面对冲。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：报行合一深化→车均保费下降压制车险保费增速，同时费用率下降改善车险COR，净效应取决于二者。但车均保费来自偿付能力报告（季度），车险费用率/COR为半年度披露，无日频增量观测。横截面上各公司车均保费与COR不同，但非同日有效。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "非车险报行合一及综合治理短期压低保费增速，但推动费用率下降和COR改善；龙头综合实力强，有望在竞争中受益并维持市场份额。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：非车险报行合一/综合治理→短期保费增速放缓但费用率下降、COR改善→承保利润，龙头份额支撑。但非车险保费为月度、非车险费用率/COR为半年度披露，无日频增量观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "健康险、责任险等险种增长，农险/企财险通过数字化风控和优质业务获取提升保单质量，推动非车险COR改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：险种结构向高增长/盈利改善险种倾斜→非车险保费增长与COR改善→承保利润。但分险种保费为月度、分险种COR为半年度披露，无日频增量观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司持续推进风险减量服务赋能与精细化风控，降低赔付、提升承保盈利稳定性，尤其对冲下半年大灾扰动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "机制方向存在（风险减量服务/精细化风控→赔付率下降或波动减小→COR稳定→承保盈利稳健），但核心驱动'风控/风险减量服务强度'无对外可测的个股指标，只能滞后从半年度COR观察，无法构造日频增量；也无法为不同个股形成同日可比的风控强度差异。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "新能源车占比提升、人伤案件量增长与赔付标准提高、配件价格上涨，推动车险赔付率上升，对车险COR形成压力；新能源车险赔付逐步改善可部分对冲。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：新能源车占比上升、人伤案件量与赔付标准提高、配件价格上涨→车险赔付率上升→车险COR承压，新能源车险赔付改善可部分对冲。但新能源车占比为月度、人伤与赔付标准为半年度、配件价格低频，车险赔付率/COR为半年度披露，无日频增量观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "厄尔尼诺影响下下半年自然灾害频发，可能抬升车险涉水赔付和非车险赔付，对全年COR形成扰动；风险减量可部分缓释。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：厄尔尼诺/大灾频发→车险涉水与非车险赔付上升→赔付率上升→COR上升→承保盈利下降，风险减量可部分缓释。但大灾损失为事件后低频统计，缺个股日频灾损敞口，COR为半年度披露。事件虽驱动承保结果但仅在报告期反映到损益，无法日频化。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "机动车保有量稳定增长支撑车险承保数量，推动车险保费稳定增长，部分对冲车均保费下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：机动车保有量增长→车险承保数量增长→车险保费稳定增长→总保费与承保利润，部分对冲车均保费下降。但机动车保有量为年度、车险保费为月度/季度披露，无日频增量观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "量价齐升驱动承保利润改善，ROE维持较高水平，支持PB估值修复至1.3X；盈利增长和估值提升共同构成投资回报。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：承保利润改善/ROE提升→盈利预期上修→PB估值修复→股价上行。PB虽为日频且可横截面比较，但机制驱动量（承保利润增速、ROE、EPS）为半年度披露，日频信号只能来自陈旧盈利或价格本身，不构成与机制直接相关的每日新增观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "保费收入穿越经济周期波动实现稳定增长，车险和非车险业务提供稳定现金流，支撑承保利润和盈利稳定性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文仅笼统称保费收入穿越周期稳定增长带来'防御性投资价值'，未给出可检验的传导口径；且保费为月度、车险/非车险增速为季度披露，无日频增量观测，'防御性'也无法形成明确的同日横截面差异。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "承保利润同比改善与投资收益大幅提升共同驱动归母净利润高增，形成承保与投资双轮驱动的利润增长格局。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：承保利润增长与总投资收益增长共同驱动归母净利润高增、ROE提升。其中投资端可用日频市场收益刻画（等价于candidate_0003），但承保利润为半年度披露、无法日频观测，作为'双轮'组合口径无法得到每日新增的承保信息，日频化只能退化为单一投资端（已由0003覆盖）。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "上半年赔付率小幅上升，但费用率下降幅度更大，费用率改善主导COR同比下降；若费用率改善持续，可抵消赔付率压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：费用率下降幅度超过赔付率上升幅度→COR下降→承保利润增长（赔付率超预期则承压）。但赔付率、费用率、COR均为半年度披露，无日频增量观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "责任险COR虽同比下降0.5pct至103.1%，仍高于100%，承保亏损；费用率同比下降2.6pct至26.0%是主要改善来源，但不足以使该险种承保盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：责任险费用率下降→责任险COR改善但仍高于100%→承保亏损拖累非车险。但责任险COR、费用率为半年度披露，保费增速为季度，无日频增量观测。拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "农险COR在去年同期低基数（88.4%）下同比+4.2pct至92.6%，仍实现较好承保盈利；低基数效应可能使同比改善失真。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制成立：农险低基数下COR同比上升但仍低于100%，区分同比与绝对盈利。但农险COR为半年度披露，农险保费为季度，无日频增量观测。拒绝。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "FVTPLMarketExposureElasticity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FVTPLMarketExposureElasticity",
+            "entity": "具备FVTPL金融资产、归母权益及统一宽基指数日收益率有效数据的股票",
+            "family": "投资端公允价值敞口",
+            "logic": "原文机制为权益市场上涨推动FVTPL类资产公允价值上升，进而提高总投资收益、归母净利润和ROE；市场下跌则反向。将该机制推广到披露FVTPL资产的公司：以个股FVTPL资产相对归母权益的比例作为其投资端利润对市场涨跌的敞口，再乘以统一宽基指数日收益率，得到当日市场变动通过FVTPL公允价值渠道传导至股东权益的边际收益敏感度。个股差异来自各公司FVTPL资产规模与归母权益的比率不同，因此同一市场日收益下，敞口较高的公司预期投资端利润弹性更大，敞口较低的公司弹性更小。",
+            "formula": "BENCHMARK_INDEX_RETURN * safe_divide(FVTPL_ASSETS, TOTAL_PARENT_EQUITY)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股逐日计算；分母TOTAL_PARENT_EQUITY缺失、等于0或小于0时返回缺失值；不分组、不滞后、不填充，不改变分子分母原始单位。"
+            },
+            "inputs": {
+              "BENCHMARK_INDEX_RETURN": "统一宽基A股指数观察日收盘相对上一交易日收盘的日收益率，小数形式，日频，来自指数日行情；观察日收盘后可得，缺失则信号缺失。",
+              "FVTPL_ASSETS": "个股最近一期已公告合并资产负债表中以公允价值计量且其变动计入当期损益的金融资产或交易性金融资产金额，人民币元，低频报告期数据，以公告时间戳不晚于观察日收盘的最新可得版本为准；缺失或小于等于0则信号缺失。",
+              "TOTAL_PARENT_EQUITY": "同一期已公告合并资产负债表中归属于母公司股东权益合计，人民币元，低频报告期数据，与FVTPL_ASSETS使用同一报表版本并按公告时间对齐；缺失或小于等于0则信号缺失。"
+            },
+            "daily_update_variables": [
+              "BENCHMARK_INDEX_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日更新BENCHMARK_INDEX_RETURN，使同一FVTPL/归母权益敞口下的信号随市场涨跌而变化；财务敞口字段在无新公告时沿用最近可得快照，在新报表公告后按可得时点跳变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；使用观察日统一宽基指数日收益率，财务数据采用观察日收盘前已公告的最新一期报表快照，不做窗口聚合或年化。",
+            "comparison": "同日横截面比较每只股票单位归母权益所对应的FVTPL资产对基准指数日收益的敏感度；数值越高表示当日市场变动通过FVTPL公允价值渠道对股东权益的边际影响越偏正或负向越小，按统一规则排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文机制针对保险公司的FVTPL权益资产；在缺乏FVTPL内部权益分项披露时，以全部FVTPL资产相对归母权益作为市场敏感度的代理，假设FVTPL中权益相关部分与总FVTPL在横截面排序上大体同向，这会高估债券型FVTPL占比较高的公司敞口。",
+              "统一使用中证800作为宽基基准，因为原文证据同时列示沪深300、中证800和科创50，选择覆盖大中盘的单一统一指数以支持同日横截面计算；若个股权益配置更偏科创等板块，代理存在误差。",
+              "财务数据只使用观察日收盘前已公告的最新可得版本，不使用未来修订值；若公告发生在收盘后，则下一交易日生效。",
+              "不设置行业或保险牌照筛选；任何股票只要同一公式所需字段可得即可进入当日计算，非保险公司披露的交易性金融资产也可按同一规则计算。",
+              "FVTPL资产为资产负债表期末值，不随市场每日重估；日频变化来自指数收益率，忽略持仓调整和公允价值变动导致的敞口漂移。",
+              "FVTPL_ASSETS缺失或小于等于0、TOTAL_PARENT_EQUITY缺失或小于等于0时，信号返回缺失，不做填充、插值或用行业均值替代。",
+              "指数收益率以小数表示，因子为未年化的收益敏感度，不叠加承保利润、费用率或其他与候选机制无关的变量。"
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "846948075722c529e0194fb1e1778ece7aa501d437ff667910f72276434165ea"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少统一宽基A股指数日收益率字段（BENCHMARK_INDEX_RETURN）：wind_catalog 中未找到可映射的指数日行情表或指数日收益率字段，无法按定义计算基准指数日收益。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少统一宽基A股指数日收益率字段（BENCHMARK_INDEX_RETURN）：wind_catalog 中未找到可映射的指数日行情表或指数日收益率字段，无法按定义计算基准指数日收益。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FVTPLMarketExposureElasticity",
+            "entity": "具备FVTPL资产、归母权益及日行情收益率有效数据的A股股票",
+            "family": "投资端公允价值敞口",
+            "logic": "原文机制为权益市场上涨推动FVTPL类资产公允价值上升，进而提高总投资收益、归母净利润和ROE；市场下跌则反向。将该机制推广到披露FVTPL资产的公司：以个股FVTPL资产相对归母权益的比例作为其投资端利润对市场涨跌的敞口，再乘以统一市场日收益代理，得到当日市场变动通过FVTPL公允价值渠道传导至股东权益的边际收益敏感度。个股差异来自各公司FVTPL资产规模与归母权益的比率不同，因此同一市场日收益下，敞口较高的公司预期投资端利润弹性更大，敞口较低的公司弹性更小。",
+            "formula": "CROSS_SECTIONAL_MEAN(STOCK_DAILY_RETURN) * SAFE_DIVIDE(FVTPL_ASSETS, TOTAL_PARENT_EQUITY)",
+            "operators": {
+              "CROSS_SECTIONAL_MEAN": "在每个交易日，对全市场所有当日STOCK_DAILY_RETURN非缺失的A股股票取等权算术平均；不分组、不滞后；缺失值剔除；若当日有效股票数少于100只则返回缺失；结果对当日所有股票相同，作为统一市场日收益代理。",
+              "SAFE_DIVIDE": "逐股逐日计算；分母TOTAL_PARENT_EQUITY缺失、等于0或小于0时返回缺失值；不分组、不滞后、不填充，不改变分子分母原始单位。"
+            },
+            "inputs": {
+              "STOCK_DAILY_RETURN": "个股观察日收盘价相对上一交易日收盘价的日收益率，小数形式，日频，来自A股日行情表（AShareEODPrices）；若行情表提供涨跌幅字段则直接使用，否则由收盘价和昨收价计算；观察日收盘后可得；缺失则该股票不参与当日市场均值计算，且该股票当日因子缺失。",
+              "FVTPL_ASSETS": "个股最近一期已公告合并资产负债表中以公允价值计量且其变动计入当期损益的金融资产或交易性金融资产金额，人民币元，低频报告期数据，以公告时间戳不晚于观察日收盘的最新可得版本为准；缺失或小于等于0则信号缺失。",
+              "TOTAL_PARENT_EQUITY": "同一期已公告合并资产负债表中归属于母公司股东权益合计，人民币元，低频报告期数据，与FVTPL_ASSETS使用同一报表版本并按公告时间对齐；缺失或小于等于0则信号缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日更新全市场STOCK_DAILY_RETURN的横截面等权均值，使统一市场日收益代理随每日行情变化；该均值与个股FVTPL/归母权益敞口相乘，因此每日信号随市场涨跌和个股敞口共同变化。财务敞口字段在无新公告时沿用最近可得快照，在新报表公告后按可得时点跳变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；市场日收益代理使用观察日全市场个股日收益率横截面等权均值；财务数据采用观察日收盘前已公告的最新一期报表快照，不做窗口聚合或年化。",
+            "comparison": "同日横截面比较每只股票单位归母权益所对应的FVTPL资产对统一市场日收益代理的敏感度；数值越高表示当日市场变动通过FVTPL公允价值渠道对股东权益的边际影响越偏正或负向越小，按统一规则排序。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文机制针对保险公司的FVTPL权益资产；在缺乏FVTPL内部权益分项披露时，以全部FVTPL资产相对归母权益作为市场敏感度的代理，假设FVTPL中权益相关部分与总FVTPL在横截面排序上大体同向，这会高估债券型FVTPL占比较高的公司敞口。",
+              "上一方案因Wind字典缺少统一宽基指数日收益率字段而失败；本方案改用全市场A股个股日收益率的横截面等权均值作为统一市场日收益代理，以保留共同市场冲击乘以个股FVTPL敞口的机制。该代理与沪深300、中证800、科创50等指数收益不完全一致，但能刻画权益市场共同方向。",
+              "财务数据只使用观察日收盘前已公告的最新可得版本，不使用未来修订值；若公告发生在收盘后，则下一交易日生效。",
+              "不设置行业或保险牌照筛选；任何股票只要同一公式所需字段可得即可进入当日计算，非保险公司披露的交易性金融资产也可按同一规则计算。",
+              "FVTPL资产为资产负债表期末值，不随市场每日重估；日频变化来自市场日收益代理，忽略持仓调整和公允价值变动导致的敞口漂移。",
+              "FVTPL_ASSETS缺失或小于等于0、TOTAL_PARENT_EQUITY缺失或小于等于0时，信号返回缺失，不做填充、插值或用行业均值替代。",
+              "市场日收益代理要求当日至少100只股票具有有效STOCK_DAILY_RETURN，否则该日因子缺失；该阈值是研究约定，用于避免极端小样本均值。",
+              "因子为未年化的收益敏感度，不叠加承保利润、费用率或其他与候选机制无关的变量。"
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "adjustment": "Plan 1 failed because Wind catalog lacks a unified broad-market index daily return field. Plan 2 replaces BENCHMARK_INDEX_RETURN with CROSS_SECTIONAL_MEAN(STOCK_DAILY_RETURN), an equal-weighted average of individual A-share daily returns from AShareEODPrices, preserving the common market shock × individual FVTPL/equity exposure mechanism. The daily market return is now constructed from available stock-level daily data rather than an index field.",
+            "definition_sha256": "c4cb81e6a0f3988c65b72b2aeb2613c15eccca43bb6006523a64a8d6f35fefc4"
+          },
+          "adjustment": "Plan 1 failed because Wind catalog lacks a unified broad-market index daily return field. Plan 2 replaces BENCHMARK_INDEX_RETURN with CROSS_SECTIONAL_MEAN(STOCK_DAILY_RETURN), an equal-weighted average of individual A-share daily returns from AShareEODPrices, preserving the common market shock × individual FVTPL/equity exposure mechanism. The daily market return is now constructed from available stock-level daily data rather than an index field.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "crncy_code",
+                  "tradable_fin_assets",
+                  "tot_shrhldr_eqy_excl_min_int"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文机制为权益市场上涨推动FVTPL类资产公允价值上升，进而提高总投资收益、归母净利润和ROE；市场下跌则反向。将该机制推广到披露FVTPL资产的公司：以个股FVTPL资产相对归母权益的比例作为其投资端利润对市场涨跌的敞口，再乘以统一市场日收益代理，得到当日市场变动通过FVTPL公允价值渠道传导至股东权益的边际收益敏感度。个股差异来自各公司FVTPL资产规模与归母权益的比率不同，因此同一市场日收益下，敞口较高的公司预期投资端利润弹性更大，敞口较低的公司弹性更小。",
+      "formula": "CROSS_SECTIONAL_MEAN(STOCK_DAILY_RETURN) * SAFE_DIVIDE(FVTPL_ASSETS, TOTAL_PARENT_EQUITY)",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日更新全市场STOCK_DAILY_RETURN的横截面等权均值，使统一市场日收益代理随每日行情变化；该均值与个股FVTPL/归母权益敞口相乘，因此每日信号随市场涨跌和个股敞口共同变化。财务敞口字段在无新公告时沿用最近可得快照，在新报表公告后按可得时点跳变。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "机制完整：权益市场上行→FVTPL类资产公允价值上升→总投资收益/总投资收益率提升→归母净利润与ROE提升（市场震荡则反向）。与机制直接相关的每日新增观测是股票市场指数日收益率（沪深300/中证800/科创50等），各保险公司FVTPL资产规模与权益配置比例不同，可构造'市场日收益×个股FVTPL权益敞口'的日频个股信号，形成同日横截面差异。允许用FVTPL占比作有经济依据的敞口代理。三项均成立，进入量化。",
+          "generalization": {
+            "core_mechanism": "权益市场日涨跌→FVTPL类权益资产公允价值变动→总投资收益变化→净利润与ROE变化→估值与股价",
+            "generalized_logic": "推广至持有FVTPL权益敞口的保险及各类金融机构：以各公司FVTPL资产规模/净资产及权益配置比例作为对市场日收益的敞口，构造'市场日收益×个股敞口'的预期投资收益日频代理，横截面比较各股当日投资端利润弹性。市场平稳或个股权益敞口接近0时信号弱；若敞口数据缺失则以财报口径低频校准。",
+            "removed_constraints": [
+              "解除中国财险单一主体限制，可推广到披露FVTPL/权益配置的保险及金融同业",
+              "解除仅用中报期数据的时间限制，改用每日市场收益驱动"
+            ],
+            "retained_constraints": [
+              "必须保留'市场涨跌→FVTPL公允价值→总投资收益→利润'的传导口径",
+              "需个股具备FVTPL权益敞口或可校准的权益配置比例",
+              "不得用与机制无关的行情拼接代替敞口"
+            ],
+            "proxies": [
+              "FVTPL资产规模/净资产或权益配置比例作为对市场日收益的敞口代理；捕捉投资端公允价值对利润的敏感度",
+              "权益beta作为敞口校验代理；局限在于敞口随调仓变化、财报滞后"
+            ],
+            "daily_driver": "股票市场指数每日收益率（沪深300、中证800、科创50等）乘以个股FVTPL权益敞口",
+            "cross_section": "各保险公司FVTPL资产规模、权益配置比例及beta不同，导致同一市场日收益下预期投资收益与利润弹性不同，形成同日横截面差异"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"输出被硬编码限制在 2020-01-01 之后（output_start 及用 output_dates 过滤 eod），因子定义并未规定起始日期，会丢弃更早交易日的有效结果，与按全部有效交易日计算的实现不一致；应按数据实际可用的 A 股交易日输出，不人为设定起始日期下限。；计算 FVTPL/归母权益敞口时，虽然 required_columns 里保留了 crncy_code，但全程未用它做任何过滤；定义要求 FVTPL_ASSETS 与 TOTAL_PARENT_EQUITY 均为人民币元口径，报表表可能含非人民币币种记录，未按人民币币种筛选会混用不同单位导致敞口比例错误；应依据数据约定的币种编码仅保留人民币口径的合并报表记录。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"输出被硬编码限制在 2020-01-01 之后（output_start 及用 output_dates 过滤 eod），因子定义并未规定起始日期，会丢弃更早交易日的有效结果，与按全部有效交易日计算的实现不一致；应按数据实际可用的 A 股交易日输出，不人为设定起始日期下限。\", \"计算 FVTPL/归母权益敞口时，虽然 required_columns 里保留了 crncy_code，但全程未用它做任何过滤；定义要求 FVTPL_ASSETS 与 TOTAL_PARENT_EQUITY 均为人民币元口径，报表表可能含非人民币币种记录，未按人民币币种筛选会混用不同单位导致敞口比例错误；应依据数据约定的币种编码仅保留人民币口径的合并报表记录。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码将交易日历和最终输出都硬编码限制为 2020-01-01 之后，因子定义未规定该起始日期，会误删 2020 年以前所有有效交易日和股票记录。应移除该任意日期过滤，仅按 A 股交易日和可用数据自然输出。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财报可得时间在 actual_ann_dt 缺失时回退到计划公告日 ann_dt，可能在实际公告前提前使用财报，违反已公告与禁止未来数据口径；应仅用实际公告时间戳，缺失时视为不可用。；同一证券、报告期、公告日的版本去重时，缺失值被排在最后且 keep='last' 会保留缺失记录并丢弃非缺失有效版本，导致本应有效的 FVTPL/归母权益敞口变为缺失；去重应优先保留非缺失且有效的同一版本。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "be5d7d425b379f7311713cf0c66ba5f5c91cdb92c42371db16a3fdce48bd804c",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T100301_457797Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "be5d7d425b379f7311713cf0c66ba5f5c91cdb92c42371db16a3fdce48bd804c",
+    "source_line_count": 786,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "14_500056206_20260829_7549716687576610972.md",
+  "source_index": 77
+}

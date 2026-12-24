@@ -1,0 +1,1269 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 20,
+    "reviewed": 8,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 11,
+    "started": 1797502743.3773155,
+    "tokens": "输入 245,244  输出 176,262  合计 421,506"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "啤酒行业（规上企业产量、上市公司销量）",
+      "mechanism": "多雨天气通过抑制现饮消费场景，使啤酒行业产销量边际走弱；天气扰动属于外生短期冲击，会打断行业复苏节奏，但不改变吨价上行的中期趋势。",
+      "causal_chain": "原文判断：26Q2 行业景气度边际走弱，打断了此前弱复苏趋势，下半年产销量或延续平淡。传导路径：4-5 月全国平均降水量分别较常年同期偏多 14.2%和 16.3%（5 月为近 10 年同期最多），并叠加餐饮复苏不及预期；现饮渠道啤酒需求受到扰动，导致 26Q2 规上企业啤酒产量同比由 +4.2%转为 -3.1%，上市公司销量同比 -3.5%，最终使营收端降速。预期投资含义：降水异常偏多的季度和月份，啤酒企业销量与营收增速承压；天气正常化后销量弹性恢复。",
+      "observable_variables": [
+        "全国平均降水量（mm，月度）",
+        "降水距平均值（%，月度）",
+        "规上企业啤酒单季度产量同比",
+        "规上企业啤酒产量 2 年 CAGR",
+        "A 股主要啤酒企业单季度销量同比",
+        "餐饮收入当月同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s101"
+        },
+        {
+          "source_id": "report_s117"
+        },
+        {
+          "source_id": "report_s122"
+        },
+        {
+          "source_id": "report_s130"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确天气扰动→现饮需求→啤酒产销量/营收的传导，且降水有日频观测；可按公司区域收入或现饮暴露构造个股敞口，形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "异常多雨天气抑制现饮消费场景，压低啤酒销量与营收增速；天气正常化后销量弹性恢复。",
+        "generalized_logic": "适用于具有区域销售分布和现饮渠道暴露的啤酒/饮料公司：用公司收入加权区域降水异常或现饮占比构造天气冲击敞口，比较同日受冲击程度。",
+        "removed_constraints": [
+          "解除仅限A股四家啤酒公司和2026Q2案例窗口的限制，因机制不依赖特定公司或季度。",
+          "解除仅用全国平均降水的限制，允许按公司区域收入权重聚合区域降水。"
+        ],
+        "retained_constraints": [
+          "必须保留天气冲击外生且主要作用于现饮/户外消费场景这一必要条件。",
+          "需保留公司区域销售或现饮渠道暴露数据，否则无法形成个股差异。"
+        ],
+        "proxies": [
+          "日频区域降水量及距平，按公司区域收入权重聚合；捕捉天气对现饮需求的抑制，失效于现饮占比很低或天气与消费场景无关时。",
+          "公司现饮渠道收入占比作为暴露代理；缺失时可用餐饮渠道占比或南方/多雨地区收入占比近似。"
+        ],
+        "daily_driver": "每日区域降水量、降水距平及其滚动异常，更新个股天气冲击敞口。",
+        "cross_section": "各啤酒公司区域收入分布、现饮渠道占比和天气敏感单品暴露不同，导致同日降水冲击下的销量/营收预期差异。"
+      }
+    },
+    {
+      "entity": "啤酒现饮渠道需求（餐饮收入、住宿餐饮用电量）",
+      "mechanism": "餐饮复苏程度决定啤酒现饮渠道需求，进而决定销量与吨价能否重新加速；餐饮收入是啤酒需求的高频领先观察变量。",
+      "causal_chain": "原文判断：餐饮消费复苏不及预期是 26Q2 啤酒需求走弱的重要原因，后续吨价能否在餐饮回暖拉动下重新加速，仍是行业核心观察点。传导路径：餐饮收入单月同比在 5 月一度放缓至 +0.6% 的低位，6-7 月虽边际回升但仍处低位，现饮渠道需求被压制，从而影响啤酒销量与吨价。预期投资含义：餐饮收入同比与住宿餐饮用电量同比回升时，啤酒企业销量与吨营收增速有望同步改善。",
+      "observable_variables": [
+        "社会消费品零售总额:餐饮收入:当月同比",
+        "限额以上企业餐饮收入总额:当月同比",
+        "用电量:住宿和餐饮业:当月同比",
+        "啤酒企业单季度吨营收同比",
+        "啤酒企业单季度销量同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s101"
+        },
+        {
+          "source_id": "report_s125"
+        },
+        {
+          "source_id": "report_s126"
+        },
+        {
+          "source_id": "report_s130"
+        },
+        {
+          "source_id": "report_s201"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持餐饮复苏→现饮需求→啤酒销量/吨价的传导；可用日频餐饮客流/排队等代理，按公司现饮占比形成截面差异。",
+      "generalization": {
+        "core_mechanism": "餐饮消费复苏程度决定啤酒现饮渠道需求，进而影响销量与吨价能否重新加速。",
+        "generalized_logic": "适用于现饮渠道占比较高的啤酒/饮料公司：用日频餐饮客流或餐饮景气代理刻画现饮需求变化，并按公司现饮收入占比形成个股敞口。",
+        "removed_constraints": [
+          "解除仅限A股主要啤酒企业和2026Q2案例窗口的限制。",
+          "解除仅用月度餐饮收入/用电量的限制，允许使用日频餐饮客流、排队或门店营业数据作为高频代理。"
+        ],
+        "retained_constraints": [
+          "必须保留公司对现饮渠道的依赖这一必要条件。",
+          "需保留餐饮需求与啤酒现饮消费之间的直接传导关系，不能替换为无关消费指标。"
+        ],
+        "proxies": [
+          "日频餐饮门店客流/排队指数；捕捉现饮场景活跃度，失效于外卖替代强或公司现饮占比很低时。",
+          "住宿餐饮业日频用电量或营业门店数；作为餐饮活跃度代理，受季节和区域覆盖影响。"
+        ],
+        "daily_driver": "每日餐饮客流、排队或餐饮营业活跃度变化，更新现饮需求冲击。",
+        "cross_section": "各啤酒公司现饮渠道收入占比、餐饮渠道覆盖和区域餐饮景气不同，导致同日餐饮需求变化下的销量/吨价预期差异。"
+      }
+    },
+    {
+      "entity": "啤酒企业成本端（进口大麦、玻璃瓶、铝材）",
+      "mechanism": "原材料价格分化使成本红利在不同企业间出现分化；大麦和玻璃瓶价格下行支撑吨成本下降，铝材价格大涨则侵蚀部分企业成本优势，导致毛利率扩张幅度分化。",
+      "causal_chain": "原文判断：成本红利初现分化，铝材涨价为主要扰动；长期成本红利正走向尾声。传导路径：进口大麦价格处于低位、玻璃瓶价格因需求疲软下行，带动行业吨成本整体下行；但铝材价格受海外供给扰动大幅上涨，使部分罐化率较高的企业成本压力更大，也使华润啤酒、珠江啤酒吨成本由降转升，最终导致各企业毛利率扩张幅度分化。预期投资含义：跟踪大麦与铝价同比可预判吨成本方向；铝价上行期，高罐化率企业毛利率相对承压。",
+      "observable_variables": [
+        "进口大麦均价（元/吨）及同比",
+        "铝期货结算价（元/吨）及同比",
+        "玻璃瓶价格",
+        "企业吨成本（元/千升）及同比",
+        "毛利率同比变化 pct"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s17"
+        },
+        {
+          "source_id": "report_s233"
+        },
+        {
+          "source_id": "report_s236"
+        },
+        {
+          "source_id": "report_s240"
+        },
+        {
+          "source_id": "report_s250"
+        },
+        {
+          "source_id": "report_s252"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持大麦/玻璃/铝价分化→吨成本→毛利率分化的传导；铝期货等有日频价格，可按公司成本暴露构造截面。",
+      "generalization": {
+        "core_mechanism": "原材料价格分化改变啤酒企业吨成本，进而使毛利率扩张幅度出现分化；高铝暴露企业受铝价上涨冲击更大。",
+        "generalized_logic": "适用于有明确原材料成本结构的啤酒/饮料公司：用日频大麦、玻璃、铝等价格变化，按公司单位成本中各项投入权重构造成本冲击敞口。",
+        "removed_constraints": [
+          "解除仅限2026H1和A股啤酒公司的限制。",
+          "解除仅用进口大麦、玻璃瓶、铝材三个固定品种的限制，允许按公司实际包装和原料结构扩展成本篮子。"
+        ],
+        "retained_constraints": [
+          "必须保留原材料价格向吨成本传导这一必要条件。",
+          "需保留公司成本暴露或采购结构数据，否则无法形成个股差异。"
+        ],
+        "proxies": [
+          "日频铝期货结算价、大麦/玻璃现货或期货价格；捕捉投入成本变化，失效于长期采购合同、套保或价格传导滞后时。",
+          "公司吨成本同比和毛利率同比作为验证变量；用于校准成本暴露，不能单独作为日频信号。"
+        ],
+        "daily_driver": "每日铝、大麦、玻璃等投入品价格变化，更新个股成本冲击。",
+        "cross_section": "各公司原材料成本占比、包装结构、采购合同和套保比例不同，导致同日投入品价格变化下的吨成本与毛利率预期差异。"
+      }
+    },
+    {
+      "entity": "啤酒企业罐化率与铝价暴露",
+      "mechanism": "罐化率决定企业对铝材价格的暴露程度，因此同一成本冲击在不同产品结构企业间的毛利率影响不同。",
+      "causal_chain": "原文判断：铝材价格受海外供给扰动大幅上涨，预计部分罐化率较高的企业成本压力相对更大；华润啤酒预计受罐化率影响，26H1 毛利率同比 -0.8pct。传导路径：罐化率越高，铝材在单位成本中的权重越大；铝价上涨时，吨成本上升更多，毛利率扩张受抑制。预期投资含义：铝价上行阶段，低罐化率企业的毛利率相对占优；反之则相反。",
+      "observable_variables": [
+        "罐化率",
+        "铝期货结算价同比",
+        "企业吨成本同比",
+        "毛利率同比变化 pct"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s233"
+        },
+        {
+          "source_id": "report_s252"
+        },
+        {
+          "source_id": "report_s254"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确罐化率→铝价暴露→吨成本/毛利率的机制；铝价有日频数据，罐化率可作个股暴露，形成截面差异。",
+      "generalization": {
+        "core_mechanism": "罐化率决定企业对铝材价格的暴露程度，铝价上涨时高罐化率企业吨成本压力更大、毛利率扩张受抑制。",
+        "generalized_logic": "适用于啤酒/饮料等使用铝罐包装的公司：用罐化率或铝罐包装占比作为暴露，乘以日频铝价变化构造成本冲击截面。",
+        "removed_constraints": [
+          "解除仅限华润啤酒案例和2026H1窗口的限制。",
+          "解除仅用定性罐化率的限制，允许用铝罐收入占比、销量占比或包装成本占比代理。"
+        ],
+        "retained_constraints": [
+          "必须保留罐化率/铝包装暴露与铝价之间的成本传导这一必要条件。",
+          "需保留铝价变化作为外生冲击，不能替换为与铝成本无关的行情变量。"
+        ],
+        "proxies": [
+          "日频铝期货价格变化×公司罐化率；捕捉铝价冲击，失效于套保、铝罐成本占比很低或提价完全转嫁时。",
+          "公司铝罐包装成本占比或罐化率年度数据；作为暴露代理，更新频率低但可与日频铝价交互。"
+        ],
+        "daily_driver": "每日铝价变化，与公司罐化率交互更新铝成本冲击。",
+        "cross_section": "各公司罐化率、铝罐包装占比和成本转嫁能力不同，导致同日铝价变化下的毛利率预期差异。"
+      }
+    },
+    {
+      "entity": "啤酒企业成本转嫁与主动提价能力",
+      "mechanism": "在竞争格局趋缓的环境下，企业可通过主动提价转嫁成本压力，从而主动维持盈利能力；成本上行反而可能催生行业性提价窗口。",
+      "causal_chain": "原文判断：若成本上涨，2026 年末行业有望普遍主动提价；在趋缓的行业竞争格局下，盈利能力可以通过提价主动维稳。传导路径：收入端受消费大环境与产品周期影响，难以把控节奏；但成本上行时，企业通过主动提价或收缩货折推升吨价，对冲吨成本上涨，维持毛利率与净利率。预期投资含义：成本同比上行且行业费用率克制时，提价预期与吨价加速可作为盈利韧性的前瞻信号；提价落地则利好利润率。",
+      "observable_variables": [
+        "吨成本同比",
+        "吨营收/吨酒价同比",
+        "行业销售费用率变化 pct",
+        "提价动作或出厂价调整（事件）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s233"
+        },
+        {
+          "source_id": "report_s235"
+        },
+        {
+          "source_id": "report_s301"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持成本上行→主动提价/收缩货折→吨价与盈利韧性的机制；成本有日频价格，提价事件可保留为事件变量，并按公司成本暴露和定价能力形成截面。",
+      "generalization": {
+        "core_mechanism": "成本上行时，竞争格局趋缓的行业可通过主动提价或收缩货折转嫁压力，维持吨价和盈利能力。",
+        "generalized_logic": "适用于成本占比较高且竞争格局相对稳定的消费品公司：用日频投入成本变化刻画成本压力，用提价事件或货折收缩信号刻画转嫁行为，按公司成本暴露和定价能力形成截面。",
+        "removed_constraints": [
+          "解除仅限2026年末啤酒行业的限制。",
+          "解除仅用行业整体提价预期的限制，允许按公司提价公告、出厂价调整和货折政策变化构造个股事件暴露。"
+        ],
+        "retained_constraints": [
+          "必须保留成本上行与提价/货折收缩之间的转嫁机制。",
+          "需保留竞争格局允许转嫁这一必要条件，完全竞争或需求极弱时机制失效。"
+        ],
+        "proxies": [
+          "日频投入品价格指数×公司成本占比；捕捉成本压力，失效于套保或成本滞后传导时。",
+          "提价公告、出厂价调整、货折收缩事件；捕捉转嫁行为，事件本身驱动收益时不得删除。"
+        ],
+        "daily_driver": "每日投入品成本变化和提价/货折事件公告，更新成本转嫁预期。",
+        "cross_section": "各公司成本占比、竞争地位、品牌定价权和提价节奏不同，导致同日成本冲击下的吨价与利润率预期差异。"
+      }
+    },
+    {
+      "entity": "饮料企业成本端（油价—PET 瓶片）",
+      "mechanism": "油价上行通过 PET 瓶片价格传导至饮料包装成本，使饮料成本红利消退；成本压力在高油价阶段逐步显现，压制毛利率扩张。",
+      "causal_chain": "原文判断：Q2 油价大涨带动 PET 价格上行，饮料成本压力逐步显现，未来仍需关注成本端变化趋势。传导路径：2026 年 3-5 月地缘冲突带动布伦特原油价格上行至 100 美元/桶上方；华南市场 PET 瓶片均价升至 8400-8900 元/吨，较年初上涨超 40%（6 月回落但仍处高位）；饮料企业毛利率扩张趋势走弱。预期投资含义：油价与 PET 价格同比上行期，饮料企业毛利率承压；油价回落则成本红利恢复。",
+      "observable_variables": [
+        "布伦特原油月均期货结算价（美元/桶）",
+        "华南市场 PET 瓶片市场价（元/吨）",
+        "PET 瓶片出厂价（元/吨）",
+        "饮料企业毛利率及同比变化 pct"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s278"
+        },
+        {
+          "source_id": "report_s280"
+        },
+        {
+          "source_id": "report_s281"
+        },
+        {
+          "source_id": "report_s288"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确油价→PET→饮料成本→毛利率的传导；油价和PET有日频价格，可按公司PET包装成本暴露构造截面。",
+      "generalization": {
+        "core_mechanism": "油价上行通过PET瓶片价格传导至饮料包装成本，使高PET暴露企业毛利率承压。",
+        "generalized_logic": "适用于使用PET包装的饮料公司：用日频油价和PET价格变化，按公司PET包装成本占比构造成本冲击敞口。",
+        "removed_constraints": [
+          "解除仅限2026Q2和华南PET市场的限制。",
+          "解除仅用布伦特原油和华南PET均价的限制，允许使用期货、现货或区域PET价格。"
+        ],
+        "retained_constraints": [
+          "必须保留油价与PET价格的相关性以及PET向包装成本传导这一必要条件。",
+          "需保留公司PET包装成本暴露数据，否则无法形成个股差异。"
+        ],
+        "proxies": [
+          "日频布伦特原油期货价格和PET瓶片现货/期货价格；捕捉包装成本冲击，失效于油价与PET脱钩、套保或包装替代时。",
+          "公司PET包装成本占比或塑料包装占比；作为暴露代理，缺失时可用行业平均近似但会削弱截面差异。"
+        ],
+        "daily_driver": "每日油价和PET价格变化，更新饮料企业包装成本冲击。",
+        "cross_section": "各饮料公司PET包装成本占比、采购合同和产品结构不同，导致同日油价/PET变化下的毛利率预期差异。"
+      }
+    },
+    {
+      "entity": "啤酒饮料板块高股息标的",
+      "mechanism": "较多啤酒饮料企业股息率相对较高，具备红利投资价值，在行业收入承压、Alpha 稀缺阶段提供替代性配置价值。",
+      "causal_chain": "原文判断：当前较多啤酒饮料企业股息率相对较高，具备红利投资价值，关注康师傅控股、重庆啤酒、青岛啤酒股份等。传导路径：行业销售端承压、企业难达年初既定任务；高股息率提供现金回报支撑，使估值下行空间受限。预期投资含义：股息率相对较高的啤酒饮料企业在需求疲弱期具备防御性配置价值，可作为红利组合候选。",
+      "observable_variables": [
+        "股息率",
+        "分红率/派息政策",
+        "股价与估值（PE）"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s301"
+        }
+      ],
+      "candidate_id": "candidate_0016",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确高股息率具备红利投资价值；股息率可由日频价格与分红数据更新，且公司间存在截面差异，可构造防御性红利因子。",
+      "generalization": {
+        "core_mechanism": "较高且可持续的股息率在需求疲弱期提供现金回报支撑，限制估值下行空间，形成防御性配置价值。",
+        "generalized_logic": "适用于现金流稳定、分红政策可持续的啤酒/饮料及类似消费品公司：用日频价格更新的股息率，结合分红率和自由现金流质量，构造截面红利因子。",
+        "removed_constraints": [
+          "解除仅限康师傅控股、重庆啤酒、青岛啤酒股份等案例公司的限制。",
+          "解除仅限啤酒饮料板块的限制，允许在具备稳定分红数据的消费品公司中推广。"
+        ],
+        "retained_constraints": [
+          "必须保留股息率提供现金回报和估值支撑这一机制。",
+          "需保留分红可持续性条件，避免仅因股价下跌造成的高股息率陷阱。"
+        ],
+        "proxies": [
+          "日频滚动股息率=近12个月分红/总市值；捕捉红利吸引力，失效于分红不可持续或一次性特别分红时。",
+          "分红率、自由现金流和派息政策；用于筛选可持续高股息，不能单独作为日频信号。"
+        ],
+        "daily_driver": "每日股价变化更新股息率，叠加分红公告和派息政策变化。",
+        "cross_section": "各公司股息率、分红率、现金流稳定性和派息政策不同，形成同日红利吸引力差异。"
+      }
+    },
+    {
+      "entity": "饮料企业天气敏感度与 Q3 营收节奏",
+      "mechanism": "饮料销售受天气影响，Q2 多雨天气压制增速；若后续天气改善，部分企业存在加速增长机会。",
+      "causal_chain": "原文判断：饮料行业以收入端成长性为核心矛盾，后续若天气较 Q2 多雨天气改善，部分企业存在加速增长机会；投资建议也指出东鹏饮料 Q3 营收或有望环比加速。传导路径：Q2 多雨天气扰动终端动销，营收增速放缓；天气恢复正常后，终端动销与补库恢复，Q3 营收环比加速。预期投资含义：降水量与气温等天气变量可作为饮料企业季度营收加速的前瞻指标；天气改善期，收入弹性较大的企业占优。",
+      "observable_variables": [
+        "全国平均降水量（月度）",
+        "降水距平均值（%）",
+        "饮料企业单季度营业收入同比及环比",
+        "天气敏感的单品收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s295"
+        },
+        {
+          "source_id": "report_s301"
+        },
+        {
+          "source_id": "report_s117"
+        }
+      ],
+      "candidate_id": "candidate_0018",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确天气扰动→饮料终端动销→营收节奏的机制；天气有日频观测，可按公司区域和单品天气敏感度构造截面。",
+      "generalization": {
+        "core_mechanism": "多雨或异常天气抑制饮料终端动销，使营收增速放缓；天气改善后终端动销和补库恢复，营收存在加速机会。",
+        "generalized_logic": "适用于户外消费占比较高、区域销售分布明确的饮料公司：用日频降水/气温异常按公司区域收入权重和单品天气敏感度构造冲击敞口。",
+        "removed_constraints": [
+          "解除仅限东鹏饮料案例和2026Q3窗口的限制。",
+          "解除仅用全国平均降水的限制，允许使用区域天气和公司收入权重聚合。"
+        ],
+        "retained_constraints": [
+          "必须保留天气影响终端动销这一必要条件。",
+          "需保留公司区域销售分布或天气敏感单品占比数据，否则无法形成个股差异。"
+        ],
+        "proxies": [
+          "日频区域降水量、气温及距平，按公司区域收入权重聚合；捕捉天气对终端动销的冲击，失效于室内消费占比高或天气影响被库存平滑时。",
+          "公司天气敏感单品收入占比或户外渠道占比；作为暴露代理，缺失时可用区域收入结构近似。"
+        ],
+        "daily_driver": "每日区域降水、气温及异常变化，更新饮料终端动销冲击。",
+        "cross_section": "各饮料公司区域收入分布、户外消费占比和天气敏感单品结构不同，导致同日天气变化下的营收预期差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "吨价延续正增长由产品结构升级与企业主动收缩货折共同驱动，即使需求处于低位也能支撑毛利率扩张；吨价是比销量更稳定的盈利驱动变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "吨价/吨营收是季度财务口径，原文未给出日频价格或销量来源；日频零售价不能直接等同出厂吨价且难捕捉货折与结构，故日频信号不成立。截面可按公司吨价和毛利率差异构造，但本项因日频缺失拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "收入增速是盈利增速的乘数：收入放缓会削弱费用摊薄与成本红利向利润的传导效率，使毛利率扩张幅度收窄、利润增速走弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收入规模效应→费用摊薄→利润弹性的机制成立，但核心观测是季度营收和费用率，原文未提供日频收入/费用来源；日频销售代理不足以稳定刻画费用摊薄，故日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "行业下行期，规模越大的龙头对行业景气度越敏感，营收与销量承压更明显；区域龙头凭借大单品放量与渠道深耕，能够逆势取得销量正增长，形成行业弱复苏中的 Alpha。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "区域龙头与全国龙头的销量/营收分化是季度经营结果，缺少日频销量或渠道数据；规模与区域优势可形成截面，但无法用每日新增观测刻画。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "内部改革与大单品 U8 全国化放量带来产品结构升级，使吨价与毛利率提升领跑行业，并推动扣非归母净利润高增，形成独立于行业景气度的 Alpha。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "U8放量→吨价/毛利率→利润的链条成立，但U8销量和产品结构是公司专属低频数据，缺少日频来源；可推广为大单品放量规则，但本项因日频缺失拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "所得税率上升通过增加税负，压制表观净利润与净利率，对盈利能力形成小幅扰动，但不改变经营层面的毛利改善趋势。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "所得税率上升压制表观净利率的机制成立，但税率是季度/年度财务变量，缺少日频观测；税收政策事件也不构成连续日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "龙头凭借大单品放量形成收入规模效应与渠道把控力，在成本上行期仍能以更低费用率实现增长，毛利率与净利率改善，呈现“强者恒强”。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "龙头大单品放量→收入规模效应→毛利率/费用率优势的机制成立，但核心变量是季度营收、毛利率和费用率，缺少日频大单品销售或渠道数据，无法形成每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "经历 2024-2025 年营收压力后，中小企业完成战略重塑与渠道库存清理，经营压力明显好转，在低基数下出现恢复性增长，板块经营韧性整体改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "中小企业库存出清、低基数→营收修复的机制成立，但库存和营收修复是低频/季度观测，缺少可靠日频来源，不能构造每日信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "春节礼赠旺季使部分企业 Q1 收入与毛利率更受益，造成季度间毛利率扩张节奏差异，Q2 表现相对走弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "春节礼赠旺季暴露影响季度毛利率节奏的机制成立，但春节时点是年度日历事件，季度收入占比和毛利率为低频数据，无法形成每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "产品具备可选消费属性，CPI 下行或持续低位会削弱吨酒价提升逻辑，从而压制公司收入与利润增长预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "CPI低位削弱吨价提升逻辑的机制成立，但CPI为月度宏观数据，吨价为季度财务数据，缺少直接日频来源；不能用日频价格机械替代CPI与定价能力。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "年末市场对板块估值切换的预期，叠加成本趋势观察，构成系统性估值修复机会。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "年末估值切换依赖日历窗口和次年EPS预测，时点不是每日新增信息，预测更新也非日频；虽可按公司次年盈利稳定性形成截面，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "饮料行业以收入端成长性为核心矛盾，个股层面的经营与产品周期会带来新的分化，抵消或放大行业层面的龙头优势。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品周期→收入增速→毛利率/费用率分化的机制成立，但产品周期和大单品销售是低频/事件数据，缺少日频来源，不能形成每日新增信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0020",
+      "mechanism": "食品安全事件通过冲击消费者信任与品牌，同时对业绩与估值产生较大影响，构成尾部风险来源。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "食品安全是事件型尾部风险，原文明确其难以量化且不宜作为常规选股信号；没有连续日频观测，也不能形成同日可比截面因子。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原材料价格分化使成本红利在不同企业间出现分化；大麦和玻璃瓶价格下行支撑吨成本下降，铝材价格大涨则侵蚀部分企业成本优势，导致毛利率扩张幅度分化。",
+      "reason": "The mechanism requires firm-specific cost weights across barley, glass and aluminum to create cross-sectional differences. Standard available data provide commodity prices but not standardized company-level raw-material and packaging cost shares. Using total cost of sales or a generic beer revenue share would not distinguish the stated input-price divergence and would mechanically apply a common commodity index, so the candidate is not quantifiable without additional firm-specific cost-structure data.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持大麦/玻璃/铝价分化→吨成本→毛利率分化的传导；铝期货等有日频价格，可按公司成本暴露构造截面。",
+          "generalization": {
+            "core_mechanism": "原材料价格分化改变啤酒企业吨成本，进而使毛利率扩张幅度出现分化；高铝暴露企业受铝价上涨冲击更大。",
+            "generalized_logic": "适用于有明确原材料成本结构的啤酒/饮料公司：用日频大麦、玻璃、铝等价格变化，按公司单位成本中各项投入权重构造成本冲击敞口。",
+            "removed_constraints": [
+              "解除仅限2026H1和A股啤酒公司的限制。",
+              "解除仅用进口大麦、玻璃瓶、铝材三个固定品种的限制，允许按公司实际包装和原料结构扩展成本篮子。"
+            ],
+            "retained_constraints": [
+              "必须保留原材料价格向吨成本传导这一必要条件。",
+              "需保留公司成本暴露或采购结构数据，否则无法形成个股差异。"
+            ],
+            "proxies": [
+              "日频铝期货结算价、大麦/玻璃现货或期货价格；捕捉投入成本变化，失效于长期采购合同、套保或价格传导滞后时。",
+              "公司吨成本同比和毛利率同比作为验证变量；用于校准成本暴露，不能单独作为日频信号。"
+            ],
+            "daily_driver": "每日铝、大麦、玻璃等投入品价格变化，更新个股成本冲击。",
+            "cross_section": "各公司原材料成本占比、包装结构、采购合同和套保比例不同，导致同日投入品价格变化下的吨成本与毛利率预期差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "罐化率决定企业对铝材价格的暴露程度，因此同一成本冲击在不同产品结构企业间的毛利率影响不同。",
+      "reason": "The mechanism requires a company-specific can rate or aluminum-can packaging cost share to scale daily aluminum price changes. Such exposure is not available in the listed standard Wind tables and is typically disclosed only qualitatively or irregularly. Without a consistent per-stock aluminum exposure, the daily aluminum price is a common shock with no valid cross-sectional scaling, so the candidate is rejected.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确罐化率→铝价暴露→吨成本/毛利率的机制；铝价有日频数据，罐化率可作个股暴露，形成截面差异。",
+          "generalization": {
+            "core_mechanism": "罐化率决定企业对铝材价格的暴露程度，铝价上涨时高罐化率企业吨成本压力更大、毛利率扩张受抑制。",
+            "generalized_logic": "适用于啤酒/饮料等使用铝罐包装的公司：用罐化率或铝罐包装占比作为暴露，乘以日频铝价变化构造成本冲击截面。",
+            "removed_constraints": [
+              "解除仅限华润啤酒案例和2026H1窗口的限制。",
+              "解除仅用定性罐化率的限制，允许用铝罐收入占比、销量占比或包装成本占比代理。"
+            ],
+            "retained_constraints": [
+              "必须保留罐化率/铝包装暴露与铝价之间的成本传导这一必要条件。",
+              "需保留铝价变化作为外生冲击，不能替换为与铝成本无关的行情变量。"
+            ],
+            "proxies": [
+              "日频铝期货价格变化×公司罐化率；捕捉铝价冲击，失效于套保、铝罐成本占比很低或提价完全转嫁时。",
+              "公司铝罐包装成本占比或罐化率年度数据；作为暴露代理，更新频率低但可与日频铝价交互。"
+            ],
+            "daily_driver": "每日铝价变化，与公司罐化率交互更新铝成本冲击。",
+            "cross_section": "各公司罐化率、铝罐包装占比和成本转嫁能力不同，导致同日铝价变化下的毛利率预期差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "在竞争格局趋缓的环境下，企业可通过主动提价转嫁成本压力，从而主动维持盈利能力；成本上行反而可能催生行业性提价窗口。",
+      "reason": "The mechanism requires both firm-specific input-cost exposure and observable pricing actions or discount reduction to identify cost pass-through. Standard data do not provide a clean structured daily field for price increases or channel discount changes; extracting them would require text/event classification. Using only commodity cost pressure would not measure the stated active pricing response, and using a generic cost ratio would not identify which firms can pass through costs.",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持成本上行→主动提价/收缩货折→吨价与盈利韧性的机制；成本有日频价格，提价事件可保留为事件变量，并按公司成本暴露和定价能力形成截面。",
+          "generalization": {
+            "core_mechanism": "成本上行时，竞争格局趋缓的行业可通过主动提价或收缩货折转嫁压力，维持吨价和盈利能力。",
+            "generalized_logic": "适用于成本占比较高且竞争格局相对稳定的消费品公司：用日频投入成本变化刻画成本压力，用提价事件或货折收缩信号刻画转嫁行为，按公司成本暴露和定价能力形成截面。",
+            "removed_constraints": [
+              "解除仅限2026年末啤酒行业的限制。",
+              "解除仅用行业整体提价预期的限制，允许按公司提价公告、出厂价调整和货折政策变化构造个股事件暴露。"
+            ],
+            "retained_constraints": [
+              "必须保留成本上行与提价/货折收缩之间的转嫁机制。",
+              "需保留竞争格局允许转嫁这一必要条件，完全竞争或需求极弱时机制失效。"
+            ],
+            "proxies": [
+              "日频投入品价格指数×公司成本占比；捕捉成本压力，失效于套保或成本滞后传导时。",
+              "提价公告、出厂价调整、货折收缩事件；捕捉转嫁行为，事件本身驱动收益时不得删除。"
+            ],
+            "daily_driver": "每日投入品成本变化和提价/货折事件公告，更新成本转嫁预期。",
+            "cross_section": "各公司成本占比、竞争地位、品牌定价权和提价节奏不同，导致同日成本冲击下的吨价与利润率预期差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "name": "OnPremiseRestaurantDemandExposure",
+      "stage": "quantify",
+      "error": "ValueError: 重构缺少具体调整依据 adjustment",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持餐饮复苏→现饮需求→啤酒销量/吨价的传导；可用日频餐饮客流/排队等代理，按公司现饮占比形成截面差异。",
+          "generalization": {
+            "core_mechanism": "餐饮消费复苏程度决定啤酒现饮渠道需求，进而影响销量与吨价能否重新加速。",
+            "generalized_logic": "适用于现饮渠道占比较高的啤酒/饮料公司：用日频餐饮客流或餐饮景气代理刻画现饮需求变化，并按公司现饮收入占比形成个股敞口。",
+            "removed_constraints": [
+              "解除仅限A股主要啤酒企业和2026Q2案例窗口的限制。",
+              "解除仅用月度餐饮收入/用电量的限制，允许使用日频餐饮客流、排队或门店营业数据作为高频代理。"
+            ],
+            "retained_constraints": [
+              "必须保留公司对现饮渠道的依赖这一必要条件。",
+              "需保留餐饮需求与啤酒现饮消费之间的直接传导关系，不能替换为无关消费指标。"
+            ],
+            "proxies": [
+              "日频餐饮门店客流/排队指数；捕捉现饮场景活跃度，失效于外卖替代强或公司现饮占比很低时。",
+              "住宿餐饮业日频用电量或营业门店数；作为餐饮活跃度代理，受季节和区域覆盖影响。"
+            ],
+            "daily_driver": "每日餐饮客流、排队或餐饮营业活跃度变化，更新现饮需求冲击。",
+            "cross_section": "各啤酒公司现饮渠道收入占比、餐饮渠道覆盖和区域餐饮景气不同，导致同日餐饮需求变化下的销量/吨价预期差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "OnPremiseRestaurantDemandExposure",
+            "entity": "Stocks with non-missing on-premise revenue exposure and daily restaurant dining activity data",
+            "family": "Consumer traffic demand",
+            "logic": "The report argues that restaurant recovery drives beer on-premise demand, and weak restaurant activity suppresses on-premise volumes and pricing. Stocks with higher on-premise channel revenue share should be more sensitive to daily restaurant activity. A higher factor value means stronger restaurant activity combined with higher on-premise exposure, which should be more favorable for volume and ton-price expectations.",
+            "formula": "ON_PREMISE_REVENUE_SHARE * yoy_365d(RESTAURANT_DINING_ACTIVITY_INDEX)",
+            "operators": {
+              "YOY_365D": "For each observation date, compute the percentage change of the latest available daily index value versus the value on the same calendar date one year earlier; if that date is missing, use the nearest prior available observation within 7 calendar days; if no prior observation exists or the series has fewer than 300 daily observations in the year window, return NA; no interpolation and no extrapolation."
+            },
+            "inputs": {
+              "ON_PREMISE_REVENUE_SHARE": "Per-stock fraction of revenue from on-premise restaurant channels, unit fraction, from the latest channel/segment disclosure available by the observation date; low-frequency and missing means the stock-day is excluded.",
+              "RESTAURANT_DINING_ACTIVITY_INDEX": "Daily national restaurant dining activity index, index level, daily frequency, aggregated to one value per day from restaurant transaction or footfall observations; the latest completed day known before the A-share observation date is used; no intraday/minute data; missing is NA."
+            },
+            "daily_update_variables": [
+              "RESTAURANT_DINING_ACTIVITY_INDEX"
+            ],
+            "daily_change_mechanism": "Each new daily restaurant activity observation changes its year-over-year growth rate and therefore changes each stock's signal in proportion to its own on-premise revenue share; stronger activity raises the signal more for stocks with greater on-premise exposure.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; restaurant activity uses the previous completed calendar day; year-over-year comparison uses the same calendar date one year earlier or nearest prior available observation within 7 calendar days; revenue exposure uses latest disclosure.",
+            "comparison": "Cross-sectional interaction of on-premise revenue share with year-over-year restaurant dining activity; higher means more favorable on-premise demand exposure. The benchmark is the same calendar period one year earlier.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The original monthly restaurant revenue and electricity indicators are proxied by a daily restaurant dining activity index, which is not proven available from the Wind capability summary and must be sourced externally.",
+              "If the daily restaurant activity proxy is unavailable for a stock-day, the observation is missing; no industry average, case-company value, or interpolation is used.",
+              "On-premise revenue share must come from company channel/segment disclosure; if unavailable, the stock is excluded.",
+              "The factor applies to any stock with measurable on-premise restaurant exposure, not only to the report's beer examples."
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "8381214cb173b49d10b6fdd7f8ad8c77f70bc45594e2259dd478ce563f5fbc93"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "wind_catalog 中未提供 RESTAURANT_DINING_ACTIVITY_INDEX 的日频序列字段，无法计算 yoy_365d(RESTAURANT_DINING_ACTIVITY_INDEX)。",
+              "AShareSalesSegment 缺少公告/可得日期字段及现饮渠道标识，无法按观察日取最新 ON_PREMISE_REVENUE_SHARE。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：wind_catalog 中未提供 RESTAURANT_DINING_ACTIVITY_INDEX 的日频序列字段，无法计算 yoy_365d(RESTAURANT_DINING_ACTIVITY_INDEX)。；AShareSalesSegment 缺少公告/可得日期字段及现饮渠道标识，无法按观察日取最新 ON_PREMISE_REVENUE_SHARE。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "OnPremiseRestaurantDemandExposure",
+            "entity": "具备有效个股日收益率和公共餐饮/啤酒行业等权日收益率数据的A股股票",
+            "family": "Consumer demand exposure",
+            "logic": "原文判断餐饮消费复苏程度决定啤酒现饮渠道需求，进而影响销量与吨价能否重新加速。由于外部日频餐饮客流指数和公司现饮渠道收入占比在可用字段中不可得，本定义改用A股啤酒及餐饮相关行业等权日收益率作为餐饮消费景气的日频市场预期代理，并用个股日收益率对该公共冲击的滚动beta作为个股现饮需求敞口的代理。逻辑为：餐饮需求景气改善时，对餐饮需求冲击敏感度更高的股票，其现饮渠道销量和吨价预期改善更明显；因此因子值越高，表示近期餐饮景气改善与个股现饮需求敏感度的乘积越强，预期投资含义越有利。个股差异来源为每只股票自身日收益率与公共餐饮需求冲击的滚动beta，而非复制行业共同值。",
+            "formula": "ROLLING_BETA(INDIVIDUAL_DAILY_RETURN, DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN, 120, 60) * WINDOW_CUMULATIVE_RETURN(DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN, 20, 15)",
+            "operators": {
+              "ROLLING_BETA": "对每只股票单独估计，使用截至观察日（含）最近120个A股交易日，min_periods=60；日收益率按小数计；beta=cov(个股日收益, 公共基准日收益)/var(公共基准日收益)，协方差和方差均使用样本口径ddof=1；仅保留个股收益与基准收益均非缺失的交易日；公共基准收益方差为0或有效观测少于60时返回NA；不分组、不排名、不插值。",
+              "WINDOW_CUMULATIVE_RETURN": "对公共基准日收益序列，取截至观察日（含）最近20个A股交易日，min_periods=15；累计收益=prod(1+r_t)-1，r_t为小数日收益；缺失日剔除，不插值；有效观测少于15时返回NA；不分组、不排名。"
+            },
+            "inputs": {
+              "INDIVIDUAL_DAILY_RETURN": "每只股票自身A股交易日日收益率，单位小数，日频；使用观察日收盘后已可得的当日及历史收盘价计算；停牌、缺失或当日无有效收盘价记NA，不填充、不插值。",
+              "DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN": "公共基准：每个A股交易日，将Wind行业分类中啤酒及餐饮相关行业（按统一行业分类规则选取，如食品饮料中的啤酒、餐饮旅游等）的成分股日收益率等权平均得到的日收益率，单位小数，日频；剔除停牌、无有效收益和重复股票；在观察日收盘后可得；不使用固定公司代码清单；若当日有效成分不足2只则记NA。行业分类字段由上游按观察日可得版本提供，作为公共基准构建的数据准备条件。"
+            },
+            "daily_update_variables": [
+              "INDIVIDUAL_DAILY_RETURN",
+              "DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每日新增的个股日收益率和公共餐饮/啤酒行业日收益率进入滚动beta与20日累计收益计算；公共基准收益变化同时改变两个算子，个股收益变化改变个股beta，因此每日新观测会改变信号值；截面差异来自各股自身滚动beta。",
+            "low_frequency_dependency": false,
+            "period": "日频输出，以A股交易日为观察日；滚动beta窗口120个交易日、min_periods=60；公共基准累计收益窗口20个交易日、min_periods=15；仅使用观察日收盘后已可得数据；2020-01-01之前的原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较因子值。高值表示近期餐饮/啤酒行业景气改善且个股对餐饮需求冲击的敏感度较高，预期现饮渠道销量与吨价改善更有利；公共基准为同一交易日啤酒及餐饮相关行业等权日收益率，个股差异来自各自滚动beta。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出可得的日频餐饮客流或排队指数，外部日频餐饮活动序列不可证明可从Wind字段获得；本定义假设A股啤酒及餐饮相关行业等权日收益率能够作为餐饮消费边际景气的日频市场预期代理。",
+              "原文的现饮渠道收入占比是低频结构变量，但AShareSalesSegment缺少按观察日可得的公告日期和现饮渠道标识；本定义改用个股日收益率对餐饮需求公共冲击的滚动beta作为现饮需求敞口代理，假设对餐饮行业收益更敏感的股票通常具有更高的现饮渠道依赖或更强的现饮需求暴露。",
+              "公共基准由上游按观察日可得的Wind行业分类构建，选取啤酒及餐饮相关行业成分股等权平均，不使用固定公司代码清单；行业分类口径变化时需按观察日版本对齐。",
+              "beta估计和累计收益均只用A股交易日日收益，停牌或缺失日剔除，不做插值、不前向填充；窗口不足时因子为NA。",
+              "因子适用于任何具备有效个股日收益和公共基准日收益的A股股票，不限于原文啤酒公司；非现饮相关股票的beta可能较低，因子值自然较低，但不额外设置行业筛选条件。",
+              "市场beta可能受其他共同因子影响，滚动beta并非纯基本面现饮收入占比，存在测量误差；该代理仅用于保持餐饮需求冲击×现饮渠道暴露的核心经济机制。",
+              "公共基准当日有效成分不足2只时记NA；个股或基准数据缺失导致无法计算时保留缺失，不虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "adjustment": "针对上一版失败缺口调整：不再使用不可得的日频餐饮客流指数和AShareSalesSegment现饮渠道收入占比；改用Wind日行情与行业分类构建的啤酒/餐饮相关行业等权日收益作为餐饮需求冲击的日频公共代理，并用个股日收益对该冲击的滚动beta作为个股现饮需求敞口代理。该实现保持“餐饮需求景气×现饮渠道依赖”的经济机制，但将低频且缺少公告时点的现饮占比替换为日频可观测的市场敏感度，解决字段不可得和公告时点不可对齐的问题；因子完全由日频收益观测驱动，不依赖低频填充。",
+            "definition_sha256": "2194be4247490ec610830103ada34edfd7e3446cbf57c3026b4650331c88d401"
+          },
+          "adjustment": "针对上一版失败缺口调整：不再使用不可得的日频餐饮客流指数和AShareSalesSegment现饮渠道收入占比；改用Wind日行情与行业分类构建的啤酒/餐饮相关行业等权日收益作为餐饮需求冲击的日频公共代理，并用个股日收益对该冲击的滚动beta作为个股现饮需求敞口代理。该实现保持“餐饮需求景气×现饮渠道依赖”的经济机制，但将低频且缺少公告时点的现饮占比替换为日频可观测的市场敏感度，解决字段不可得和公告时点不可对齐的问题；因子完全由日频收益观测驱动，不依赖低频填充。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "OnPremiseRestaurantDemandExposure",
+                "candidate_ids": [
+                  "candidate_0002"
+                ],
+                "entity": "具备有效个股日收益率、公共餐饮/啤酒行业等权日收益率及足够滚动窗口数据的A股股票",
+                "family": "Consumer demand exposure",
+                "logic": "原文判断餐饮消费复苏程度决定啤酒现饮渠道需求，进而影响销量与吨价能否重新加速。由于外部日频餐饮客流指数和公司现饮渠道收入占比在可用Wind字段中不可得，本定义用A股啤酒及餐饮相关行业等权日收益率作为餐饮消费景气的日频公共代理，并用个股日收益率对该公共冲击的滚动beta作为个股现饮需求敞口的代理。餐饮需求景气改善时，对餐饮需求冲击敏感度更高的股票，其现饮渠道销量和吨价预期改善更明显；因子值越高，表示近期餐饮景气变化与个股现饮需求敏感度的正向乘积越强。个股差异来源为每只股票自身日收益率与公共餐饮需求冲击的滚动beta，而非复制行业共同值。",
+                "formula": "ROLLING_BETA(INDIVIDUAL_DAILY_RETURN, DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN, 120, 60) * WINDOW_CUMULATIVE_RETURN(DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN, 20, 15)",
+                "operators": {
+                  "ROLLING_BETA": "对每只股票单独估计，使用截至观察日（含）最近120个A股交易日，min_periods=60；日收益率按小数计；beta=cov(个股日收益, 公共基准日收益)/var(公共基准日收益)，协方差和方差均使用样本口径ddof=1；仅保留个股收益与基准收益均非缺失的交易日；公共基准收益方差为0或有效观测少于60时返回NA；不分组、不排名、不插值。",
+                  "WINDOW_CUMULATIVE_RETURN": "对公共基准日收益序列，取截至观察日（含）最近20个A股交易日，min_periods=15；累计收益=prod(1+r_t)-1，r_t为小数日收益；缺失日剔除，不插值；有效观测少于15时返回NA；不分组、不排名。"
+                },
+                "inputs": {
+                  "INDIVIDUAL_DAILY_RETURN": "每只股票自身A股交易日日收益率，单位小数，日频；由AShareEODPrices的s_dq_adjclose和s_dq_adjpreclose按观察日收盘后已可得数据计算；停牌、缺失或当日无有效价格时记NA，不填充、不插值。",
+                  "DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN": "公共基准：每个A股交易日，按观察日可得的Wind行业分类AShareIndustriesClass选取行业名称中含“啤酒”或“餐饮”的行业成分股，剔除停牌、无有效收益和重复股票后，对其个股日收益率等权平均得到的日收益率，单位小数，日频；在观察日收盘后可得；不使用固定公司代码清单；行业分类字段由上游按观察日可得版本提供；若当日有效成分不足2只则记NA。"
+                },
+                "daily_update_variables": [
+                  "INDIVIDUAL_DAILY_RETURN",
+                  "DINING_SECTOR_EQUAL_WEIGHT_DAILY_RETURN"
+                ],
+                "daily_change_mechanism": "每日新增的个股日收益率和公共餐饮/啤酒行业等权日收益率进入滚动beta与20日累计收益计算；公共基准收益变化同时改变两个算子，个股收益变化改变个股beta，因此每日新观测会改变信号值；截面差异来自各股自身滚动beta。",
+                "low_frequency_dependency": false,
+                "period": "日频输出，以A股交易日为观察日；滚动beta窗口120个交易日、min_periods=60；公共基准累计收益窗口20个交易日、min_periods=15；仅使用观察日收盘后已可得数据；2020-01-01之前的原始记录不读取，窗口或基期不足时保留缺失。",
+                "comparison": "横截面比较因子值。高值表示近期餐饮/啤酒行业景气变化与个股对该公共冲击的滚动敏感度形成更强的正向乘积，预期现饮渠道销量与吨价改善更有利；公共基准为同一交易日啤酒及餐饮相关行业等权日收益率，个股差异来自各自滚动beta。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "原文未给出可得的日频餐饮客流或排队指数，外部日频餐饮活动序列不可证明可从Wind字段获得；本定义假设A股啤酒及餐饮相关行业等权日收益率能够作为餐饮消费边际景气的日频市场预期代理。",
+                  "原文的现饮渠道收入占比是低频结构变量，但AShareSalesSegment缺少按观察日可得的公告日期和现饮渠道标识；本定义改用个股日收益率对餐饮需求公共冲击的滚动beta作为现饮需求敞口代理，假设对餐饮行业收益更敏感的股票通常具有更高的现饮渠道依赖或更强的现饮需求暴露。",
+                  "公共基准由上游按观察日可得的AShareIndustriesClass构建，行业集合按行业名称中含“啤酒”或“餐饮”识别，等权平均成分股日收益，不使用固定公司代码清单；上一轮Oracle预检报AShareIndustriesClassView不存在，本版改用AShareIndustriesClass作为物理实现路径。",
+                  "beta估计和累计收益均只用A股交易日日收益，停牌或缺失日剔除，不做插值、不前向填充；窗口不足时因子为NA。",
+                  "因子适用于任何具备有效个股日收益和公共基准日收益的A股股票，不限于原文啤酒公司；非现饮相关股票的beta可能较低，因子值自然较低，但不额外设置行业筛选条件。",
+                  "滚动beta并非纯基本面现饮收入占比，存在测量误差；该代理仅用于保持餐饮需求冲击×现饮渠道暴露的核心经济机制。",
+                  "公共基准当日有效成分不足2只时记NA；个股或基准数据缺失导致无法计算时保留缺失，不虚构覆盖。"
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s101"
+                  },
+                  {
+                    "source_id": "report_s125"
+                  },
+                  {
+                    "source_id": "report_s126"
+                  },
+                  {
+                    "source_id": "report_s130"
+                  },
+                  {
+                    "source_id": "report_s201"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "PetPackagingCostExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: Plan 1 failed because Wind does not provide a daily PET bottle-chip price series and AShareSalesSegment lacks an announcement/availability date plus a PET-bottled beverage product identifier. Plan 2 considered alternative physical implementations: using A-share oil/petrochemical equity returns as a daily oil-shock proxy, and using beverage product revenue share or return beta to oil as an individual exposure proxy. However, without a dated PET-specific packaging exposure field, the cross-sectional necessary condition (each firm's PET packaging cost exposure) cannot be observed; substituting broad beverage revenue share or equity beta would change the original mechanism and introduce unverified mapping assumptions. Using only daily equity returns would also fail to identify PET packaging cost exposure separately from oil revenue, market beta, and other business exposures. Therefore no reasonable alternative preserves the core mechanism with available data, and the candidate is rejected rather than forced into an unsupported proxy.",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确油价→PET→饮料成本→毛利率的传导；油价和PET有日频价格，可按公司PET包装成本暴露构造截面。",
+          "generalization": {
+            "core_mechanism": "油价上行通过PET瓶片价格传导至饮料包装成本，使高PET暴露企业毛利率承压。",
+            "generalized_logic": "适用于使用PET包装的饮料公司：用日频油价和PET价格变化，按公司PET包装成本占比构造成本冲击敞口。",
+            "removed_constraints": [
+              "解除仅限2026Q2和华南PET市场的限制。",
+              "解除仅用布伦特原油和华南PET均价的限制，允许使用期货、现货或区域PET价格。"
+            ],
+            "retained_constraints": [
+              "必须保留油价与PET价格的相关性以及PET向包装成本传导这一必要条件。",
+              "需保留公司PET包装成本暴露数据，否则无法形成个股差异。"
+            ],
+            "proxies": [
+              "日频布伦特原油期货价格和PET瓶片现货/期货价格；捕捉包装成本冲击，失效于油价与PET脱钩、套保或包装替代时。",
+              "公司PET包装成本占比或塑料包装占比；作为暴露代理，缺失时可用行业平均近似但会削弱截面差异。"
+            ],
+            "daily_driver": "每日油价和PET价格变化，更新饮料企业包装成本冲击。",
+            "cross_section": "各饮料公司PET包装成本占比、采购合同和产品结构不同，导致同日油价/PET变化下的毛利率预期差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "PetPackagingCostExposure",
+            "entity": "Stocks with non-missing PET-bottled beverage revenue exposure and daily PET bottle-chip price data",
+            "family": "Packaging input cost",
+            "logic": "The report argues that higher oil prices feed through to PET bottle-chip prices, raising packaging costs for beverage producers and pressuring gross margins, especially for firms with greater PET packaging exposure. The factor uses daily PET price changes and each company's PET-bottled beverage revenue exposure. It is oriented so that a higher value means lower PET cost pressure and therefore a more favorable margin outlook.",
+            "formula": "-1 * PET_BOTTLED_BEVERAGE_REVENUE_SHARE * yoy_252d(PET_BOTTLE_CHIP_PRICE)",
+            "operators": {
+              "YOY_252D": "For each observation date, compute the percentage change of the latest available daily PET bottle-chip price versus the price 252 A-share trading days earlier; require at least 252 valid daily observations in the window; if the earlier value is missing, return NA; no interpolation or extrapolation."
+            },
+            "inputs": {
+              "PET_BOTTLED_BEVERAGE_REVENUE_SHARE": "Per-stock fraction of revenue from PET-bottled beverage products, unit fraction, taken from the latest product/segment disclosure available by the observation date; low-frequency; missing means the stock-day is excluded.",
+              "PET_BOTTLE_CHIP_PRICE": "Daily PET bottle-chip spot price, RMB per ton, one observation per day, latest completed day known before the A-share observation date; no intraday data; missing is NA."
+            },
+            "daily_update_variables": [
+              "PET_BOTTLE_CHIP_PRICE"
+            ],
+            "daily_change_mechanism": "Each new daily PET price changes its 252-trading-day year-over-year change and therefore changes each stock's signal in proportion to its own PET-bottled beverage revenue exposure; higher PET prices lower the signal more for high-exposure firms.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; PET price uses the latest completed day; year-over-year window is 252 A-share trading days; revenue exposure uses latest disclosure.",
+            "comparison": "Cross-sectional negative PET price change scaled by PET-bottled beverage revenue exposure; higher means less PET packaging cost pressure. The benchmark is the PET price 252 trading days earlier.",
+            "expected_direction": 1,
+            "assumptions": [
+              "PET-bottled beverage revenue share is used as an observable proxy for PET packaging cost exposure; it is not an exact packaging cost share and is not proven by the Wind capability summary.",
+              "If firm-level PET packaging exposure is unavailable, the stock-day is excluded; industry averages are not substituted.",
+              "The daily PET bottle-chip price series must be genuinely daily; monthly or irregular PET prices are not converted into daily observations.",
+              "Oil is treated as the upstream driver documented in the report, but the formula uses PET price directly because it is the closer packaging-cost observable."
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "a6b853d789682b67c9f3fc1449bc0c6cbbbd499013b1dd7bb05f402fab812ffe"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "wind_catalog 中未提供 PET_BOTTLE_CHIP_PRICE 的日频价格序列字段，无法计算 yoy_252d(PET_BOTTLE_CHIP_PRICE)。",
+              "AShareSalesSegment 缺少公告/可得日期字段及 PET 瓶装饮料产品标识，无法按观察日取最新 PET_BOTTLED_BEVERAGE_REVENUE_SHARE。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：wind_catalog 中未提供 PET_BOTTLE_CHIP_PRICE 的日频价格序列字段，无法计算 yoy_252d(PET_BOTTLE_CHIP_PRICE)。；AShareSalesSegment 缺少公告/可得日期字段及 PET 瓶装饮料产品标识，无法按观察日取最新 PET_BOTTLED_BEVERAGE_REVENUE_SHARE。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: Plan 1 failed because Wind does not provide a daily PET bottle-chip price series and AShareSalesSegment lacks an announcement/availability date plus a PET-bottled beverage product identifier. Plan 2 considered alternative physical implementations: using A-share oil/petrochemical equity returns as a daily oil-shock proxy, and using beverage product revenue share or return beta to oil as an individual exposure proxy. However, without a dated PET-specific packaging exposure field, the cross-sectional necessary condition (each firm's PET packaging cost exposure) cannot be observed; substituting broad beverage revenue share or equity beta would change the original mechanism and introduce unverified mapping assumptions. Using only daily equity returns would also fail to identify PET packaging cost exposure separately from oil revenue, market beta, and other business exposures. Therefore no reasonable alternative preserves the core mechanism with available data, and the candidate is rejected rather than forced into an unsupported proxy."
+        }
+      ]
+    },
+    {
+      "name": "RainSensitiveDemandExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 机制清晰（异常多雨抑制现饮场景→啤酒销量/营收承压，天气正常化后弹性恢复，见 report_s15/report_s101/report_s130），但要形成日频截面因子必须同时具备两个可观测要素：(1) 真实日频天气冲击；(2) 各股自身的现饮/区域收入敞口。前一方案已证明二者在本次 Wind 能力范围内均不可得：wind_capabilities 全部为股票、财务、公告、交易类表，没有任何日频降水/气温或降水距平字段，也没有可替代的气象 EDB 表，因此无法构造 plan 1 的 NATIONAL_PRECIPITATION_ANOMALY_PCT 或 plan 2 的 REGIONAL_PRECIPITATION_ANOMALY_PCT；如改用外部气象数据则不属于可映射字段，构成未定义的上游依赖，仍会重现 Plan 1/2 的 WindFieldsUnmapped。曝光端同样不可行：AShareSalesSegment 仅有 s_segment_item/s_segment_itemcode/report_period/s_segment_sales 一类字段，缺少标准地区代码与公告/实际可得日期，无法按观察日取最新区域收入权重，也无现饮/餐饮渠道标识；AShareIncome 只能提供总营收作分母，不能产生个股区域或渠道结构差异。若改用个股日行情或资金流对天气的敏感度作为替代，则属于用价格结果反推天气冲击，既循环又改变了原文的天气→终端动销机制，不能作为合法替代路径。因此该候选虽在基本面上有依据，但缺少可由日频观测实际驱动的可计算口径，按规则拒绝，不以行业均值、案例公司数值或共同市场变量填充。；机制与 candidate_0001 同源（多雨或异常天气抑制饮料终端动销，使营收增速放缓，天气改善后动销与补库恢复，见 report_s295/report_s301，与 report_s117 的降水距平证据同向），按机制/对象去重后与啤酒候选共用同一套可观测要素，即日频天气冲击×个股天气敏感敞口。同样受制于：wind_capabilities 中不存在任何日频降水/气温原始字段，外部气象序列无法映射为本任务的可用输入；AShareSalesSegment 无标准地区维度、无公告日期，不能按观察日对齐个股区域收入权重，也无户外/现饮渠道或天气敏感单品收入占比字段；原文中出现的东鹏饮料等仅为案例，不能作为固定选股或取值来源。候选给出的‘天气敏感单品收入占比’代理在 Wind 中无对应可核验字段，若以其他财务比率替代则与天气敏感度无经济联系，属于机械乘子，违反个股敞口必须可观测的要求。由于日频天气观测不可得，该逻辑只能退化为低频（季度/月度）事件判断，无法满足日频输出且每日新观测可改变信号值的要求，故拒绝，不通过更换窗口、改用全国共同值或引入价格类代理凑出日频变化。",
+      "candidate_ids": [
+        "candidate_0001",
+        "candidate_0018"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确天气扰动→现饮需求→啤酒产销量/营收的传导，且降水有日频观测；可按公司区域收入或现饮暴露构造个股敞口，形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "异常多雨天气抑制现饮消费场景，压低啤酒销量与营收增速；天气正常化后销量弹性恢复。",
+            "generalized_logic": "适用于具有区域销售分布和现饮渠道暴露的啤酒/饮料公司：用公司收入加权区域降水异常或现饮占比构造天气冲击敞口，比较同日受冲击程度。",
+            "removed_constraints": [
+              "解除仅限A股四家啤酒公司和2026Q2案例窗口的限制，因机制不依赖特定公司或季度。",
+              "解除仅用全国平均降水的限制，允许按公司区域收入权重聚合区域降水。"
+            ],
+            "retained_constraints": [
+              "必须保留天气冲击外生且主要作用于现饮/户外消费场景这一必要条件。",
+              "需保留公司区域销售或现饮渠道暴露数据，否则无法形成个股差异。"
+            ],
+            "proxies": [
+              "日频区域降水量及距平，按公司区域收入权重聚合；捕捉天气对现饮需求的抑制，失效于现饮占比很低或天气与消费场景无关时。",
+              "公司现饮渠道收入占比作为暴露代理；缺失时可用餐饮渠道占比或南方/多雨地区收入占比近似。"
+            ],
+            "daily_driver": "每日区域降水量、降水距平及其滚动异常，更新个股天气冲击敞口。",
+            "cross_section": "各啤酒公司区域收入分布、现饮渠道占比和天气敏感单品暴露不同，导致同日降水冲击下的销量/营收预期差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0018",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确天气扰动→饮料终端动销→营收节奏的机制；天气有日频观测，可按公司区域和单品天气敏感度构造截面。",
+          "generalization": {
+            "core_mechanism": "多雨或异常天气抑制饮料终端动销，使营收增速放缓；天气改善后终端动销和补库恢复，营收存在加速机会。",
+            "generalized_logic": "适用于户外消费占比较高、区域销售分布明确的饮料公司：用日频降水/气温异常按公司区域收入权重和单品天气敏感度构造冲击敞口。",
+            "removed_constraints": [
+              "解除仅限东鹏饮料案例和2026Q3窗口的限制。",
+              "解除仅用全国平均降水的限制，允许使用区域天气和公司收入权重聚合。"
+            ],
+            "retained_constraints": [
+              "必须保留天气影响终端动销这一必要条件。",
+              "需保留公司区域销售分布或天气敏感单品占比数据，否则无法形成个股差异。"
+            ],
+            "proxies": [
+              "日频区域降水量、气温及距平，按公司区域收入权重聚合；捕捉天气对终端动销的冲击，失效于室内消费占比高或天气影响被库存平滑时。",
+              "公司天气敏感单品收入占比或户外渠道占比；作为暴露代理，缺失时可用区域收入结构近似。"
+            ],
+            "daily_driver": "每日区域降水、气温及异常变化，更新饮料终端动销冲击。",
+            "cross_section": "各饮料公司区域收入分布、户外消费占比和天气敏感单品结构不同，导致同日天气变化下的营收预期差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "RainSensitiveDemandExposure",
+            "entity": "Stocks with non-missing rain-sensitive revenue exposure and current national precipitation anomaly data",
+            "family": "Weather demand shock",
+            "logic": "The original reports argue that abnormally rainy weather suppresses on-premise beer demand and outdoor beverage sell-through, slowing volume/revenue growth; when precipitation normalizes, demand and restocking can recover. The stock-specific channel is each company's revenue exposure to rain-sensitive on-premise/outdoor or rain-prone regional consumption. A same-day common weather shock therefore has different expected effects across stocks with different exposure. The factor is set so that a higher value means less adverse rain exposure / more favorable weather-demand conditions.",
+            "formula": "-1 * RAIN_SENSITIVE_REVENUE_SHARE * NATIONAL_PRECIPITATION_ANOMALY_PCT",
+            "operators": {},
+            "inputs": {
+              "RAIN_SENSITIVE_REVENUE_SHARE": "Per-stock fraction of revenue from on-premise/outdoor channels or rain-sensitive regions, unit fraction, taken from the latest sales-segment/channel disclosure available by the observation date; low-frequency and updated only when new disclosure is available; missing means the stock-day is excluded.",
+              "NATIONAL_PRECIPITATION_ANOMALY_PCT": "National average daily precipitation anomaly versus the same-calendar-day 1991-2020 normal, in percent; daily observation; the latest completed calendar day known before the A-share observation date is used; missing is NA and no interpolation is allowed."
+            },
+            "daily_update_variables": [
+              "NATIONAL_PRECIPITATION_ANOMALY_PCT"
+            ],
+            "daily_change_mechanism": "Each new completed daily precipitation anomaly changes the signal for every stock in proportion to its own rain-sensitive revenue share; stocks with higher exposure receive a larger negative signal when precipitation is above normal and a larger positive signal when precipitation is below normal.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; precipitation anomaly uses the previous completed calendar day; revenue exposure uses the latest disclosed segment data available by the observation date; no forward filling beyond the latest disclosure.",
+            "comparison": "Cross-sectional level of negative precipitation anomaly scaled by each stock's rain-sensitive revenue share; higher means less adverse weather exposure. The weather benchmark is zero anomaly versus climatological normal; no fixed stock list or industry membership is used.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The original monthly/national weather discussion is proxied by a daily national precipitation anomaly because daily weather observations are available and directly related to the mechanism.",
+              "Firm-level rain-sensitive revenue share is not proven by the Wind capability summary and must be prepared from sales-segment or channel disclosures; if unavailable, the stock-day is missing rather than using an industry average or case-company value.",
+              "Only the precipitation channel is implemented; temperature or other weather variables are excluded because consistent firm-specific daily exposure is not available and adding them would change the stated mechanism.",
+              "The mechanism is not restricted to beer or beverage industry labels; it applies to any stock with measurable rain-sensitive revenue exposure.",
+              "Weather data are aligned to information available before the observation date to avoid look-ahead; missing weather days are not interpolated."
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0018"
+            ],
+            "definition_sha256": "5c35ee7015a7fd4fa40297f42162f21b0952b77c6a1274ef895dc6fce63b2961"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "wind_catalog 中未提供 NATIONAL_PRECIPITATION_ANOMALY_PCT 的日频降水距平序列字段。",
+              "AShareSalesSegment 缺少公告/可得日期字段及降雨敏感渠道/区域标识，无法按观察日取最新 RAIN_SENSITIVE_REVENUE_SHARE。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：wind_catalog 中未提供 NATIONAL_PRECIPITATION_ANOMALY_PCT 的日频降水距平序列字段。；AShareSalesSegment 缺少公告/可得日期字段及降雨敏感渠道/区域标识，无法按观察日取最新 RAIN_SENSITIVE_REVENUE_SHARE。"
+        },
+        {
+          "number": 2,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "RainSensitiveDemandExposure",
+            "entity": "Stocks with non-missing regional revenue weights and corresponding regional daily precipitation anomalies on the observation date",
+            "family": "Weather demand shock",
+            "logic": "The reports argue that abnormally rainy weather suppresses on-premise beer/beverage demand and outdoor sell-through, slowing volume and revenue growth, while normalization of weather supports demand and restocking recovery. The same common weather shock should affect stocks differently depending on where their revenue is earned. This factor uses each stock's disclosed regional revenue distribution as the observable exposure and a daily regional precipitation anomaly versus the climatological normal as the weather shock. A higher factor means the stock's revenue-weighted weather condition is drier/less adverse than normal, and a lower factor means wetter/more adverse than normal. Cross-sectional differences come from each stock's own regional revenue weights and the region-specific precipitation anomalies, not from a fixed industry, company, or index list.",
+            "formula": "-1 * revenue_weighted_weather(SEGMENT_REVENUE_BY_REGION, TOTAL_REVENUE, REGIONAL_PRECIPITATION_ANOMALY_PCT)",
+            "operators": {
+              "REVENUE_WEIGHTED_WEATHER": "For each stock i and observation date t, match each regional revenue row r to the same region's latest completed-day precipitation anomaly. Compute sum_r(SEGMENT_REVENUE_BY_REGION_ir * REGIONAL_PRECIPITATION_ANOMALY_PCT_rt) / TOTAL_REVENUE_i over rows with non-missing regional revenue and non-missing regional anomaly. If TOTAL_REVENUE_i is missing or non-positive, or if no region row matches, return NA. Do not renormalize by matched segment revenue; unallocated or unmatched revenue receives zero weather exposure by construction. Grouping is by stock i; no time-series rolling window, no ddof, no ranking, no tie handling because the output is a continuous stock-day weighted average."
+            },
+            "inputs": {
+              "SEGMENT_REVENUE_BY_REGION": "Per stock i and standard region r, revenue amount in RMB from the latest A-share sales-segment / main-business-composition disclosure whose announcement timestamp is on or before the observation date; region names must be mapped to the meteorological dataset's standard regions; low-frequency input; missing if the company has no regional revenue breakdown or no dated disclosure available.",
+              "TOTAL_REVENUE": "Per stock i, total operating revenue in RMB for the same report period as the segment revenue snapshot, taken from the financial statements available by the observation date; used as the denominator; missing or non-positive makes the stock-day missing.",
+              "REGIONAL_PRECIPITATION_ANOMALY_PCT": "Per standard region r, daily precipitation anomaly in percent versus the 1991-2020 same-calendar-day normal for the latest completed calendar day before the A-share observation date; supplied by an external daily meteorological dataset (for example CMA gridded observations), not a Wind field; missing is NA and no interpolation is allowed."
+            },
+            "daily_update_variables": [
+              "REGIONAL_PRECIPITATION_ANOMALY_PCT"
+            ],
+            "daily_change_mechanism": "Each new completed daily regional precipitation anomaly changes the revenue-weighted weather exposure for every stock in proportion to that stock's regional revenue weights. Stocks with more revenue in regions with above-normal precipitation receive a more negative signal; stocks with more revenue in drier-than-normal regions receive a more positive signal. The low-frequency regional revenue weights stay at the latest disclosed snapshot until a new disclosure is available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. The weather anomaly uses the latest completed calendar day before the observation date. Regional revenue weights and total revenue use the latest report-period snapshot available by the observation date, with announcement-date alignment and no look-ahead. No interpolation of weather or segment data.",
+            "comparison": "Cross-sectional level of the negative revenue-weighted precipitation anomaly. Zero means the stock's disclosed revenue-weighted regional weather is at climatological normal; positive means drier/less adverse than normal; negative means wetter/more adverse than normal. Higher values are expected to be more favorable. Differences arise from each stock's regional revenue weights and the matched regional precipitation anomalies; no fixed stock list or industry membership is used.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The original monthly/national weather evidence is proxied by daily regional precipitation anomalies because daily weather observations are available and directly related to the stated demand mechanism.",
+              "Regional revenue weights are used as an observable proxy for rain-sensitive demand exposure. The assumption is that revenue earned in regions with above-normal precipitation is more exposed to weather-suppressed on-premise/outdoor demand; an explicit channel flag is not required.",
+              "The external daily precipitation series is not available from the Wind capability summary and must be prepared upstream from a meteorological data source. If it is unavailable for a region, that region is not imputed and the stock-day may be missing.",
+              "Segment revenue and total revenue are aligned to the latest report period whose announcement timestamp is on or before the observation date, using A-share disclosure-date information; no future restated values are used.",
+              "Only the precipitation channel is implemented. Temperature and other weather variables are excluded because the reviewed evidence centers on rainfall and adding them would change the stated mechanism.",
+              "Unallocated revenue, product-only disclosures without regional breakdowns, and unmatched regions are not assigned an industry average or case-company value; they either contribute zero exposure or make the stock-day missing as described in the operator.",
+              "The mechanism is not restricted to beer or beverage industry labels; any stock with a dated regional revenue breakdown and matched regional weather data can be scored.",
+              "Partial regional coverage can attenuate the factor because the denominator is total revenue; this is treated as a data limitation rather than filled with an assumed regional allocation."
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0018"
+            ],
+            "adjustment": "Plan 1 failed because the Wind catalog does not provide a daily national precipitation anomaly series and AShareSalesSegment lacks a rain-sensitive channel/region flag plus a usable observation-date alignment. This reconstruction changes the physical implementation: (1) use an external daily gridded regional precipitation anomaly series instead of a Wind national precipitation field; (2) replace the unavailable channel/region rain-sensitive flag with each stock's own regional revenue weights from AShareSalesSegment, normalized by total revenue from the income statement; (3) align segment data to the observation date via disclosure/announcement timestamps from A-share filing data; (4) compute a revenue-weighted regional precipitation anomaly directly in the formula rather than multiplying a national anomaly by a separate rain-sensitive revenue share. The factor name, all candidate_ids, and the economic mechanism of weather-suppressed on-premise/outdoor demand are preserved.",
+            "definition_sha256": "8746db464ab43ffbc2daf60af4b11f983c21a8295d09305330cb8d90713e87d2"
+          },
+          "adjustment": "Plan 1 failed because the Wind catalog does not provide a daily national precipitation anomaly series and AShareSalesSegment lacks a rain-sensitive channel/region flag plus a usable observation-date alignment. This reconstruction changes the physical implementation: (1) use an external daily gridded regional precipitation anomaly series instead of a Wind national precipitation field; (2) replace the unavailable channel/region rain-sensitive flag with each stock's own regional revenue weights from AShareSalesSegment, normalized by total revenue from the income statement; (3) align segment data to the observation date via disclosure/announcement timestamps from A-share filing data; (4) compute a revenue-weighted regional precipitation anomaly directly in the formula rather than multiplying a national anomaly by a separate rain-sensitive revenue share. The factor name, all candidate_ids, and the economic mechanism of weather-suppressed on-premise/outdoor demand are preserved.",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 REGIONAL_PRECIPITATION_ANOMALY_PCT：wind_catalog 中未找到可按标准地区逐日读取的降水距平字段，无法构建 revenue_weighted_weather 所需的区域天气冲击。",
+              "缺少 SEGMENT_REVENUE_BY_REGION 的明确地区维度：AShareSalesSegment 仅有 s_segment_item、s_segment_itemcode、report_period、s_segment_sales 等字段，未找到明确的地区代码或标准地区字段，且表内无公告/实际可得日期；无法按观察日将区域收入行可靠匹配到标准地区并取最新披露。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 REGIONAL_PRECIPITATION_ANOMALY_PCT：wind_catalog 中未找到可按标准地区逐日读取的降水距平字段，无法构建 revenue_weighted_weather 所需的区域天气冲击。；缺少 SEGMENT_REVENUE_BY_REGION 的明确地区维度：AShareSalesSegment 仅有 s_segment_item、s_segment_itemcode、report_period、s_segment_sales 等字段，未找到明确的地区代码或标准地区字段，且表内无公告/实际可得日期；无法按观察日将区域收入行可靠匹配到标准地区并取最新披露。"
+        },
+        {
+          "number": 3,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 机制清晰（异常多雨抑制现饮场景→啤酒销量/营收承压，天气正常化后弹性恢复，见 report_s15/report_s101/report_s130），但要形成日频截面因子必须同时具备两个可观测要素：(1) 真实日频天气冲击；(2) 各股自身的现饮/区域收入敞口。前一方案已证明二者在本次 Wind 能力范围内均不可得：wind_capabilities 全部为股票、财务、公告、交易类表，没有任何日频降水/气温或降水距平字段，也没有可替代的气象 EDB 表，因此无法构造 plan 1 的 NATIONAL_PRECIPITATION_ANOMALY_PCT 或 plan 2 的 REGIONAL_PRECIPITATION_ANOMALY_PCT；如改用外部气象数据则不属于可映射字段，构成未定义的上游依赖，仍会重现 Plan 1/2 的 WindFieldsUnmapped。曝光端同样不可行：AShareSalesSegment 仅有 s_segment_item/s_segment_itemcode/report_period/s_segment_sales 一类字段，缺少标准地区代码与公告/实际可得日期，无法按观察日取最新区域收入权重，也无现饮/餐饮渠道标识；AShareIncome 只能提供总营收作分母，不能产生个股区域或渠道结构差异。若改用个股日行情或资金流对天气的敏感度作为替代，则属于用价格结果反推天气冲击，既循环又改变了原文的天气→终端动销机制，不能作为合法替代路径。因此该候选虽在基本面上有依据，但缺少可由日频观测实际驱动的可计算口径，按规则拒绝，不以行业均值、案例公司数值或共同市场变量填充。；机制与 candidate_0001 同源（多雨或异常天气抑制饮料终端动销，使营收增速放缓，天气改善后动销与补库恢复，见 report_s295/report_s301，与 report_s117 的降水距平证据同向），按机制/对象去重后与啤酒候选共用同一套可观测要素，即日频天气冲击×个股天气敏感敞口。同样受制于：wind_capabilities 中不存在任何日频降水/气温原始字段，外部气象序列无法映射为本任务的可用输入；AShareSalesSegment 无标准地区维度、无公告日期，不能按观察日对齐个股区域收入权重，也无户外/现饮渠道或天气敏感单品收入占比字段；原文中出现的东鹏饮料等仅为案例，不能作为固定选股或取值来源。候选给出的‘天气敏感单品收入占比’代理在 Wind 中无对应可核验字段，若以其他财务比率替代则与天气敏感度无经济联系，属于机械乘子，违反个股敞口必须可观测的要求。由于日频天气观测不可得，该逻辑只能退化为低频（季度/月度）事件判断，无法满足日频输出且每日新观测可改变信号值的要求，故拒绝，不通过更换窗口、改用全国共同值或引入价格类代理凑出日频变化。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "SustainableDividendYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "SustainableDividendYield",
+            "entity": "Stocks with positive trailing cash dividends per share and paid, positive close price, and non-missing trailing free cash flow",
+            "family": "Dividend defense",
+            "logic": "The report argues that higher dividend yields provide cash-return support and defensive value when beverage demand is weak and industry alpha is scarce. A high yield is only meaningful if dividends are not obviously unsustainable, so the factor scales trailing dividend yield by free-cash-flow coverage of cash dividends. Stocks with higher sustainable dividend yield should have more valuation downside support.",
+            "formula": "(CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE) * max(0, min(1, FREE_CASH_FLOW_TTM / CASH_DIVIDEND_PAID_TTM))",
+            "operators": {
+              "MAX": "Element-wise maximum with the scalar 0; returns 0 when free-cash-flow coverage is negative.",
+              "MIN": "Element-wise minimum with the scalar 1; caps free-cash-flow coverage at 1 so only unsustainable payout is penalized and surplus coverage does not mechanically increase the yield."
+            },
+            "inputs": {
+              "CASH_DIVIDEND_PER_SHARE_TTM": "Trailing 12-month cash dividend per share, RMB per share, summed from cash dividends with ex-date in the past 365 calendar days and available by the observation date; low-frequency; positive value required; missing or zero means the stock-day is excluded.",
+              "CLOSE_PRICE": "Daily close price, RMB per share, on the A-share observation date; daily and used as the yield denominator.",
+              "FREE_CASH_FLOW_TTM": "Trailing 12-month free cash flow, RMB, latest reported value available by the observation date; low-frequency; missing means the stock-day is excluded.",
+              "CASH_DIVIDEND_PAID_TTM": "Trailing 12-month total cash dividends paid, RMB, from the latest reported/announced value available by the observation date; low-frequency; positive value required; missing or zero means the stock-day is excluded."
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "Daily close price changes the trailing dividend yield each trading day. New dividend announcements or periodic free-cash-flow disclosures update the trailing dividend and coverage fields only when available and can change the signal on those dates; no interpolation is used.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; trailing dividend window is 365 calendar days; free cash flow and cash dividends paid use the latest disclosed trailing-12-month values available by the observation date; close price is the observation-date close.",
+            "comparison": "Sustainable dividend yield level; higher means more cash-return support after penalizing payout that exceeds free-cash-flow coverage. The comparison is cross-sectional and does not use a fixed case-company list.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Trailing cash dividends per share are based on ex-date within the prior 365 calendar days and only on information available by the observation date.",
+              "Free-cash-flow coverage is an added research convention to avoid the high-yield trap noted in the generalized mechanism; it caps coverage at 1 and floors negative coverage at 0.",
+              "If dividend, free-cash-flow, or paid-dividend data are missing, the stock-day is excluded rather than filled with industry averages.",
+              "The factor is not limited to a named beverage list; any stock with positive trailing dividends and valid coverage data can be scored."
+            ],
+            "candidate_ids": [
+              "candidate_0016"
+            ],
+            "definition_sha256": "fef032cf8c724cd0b6bafeb8d84262864f3faeea9487199dba6d0b1444b53236"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "ann_dt",
+                  "cash_dvd_per_sh_pre_tax",
+                  "s_div_baseshare",
+                  "s_div_progress"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "free_cash_flow"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "The report argues that higher dividend yields provide cash-return support and defensive value when beverage demand is weak and industry alpha is scarce. A high yield is only meaningful if dividends are not obviously unsustainable, so the factor scales trailing dividend yield by free-cash-flow coverage of cash dividends. Stocks with higher sustainable dividend yield should have more valuation downside support.",
+      "formula": "(CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE) * max(0, min(1, FREE_CASH_FLOW_TTM / CASH_DIVIDEND_PAID_TTM))",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "Daily close price changes the trailing dividend yield each trading day. New dividend announcements or periodic free-cash-flow disclosures update the trailing dividend and coverage fields only when available and can change the signal on those dates; no interpolation is used.",
+      "candidate_ids": [
+        "candidate_0016"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0016",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确高股息率具备红利投资价值；股息率可由日频价格与分红数据更新，且公司间存在截面差异，可构造防御性红利因子。",
+          "generalization": {
+            "core_mechanism": "较高且可持续的股息率在需求疲弱期提供现金回报支撑，限制估值下行空间，形成防御性配置价值。",
+            "generalized_logic": "适用于现金流稳定、分红政策可持续的啤酒/饮料及类似消费品公司：用日频价格更新的股息率，结合分红率和自由现金流质量，构造截面红利因子。",
+            "removed_constraints": [
+              "解除仅限康师傅控股、重庆啤酒、青岛啤酒股份等案例公司的限制。",
+              "解除仅限啤酒饮料板块的限制，允许在具备稳定分红数据的消费品公司中推广。"
+            ],
+            "retained_constraints": [
+              "必须保留股息率提供现金回报和估值支撑这一机制。",
+              "需保留分红可持续性条件，避免仅因股价下跌造成的高股息率陷阱。"
+            ],
+            "proxies": [
+              "日频滚动股息率=近12个月分红/总市值；捕捉红利吸引力，失效于分红不可持续或一次性特别分红时。",
+              "分红率、自由现金流和派息政策；用于筛选可持续高股息，不能单独作为日频信号。"
+            ],
+            "daily_driver": "每日股价变化更新股息率，叠加分红公告和派息政策变化。",
+            "cross_section": "各公司股息率、分红率、现金流稳定性和派息政策不同，形成同日红利吸引力差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareCashFlow 存在多个 statement_type 时，代码按 report_period 和 statement_type 字典序任意选取，可能混用合并/母公司口径或缺失口径；需补充 Wind 报表口径映射并固定同一口径构造 FCF TTM，不能字典序择优。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "d6ad9de2920d577a6c9906d820846ec5e19e70c8329ed1d20a03ad6a49cd9334",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T102242_131335Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "d6ad9de2920d577a6c9906d820846ec5e19e70c8329ed1d20a03ad6a49cd9334",
+    "source_line_count": 1351,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 6,
+    "Wind_Mapping": 2,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "14_500056231_20260830_66773074016088681.md",
+  "source_index": 88
+}

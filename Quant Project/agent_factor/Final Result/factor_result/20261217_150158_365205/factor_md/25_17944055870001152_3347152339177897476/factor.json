@@ -1,0 +1,632 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 6,
+    "reviewed": 2,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 2,
+    "started": 1797575498.0990744,
+    "tokens": "输入 182,666  输出 456,830  合计 639,496"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "证券行业/券商板块",
+      "mechanism": "原文指出市场活跃度维持高位、中长期资金加速入市，且沪深两市累计成交额和年度日均股基成交额处于上升或高位，市场交易活跃度是证券行业景气度与ROE提升的驱动之一。",
+      "causal_chain": "资本市场交投活跃、日均成交额和换手率维持高位→券商经纪、两融等业务收入基础扩大，行业景气度上行→预期投资含义是成交额、换手率等活跃度指标改善时，券商板块盈利预期和配置价值提升。",
+      "observable_variables": [
+        "沪深两市累计成交额",
+        "年度日均股基成交额",
+        "A股区间换手率",
+        "A股日均成交额",
+        "两融余额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s65"
+        },
+        {
+          "source_id": "report_s66"
+        },
+        {
+          "source_id": "report_s67"
+        },
+        {
+          "source_id": "report_s68"
+        },
+        {
+          "source_id": "report_s69"
+        },
+        {
+          "source_id": "report_s70"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s111"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确交投活跃度通过经纪、两融等业务影响券商景气与盈利预期；沪深成交额、换手率、两融余额可日频观测，且可按个股对交易活跃度的收入暴露构造同日截面差异。",
+      "generalization": {
+        "core_mechanism": "市场交投活跃度上升→券商经纪/两融等业务收入基础扩大→行业景气与盈利预期改善→券商配置价值提升。",
+        "generalized_logic": "将原文的行业层面活跃度判断迁移为“日频市场活跃度×个股业务敞口”的选股逻辑：对经纪、两融收入依赖更高或弹性更大的券商，在成交额/换手率/两融余额改善时应有更高预期收益；不限定具体券商或指数成分。",
+        "removed_constraints": [
+          "解除对证券板块整体的行业层面限制，允许在具备数据的券商个股上计算敞口",
+          "解除对具体推荐标的（中信、国泰海通等）的限定，按业务敞口排序",
+          "不要求全市场所有行业适用，行业专属指标可只覆盖券商"
+        ],
+        "retained_constraints": [
+          "必须保留交投活跃度通过经纪、两融等业务传导至券商盈利的机制",
+          "日频信号需来自真实市场成交/换手/两融数据，不能只用财报旧值或插值",
+          "个股敞口需有业务口径依据，如经纪或两融收入占比/敏感性"
+        ],
+        "proxies": [
+          "日频沪深两市成交额、A股换手率、两融余额作为市场活跃度代理；捕捉交易与杠杆交易景气，失效于佣金率大幅下降、业务结构变化或政策冲击使成交额与收入脱钩时",
+          "个股经纪/两融收入占比或对成交额的歷史beta作为敞口代理；捕捉受益弹性，失效于数据缺失、业务口径变化或自营/资管等非经纪业务主导时"
+        ],
+        "daily_driver": "每日新增的沪深成交额、换手率、两融余额及其变化，与个股业务敞口交互形成信号。",
+        "cross_section": "各券商在经纪、两融等业务收入占比、业务结构和对市场活跃度敏感度上的差异。"
+      }
+    },
+    {
+      "entity": "中金公司及证券行业",
+      "mechanism": "监管支持券商通过并购重组做优做强，中金公司吸收合并东兴证券、信达证券快速过会，交易规模大、审核效率高，原文判断券业并购整合浪潮将延续、行业集中度稳步提升，头部券商资本实力、业务规模和风险抵御能力升级。",
+      "causal_chain": "并购重组政策支持与项目落地→头部券商补齐区域和业务短板、扩大资本与业务规模→行业集中度提升，龙头券商竞争力增强→预期投资含义是并购整合事件和行业集中度上行利好头部券商估值与盈利中枢。",
+      "observable_variables": [
+        "券商并购重组事件",
+        "交易规模",
+        "审核周期",
+        "行业集中度",
+        "合并后资本实力",
+        "合并后业务规模"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s57"
+        },
+        {
+          "source_id": "report_s58"
+        },
+        {
+          "source_id": "report_s59"
+        },
+        {
+          "source_id": "report_s111"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以中金公司吸并东兴、信达证券过会为证据，说明并购重组政策支持通过扩大资本与业务规模、提升行业集中度利好头部券商；事件本身是收益驱动，可按并购公告/过会/批复等日频事件构造，且不同券商事件暴露不同，具备截面比较基础。",
+      "generalization": {
+        "core_mechanism": "并购重组政策支持与项目落地→券商补齐区域/业务短板、扩大资本与业务规模→行业集中度提升、龙头竞争力增强→头部券商估值与盈利中枢受益。",
+        "generalized_logic": "将中金公司个案迁移为券商并购事件因子：在并购公告、审核过会、证监会批复等关键日期，对并购方/被并方及具有类似整合预期的券商构造事件暴露，比较其相对同业的预期收益；不限定中金公司或特定交易。",
+        "removed_constraints": [
+          "解除仅限中金公司及东兴、信达证券的个案限制，允许覆盖所有发生或参与并购重组的券商",
+          "解除对特定交易规模1138.54亿元和77天审核周期的常数依赖，改为事件类型与相对规模/进度",
+          "不要求全行业所有公司均有事件，允许事件日有效股票集合不同"
+        ],
+        "retained_constraints": [
+          "必须保留并购重组事件本身作为收益驱动，不能删除事件只留行业集中度",
+          "事件需有公开公告/审核/批复等可核验日期",
+          "机制需体现资本实力、业务规模或行业集中度提升，而非单纯事件炒作"
+        ],
+        "proxies": [
+          "并购事件哑变量（公告、过会、批复日）及事件窗口；捕捉事件重估，失效于事件被提前泄露、市场已充分定价或监管否决时",
+          "交易相对规模（交易金额/市值或净资产）和审核进度作为事件强度代理；捕捉整合影响力，失效于交易结构复杂或数据不可比时",
+          "行业集中度（CR5/CR10）季度变化作为慢变量辅助；捕捉长期格局，失效于低频更新和口径变化"
+        ],
+        "daily_driver": "每日新增的并购公告、审核过会、证监会批复等事件状态，以及事件窗口内的交易相对规模/进度更新。",
+        "cross_section": "各券商是否为目标方/收购方、并购交易相对规模、审核进度及整合预期不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文判断证券板块PB估值处于2010年以来7.6%分位、低于历史均值且接近均值-标准差下沿，当前估值具备较高安全边际，防御与反弹攻守兼备。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文是证券板块整体PB历史分位与均值回归，属于行业共同估值状态；虽可日频计算板块PB及分位，但无法在个股层面形成同日可比差异，若改用个股PB分位则改变原文的板块估值机制。因此不通过截面项。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "交易信息系统接入管理规范落地，禁止差异化技术资源安排并量化私募接入标准，原文判断将倒逼券商完善交易系统合规管理与风控流程，长期利于行业合规稳健经营和交易生态净化。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅描述交易信息系统接入监管新规将倒逼券商完善合规风控、长期利于行业稳健经营，未给出明确的收益方向、估值或盈利传导，属于定性监管评价；合规流程和准入标准也缺乏日频个股观测，且主要是行业共同监管事件，无法形成同日截面差异。因此三项均不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文判断2026年作为“十五五”开局之年，金融强国建设与资本市场深化改革、货币政策适度宽松、资本市场环境优化和投资者信心重塑共同推动证券板块景气度上行，中长期资金加速入市和“健康牛”延续是行业ROE提升的宏观背景。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文是证券行业层面的政策与流动性宏观判断，核心变量（金融强国改革、中长期资金入市、投资者信心、ROE）多为低频或事件性，缺乏与机制直接相关的每日新增个股观测；即使使用市场成交额也只是行业共同值，不能形成个股截面差异。若改用个股对流动性的beta则需额外假设且非原文机制。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文投资建议明确两条主线：综合实力强、业务均衡的行业龙头，以及财管、资管等具备差异化竞争优势的其他头部券商；在行业集中度提升和财富管理转型背景下，这类券商更受益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文的选股主线依赖综合实力、财富管理/资管收入占比、国际化与科技投入等低频财务和业务结构变量，缺乏与机制直接相关的每日新增观测；日频价格动量不能替代该基本面机制。截面项可成立（各券商业务结构不同），但日频项不成立，故不通过。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "BrokerActivityRevenueExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BrokerActivityRevenueExposure",
+            "entity": "具备截至观察日可得的经纪业务净收入、融资融券利息收入、营业收入及日频成交/两融余额数据的股票；无有效数据的股票不计算",
+            "family": "BrokerMarketActivity",
+            "logic": "原文判断资本市场交投活跃、日均成交额和两融余额维持高位时，券商经纪、两融等业务收入基础扩大，行业景气和ROE预期改善。将行业判断转为个股截面信号：以个股最新披露的经纪业务净收入与融资融券利息收入之和占营业收入的比例作为业务敞口，再乘以全市场20日相对250日的成交额活跃度和两融余额活跃度。敞口越高、市场活跃度相对自身历史越高，该券商盈利弹性越大，预期配置价值越高。个股差异来自各股经纪与两融收入占比，日频变化来自全市场成交额和两融余额的新增观测。",
+            "formula": "((BROKERAGE_NET_REVENUE + MARGIN_INTEREST_REVENUE) / TOTAL_OPERATING_REVENUE) * (mean_20(market_sum(DAILY_TURNOVER)) / mean_250(market_sum(DAILY_TURNOVER)) + mean_20(MARKET_MARGIN_BALANCE) / mean_250(MARKET_MARGIN_BALANCE))",
+            "operators": {
+              "MARKET_SUM": "在每个A股交易日，对全部具有非缺失DAILY_TURNOVER的A股股票按日求和，得到全市场日成交金额；不按行业分组，缺失值不参与求和，若当日无有效值则返回缺失。",
+              "MEAN_20": "对输入日序列计算当前日及前19个A股交易日的简单移动平均，min_periods=20，ddof不适用；窗口不足返回缺失。",
+              "MEAN_250": "对输入日序列计算当前日及前249个A股交易日的简单移动平均，min_periods=250，ddof不适用；窗口不足返回缺失。"
+            },
+            "inputs": {
+              "BROKERAGE_NET_REVENUE": "每只股票最新已公告报告期的经纪业务净收入，人民币元，低频财务数据，按公告日可得版本对齐；缺失或口径不可分拆时该股当日不计算。",
+              "MARGIN_INTEREST_REVENUE": "每只股票同一最新已公告报告期的融资融券利息收入，人民币元，低频财务数据，按公告日可得版本对齐；缺失时该股当日不计算。",
+              "TOTAL_OPERATING_REVENUE": "每只股票同一最新已公告报告期的营业收入，人民币元，低频财务数据，按公告日可得版本对齐；非正或缺失时该股当日不计算。",
+              "DAILY_TURNOVER": "每只股票每个A股交易日的日成交金额，人民币元，日频；用于按日汇总全市场成交活跃度，缺失值不参与汇总。",
+              "MARKET_MARGIN_BALANCE": "全市场融资融券余额，人民币元，日频公共基准，按A股交易日；代表杠杆交易活跃度，缺失时对应移动平均缺失。"
+            },
+            "daily_update_variables": [
+              "DAILY_TURNOVER",
+              "MARKET_MARGIN_BALANCE"
+            ],
+            "daily_change_mechanism": "每个交易日新增的个股成交金额改变全市场成交额汇总及其20日、250日移动平均；新增融资融券余额改变两融活跃度移动平均。财务收入占比仅在公告更新时变化，但每日市场活跃度观测仍会改变最终信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；成交额与两融余额为日频；20日和250日窗口均为A股交易日；财务字段取观察日实际已公告的最新报告期；2020-01-01之前记录不读取，窗口不足或缺失保留缺失，不插值。",
+            "comparison": "每只股票用自身经纪与两融收入合计占营业收入的比例，乘以全市场20日相对250日的成交额活跃度与两融余额活跃度之和；横截面排序，市场活跃度为公共基准，个股差异来自业务收入结构。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文给出的是证券行业景气判断，本文将其量化为经纪/两融收入敞口与全市场活跃度的乘积；该适用条件仅针对具备相关业务收入数据的股票，不构成对原文行业名称或指数成分的筛选。",
+              "全市场成交额由个股日成交金额逐日汇总，可能因股票覆盖范围和数据缺失与官方统计口径存在差异，但同一规则下可保持横截面可比。",
+              "全市场两融余额采用日频汇总口径；若该字段缺失，则两融活跃度项缺失，不进行回填。",
+              "财务收入数据按公告日可得版本对齐，不采用全样本最新修正值；若经纪和两融收入无法从披露口径中拆分，则该股当日不计算。",
+              "20日与250日窗口为研究约定，分别表示短期活跃度和长期常态基准；佣金率下降、业务结构变化或政策冲击可能削弱活跃度与券商收入的映射。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日成交金额，人民币元，日频，按A股交易日；用于汇总全市场成交活跃度"
+                ]
+              },
+              {
+                "table": "AShareMarginTradeSum",
+                "requirements": [
+                  "全市场融资融券余额日频汇总，按A股交易日；用于度量杠杆交易活跃度"
+                ]
+              },
+              {
+                "table": "AShareIBrokerIndicator",
+                "requirements": [
+                  "经纪业务净收入、融资融券利息收入及对应报告期，按观察日已公告可得的最新口径；用于计算个股业务敞口"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入及对应报告期，按观察日已公告可得的最新口径；用于计算业务收入占比"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "23d4ac7867ff4447113e21520f2c9f06f8f6b5b04ecd4f726fb10cb6e57da2d5"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少 MARGIN_INTEREST_REVENUE（融资融券利息收入）的物理字段：AShareIBrokerIndicator 无该收入科目，AShareIncome 仅有总利息收入/利息净收入，无法按定义拆分出融资融券利息收入，故无法计算业务敞口。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 MARGIN_INTEREST_REVENUE（融资融券利息收入）的物理字段：AShareIBrokerIndicator 无该收入科目，AShareIncome 仅有总利息收入/利息净收入，无法按定义拆分出融资融券利息收入，故无法计算业务敞口。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日成交金额（DAILY_TURNOVER），人民币元，日频，按A股交易日；用于按日汇总全市场成交额，缺失值不参与汇总"
+              ]
+            },
+            {
+              "table": "AShareMarginTradeSum",
+              "requirements": [
+                "全市场融资融券余额日频汇总，人民币元，按A股交易日；用于计算20日与250日两融余额活跃度，缺失时对应移动平均缺失"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成中按报告期和主营业务项目拆分的收入数据，人民币元，需可识别经纪业务净收入和融资融券利息收入（或可明确对应至这两个收入科目的项目），并带报告期及公告日/可得版本；用于与营业收入同报告期匹配计算业务敞口分子"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "营业收入，人民币元，按报告期及公告日/可得版本；用于与主营业务构成同报告期匹配计算TOTAL_OPERATING_REVENUE分母，非正或缺失不计算；总利息收入/利息净收入不可直接替代融资融券利息收入"
+              ]
+            },
+            {
+              "table": "AShareIBrokerIndicator",
+              "requirements": [
+                "券商专用指标中与经纪、融资融券业务收入相关的科目及报告期、公告日/可得版本，人民币元；需核实是否可提供或明确对应经纪业务净收入、融资融券利息收入；若仅有其他口径则保留供核实，不替代原变量"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareMarginTradeSum",
+                "columns": [
+                  "s_marsum_exchmarket",
+                  "trade_dt",
+                  "s_marsum_margintradebalance"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断资本市场交投活跃、日均成交额和两融余额维持高位时，券商经纪、两融等业务收入基础扩大，行业景气和ROE预期改善。将行业判断转为个股截面信号：以个股最新披露的经纪业务净收入与融资融券利息收入之和占营业收入的比例作为业务敞口，再乘以全市场20日相对250日的成交额活跃度和两融余额活跃度。敞口越高、市场活跃度相对自身历史越高，该券商盈利弹性越大，预期配置价值越高。个股差异来自各股经纪与两融收入占比，日频变化来自全市场成交额和两融余额的新增观测。",
+      "formula": "((BROKERAGE_NET_REVENUE + MARGIN_INTEREST_REVENUE) / TOTAL_OPERATING_REVENUE) * (mean_20(market_sum(DAILY_TURNOVER)) / mean_250(market_sum(DAILY_TURNOVER)) + mean_20(MARKET_MARGIN_BALANCE) / mean_250(MARKET_MARGIN_BALANCE))",
+      "daily_update_variables": [
+        "DAILY_TURNOVER",
+        "MARKET_MARGIN_BALANCE"
+      ],
+      "daily_change_mechanism": "每个交易日新增的个股成交金额改变全市场成交额汇总及其20日、250日移动平均；新增融资融券余额改变两融活跃度移动平均。财务收入占比仅在公告更新时变化，但每日市场活跃度观测仍会改变最终信号值。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确交投活跃度通过经纪、两融等业务影响券商景气与盈利预期；沪深成交额、换手率、两融余额可日频观测，且可按个股对交易活跃度的收入暴露构造同日截面差异。",
+          "generalization": {
+            "core_mechanism": "市场交投活跃度上升→券商经纪/两融等业务收入基础扩大→行业景气与盈利预期改善→券商配置价值提升。",
+            "generalized_logic": "将原文的行业层面活跃度判断迁移为“日频市场活跃度×个股业务敞口”的选股逻辑：对经纪、两融收入依赖更高或弹性更大的券商，在成交额/换手率/两融余额改善时应有更高预期收益；不限定具体券商或指数成分。",
+            "removed_constraints": [
+              "解除对证券板块整体的行业层面限制，允许在具备数据的券商个股上计算敞口",
+              "解除对具体推荐标的（中信、国泰海通等）的限定，按业务敞口排序",
+              "不要求全市场所有行业适用，行业专属指标可只覆盖券商"
+            ],
+            "retained_constraints": [
+              "必须保留交投活跃度通过经纪、两融等业务传导至券商盈利的机制",
+              "日频信号需来自真实市场成交/换手/两融数据，不能只用财报旧值或插值",
+              "个股敞口需有业务口径依据，如经纪或两融收入占比/敏感性"
+            ],
+            "proxies": [
+              "日频沪深两市成交额、A股换手率、两融余额作为市场活跃度代理；捕捉交易与杠杆交易景气，失效于佣金率大幅下降、业务结构变化或政策冲击使成交额与收入脱钩时",
+              "个股经纪/两融收入占比或对成交额的歷史beta作为敞口代理；捕捉受益弹性，失效于数据缺失、业务口径变化或自营/资管等非经纪业务主导时"
+            ],
+            "daily_driver": "每日新增的沪深成交额、换手率、两融余额及其变化，与个股业务敞口交互形成信号。",
+            "cross_section": "各券商在经纪、两融等业务收入占比、业务结构和对市场活跃度敏感度上的差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIncome 的 statement_type 未建立合并/母公司口径映射，代码在多个 statement_type 的 oper_rev 不同时直接将 TOTAL_OPERATING_REVENUE 置缺失，会使大多数券商长期无法计算；需明确并使用合并报表口径（或提供 statement_type 映射），不能在多口径并存时丢弃。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分部数据（AShareSalesSegment）按 `report_period >= 2020-01-01` 过滤，而营业收入（AShareIncome）按 `actual_ann_dt >= 2020-01-01` 过滤，两者口径不一致。对于报告期为 2019-12-31 但在 2020 年公告的财报，营业收入会被保留而经纪/两融分部收入被丢弃，导致 merge 后敞口为 NaN，错误地丢失有效个股。应统一按公告可得日对齐，或至少保证分部数据覆盖收入表中出现的所有报告期。；分部项目映射使用字符串包含判断（\"经纪\"+\"净收入\"、\"融资融券\"+\"利息\"），但未对 `s_segment_item` 做规范化（如去除括号、全半角、其他修饰词），实际项目名称可能无法命中，导致大量股票敞口缺失。应基于实际枚举值做明确映射，避免因名称变体漏配。；`merge_asof` 前对 `events` 先按 `[\"instrument\",\"available_date\",\"report_period\"]` 排序并计算 cummax，随后又按 `[\"available_date\",\"instrument\"]` 重排；同一 `(instrument, available_date)` 存在多个报告期时，重排后 `merge_asof` 取到的 `max_report_period_so_far` 可能不是该公告日的最大报告期，导致回取的敞口报告期错误。应先按 `(instrument, available_date)` 聚合出最大报告期再对齐。；营业收入去重时按 `oper_rev` 升序取最后一行（即取较大值），但未按 `statement_type` 区分合并报表与母公司报表；若同一报告期存在多种报表口径，取较大值可能选错口径，导致营业收入分母错误。应在不猜测枚举含义的前提下，明确采用合并报表口径或保留全部口径并说明选择依据。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "BrokerMergerEventIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BrokerMergerEventIntensity",
+            "entity": "具备截至观察日可得的券商业务标识、并购事件记录及日频市值数据的股票；无有效数据的股票不计算",
+            "family": "BrokerMergersAcquisitions",
+            "logic": "原文判断监管支持券商通过并购重组做优做强，并购项目落地后并购方补齐区域和业务短板、扩大资本与业务规模，行业集中度提升，头部券商竞争力增强。将个案转为事件强度信号：对具备券商业务敞口的股票，在并购首次公告日至完成/终止日之间，按当日仍活跃的并购交易金额除以当日总市值度量相对交易规模；相对规模越大，资本和业务规模升级的预期越强，预期收益越高。个股差异来自是否参与并购、事件是否处于活跃窗口以及交易金额相对自身市值的规模；日频变化来自事件窗口逐日判断和市值变动。",
+            "formula": "HAS_BROKER_BUSINESS * sum_active_deal_amount(EVENT_ANNOUNCE_DATE, EVENT_END_DATE, DEAL_AMOUNT) / MARKET_CAP",
+            "operators": {
+              "SUM_ACTIVE_DEAL_AMOUNT": "对每只股票在观察日遍历其并购交易记录：若EVENT_ANNOUNCE_DATE不晚于观察日，且EVENT_END_DATE为空或观察日不晚于EVENT_END_DATE，则计入DEAL_AMOUNT；同一交易只计一次，多笔不同交易求和；无活跃交易返回0。"
+            },
+            "inputs": {
+              "HAS_BROKER_BUSINESS": "每只股票的二值业务标识，1表示截至观察日已公告的最新报告期内经纪业务净收入或融资融券利息收入大于0，0表示不大于0；无券商业务数据时缺失，该股当日不计算。该标识由业务收入数据生成，不使用行业名称或固定代码清单。",
+              "EVENT_ANNOUNCE_DATE": "每笔并购交易的首次公开公告日，日期型；公告日之前该事件不计入活跃交易，缺失则不计算该事件。",
+              "EVENT_END_DATE": "每笔并购交易的完成、终止或取消公告日，日期型；未完成事件为空，空值表示观察日仍在进行中；缺失且非空状态无法确认时该事件不计算。",
+              "DEAL_AMOUNT": "每笔并购交易的交易金额，人民币元，低频事件数据；按公告口径取交易规模，缺失则该事件不计算。",
+              "MARKET_CAP": "每只股票每个A股交易日的总市值，人民币元，日频；用于将交易金额缩放为相对自身市值的规模，缺失时该股当日不计算。"
+            },
+            "daily_update_variables": [
+              "MARKET_CAP",
+              "EVENT_ANNOUNCE_DATE",
+              "EVENT_END_DATE"
+            ],
+            "daily_change_mechanism": "每个交易日重新比较观察日与事件公告日、完成/终止日，判断事件是否进入或退出活跃窗口；活跃期间每日总市值变化会改变交易金额的相对规模，从而改变信号值。无活跃事件的股票取0，事件状态可连续多日保持不变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件窗口按首次公告日至完成/终止日逐日判断；交易金额和券商业务标识取观察日实际可得版本；市值日频；2020-01-01之前记录不读取，缺失不插值。",
+            "comparison": "每只股票用观察日仍活跃的券商并购交易金额合计除以当日总市值，零表示无活跃券商并购事件；横截面排序，个股差异来自事件参与、事件活跃状态和相对交易规模，政策支持作为共同背景不直接复制为信号值。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文以中金公司吸并东兴证券、信达证券为案例，本文按业务条件将适用范围推广为具备券商业务收入数据的股票；不使用中金公司、东兴证券、信达证券或任何固定代码作为筛选条件。",
+              "HAS_BROKER_BUSINESS由经纪业务净收入或融资融券利息收入是否为正生成，是业务口径标识，不是行业分类或指数成分筛选；缺失券商业务数据的股票不计算。",
+              "并购事件以首次公开公告日进入活跃窗口，以完成、终止或取消公告日退出；未完成事件在观察日持续活跃，若事件状态无法确认则缺失而不猜测。",
+              "交易金额相对市值用于度量资本和业务规模升级的相对影响；若交易金额不可得或市值缺失，则该股当日不计算。",
+              "事件可能被提前泄露或市场提前定价，本文只使用公开公告日及之后可得的版本，不构造未公告事件；并购失败、监管否决或整合不及预期会使机制失效。",
+              "同一交易多行进度记录需按交易粒度去重，避免重复计算金额；多笔不同交易可加总。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMergersAcquisitions",
+                "requirements": [
+                  "并购交易记录，包括并购方/被并方、首次公告日、完成或终止日、交易金额，按交易粒度提供；同一交易多行进度记录只保留一条金额记录"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股每个A股交易日的总市值，人民币元，日频；用于计算活跃并购交易金额的相对规模"
+                ]
+              },
+              {
+                "table": "AShareIBrokerIndicator",
+                "requirements": [
+                  "经纪业务净收入、融资融券利息收入及报告期，按观察日已公告可得的最新口径；用于生成是否具备券商业务敞口的二值标识"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "a07ff7ae3494af36cd5e2a43e28a9922cbd01805889183662435f45d09b88f32"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少 HAS_BROKER_BUSINESS 所需的经纪业务净收入和/或融资融券利息收入字段：候选表 AShareIBrokerIndicator 不含这些收入科目，无法按业务口径生成二值标识。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 HAS_BROKER_BUSINESS 所需的经纪业务净收入和/或融资融券利息收入字段：候选表 AShareIBrokerIndicator 不含这些收入科目，无法按业务口径生成二值标识。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareMergersAcquisitions",
+              "requirements": [
+                "并购交易记录，包括并购方/被并方标识、首次公告日、完成/终止/取消公告日、交易金额，人民币元，按交易粒度去重；用于筛选观察日仍活跃的交易并汇总DEAL_AMOUNT"
+              ]
+            },
+            {
+              "table": "AShareEODDerivativeIndicator",
+              "requirements": [
+                "个股每个A股交易日总市值，人民币元，日频；用于将活跃并购交易金额缩放为相对自身市值的规模"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成中按报告期和主营业务项目拆分的收入数据，人民币元，需可识别经纪业务净收入和/或融资融券利息收入（或可明确对应至这两个收入科目的项目），并带报告期及公告日/可得版本；用于生成HAS_BROKER_BUSINESS二值标识：任一收入大于0取1，不大于0取0，无有效数据为缺失"
+              ]
+            },
+            {
+              "table": "AShareIBrokerIndicator",
+              "requirements": [
+                "券商专用指标中与经纪、融资融券业务收入相关的科目及报告期、公告日/可得版本，人民币元；需核实是否可提供或明确对应经纪业务净收入和/或融资融券利息收入，用于生成HAS_BROKER_BUSINESS；若仅有其他口径则保留供核实"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMergersAcquisitions",
+                "columns": [
+                  "s_info_windcode",
+                  "object_id",
+                  "first_dt",
+                  "ann_dt",
+                  "progress",
+                  "tradingamount",
+                  "acquiringfirm",
+                  "targetofacquisn"
+                ],
+                "date_filter_column": "first_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断监管支持券商通过并购重组做优做强，并购项目落地后并购方补齐区域和业务短板、扩大资本与业务规模，行业集中度提升，头部券商竞争力增强。将个案转为事件强度信号：对具备券商业务敞口的股票，在并购首次公告日至完成/终止日之间，按当日仍活跃的并购交易金额除以当日总市值度量相对交易规模；相对规模越大，资本和业务规模升级的预期越强，预期收益越高。个股差异来自是否参与并购、事件是否处于活跃窗口以及交易金额相对自身市值的规模；日频变化来自事件窗口逐日判断和市值变动。",
+      "formula": "HAS_BROKER_BUSINESS * sum_active_deal_amount(EVENT_ANNOUNCE_DATE, EVENT_END_DATE, DEAL_AMOUNT) / MARKET_CAP",
+      "daily_update_variables": [
+        "MARKET_CAP",
+        "EVENT_ANNOUNCE_DATE",
+        "EVENT_END_DATE"
+      ],
+      "daily_change_mechanism": "每个交易日重新比较观察日与事件公告日、完成/终止日，判断事件是否进入或退出活跃窗口；活跃期间每日总市值变化会改变交易金额的相对规模，从而改变信号值。无活跃事件的股票取0，事件状态可连续多日保持不变。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以中金公司吸并东兴、信达证券过会为证据，说明并购重组政策支持通过扩大资本与业务规模、提升行业集中度利好头部券商；事件本身是收益驱动，可按并购公告/过会/批复等日频事件构造，且不同券商事件暴露不同，具备截面比较基础。",
+          "generalization": {
+            "core_mechanism": "并购重组政策支持与项目落地→券商补齐区域/业务短板、扩大资本与业务规模→行业集中度提升、龙头竞争力增强→头部券商估值与盈利中枢受益。",
+            "generalized_logic": "将中金公司个案迁移为券商并购事件因子：在并购公告、审核过会、证监会批复等关键日期，对并购方/被并方及具有类似整合预期的券商构造事件暴露，比较其相对同业的预期收益；不限定中金公司或特定交易。",
+            "removed_constraints": [
+              "解除仅限中金公司及东兴、信达证券的个案限制，允许覆盖所有发生或参与并购重组的券商",
+              "解除对特定交易规模1138.54亿元和77天审核周期的常数依赖，改为事件类型与相对规模/进度",
+              "不要求全行业所有公司均有事件，允许事件日有效股票集合不同"
+            ],
+            "retained_constraints": [
+              "必须保留并购重组事件本身作为收益驱动，不能删除事件只留行业集中度",
+              "事件需有公开公告/审核/批复等可核验日期",
+              "机制需体现资本实力、业务规模或行业集中度提升，而非单纯事件炒作"
+            ],
+            "proxies": [
+              "并购事件哑变量（公告、过会、批复日）及事件窗口；捕捉事件重估，失效于事件被提前泄露、市场已充分定价或监管否决时",
+              "交易相对规模（交易金额/市值或净资产）和审核进度作为事件强度代理；捕捉整合影响力，失效于交易结构复杂或数据不可比时",
+              "行业集中度（CR5/CR10）季度变化作为慢变量辅助；捕捉长期格局，失效于低频更新和口径变化"
+            ],
+            "daily_driver": "每日新增的并购公告、审核过会、证监会批复等事件状态，以及事件窗口内的交易相对规模/进度更新。",
+            "cross_section": "各券商是否为目标方/收购方、并购交易相对规模、审核进度及整合预期不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 结束状态完全依赖自拟的 progress 枚举集合，未提供或核对 Wind 正式 progress 码表，属于猜测枚举；可能误判完成/终止/取消或漏判，直接改变活跃窗口和金额。应使用有依据的 progress 映射，无法确认状态的事件不计算。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "券商业务标识的生效时点直接把 report_period（报告期末）当作可得日期并经 merge_asof 对齐到日频，等于在定期报告公开披露之前就使用了该财务数据，构成未来数据泄露；定义要求按“截至观察日已公告的最新报告期”取值，应改用报告实际公告日，或对 report_period 施加保守的披露滞后，使标识仅在观察日实际可得时生效。；HAS_BROKER_BUSINESS 以匹配分部收入“加总后大于 0”判定，而定义是经纪业务净收入“或”融资融券利息收入“任一大于 0”即置 1；当两项一正一负且负值绝对值更大时会把本应为 1 的标识误判为 0，应按分项判断（任一匹配分部收入大于 0 即置 1），而不是对合计值取符号。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "完成/终止状态判断不完整：`_is_end_progress` 只识别“完成/终止/取消”，Wind `progress` 枚举中表示事件结束的常见取值（如“停止实施”“失败”“股东大会否决/未通过”“撤回/不予核准”等）都不会被判为结束，导致这些并购交易永远不会退出活跃窗口，其交易金额在结束日之后仍被逐日累加，随时间严重高估事件强度。应按 `progress` 的完整枚举显式映射所有终止类状态，而不是用不完整的关键词猜测。；2020 年以前的输入被整体截断：对分部表按 `report_period >= 2020-01-01`、并购表按 `first_dt >= 2020-01-01` 过滤，丢弃了确定 2020 年初观察日所需“最新可得报告期”的前置报告期（如 2019Q3/Q4），也丢弃了“2020 年前首次公告但 2020 年期间仍活跃”的并购交易。结果是 2020 年前几个月大量券商股的 `HAS_BROKER_BUSINESS` 与活跃交易金额缺失（因子被判为不计算或 0），并非真实数据缺失。应保留 2020 年以前的输入用于 as-of 判定，仅把输出日期限制为 ≥2020-01-01。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "e6360ccd142ea036d074faad31211cd19ba4d177325eefa18583bf06e44e4352",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T063522_219723Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "e6360ccd142ea036d074faad31211cd19ba4d177325eefa18583bf06e44e4352",
+    "source_line_count": 691,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 5,
+    "Semantic_Review": 5,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "25_17944055870001152_3347152339177897476.md",
+  "source_index": 209
+}

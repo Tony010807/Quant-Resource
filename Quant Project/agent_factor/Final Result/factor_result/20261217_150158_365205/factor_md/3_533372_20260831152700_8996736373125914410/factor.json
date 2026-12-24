@@ -1,0 +1,278 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797582713.6499906,
+    "tokens": "输入 71,503  输出 38,645  合计 110,148"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "美债利率上行对股票市场的影响条件",
+      "mechanism": "原文明确利率上行并不一定带来股票下跌，核心取决于：通胀担忧升温导致短端利率上行+期限溢价下行的组合、利率上行速度、股票自身估值和拥挤度、利率上行是否引发广泛信用风险扩散；当前权益市场更担忧短端上行持续压制估值，信用风险扩散尚未出现。",
+      "causal_chain": "利率上行→若由短端/通胀担忧驱动、速度过快、估值拥挤或信用风险扩散→股票波动和估值压力增加；若为温和长端上行且无信用风险→股票未必下跌。预期含义：构建条件化的利率冲击股票风险信号，而非简单利率上行即看空。",
+      "observable_variables": [
+        "2年期美债收益率",
+        "10年期美债收益率",
+        "期限溢价",
+        "利率上行速度",
+        "股票估值分位数",
+        "拥挤度",
+        "信用利差",
+        "信用风险扩散指标"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s144"
+        },
+        {
+          "source_id": "report_s145"
+        },
+        {
+          "source_id": "report_s146"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确利率上行对股票的影响取决于短端利率/期限溢价组合、利率上行速度、股票自身估值与拥挤度、信用风险是否广泛扩散；这些条件可用日频利率、利差、估值和拥挤度数据刻画，并可按个股估值、拥挤度和利率敏感度形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "利率上行若由通胀担忧升温、短端利率上行叠加期限溢价收窄驱动，且上行速度过快、个股估值高/拥挤度高、信用风险扩散，则股票波动和估值压力上升；若为温和长端上行且无广泛信用风险，股票未必下跌。",
+        "generalized_logic": "将美国利率冲击条件迁移为股票横截面条件因子：每日计算利率冲击类型与速度，结合个股估值分位、拥挤度和信用敏感度，比较同日受影响程度；不限定美股或标普500，适用于具备日频估值、成交拥挤度和利率敏感度数据的股票。",
+        "removed_constraints": [
+          "美国市场/标普500范围：机制是利率冲击条件，不依赖美国指数成分",
+          "特定2026年事件：可推广到其他利率上行阶段",
+          "仅权益市场整体判断：可下沉到个股估值与拥挤度差异"
+        ],
+        "retained_constraints": [
+          "必须区分利率上行的驱动结构，即短端/通胀担忧与长端/期限溢价",
+          "必须保留利率上行速度条件",
+          "必须保留个股估值/拥挤度和信用风险扩散条件",
+          "日频数据需真实可得，不能用插值或旧值机械填充"
+        ],
+        "proxies": [
+          "2年期美债收益率日变化与10Y-2Y期限利差日变化作为短端/期限溢价组合代理；失效于全球利率同步但美国曲线信息不足时",
+          "10年期收益率滚动变化速度作为利率上行速度代理；失效于政策事件导致的无序跳变",
+          "个股PE/PB历史分位、换手率或成交额拥挤度作为估值与拥挤度代理；失效于会计口径突变或流动性冲击",
+          "高收益信用利差或信用违约互换指数日变化作为信用风险扩散代理；失效于流动性溢价主导利差时"
+        ],
+        "daily_driver": "每日新增的2年期/10年期收益率、期限利差、信用利差、个股估值分位和拥挤度指标变化。",
+        "cross_section": "个股在估值分位、拥挤度、利率敏感度和信用敏感度上的差异，决定同一利率冲击下的同日相对压力。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文复盘互联网投资和基建地产投资浪潮后提出：美债利率的周期性高点往往稍滞后于投资增速的二阶导拐点，并大幅领先于一阶导拐点；本轮北美CSP资本开支增速二阶导预计在2026Q4出现，美国国内固定资产投资增速同样预计2026Q4见顶，因此中性假设下美债利率年内在投资内生需求驱动下易上难下、明年存在下行空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有AI资本开支扩张→融资需求→美债利率的宏观传导和久期配置含义，但核心驱动是季度资本开支增速及其二阶导、Factset/CBO预测，不是每日新增观测；10年期收益率为结果变量，不能单独作为该机制的日频信号。原文是宏观利率/久期判断，未给出个股层面同口径观测，无法直接形成同日个股横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文指出若AI投资的ROI受制于现金流制约而出现明显下修，利率上行的内生驱动将受到挑战；即AI资本开支的可持续性取决于回报与现金流匹配。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持AI投资ROI/现金流恶化→资本开支下修→融资需求下降→利率上行驱动减弱的条件机制，但ROI、经营现金流、资本开支修正均为低频或事件数据，缺乏直接日频来源。该候选是总量AI投资与利率条件，不是个股横截面规则；用AI企业现金流排序会改变机制为个股基本面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文提出如果未来AI投资向更广泛的行业扩散，导致融资需求进一步上升，利率上行周期的持续性或仍强；当前标普500中信息技术、电信等AI高相关行业capex增速处于历史高位，而工业、原材料等仍偏低。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有AI投资行业扩散→整体融资需求上升→利率上行周期延长的机制，但分行业capex增速、历史分位数和扩散广度为季度/低频数据，不能形成每日新增信号。原文为行业/指数层面共同值，未提供个股同口径扩散敞口，不能直接形成同日个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文提示本轮美债长端利率上行背后的财政持续性是主要矛盾，财政问题难以解决构成美债对大类资产的灰犀牛风险；近期美债利率波动也受到美国财政问题的结构性扰动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文支持财政赤字/发债压力→期限溢价上升→长端美债利率易上难下的机制，但财政赤字、发债规模和可持续性预期为月度/季度或事件数据；期限溢价和10年期收益率为结果变量，不是财政驱动的日频观测。该候选是宏观利率风险，不是个股横截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文认为市场对美联储主席抗通胀立场怀疑、对沟通模糊的不确定性要求更高利率溢价；沃什讲话重视通胀一定程度上打消独立性担忧，清晰框架沟通有助于降低利率溢价。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有政策沟通清晰度/独立性担忧→期限溢价→长端利率的机制，但沟通清晰度是事件性文本信息，不是每日连续观测；10年期收益率和期限溢价是结果变量。该候选为宏观事件判断，未给出个股同口径敞口，不能形成个股横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文指出沃什讲话被市场解读为鹰派，降息预期消除，2年期国债利率当天大幅上行，10Y-2Y期限利差快速收窄；CME数据显示9月加息25bp概率由约35%上修至57%。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有鹰派意外→加息概率上修→短端利率上行快于长端→期限利差收窄的机制，CME加息概率和2Y/10Y收益率可日频跟踪，因此日频信号成立。但原文是美债曲线交易，不是股票横截面；只能得到市场共同利率冲击，缺少个股同口径短端/长端利率敏感度，若映射到银行/成长股需额外模型，原文未支持。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文提出通胀预期的节奏以及未来AI需求的增速变化可能是领先于货币政策周期的变量；真正决定货币政策立场的可能还有待AI对经济影响的结论更加清晰。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文提出通胀预期节奏和AI需求增速可能领先货币政策周期，可作为监测变量，但AI需求增速和AI对经济影响的结论为低频或定性信息，核心机制不能由日频数据完整刻画；通胀预期虽有日频盈亏平衡代理，但不足以单独支撑该候选。该候选是宏观领先变量，不是个股横截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文复盘1995-1997年美国经济具有韧性时美股和美债利率呈负向波动；1998年7月降息后经济开始酝酿再复苏预期，美股和美债利率转为同向波动。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有经济韧性/再复苏预期→股债相关性符号→资产配置的机制，滚动股债相关性可日频计算，因此日频信号成立。但原文是市场层面股债相关性状态，只能得到市场共同值；未给出个股同口径股债相关性或个股配置规则，不能直接形成同日个股横截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文指出历史来看全球加息潮具备一定同步性；本轮欧央行和韩国已开始加息，日本预计年内加息，美国加息预期同样升温。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有全球主要央行同步加息→全球金融条件收紧→利率上行共振→压制久期和风险资产的机制，政策利率和加息预期可日频跟踪，因此日频信号成立。但该候选是宏观共同冲击，只能得到国家/市场层面共同值；未给出个股同口径全球利率敏感度，不能直接形成个股横截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文指出上证指数PE分位数低于标普500和法国CAC40，PE绝对水平上上证指数、沪深300和恒生国企仍大幅低于美股；ERP分位数上巴西圣保罗、沪深300和上证指数仍较高，从股债性价比角度中国股市相比全球仍有较好配置价值。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有中国股市ERP分位较高/PE绝对水平较低→相对股债性价比和全球估值吸引力上升→配置资金流入的机制，ERP和PE分位可日频计算。但原文是国家/指数层面相对估值，只能得到市场共同估值；映射到个股ERP会改变机制为个股价值因子，不能直接形成同日个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原文指出标普500、道琼斯、纳斯达克和欧洲斯托克600的ERP分位数分别为2%、12%、16%、2%，全球股市估值偏高，风险溢价处于历史低位。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有全球股市ERP分位极低→股票相对债券补偿不足→估值偏高→对利率上行和风险事件更敏感的机制，ERP分位可日频计算。但原文是指数层面估值风险，只能得到市场共同值；未给出个股同口径ERP或个股横截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0013",
+      "mechanism": "原文指出沪深300 10月看涨期权周均持仓增量全线放大，平值隐含波动率稳中微降，高行权价隐波仍处相对高位但波动率曲线趋于平缓，市场短期波动预期持续降温。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有看涨期权持仓增加/隐波曲线趋平→短期波动预期降温→权益波动率下行的机制，期权持仓和隐含波动率可日频观测。但原文是沪深300指数期权市场层面信号，只能得到市场共同波动预期；未给出个股期权同口径数据或个股横截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0014",
+      "mechanism": "原文指出本周大宗商品期限结构延续现货偏紧特征；原油维持清晰Backwardation，地缘扰动下现货溢价延续；沪铜价格创阶段新高，近月升水走阔，期限结构曲线显著上移，陡峭Backwardation巩固，现货端紧缺格局深化。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有现货紧张→近月升水走阔/Backwardation加深→商品价格和展期收益支撑的机制，期货期限结构可日频计算。但原文是大宗商品期限结构，不是股票横截面；若映射到商品生产商股票，需额外建立个股商品收入敞口和股票收益传导，原文未支持该股票层面规则，不能直接形成同日个股差异。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文明确利率上行并不一定带来股票下跌，核心取决于：通胀担忧升温导致短端利率上行+期限溢价下行的组合、利率上行速度、股票自身估值和拥挤度、利率上行是否引发广泛信用风险扩散；当前权益市场更担忧短端上行持续压制估值，信用风险扩散尚未出现。",
+      "reason": "原文机制成立，但其可观测前提是2年期/10年期美债收益率、期限溢价、利率上行速度和信用利差等日频宏观变量。当前 wind_capabilities 仅提供A股个股行情、估值、财务、资金流等表，未提供美债收益率曲线、期限溢价或信用利差数据；A股行情表中也没有可替代的国债收益率或利率衍生品日频字段。若仅用个股估值分位和换手拥挤度构造因子，只能得到估值/拥挤度风格暴露，无法体现原文要求的利率冲击类型、上行速度及信用风险扩散条件，会改变经济机制并退化为原文未论证的风格因子。因此该候选无法在给定数据条件下按统一规则逐日、逐股计算，予以拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确利率上行对股票的影响取决于短端利率/期限溢价组合、利率上行速度、股票自身估值与拥挤度、信用风险是否广泛扩散；这些条件可用日频利率、利差、估值和拥挤度数据刻画，并可按个股估值、拥挤度和利率敏感度形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "利率上行若由通胀担忧升温、短端利率上行叠加期限溢价收窄驱动，且上行速度过快、个股估值高/拥挤度高、信用风险扩散，则股票波动和估值压力上升；若为温和长端上行且无广泛信用风险，股票未必下跌。",
+            "generalized_logic": "将美国利率冲击条件迁移为股票横截面条件因子：每日计算利率冲击类型与速度，结合个股估值分位、拥挤度和信用敏感度，比较同日受影响程度；不限定美股或标普500，适用于具备日频估值、成交拥挤度和利率敏感度数据的股票。",
+            "removed_constraints": [
+              "美国市场/标普500范围：机制是利率冲击条件，不依赖美国指数成分",
+              "特定2026年事件：可推广到其他利率上行阶段",
+              "仅权益市场整体判断：可下沉到个股估值与拥挤度差异"
+            ],
+            "retained_constraints": [
+              "必须区分利率上行的驱动结构，即短端/通胀担忧与长端/期限溢价",
+              "必须保留利率上行速度条件",
+              "必须保留个股估值/拥挤度和信用风险扩散条件",
+              "日频数据需真实可得，不能用插值或旧值机械填充"
+            ],
+            "proxies": [
+              "2年期美债收益率日变化与10Y-2Y期限利差日变化作为短端/期限溢价组合代理；失效于全球利率同步但美国曲线信息不足时",
+              "10年期收益率滚动变化速度作为利率上行速度代理；失效于政策事件导致的无序跳变",
+              "个股PE/PB历史分位、换手率或成交额拥挤度作为估值与拥挤度代理；失效于会计口径突变或流动性冲击",
+              "高收益信用利差或信用违约互换指数日变化作为信用风险扩散代理；失效于流动性溢价主导利差时"
+            ],
+            "daily_driver": "每日新增的2年期/10年期收益率、期限利差、信用利差、个股估值分位和拥挤度指标变化。",
+            "cross_section": "个股在估值分位、拥挤度、利率敏感度和信用敏感度上的差异，决定同一利率冲击下的同日相对压力。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "c9a13e9ca35e81eb02c9d1934f39f059f55c1a65b68dcfaf31f99da9fdd2314d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T083737_566353Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "c9a13e9ca35e81eb02c9d1934f39f059f55c1a65b68dcfaf31f99da9fdd2314d",
+    "source_line_count": 1732,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "3_533372_20260831152700_8996736373125914410.md",
+  "source_index": 263
+}

@@ -1,0 +1,682 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 3,
+    "sql": 3,
+    "first": 1,
+    "retried": 0,
+    "daily_rejected": 4,
+    "started": 1797664520.6791558,
+    "tokens": "输入 142,529  输出 391,053  合计 533,582"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国核电核电机组核准与建设 pipeline",
+      "mechanism": "新核电机组核准并交由公司投资、建设及运营，形成未来装机容量和发电量增长，支撑长期盈利与现金流。",
+      "causal_chain": "原文判断浙江金七门3-4号、辽宁庄河1-2号机组获核准，2026年7月国常会核准8台、公司负责其中4台；传导路径为新机组核准→建设投产→控股在运装机容量和发电量增长→营收、现金流和长期盈利增长；预期投资含义是长期成长可见度提升，但需考虑建设周期和资本开支。",
+      "observable_variables": [
+        "新核准核电机组数量",
+        "公司负责投资、建设及运营管理的机组数量",
+        "机组类型（华龙一号压水堆）",
+        "控股核电在运机组数量",
+        "装机容量",
+        "在建工程",
+        "固定资产"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s42"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确新机组核准并交由公司投资、建设及运营，形成未来装机容量和发电量增长，支撑长期盈利与现金流，传导链完整。核准公告和项目进展是每日可新增的事件观测，可构造事件驱动信号；不同公司项目核准、在建和投产进度不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "新核电机组核准并交由公司投资、建设及运营，形成未来装机容量和发电量增长，支撑长期盈利与现金流。",
+        "generalized_logic": "适用于具有项目核准、在建和投产管线的电力/公用事业公司；用每日新增核准、开工、投产事件和管线容量相对现有装机的比例衡量长期成长可见度。",
+        "removed_constraints": [
+          "解除仅限中国核电具体机组和核电行业的限制，因为机制是项目核准到装机增长的传导，可迁移至其他具有项目审批管线的电力企业。",
+          "解除仅限2026年7月国常会案例的限制，保留核准事件作为驱动。"
+        ],
+        "retained_constraints": [
+          "必须保留项目核准/开工/投产事件本身，不能删除事件只用静态装机。",
+          "必须能获得公司负责投资、建设及运营管理的项目信息，否则无法映射到公司。"
+        ],
+        "proxies": [
+          "每日公告中的核准、开工、投产事件可作为核心信号；在建工程和固定资产可辅助验证，但滞后。",
+          "管线容量/现有装机比例可作为成长暴露代理，但需注意项目周期和资本开支约束。"
+        ],
+        "daily_driver": "每日新增的项目核准、开工、投产公告及公司负责项目数量。",
+        "cross_section": "各公司每日新增核准/开工/投产项目数量、管线容量相对现有装机比例和项目类型不同，形成截面差异。"
+      }
+    },
+    {
+      "entity": "中国核电股份回购与股权激励",
+      "mechanism": "公司以自有资金和自筹资金回购股份用于股权激励，体现内部经营优化和中长期价值信心，对股价形成信号与资金面支撑。",
+      "causal_chain": "原文判断公司拟回购1~2亿元用于股权激励，回购股份751~1,502万股、占总股本0.04~0.07%、价格上限13.31元/股；传导路径为回购→减少流通股本/绑定激励→信号效应→估值支撑；预期投资含义是短期情绪和资金面正面，但回购规模占总股本比例较小，实际影响有限。",
+      "observable_variables": [
+        "回购金额",
+        "回购股数",
+        "占总股本比例",
+        "回购价格上限",
+        "股权激励计划"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确公司以自有资金和自筹资金回购股份用于股权激励，体现内部经营优化和中长期价值信心，对股价形成信号与资金面支撑，传导链完整。回购公告和回购进度是每日可新增的事件观测，可构造事件驱动信号；不同公司回购规模、占总股本比例和价格上限空间不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "公司以自有资金和自筹资金回购股份用于股权激励，体现内部经营优化和中长期价值信心，对股价形成信号与资金面支撑。",
+        "generalized_logic": "适用于发布股份回购并用于股权激励的上市公司；用每日新增回购公告、回购金额/股数占总股本比例和回购价格上限相对现价衡量信号强度。",
+        "removed_constraints": [
+          "解除仅限中国核电的限制，因为回购信号和资金面支撑机制可迁移至其他发布回购公告的上市公司。",
+          "解除仅限1~2亿元和751~1,502万股的具体规模限制，保留回购规模相对总股本的比例作为强度条件。"
+        ],
+        "retained_constraints": [
+          "必须保留回购事件本身，不能删除事件只用静态股本或激励计划。",
+          "必须能获得回购金额、回购股数、占总股本比例和价格上限等公告信息，否则无法构造信号。"
+        ],
+        "proxies": [
+          "每日回购公告和回购进度公告可作为核心信号；回购金额/总市值、回购股数/总股本可作为强度代理。",
+          "股权激励计划公告可辅助验证，但单独使用可能偏离回购信号。"
+        ],
+        "daily_driver": "每日新增的股份回购公告、回购进度公告及回购金额/股数/价格上限信息。",
+        "cross_section": "各公司每日新增回购规模占总股本比例、回购价格上限相对现价的空间和是否用于股权激励不同，形成截面差异。"
+      }
+    },
+    {
+      "entity": "中国核电盈利预测与估值",
+      "mechanism": "新能源业务持续承压导致2026-27年归母净利润预测下调，盈利下修可能压制估值，需由电价机制优化和新机组成长对冲。",
+      "causal_chain": "原文判断因新能源业务持续承压，下调2026-27年净利润12.5%和11.6%至78.7和90.4亿元；传导路径为新能源亏损→归母净利润下修→当前P/E被动抬升/盈利预期降温→估值承压；预期投资含义是短期业绩和估值面临下修压力，关注新能源减亏和核电板块盈利韧性。",
+      "observable_variables": [
+        "归母净利润预测调整幅度",
+        "2026E/2027E归母净利润",
+        "新能源业务净利润",
+        "当前P/E",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s36"
+        },
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s45"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确新能源业务持续承压导致2026-27年归母净利润预测下调，盈利下修可能压制估值，传导链完整。每日新增的分析师盈利预测调整/一致预期EPS修正可直接刻画盈利下修压力，属于与机制直接相关的日频事件观测；不同公司新能源分部亏损压力、下修幅度和估值敏感度不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "新能源业务持续承压导致2026-27年归母净利润预测下调，盈利下修可能压制估值，需由电价机制优化和新机组成长对冲。",
+        "generalized_logic": "适用于具有新能源分部或盈利预测下调风险的公司；用每日新增分析师盈利预测调整/一致预期EPS修正衡量盈利下修压力，并比较估值对盈利修正的敏感度。",
+        "removed_constraints": [
+          "解除仅限中国核电2026-27年具体预测值的限制，因为机制是盈利下修对估值的压制，可迁移至其他存在盈利预测调整的公司。",
+          "解除仅限新能源业务亏损原因的限制，保留盈利预测下修这一核心事件。"
+        ],
+        "retained_constraints": [
+          "必须保留盈利预测下修事件本身，不能只用静态P/E或历史盈利。",
+          "必须能获得每日新增的分析师盈利预测调整或一致预期修正数据，否则无法构造日频信号。"
+        ],
+        "proxies": [
+          "每日一致预期EPS/净利润修正、分析师报告下调幅度可作为核心代理；新能源分部亏损公告可辅助解释下修原因。",
+          "P/E和毛利率可辅助判断估值敏感度，但单独使用不构成机制。"
+        ],
+        "daily_driver": "每日新增的分析师盈利预测调整/一致预期EPS修正，尤其是新能源分部亏损引发的归母净利润下修。",
+        "cross_section": "各公司新能源分部亏损压力、盈利预测下修幅度和估值对盈利修正的敏感度不同，形成截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "省级核电市场化交易电价与售电量/上网电量共同决定度电净利；电价下降压缩度电盈利，售电量增长可部分抵消，区域电价与电量分化导致机组盈利分化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确省级市场化电价与售电量共同决定度电净利，电价下降压缩盈利、电量增长部分抵消，属于可检验的投资传导机制。但核心变量省级核电市场化交易电价、售电量/上网电量、度电净利均为月度/季度或公司披露数据，缺乏与机制直接相关的每日新增观测；日频电价现货不能代表核电市场化交易合约电价，且无法日频获得分基地售电量。可推广到具有分省电力资产和电价/电量披露的发电企业，形成个股间区域敞口差异，故截面可行。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "新能源装机扩张但售电量下降、平均电价下降且营业成本上升，导致新能源业务由盈转亏，拖累公司整体业绩。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确新能源装机扩张但售电量下降、平均电价下降且营业成本上升导致新能源业务由盈转亏，进而拖累整体业绩，传导链完整。但中核汇能净利润、风电/光伏售电量、平均电价和营业成本均为半年度/季度披露，缺乏与机制直接相关的每日新增观测；日频风光资源或现货电价不能直接映射公司售电量、成本和分部亏损。可推广到具有新能源分部披露的发电企业，形成个股间新能源盈利压力差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "电价机制优化与持续获批新机组推动优质核电资产价值回归，带来估值修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文核心是维持跑赢行业评级和目标价10.78元，并以电价机制优化和新机组获批作为估值修复叙事；目标价、评级和上行空间是分析师结论，不是可独立检验的原始经济变量。虽然提到政策和核准，但未给出可观测的政策强度或资产价值度量，且目标价依赖该公司专属假设，无法形成通用截面规则。日频层面只能得到P/E等估值行情，不能刻画政策/资产价值修复的每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "核电资产运营带来充裕经营现金流，稳定分红/股息收益率提供防御价值，支撑长期估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确核电资产运营带来充裕经营现金流，稳定分红/股息收益率提供防御价值，支撑长期估值，传导链完整。但经营现金流、每股股利和资本开支均为季度/年度披露，缺乏与机制直接相关的每日新增观测；股息收益率虽可日频计算，但其日频变化主要来自股价，不是新的现金流或分红信息。可推广到具有稳定现金流和分红政策的公司，形成截面差异。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "ConsensusEarningsRevision",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ConsensusEarningsRevision",
+            "entity": "具备至少20个交易日一致预期FY1 EPS有效历史的A股股票",
+            "family": "AnalystEarningsRevision",
+            "logic": "原文判断新能源业务持续承压导致2026-27年归母净利润预测下调，盈利下修可能压制估值。盈利预测下修通过一致预期EPS修正传导至估值压力；以个股当前一致预期FY1 EPS相对20个交易日前值的百分比变化衡量修正方向与幅度，下调幅度越大，未来预期收益越弱，上调则相反。",
+            "formula": "(CONSENSUS_EPS_FY1 - LAG(CONSENSUS_EPS_FY1, 20)) / ABS(LAG(CONSENSUS_EPS_FY1, 20))",
+            "operators": {
+              "ABS": "取绝对值；缺失保持缺失。",
+              "LAG": "按股票分组，取20个交易日前同一字段值；min_periods=20；不足20日缺失；不填充。"
+            },
+            "inputs": {
+              "CONSENSUS_EPS_FY1": "个股一致预期FY1每股收益均值，单位元/股，日频；按观察日实际可得版本对齐；若覆盖机构数为零或基期为零则缺失。"
+            },
+            "daily_update_variables": [
+              "CONSENSUS_EPS_FY1"
+            ],
+            "daily_change_mechanism": "每个交易日读取该股最新可得的一致预期FY1 EPS；与20个交易日前值比较，分析师上调或下调会改变分子和分母，从而改变信号。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；20个交易日回看；一致预期按数据日期实际可得版本对齐；2020-01-01前不读取。",
+            "comparison": "个股当前一致预期FY1 EPS相对20个交易日前值的百分比变化；正值表示上调，负值表示下调。",
+            "expected_direction": 1,
+            "assumptions": [
+              "FY1为观察日可得一致预期中最近一个未结束财年的EPS均值；若同日有多个预测年度，取最近财年；若覆盖机构数为零或基期EPS为零，则信号缺失。",
+              "20交易日窗口为研究约定，用于捕捉盈利修正动量；不采用全样本最新值回填。",
+              "一致预期数据按实际发布日对齐，避免前视。",
+              "不包含新能源分部单独数据，因Wind无结构化分部预测；机制以整体EPS修正代理。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "个股一致预期EPS（FY1）的日度均值或最新值，含证券代码、预测年度、预测类型、数据日期；按观察日实际可得版本对齐，缺失或基期为零时保留缺失。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "571c34ce6423986dbe9532174a07dbc1b37fab2e6e9ecc9a070b8dd613d1d0d0"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "consen_data_cycle_typ",
+                  "s_est_yeartype",
+                  "eps_avg",
+                  "s_est_epsinstnum"
+                ],
+                "date_filter_column": "est_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断新能源业务持续承压导致2026-27年归母净利润预测下调，盈利下修可能压制估值。盈利预测下修通过一致预期EPS修正传导至估值压力；以个股当前一致预期FY1 EPS相对20个交易日前值的百分比变化衡量修正方向与幅度，下调幅度越大，未来预期收益越弱，上调则相反。",
+      "formula": "(CONSENSUS_EPS_FY1 - LAG(CONSENSUS_EPS_FY1, 20)) / ABS(LAG(CONSENSUS_EPS_FY1, 20))",
+      "daily_update_variables": [
+        "CONSENSUS_EPS_FY1"
+      ],
+      "daily_change_mechanism": "每个交易日读取该股最新可得的一致预期FY1 EPS；与20个交易日前值比较，分析师上调或下调会改变分子和分母，从而改变信号。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确新能源业务持续承压导致2026-27年归母净利润预测下调，盈利下修可能压制估值，传导链完整。每日新增的分析师盈利预测调整/一致预期EPS修正可直接刻画盈利下修压力，属于与机制直接相关的日频事件观测；不同公司新能源分部亏损压力、下修幅度和估值敏感度不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "新能源业务持续承压导致2026-27年归母净利润预测下调，盈利下修可能压制估值，需由电价机制优化和新机组成长对冲。",
+            "generalized_logic": "适用于具有新能源分部或盈利预测下调风险的公司；用每日新增分析师盈利预测调整/一致预期EPS修正衡量盈利下修压力，并比较估值对盈利修正的敏感度。",
+            "removed_constraints": [
+              "解除仅限中国核电2026-27年具体预测值的限制，因为机制是盈利下修对估值的压制，可迁移至其他存在盈利预测调整的公司。",
+              "解除仅限新能源业务亏损原因的限制，保留盈利预测下修这一核心事件。"
+            ],
+            "retained_constraints": [
+              "必须保留盈利预测下修事件本身，不能只用静态P/E或历史盈利。",
+              "必须能获得每日新增的分析师盈利预测调整或一致预期修正数据，否则无法构造日频信号。"
+            ],
+            "proxies": [
+              "每日一致预期EPS/净利润修正、分析师报告下调幅度可作为核心代理；新能源分部亏损公告可辅助解释下修原因。",
+              "P/E和毛利率可辅助判断估值敏感度，但单独使用不构成机制。"
+            ],
+            "daily_driver": "每日新增的分析师盈利预测调整/一致预期EPS修正，尤其是新能源分部亏损引发的归母净利润下修。",
+            "cross_section": "各公司新能源分部亏损压力、盈利预测下修幅度和估值对盈利修正的敏感度不同，形成截面差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"groupby 聚合得到的 nunique、first 是带 MultiIndex 的 Series，连接键在索引而非列中，直接 on=key3 合并无法正确匹配；应先将聚合结果 reset_index 转为列后再合并。；同一 (证券, est_dt, est_report_dt) 存在多个不同有效 EPS 时被整体置为缺失，但因子定义只规定覆盖机构数为零或基期为零时缺失，此额外缺失条件会误删有效值；应按字段映射（consen_data_cycle_typ / s_est_yeartype）选取正确的一致预期记录，而非将冲突值置缺失。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"groupby 聚合得到的 nunique、first 是带 MultiIndex 的 Series，连接键在索引而非列中，直接 on=key3 合并无法正确匹配；应先将聚合结果 reset_index 转为列后再合并。\", \"同一 (证券, est_dt, est_report_dt) 存在多个不同有效 EPS 时被整体置为缺失，但因子定义只规定覆盖机构数为零或基期为零时缺失，此额外缺失条件会误删有效值；应按字段映射（consen_data_cycle_typ / s_est_yeartype）选取正确的一致预期记录，而非将冲突值置缺失。\"], \"warnings\": [\"用全部交易日 × 全部证券做笛卡尔积构建面板，产生大量无数据行的 NaN，内存与输出冗余；应按实际有数据的 (date, instrument) 构建面板并对齐交易日历。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "按（s_info_windcode, est_dt, est_report_dt）对 eps_avg 取均值会在同一键存在多条记录（不同 consen_data_cycle_typ 等）时把不同口径的一致预期相混合，所得不再是\"个股一致预期FY1每股收益均值\"，会导致 factor 数值偏差；应依据 Wind 口径选取单一一致预期记录（结合 consen_data_cycle_typ、s_est_yeartype），而非跨记录取平均；若必须的业务选值无法从字段推断，应作为 [MAPPING] 处理。；用 s_est_epsinstnum > 0 作为有效性掩码会把覆盖机构数为缺失（NaN）的记录也判为无效（NaN > 0 为 False），但口径只要求机构数为零或基期为零时缺失；这会误删 eps_avg 有效而机构数缺失的记录，使部分股票/日期因子被不当置缺失，应仅对明确等于 0 的机构数置缺失。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码对同一 (s_info_windcode, est_dt, est_report_dt) 存在多个 (consen_data_cycle_typ, s_est_yeartype) 口径组合时一律置缺失（要求 combo_count==1 才保留），引入了定义之外的额外缺失条件。因子定义仅规定“覆盖机构数为零或基期为零”时缺失，并要求取“观察日可得一致预期中最近一个未结束财年的 EPS 均值”。当多个口径组合的 eps_avg 取值一致时不应清空有效 FY1，应直接保留该值；只有当取值真正冲突且缺少确定业务口径映射时才按缺失处理，否则会大面积误删本可得的 FY1 数据，造成与定义不一致的偏差。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "ProjectApprovalEventIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ProjectApprovalEventIntensity",
+            "entity": "具备重大事件披露和总资产数据的A股股票",
+            "family": "EventDrivenGrowthPipeline",
+            "logic": "原文判断新核电机组核准并交由公司投资、建设及运营，形成未来装机容量和发电量增长，支撑长期盈利与现金流。项目核准、开工、投产公告是每日可新增的成长管线观测；以过去60个交易日项目事件数量除以总资产衡量单位资产获得的成长项目强度，事件越多且相对资产规模越大，长期成长可见度越高。",
+            "formula": "SUM(PROJECT_APPROVAL_EVENT_FLAG, 60) / (TOTAL_ASSETS / 1000000000)",
+            "operators": {
+              "SUM": "按股票分组，对过去60个交易日（含观察日）的PROJECT_APPROVAL_EVENT_FLAG求和；min_periods=1；不足60日按实际可得日计算；缺失事件日按0处理仅当该股有事件表覆盖，否则缺失。"
+            },
+            "inputs": {
+              "PROJECT_APPROVAL_EVENT_FLAG": "个股日度事件标志，1表示当日披露项目核准、开工、投产等重大事件，0表示无；来源为重大事件表，按披露日期对齐，事件内容需与公司项目相关；缺失处理见假设。",
+              "TOTAL_ASSETS": "个股最新可得总资产，单位元，按公告日实际可得版本对齐；用于标准化事件数量。"
+            },
+            "daily_update_variables": [
+              "PROJECT_APPROVAL_EVENT_FLAG"
+            ],
+            "daily_change_mechanism": "每个交易日新增的项目核准、开工、投产公告会改变60日滚动事件计数，从而改变信号；总资产仅在公告更新时变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；60个交易日滚动窗口；总资产按最近公告日对齐；2020-01-01前不读取。",
+            "comparison": "过去60个交易日项目事件数量除以总资产（十亿元）；数值越高表示单位资产对应的成长项目事件强度越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "项目事件标志由重大事件表的事件类型或内容规则识别，属于研究约定；若事件表未覆盖或无法识别则缺失。",
+              "60个交易日窗口用于捕捉近期项目管线新闻强度，不表示项目投产时点。",
+              "总资产作为现有资产规模代理，未直接使用装机容量；Wind索引未提供结构化核电机组容量字段。",
+              "事件数量未区分机组大小，属于代理限制。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "个股重大事件类型、事件内容、发生日期、披露日期、证券代码；用于识别项目核准、开工、投产等事件并构造日度事件标志。"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "个股最新可得总资产，按公告日对齐；用于将项目事件数量按公司资产规模标准化。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "c38bd7ed8b55e6e2dfb13ebda0857d04bac4e711b5fad0687b3faa316af8803c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_categorycode",
+                  "s_event_content",
+                  "s_event_hapdate",
+                  "s_event_anncedate"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate",
+                  "tot_assets"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断新核电机组核准并交由公司投资、建设及运营，形成未来装机容量和发电量增长，支撑长期盈利与现金流。项目核准、开工、投产公告是每日可新增的成长管线观测；以过去60个交易日项目事件数量除以总资产衡量单位资产获得的成长项目强度，事件越多且相对资产规模越大，长期成长可见度越高。",
+      "formula": "SUM(PROJECT_APPROVAL_EVENT_FLAG, 60) / (TOTAL_ASSETS / 1000000000)",
+      "daily_update_variables": [
+        "PROJECT_APPROVAL_EVENT_FLAG"
+      ],
+      "daily_change_mechanism": "每个交易日新增的项目核准、开工、投产公告会改变60日滚动事件计数，从而改变信号；总资产仅在公告更新时变化。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确新机组核准并交由公司投资、建设及运营，形成未来装机容量和发电量增长，支撑长期盈利与现金流，传导链完整。核准公告和项目进展是每日可新增的事件观测，可构造事件驱动信号；不同公司项目核准、在建和投产进度不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "新核电机组核准并交由公司投资、建设及运营，形成未来装机容量和发电量增长，支撑长期盈利与现金流。",
+            "generalized_logic": "适用于具有项目核准、在建和投产管线的电力/公用事业公司；用每日新增核准、开工、投产事件和管线容量相对现有装机的比例衡量长期成长可见度。",
+            "removed_constraints": [
+              "解除仅限中国核电具体机组和核电行业的限制，因为机制是项目核准到装机增长的传导，可迁移至其他具有项目审批管线的电力企业。",
+              "解除仅限2026年7月国常会案例的限制，保留核准事件作为驱动。"
+            ],
+            "retained_constraints": [
+              "必须保留项目核准/开工/投产事件本身，不能删除事件只用静态装机。",
+              "必须能获得公司负责投资、建设及运营管理的项目信息，否则无法映射到公司。"
+            ],
+            "proxies": [
+              "每日公告中的核准、开工、投产事件可作为核心信号；在建工程和固定资产可辅助验证，但滞后。",
+              "管线容量/现有装机比例可作为成长暴露代理，但需注意项目周期和资本开支约束。"
+            ],
+            "daily_driver": "每日新增的项目核准、开工、投产公告及公司负责项目数量。",
+            "cross_section": "各公司每日新增核准/开工/投产项目数量、管线容量相对现有装机比例和项目类型不同，形成截面差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"事件标志仅用“核准|开工|投产”正则匹配全部重大事件内容，未排除非项目类核准/开工/投产，也未区分无法识别内容与无事件，可能错误计入或置零；应按项目相关事件类型或更明确的内容/类别规则识别，无法识别的按缺失处理。；资产负债表口径使用硬编码 statement_type 编码（408001000 等）猜测合并/母公司含义，数据口径未提供该映射，可能误选或误删总资产记录；应仅依据已确认的报表口径规则选择，无法确认该映射时不要猜测编码。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"事件标志仅用“核准|开工|投产”正则匹配全部重大事件内容，未排除非项目类核准/开工/投产，也未区分无法识别内容与无事件，可能错误计入或置零；应按项目相关事件类型或更明确的内容/类别规则识别，无法识别的按缺失处理。\", \"资产负债表口径使用硬编码 statement_type 编码（408001000 等）猜测合并/母公司含义，数据口径未提供该映射，可能误选或误删总资产记录；应仅依据已确认的报表口径规则选择，无法确认该映射时不要猜测编码。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "资产负债表按 (actual_ann_dt, instrument) 去重时以 statement_type 编码字典序最小作为选取依据，未区分合并报表与母公司报表；若同一公告日存在多种报表类型，可能误取母公司总资产，导致分母口径错误。应显式选取合并报表（或定义指定的报表类型）的总资产作为 TOTAL_ASSETS，而非依赖编码排序任意选取。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareBalanceSheet 的 statement_type 冲突处理过于激进：Wind 同一报告期、同一公告日通常同时披露合并报表与母公司报表，两者 tot_assets 不同。当前逻辑（先按 statement_type 分组，再按 instrument+actual_ann_dt 汇总时发现 nunique>1 即置 NaN）会把这类正常记录整体判为缺失，导致绝大多数股票的 TOTAL_ASSETS 变为 NaN、因子近乎全为空。应按合并报表口径选定 tot_assets（或使用明确可依据的 statement_type 取数规则）后再做同键去重，而不是将多报表类型的正常情形整体剔除；若确实无法确定 statement_type 映射，应据此上报映射问题而非静默清零。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "BuybackAnnouncementSignal",
+      "entity": "具备公告披露数据的A股股票",
+      "family": "CorporateActionSignal",
+      "logic": "原文判断公司拟回购股份用于股权激励，体现内部经营优化和中长期价值信心，对股价形成信号与资金面支撑。回购公告是每日可新增的事件观测；以过去20个交易日是否存在股份回购公告作为信号，存在回购公告的公司在事件窗口内具有正向信号暴露。",
+      "formula": "MAX(BUYBACK_ANNOUNCEMENT_FLAG, 20)",
+      "operators": {
+        "MAX": "按股票分组，对过去20个交易日（含观察日）的BUYBACK_ANNOUNCEMENT_FLAG取最大值；min_periods=1；不足20日按实际可得日计算；缺失公告日按0处理仅当该股有公告表覆盖，否则缺失。"
+      },
+      "inputs": {
+        "BUYBACK_ANNOUNCEMENT_FLAG": "个股日度事件标志，1表示当日披露股份回购或回购用于股权激励的公告，0表示无；来源为公告信息表，按披露日期对齐；缺失处理见假设。"
+      },
+      "daily_update_variables": [
+        "BUYBACK_ANNOUNCEMENT_FLAG"
+      ],
+      "daily_change_mechanism": "每个交易日新增回购公告使标志为1，并在20个交易日内保持；窗口外回落为0。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；20个交易日滚动最大值；公告按披露日期对齐；2020-01-01前不读取。",
+      "comparison": "过去20个交易日是否存在股份回购公告；1表示存在，0表示不存在。",
+      "expected_direction": 1,
+      "assumptions": [
+        "以公告事件存在性代理回购信号强度；未使用回购金额和价格上限，因Wind索引无结构化回购字段。",
+        "20日窗口为研究约定；公告文本识别可能遗漏或误判。",
+        "事件标志不区分回购用于股权激励还是其他用途，若公告栏目可区分则优先股权激励用途。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareAnnInf",
+          "requirements": [
+            "个股公告标题、公告栏目、披露日期、证券代码；识别股份回购及用于股权激励的公告，构造日度事件标志。"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s34",
+          "line_start": 98,
+          "line_end": 98,
+          "quote": "公司拟回购股份 1~2 亿元用于股权激励。董事会提议以自有资金和自筹资金回购股份 751~1,502 万股，占总股本 0.04~0.07%，回购价格上限为 13.31 元/股，我们认为市场化交易电价阶段性承压，但公司持有国内优质核电资产，重视公司内部经营优化，中长期稳健成长与充裕现金流价值不变。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确公司以自有资金和自筹资金回购股份用于股权激励，体现内部经营优化和中长期价值信心，对股价形成信号与资金面支撑，传导链完整。回购公告和回购进度是每日可新增的事件观测，可构造事件驱动信号；不同公司回购规模、占总股本比例和价格上限空间不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "公司以自有资金和自筹资金回购股份用于股权激励，体现内部经营优化和中长期价值信心，对股价形成信号与资金面支撑。",
+            "generalized_logic": "适用于发布股份回购并用于股权激励的上市公司；用每日新增回购公告、回购金额/股数占总股本比例和回购价格上限相对现价衡量信号强度。",
+            "removed_constraints": [
+              "解除仅限中国核电的限制，因为回购信号和资金面支撑机制可迁移至其他发布回购公告的上市公司。",
+              "解除仅限1~2亿元和751~1,502万股的具体规模限制，保留回购规模相对总股本的比例作为强度条件。"
+            ],
+            "retained_constraints": [
+              "必须保留回购事件本身，不能删除事件只用静态股本或激励计划。",
+              "必须能获得回购金额、回购股数、占总股本比例和价格上限等公告信息，否则无法构造信号。"
+            ],
+            "proxies": [
+              "每日回购公告和回购进度公告可作为核心信号；回购金额/总市值、回购股数/总股本可作为强度代理。",
+              "股权激励计划公告可辅助验证，但单独使用可能偏离回购信号。"
+            ],
+            "daily_driver": "每日新增的股份回购公告、回购进度公告及回购金额/股数/价格上限信息。",
+            "cross_section": "各公司每日新增回购规模占总股本比例、回购价格上限相对现价的空间和是否用于股权激励不同，形成截面差异。"
+          }
+        }
+      ],
+      "definition_sha256": "a99761b9b411f6116dafec38b070f6567b49566d5d8b6609f630e48de170b4e8",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BuybackAnnouncementSignal",
+            "entity": "具备公告披露数据的A股股票",
+            "family": "CorporateActionSignal",
+            "logic": "原文判断公司拟回购股份用于股权激励，体现内部经营优化和中长期价值信心，对股价形成信号与资金面支撑。回购公告是每日可新增的事件观测；以过去20个交易日是否存在股份回购公告作为信号，存在回购公告的公司在事件窗口内具有正向信号暴露。",
+            "formula": "MAX(BUYBACK_ANNOUNCEMENT_FLAG, 20)",
+            "operators": {
+              "MAX": "按股票分组，对过去20个交易日（含观察日）的BUYBACK_ANNOUNCEMENT_FLAG取最大值；min_periods=1；不足20日按实际可得日计算；缺失公告日按0处理仅当该股有公告表覆盖，否则缺失。"
+            },
+            "inputs": {
+              "BUYBACK_ANNOUNCEMENT_FLAG": "个股日度事件标志，1表示当日披露股份回购或回购用于股权激励的公告，0表示无；来源为公告信息表，按披露日期对齐；缺失处理见假设。"
+            },
+            "daily_update_variables": [
+              "BUYBACK_ANNOUNCEMENT_FLAG"
+            ],
+            "daily_change_mechanism": "每个交易日新增回购公告使标志为1，并在20个交易日内保持；窗口外回落为0。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；20个交易日滚动最大值；公告按披露日期对齐；2020-01-01前不读取。",
+            "comparison": "过去20个交易日是否存在股份回购公告；1表示存在，0表示不存在。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以公告事件存在性代理回购信号强度；未使用回购金额和价格上限，因Wind索引无结构化回购字段。",
+              "20日窗口为研究约定；公告文本识别可能遗漏或误判。",
+              "事件标志不区分回购用于股权激励还是其他用途，若公告栏目可区分则优先股权激励用途。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "个股公告标题、公告栏目、披露日期、证券代码；识别股份回购及用于股权激励的公告，构造日度事件标志。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "a99761b9b411f6116dafec38b070f6567b49566d5d8b6609f630e48de170b4e8"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_fcode",
+                  "n_info_ftxt"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _parse_date_series(series: pd.Series) -> pd.Series:\n    \"\"\"将 Wind 日期列解析为规范化的日频时间戳。\"\"\"\n    if pd.api.types.is_datetime64_any_dtype(series):\n        return series.dt.normalize()\n\n    s = series.astype(\"string\").str.strip()\n    s = s.str.replace(r\"\\.0$\", \"\", regex=True)\n\n    result = pd.Series(pd.NaT, index=s.index, dtype=\"datetime64[ns]\")\n    formats = [\n        \"%Y%m%d\",\n        \"%Y-%m-%d\",\n        \"%Y/%m/%d\",\n        \"%Y-%m-%d %H:%M:%S\",\n        \"%Y/%m/%d %H:%M:%S\",\n    ]\n    for fmt in formats:\n        mask = result.isna() & s.notna()\n        if not mask.any():\n            break\n        parsed = pd.to_datetime(s[mask], format=fmt, errors=\"coerce\")\n        result.loc[mask] = parsed\n    return result.dt.normalize()\n\n\ndef _empty_output() -> pd.DataFrame:\n    \"\"\"返回符合因子输出格式的空表。\"\"\"\n    return pd.DataFrame(\n        {\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"instrument\": pd.Series(dtype=\"object\"),\n            \"factor\": pd.Series(dtype=\"float64\"),\n        }\n    )\n\n\ndef compute_BuybackAnnouncementSignal(df):\n    \"\"\"\n    计算回购公告信号因子 BuybackAnnouncementSignal。\n\n    因子定义：\n    - 从 AShareAnnInf 中识别公告标题包含“回购”的股份回购公告；\n    - 公告按披露日期对齐到其后的首个交易日；\n    - 对每只股票构造日度 BUYBACK_ANNOUNCEMENT_FLAG，公告日取 1，其余有公告覆盖的交易日取 0；\n    - 按股票分组，对过去 20 个交易日（含观察日）的标志取滚动最大值，min_periods=1；\n    - 股票在首次出现公告前视为尚未形成公告覆盖，因子保留缺失值；\n    - 仅输出 2020-01-01 起的 A 股交易日。\n    \"\"\"\n    required_columns = {\n        \"AShareAnnInf\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"n_info_title\",\n            \"n_info_fcode\",\n            \"n_info_ftxt\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表和字段是否齐备。\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少输入表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise KeyError(f\"输入表 {table} 缺少字段: {missing}\")\n\n    # 使用独立副本，保持传入数据不变。\n    ann = df[\"AShareAnnInf\"][required_columns[\"AShareAnnInf\"]].copy()\n    cal = df[\"AShareCalendar\"][required_columns[\"AShareCalendar\"]].copy()\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 构建交易日序列。\n    cal[\"trade_days\"] = _parse_date_series(cal[\"trade_days\"])\n    cal = cal.dropna(subset=[\"trade_days\"]).drop_duplicates(subset=[\"trade_days\"])\n    cal = cal[cal[\"trade_days\"] >= start_date].sort_values(\"trade_days\").reset_index(drop=True)\n    if cal.empty:\n        return _empty_output()\n\n    trade_days_index = pd.DatetimeIndex(cal[\"trade_days\"], name=\"date\")\n\n    # 解析公告日期，并限制在 2020-01-01 及以后。\n    ann[\"ann_dt\"] = _parse_date_series(ann[\"ann_dt\"])\n    ann = ann.dropna(subset=[\"ann_dt\", \"s_info_windcode\"]).copy()\n    ann = ann[ann[\"ann_dt\"] >= start_date].copy()\n    if ann.empty:\n        return _empty_output()\n\n    ann[\"s_info_windcode\"] = ann[\"s_info_windcode\"].astype(\"string\").astype(str)\n    instruments = sorted(ann[\"s_info_windcode\"].dropna().unique().tolist())\n    if not instruments:\n        return _empty_output()\n\n    # 以公告标题中的“回购”作为可判定的文本事件信号。\n    # 不使用 n_info_fcode 猜测枚举含义；标题可识别时优先使用标题文本。\n    title = ann[\"n_info_title\"].astype(\"string\")\n    is_buyback = title.str.contains(\"回购\", na=False)\n\n    buyback_events = ann.loc[is_buyback, [\"ann_dt\", \"s_info_windcode\"]].copy()\n    buyback_events = buyback_events.dropna().drop_duplicates()\n    buyback_events = buyback_events.rename(\n        columns={\"ann_dt\": \"event_date\", \"s_info_windcode\": \"instrument\"}\n    )\n\n    # 构造“交易日 × 股票”的事件标志矩阵。\n    if buyback_events.empty:\n        flag_matrix = pd.DataFrame(\n            0, index=trade_days_index, columns=instruments, dtype=\"int8\"\n        )\n    else:\n        trade_cal = pd.DataFrame({\"trade_days\": trade_days_index})\n\n        # merge_asof 双方必须先按时间键全局升序排列。\n        buyback_events = buyback_events.sort_values(\n            [\"event_date\", \"instrument\"]\n        ).reset_index(drop=True)\n        trade_cal = trade_cal.sort_values([\"trade_days\"]).reset_index(drop=True)\n\n        # 将非交易日公告对齐到其后的首个交易日。\n        mapped = pd.merge_asof(\n            buyback_events,\n            trade_cal,\n            left_on=\"event_date\",\n            right_on=\"trade_days\",\n            direction=\"forward\",\n        )\n        mapped = mapped.dropna(subset=[\"trade_days\"])\n\n        if mapped.empty:\n            flag_matrix = pd.DataFrame(\n                0, index=trade_days_index, columns=instruments, dtype=\"int8\"\n            )\n        else:\n            event_flag = mapped[[\"trade_days\", \"instrument\"]].drop_duplicates()\n            event_flag = event_flag.rename(columns={\"trade_days\": \"date\"})\n            event_flag[\"flag\"] = 1\n\n            flag_matrix = event_flag.pivot(\n                index=\"date\", columns=\"instrument\", values=\"flag\"\n            )\n            flag_matrix = flag_matrix.reindex(\n                index=trade_days_index, columns=instruments, fill_value=0\n            )\n            flag_matrix = flag_matrix.fillna(0).astype(\"int8\")\n            flag_matrix.index.name = \"date\"\n\n    flag_matrix.index.name = \"date\"\n\n    # 每只股票的公告覆盖起点：首次出现公告的日期。\n    # 覆盖起点之前保留 NaN，覆盖起点之后缺失公告日按 0 处理。\n    first_ann = ann.groupby(\"s_info_windcode\")[\"ann_dt\"].min().reindex(instruments)\n    coverage = (\n        flag_matrix.index.to_numpy()[:, None]\n        >= first_ann.to_numpy()[None, :]\n    )\n    flag_matrix = flag_matrix.where(coverage)\n    flag_matrix.index.name = \"date\"\n\n    # 过去 20 个交易日滚动最大值，含观察日，min_periods=1。\n    factor_matrix = flag_matrix.rolling(window=20, min_periods=1).max()\n\n    out = factor_matrix.reset_index().melt(\n        id_vars=\"date\",\n        var_name=\"instrument\",\n        value_name=\"factor\",\n    )\n    out = out[[\"date\", \"instrument\", \"factor\"]]\n    out[\"instrument\"] = out[\"instrument\"].astype(str)\n    out[\"factor\"] = pd.to_numeric(out[\"factor\"], errors=\"coerce\").astype(\"float64\")\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareAnnInf",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "n_info_title",
+              "n_info_fcode",
+              "n_info_ftxt"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.n_info_title AS \"n_info_title\",\n    w.n_info_fcode AS \"n_info_fcode\",\n    w.n_info_ftxt AS \"n_info_ftxt\"\nFROM AShareAnnInf w\nWHERE w.ann_dt >= DATE '2020-01-01';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [
+          "L142 PD010 `.pivot_table` is preferred to `.pivot` or `.unstack`; provides same functionality"
+        ],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "6_399560_1788172984000_1099703592910842991.md",
+      "code_file": "BuybackAnnouncementSignal.py",
+      "sql_file": "BuybackAnnouncementSignal.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "05a4ec20265c6782d9a72caf71133e7f20ec7f8308ceff419ff30c2f0f00619c",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T072143_881013Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "05a4ec20265c6782d9a72caf71133e7f20ec7f8308ceff419ff30c2f0f00619c",
+    "source_line_count": 520,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 7,
+    "Semantic_Review": 7
+  },
+  "generation_completed": true,
+  "source_report": "6_399560_1788172984000_1099703592910842991.md",
+  "source_index": 332
+}

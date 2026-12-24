@@ -1,0 +1,791 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 17,
+    "reviewed": 4,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 16,
+    "started": 1797658640.7851944,
+    "tokens": "输入 144,861  输出 368,915  合计 513,776"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "隆盛科技持有的奇瑞汽车股票（交易性金融资产）",
+      "mechanism": "奇瑞汽车股价下跌会减少交易性金融资产公允价值变动收益，直接拖累归母净利润和净利率；股价上涨则形成利润弹性。",
+      "causal_chain": "投资判断：公司利润受奇瑞汽车股价波动影响；传导路径：奇瑞汽车股价→交易性金融资产公允价值变动收益→归母净利润/净利率；预期含义：股价下跌时盈利承压，股价上涨时盈利改善。",
+      "observable_variables": [
+        "奇瑞汽车股票价格",
+        "交易性投资余额",
+        "公允价值变动收益",
+        "归母净利润",
+        "净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s3"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将奇瑞汽车股价下跌与交易性金融资产公允价值变动收益、归母净利润和净利率下降相连，属于可检验的持有上市股权公允价值变动影响利润的机制；若奇瑞汽车股票有真实日频价格且持仓/公允价值披露可得，可用每日股价变动构造信号。",
+      "generalization": {
+        "core_mechanism": "持有上市股权的公允价值变动收益随被投资公司股价变化，进而影响归母净利润和净利率。",
+        "generalized_logic": "推广到所有将上市股权计入交易性金融资产且披露持仓/公允价值敞口的公司；个股信号为被投资股票日收益乘以持仓市值相对净利润或净资产的敞口。",
+        "removed_constraints": [
+          "解除隆盛科技和奇瑞汽车这一具体公司对，因为机制是持有上市股权的公允价值变动，不依赖特定公司名称。",
+          "解除单一行业限制，只要存在交易性金融资产中的上市股权即可。"
+        ],
+        "retained_constraints": [
+          "被投资股票须有真实日频交易价格。",
+          "公司须披露或可合理估计该交易性金融资产的持仓市值/公允价值敞口。",
+          "该资产按公允价值计量且变动计入当期损益。"
+        ],
+        "proxies": [
+          "以被投资股票日收益率作为公允价值变动的日频代理；以交易性金融资产期末余额/归母净利润或净资产作为敞口代理。局限：持仓变动、对冲、会计分类和披露时点会造成误差；若被投资股票停牌或未上市则失效。"
+        ],
+        "daily_driver": "被投资上市股票的每日价格收益率。",
+        "cross_section": "不同公司持有不同被投资股票、不同持仓市值相对净利润/净资产的敞口，导致同日公允价值变动收益对利润的敏感度不同。"
+      }
+    },
+    {
+      "entity": "隆盛科技商用车EGR及天然气系列配套产品",
+      "mechanism": "清洁能源系列产品规模化落地，天然气重卡等销量增长带动EGR阀、天然气喷射气轨总成等核心部件销量攀升，形成商用车板块业绩增量。",
+      "causal_chain": "投资判断：商用车清洁能源产品是核心业绩增量；传导路径：天然气重卡/清洁能源商用车销量或渗透率提升→EGR阀、天然气喷射气轨总成需求增加→公司商用车板块收入增长；预期含义：清洁能源商用车放量时公司盈利受益。",
+      "observable_variables": [
+        "天然气重卡销量",
+        "天然气重卡渗透率",
+        "商用车清洁能源系列产品销量",
+        "EGR阀销量",
+        "天然气喷射气轨总成销量",
+        "商用车板块收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文论证天然气重卡等清洁能源商用车放量带动EGR阀、天然气喷射气轨总成等核心部件需求，进而形成商用车板块收入增量，具备投资判断和传导机制；日频可用天然气价格等燃料经济性代理，截面可用公司天然气重卡零部件收入敞口区分。",
+      "generalization": {
+        "core_mechanism": "清洁能源商用车（尤其天然气重卡）销量/渗透率提升，带动EGR阀、天然气喷射气轨总成等核心部件需求，进而提升相关公司商用车板块收入。",
+        "generalized_logic": "推广到为天然气重卡及清洁能源商用车提供EGR、燃气供给系统等零部件的公司；用天然气价格变化作为天然气重卡燃料经济性和需求驱动代理，乘以公司相关收入敞口构造截面信号。",
+        "removed_constraints": [
+          "解除隆盛科技这一特定公司限制，机制可复用于其他天然气重卡零部件供应商。",
+          "解除仅限商用车EGR的表述，保留清洁能源商用车核心部件需求这一业务口径。"
+        ],
+        "retained_constraints": [
+          "公司须有天然气重卡/清洁能源商用车相关零部件收入或可识别的业务敞口。",
+          "天然气重卡需求须对燃料成本或清洁能源经济性敏感。",
+          "日频代理须与天然气重卡需求驱动直接相关。"
+        ],
+        "proxies": [
+          "以每日天然气价格变化作为天然气重卡燃料经济性代理；以公司天然气重卡/清洁能源商用车零部件收入占营收比重作为敞口代理。局限：气价下跌也可能反映需求走弱，政策、加气站基础设施和排放法规会改变弹性；若公司缺乏相关收入披露则失效。"
+        ],
+        "daily_driver": "每日天然气价格变化（以及可选的每日能源/燃料成本相对柴油的变化）。",
+        "cross_section": "不同公司天然气重卡零部件收入占比、产品结构和客户结构不同，对天然气重卡需求变化的敏感度不同。"
+      }
+    },
+    {
+      "entity": "隆盛科技铁芯业务",
+      "mechanism": "铁芯业务产能利用率较低，且受成本和价格双重压力，导致盈利预测下调；该业务拖累整体毛利率和归母净利润。",
+      "causal_chain": "投资判断：铁芯业务是盈利拖累项；传导路径：铁芯产能利用率低+原材料成本/产品价格压力→单位成本高/毛利率承压→归母净利润预测下调→估值压力；预期含义：产能利用率和价格改善时盈利有修复空间。",
+      "observable_variables": [
+        "铁芯产能利用率",
+        "原材料成本",
+        "产品价格",
+        "铁芯毛利率",
+        "归母净利润预测",
+        "PE"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确铁芯业务受产能利用率偏低及成本、价格双重压力，拖累毛利率和归母净利润预测；原材料成本可用每日钢材等商品价格变化代理，截面可用公司铁芯/冲压件收入敞口和原材料成本占比区分敏感度。",
+      "generalization": {
+        "core_mechanism": "铁芯等零部件业务在产能利用率偏低时，原材料成本上升和产品价格压力会压缩单位毛利，拖累归母净利润和估值。",
+        "generalized_logic": "推广到具有铁芯、冲压件等金属零部件业务且披露收入与成本敞口的公司；以每日钢材/有色金属价格变化乘以原材料成本敞口和业务收入占比构造截面信号。",
+        "removed_constraints": [
+          "解除隆盛科技这一特定公司限制，机制可复用于其他铁芯/冲压件金属零部件制造商。",
+          "解除仅限铁芯业务的表述，保留金属零部件成本压力和低利用率拖累盈利的业务口径。"
+        ],
+        "retained_constraints": [
+          "公司须有可识别的铁芯/冲压件等金属零部件业务收入或成本敞口。",
+          "原材料成本须是营业成本的重要组成且价格可日频观测。",
+          "低产能利用率和价格压力须能传导至毛利率和利润。"
+        ],
+        "proxies": [
+          "以每日钢材/有色金属价格指数变化作为原材料成本压力代理；以原材料成本/营业成本、铁芯或冲压件收入/营收作为敞口代理。局限：产能利用率、产品价格、套期保值和成本转嫁能力为低频或不可日频观测，代理会低估或高估实际盈利敏感度。"
+        ],
+        "daily_driver": "每日钢材及有色金属等原材料价格变化。",
+        "cross_section": "不同公司铁芯/冲压件收入占比、原材料成本占营业成本比重、产能利用率和成本转嫁能力不同，导致同日原材料价格冲击对毛利率和利润的影响不同。"
+      }
+    },
+    {
+      "entity": "隆盛科技成本端（原材料成本）",
+      "mechanism": "原材料成本上升会压缩毛利率和净利率，进而影响归母净利润。",
+      "causal_chain": "投资判断：原材料价格是盈利风险；传导路径：原材料价格上涨→营业成本上升→毛利率/净利率下降→归母净利润承压；预期含义：成本上行期盈利波动加大。",
+      "observable_variables": [
+        "原材料价格",
+        "营业成本",
+        "毛利率",
+        "净利率",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s27"
+        },
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0015",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确原材料成本上升会压缩毛利率和净利率并影响归母净利润，具备成本传导投资机制；原材料价格有真实日频商品价格来源，截面可用公司原材料成本占营业成本或营收的敞口区分敏感度。",
+      "generalization": {
+        "core_mechanism": "原材料价格上升推高营业成本，压缩毛利率和净利率，进而拖累归母净利润。",
+        "generalized_logic": "推广到原材料成本占比较高的汽车零部件及制造业公司；以每日钢材、铜、铝等商品价格变化乘以公司原材料成本敞口构造截面信号。",
+        "removed_constraints": [
+          "解除隆盛科技这一特定公司限制，机制可复用于其他原材料成本敏感型制造企业。",
+          "解除单一原材料品种限制，按公司实际成本结构选择对应商品价格。"
+        ],
+        "retained_constraints": [
+          "公司须披露或可合理估计原材料成本占营业成本/营收的比重。",
+          "所用原材料须有真实日频价格。",
+          "原材料价格变化须能部分传导至营业成本和利润率。"
+        ],
+        "proxies": [
+          "以每日钢材、铜、铝等商品价格指数变化作为原材料成本冲击代理；以原材料成本/营业成本或营收作为敞口代理。局限：库存、套期保值、采购长协和产品提价会削弱短期传导；若公司成本结构披露不足则失效。"
+        ],
+        "daily_driver": "每日主要原材料商品价格变化。",
+        "cross_section": "不同公司原材料成本占比、原材料品种结构、库存和套保策略、成本转嫁能力不同，导致同日原材料价格冲击对毛利率和利润的影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "国内乘用车市场规模同比承压，但优质客户海外出口业务高速放量及前瞻产业布局，使乘用车EGR系统、冷却器销售规模保持平稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文的乘用车EGR/冷却器销售平稳依赖国内乘用车需求与客户海外出口量，但出口量、客户海外业务量和乘用车销量均非每日新增观测，无法用真实日频数据刻画该机制；只能依赖月度或季度数据，不能形成每日截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司在商用车清洁能源产品之外同步拓展发电机组配套市场，形成新赛道突破和多点增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "发电机组配套业务拓展、客户数和订单是低频或事件披露信息，原文未给出可每日更新的观测；无法用真实日频数据构造该新赛道放量信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "取得联合汽车电子半总成项目定点，项目周期3年、生命周期内预计总营收约20亿元，并于2026Q3量产，带来中期收入增量；定点落地后同步带动铁芯、冲压件等上下游全链条零部件配套供货。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "半总成定点、项目周期和2026Q3量产属于事件驱动和项目进度信息，不是每日新增观测；生命周期营收和配套供货量也缺乏日频披露，无法构造日频截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "2027年半总成产能预计达60-70万套，产能扩张支撑定点项目及客户拓展后的交付能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "半总成产能60-70万套是年度产能规划，产能利用率和资本开支为低频数据，无法用每日新增观测刻画产能扩张对交付和收入的影响。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "公司打通从铁芯、铜排、平衡盘等冲压零部件，到轴件、铸铝转子、绕组成型，直至半总成集成的全流程制造工艺，依托核心零部件自主生产削减物流与包装综合成本，强化成本竞争力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "全流程制造带来的物流、包装和单位成本优势主要体现于季度毛利率和成本结构，原文未提供可每日更新的成本优势观测；无法构造日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司布局低轨卫星，产品覆盖卫星太阳翼铰链、驱动组件、压紧释放机构、姿态控制机构、天线展开机构等；低轨卫星发射和星座建设带动配套需求，公司与银河航天深化合作并持续拓展产品品类。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "低轨卫星发射数量、星座建设进度和公司配套品类属于事件或项目披露信息，不是每日新增观测；无法用真实日频数据构造商业航天配套需求信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "公司持续加大商业航天方向产能建设，规划2026年底形成对应200-250颗卫星的年度配套产能，产能先行支撑商业航天订单放量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "2026年底形成200-250颗卫星/年配套产能是产能规划，产能建设进度和资本开支为低频数据，无法用每日新增观测刻画产能落地对订单和收入的支撑。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "公司布局火箭发动机高温合金控制阀精加工、航天地面配套装备制造，完善商业航天产业链配套能力，拓展业务边界。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "火箭发动机高温合金控制阀精加工、航天地面配套装备等新方向依赖客户导入和订单披露，属于事件型低频信息，缺乏每日新增观测，无法构造日频因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "公司重点布局人形机器人，已对接多家头部整机厂并完成产品测试、获取定点对接；切入吉利等车企人形机器人、智能制造产线项目，实现下肢关节模组定点；2026/2027年谐波减速器年产能规划20/50万台，产能释放支撑订单。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "人形机器人整机厂对接、产品测试、定点及谐波减速器产能规划均为事件或低频项目信息，不是每日新增观测；无法用真实日频数据构造机器人核心部件需求信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "机器人已实现转子铁芯精密抓取等内部制造场景初步工业化落地，并联动博世动力、宝钢股份聚焦汽车制造、绿色冶金推进规模化工业落地；整机核心谐波减速器由子公司蔚瀚智能自主配套，形成“核心部件-整机-场景落地”完整产业闭环。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "内部制造场景落地、外部工业场景合作、整机集成与连续作业测试属于项目进度和事件披露，缺乏每日新增观测；无法构造日频截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "公司形成EGR巩固基本盘、新能源及精密零部件中期增长、商业航天和人形机器人长期新引擎的三维驱动格局，短中长期协同联动、梯次发力；业务结构决定增长持续性和估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "EGR、新能源及精密零部件、商业航天、人形机器人多业务梯次发力属于业务组合和长期增长结构判断，各板块收入占比和增速为低频财务数据，缺乏每日新增观测，无法构造日频截面因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "宏观经济周期波动和下游需求变化会影响公司订单、产能利用率和营收增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "宏观经济和下游汽车/商用车需求变化主要对应月度或季度销量、订单和产能利用率数据，缺乏与机制直接相关的每日新增观测；无法用真实日频数据构造需求周期截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "新业务不及预期会削弱长期增长引擎，并影响盈利预测和估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "新业务定点、量产进度和新业务收入属于事件或低频项目披露，不是每日新增观测；无法用真实日频数据刻画新业务兑现度对盈利预测和估值的影响。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "清洁能源系列产品规模化落地，天然气重卡等销量增长带动EGR阀、天然气喷射气轨总成等核心部件销量攀升，形成商用车板块业绩增量。",
+      "reason": "Wind A股表索引未提供日频天然气价格或产品级天然气重卡零部件收入敞口；AShareSalesSegment仅能提供低频业务构成，无法在不虚构数据的情况下构造每日天然气重卡需求冲击与个股敞口相乘的截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文论证天然气重卡等清洁能源商用车放量带动EGR阀、天然气喷射气轨总成等核心部件需求，进而形成商用车板块收入增量，具备投资判断和传导机制；日频可用天然气价格等燃料经济性代理，截面可用公司天然气重卡零部件收入敞口区分。",
+          "generalization": {
+            "core_mechanism": "清洁能源商用车（尤其天然气重卡）销量/渗透率提升，带动EGR阀、天然气喷射气轨总成等核心部件需求，进而提升相关公司商用车板块收入。",
+            "generalized_logic": "推广到为天然气重卡及清洁能源商用车提供EGR、燃气供给系统等零部件的公司；用天然气价格变化作为天然气重卡燃料经济性和需求驱动代理，乘以公司相关收入敞口构造截面信号。",
+            "removed_constraints": [
+              "解除隆盛科技这一特定公司限制，机制可复用于其他天然气重卡零部件供应商。",
+              "解除仅限商用车EGR的表述，保留清洁能源商用车核心部件需求这一业务口径。"
+            ],
+            "retained_constraints": [
+              "公司须有天然气重卡/清洁能源商用车相关零部件收入或可识别的业务敞口。",
+              "天然气重卡需求须对燃料成本或清洁能源经济性敏感。",
+              "日频代理须与天然气重卡需求驱动直接相关。"
+            ],
+            "proxies": [
+              "以每日天然气价格变化作为天然气重卡燃料经济性代理；以公司天然气重卡/清洁能源商用车零部件收入占营收比重作为敞口代理。局限：气价下跌也可能反映需求走弱，政策、加气站基础设施和排放法规会改变弹性；若公司缺乏相关收入披露则失效。"
+            ],
+            "daily_driver": "每日天然气价格变化（以及可选的每日能源/燃料成本相对柴油的变化）。",
+            "cross_section": "不同公司天然气重卡零部件收入占比、产品结构和客户结构不同，对天然气重卡需求变化的敏感度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "铁芯业务产能利用率较低，且受成本和价格双重压力，导致盈利预测下调；该业务拖累整体毛利率和归母净利润。",
+      "reason": "Wind A股表索引未提供日频钢材或有色金属价格，铁芯产能利用率和产品价格也非日频可观测；仅用低频财务比率无法形成每日原材料成本冲击驱动的截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确铁芯业务受产能利用率偏低及成本、价格双重压力，拖累毛利率和归母净利润预测；原材料成本可用每日钢材等商品价格变化代理，截面可用公司铁芯/冲压件收入敞口和原材料成本占比区分敏感度。",
+          "generalization": {
+            "core_mechanism": "铁芯等零部件业务在产能利用率偏低时，原材料成本上升和产品价格压力会压缩单位毛利，拖累归母净利润和估值。",
+            "generalized_logic": "推广到具有铁芯、冲压件等金属零部件业务且披露收入与成本敞口的公司；以每日钢材/有色金属价格变化乘以原材料成本敞口和业务收入占比构造截面信号。",
+            "removed_constraints": [
+              "解除隆盛科技这一特定公司限制，机制可复用于其他铁芯/冲压件金属零部件制造商。",
+              "解除仅限铁芯业务的表述，保留金属零部件成本压力和低利用率拖累盈利的业务口径。"
+            ],
+            "retained_constraints": [
+              "公司须有可识别的铁芯/冲压件等金属零部件业务收入或成本敞口。",
+              "原材料成本须是营业成本的重要组成且价格可日频观测。",
+              "低产能利用率和价格压力须能传导至毛利率和利润。"
+            ],
+            "proxies": [
+              "以每日钢材/有色金属价格指数变化作为原材料成本压力代理；以原材料成本/营业成本、铁芯或冲压件收入/营收作为敞口代理。局限：产能利用率、产品价格、套期保值和成本转嫁能力为低频或不可日频观测，代理会低估或高估实际盈利敏感度。"
+            ],
+            "daily_driver": "每日钢材及有色金属等原材料价格变化。",
+            "cross_section": "不同公司铁芯/冲压件收入占比、原材料成本占营业成本比重、产能利用率和成本转嫁能力不同，导致同日原材料价格冲击对毛利率和利润的影响不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0015",
+      "mechanism": "原材料成本上升会压缩毛利率和净利率，进而影响归母净利润。",
+      "reason": "Wind A股表索引未提供日频原材料商品价格，原材料成本占比和毛利率为低频披露；缺少与原文机制直接相关的真实日频观测，无法构造每日原材料价格冲击乘以个股成本敞口的可排序信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0015",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确原材料成本上升会压缩毛利率和净利率并影响归母净利润，具备成本传导投资机制；原材料价格有真实日频商品价格来源，截面可用公司原材料成本占营业成本或营收的敞口区分敏感度。",
+          "generalization": {
+            "core_mechanism": "原材料价格上升推高营业成本，压缩毛利率和净利率，进而拖累归母净利润。",
+            "generalized_logic": "推广到原材料成本占比较高的汽车零部件及制造业公司；以每日钢材、铜、铝等商品价格变化乘以公司原材料成本敞口构造截面信号。",
+            "removed_constraints": [
+              "解除隆盛科技这一特定公司限制，机制可复用于其他原材料成本敏感型制造企业。",
+              "解除单一原材料品种限制，按公司实际成本结构选择对应商品价格。"
+            ],
+            "retained_constraints": [
+              "公司须披露或可合理估计原材料成本占营业成本/营收的比重。",
+              "所用原材料须有真实日频价格。",
+              "原材料价格变化须能部分传导至营业成本和利润率。"
+            ],
+            "proxies": [
+              "以每日钢材、铜、铝等商品价格指数变化作为原材料成本冲击代理；以原材料成本/营业成本或营收作为敞口代理。局限：库存、套期保值、采购长协和产品提价会削弱短期传导；若公司成本结构披露不足则失效。"
+            ],
+            "daily_driver": "每日主要原材料商品价格变化。",
+            "cross_section": "不同公司原材料成本占比、原材料品种结构、库存和套保策略、成本转嫁能力不同，导致同日原材料价格冲击对毛利率和利润的影响不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "ListedEquityFairValueEarningsExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "ListedEquityFairValueEarningsExposure",
+            "entity": "A股中持有以公允价值计量且其变动计入当期损益的上市股权，且披露持股数量、被投资股票日行情和归母净利润TTM的股票",
+            "family": "FairValueAccounting",
+            "logic": "公司持有上市股权并分类为交易性金融资产时，被投资股票每日价格变动会形成公允价值变动收益，直接进入归母净利润。个股差异来自其持有的被投资股票、持股数量以及归母净利润TTM规模：同等股价上涨下，持仓市值相对净利润越大的公司，盈利敏感度越高；股价下跌时则形成反向利润压力。",
+            "formula": "SAFE_DIVIDE(SUM_BY_STOCK(INVESTEE_DAILY_RETURN * INVESTEE_PRIOR_CLOSE_PRICE * HOLDING_QUANTITY), NET_PROFIT_TTM)",
+            "operators": {
+              "SAFE_DIVIDE": "分子除以分母；若分母小于等于0或缺失，则返回缺失；无窗口、无滞后。",
+              "SUM_BY_STOCK": "对同一股票同一交易日，按所有已披露的上市被投资股权持仓逐项求和；无窗口、无滞后；若没有持仓或任一持仓层字段缺失，则返回缺失。"
+            },
+            "inputs": {
+              "INVESTEE_DAILY_RETURN": "每只股票所持各上市被投资方的日收益率，小数，日频，由被投资方复权收盘价相对前收盘价计算；停牌或价格缺失时该持仓项缺失。",
+              "INVESTEE_PRIOR_CLOSE_PRICE": "每只股票所持各上市被投资方的前收盘价，元/股，日频，来自A股日行情；用于将日收益率还原为每股价格变动。",
+              "HOLDING_QUANTITY": "每只股票所持各上市被投资方的持股数量，股，低频披露，按观察日已公告的最近报告期数据对齐；未披露或无法识别为交易性金融资产时缺失。",
+              "NET_PROFIT_TTM": "每只股票最近披露的归母净利润TTM，元，低频，按观察日实际可得版本对齐；分母非正或缺失时该股票当日信号缺失。"
+            },
+            "daily_update_variables": [
+              "INVESTEE_DAILY_RETURN",
+              "INVESTEE_PRIOR_CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每个交易日，被投资上市股票的日收益率乘以前收盘价和持股数量，得到该持仓当日的公允价值变动损益；汇总所有持仓后除以最近披露的归母净利润TTM。即使持股数量和净利润TTM不变，新增的每日被投资股票价格变化仍会改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；被投资股票日收益为前一交易日收盘至当前交易日收盘；持股数量和归母净利润TTM按观察日已披露的最近报告期对齐，2020-01-01之前不读取。",
+            "comparison": "个股当日上市股权公允价值变动损益相对归母净利润TTM的比率；数值越高表示被投资股票上涨对归母净利润的正向敏感度越大，数值越低或为负表示下跌敏感度或负向敞口越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "上市股权须分类为交易性金融资产，且公允价值变动计入当期损益；若会计分类不同，则机制不适用。",
+              "持股数量、被投资方身份和期末账面价值须有可识别的披露；若仅披露交易性金融资产总额而无法拆分到具体上市被投资方，则该股票当日信号缺失。",
+              "归母净利润TTM须为正；若为零、负值或缺失，则比率无经济意义并设为缺失。",
+              "被投资股票日收益率使用复权价格计算，以降低拆股、分红等公司行为造成的伪价格变动；停牌日不填充。",
+              "多个上市股权持仓按简单加总处理，不假设公司进行对冲或存在抵消性头寸。",
+              "数据窗口不足、被投资股票未上市或2020-01-01之前的历史记录不参与计算，保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "被投资上市股票的日收盘价、前收盘价及复权因子，按A股交易日对齐；停牌日缺失，不向前填充。"
+                ]
+              },
+              {
+                "table": "AShareCapitalOperation",
+                "requirements": [
+                  "持有上市股权的被投资方、持股数量、期末账面价值、报告期和公告日期；仅取观察日已披露且可识别为交易性金融资产的上市股权。"
+                ]
+              },
+              {
+                "table": "AShareTTMHistory",
+                "requirements": [
+                  "归母净利润TTM，报告期和公告日期；按观察日实际可得版本对齐，不使用未来修正值。"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "交易性金融资产科目及附注，用于确认上市股权分类为以公允价值计量且其变动计入当期损益；仅作为适用条件，不进入公式。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "c70de7ee07bb45a63dd58d2c2eba863e15a924976d2ce5089b982dcb55bc4b09"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_preclose",
+                  "s_dq_adjfactor"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareCapitalOperation",
+                "columns": [
+                  "s_info_windcode",
+                  "s_capitaloperat_compwindcode",
+                  "s_capitaloperation_share",
+                  "s_capitaloperation_enddate",
+                  "ann_dt",
+                  "s_end_bal"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "net_profit_parent_comp_ttm"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "tradable_fin_assets"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ListedEquityFairValueEarningsExposure",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "FairValueAccounting",
+            "logic": "原文指出公司投资奇瑞汽车股票下跌导致归母净利润同比、环比大幅下滑，并将交易性投资、公允价值变动收益与归母净利润、净利率相连。对应机制是：当公司持有按公允价值计量且其变动计入当期损益的上市股权时，被投资股票每日价格变动会形成公允价值变动损益，并进入归母净利润。个股差异来自各公司是否持有此类上市股权、所持被投资方及其日收益率、持股比例、被投资方前收盘总市值，以及自身归母净利润TTM规模。同等股价冲击下，持仓市值相对归母净利润越大的公司，盈利敏感度越高；股价上涨形成正向利润弹性，股价下跌形成负向利润压力。",
+            "formula": "SAFE_DIVIDE(SUM_BY_STOCK(INVESTEE_DAILY_RETURN * INVESTEE_PRIOR_MARKET_CAP * HOLDING_RATIO), NET_PROFIT_PARENT_TTM)",
+            "operators": {
+              "SAFE_DIVIDE": "分子除以分母；若分母小于等于0或缺失，则返回缺失；无窗口、无滞后。",
+              "SUM_BY_STOCK": "按观测股票和交易日分组，对同一观测股票同一交易日所有已识别且字段完整、且属于以公允价值计量且其变动计入当期损益的A股上市股权持仓逐项求和；无窗口、无滞后；若没有适用持仓或任一已识别适用持仓的所需字段缺失，则返回缺失。"
+            },
+            "inputs": {
+              "INVESTEE_DAILY_RETURN": "每只观测股票所持各A股上市被投资方的日收益率，小数，日频；按被投资方复权收盘价相对前一交易日复权收盘价计算，停牌或价格缺失时该持仓项缺失。",
+              "INVESTEE_PRIOR_MARKET_CAP": "每只观测股票所持各A股上市被投资方在前一交易日收盘的总市值，元，日频；来自被投资方日行情估值指标，按观察日可得版本对齐；缺失时该持仓项缺失。",
+              "HOLDING_RATIO": "每只观测股票对所持各A股上市被投资方的持股比例，小数，低频披露；按观察日已公告的最近报告期或有效区间对齐；仅取可识别为以公允价值计量且其变动计入当期损益的上市股权；缺失时该持仓项缺失。",
+              "NET_PROFIT_PARENT_TTM": "每只观测股票最近披露的归母净利润TTM，元，低频；由最近四个单季归母净利润按观察日实际可得版本滚动求和，公告前不可用；分母小于等于0或缺失时当日信号缺失。"
+            },
+            "daily_update_variables": [
+              "INVESTEE_DAILY_RETURN",
+              "INVESTEE_PRIOR_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每个交易日，被投资上市股票的日收益率乘以其前收盘总市值和观测股票对该被投资方的持股比例，得到该持仓当日公允价值变动损益；汇总所有适用持仓后除以最近披露的归母净利润TTM。即使持股比例和净利润TTM不变，新增的每日被投资股票价格变化仍会改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，以A股交易日为观察日；被投资股票日收益为前一交易日收盘至当前交易日收盘；持股比例和归母净利润TTM按观察日已披露的最新可得版本对齐，2020-01-01之前不读取，窗口或基期不足时保留缺失。",
+            "comparison": "个股当日上市股权公允价值变动损益相对归母净利润TTM的比率；分子按被投资方日收益率乘以前收盘总市值和持股比例汇总，分母为个股自身归母净利润TTM。数值越高表示被投资股票上涨对归母净利润的正向冲击越大，数值越低或为负表示下跌敏感度或负向利润压力越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "上市股权须分类为交易性金融资产或以公允价值计量且其变动计入当期损益的金融资产；若仅披露交易性金融资产总额而无法对应到具体上市被投资方，则该股票当日信号缺失。",
+              "持股比例按最近披露值在观察日沿用，披露前不使用，披露后至下一披露前视为不变；报告期内增减持未及时反映会造成误差。",
+              "被投资方须为有A股日行情的上市公司；停牌、退市或价格缺失的持仓项按缺失处理；若任一已识别适用持仓缺失，则当日信号缺失，避免部分敞口口径。",
+              "总市值口径须与持股比例口径匹配，即总市值对应总股本持股比例；若只能取得流通市值而无法换算至总市值口径，则该持仓项缺失。",
+              "多个上市股权持仓按简单加总处理，不假设公司进行对冲或存在抵消性头寸。",
+              "归母净利润TTM须为正；为零、负值或缺失时比率无经济意义并设为缺失。",
+              "被投资股票日收益率使用复权价格计算，以降低拆股、分红等公司行为造成的伪价格变动；停牌日不填充。",
+              "数据窗口不足、被投资股票未上市或2020-01-01之前的历史记录不参与计算，保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "被投资A股上市股票的日收盘价、前收盘价、复权因子和交易日，用于计算被投资方日收益率；停牌日不填充。"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "被投资A股上市股票前一交易日收盘总市值，按交易日对齐；用于计算持股比例对应的持仓市值敞口。"
+                ]
+              },
+              {
+                "table": "AShareCompanyHoldShares",
+                "requirements": [
+                  "观测股票与被投资上市公司的控股参股关系、持股比例或可换算持股比例、报告期、公告日期和有效区间；按观察日已披露的最新有效版本对齐。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "观测股票的归母净利润、报告期、公告日期和报表类型；按观察日实际可得版本取最近四个单季数据滚动求和为归母净利润TTM。"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "交易性金融资产及相关公允价值计量分类信息，按观察日已披露版本；用于确认上市股权属于以公允价值计量且其变动计入当期损益的金融资产，仅作为适用条件。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "上一方案在 Oracle 预检中因所映射表或视图不存在而失败（ORA-00942）。本方案保留“持有上市股权公允价值变动影响归母净利润”的经济机制和 candidate_0001，不再沿用上一方案的 AShareCapitalOperation 与 AShareTTMHistory 物理路径；改用 AShareCompanyHoldShares 获取持股关系与持股比例，用 AShareEODDerivativeIndicator 获取被投资方前收盘总市值，用 AShareIncome 按观察日已披露季度数据滚动计算归母净利润TTM，并保留 AShareEODPrices 计算日收益、AShareBalanceSheet 确认交易性金融资产分类。持仓市值口径改为“持股比例×被投资方前收盘总市值”，在不改变投资机制的前提下降低对单一持仓数量字段的依赖。",
+            "definition_sha256": "f950c5445c803a98f0a4787f9144de23867e677c7ff44fbfd6ca5c0fec53d98e"
+          },
+          "adjustment": "上一方案在 Oracle 预检中因所映射表或视图不存在而失败（ORA-00942）。本方案保留“持有上市股权公允价值变动影响归母净利润”的经济机制和 candidate_0001，不再沿用上一方案的 AShareCapitalOperation 与 AShareTTMHistory 物理路径；改用 AShareCompanyHoldShares 获取持股关系与持股比例，用 AShareEODDerivativeIndicator 获取被投资方前收盘总市值，用 AShareIncome 按观察日已披露季度数据滚动计算归母净利润TTM，并保留 AShareEODPrices 计算日收益、AShareBalanceSheet 确认交易性金融资产分类。持仓市值口径改为“持股比例×被投资方前收盘总市值”，在不改变投资机制的前提下降低对单一持仓数量字段的依赖。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_adjfactor",
+                  "s_dq_preclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareCompanyHoldShares",
+                "columns": [
+                  "s_info_windcode",
+                  "s_capitaloperation_companyid",
+                  "s_capitaloperation_pct",
+                  "enddate",
+                  "ann_dt"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "tradable_fin_assets"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文指出公司投资奇瑞汽车股票下跌导致归母净利润同比、环比大幅下滑，并将交易性投资、公允价值变动收益与归母净利润、净利率相连。对应机制是：当公司持有按公允价值计量且其变动计入当期损益的上市股权时，被投资股票每日价格变动会形成公允价值变动损益，并进入归母净利润。个股差异来自各公司是否持有此类上市股权、所持被投资方及其日收益率、持股比例、被投资方前收盘总市值，以及自身归母净利润TTM规模。同等股价冲击下，持仓市值相对归母净利润越大的公司，盈利敏感度越高；股价上涨形成正向利润弹性，股价下跌形成负向利润压力。",
+      "formula": "SAFE_DIVIDE(SUM_BY_STOCK(INVESTEE_DAILY_RETURN * INVESTEE_PRIOR_MARKET_CAP * HOLDING_RATIO), NET_PROFIT_PARENT_TTM)",
+      "daily_update_variables": [
+        "INVESTEE_DAILY_RETURN",
+        "INVESTEE_PRIOR_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每个交易日，被投资上市股票的日收益率乘以其前收盘总市值和观测股票对该被投资方的持股比例，得到该持仓当日公允价值变动损益；汇总所有适用持仓后除以最近披露的归母净利润TTM。即使持股比例和净利润TTM不变，新增的每日被投资股票价格变化仍会改变信号值。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将奇瑞汽车股价下跌与交易性金融资产公允价值变动收益、归母净利润和净利率下降相连，属于可检验的持有上市股权公允价值变动影响利润的机制；若奇瑞汽车股票有真实日频价格且持仓/公允价值披露可得，可用每日股价变动构造信号。",
+          "generalization": {
+            "core_mechanism": "持有上市股权的公允价值变动收益随被投资公司股价变化，进而影响归母净利润和净利率。",
+            "generalized_logic": "推广到所有将上市股权计入交易性金融资产且披露持仓/公允价值敞口的公司；个股信号为被投资股票日收益乘以持仓市值相对净利润或净资产的敞口。",
+            "removed_constraints": [
+              "解除隆盛科技和奇瑞汽车这一具体公司对，因为机制是持有上市股权的公允价值变动，不依赖特定公司名称。",
+              "解除单一行业限制，只要存在交易性金融资产中的上市股权即可。"
+            ],
+            "retained_constraints": [
+              "被投资股票须有真实日频交易价格。",
+              "公司须披露或可合理估计该交易性金融资产的持仓市值/公允价值敞口。",
+              "该资产按公允价值计量且变动计入当期损益。"
+            ],
+            "proxies": [
+              "以被投资股票日收益率作为公允价值变动的日频代理；以交易性金融资产期末余额/归母净利润或净资产作为敞口代理。局限：持仓变动、对冲、会计分类和披露时点会造成误差；若被投资股票停牌或未上市则失效。"
+            ],
+            "daily_driver": "被投资上市股票的每日价格收益率。",
+            "cross_section": "不同公司持有不同被投资股票、不同持仓市值相对净利润/净资产的敞口，导致同日公允价值变动收益对利润的敏感度不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"Only pandas and the Python standard library are allowed\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "unterminated string literal (detected at line 286) (<unknown>, line 286)"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "实现未落地任何计算：所有股票在所有交易日的 factor 被直接置为缺失，公式 SAFE_DIVIDE(SUM_BY_STOCK(INVESTEE_DAILY_RETURN*INVESTEE_PRIOR_MARKET_CAP*HOLDING_RATIO), NET_PROFIT_PARENT_TTM) 完全未执行，日频驱动字段 INVESTEE_DAILY_RETURN、INVESTEE_PRIOR_MARKET_CAP 以及 HOLDING_RATIO、NET_PROFIT_PARENT_TTM 均未参与计算或条件判断，输出既无时序变化也无截面差异。应按最终定义实际计算分子（被投资方复权日收益率×前收盘总市值×持股比例，按观测股票和交易日求和）与分母（最近可得归母净利润单季滚动TTM，公告前不可用，≤0或缺失置缺失），仅在个别持仓或股票确实缺字段时才缺失。；输出对象不符合 entity“具备公式所需有效数据的股票”：当前以 AShareEODPrices 全量 A 股逐日展开作为 instrument 来源并统一填缺失，等于把无任何适用持仓的股票也纳入输出。应改由持仓表与行情、财务表按持股比例口径关联后，以实际存在可识别适用上市股权持仓且字段完整的观测股票确定每日 instrument，其余股票不输出。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "984d244e796b4e5d12df3614752168854d192f8df319893501b8d210710405c3",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T054120_898205Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "984d244e796b4e5d12df3614752168854d192f8df319893501b8d210710405c3",
+    "source_line_count": 254,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "4_9aca3098672943e2ae96662be5bfa3ca_985014614722656101.md",
+  "source_index": 290
+}

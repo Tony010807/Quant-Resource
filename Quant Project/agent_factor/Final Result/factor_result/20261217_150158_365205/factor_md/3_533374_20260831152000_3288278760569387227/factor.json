@@ -1,0 +1,350 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 8,
+    "reviewed": 3,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797582965.8777275,
+    "tokens": "输入 28,717  输出 32,211  合计 60,928"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "京沪高铁（601816）客运业务",
+      "mechanism": "全线开行列车数和旅客发送量稳定增长，带动客运收入增长；收入增长叠加费用端优化，使归母净利润增速高于收入增速，业绩符合预期。",
+      "causal_chain": "投资判断“归母净利润稳健增长、业绩符合预期、维持买入”→ 开行列车数同比增长8%、发送旅客量同比增长5.7% → 客运收入增加 → 营业收入同比增长3.9% → 归母净利润同比增长7.2% → 盈利增长获得支撑。预期投资含义：客运量和开行列车数是收入和利润增长的前瞻观测变量，量增持续时盈利预测更可信。",
+      "observable_variables": [
+        "全线开行列车数及同比",
+        "发送旅客量及同比",
+        "营业收入及同比",
+        "归母净利润及同比",
+        "毛利率",
+        "ROE"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s39"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以客运量/开行列车数增长传导至客运收入、营收和归母净利润，构成量增驱动盈利的投资逻辑；可用日频全国铁路客运量、迁徙或出行强度作为需求代理，并按个股客运收入敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "出行需求/客运量增长→运输收入增长→经营杠杆下利润增长",
+        "generalized_logic": "适用于具有客运收入敞口的运输类上市公司；用日频出行需求或客运量代理与个股收入敞口交互，保留量增到收入再到利润的传导。",
+        "removed_constraints": [
+          "解除仅限京沪高铁及单一路线的限制，因机制是客运量到收入利润，不依赖具体公司",
+          "解除仅限铁路的限制，可迁移至具备客运量数据的运输子行业"
+        ],
+        "retained_constraints": [
+          "客运量必须能传导至公司收入",
+          "需有可比的客运量或出行需求口径",
+          "成本相对刚性以体现经营杠杆"
+        ],
+        "proxies": [
+          "日频全国铁路/城际客运量、百度迁徙等出行强度指标；捕捉出行需求，但可能受假期、出行方式替代和统计口径影响",
+          "个股客运收入占比作为敞口；失效于收入多元化或客运量口径不可比的公司"
+        ],
+        "daily_driver": "每日出行强度、客运量或票务搜索/预订数据的新增变化",
+        "cross_section": "各公司客运收入占比、线路/航线暴露和经营杠杆不同，导致对同一出行需求冲击的盈利弹性不同"
+      }
+    },
+    {
+      "entity": "京沪高铁财务费用与债务结构",
+      "mechanism": "公司持续优化债务结构，有效降低财务成本，2026H1财务费用同比下降19.1%，对利润形成正向贡献。",
+      "causal_chain": "投资判断“费用端优化明显”→ 债务结构优化 → 财务费用下降 → 利润总额和归母净利润增厚 → 盈利增长。预期投资含义：财务费用同比、债务结构和资产负债率是利润弹性的观测变量；若财务费用下降来自债务成本优化，则盈利质量较高。",
+      "observable_variables": [
+        "财务费用及同比",
+        "债务结构",
+        "财务成本",
+        "资产负债率",
+        "利润总额",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s39"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "财务费用下降通过降低债务成本增厚利润，逻辑成立；可用日频公司债收益率/信用利差或利率变化与浮动债务占比交互作为融资成本代理，形成日频截面差异。",
+      "generalization": {
+        "core_mechanism": "债务融资成本下降→财务费用减少→利润增厚",
+        "generalized_logic": "适用于财务费用占比较高、债务结构可观测的上市公司；用日频融资成本变化与个股债务敞口交互，保留成本到利润的传导。",
+        "removed_constraints": [
+          "解除仅限京沪高铁和铁路行业的限制，因机制是融资成本到利润",
+          "解除仅限债务结构优化的限制，允许用市场融资成本变化作为代理"
+        ],
+        "retained_constraints": [
+          "财务费用需对利润有显著影响",
+          "需有债务结构或浮动利率敞口数据",
+          "融资成本下降不能被对冲或固定利率完全抵消"
+        ],
+        "proxies": [
+          "日频公司债收益率、信用利差、利率互换或贷款市场报价利率变化；捕捉融资成本，但失效于固定利率、完全对冲或无交易债券的公司",
+          "资产负债率、短期债务占比、浮动利率债务占比作为敞口"
+        ],
+        "daily_driver": "每日融资成本、信用利差或利率的新增变化",
+        "cross_section": "各公司债务规模、期限结构、浮动利率占比和信用资质不同，导致财务费用对融资成本变化的敏感度不同"
+      }
+    },
+    {
+      "entity": "京沪高铁客运需求",
+      "mechanism": "若居民出行需求下降，旅客发送量增长可能放缓或下滑，拖累客运收入和盈利。",
+      "causal_chain": "风险提示“居民出行需求下降”→ 旅客发送量下降 → 开行列车数和客运收入承压 → 营业收入和归母净利润下滑 → 盈利预测下修。预期投资含义：旅客发送量同比和出行需求指标是负面预警变量。",
+      "observable_variables": [
+        "居民出行需求",
+        "旅客发送量及同比",
+        "开行列车数",
+        "营业收入",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "居民出行需求下降通过客运量下滑拖累收入和利润，构成负面风险传导；可用日频出行强度/客运量代理捕捉需求变化，并按个股客运收入敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "出行需求下降→客运量下滑→运输收入下降→利润承压",
+        "generalized_logic": "适用于具有客运收入敞口的运输类公司；用日频出行需求或客运量下降作为负面信号，保留需求到收入利润的传导。",
+        "removed_constraints": [
+          "解除仅限京沪高铁及单一路线的限制",
+          "解除仅限铁路的限制，可迁移至具备客运量数据的运输子行业"
+        ],
+        "retained_constraints": [
+          "出行需求下降必须能传导至公司客运量",
+          "需有可比的出行需求或客运量口径",
+          "成本刚性使收入下降传导至利润"
+        ],
+        "proxies": [
+          "日频全国铁路/城际客运量、迁徙指数、出行搜索或预订数据；捕捉需求走弱，但可能受假期、方式替代和统计口径影响",
+          "个股客运收入占比作为敞口；失效于收入多元化或客运量口径不可比的公司"
+        ],
+        "daily_driver": "每日出行强度、客运量或票务搜索/预订数据的新增下降",
+        "cross_section": "各公司客运收入占比、线路/航线暴露和经营杠杆不同，导致对同一需求冲击的盈利下行弹性不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "2026年5月京沪高速线、合蚌高速线公布票价上浮20%，票价市场化改革推进，在客运量稳定增长基础上提升票价水平，有望增厚公司盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "票价上浮通过客运收入弹性增厚利润，逻辑成立；但票价调整是离散事件，缺乏与机制直接相关的每日新增观测，不能用旧事件值或机械衰减构造日频信号。截面可按线路票价改革敞口区分，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "京沪线和京福安徽公司下辖线路均为全国核心干线或区域核心线路，具备稀缺路网区位和稳定客流基础，有望长期享受成长红利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "核心干线稀缺性可支持长期盈利稳定性判断，但资产质量是低频/静态属性，无法用每日新增观测刻画；截面可按核心线路资产质量比较，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司将土地摊销由管理费用重分类至主营业务成本，导致管理费用同比下降89.4%、报表列报结构变化；该变化不必然等同于经营效率提升，可能同时推高主营业务成本并影响毛利率。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "土地摊销由管理费用重分类至主营业务成本是报表列报调整，原文也明确其不构成独立盈利增长来源；不满足投资判断到经济机制的传导，且无日频信号和截面因子规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "报告维持2026E-2028E归母净利润138.23/144.08/149.92亿元，对应PE 17/17/16倍，盈利稳定增长且估值相对稳定，维持“买入”评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "核心是维持盈利预测和买入评级及PE数字，属于分析师评级/预测，未独立论证盈利增长到收益的经济机制；评级和预测数字本身不能作为因子，且无日频驱动和截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "国家针对高铁票价推行限价政策，或票价市场化改革进程不及预期，将限制票价上浮和收入弹性释放，削弱盈利增厚逻辑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "票价限价或改革不及预期会限制票价上浮和收入弹性，风险传导成立；但政策变化是离散事件，缺乏与机制直接相关的每日新增观测，不能用旧政策值或机械衰减构造日频信号。截面可按线路票价管制敞口区分，但日频不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "全线开行列车数和旅客发送量稳定增长，带动客运收入增长；收入增长叠加费用端优化，使归母净利润增速高于收入增速，业绩符合预期。",
+      "reason": "原文机制为客运量/出行需求增长传导至客运收入和利润，但 Wind A 股表索引中没有日频全国铁路客运量、城际客运量、迁徙强度、票务搜索或预订等直接出行需求序列，也没有个股日频客运收入敞口。财务报表和主营业务构成只能提供低频收入与成本数据，若用股票成交量或收益率代替出行需求会改变原文机制。因此无法构造每日由真实出行需求观测驱动、并按个股客运敞口形成截面差异的日频因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以客运量/开行列车数增长传导至客运收入、营收和归母净利润，构成量增驱动盈利的投资逻辑；可用日频全国铁路客运量、迁徙或出行强度作为需求代理，并按个股客运收入敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "出行需求/客运量增长→运输收入增长→经营杠杆下利润增长",
+            "generalized_logic": "适用于具有客运收入敞口的运输类上市公司；用日频出行需求或客运量代理与个股收入敞口交互，保留量增到收入再到利润的传导。",
+            "removed_constraints": [
+              "解除仅限京沪高铁及单一路线的限制，因机制是客运量到收入利润，不依赖具体公司",
+              "解除仅限铁路的限制，可迁移至具备客运量数据的运输子行业"
+            ],
+            "retained_constraints": [
+              "客运量必须能传导至公司收入",
+              "需有可比的客运量或出行需求口径",
+              "成本相对刚性以体现经营杠杆"
+            ],
+            "proxies": [
+              "日频全国铁路/城际客运量、百度迁徙等出行强度指标；捕捉出行需求，但可能受假期、出行方式替代和统计口径影响",
+              "个股客运收入占比作为敞口；失效于收入多元化或客运量口径不可比的公司"
+            ],
+            "daily_driver": "每日出行强度、客运量或票务搜索/预订数据的新增变化",
+            "cross_section": "各公司客运收入占比、线路/航线暴露和经营杠杆不同，导致对同一出行需求冲击的盈利弹性不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司持续优化债务结构，有效降低财务成本，2026H1财务费用同比下降19.1%，对利润形成正向贡献。",
+      "reason": "原文机制为债务结构优化降低财务费用并增厚利润，但 Wind A 股表索引中没有日频公司债收益率、信用利差、贷款利率、利率互换或浮动利率债务敞口等可直接观测的融资成本变量；财务费用、债务结构和资产负债率均为低频财务数据。若用股票日收益、换手率或融资融券余额代替融资成本会偏离原文机制，故无法构造合规的日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "财务费用下降通过降低债务成本增厚利润，逻辑成立；可用日频公司债收益率/信用利差或利率变化与浮动债务占比交互作为融资成本代理，形成日频截面差异。",
+          "generalization": {
+            "core_mechanism": "债务融资成本下降→财务费用减少→利润增厚",
+            "generalized_logic": "适用于财务费用占比较高、债务结构可观测的上市公司；用日频融资成本变化与个股债务敞口交互，保留成本到利润的传导。",
+            "removed_constraints": [
+              "解除仅限京沪高铁和铁路行业的限制，因机制是融资成本到利润",
+              "解除仅限债务结构优化的限制，允许用市场融资成本变化作为代理"
+            ],
+            "retained_constraints": [
+              "财务费用需对利润有显著影响",
+              "需有债务结构或浮动利率敞口数据",
+              "融资成本下降不能被对冲或固定利率完全抵消"
+            ],
+            "proxies": [
+              "日频公司债收益率、信用利差、利率互换或贷款市场报价利率变化；捕捉融资成本，但失效于固定利率、完全对冲或无交易债券的公司",
+              "资产负债率、短期债务占比、浮动利率债务占比作为敞口"
+            ],
+            "daily_driver": "每日融资成本、信用利差或利率的新增变化",
+            "cross_section": "各公司债务规模、期限结构、浮动利率占比和信用资质不同，导致财务费用对融资成本变化的敏感度不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "若居民出行需求下降，旅客发送量增长可能放缓或下滑，拖累客运收入和盈利。",
+      "reason": "该候选与 candidate_0001 是同一客运需求—收入—利润传导机制的下行风险表述，同样缺少日频旅客发送量、出行强度或个股客运收入敞口的直接数据。仅使用低频财务数据或改用无关的日频市场变量不能保留原文机制，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "居民出行需求下降通过客运量下滑拖累收入和利润，构成负面风险传导；可用日频出行强度/客运量代理捕捉需求变化，并按个股客运收入敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "出行需求下降→客运量下滑→运输收入下降→利润承压",
+            "generalized_logic": "适用于具有客运收入敞口的运输类公司；用日频出行需求或客运量下降作为负面信号，保留需求到收入利润的传导。",
+            "removed_constraints": [
+              "解除仅限京沪高铁及单一路线的限制",
+              "解除仅限铁路的限制，可迁移至具备客运量数据的运输子行业"
+            ],
+            "retained_constraints": [
+              "出行需求下降必须能传导至公司客运量",
+              "需有可比的出行需求或客运量口径",
+              "成本刚性使收入下降传导至利润"
+            ],
+            "proxies": [
+              "日频全国铁路/城际客运量、迁徙指数、出行搜索或预订数据；捕捉需求走弱，但可能受假期、方式替代和统计口径影响",
+              "个股客运收入占比作为敞口；失效于收入多元化或客运量口径不可比的公司"
+            ],
+            "daily_driver": "每日出行强度、客运量或票务搜索/预订数据的新增下降",
+            "cross_section": "各公司客运收入占比、线路/航线暴露和经营杠杆不同，导致对同一需求冲击的盈利下行弹性不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "6cd7b042737b523a9f222cb2d8a4c0b89ddc6fe7c59c7048a4273407e32d0e09",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T084016_618830Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "6cd7b042737b523a9f222cb2d8a4c0b89ddc6fe7c59c7048a4273407e32d0e09",
+    "source_line_count": 204,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "3_533374_20260831152000_3288278760569387227.md",
+  "source_index": 264
+}

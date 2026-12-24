@@ -1,0 +1,915 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 3,
+    "sql": 3,
+    "first": 1,
+    "retried": 1,
+    "daily_rejected": 6,
+    "started": 1797664583.0452082,
+    "tokens": "输入 214,617  输出 739,695  合计 954,312"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "同仁堂国药大健康产品组合",
+      "mechanism": "公司推出金芝肝宝、羚羊角粉胶囊等新品，金芝肝宝定位肝脏养护，羚羊角粉胶囊为香港首款同类获批产品；龈养素牙膏在中国香港、中国内地及海外启动规模化推广，拓展口腔护理新赛道。",
+      "causal_chain": "新品上市或获批→产品矩阵丰富→新品类收入贡献和品牌协同→长期增长；可观测新品数量、获批进度、新品类收入、推广区域。",
+      "observable_variables": [
+        "新品上市数量",
+        "产品获批及首款认定",
+        "金芝肝宝、羚羊角粉胶囊、龈养素牙膏销售",
+        "新品类收入贡献",
+        "推广区域"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持产品组合扩张作为增长机制；新品上市/获批是个股层面的离散事件，可用每日公告和注册数据形成新增观测；同一规则可复用于有产品注册披露的消费、医药和健康产品公司，形成同日事件差异。",
+      "generalization": {
+        "core_mechanism": "新品获批或上市→产品矩阵丰富→新品类收入贡献与品牌协同→长期增长预期。",
+        "generalized_logic": "不限定同仁堂国药、中药或香港；适用于有产品注册/上市公告的消费、医药和健康产品公司，用个股自身的新品事件强度和新品类邻近性刻画增长期权。",
+        "removed_constraints": [
+          "解除案例公司及中药/大健康具体品类限制，机制是产品创新和品类扩张而非特定产品。",
+          "解除香港、内地及海外推广区域限制，保留上市或获批事件本身。",
+          "解除金芝肝宝、羚羊角粉胶囊、龈养素牙膏等具体产品名称限制。"
+        ],
+        "retained_constraints": [
+          "必须保留公司层面的新品获批/上市或商业化事件，不能只用研发费用或行业景气替代。",
+          "新品事件需与产品矩阵和收入贡献相关，而非一般品牌宣传。",
+          "获批不等于销售成功，需保留商业化阶段和渠道条件。"
+        ],
+        "proxies": [
+          "产品注册/审批数据库和公司公告捕捉获批与上市；局限是审批不等于终端销售。",
+          "电商新品SKU上架、铺货区域和首销数据捕捉商业化；局限是覆盖品类有限。",
+          "新品类收入占比和产品结构披露作为低频验证；局限是披露频率低。"
+        ],
+        "daily_driver": "每日新增的产品注册/审批、上市发布、电商SKU上架和首销记录。",
+        "cross_section": "各公司新品事件数量、获批新颖度、品类邻近性、商业化渠道和收入贡献不同，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "同仁堂国药海外市场拓展",
+      "mechanism": "2026年5月与越南春桥控股股份公司签署谅解备忘录，2026年6月与俄罗斯IRIMIS有限公司、俄中文化艺术基金会及俄中进出口有限公司签署谅解备忘录，国际化拓展取得实质性突破。",
+      "causal_chain": "签署海外谅解备忘录→合作落地和渠道拓展→海外收入增长→增长预期提升；可观测备忘录数量、合作方、海外收入、产品注册与出口进度。",
+      "observable_variables": [
+        "海外谅解备忘录及合作协议数量",
+        "越南与俄罗斯合作方",
+        "海外市场收入",
+        "产品注册与出口进度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文把海外合作签署描述为国际化实质性突破，支持合作→渠道/注册→海外收入增长的传导；MOU/合作协议及后续注册是带日期的个股事件，可做每日新增观测；规则可复用于有海外拓展披露的公司。",
+      "generalization": {
+        "core_mechanism": "海外合作或渠道协议签署→本地合作方与准入推进→海外收入和增长预期提升。",
+        "generalized_logic": "适用于有海外合作、注册或出口披露的公司；保留个股海外合作事件及其里程碑，不限定越南、俄罗斯或中药行业。",
+        "removed_constraints": [
+          "解除同仁堂国药及中药行业限制，机制是跨境渠道与准入突破。",
+          "解除越南春桥、俄罗斯IRIMIS等具体合作方和区域限制。",
+          "解除案例中的具体日期和金额表，保留事件日期与合作伙伴质量。"
+        ],
+        "retained_constraints": [
+          "必须保留公司层面的海外合作/注册/出口事件，不能仅用行业出口景气替代。",
+          "MOU非约束性，需结合后续注册、订单或渠道落地条件。",
+          "合作方和区域需与公司产品可及市场相关。"
+        ],
+        "proxies": [
+          "海外合作协议/MOU公告和合作伙伴类型捕捉事件强度；局限是MOU可能不落地。",
+          "产品注册、出口许可和海关出口记录捕捉落地进度；局限是披露频率和区域差异。",
+          "海外收入占比和区域收入增速作为低频验证。"
+        ],
+        "daily_driver": "每日新增的海外合作/MOU、注册审批、出口许可和渠道落地公告。",
+        "cross_section": "各公司海外事件数量、合作方质量、目标市场规模、注册进度和海外收入敞口不同。"
+      }
+    },
+    {
+      "entity": "同仁堂国药贵细药材供应链",
+      "mechanism": "2026年3月公司申领北京海关签发的全国首张牛黄《进境动植物检疫许可证》，实现阿根廷牛黄全国首单进口，首次打通南美优质贵细药材货源通道。",
+      "causal_chain": "进口许可和首单进口→原料来源多元化→缓解牛黄等贵细药材供给瓶颈→支持产品生产和成本、品质稳定；可观测许可证、牛黄进口量、南美货源占比、原料成本。",
+      "observable_variables": [
+        "牛黄进境动植物检疫许可证",
+        "阿根廷牛黄进口量",
+        "南美贵细药材货源占比",
+        "原料成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持进口许可和首单进口→原料来源多元化→缓解贵细药材供给瓶颈→稳定生产和成本的传导；许可/进口是带日期的个股事件，可用监管和海关日频记录；规则可复用于依赖稀缺或受管制原材料的公司。",
+      "generalization": {
+        "core_mechanism": "稀缺原料进口许可或首单进口→供应来源多元化→缓解原料供给瓶颈→支持生产、成本和品质稳定。",
+        "generalized_logic": "适用于依赖稀缺、受管制或进口药材/原料的医药、消费和制造公司；不限定牛黄、阿根廷或北京海关，保留个股许可和进口事件。",
+        "removed_constraints": [
+          "解除同仁堂国药、牛黄和中药行业限制，机制是受管制原料的供应安全。",
+          "解除阿根廷、南美和北京海关等案例地理限制。",
+          "解除全国首张/首单的案例标签，保留许可和进口事件本身。"
+        ],
+        "retained_constraints": [
+          "必须保留公司层面的进口许可、配额或通关事件，不能只用一般原材料价格替代。",
+          "需保留该原料对公司成本或生产的重要性，否则事件无经济含义。",
+          "首单进口可能是一次性事件，需结合持续进口量和库存条件。"
+        ],
+        "proxies": [
+          "进境动植物检疫许可证、进口许可和海关放行记录捕捉事件；局限是许可不等于持续供应。",
+          "海关进口量/金额和南美货源占比捕捉实际供应；局限是频率和商品编码匹配。",
+          "原料价格、库存和毛利率作为低频验证；局限是受产品结构干扰。"
+        ],
+        "daily_driver": "每日新增的进口许可、检疫审批、海关放行和进口报关记录。",
+        "cross_section": "各公司对特定稀缺原料的成本敞口、许可进度、进口来源多元化和库存水平不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司主动收紧自有产品分销管道，强化中国港澳及内地终端价格管控与品牌形象管理，短期批发收入下降，但香港零售收入在品牌推广、营销策略优化、员工培训和销售激励完善下同比增长5%，渠道结构向零售倾斜。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道收紧→批发收入下降、零售增长对冲→价格体系与库存改善→收入质量和盈利改善的传导成立，且零售/批发敞口具个股差异；但核心变量为半年度批发/零售收入、渠道库存及内部运营，终端价格或门店流量代理不能完整刻画零售对冲，缺乏与机制直接对应的真实日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "1H26毛利率63.9%，同比提升3.1ppt，利润跌幅小于收入跌幅，报告归因于成本费用管控与产品结构优化持续见效。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率提升与产品结构优化→盈利韧性的机制成立，毛利率也具个股截面差异；但毛利率、产品结构和新品收入占比主要来自定期报告，日频投入价格或SKU销售只能部分代理，无法形成直接刻画产品结构优化的每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "1H26分销及销售开支同比-2.3%，一般及行政开支同比-6.8%，在收入下降时费用绝对额收缩，支撑营业利润和净利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "费用绝对额和费用率收缩→营业利润率改善的传导成立，费用率可做个股截面；但费用管控和费用科目是定期披露，公告事件也不能连续刻画费用率变化，缺乏直接日频新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "维持2026/2027年归母净利润4.4/4.9亿港元预测，当前股价对应12.3/11.1倍市盈率，目标价10.5港元对应19.8/17.9倍市盈率，较当前股价有61.5%上行空间，维持跑赢行业评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "核心是分析师盈利预测、目标价和评级，属于估值输出而非独立经济机制；目标价/评级不是每日新增的公司经营观测，且严格按规则不能把评级或目标价本身当作因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "2025年收入与归母净利润分别下降6.1%和20.6%后，预测2026/2027年收入增速均为10.4%，归母净利润增速分别为11.6%和10.8%，业绩恢复增长。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "低基数后收入利润恢复增长只是预测数字，未给出独立于分析师预测的传导机制；增长率是低频预测值，不能提供每日新增观测，也不构成可复用的截面因子规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "香港零售收入同比增长5%，主要得益于加强产品及品牌推广、优化产品营销策略、强化前线员工培训以及完善销售激励机制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "零售运营强化→香港零售收入增长的机制成立，零售收入具个股差异；但品牌推广、员工培训、销售激励和香港零售收入主要是公司内部/定期信息，门店流量或电商代理不能稳定覆盖，缺乏直接日频来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "1H26有效税率13.8%，低于1H25的15.1%，税负下降增厚当期净利润。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "有效税率下降→净利润增厚的会计传导存在，但仅为报表科目变化，未说明持续性、意外性或估值传导，单独税负变化不足以构成投资判断；且有效税率按报告期披露，无每日新增观测。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "报告将毛利率下降列为风险；若毛利率下降，则盈利承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率下降→盈利承压的负向传导成立，毛利率具个股截面差异；但原文只是风险提示，缺少可观测的毛利率趋势或阈值，且毛利率按报告期披露，日频投入成本代理不能直接刻画产品结构和毛利率变化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "报告将香港市场渠道调整列为风险；渠道调整可能拖累批发和整体收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道调整→批发收入下降→盈利承压的负向传导成立，渠道敞口具个股差异；但风险表述缺少带日期的可观测事件或每日渠道库存/批发数据，半年度收入无法提供直接日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0013",
+      "mechanism": "报告将海外拓展不及预期列为风险；若谅解备忘录和海外合作落地低于预期，国际化增长逻辑受影响。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "“海外拓展不及预期”是笼统风险标签，未给出可检验的预期基准和现金流传导；MOU进度虽可公告，但无法仅凭该风险句形成稳定的每日新增信号或可复用截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0014",
+      "mechanism": "公司总部设于中国香港，是北京同仁堂集团的海外发展平台，在中国香港、中国澳门及海外市场经营中药产品的生产、零售及批发业务；按覆盖区域数目为海外最大中药产品连锁店，香港大埔厂房生产设施已获GMP认证。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "公司总部、海外平台、连锁网络和GMP认证是静态公司背景，不包含投资判断和可检验的收益传导；覆盖区域和网点数低频且变化慢，没有每日新增观测，不能形成有效截面因子。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "OverseasExpansionAgreementEventIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "OverseasExpansionAgreementEventIntensity",
+            "entity": "具有有效公告披露覆盖且可识别海外拓展事件的股票",
+            "family": "InternationalExpansion",
+            "logic": "原文把与海外合作方签署谅解备忘录视为国际化实质性突破，传导为本地渠道与准入推进、海外收入增长。对每只股票，统计其自身公告中海外合作、注册、出口许可或渠道落地事件的日度计数；近期海外拓展事件越多，国际化增长期权越强。个股差异来自各公司自身海外事件数量，不限定区域或行业。",
+            "formula": "rolling_sum(OVERSEAS_EXPANSION_EVENT_COUNT, 252)",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，按交易日升序，窗口为252个A股交易日（含当日），min_periods=1；对窗口内每日事件计数求和，缺失日不计入但要求窗口内至少一个非缺失值；不排名、不填充、不衰减。"
+            },
+            "inputs": {
+              "OVERSEAS_EXPANSION_EVENT_COUNT": "每只股票每个交易日的海外拓展公告事件计数，单位：件/日，整数；由 AShareAnnInf/AShareCompanyfilings 的公告标题与摘要识别海外谅解备忘录、合作协议、海外注册/许可、出口订单或渠道落地事件，按公告首次可得日对齐，同一公告去重；无合格公告且公告覆盖完整时为0，公告覆盖缺失时为缺失。"
+            },
+            "daily_update_variables": [
+              "OVERSEAS_EXPANSION_EVENT_COUNT"
+            ],
+            "daily_change_mechanism": "每日新增海外合作或落地公告按首次可得日进入当日事件计数，同时252日滚动窗口末端事件退出，二者共同改变滚动计数；若当日无新增且窗口无退出，信号保持不变。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；每日计算截至该观察日可得公告的滚动252个A股交易日事件计数；公告盘后发布顺延至下一交易日，2020-01-01前记录不读取，窗口不足按实际可得非缺失日计算。",
+            "comparison": "同一观察日横截面比较各股滚动252日海外拓展事件计数，计数越高表示海外合作与渠道突破事件强度越高；无合格事件为0，缺失不参与比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文中的谅解备忘录为非约束性文件，签约不等于收入实现；事件计数只度量海外拓展活动强度，信号噪声较高。",
+              "将海外谅解备忘录、合作协议、海外注册/许可、出口订单和渠道落地事件统一计入，不区分约束力强弱；这是研究约定。",
+              "252个交易日窗口为研究约定，近似一年内海外拓展事件的可验证影响期。",
+              "同一公告涉及多个合作方只计一次；同一合作后续取得注册或出口许可可另计一次。",
+              "公告发布时间戳用于判断信息可得性；缺失时间戳按下一交易日生效，盘后公告顺延。",
+              "无公告覆盖或未上市时保留缺失；无合格公告且公告覆盖完整时记0；rolling_sum要求至少一个非缺失值。",
+              "不限定区域、行业或合作方类型，但公司需有可识别的海外拓展公告披露。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "证券代码、公告日期及披露时间戳、公告标题、公告栏目/类型、公告唯一标识",
+                  "用于按公告首次可得日构建个股海外合作/注册/出口事件计数；同一公告去重，盘后公告顺延至下一交易日"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "证券代码、公告日期、公告标题、公告摘要/正文摘要",
+                  "用于识别海外谅解备忘录、合作协议、海外注册/许可、出口订单或渠道落地事件；无法识别则不计数"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "5ac9ead76b942597093bf9f0fd59f4b12e7f8c8e0ffed33870425bfa586d8873"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_ftxt",
+                  "n_info_fcode",
+                  "object_id"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst",
+                  "object_id"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文把与海外合作方签署谅解备忘录视为国际化实质性突破，传导为本地渠道与准入推进、海外收入增长。对每只股票，统计其自身公告中海外合作、注册、出口许可或渠道落地事件的日度计数；近期海外拓展事件越多，国际化增长期权越强。个股差异来自各公司自身海外事件数量，不限定区域或行业。",
+      "formula": "rolling_sum(OVERSEAS_EXPANSION_EVENT_COUNT, 252)",
+      "daily_update_variables": [
+        "OVERSEAS_EXPANSION_EVENT_COUNT"
+      ],
+      "daily_change_mechanism": "每日新增海外合作或落地公告按首次可得日进入当日事件计数，同时252日滚动窗口末端事件退出，二者共同改变滚动计数；若当日无新增且窗口无退出，信号保持不变。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文把海外合作签署描述为国际化实质性突破，支持合作→渠道/注册→海外收入增长的传导；MOU/合作协议及后续注册是带日期的个股事件，可做每日新增观测；规则可复用于有海外拓展披露的公司。",
+          "generalization": {
+            "core_mechanism": "海外合作或渠道协议签署→本地合作方与准入推进→海外收入和增长预期提升。",
+            "generalized_logic": "适用于有海外合作、注册或出口披露的公司；保留个股海外合作事件及其里程碑，不限定越南、俄罗斯或中药行业。",
+            "removed_constraints": [
+              "解除同仁堂国药及中药行业限制，机制是跨境渠道与准入突破。",
+              "解除越南春桥、俄罗斯IRIMIS等具体合作方和区域限制。",
+              "解除案例中的具体日期和金额表，保留事件日期与合作伙伴质量。"
+            ],
+            "retained_constraints": [
+              "必须保留公司层面的海外合作/注册/出口事件，不能仅用行业出口景气替代。",
+              "MOU非约束性，需结合后续注册、订单或渠道落地条件。",
+              "合作方和区域需与公司产品可及市场相关。"
+            ],
+            "proxies": [
+              "海外合作协议/MOU公告和合作伙伴类型捕捉事件强度；局限是MOU可能不落地。",
+              "产品注册、出口许可和海关出口记录捕捉落地进度；局限是披露频率和区域差异。",
+              "海外收入占比和区域收入增速作为低频验证。"
+            ],
+            "daily_driver": "每日新增的海外合作/MOU、注册审批、出口许可和渠道落地公告。",
+            "cross_section": "各公司海外事件数量、合作方质量、目标市场规模、注册进度和海外收入敞口不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"事件短语正则中的 `MOU` 未加词边界，`case=False` 下会匹配 `amount`、`famous`、`mountain` 等含 \\\"mou\\\" 的普通词，若这些词与海外词同现会误计为海外拓展事件，导致事件计数虚高。应改为 `\\\\bMOU\\\\b` 或 `\\\\bMemorandum\\\\b` 等带边界的写法。；公告可得日映射把 `ann_dt` 为 00:00:00 的记录当作“缺失时间戳”顺延到下一交易日，但口径只规定“缺失时间戳按下一交易日生效”，00:00:00 是有效时间戳（盘前），应视为当日可得；当前实现会把所有仅含日期的公告整体后移一个交易日，造成事件进入窗口的日期系统性偏移。应按时间戳是否存在（NULL）区分缺失，而非用 `time_seconds > 0` 判断。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"事件短语正则中的 `MOU` 未加词边界，`case=False` 下会匹配 `amount`、`famous`、`mountain` 等含 \\\"mou\\\" 的普通词，若这些词与海外词同现会误计为海外拓展事件，导致事件计数虚高。应改为 `\\\\bMOU\\\\b` 或 `\\\\bMemorandum\\\\b` 等带边界的写法。\", \"公告可得日映射把 `ann_dt` 为 00:00:00 的记录当作“缺失时间戳”顺延到下一交易日，但口径只规定“缺失时间戳按下一交易日生效”，00:00:00 是有效时间戳（盘前），应视为当日可得；当前实现会把所有仅含日期的公告整体后移一个交易日，造成事件进入窗口的日期系统性偏移。应按时间戳是否存在（NULL）区分缺失，而非用 `time_seconds > 0` 判断。\"], \"warnings\": [\"面板构建使用 `coverage` 与 `trade_days` 的笛卡尔积（`_key=1` 交叉连接）再按 `date >= coverage_start` 过滤，在数千只股票 × 上千交易日时会产生数百万行中间表，内存与耗时较高。建议改为按每只股票的 `coverage_start` 到末日区间用 `reindex`/`date_range` 或分组展开构造，避免全量交叉连接。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 196 行 merge_asof 左表需要按 'candidate_avail_date' 全局升序。请在参数中显式使用 .sort_values('candidate_avail_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "事件识别正则过宽：将“国际/全球”等泛化词当作海外标识，并用“合作/协议/注册/认证/出口/订单”等泛词匹配事件，容易把公司名称、注册地址变更、普通经营描述或负面公告误计为海外拓展事件；应收紧为明确的“海外/境外”或具体国家地区语境，并限定为谅解备忘录、合作协议、海外注册/许可、出口订单、渠道落地等具体事件短语，排除非事件语境。；负面过滤作用于标题加摘要全文，会把摘要中含“若合作终止/备忘录可能终止”等风险提示的合法海外合作或MOU公告整体剔除，造成漏计；应仅在标题或明确以终止/取消为主题的公告上应用负面过滤，避免用摘要中的假设性风险表述排除事件。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "CriticalMaterialImportLicenseEventIntensity",
+      "entity": "具有有效公告披露覆盖且可识别关键原料进口许可或通关事件的股票",
+      "family": "SupplyChainResilience",
+      "logic": "原文将关键原料进口许可和首单进口视为打通稀缺原料货源、缓解供给瓶颈并稳定生产成本的机制。对每只股票，统计其自身公告中明确针对关键生产投入的进口许可、检疫许可、海关放行或首单进口事件的日度计数；近期事件越多，供给安全改善的期权越强。个股差异来自各公司自身的关键原料进口事件数量；不限定材料或行业。",
+      "formula": "rolling_sum(CRITICAL_MATERIAL_IMPORT_EVENT_COUNT, 252)",
+      "operators": {
+        "ROLLING_SUM": "按股票分组，按交易日升序，窗口为252个A股交易日（含当日），min_periods=1；对窗口内每日事件计数求和，缺失日不计入但要求窗口内至少一个非缺失值；不排名、不填充、不衰减。"
+      },
+      "inputs": {
+        "CRITICAL_MATERIAL_IMPORT_EVENT_COUNT": "每只股票每个交易日的关键原料进口许可/检疫/通关公告事件计数，单位：件/日，整数；由 AShareAnnInf/AShareCompanyfilings 的公告标题与摘要识别进境动植物检疫许可证、进口许可、海关放行或首单进口事件，并要求公告明确该原料为公司关键生产投入，按公告首次可得日对齐，同一公告去重；无合格公告且公告覆盖完整时为0，公告覆盖缺失时为缺失。"
+      },
+      "daily_update_variables": [
+        "CRITICAL_MATERIAL_IMPORT_EVENT_COUNT"
+      ],
+      "daily_change_mechanism": "每日新增关键原料进口许可或通关公告按首次可得日进入当日事件计数，同时252日滚动窗口末端事件退出，二者共同改变滚动计数；若当日无新增且窗口无退出，信号保持不变。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；每日计算截至该观察日可得公告的滚动252个A股交易日事件计数；公告盘后发布顺延至下一交易日，2020-01-01前记录不读取，窗口不足按实际可得非缺失日计算。",
+      "comparison": "同一观察日横截面比较各股滚动252日关键原料进口许可/通关事件计数，计数越高表示供给瓶颈缓解事件强度越高；无合格事件为0，缺失不参与比较。",
+      "expected_direction": 1,
+      "assumptions": [
+        "进口许可或通关公告只是供给改善的代理，许可不等于持续进口，首单进口也可能是一次性事件。",
+        "仅计入公告明确指向公司关键原材料或关键生产投入的进口许可、检疫许可、海关放行或首单进口事件；一般进出口不纳入，识别规则需上游统一维护。",
+        "252个交易日窗口为研究约定，近似一年内原料供给事件的可验证影响期。",
+        "缺少海关进口量、库存和原料成本占比等数据，无法直接验证供给瓶颈缓解程度；因子只捕获事件强度。",
+        "公告发布时间戳用于判断信息可得性；缺失时间戳按下一交易日生效，盘后公告顺延。",
+        "无公告覆盖或未上市时保留缺失；无合格公告且公告覆盖完整时记0；rolling_sum要求至少一个非缺失值。",
+        "不限定材料、行业或地理区域，但公司需有可识别的关键原料进口许可或通关公告披露。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareAnnInf",
+          "requirements": [
+            "证券代码、公告日期及披露时间戳、公告标题、公告栏目/类型、公告唯一标识",
+            "用于按公告首次可得日构建个股关键原料进口许可/检疫/通关事件计数；同一公告去重，盘后公告顺延至下一交易日"
+          ]
+        },
+        {
+          "table": "AShareCompanyfilings",
+          "requirements": [
+            "证券代码、公告日期、公告标题、公告摘要/正文摘要",
+            "用于识别进境动植物检疫许可证、进口许可、海关放行或首单进口等事件，并要求公告明确该原料为公司关键生产投入；一般进出口不计数"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33",
+          "line_start": 80,
+          "line_end": 98,
+          "quote": "| (港币  百万)| 2024A| 2025A| 2026E| 2027E |\n| --- | --- | --- | --- | --- |\n| 营业收入| 1,612| 1,513| 1,670| 1,844 |\n| 增速| 5.7%| -6.1%| 10.4%| 10.4% |\n| 归属母公司净利润| 500| 397| 443| 491 |\n| 增速| -7.4%| -20.6%| 11.6%| 10.8% |\n| 扣非后净利润| 500| 397| 443| 491 |\n| 增速| -7.4%| -20.6%| 11.6%| 10.8% |\n| 每股净利润| 0.60| 0.47| 0.53| 0.59 |\n| 每股净资产| 4.87| 5.00| 5.17| 5.47 |\n| 每股股利| 0.33| 0.35| 0.29| 0.32 |\n| 每股经营现金流| -0.26| 0.99| 0.72| 0.57 |\n| 市盈率| 10.9| 13.7| 12.3| 11.1 |\n| 市净率| 1.3| 1.3| 1.3| 1.2 |\n| EV/EBITDA| 5.9| 6.2| 5.2| 4.7 |\n| 股息收益率| 5.1%| 5.4%| 4.5%| 5.0% |\n| 平均总资产收益率| 11.1%| 8.6%| 9.3%| 9.7% |\n| 平均净资产收益率| 12.4%| 9.5%| 10.3%| 10.9% |\n国际化拓展方面取得实质性突破。2026 年 5 月，公司与越南春桥控股股份公司签署谅解备忘录。2026 年 6 月，公司分别与俄罗斯本土最大药品批发商 IRIMIS 有限公司、俄中文化艺术基金会及俄中进出口有限公司签署谅解备忘录。2026 年 3 月，公司成功申领北京海关签发的全国首张牛黄《进境动植物检疫许可证》，实现阿根廷牛黄全国首单进口，首次打通南美优质贵细药材货源通道。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持进口许可和首单进口→原料来源多元化→缓解贵细药材供给瓶颈→稳定生产和成本的传导；许可/进口是带日期的个股事件，可用监管和海关日频记录；规则可复用于依赖稀缺或受管制原材料的公司。",
+          "generalization": {
+            "core_mechanism": "稀缺原料进口许可或首单进口→供应来源多元化→缓解原料供给瓶颈→支持生产、成本和品质稳定。",
+            "generalized_logic": "适用于依赖稀缺、受管制或进口药材/原料的医药、消费和制造公司；不限定牛黄、阿根廷或北京海关，保留个股许可和进口事件。",
+            "removed_constraints": [
+              "解除同仁堂国药、牛黄和中药行业限制，机制是受管制原料的供应安全。",
+              "解除阿根廷、南美和北京海关等案例地理限制。",
+              "解除全国首张/首单的案例标签，保留许可和进口事件本身。"
+            ],
+            "retained_constraints": [
+              "必须保留公司层面的进口许可、配额或通关事件，不能只用一般原材料价格替代。",
+              "需保留该原料对公司成本或生产的重要性，否则事件无经济含义。",
+              "首单进口可能是一次性事件，需结合持续进口量和库存条件。"
+            ],
+            "proxies": [
+              "进境动植物检疫许可证、进口许可和海关放行记录捕捉事件；局限是许可不等于持续供应。",
+              "海关进口量/金额和南美货源占比捕捉实际供应；局限是频率和商品编码匹配。",
+              "原料价格、库存和毛利率作为低频验证；局限是受产品结构干扰。"
+            ],
+            "daily_driver": "每日新增的进口许可、检疫审批、海关放行和进口报关记录。",
+            "cross_section": "各公司对特定稀缺原料的成本敞口、许可进度、进口来源多元化和库存水平不同。"
+          }
+        }
+      ],
+      "definition_sha256": "7980f8f572d107bfdaebbd6a8294c8b7300df1d3302f3b7d010a445432cbc952",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "CriticalMaterialImportLicenseEventIntensity",
+            "entity": "具有有效公告披露覆盖且可识别关键原料进口许可或通关事件的股票",
+            "family": "SupplyChainResilience",
+            "logic": "原文将关键原料进口许可和首单进口视为打通稀缺原料货源、缓解供给瓶颈并稳定生产成本的机制。对每只股票，统计其自身公告中明确针对关键生产投入的进口许可、检疫许可、海关放行或首单进口事件的日度计数；近期事件越多，供给安全改善的期权越强。个股差异来自各公司自身的关键原料进口事件数量；不限定材料或行业。",
+            "formula": "rolling_sum(CRITICAL_MATERIAL_IMPORT_EVENT_COUNT, 252)",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，按交易日升序，窗口为252个A股交易日（含当日），min_periods=1；对窗口内每日事件计数求和，缺失日不计入但要求窗口内至少一个非缺失值；不排名、不填充、不衰减。"
+            },
+            "inputs": {
+              "CRITICAL_MATERIAL_IMPORT_EVENT_COUNT": "每只股票每个交易日的关键原料进口许可/检疫/通关公告事件计数，单位：件/日，整数；由 AShareAnnInf/AShareCompanyfilings 的公告标题与摘要识别进境动植物检疫许可证、进口许可、海关放行或首单进口事件，并要求公告明确该原料为公司关键生产投入，按公告首次可得日对齐，同一公告去重；无合格公告且公告覆盖完整时为0，公告覆盖缺失时为缺失。"
+            },
+            "daily_update_variables": [
+              "CRITICAL_MATERIAL_IMPORT_EVENT_COUNT"
+            ],
+            "daily_change_mechanism": "每日新增关键原料进口许可或通关公告按首次可得日进入当日事件计数，同时252日滚动窗口末端事件退出，二者共同改变滚动计数；若当日无新增且窗口无退出，信号保持不变。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；每日计算截至该观察日可得公告的滚动252个A股交易日事件计数；公告盘后发布顺延至下一交易日，2020-01-01前记录不读取，窗口不足按实际可得非缺失日计算。",
+            "comparison": "同一观察日横截面比较各股滚动252日关键原料进口许可/通关事件计数，计数越高表示供给瓶颈缓解事件强度越高；无合格事件为0，缺失不参与比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "进口许可或通关公告只是供给改善的代理，许可不等于持续进口，首单进口也可能是一次性事件。",
+              "仅计入公告明确指向公司关键原材料或关键生产投入的进口许可、检疫许可、海关放行或首单进口事件；一般进出口不纳入，识别规则需上游统一维护。",
+              "252个交易日窗口为研究约定，近似一年内原料供给事件的可验证影响期。",
+              "缺少海关进口量、库存和原料成本占比等数据，无法直接验证供给瓶颈缓解程度；因子只捕获事件强度。",
+              "公告发布时间戳用于判断信息可得性；缺失时间戳按下一交易日生效，盘后公告顺延。",
+              "无公告覆盖或未上市时保留缺失；无合格公告且公告覆盖完整时记0；rolling_sum要求至少一个非缺失值。",
+              "不限定材料、行业或地理区域，但公司需有可识别的关键原料进口许可或通关公告披露。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "证券代码、公告日期及披露时间戳、公告标题、公告栏目/类型、公告唯一标识",
+                  "用于按公告首次可得日构建个股关键原料进口许可/检疫/通关事件计数；同一公告去重，盘后公告顺延至下一交易日"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "证券代码、公告日期、公告标题、公告摘要/正文摘要",
+                  "用于识别进境动植物检疫许可证、进口许可、海关放行或首单进口等事件，并要求公告明确该原料为公司关键生产投入；一般进出口不计数"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "7980f8f572d107bfdaebbd6a8294c8b7300df1d3302f3b7d010a445432cbc952"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_ftxt",
+                  "n_info_fcode",
+                  "object_id"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst",
+                  "object_id"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\nimport re\n\n\ndef compute_CriticalMaterialImportLicenseEventIntensity(df):\n    \"\"\"\n    计算关键原料进口许可/通关事件强度因子。\n\n    因子公式：\n        rolling_sum(CRITICAL_MATERIAL_IMPORT_EVENT_COUNT, 252)\n\n    口径要点：\n    1. 从 AShareAnnInf 与 AShareCompanyfilings 的公告标题、摘要/正文中，\n       识别同时包含“关键原料/关键生产投入”等关键投入语义，\n       以及“进口许可/检疫许可/海关放行/首单进口”等许可通关语义的公告。\n    2. 同一公告按 object_id 去重；object_id 缺失时按证券、公告时间、标题、文本去重。\n    3. 公告按首次可得日对齐：缺失时间戳或盘后公告顺延至下一交易日；\n       2020-01-01 前公告不读取。\n    4. 对每只股票，从其在公告数据中出现的最早有效公告日开始视为公告覆盖完整；\n       覆盖开始前保留 NaN，覆盖开始后无合格事件日记为 0。\n    5. 按股票分组、按交易日升序，做 252 个 A 股交易日滚动求和，min_periods=1。\n    \"\"\"\n    required_columns = {\n        \"AShareAnnInf\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"n_info_title\",\n            \"n_info_ftxt\",\n            \"n_info_fcode\",\n            \"object_id\",\n        ],\n        \"AShareCompanyfilings\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"s_est_flstitle_inst\",\n            \"s_est_flsabstract_inst\",\n            \"object_id\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表：{table}\")\n        if not isinstance(df[table], pd.DataFrame):\n            raise ValueError(f\"输入表 {table} 不是 DataFrame\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"输入表 {table} 缺少字段：{missing}\")\n\n    def _empty_result():\n        return pd.DataFrame(\n            {\n                \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n                \"instrument\": pd.Series(dtype=\"object\"),\n                \"factor\": pd.Series(dtype=\"float64\"),\n            }\n        )\n\n    # 交易日历，保持传入数据不变\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"trade_days\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\").dt.normalize()\n    cal = (\n        cal.dropna(subset=[\"trade_days\"])\n        .drop_duplicates(subset=[\"trade_days\"])\n        .sort_values(\"trade_days\")\n        .reset_index(drop=True)\n    )\n    if cal.empty:\n        return _empty_result()\n\n    obs_days = (\n        cal.loc[cal[\"trade_days\"] >= pd.Timestamp(\"2020-01-01\"), \"trade_days\"]\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    if obs_days.empty:\n        return _empty_result()\n\n    max_obs_day = obs_days.max()\n\n    # 统一两个公告表的字段，所有中间处理均使用副本\n    def _prep_ann(table_name, title_col, text_col):\n        tmp = df[table_name][\n            [\"s_info_windcode\", \"ann_dt\", title_col, text_col, \"object_id\"]\n        ].copy()\n        tmp[\"s_info_windcode\"] = tmp[\"s_info_windcode\"].astype(\"string\").str.strip()\n        tmp[\"ann_dt\"] = pd.to_datetime(tmp[\"ann_dt\"], errors=\"coerce\")\n        tmp[\"_title\"] = tmp[title_col].fillna(\"\").astype(str)\n        tmp[\"_text\"] = tmp[text_col].fillna(\"\").astype(str)\n        tmp = tmp.rename(columns={\"s_info_windcode\": \"instrument\"})\n        return tmp[[\"instrument\", \"ann_dt\", \"_title\", \"_text\", \"object_id\"]]\n\n    ann = _prep_ann(\"AShareAnnInf\", \"n_info_title\", \"n_info_ftxt\")\n    fil = _prep_ann(\n        \"AShareCompanyfilings\", \"s_est_flstitle_inst\", \"s_est_flsabstract_inst\"\n    )\n    all_ann = pd.concat([ann, fil], ignore_index=True)\n\n    all_ann = all_ann.dropna(subset=[\"instrument\", \"ann_dt\"]).copy()\n    all_ann[\"instrument\"] = all_ann[\"instrument\"].astype(str).str.strip()\n    all_ann = all_ann[\n        (all_ann[\"instrument\"] != \"\")\n        & (all_ann[\"instrument\"].str.lower() != \"nan\")\n        & (all_ann[\"ann_dt\"] >= pd.Timestamp(\"2020-01-01\"))\n    ].copy()\n    if all_ann.empty:\n        return _empty_result()\n\n    # 关键词识别：必须同时出现关键生产投入语义和进口许可/检疫/放行/首单进口语义\n    material_keywords = [\n        \"关键原料\",\n        \"关键原材料\",\n        \"关键生产投入\",\n        \"关键原辅料\",\n        \"关键物料\",\n        \"主要原料\",\n        \"主要原材料\",\n        \"主要生产投入\",\n        \"核心原料\",\n        \"核心原材料\",\n        \"核心生产投入\",\n        \"重要原料\",\n        \"重要原材料\",\n        \"重要生产投入\",\n    ]\n    license_keywords = [\n        \"进口许可\",\n        \"进口许可证\",\n        \"进口审批\",\n        \"进境许可\",\n        \"进境动植物检疫许可证\",\n        \"进境动植物检疫许可\",\n        \"检疫许可证\",\n        \"检疫许可\",\n        \"海关放行\",\n        \"通关放行\",\n        \"进口通关\",\n        \"进口清关\",\n        \"首单进口\",\n        \"首批进口\",\n        \"首次进口\",\n        \"首船进口\",\n        \"首单到港\",\n    ]\n    material_pattern = \"|\".join(re.escape(k) for k in material_keywords)\n    license_pattern = \"|\".join(re.escape(k) for k in license_keywords)\n\n    text_all = all_ann[\"_title\"] + \" \" + all_ann[\"_text\"]\n    all_ann[\"_qualified\"] = text_all.str.contains(\n        material_pattern, regex=True, na=False\n    ) & text_all.str.contains(license_pattern, regex=True, na=False)\n\n    # 同一公告去重：有 object_id 时按 object_id 聚合，合格标记取 any，公告时间取最早；\n    # object_id 缺失时按证券、公告时间、标题、文本去重，并优先保留合格记录。\n    all_ann[\"_object_id_str\"] = all_ann[\"object_id\"].astype(\"string\").str.strip()\n    oid = all_ann[\"_object_id_str\"]\n    has_id = (\n        oid.notna()\n        & (oid.str.len().fillna(0) > 0)\n        & (~oid.str.lower().isin([\"nan\"]))\n    )\n\n    with_id = all_ann.loc[has_id].copy()\n    without_id = all_ann.loc[~has_id].copy()\n\n    if not with_id.empty:\n        grouped_with_id = with_id.groupby(\"_object_id_str\", as_index=False).agg(\n            instrument=(\"instrument\", \"first\"),\n            ann_dt=(\"ann_dt\", \"min\"),\n            _qualified=(\"_qualified\", \"any\"),\n        )\n    else:\n        grouped_with_id = pd.DataFrame(\n            columns=[\"instrument\", \"ann_dt\", \"_qualified\"]\n        )\n\n    if not without_id.empty:\n        without_id = without_id.sort_values(\n            [\"instrument\", \"ann_dt\", \"_title\", \"_text\", \"_qualified\"],\n            ascending=[True, True, True, True, False],\n        )\n        without_id = without_id.drop_duplicates(\n            subset=[\"instrument\", \"ann_dt\", \"_title\", \"_text\"], keep=\"first\"\n        )\n        grouped_without_id = without_id[\n            [\"instrument\", \"ann_dt\", \"_qualified\"]\n        ].copy()\n    else:\n        grouped_without_id = pd.DataFrame(\n            columns=[\"instrument\", \"ann_dt\", \"_qualified\"]\n        )\n\n    announcements = pd.concat(\n        [grouped_with_id, grouped_without_id], ignore_index=True\n    ).dropna(subset=[\"instrument\", \"ann_dt\"])\n    if announcements.empty:\n        return _empty_result()\n\n    # 公告首次可得日：缺失时间戳或盘后公告顺延至下一交易日\n    dt = announcements[\"ann_dt\"]\n    time_of_day = (\n        dt.dt.hour * 3600\n        + dt.dt.minute * 60\n        + dt.dt.second\n        + dt.dt.microsecond / 1_000_000.0\n    )\n    no_time = time_of_day == 0\n    after_close = time_of_day > 15 * 3600\n    next_day = no_time | after_close\n\n    base_date = dt.dt.normalize()\n    base_date = base_date.where(\n        ~next_day, base_date + pd.Timedelta(days=1)\n    )\n    announcements[\"base_date\"] = base_date\n\n    # merge_asof 前双方分别按时间键全局升序排列\n    events_sorted = announcements.sort_values(\"base_date\")\n    cal_sorted = cal.sort_values(\"trade_days\")\n\n    merged = pd.merge_asof(\n        events_sorted,\n        cal_sorted,\n        left_on=\"base_date\",\n        right_on=\"trade_days\",\n        direction=\"forward\",\n    )\n    merged = merged.rename(columns={\"trade_days\": \"effective_date\"})\n    merged = merged.dropna(subset=[\"effective_date\"])\n    merged = merged[\n        (merged[\"effective_date\"] >= pd.Timestamp(\"2020-01-01\"))\n        & (merged[\"effective_date\"] <= max_obs_day)\n    ].copy()\n    if merged.empty:\n        return _empty_result()\n\n    # 每只股票的公告覆盖开始日：取该证券最早有效公告日\n    coverage = (\n        merged.groupby(\"instrument\", as_index=False)[\"effective_date\"]\n        .min()\n        .rename(columns={\"effective_date\": \"coverage_start\"})\n    )\n\n    # 合格事件按证券和有效交易日计数，单位：件/日\n    qualified = merged.loc[merged[\"_qualified\"]].copy()\n    if not qualified.empty:\n        event_counts = (\n            qualified.groupby([\"instrument\", \"effective_date\"], as_index=False)\n            .size()\n            .rename(columns={\"size\": \"event_count\"})\n        )\n    else:\n        event_counts = pd.DataFrame(\n            columns=[\"instrument\", \"effective_date\", \"event_count\"]\n        )\n\n    instruments = (\n        coverage[\"instrument\"].dropna().astype(str).unique().tolist()\n    )\n    if not instruments:\n        return _empty_result()\n    instruments = sorted(instruments)\n\n    # 构建日频面板：每个观察交易日 × 每只公告覆盖证券\n    panel = pd.MultiIndex.from_product(\n        [obs_days.tolist(), instruments], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n\n    panel = panel.merge(coverage, on=\"instrument\", how=\"left\")\n\n    if not event_counts.empty:\n        event_counts = event_counts.rename(\n            columns={\"effective_date\": \"date\"}\n        )\n        panel = panel.merge(\n            event_counts, on=[\"date\", \"instrument\"], how=\"left\"\n        )\n    else:\n        panel[\"event_count\"] = float(\"nan\")\n\n    # 覆盖开始前：缺失；覆盖开始后：无合格事件记 0，有事件记计数\n    panel[\"_event\"] = float(\"nan\")\n    covered_mask = panel[\"coverage_start\"].notna() & (\n        panel[\"date\"] >= panel[\"coverage_start\"]\n    )\n    panel.loc[covered_mask, \"_event\"] = panel.loc[\n        covered_mask, \"event_count\"\n    ].fillna(0.0)\n\n    # 按证券分组、按交易日升序，做 252 日滚动求和\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n    rolling_sum = (\n        panel.groupby(\"instrument\", sort=False)[\"_event\"]\n        .rolling(window=252, min_periods=1)\n        .sum()\n    )\n    panel[\"factor\"] = (\n        rolling_sum.reset_index(level=0, drop=True).sort_index()\n    )\n\n    panel[\"factor\"] = pd.to_numeric(panel[\"factor\"], errors=\"coerce\")\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareAnnInf",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "n_info_title",
+              "n_info_ftxt",
+              "n_info_fcode",
+              "object_id"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCompanyfilings",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "s_est_flstitle_inst",
+              "s_est_flsabstract_inst",
+              "object_id"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.n_info_title AS \"n_info_title\",\n    w.n_info_ftxt AS \"n_info_ftxt\",\n    w.n_info_fcode AS \"n_info_fcode\",\n    w.object_id AS \"object_id\"\nFROM AShareAnnInf w\nWHERE w.ann_dt >= DATE '2020-01-01';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.s_est_flstitle_inst AS \"s_est_flstitle_inst\",\n    w.s_est_flsabstract_inst AS \"s_est_flsabstract_inst\",\n    w.object_id AS \"object_id\"\nFROM AShareCompanyfilings w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "6_399595_1788168602000_4515297293370503624.md",
+      "code_file": "CriticalMaterialImportLicenseEventIntensity.py",
+      "sql_file": "CriticalMaterialImportLicenseEventIntensity.sql"
+    },
+    {
+      "name": "ProductPortfolioExpansionEventIntensity",
+      "entity": "具有有效公告披露覆盖且可识别产品上市或获批事件的股票",
+      "family": "ProductInnovation",
+      "logic": "原文将新品上市或获批视为丰富产品矩阵、进入新赛道并带来新品类收入与品牌协同的增长机制。对每只股票，按其自身公告中首次可得的 arrows 产品上市、获批、首款认定和新品类推出事件构造日度事件计数；近期事件越多，代表公司产品组合扩张和增长期权越强。个股差异来自各公司自身的新品事件数量，而非行业共同景气或固定公司名单。",
+      "formula": "rolling_sum(PRODUCT_LAUNCH_APPROVAL_EVENT_COUNT, 252)",
+      "operators": {
+        "ROLLING_SUM": "按股票分组，按交易日升序，窗口为252个A股交易日（含当日），min_periods=1；对窗口内每日事件计数求和，缺失日不计入但要求窗口内至少一个非缺失值；不排名、不填充、不衰减。"
+      },
+      "inputs": {
+        "PRODUCT_LAUNCH_APPROVAL_EVENT_COUNT": "每只股票每个交易日的产品上市/获批公告事件计数，单位：件/日，整数；由 AShareAnnInf/AShareCompanyfilings 的公告标题与摘要按统一事件词典识别，按公告首次可得日对齐，同一公告去重；无合格公告且公告覆盖完整时为0，公告覆盖缺失时为缺失。"
+      },
+      "daily_update_variables": [
+        "PRODUCT_LAUNCH_APPROVAL_EVENT_COUNT"
+      ],
+      "daily_change_mechanism": "每日新增公告按首次可得日进入当日事件计数，同时252日滚动窗口末端事件退出，二者共同改变滚动计数；若当日无新增且窗口无退出，信号保持不变。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；每日计算截至该观察日可得公告的滚动252个A股交易日事件计数；公告盘后发布顺延至下一交易日，2020-01-01前记录不读取，窗口不足按实际可得非缺失日计算。",
+      "comparison": "同一观察日横截面比较各股滚动252日产品上市/获批事件计数，计数越高表示产品组合扩张事件强度越高；无合格事件为0，缺失不参与比较。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文只说明新品上市/获批及其增长意义，未给出事件频率与持续期；252个交易日窗口为研究约定，近似一年内新品商业化可见期。",
+        "事件计数由公告标题/摘要的关键词与规则识别，需上游维护统一词典；这是原文未列出的代理，误分类和漏报会造成噪声。",
+        "同一公告多次提及同一产品只计一次；同日多个不同产品可计数多次。",
+        "公告发布时间戳用于判断信息可得性；缺失时间戳按下一交易日生效，盘后公告顺延。",
+        "新品获批/上市不等于销售成功；因子只度量产品组合扩张和增长期权强度，不直接预测具体收入。",
+        "无公告覆盖或未上市时保留缺失；无合格公告且公告覆盖完整时记0；rolling_sum要求至少一个非缺失值。",
+        "不限定行业或产品品类，但公司需有可识别的产品注册、上市或获批公告披露。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareAnnInf",
+          "requirements": [
+            "证券代码、公告日期及披露时间戳、公告标题、公告栏目/类型、公告唯一标识",
+            "用于按公告首次可得日构建个股产品上市/获批事件计数；同一公告按唯一标识去重，盘后公告顺延至下一交易日"
+          ]
+        },
+        {
+          "table": "AShareCompanyfilings",
+          "requirements": [
+            "证券代码、公告日期、公告标题、公告摘要/正文摘要",
+            "用于识别产品上市、获批、首款认定、新品类推出等事件；缺少摘要时仅用标题，无法识别则不计数"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s32",
+          "line_start": 78,
+          "line_end": 78,
+          "quote": "积极拓展产品组合。上半年，公司推出金芝肝宝及羚羊角粉胶囊等新品，进一步丰富大健康产品矩阵。金芝肝宝定位肝脏养护赛道，羚羊角粉胶囊为香港首款同类获批产品。此外，龈养素牙膏已在中国香港、中国内地及海外地区启动规模化推广，逐步拓展口腔护理这一新兴赛道。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持产品组合扩张作为增长机制；新品上市/获批是个股层面的离散事件，可用每日公告和注册数据形成新增观测；同一规则可复用于有产品注册披露的消费、医药和健康产品公司，形成同日事件差异。",
+          "generalization": {
+            "core_mechanism": "新品获批或上市→产品矩阵丰富→新品类收入贡献与品牌协同→长期增长预期。",
+            "generalized_logic": "不限定同仁堂国药、中药或香港；适用于有产品注册/上市公告的消费、医药和健康产品公司，用个股自身的新品事件强度和新品类邻近性刻画增长期权。",
+            "removed_constraints": [
+              "解除案例公司及中药/大健康具体品类限制，机制是产品创新和品类扩张而非特定产品。",
+              "解除香港、内地及海外推广区域限制，保留上市或获批事件本身。",
+              "解除金芝肝宝、羚羊角粉胶囊、龈养素牙膏等具体产品名称限制。"
+            ],
+            "retained_constraints": [
+              "必须保留公司层面的新品获批/上市或商业化事件，不能只用研发费用或行业景气替代。",
+              "新品事件需与产品矩阵和收入贡献相关，而非一般品牌宣传。",
+              "获批不等于销售成功，需保留商业化阶段和渠道条件。"
+            ],
+            "proxies": [
+              "产品注册/审批数据库和公司公告捕捉获批与上市；局限是审批不等于终端销售。",
+              "电商新品SKU上架、铺货区域和首销数据捕捉商业化；局限是覆盖品类有限。",
+              "新品类收入占比和产品结构披露作为低频验证；局限是披露频率低。"
+            ],
+            "daily_driver": "每日新增的产品注册/审批、上市发布、电商SKU上架和首销记录。",
+            "cross_section": "各公司新品事件数量、获批新颖度、品类邻近性、商业化渠道和收入贡献不同，形成同日可比差异。"
+          }
+        }
+      ],
+      "definition_sha256": "c181b58406d0c92d73b5fb873a106eb19f4e381abcd226c1466606a749b83221",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ProductPortfolioExpansionEventIntensity",
+            "entity": "具有有效公告披露覆盖且可识别产品上市或获批事件的股票",
+            "family": "ProductInnovation",
+            "logic": "原文将新品上市或获批视为丰富产品矩阵、进入新赛道并带来新品类收入与品牌协同的增长机制。对每只股票，按其自身公告中首次可得的 arrows 产品上市、获批、首款认定和新品类推出事件构造日度事件计数；近期事件越多，代表公司产品组合扩张和增长期权越强。个股差异来自各公司自身的新品事件数量，而非行业共同景气或固定公司名单。",
+            "formula": "rolling_sum(PRODUCT_LAUNCH_APPROVAL_EVENT_COUNT, 252)",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，按交易日升序，窗口为252个A股交易日（含当日），min_periods=1；对窗口内每日事件计数求和，缺失日不计入但要求窗口内至少一个非缺失值；不排名、不填充、不衰减。"
+            },
+            "inputs": {
+              "PRODUCT_LAUNCH_APPROVAL_EVENT_COUNT": "每只股票每个交易日的产品上市/获批公告事件计数，单位：件/日，整数；由 AShareAnnInf/AShareCompanyfilings 的公告标题与摘要按统一事件词典识别，按公告首次可得日对齐，同一公告去重；无合格公告且公告覆盖完整时为0，公告覆盖缺失时为缺失。"
+            },
+            "daily_update_variables": [
+              "PRODUCT_LAUNCH_APPROVAL_EVENT_COUNT"
+            ],
+            "daily_change_mechanism": "每日新增公告按首次可得日进入当日事件计数，同时252日滚动窗口末端事件退出，二者共同改变滚动计数；若当日无新增且窗口无退出，信号保持不变。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；每日计算截至该观察日可得公告的滚动252个A股交易日事件计数；公告盘后发布顺延至下一交易日，2020-01-01前记录不读取，窗口不足按实际可得非缺失日计算。",
+            "comparison": "同一观察日横截面比较各股滚动252日产品上市/获批事件计数，计数越高表示产品组合扩张事件强度越高；无合格事件为0，缺失不参与比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只说明新品上市/获批及其增长意义，未给出事件频率与持续期；252个交易日窗口为研究约定，近似一年内新品商业化可见期。",
+              "事件计数由公告标题/摘要的关键词与规则识别，需上游维护统一词典；这是原文未列出的代理，误分类和漏报会造成噪声。",
+              "同一公告多次提及同一产品只计一次；同日多个不同产品可计数多次。",
+              "公告发布时间戳用于判断信息可得性；缺失时间戳按下一交易日生效，盘后公告顺延。",
+              "新品获批/上市不等于销售成功；因子只度量产品组合扩张和增长期权强度，不直接预测具体收入。",
+              "无公告覆盖或未上市时保留缺失；无合格公告且公告覆盖完整时记0；rolling_sum要求至少一个非缺失值。",
+              "不限定行业或产品品类，但公司需有可识别的产品注册、上市或获批公告披露。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "证券代码、公告日期及披露时间戳、公告标题、公告栏目/类型、公告唯一标识",
+                  "用于按公告首次可得日构建个股产品上市/获批事件计数；同一公告按唯一标识去重，盘后公告顺延至下一交易日"
+                ]
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "requirements": [
+                  "证券代码、公告日期、公告标题、公告摘要/正文摘要",
+                  "用于识别产品上市、获批、首款认定、新品类推出等事件；缺少摘要时仅用标题，无法识别则不计数"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "c181b58406d0c92d73b5fb873a106eb19f4e381abcd226c1466606a749b83221"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title",
+                  "n_info_ftxt",
+                  "n_info_fcode",
+                  "object_id"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCompanyfilings",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "s_est_flstitle_inst",
+                  "s_est_flsabstract_inst",
+                  "object_id"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\nimport re\n\n\ndef compute_ProductPortfolioExpansionEventIntensity(df):\n    \"\"\"\n    计算产品组合扩张事件强度因子。\n\n    因子口径：\n    - 从 AShareAnnInf 与 AShareCompanyfilings 的公告标题、摘要中，按统一产品事件词典识别\n      产品上市、获批、获得注册证/批准文号、首款认定、新品类推出等事件；\n    - 同一公告优先按 object_id 跨表去重；object_id 缺失时使用稳定键去重；\n    - 同一公告保留有效时间戳优先、且同日取最早的有效公告时间；\n    - 按公告首次可得日进入当日事件计数，盘后公告、缺失时间戳公告顺延至下一交易日；\n    - 先对公告去重并计算首次可得日，再剔除首次可得日早于 2020-01-01 的记录；\n    - 对每只股票按交易日升序计算 252 个 A 股交易日的滚动事件计数和，min_periods=1；\n    - 股票在公告覆盖开始前保留缺失，覆盖开始后无合格事件计 0；\n    - 仅输出 2020-01-01 起的 A 股交易日，每证券每日最多一行。\n\n    参数\n    ----------\n    df : dict\n        键为表名，值为 Wind 原始记录 DataFrame。需要包含：\n        AShareAnnInf、AShareCompanyfilings、AShareCalendar。\n\n    返回\n    ----------\n    pandas.DataFrame\n        恰好包含 date、instrument、factor 三列。\n    \"\"\"\n    required_columns = {\n        \"AShareAnnInf\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"n_info_title\",\n            \"n_info_ftxt\",\n            \"n_info_fcode\",\n            \"object_id\",\n        ],\n        \"AShareCompanyfilings\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"s_est_flstitle_inst\",\n            \"s_est_flsabstract_inst\",\n            \"object_id\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 显式检查表和列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表：{table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少列：{missing_cols}\")\n\n    def _empty_output():\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 交易日历：严格使用传入的 AShareCalendar.trade_days\n    cal = df[\"AShareCalendar\"][[\"trade_days\"]].copy()\n    cal[\"trade_date\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\").dt.normalize()\n    cal = (\n        cal.dropna(subset=[\"trade_date\"])\n        .drop_duplicates(\"trade_date\")\n        .sort_values(\"trade_date\")\n    )\n    trade_days = cal[\"trade_date\"].reset_index(drop=True)\n    if trade_days.empty:\n        return _empty_output()\n\n    trade_index = pd.DatetimeIndex(trade_days)\n    output_days = trade_days[trade_days >= pd.Timestamp(\"2020-01-01\")].reset_index(drop=True)\n    if output_days.empty:\n        return _empty_output()\n\n    def _prep_ann(table, inst_col, ann_col, title_col, abstract_col, source):\n        \"\"\"提取并统一公告表字段，不修改传入数据。\"\"\"\n        raw = df[table][[inst_col, ann_col, title_col, abstract_col, \"object_id\"]].copy()\n        raw = raw.rename(\n            columns={\n                inst_col: \"instrument\",\n                ann_col: \"ann_dt\",\n                title_col: \"title\",\n                abstract_col: \"abstract\",\n            }\n        )\n        raw[\"instrument\"] = raw[\"instrument\"].astype(\"string\").str.strip().str.upper()\n        raw[\"ann_dt\"] = pd.to_datetime(raw[\"ann_dt\"], errors=\"coerce\")\n        if getattr(raw[\"ann_dt\"].dt, \"tz\", None) is not None:\n            raw[\"ann_dt\"] = raw[\"ann_dt\"].dt.tz_localize(None)\n        raw[\"title\"] = raw[\"title\"].astype(\"string\").fillna(\"\")\n        raw[\"abstract\"] = raw[\"abstract\"].astype(\"string\").fillna(\"\")\n        raw[\"object_id\"] = raw[\"object_id\"].astype(\"string\").str.strip().fillna(\"\")\n        raw[\"source\"] = source\n        return raw\n\n    ann1 = _prep_ann(\n        \"AShareAnnInf\",\n        \"s_info_windcode\",\n        \"ann_dt\",\n        \"n_info_title\",\n        \"n_info_ftxt\",\n        \"AnnInf\",\n    )\n    ann2 = _prep_ann(\n        \"AShareCompanyfilings\",\n        \"s_info_windcode\",\n        \"ann_dt\",\n        \"s_est_flstitle_inst\",\n        \"s_est_flsabstract_inst\",\n        \"Companyfilings\",\n    )\n\n    announcements = pd.concat([ann1, ann2], ignore_index=True)\n    announcements = announcements.dropna(subset=[\"instrument\", \"ann_dt\"]).copy()\n    announcements = announcements[announcements[\"instrument\"] != \"\"].copy()\n\n    # 仅保留 A 股 Wind 代码格式，并排除 B 股代码；不按公司、行业或指数成分缩小范围\n    a_share_mask = announcements[\"instrument\"].str.match(\n        r\"^\\d{6}\\.(SH|SZ|BJ)$\", na=False\n    ) & ~announcements[\"instrument\"].str.match(\n        r\"^(900|200)\\d{3}\\.(SH|SZ)$\", na=False\n    )\n    announcements = announcements[a_share_mask].copy()\n    if announcements.empty:\n        return _empty_output()\n\n    announcements[\"ann_date\"] = announcements[\"ann_dt\"].dt.normalize()\n    hour = announcements[\"ann_dt\"].dt.hour\n    minute = announcements[\"ann_dt\"].dt.minute\n    second = announcements[\"ann_dt\"].dt.second\n    announcements[\"missing_time\"] = (hour == 0) & (minute == 0) & (second == 0)\n    announcements[\"after_hours\"] = hour >= 15\n\n    # 跨表去重：优先 object_id；同一 object_id 优先有效时间戳，再取最早公告时间。\n    announcements[\"sort_missing\"] = announcements[\"missing_time\"].astype(\"int8\")\n    announcements[\"sort_dt\"] = announcements[\"ann_dt\"]\n\n    has_id = announcements[\"object_id\"].notna() & (announcements[\"object_id\"] != \"\")\n    id_part = (\n        announcements[has_id]\n        .sort_values([\"sort_missing\", \"sort_dt\", \"instrument\", \"source\"])\n        .drop_duplicates(\"object_id\", keep=\"first\")\n        .copy()\n    )\n\n    no_id = announcements[~has_id].copy()\n\n    def _norm_text(text_series):\n        \"\"\"归一化文本，用于 object_id 缺失时的稳定去重键。\"\"\"\n        return (\n            text_series.fillna(\"\")\n            .astype(str)\n            .str.lower()\n            .str.replace(r\"[^\\u4e00-\\u9fffA-Za-z0-9]+\", \"\", regex=True)\n        )\n\n    if not no_id.empty:\n        norm_title = _norm_text(no_id[\"title\"])\n        norm_abstract = _norm_text(no_id[\"abstract\"])\n        stable_key = (\n            no_id[\"instrument\"].fillna(\"\")\n            + \"|\"\n            + no_id[\"ann_dt\"].dt.strftime(\"%Y%m%d%H%M%S\").fillna(\"\")\n            + \"|\"\n            + norm_title\n            + \"|\"\n            + norm_abstract\n        )\n        # 文本均为空时加入原行号，避免把同日同公司的不同空白公告误合并\n        empty_text = (norm_title == \"\") & (norm_abstract == \"\")\n        if empty_text.any():\n            stable_key.loc[empty_text] = (\n                stable_key.loc[empty_text]\n                + \"|row\"\n                + no_id.index[empty_text].astype(str)\n            )\n        no_id[\"dedup_key\"] = stable_key\n        no_id = (\n            no_id.sort_values([\"sort_missing\", \"sort_dt\", \"instrument\", \"dedup_key\"])\n            .drop_duplicates(\"dedup_key\", keep=\"first\")\n            .copy()\n        )\n\n    if id_part.empty and no_id.empty:\n        return _empty_output()\n\n    announcements = pd.concat([id_part, no_id], ignore_index=True, sort=False)\n    if announcements.empty:\n        return _empty_output()\n\n    # 判断公告首次可得日：盘前/盘中公告且公告日为交易日时当日生效；\n    # 盘后公告、缺失时间戳公告、非交易日公告均顺延至下一交易日。\n    ann_dates = pd.DatetimeIndex(announcements[\"ann_date\"])\n    len_td = len(trade_index)\n\n    pos_same = trade_index.searchsorted(ann_dates, side=\"left\")\n    pos_same_clipped = pos_same.clip(max=len_td - 1)\n    same_or_next = pd.Series(\n        trade_days.iloc[pos_same_clipped].to_numpy(),\n        index=announcements.index,\n        dtype=\"datetime64[ns]\",\n    )\n    is_trade_day = pd.Series(\n        (pos_same < len_td)\n        & (same_or_next.to_numpy() == announcements[\"ann_date\"].to_numpy()),\n        index=announcements.index,\n    )\n\n    pos_next = trade_index.searchsorted(ann_dates, side=\"right\")\n    next_strict = pd.Series(pd.NaT, index=announcements.index, dtype=\"datetime64[ns]\")\n    mask_next = pos_next < len_td\n    if mask_next.any():\n        next_strict.loc[mask_next] = trade_days.iloc[pos_next[mask_next]].to_numpy()\n\n    effective_same_day = (~announcements[\"missing_time\"]) & (~announcements[\"after_hours\"])\n    avail_date = next_strict.copy()\n    use_same = effective_same_day & is_trade_day\n    avail_date.loc[use_same] = announcements.loc[use_same, \"ann_date\"]\n    announcements[\"avail_date\"] = avail_date\n\n    announcements = announcements.dropna(subset=[\"avail_date\"]).copy()\n    # 先完成去重，再按首次可得日剔除 2020-01-01 前记录\n    announcements = announcements[\n        announcements[\"avail_date\"] >= pd.Timestamp(\"2020-01-01\")\n    ].reset_index(drop=True)\n    if announcements.empty:\n        return _empty_output()\n\n    def _contains_any(text_series, terms):\n        \"\"\"向量化判断文本是否包含任一关键词。\"\"\"\n        if not terms:\n            return pd.Series(False, index=text_series.index)\n        pattern = \"|\".join(re.escape(t) for t in terms)\n        return text_series.str.contains(pattern, regex=True, na=False)\n\n    def _mark_product_events(ann):\n        \"\"\"按收紧后的产品上市/获批事件词典标记公告事件。\"\"\"\n        title_text = ann[\"title\"].fillna(\"\").astype(str)\n        abstract_text = ann[\"abstract\"].fillna(\"\").astype(str)\n\n        # 产品对象词：用于与完成性动作强共现，避免服务、品牌宣传等噪声\n        product_terms = [\n            \"产品\",\n            \"药品\",\n            \"药物\",\n            \"医疗器械\",\n            \"器械\",\n            \"保健食品\",\n            \"食品\",\n            \"化妆品\",\n            \"消费品\",\n            \"商品\",\n            \"制剂\",\n            \"疫苗\",\n            \"中药\",\n            \"化药\",\n            \"生物药\",\n            \"设备\",\n            \"试剂\",\n            \"原料药\",\n            \"注册证\",\n            \"注册证书\",\n            \"注册批件\",\n            \"生产批件\",\n            \"批准文号\",\n            \"注册证号\",\n            \"批件\",\n            \"管线\",\n            \"适应症\",\n            \"剂型\",\n            \"配方\",\n            \"生物制品\",\n            \"血液制品\",\n            \"诊断试剂\",\n            \"医用耗材\",\n            \"医疗设备\",\n            \"中药饮片\",\n            \"中成药\",\n            \"化学药\",\n            \"创新药\",\n            \"仿制药\",\n            \"保健品\",\n            \"特医食品\",\n            \"婴幼儿配方乳粉\",\n            \"农药\",\n            \"兽药\",\n            \"饲料添加剂\",\n            \"肥料\",\n            \"种子\",\n            \"新材料\",\n            \"新设备\",\n            \"新工艺\",\n            \"新配方\",\n            \"新剂型\",\n            \"新规格\",\n        ]\n\n        # 获批/注册类完成性动作：不包含单独的“注册申请”“注册受理”\n        approval_terms = [\n            \"获批\",\n            \"批准\",\n            \"获准上市\",\n            \"批准上市\",\n            \"获批上市\",\n            \"获得批准\",\n            \"取得批准\",\n            \"批准注册\",\n            \"注册批准\",\n            \"获批注册\",\n            \"获准注册\",\n            \"通过注册\",\n            \"获得上市批准\",\n            \"上市许可\",\n            \"生产许可\",\n            \"批准生产\",\n            \"获得注册证\",\n            \"取得注册证\",\n            \"获批注册证\",\n            \"批准注册证\",\n            \"注册证获批\",\n            \"获得注册证书\",\n            \"取得注册证书\",\n            \"注册证书获批\",\n            \"获得注册批件\",\n            \"取得注册批件\",\n            \"注册批件获批\",\n            \"获得生产批件\",\n            \"取得生产批件\",\n            \"生产批件获批\",\n            \"获得批准文号\",\n            \"取得批准文号\",\n            \"批准文号获批\",\n            \"药品注册证书\",\n            \"医疗器械注册证\",\n            \"批准通知书\",\n            \"批准证书\",\n            \"许可证书\",\n            \"获得许可\",\n            \"取得许可\",\n            \"批准证明文件\",\n            \"注册证明文件\",\n            \"注册申请获批\",\n            \"上市申请获批\",\n            \"通过审批\",\n            \"获得审批\",\n        ]\n\n        # 上市/商业化类强动作（不含“推出”“发布”，后者需与首款/新品类共现）\n        launch_terms = [\n            \"上市\",\n            \"商业化\",\n            \"获准上市\",\n            \"批准上市\",\n            \"获批上市\",\n        ]\n\n        # 首款、首证、新品类等对象/首款词，仅作为对象词使用\n        first_new_terms = [\n            \"首款\",\n            \"首个\",\n            \"首例\",\n            \"首证\",\n            \"首仿\",\n            \"首台\",\n            \"首批\",\n            \"新品类\",\n            \"新品\",\n            \"新产品\",\n            \"产品线\",\n            \"系列产品\",\n        ]\n\n        # 与首款/新品类共现的商业化动作，排除“获得”“取得”“通过”等宽词\n        commercial_terms = (\n            approval_terms\n            + launch_terms\n            + [\"推出\", \"发布\", \"认定\", \"商业化\"]\n        )\n\n        # 强制排除定期报告、公司治理、公司上市等非产品事件公告；\n        # 不包含“董事会”，避免误排“董事会关于获得药品注册证书的公告”。\n        hard_noise_terms = [\n            \"年度报告\",\n            \"半年度报告\",\n            \"季度报告\",\n            \"定期报告\",\n            \"年报\",\n            \"半年报\",\n            \"季报\",\n            \"报告摘要\",\n            \"业绩预告\",\n            \"业绩快报\",\n            \"招股说明书\",\n            \"上市公告书\",\n            \"募集说明书\",\n            \"债券\",\n            \"评级报告\",\n            \"审计报告\",\n            \"内部控制\",\n            \"社会责任\",\n            \"环境、社会及管治\",\n            \"ESG\",\n            \"股东大会\",\n            \"公司章程\",\n            \"独立董事\",\n            \"法律意见书\",\n            \"保荐\",\n            \"持续督导\",\n            \"关联交易\",\n            \"对外担保\",\n            \"诉讼\",\n            \"仲裁\",\n            \"风险提示\",\n            \"股票交易异常波动\",\n            \"停牌\",\n            \"复牌\",\n            \"退市\",\n            \"分红\",\n            \"权益分派\",\n            \"回购\",\n            \"增持\",\n            \"减持\",\n            \"股权激励\",\n            \"员工持股\",\n            \"可转债\",\n            \"投资者关系\",\n            \"调研\",\n            \"路演\",\n            \"媒体\",\n            \"澄清\",\n            \"更正\",\n            \"人事变动\",\n            \"证券变动\",\n            \"股份变动\",\n        ]\n\n        # 营销、合作、合同等软噪声：仅在标题本身不是强产品事件时过滤\n        soft_noise_terms = [\n            \"品牌宣传\",\n            \"广告\",\n            \"营销\",\n            \"推广\",\n            \"赞助\",\n            \"展会\",\n            \"品牌活动\",\n            \"战略合作\",\n            \"签约\",\n            \"合作协议\",\n            \"框架协议\",\n            \"谅解备忘录\",\n            \"中标\",\n            \"合同\",\n            \"订单\",\n            \"采购\",\n            \"招标\",\n            \"投资\",\n            \"融资\",\n            \"质押\",\n            \"解除质押\",\n            \"发布会\",\n            \"品牌\",\n            \"宣传\",\n            \"活动\",\n        ]\n\n        # 公司上市相关噪声，与产品上市区分\n        company_listing_terms = [\n            \"首次公开发行\",\n            \"股票上市\",\n            \"上市公告书\",\n            \"上市规则\",\n            \"上市交易\",\n            \"上市地位\",\n            \"上市日期\",\n            \"于香港联合交易所上市\",\n            \"于上海证券交易所上市\",\n            \"于深圳证券交易所上市\",\n            \"于北京证券交易所上市\",\n            \"发行股份\",\n            \"发行股票\",\n            \"股票发行\",\n            \"IPO\",\n            \"招股说明书\",\n            \"募集说明书\",\n        ]\n\n        # 标题事件：产品对象 + 获批/上市完成性动作；\n        # 或首款/新品类 + 明确商业化动作。\n        has_product_title = _contains_any(title_text, product_terms)\n        has_approval_title = _contains_any(title_text, approval_terms)\n        has_launch_title = _contains_any(title_text, launch_terms)\n        has_first_new_title = _contains_any(title_text, first_new_terms)\n        has_commercial_title = _contains_any(title_text, commercial_terms)\n\n        title_event = (\n            (has_product_title & (has_approval_title | has_launch_title))\n            | (has_first_new_title & has_commercial_title)\n        )\n\n        # 摘要事件：摘要可独立提供产品对象与动作共现，不要求标题先含产品对象词\n        has_product_abstract = _contains_any(abstract_text, product_terms)\n        has_approval_abstract = _contains_any(abstract_text, approval_terms)\n        has_launch_abstract = _contains_any(abstract_text, launch_terms)\n        has_first_new_abstract = _contains_any(abstract_text, first_new_terms)\n        has_commercial_abstract = _contains_any(abstract_text, commercial_terms)\n\n        abstract_event = (\n            (has_product_abstract & (has_approval_abstract | has_launch_abstract))\n            | (has_first_new_abstract & has_commercial_abstract)\n        )\n\n        hard_noise_title = _contains_any(title_text, hard_noise_terms)\n        soft_noise_title = _contains_any(title_text, soft_noise_terms)\n        company_listing_noise_title = _contains_any(title_text, company_listing_terms)\n\n        # 噪声过滤：定期报告/公司上市等硬噪声无条件排除；\n        # 营销合作等软噪声仅在标题自身不是强产品事件时生效，避免误排“新产品发布会”等。\n        event_flag = (\n            (title_event | abstract_event)\n            & ~hard_noise_title\n            & ~company_listing_noise_title\n            & (~soft_noise_title | title_event)\n        )\n        return event_flag.astype(int)\n\n    announcements[\"event_flag\"] = _mark_product_events(announcements)\n\n    # 每只股票的公告覆盖开始日：过滤后公告中首次出现的可得日\n    coverage = (\n        announcements.groupby(\"instrument\", as_index=False)[\"avail_date\"]\n        .min()\n        .rename(columns={\"avail_date\": \"coverage_start\"})\n    )\n\n    # 每只股票每日合格事件计数：同一公告已去重，每个公告计 1 件\n    events = (\n        announcements[announcements[\"event_flag\"] == 1]\n        .groupby([\"instrument\", \"avail_date\"], as_index=False)\n        .size()\n        .rename(columns={\"size\": \"event_count\"})\n    )\n\n    instruments = (\n        announcements[\"instrument\"].drop_duplicates().sort_values().reset_index(drop=True)\n    )\n    if instruments.empty:\n        return _empty_output()\n\n    # 构造日频面板：公告覆盖股票池 × 2020-01-01 起交易日\n    panel = output_days.rename(\"date\").to_frame()\n    panel[\"key\"] = 1\n    inst_df = pd.DataFrame({\"instrument\": instruments, \"key\": 1})\n    panel = panel.merge(inst_df, on=\"key\", how=\"inner\").drop(columns=\"key\")\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n\n    # 合并覆盖开始日\n    panel = panel.merge(coverage, on=\"instrument\", how=\"left\")\n\n    # 合并每日事件计数\n    panel = panel.merge(\n        events,\n        left_on=[\"instrument\", \"date\"],\n        right_on=[\"instrument\", \"avail_date\"],\n        how=\"left\",\n    )\n    if \"avail_date\" in panel.columns:\n        panel = panel.drop(columns=\"avail_date\")\n\n    # 覆盖开始后无合格事件计 0；覆盖开始前保留缺失\n    panel[\"event_count\"] = panel[\"event_count\"].fillna(0)\n    panel.loc[panel[\"date\"] < panel[\"coverage_start\"], \"event_count\"] = float(\"nan\")\n\n    # 按证券分组，按交易日升序，252 个 A 股交易日滚动求和，min_periods=1\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n    panel[\"factor\"] = panel.groupby(\"instrument\", sort=False)[\"event_count\"].transform(\n        lambda s: s.rolling(window=252, min_periods=1).sum()\n    )\n\n    # 非有限值转为缺失\n    panel[\"factor\"] = pd.to_numeric(panel[\"factor\"], errors=\"coerce\")\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out[out[\"date\"] >= pd.Timestamp(\"2020-01-01\")]\n    out = (\n        out.drop_duplicates([\"date\", \"instrument\"])\n        .sort_values([\"date\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareAnnInf",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "n_info_title",
+              "n_info_ftxt",
+              "n_info_fcode",
+              "object_id"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCompanyfilings",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "s_est_flstitle_inst",
+              "s_est_flsabstract_inst",
+              "object_id"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.n_info_title AS \"n_info_title\",\n    w.n_info_ftxt AS \"n_info_ftxt\",\n    w.n_info_fcode AS \"n_info_fcode\",\n    w.object_id AS \"object_id\"\nFROM AShareAnnInf w\nWHERE w.ann_dt >= DATE '2020-01-01';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.s_est_flstitle_inst AS \"s_est_flstitle_inst\",\n    w.s_est_flsabstract_inst AS \"s_est_flsabstract_inst\",\n    w.object_id AS \"object_id\"\nFROM AShareCompanyfilings w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "事件词典匹配过宽且判定逻辑偏松：用“标题+摘要”任一含 action×product，或 strong_event（首款/新品/新产品/新品类 与 上市/获批/批准/注册/推出/发布/商业化/取得 共现，且不要求产品对象词）即计为事件；action/product 词表包含“注册/认证/备案/发布/推出/品牌/系列”等，会把定期报告中对既有产品的历史性描述、一般品牌宣传、服务类“推出首款”等噪声计为产品上市/获批事件，造成显著高估，违反“新品事件需与产品矩阵和收入贡献相关、而非一般品牌宣传/历史提及”的保留条件。建议收紧为真正的新品上市/获批事件模式（优先在标题或公告类型码 n_info_fcode 上限制，要求核心“上市/获批/注册/批准”动作与产品对象强共现），排除定期报告与营销类表述。；跨表去重仅依赖 object_id：AShareAnnInf 与 AShareCompanyfilings 两表若对同一公告使用不同 object_id（不同 ID 体系），同一产品事件会被重复计数，导致事件数虚高。建议对两表合并后使用跨表一致的键（如 instrument+公告日期+归一化标题）去重，确保“同一公告只计一次”，而非仅依赖 object_id 相等。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "去重键使用“证券+公告日期+标题/摘要”而非 object_id，会把同日同标题的不同公告合并，也会因跨表日期不一致而无法去重同一公告；应优先用 object_id 跨表去重，缺失时再用稳定键，且不得用标题替代唯一公告标识。；先按 ann_date>=2020-01-01 过滤再跨表去重，若同一公告在 2019 年已有记录、2020 年又出现重复记录，会丢弃 2019 记录而把该公告计入 2020，违反“2020-01-01 前记录不读取”和首次可得日对齐；应先按最早 ann_dt 去重，再剔除首次可得日早于 2020 的记录。；去重排序保留最早 ann_dt，若同一公告一条时间戳缺失（00:00:00）、另一条有有效时间，会保留缺失时间戳并顺延到下一交易日，导致事件晚一天；应在去重时优先保留有效时间戳，或按最早有效可得时间确定 avail_date。；事件词典把“注册申请”“注册受理”列为获批动作，会把仅提交/受理注册申请的公告计为产品获批事件，造成高估；应只保留实际获批、注册证、批准文号、上市许可等完成性动作，申请/受理不应计入。；strong_launch_terms 包含“新品类”“新品”“新产品”“首款”“首个”等对象/首款词，导致标题只要出现“新产品”或“首款产品”就计为事件，即使只是研发进展或产品描述；应把这些词仅作为对象词，事件必须与“上市/获批/推出/发布/认定”等动作共现。；新品类和首款事件使用 any_action_terms（含“获得”“取得”“通过”）作为动作条件，会把“新产品获得专利/奖项”“首款产品取得认证”等非上市/获批事件计入；应限定为推出、上市、获批、认定等与产品商业化直接相关的动作。；硬噪声词包含“董事会”，软噪声词包含“发布会”，会直接排除“董事会关于获得药品注册证书的公告”“新产品发布会”等合法产品获批/上市事件；噪声过滤应仅在无强产品事件时生效，不能无条件排除含产品动作的公告。；摘要事件仅在标题含产品对象词时才参与判断，会漏掉标题为“关于获得注册证书的公告”但摘要明确写有产品获批的公告；应按标题与摘要的联合词典识别，摘要可独立提供产品对象与动作共现。"
+          }
+        ]
+      },
+      "source_report": "6_399595_1788168602000_4515297293370503624.md",
+      "code_file": "ProductPortfolioExpansionEventIntensity.py",
+      "sql_file": "ProductPortfolioExpansionEventIntensity.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "932a01732b2c26fb0820aa06ef639832bfcc2cb9c0fe410e9605308a079443aa",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T072213_392291Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "932a01732b2c26fb0820aa06ef639832bfcc2cb9c0fe410e9605308a079443aa",
+    "source_line_count": 543,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 7,
+    "Semantic_Review": 6
+  },
+  "generation_completed": true,
+  "source_report": "6_399595_1788168602000_4515297293370503624.md",
+  "source_index": 336
+}

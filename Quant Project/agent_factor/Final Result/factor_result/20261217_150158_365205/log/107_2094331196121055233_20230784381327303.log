@@ -1,0 +1,222 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  107_2094331196121055233_20230784381327303.md
+研报编号  5 / 500
+开始时间  2026-12-17 15:02:47
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:02:47] 原文读取完成  13,244 字符（全文读取）
+[15:03:34] Discover  进入审核 10 个
+[15:05:26] Generalize_Review  审核通过 5 个
+[15:06:27] Quantify  完成量化 5 个
+
+最终因子
+  01. BrokerageTurnoverRevenueSensitivity
+  02. MarginFinancingBalanceSensitivity
+  03. ProprietaryInvestmentMarketSensitivity
+  04. UnderwritingEventRevenueSensitivity
+  05. ValuationGrowthMatching
+
+  [阶段耗时] 一、投资逻辑挖掘  219.63 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 5 个因子
+
+  [通过] BrokerageTurnoverRevenueSensitivity
+         → AShareEODPrices、AShareIncome
+
+  [通过] MarginFinancingBalanceSensitivity
+         → AShareBalanceSheet、AShareMarginTradeSum
+
+  [通过] ProprietaryInvestmentMarketSensitivity
+         → AShareBalanceSheet、AShareEODPrices
+
+  [通过] UnderwritingEventRevenueSensitivity
+         → AShareDescription、AShareIncome、AShareLeadUnderwriter
+
+  [通过] ValuationGrowthMatching
+         → AShareConsensusData、AShareEODDerivativeIndicator
+
+[自动分组] 5 个因子 → 5 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/5 组] 1 个因子
+
+  BrokerageTurnoverRevenueSensitivity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/5 组] 1 个因子
+
+  MarginFinancingBalanceSensitivity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/5 组] 1 个因子
+
+  ProprietaryInvestmentMarketSensitivity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少可直接映射的A股全市场宽基指数当日收益率字段：AShareEODPrices仅提供个股日行情，AShareYield仅提供个股日收益率，不能作为公式指定的 MARKET_DAILY_RETURN。；缺少可直接映射的金融投资资产合计字段：AShareBalanceSheet仅有交易性金融资产、可供出售金融资产、持有至到期投资等分项，需按定义汇总口径确认。
+
+    [方案 2/3] Quantify ✓
+      调整：方案1因缺少可直接映射的A股全市场宽基指数当日收益率字段和金融投资资产合计字段而失败。本方案改用同一交易日全部具备日收益的A股股票收益等权横截面均值（剔除当前股票，至少30个有效同行样本）作为市场共同冲击代理，并以交易性金融资产/总资产作为金融投资敞口代理。交易性金融资产是资产负债表可得分项，且为原案例金融投资资产中占比最高、最直接按市价计量的部分，因此保留“市场收益×个股金融资产敞口”的核心机制，仅更换物理实现路径，不改投资逻辑。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/5 组] 1 个因子
+
+  UnderwritingEventRevenueSensitivity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：针对方案1 Oracle 预检失败 ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier，本版不再按 AShareLeadUnderwriter.S_INFO_COMPCOD 连接 AShareDescription 获取股票代码。改为使用承销记录中的主承销商名称 S_LU_NAME 与 AShareDescription 公司名称字段匹配上市主承销商主体，再用该上市主体的证券代码归集当日 S_LU_TOTALISSUECOLLECTION；若名称无法可靠匹配则缺失。这样保留“每日新披露承销金额 × 个股投行收入占比”的经济机制，同时避开无效字段。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 5/5 组] 1 个因子
+
+  ValuationGrowthMatching
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 5 个因子｜首方案通过 3｜重构通过 2｜跳过 0｜失败 0
+[阶段耗时] 262.83 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/5] BrokerageTurnoverRevenueSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] BrokerageTurnoverRevenueSensitivity  Python 生成  语义评价，详见 factor.json
+  因子耗时  828.97 秒
+
+[因子 2/5] MarginFinancingBalanceSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] MarginFinancingBalanceSensitivity  Python 生成  语义评价，详见 factor.json
+  因子耗时  970.77 秒
+
+[因子 3/5] ProprietaryInvestmentMarketSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] ProprietaryInvestmentMarketSensitivity  Python 生成  语义评价，详见 factor.json
+  因子耗时  616.51 秒
+
+[因子 4/5] UnderwritingEventRevenueSensitivity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] UnderwritingEventRevenueSensitivity  审核回复格式  ReviewBlocked: RD-Agent 审核回复为空
+  因子耗时  716.36 秒
+
+[因子 5/5] ValuationGrowthMatching
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  2560.49 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  5693.21 秒
+
+四、全量因子计算
+================================================================
+[16:45:43] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] ValuationGrowthMatching
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [Wind 全量取数] AShareConsensusData__est_dt，4076295 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 1,816 行  缺失率 99.98%  最高同值占比 0.22%
+  数据读取  1262.07 秒（含缓存）
+  输出文件  ValuationGrowthMatching_factor_values.parquet  8,354,111 行
+  Python 计算  47.692 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  1326.07 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 5  量化 5
+  代码生成    保存 1  跳过 0  失败 4
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 477,985  输出 1,066,547  合计 1,544,532
+  总耗时      7501.85 秒
+================================================================

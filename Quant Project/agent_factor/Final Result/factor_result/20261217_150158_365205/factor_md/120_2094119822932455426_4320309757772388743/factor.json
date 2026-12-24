@@ -1,0 +1,596 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 2,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 2,
+    "started": 1797492711.5696502,
+    "tokens": "输入 210,037  输出 284,518  合计 494,555"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "游戏板块及处于下一轮产品周期的游戏公司（如三七互娱、世纪华通）",
+      "mechanism": "游戏公司属于周期成长股，PE与EPS同向变化；市场已基本完成对本轮产品周期流水边际增速放缓的定价，当前估值处于PE中枢以下、部分公司接近历史极值，下一波产品周期将带来盈利与估值同向修复。",
+      "causal_chain": "产品周期底部且流水边际增速放缓预期已被定价→当前PE低于中枢、部分接近历史极值→下一波产品周期推动EPS回升并带动PE扩张→当前位置构成下一波产品周期的买点，报告看好三七互娱、世纪华通。",
+      "observable_variables": [
+        "游戏产品周期阶段",
+        "流水边际增速",
+        "游戏公司PE及其相对历史中枢的位置",
+        "EPS"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s64"
+        },
+        {
+          "source_id": "report_s65"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出完整链条：产品周期底部、流水边际增速放缓已被定价→个股PE低于自身历史中枢、部分接近历史极值→下一波产品周期推动EPS回升并带动PE扩张→当前位置构成买点。这是有经济机制的估值-盈利双击判断，不是单纯指标罗列。日频可行：PE由每日股价与盈利口径直接计算，其相对自身历史中枢的分位每日随股价更新；产品周期阶段可用每日新增的版号获批、新游上线、预约量、流水榜排名等事件/高频代理刻画，事件本身保留。截面可行：各游戏及产品周期驱动型公司的PE历史分位、产品周期位置、流水边际增速各不相同，可形成同日可比差异，不依赖案例公司专属常数。",
+      "generalization": {
+        "core_mechanism": "产品周期底部且流水边际增速放缓预期已被定价→个股PE处于自身历史中枢以下→下一波产品周期推动EPS回升并带动PE扩张→形成估值与盈利同向修复的买点。",
+        "generalized_logic": "把案例中的游戏公司替换为任何具备可识别产品周期、稳定盈利口径与足够估值历史的成长型公司（游戏、内容订阅、软件产品等），以个股自身PE历史分位衡量“预期已定价程度”，以产品周期事件与流水边际变化衡量“下一波周期启动”，两者结合构造买点信号。行业专属的产品周期指标自然只覆盖部分股票。",
+        "removed_constraints": [
+          "解除对三七互娱、世纪华通等具体公司的限定：它们是机制的证据来源，机制可复用于其他具备同口径数据的公司",
+          "解除“游戏板块”行业限定：产品周期+估值分位的机制可迁移至其他产品周期驱动的成长行业，但保留产品周期这一业务口径",
+          "解除申万行业指数成分与A股市场限定：可按各市场可得数据构造"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的产品周期与可跟踪的流水/收入边际变化，否则“下一波周期”无法观测",
+          "PE分位必须用公司自身历史计算，不能用行业或全市场统一中枢替代",
+          "必须保留“预期已定价”这一必要条件，即估值处于自身历史中枢以下",
+          "产品周期事件（版号、上线、流水拐点）本身驱动收益，不得删除事件"
+        ],
+        "proxies": [
+          "个股PE及其自身历史分位：日频，由股价与TTM/一致预期盈利计算，捕捉“预期已定价程度”；失效于盈利口径剧烈变化或亏损公司",
+          "产品周期阶段代理：版号获批、新游上线、预约量、应用商店流水排名，低频或事件型，捕捉周期启动；失效于流水数据不可得或产品延期",
+          "EPS用TTM归母净利润或一致预期净利润，低频辅助，用于判断盈利中枢方向"
+        ],
+        "daily_driver": "每日股价变动带来的PE及其历史分位变化，叠加每日新增的产品周期事件（版号、上线、预约、流水榜）与盈利预期修正。",
+        "cross_section": "各公司PE相对自身历史中枢的位置、产品周期所处阶段、流水边际增速与产品储备不同，形成同日可比的估值-周期错配差异。"
+      }
+    },
+    {
+      "entity": "阿里巴巴及800亿港元配售事件",
+      "mechanism": "大额配售短期带来摊薄压制，但募资资金100%投向全栈AI能力与AI基础设施，中长期AI逻辑反而得到强化。",
+      "causal_chain": "配售新股形成短期每股摊薄和股价压制→募资净额全部投入全栈AI能力与AI基础设施→中长期AI投入和竞争能力增强→报告认为中长期逻辑强化，建议关注阿里巴巴。",
+      "observable_variables": [
+        "配售新股数量",
+        "配售价格",
+        "募资总额与净额",
+        "募资投向中全栈AI能力与AI基础设施的占比",
+        "配售公告、定价与交割状态",
+        "是否为上市以来首次配股"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s67"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出明确的事件型投资判断：大额配售新股→短期每股摊薄与股价压制→募资净额全部投向全栈AI能力与AI基础设施→中长期AI投入与竞争能力增强→中长期逻辑强化。事件本身驱动收益，必须保留。日频可行：配售公告、定价、交割为逐日新增的离散事件，事件窗口内每日有状态更新（是否公告、摊薄比例、募资用途披露），非事件日无信号但事件因子本身即由每日新增公告构成。截面可行：摊薄比例（新股数/发行前股本）、募资规模相对市值、募资投向高成长领域占比、是否首次股权融资等在各公司间可比，不依赖阿里专属常数。",
+      "generalization": {
+        "core_mechanism": "大额股权融资→短期每股摊薄压制股价→募资投向高研发/高成长领域→中长期能力与竞争地位强化→短期负面、中长期正面。",
+        "generalized_logic": "把阿里案例替换为任何公告大额股权融资（配售、增发）的上市公司，以摊薄比例衡量短期压力，以募资投向高成长领域的占比与是否首次融资衡量中长期强化程度，构造事件窗口因子。募资投向AI可泛化为高研发投入或高成长业务投向。",
+        "removed_constraints": [
+          "解除阿里巴巴单一主体限定：机制适用于所有公告大额股权融资的公司",
+          "解除800亿港元、112.70港元/股、港股市场等案例参数限定",
+          "解除“全栈AI能力与AI基础设施”这一具体投向限定，泛化为高研发/高成长业务投向"
+        ],
+        "retained_constraints": [
+          "必须是股权融资事件（配售/增发/可转债转股），事件日不可删除",
+          "需有摊薄比例与募资用途的可披露信息，否则无法区分短期压力与中长期强化",
+          "需区分短期与中长期持有窗口，避免方向矛盾"
+        ],
+        "proxies": [
+          "摊薄比例=新增股份/发行前总股本：事件日可得，捕捉短期压力；失效于配售规模相对市值过小",
+          "募资投向高成长领域占比：公告披露，捕捉中长期强化；失效于用途披露模糊",
+          "是否为公司上市以来首次股权融资：事件属性，首次融资的信号强度更高",
+          "事件窗口累计异常收益：日频，用于检验短期压制与中长期修复"
+        ],
+        "daily_driver": "每日新增的股权融资公告、定价、交割事件及募资用途披露，构成事件窗口内的状态更新。",
+        "cross_section": "各公司融资规模相对市值、摊薄幅度、募资用途中高成长投向占比、是否首次融资不同，形成同日可比的事件强度差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0002",
+      "mechanism": "大部分主要游戏公司已经形成更高的利润中枢，使本轮周期底部的位置高于此前底部。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文“大部分主要公司形成了更高的利润中枢，使本轮底部位置高于此前底部”是对板块底部位置的归因解释，传导终点是“底部更高”这一描述性判断，未给出独立标的、预期收益方向或可交易的估值-盈利规则，属于对candidate_0001结论的支撑性说明而非独立投资逻辑。即使视为逻辑，利润中枢为半年度/年度财务口径，日频只能沿用旧值或在财报日跳变，不构成每日新增观测；且机制落在行业整体底部位置，个股层面缺乏原文论证的差异来源。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "以开源模型权重为底座、结合垂直领域数据和真实工作环境进行后训练，正在成为垂直应用公司建立壁垒的主流路径，并可兼顾垂直领域效果与性价比。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文确有传导：开源权重底座降低基础模型依赖→垂直数据与真实工作环境后训练→形成垂直效果与性价比优势→应用公司建立竞争壁垒。但可观测变量是稀疏的模型发布事件与主观的“垂直数据能力/效果/性价比”评价，没有每日新增观测可刻画；非事件日只能沿用静态标签。截面需主观判定公司是否具备垂直数据资产与后训练能力，缺乏客观、可复用的日频口径，且案例Harvey为海外非上市主体，映射到A股应用公司依赖主观联想。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "国产开源模型能力持续追赶，模型发布、基准表现、定价和训练成本的改善提升相关模型厂商的竞争地位，并成为报告建议关注的方向。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文列举的是模型发布、AA综合智能指数得分、API定价、训练成本、参数与上下文长度等技术与产业跟踪指标，并给出“建议关注”名单，但未说明这些指标如何传导至相关公司的盈利、现金流或估值，也未给出预期收益方向；且Minimax、智谱等主体未上市，无法形成可交易标的。API降价对厂商既可能是份额提升也可能是毛利压力，原文未辨析，机制不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "混元Hy4 preview发布体现模型迭代速度超预期，且数据飞轮正在发挥作用，提振腾讯在国产大模型竞争中的位次。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有事件到判断的链条：混元Hy4 preview发布→模型迭代速度超预期、数据飞轮起作用→腾讯在国产大模型梯队位次提升→增强中长期AI竞争力。但“数据飞轮在起作用”“牌桌次序”属不可量化的定性判断，且案例是单一公司专属的旗舰模型发布事件；泛化为“公司旗舰模型发布事件”后事件极稀疏、能力提升幅度需主观评估，无法形成每日新增观测，截面覆盖也不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_cross_sectional",
+      "candidate_id": "candidate_0007",
+      "mechanism": "传媒指数成交额环比进一步收缩、交易日波动不大且指数基本持平，呈现底部缩量企稳；中报落地叠加后训练数据、AI剧等高景气细分场景出现，构成AI应用方向反弹的催化。",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文有板块层面的判断：成交额环比收缩、交易日波动不大、指数基本持平→底部缩量企稳；中报落地、后训练数据与AI剧等高景气细分场景出现、海外软件ETF反弹→风险偏好与催化改善→看好AI应用方向反弹。成交额与波动为日频可得，故日频成立。但所有观测变量（传媒申万指数涨跌幅、周成交额及占万得全A比例、行业排名、IGV走势）均为行业或市场共同值，个股层面只能通过行业beta暴露，无法形成同日个股可比差异，故截面不通过。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "ProductCycleValuationRevision",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ProductCycleValuationRevision",
+            "entity": "具备正PE_TTM、至少250个有效日度PE历史快照及60日一致预期EPS快照的股票",
+            "family": "ProductCycleValuation",
+            "logic": "原文认为游戏等产品周期成长公司在产品周期底部且流水边际增速放缓预期已被定价时，个股PE处于自身历史中枢以下，下一波产品周期将推动EPS回升并带动PE扩张，形成估值与盈利同向修复的买点。量化上以个股当前PE_TTM在自身历史中的分位衡量“预期已定价程度”，分位越低表示估值越低于自身历史中枢；以一致预期EPS的60日修正衡量市场对下一轮产品周期带来EPS修复的边际预期，修正越正表示盈利修复预期越强。个股差异来自各公司自身PE历史、当前估值位置和一致预期EPS修正幅度，不依赖行业或案例公司常数。",
+            "formula": "(1 - TS_PERCENTILE(PE_TTM, 750, 250)) * (1 + TS_PCTCHANGE(CONSENSUS_EPS_FY1, 60, 60))",
+            "operators": {
+              "TS_PCTCHANGE": "对每只股票，计算CONSENSUS_EPS_FY1相对60个交易日前数值的百分比变化，即当前值除以60个交易日前值再减1；窗口内至少60个有效日度快照，min_periods=60；基期小于等于0或缺失时返回缺失。",
+              "TS_PERCENTILE": "对每只股票，在截至观察日（含）的过去750个交易日窗口内，计算当前PE_TTM在自身历史有效正PE中的百分位，返回0到1；min_periods=250；并列取平均秩；当前PE_TTM小于等于0或有效样本不足时返回缺失。"
+            },
+            "inputs": {
+              "PE_TTM": "每只股票观察日可得的滚动市盈率PE_TTM（倍），日频，来自A股日行情估值指标；以观察日收盘价和当时已披露TTM归母净利润计算或取当日快照；非正或缺失记为缺失。",
+              "CONSENSUS_EPS_FY1": "每只股票观察日可得的最新一致预期下一财年每股收益（元/股），日频快照；仅使用观察日之前已发布的分析师预测汇总，缺失不填充。"
+            },
+            "daily_update_variables": [
+              "PE_TTM",
+              "CONSENSUS_EPS_FY1"
+            ],
+            "daily_change_mechanism": "每个交易日收盘价变化会改变PE_TTM并重新计算其在自身历史中的分位；一致预期EPS日度快照在有新预测汇总时更新并改变60日修正。即使一致预期短期不变，PE_TTM的日度变化仍会改变信号值，满足真实日频观测参与计算。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PE_TTM历史分位窗口为750个交易日，min_periods=250；一致预期EPS修正窗口为60个交易日，min_periods=60；财务和一致预期均按观察日实际可得快照对齐；2020年以前记录不读取，历史不足或缺失时保留缺失。",
+            "comparison": "连续分数，比较同一观察日各股票自身PE历史分位与60日一致预期EPS修正的组合；分数越高表示估值相对自身历史越低且预期EPS修复越强。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出PE历史中枢的具体窗口，采用750个交易日滚动分位并在至少250个有效交易日后输出，作为“自身历史中枢以下”的可计算研究约定。",
+              "原文未给出下一轮产品周期EPS修复的日频观测，采用一致预期EPS的60日修正作为市场预期EPS修复的日频代理；该代理不是实际EPS，也不等同于产品流水，只能部分刻画周期启动预期。",
+              "仅正PE_TTM参与历史分位比较，亏损或PE非正样本记为缺失，因为负PE的历史分位缺乏经济解释。",
+              "不额外限定游戏或任何行业，所有具备公式所需数据的股票按同一规则计算；行业专属产品周期差异仅通过各股自身估值历史和预期修正体现。",
+              "一致预期EPS日度快照由上游按观察日可得版本提供，缺失不插值、不回填，避免使用未来修正值。",
+              "该因子不保证覆盖所有产品周期驱动型公司，缺数、上市不足或预测覆盖不足的股票按缺失处理，不虚构覆盖。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "04eed7dcf1bbb198060a31d6663c46aaf0a3591e3fb1119af4726c8343d91fb0"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "eps_avg",
+                  "consen_data_cycle_typ",
+                  "s_est_yeartype"
+                ],
+                "date_filter_column": "est_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文认为游戏等产品周期成长公司在产品周期底部且流水边际增速放缓预期已被定价时，个股PE处于自身历史中枢以下，下一波产品周期将推动EPS回升并带动PE扩张，形成估值与盈利同向修复的买点。量化上以个股当前PE_TTM在自身历史中的分位衡量“预期已定价程度”，分位越低表示估值越低于自身历史中枢；以一致预期EPS的60日修正衡量市场对下一轮产品周期带来EPS修复的边际预期，修正越正表示盈利修复预期越强。个股差异来自各公司自身PE历史、当前估值位置和一致预期EPS修正幅度，不依赖行业或案例公司常数。",
+      "formula": "(1 - TS_PERCENTILE(PE_TTM, 750, 250)) * (1 + TS_PCTCHANGE(CONSENSUS_EPS_FY1, 60, 60))",
+      "daily_update_variables": [
+        "PE_TTM",
+        "CONSENSUS_EPS_FY1"
+      ],
+      "daily_change_mechanism": "每个交易日收盘价变化会改变PE_TTM并重新计算其在自身历史中的分位；一致预期EPS日度快照在有新预测汇总时更新并改变60日修正。即使一致预期短期不变，PE_TTM的日度变化仍会改变信号值，满足真实日频观测参与计算。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出完整链条：产品周期底部、流水边际增速放缓已被定价→个股PE低于自身历史中枢、部分接近历史极值→下一波产品周期推动EPS回升并带动PE扩张→当前位置构成买点。这是有经济机制的估值-盈利双击判断，不是单纯指标罗列。日频可行：PE由每日股价与盈利口径直接计算，其相对自身历史中枢的分位每日随股价更新；产品周期阶段可用每日新增的版号获批、新游上线、预约量、流水榜排名等事件/高频代理刻画，事件本身保留。截面可行：各游戏及产品周期驱动型公司的PE历史分位、产品周期位置、流水边际增速各不相同，可形成同日可比差异，不依赖案例公司专属常数。",
+          "generalization": {
+            "core_mechanism": "产品周期底部且流水边际增速放缓预期已被定价→个股PE处于自身历史中枢以下→下一波产品周期推动EPS回升并带动PE扩张→形成估值与盈利同向修复的买点。",
+            "generalized_logic": "把案例中的游戏公司替换为任何具备可识别产品周期、稳定盈利口径与足够估值历史的成长型公司（游戏、内容订阅、软件产品等），以个股自身PE历史分位衡量“预期已定价程度”，以产品周期事件与流水边际变化衡量“下一波周期启动”，两者结合构造买点信号。行业专属的产品周期指标自然只覆盖部分股票。",
+            "removed_constraints": [
+              "解除对三七互娱、世纪华通等具体公司的限定：它们是机制的证据来源，机制可复用于其他具备同口径数据的公司",
+              "解除“游戏板块”行业限定：产品周期+估值分位的机制可迁移至其他产品周期驱动的成长行业，但保留产品周期这一业务口径",
+              "解除申万行业指数成分与A股市场限定：可按各市场可得数据构造"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的产品周期与可跟踪的流水/收入边际变化，否则“下一波周期”无法观测",
+              "PE分位必须用公司自身历史计算，不能用行业或全市场统一中枢替代",
+              "必须保留“预期已定价”这一必要条件，即估值处于自身历史中枢以下",
+              "产品周期事件（版号、上线、流水拐点）本身驱动收益，不得删除事件"
+            ],
+            "proxies": [
+              "个股PE及其自身历史分位：日频，由股价与TTM/一致预期盈利计算，捕捉“预期已定价程度”；失效于盈利口径剧烈变化或亏损公司",
+              "产品周期阶段代理：版号获批、新游上线、预约量、应用商店流水排名，低频或事件型，捕捉周期启动；失效于流水数据不可得或产品延期",
+              "EPS用TTM归母净利润或一致预期净利润，低频辅助，用于判断盈利中枢方向"
+            ],
+            "daily_driver": "每日股价变动带来的PE及其历史分位变化，叠加每日新增的产品周期事件（版号、上线、预约、流水榜）与盈利预期修正。",
+            "cross_section": "各公司PE相对自身历史中枢的位置、产品周期所处阶段、流水边际增速与产品储备不同，形成同日可比的估值-周期错配差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"代码额外加入未在公式中定义的排名：ProductCycleValuationRevision\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "代码额外加入未在公式中定义的排名：ProductCycleValuationRevision"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "一致预期 FY1 的选取未按 Wind 的明确 FY1 标识（s_est_yeartype/consen_data_cycle_typ）筛选，而是直接用观察日年份+1 推定 report_year，容易把 FY2 或非目标财年预测当作 CONSENSUS_EPS_FY1，导致 60 日 EPS 修正和因子值系统性错误；应按 Wind 的明确映射取最新下一财年年度一致预期，并保持 60 日修正的预测年度口径一致，若映射无依据则按 [MAPPING] 处理。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "EquityPlacementDilutionGrowthUse",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "EquityPlacementDilutionGrowthUse",
+            "entity": "具备最近一次股权融资事件完整条款及事件窗口内日度股票和市场收益的股票",
+            "family": "EquityFinancingEvent",
+            "logic": "原文认为大额股权融资短期带来每股摊薄和股价压制，但如果募资净额投向高研发、AI、基础设施或新业务等高成长用途，中长期能力与竞争地位会被强化，从而形成短期压制、中长期修复的事件型机会。量化上以“高成长用途金额/募集资金净额”衡量中长期强化强度，以“新增股份/发行前总股本”衡量摊薄成本，并用公告后累计异常收益衡量短期压制程度；高成长用途占比越高、摊薄比例越低、公告后异常收益越负，信号越强。个股差异来自各公司融资条款、募资用途和公告后日度异常收益，不依赖案例公司常数。",
+            "formula": "(PROCEEDS_TO_HIGH_GROWTH_USE / PLACEMENT_NET_PROCEEDS) / (PLACEMENT_NEW_SHARES / PRE_ISSUE_TOTAL_SHARES) - EVENT_CAR(STOCK_DAILY_RETURN, MARKET_DAILY_RETURN, PLACEMENT_ANNOUNCEMENT_DATE, 60)",
+            "operators": {
+              "EVENT_CAR": "对每只股票，从PLACEMENT_ANNOUNCEMENT_DATE之后第一个交易日开始至观察日止（含观察日），用STOCK_DAILY_RETURN和MARKET_DAILY_RETURN逐日计算累计异常收益：先计算各日股票收益加1的连乘，再除以各日市场收益加1的连乘，最后减1；仅当观察日处于事件后第1至第60个交易日（含）时返回，否则缺失；公告日当天不计入以避前视；任一必要收益缺失时信号缺失。"
+            },
+            "inputs": {
+              "PLACEMENT_NEW_SHARES": "每只股票最近一次股权融资事件公告的新增发行股份数（股），事件日披露，事件窗口内保持不变。",
+              "PRE_ISSUE_TOTAL_SHARES": "同一股权融资事件发行前总股本（股），事件日披露，用于计算摊薄比例。",
+              "PLACEMENT_NET_PROCEEDS": "同一股权融资事件募集资金净额（元），事件日披露。",
+              "PROCEEDS_TO_HIGH_GROWTH_USE": "同一股权融资事件募集资金净额中投向高研发、AI、基础设施或新业务等高成长用途的金额（元），事件日披露；未披露或无法明确分类时缺失。",
+              "PLACEMENT_ANNOUNCEMENT_DATE": "同一股权融资事件首次公告日（交易日日期），用于确定事件窗口起点。",
+              "STOCK_DAILY_RETURN": "每只股票观察日复权日收益率（小数），日频。",
+              "MARKET_DAILY_RETURN": "A股全市场可交易市值加权日收益率（小数），日频，作为事件累计异常收益的公共基准。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN",
+              "MARKET_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "在公告后第1至第60个交易日内，每个交易日新增的股票收益和市场收益进入累计异常收益计算，使事件信号逐日变化；事件条款在公告时固定并参与计算，窗口结束后信号置为缺失，不沿用旧值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件窗口为公告后第1至第60个交易日；股权融资条款取公告日可得快照；2020年以前记录不读取，事件缺失、窗口不足或超出窗口时保留缺失。",
+            "comparison": "事件窗口内连续分数，比较同一观察日各事件公司的募资高成长用途占比与摊薄比例之比，并扣除公告后累计异常收益；分数越高表示中长期强化相对摊薄成本越大且短期压制越充分。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只说明短期摊薄压制、中长期逻辑强化，未给出事件窗口、异常收益基准和持有期，60个交易日和全市场市值加权收益基准为研究约定，用于分离短期压制与中期修复。",
+              "高成长用途泛化为研发、AI、基础设施或新业务等公告披露用途，不再限定阿里巴巴案例中的具体AI投向；无法明确披露或分类的募资记为缺失。",
+              "同一股票在窗口内出现多笔股权融资时，按最近一次首次公告事件计算，更早事件不叠加，避免重复计数。",
+              "摊薄比例使用新增股份除以发行前总股本；募集资金净额或高成长用途金额非正、缺失时信号缺失。",
+              "累计异常收益从公告后下一交易日起算，避免公告日收盘前信息不可得导致的前视偏差；市场收益缺失日信号缺失。",
+              "不限定行业或公司，所有具备完整事件条款和日度收益的股票按同一规则计算；覆盖数量随事件窗口变化。",
+              "该因子是中长期事件信号，短期方向可能受摊薄压制影响，不能解释为公告日当天必然上涨。"
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "231cc3cd6f69787d7f96900dc69215642466afd466bf76c229a7ef9e87560493"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "PROCEEDS_TO_HIGH_GROWTH_USE：在已提供目录中未找到股权融资事件募集资金净额中投向高研发/AI/基础设施/新业务等高成长用途的金额字段；AShareSEO 仅有 s_fellow_objective（增发目的说明）和 s_fellow_objective_code，无法按公式重建该金额。",
+              "MARKET_DAILY_RETURN：在已提供目录中未找到 A 股全市场可交易市值加权日收益率字段，无法按 EVENT_CAR 定义计算市场累计收益基准。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：PROCEEDS_TO_HIGH_GROWTH_USE：在已提供目录中未找到股权融资事件募集资金净额中投向高研发/AI/基础设施/新业务等高成长用途的金额字段；AShareSEO 仅有 s_fellow_objective（增发目的说明）和 s_fellow_objective_code，无法按公式重建该金额。；MARKET_DAILY_RETURN：在已提供目录中未找到 A 股全市场可交易市值加权日收益率字段，无法按 EVENT_CAR 定义计算市场累计收益基准。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "EquityPlacementDilutionGrowthUse",
+                "candidate_ids": [
+                  "candidate_0006"
+                ],
+                "entity": "公告股权融资且增发目的代码可分类为高成长用途，并具备新增股份、发行前总股本及公告后日度收益数据的股票",
+                "family": "EquityFinancingEvent",
+                "logic": "原文的投资判断是：大额配售新股会在短期造成每股摊薄和股价压制，但如果募集资金投向全栈AI能力与AI基础设施等高成长用途，中长期能力与竞争地位会得到强化，因此形成短期负面、中长期正面的修复机会。量化上，用增发目的代码映射出的高成长用途得分衡量中长期强化强度，用新增股份/发行前总股本衡量摊薄成本，用公告后相对全A等权收益基准的累计异常收益衡量短期压制程度。个股差异来自各公司披露的增发目的类别、新增股份相对发行前股本的摊薄比例，以及公告后逐日实现的股票收益路径；不使用阿里巴巴案例参数，也不限定行业或固定股票池。",
+                "formula": "(HIGH_GROWTH_USE_SCORE(SEO_FELLOW_OBJECTIVE_CODE) / (PLACEMENT_NEW_SHARES / PRE_ISSUE_TOTAL_SHARES)) * (1 - EVENT_CAR(STOCK_DAILY_RETURN, PLACEMENT_ANNOUNCEMENT_DATE, 60))",
+                "operators": {
+                  "HIGH_GROWTH_USE_SCORE": "逐事件确定性映射：若增发目的代码明确对应AI、研发、基础设施、新业务或技术升级，则取1；若仅对应产能扩张或一般收购，则取0.5；若仅对应补充流动资金或偿债，则取0；未披露或无法明确归类则缺失。该算子不分组、不滚窗、不使用参数估计。",
+                  "EVENT_CAR": "对每只股票，以PLACEMENT_ANNOUNCEMENT_DATE之后第一个交易日为事件第1日，观察日处于事件第1至第60个交易日（含）时计算；股票累计收益为对应窗口内(1+STOCK_DAILY_RETURN)的连乘减1；市场基准为同一交易日全部有有效STOCK_DAILY_RETURN的A股等权平均日收益，再以同一窗口内(1+市场等权日收益)的连乘减1；EVENT_CAR=股票累计收益-市场累计收益。窗口内任一股票日收益缺失或当日无有效市场横截面时缺失；观察日在窗口外或公告前缺失。允许事件第1至第60日内逐日扩展窗口，min_periods为从事件第1日到观察日实际需要的全部交易日。"
+                },
+                "inputs": {
+                  "SEO_FELLOW_OBJECTIVE_CODE": "AShareSEO（中国A股增发）中的增发目的代码，分类字段，按公告日实际可得快照对齐到每只股票最近一次股权融资事件；用于映射高成长用途得分，缺失或无法归类时该事件信号缺失。",
+                  "PLACEMENT_NEW_SHARES": "AShareSEO中同一股权融资事件新增发行股份数，单位股，公告日披露，事件窗口内保持不变；非正或缺失时信号缺失。",
+                  "PRE_ISSUE_TOTAL_SHARES": "同一股权融资事件发行前总股本，单位股，取公告日可得快照（如AShareCapitalization）；用于计算摊薄比例，非正或缺失时信号缺失。",
+                  "PLACEMENT_ANNOUNCEMENT_DATE": "同一股权融资事件首次公告日，交易日日期，来自公告时间戳，用于确定事件窗口起点；公告时点晚于当日收盘则从下一交易日开始计事件第1日，缺失时信号缺失。",
+                  "STOCK_DAILY_RETURN": "每只股票观察日复权日收益率，小数，日频，来自AShareEODPrices日行情；用于计算该股事件窗口累计收益，并用于计算同日全部有有效收益A股的等权平均日收益基准；任一窗口日缺失时该股EVENT_CAR缺失。"
+                },
+                "daily_update_variables": [
+                  "STOCK_DAILY_RETURN"
+                ],
+                "daily_change_mechanism": "在公告后第1至第60个交易日内，每个新交易日新增该股票的STOCK_DAILY_RETURN，纳入股票累计收益，并同一日全部有效A股收益重新计算等权市场日收益和累计市场收益，从而改变EVENT_CAR和最终信号；事件条款如增发目的代码、新增股份、发行前总股本在公告后固定并参与计算。窗口结束后信号置为缺失，不沿用旧值。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；事件窗口为公告后第1至第60个交易日（含）；股权融资条款取公告日可得快照；2020-01-01之前记录不读取；事件缺失、窗口不足、窗口超出或必要收益缺失时保留缺失。",
+                "comparison": "同日横截面比较同一公式值：高成长用途得分越高、新增股份/发行前总股本摊薄比例越低、公告后相对全A等权收益基准的累计异常收益越负，信号越大。基准为当日全部有有效收益的A股等权平均日收益，不使用固定指数、行业成分或案例公司参数。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "原文强调募资100%投向全栈AI能力与AI基础设施，但Wind可得目录未提供募资净额中高成长用途金额字段；本轮用AShareSEO增发目的代码映射的序数得分替代金额占比，保留高成长用途强化的经济机制，无法归类时如实缺失。",
+                  "已提供目录未提供A股全市场可交易市值加权日收益率字段；本轮用全部有有效日收益A股的等权平均日收益作为市场基准，该基准可由同一AShareEODPrices日收益横截面逐日计算，属于研究约定而非原文事实。",
+                  "公告后60个交易日窗口、从公告后下一交易日起算、以及短期压制用累计异常收益衡量均为原文未给出的研究约定，用于区分短期摊薄压制和中长期修复。",
+                  "摊薄比例使用新增股份除以发行前总股本；发行前总股本取公告日可得快照。若新增股份或发行前总股本非正、缺失，或增发目的无法映射为高成长用途得分，则信号缺失。",
+                  "同一股票在事件窗口内出现多笔股权融资时，只使用最近一次首次公告事件，不叠加更早事件，避免重复计数。",
+                  "该因子只覆盖增发目的得分大于0且具备完整事件与日度收益数据的股票；这是数据可得性条件，不构成行业、指数或固定代码股票池。",
+                  "累计异常收益使用股票累计收益减市场累计收益；窗口内任一必要收益缺失时保留缺失，不插值、不填充、不用旧值外推。",
+                  "不限定行业或公司，所有满足式所需数据的股票按同一规则逐日计算；覆盖数量和名单随公告事件及窗口变化。"
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s24"
+                  },
+                  {
+                    "source_id": "report_s67"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "EquityPlacementDilutionGrowthUse",
+            "entity": "具备有效股权融资事件条款、增发目的代码及事件窗口日度收益数据的股票",
+            "family": "EquityFinancingEvent",
+            "logic": "原文的投资判断是：大额配售新股会在短期造成每股摊薄和股价压制，但如果募集资金投向全栈AI能力与AI基础设施等高成长用途，中长期能力与竞争地位会得到强化，因此形成短期负面、中长期正面的修复机会。量化上，用增发目的代码映射出的高成长用途得分衡量中长期强化强度，用新增股份除以发行前总股本衡量摊薄成本，用公告后相对全A等权收益基准的累计异常收益衡量短期压制程度。个股差异来自各公司披露的增发目的类别、新增股份相对发行前股本的摊薄比例，以及公告后逐日实现的股票收益路径；不使用阿里巴巴案例参数，也不限定行业或固定股票池。",
+            "formula": "(HIGH_GROWTH_USE_SCORE(SEO_FELLOW_OBJECTIVE_CODE) / (PLACEMENT_NEW_SHARES / PRE_ISSUE_TOTAL_SHARES)) * (1 - EVENT_CAR(STOCK_DAILY_RETURN, PLACEMENT_ANNOUNCEMENT_DATE, 60))",
+            "operators": {
+              "EVENT_CAR": "对每只股票，以PLACEMENT_ANNOUNCEMENT_DATE之后第一个交易日为事件第1日；观察日处于事件第1至第60个交易日（含）时计算，否则缺失。股票累计收益为窗口内(1+STOCK_DAILY_RETURN)的连乘减1；市场基准为同一交易日全部有有效STOCK_DAILY_RETURN的A股等权平均日收益，再以同一窗口内(1+市场等权日收益)的连乘减1；EVENT_CAR=股票累计收益-市场累计收益。窗口内任一股票日收益缺失或当日无有效市场横截面时该股EVENT_CAR缺失；公告时点晚于当日收盘则从下一交易日开始计事件第1日；min_periods为从事件第1日到观察日实际需要的全部交易日。",
+              "HIGH_GROWTH_USE_SCORE": "逐事件确定性映射：若增发目的代码明确对应AI、研发、基础设施、新业务或技术升级，则取1；若仅对应产能扩张或一般收购，则取0.5；若仅对应补充流动资金或偿债，则取0；未披露或无法明确归类则缺失。该算子不分组、不滚窗、不使用参数估计，不依赖案例公司名称或代码。"
+            },
+            "inputs": {
+              "SEO_FELLOW_OBJECTIVE_CODE": "AShareSEO（中国A股增发）中的增发目的代码，分类字段，按公告日实际可得快照对齐到每只股票最近一次股权融资事件；用于通过HIGH_GROWTH_USE_SCORE映射高成长用途得分，缺失或无法归类时该事件信号缺失。",
+              "PLACEMENT_NEW_SHARES": "同一股权融资事件新增发行股份数，单位股，公告日披露，事件窗口内保持不变；非正或缺失时信号缺失。",
+              "PRE_ISSUE_TOTAL_SHARES": "同一股权融资事件发行前总股本，单位股，取公告日实际可得快照，用于计算摊薄比例；非正或缺失时信号缺失。",
+              "PLACEMENT_ANNOUNCEMENT_DATE": "同一股权融资事件首次公告日，交易日日期，来自公告时间戳，用于确定事件窗口起点；公告时点晚于当日收盘则从下一交易日开始计事件第1日，缺失时信号缺失。",
+              "STOCK_DAILY_RETURN": "每只股票观察日复权日收益率，小数，日频，来自AShareEODPrices日行情；用于计算该股事件窗口累计收益，并用于计算同日全部有有效收益A股的等权平均日收益基准；窗口内任一必要日缺失时该股EVENT_CAR缺失。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "在公告后第1至第60个交易日内，每个新交易日新增该股票的STOCK_DAILY_RETURN，纳入股票累计收益，并同一日全部有效A股收益重新计算等权市场日收益和累计市场收益，从而改变EVENT_CAR和最终信号；窗口结束后信号置为缺失，不沿用旧值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；事件窗口为公告后第1至第60个交易日（含）；股权融资条款取公告日可得快照；2020-01-01之前记录不读取；事件缺失、窗口不足、窗口超出或必要收益缺失时保留缺失。",
+            "comparison": "同日横截面比较同一公式值：高成长用途得分越高、新增股份/发行前总股本摊薄比例越低、公告后相对全A等权收益基准的累计异常收益越负，信号越大。基准为同一交易日全部有有效收益的A股等权平均日收益，不使用固定指数、行业成分或案例公司参数。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文强调募资100%投向全栈AI能力与AI基础设施，但可得目录未提供募资净额中高成长用途金额字段；本轮沿用AShareSEO增发目的代码映射的序数得分替代金额占比，保留高成长用途强化的经济机制，无法归类时如实缺失。",
+              "已提供目录未提供A股全市场可交易市值加权日收益率字段；本轮用全部有有效日收益A股的等权平均日收益作为市场基准，该基准可由同一AShareEODPrices日收益横截面逐日计算，属于研究约定而非原文事实。",
+              "公告后60个交易日窗口、从公告后下一交易日起算、以及短期压制用累计异常收益衡量均为原文未给出的研究约定，用于区分短期摊薄压制和中长期修复。",
+              "摊薄比例使用新增股份除以发行前总股本；发行前总股本取公告日可得快照。若新增股份或发行前总股本非正、缺失，或增发目的无法映射为高成长用途得分，则信号缺失。",
+              "同一股票在事件窗口内出现多笔股权融资时，只使用最近一次首次公告事件，不叠加更早事件，避免重复计数。",
+              "累计异常收益使用股票累计收益减市场累计收益；窗口内任一必要收益缺失时保留缺失，不插值、不填充、不用旧值外推。",
+              "不限定行业或公司，所有满足公式所需数据的股票按同一规则逐日计算；覆盖数量和名单随公告事件及窗口变化。"
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "adjustment": "针对计划2仅缺具体调整依据的问题，本轮保留原名称EquityPlacementDilutionGrowthUse、候选candidate_0006及“短期摊薄压制、中长期高成长募资强化”的经济机制，并明确说明调整：一是计划1中PROCEEDS_TO_HIGH_GROWTH_USE金额字段不可得，改用AShareSEO的SEO_FELLOW_OBJECTIVE_CODE，以确定性序数得分映射AI、研发、基础设施、新业务或技术升级等高成长用途，无法归类时缺失；二是计划1中A股全市场可交易市值加权日收益字段不可得，改用同一日全部有有效STOCK_DAILY_RETURN的A股等权平均日收益作为事件累计异常收益基准；三是增加公告后60个交易日事件窗口和从公告后下一交易日起算的研究约定，以避免前视并分离短期压制与中期修复。上述调整均以保留原文机制所必需的高成长用途、摊薄比例和公告后收益路径为目的，不引入行业、指数成分或案例公司固定清单。",
+            "definition_sha256": "da3b6e8dfc74b9a34a06f88e7082530a2832151638cb9262dcabc30afceac110"
+          },
+          "adjustment": "针对计划2仅缺具体调整依据的问题，本轮保留原名称EquityPlacementDilutionGrowthUse、候选candidate_0006及“短期摊薄压制、中长期高成长募资强化”的经济机制，并明确说明调整：一是计划1中PROCEEDS_TO_HIGH_GROWTH_USE金额字段不可得，改用AShareSEO的SEO_FELLOW_OBJECTIVE_CODE，以确定性序数得分映射AI、研发、基础设施、新业务或技术升级等高成长用途，无法归类时缺失；二是计划1中A股全市场可交易市值加权日收益字段不可得，改用同一日全部有有效STOCK_DAILY_RETURN的A股等权平均日收益作为事件累计异常收益基准；三是增加公告后60个交易日事件窗口和从公告后下一交易日起算的研究约定，以避免前视并分离短期压制与中期修复。上述调整均以保留原文机制所必需的高成长用途、摊薄比例和公告后收益路径为目的，不引入行业、指数成分或案例公司固定清单。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSEO",
+                "columns": [
+                  "s_info_windcode",
+                  "event_id",
+                  "s_fellow_preplandate",
+                  "s_fellow_objective_code",
+                  "s_fellow_amount"
+                ],
+                "date_filter_column": "s_fellow_preplandate"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "change_dt",
+                  "tot_shr",
+                  "cur_sign",
+                  "is_valid"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文的投资判断是：大额配售新股会在短期造成每股摊薄和股价压制，但如果募集资金投向全栈AI能力与AI基础设施等高成长用途，中长期能力与竞争地位会得到强化，因此形成短期负面、中长期正面的修复机会。量化上，用增发目的代码映射出的高成长用途得分衡量中长期强化强度，用新增股份除以发行前总股本衡量摊薄成本，用公告后相对全A等权收益基准的累计异常收益衡量短期压制程度。个股差异来自各公司披露的增发目的类别、新增股份相对发行前股本的摊薄比例，以及公告后逐日实现的股票收益路径；不使用阿里巴巴案例参数，也不限定行业或固定股票池。",
+      "formula": "(HIGH_GROWTH_USE_SCORE(SEO_FELLOW_OBJECTIVE_CODE) / (PLACEMENT_NEW_SHARES / PRE_ISSUE_TOTAL_SHARES)) * (1 - EVENT_CAR(STOCK_DAILY_RETURN, PLACEMENT_ANNOUNCEMENT_DATE, 60))",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "在公告后第1至第60个交易日内，每个新交易日新增该股票的STOCK_DAILY_RETURN，纳入股票累计收益，并同一日全部有效A股收益重新计算等权市场日收益和累计市场收益，从而改变EVENT_CAR和最终信号；窗口结束后信号置为缺失，不沿用旧值。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出明确的事件型投资判断：大额配售新股→短期每股摊薄与股价压制→募资净额全部投向全栈AI能力与AI基础设施→中长期AI投入与竞争能力增强→中长期逻辑强化。事件本身驱动收益，必须保留。日频可行：配售公告、定价、交割为逐日新增的离散事件，事件窗口内每日有状态更新（是否公告、摊薄比例、募资用途披露），非事件日无信号但事件因子本身即由每日新增公告构成。截面可行：摊薄比例（新股数/发行前股本）、募资规模相对市值、募资投向高成长领域占比、是否首次股权融资等在各公司间可比，不依赖阿里专属常数。",
+          "generalization": {
+            "core_mechanism": "大额股权融资→短期每股摊薄压制股价→募资投向高研发/高成长领域→中长期能力与竞争地位强化→短期负面、中长期正面。",
+            "generalized_logic": "把阿里案例替换为任何公告大额股权融资（配售、增发）的上市公司，以摊薄比例衡量短期压力，以募资投向高成长领域的占比与是否首次融资衡量中长期强化程度，构造事件窗口因子。募资投向AI可泛化为高研发投入或高成长业务投向。",
+            "removed_constraints": [
+              "解除阿里巴巴单一主体限定：机制适用于所有公告大额股权融资的公司",
+              "解除800亿港元、112.70港元/股、港股市场等案例参数限定",
+              "解除“全栈AI能力与AI基础设施”这一具体投向限定，泛化为高研发/高成长业务投向"
+            ],
+            "retained_constraints": [
+              "必须是股权融资事件（配售/增发/可转债转股），事件日不可删除",
+              "需有摊薄比例与募资用途的可披露信息，否则无法区分短期压力与中长期强化",
+              "需区分短期与中长期持有窗口，避免方向矛盾"
+            ],
+            "proxies": [
+              "摊薄比例=新增股份/发行前总股本：事件日可得，捕捉短期压力；失效于配售规模相对市值过小",
+              "募资投向高成长领域占比：公告披露，捕捉中长期强化；失效于用途披露模糊",
+              "是否为公司上市以来首次股权融资：事件属性，首次融资的信号强度更高",
+              "事件窗口累计异常收益：日频，用于检验短期压制与中长期修复"
+            ],
+            "daily_driver": "每日新增的股权融资公告、定价、交割事件及募资用途披露，构成事件窗口内的状态更新。",
+            "cross_section": "各公司融资规模相对市值、摊薄幅度、募资用途中高成长投向占比、是否首次融资不同，形成同日可比的事件强度差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: HIGH_GROWTH_USE_SCORE 依赖对 SEO_FELLOW_OBJECTIVE_CODE 值做中文关键词文本匹配。若该 Wind 字段实际是数字分类枚举（字段名为“代码”，通常为编码而非文本描述），该映射会对所有事件返回缺失，导致整个因子为空。应依据 Wind 增发目的编码→类别（AI/研发/基础设施/新业务/技术升级→1；产能扩张/一般收购→0.5；补流/偿债→0）的实际定义做确定性映射。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "invalid syntax (<unknown>, line 177)"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "40cc4c0f80066a48d9af148b029ee15f6ed22f7e679a9333eef0b900e6a382dd",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T073519_996637Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "40cc4c0f80066a48d9af148b029ee15f6ed22f7e679a9333eef0b900e6a382dd",
+    "source_line_count": 429,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 5,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "120_2094119822932455426_4320309757772388743.md",
+  "source_index": 20
+}

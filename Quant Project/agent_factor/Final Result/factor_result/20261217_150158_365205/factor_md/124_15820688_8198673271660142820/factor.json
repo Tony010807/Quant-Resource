@@ -1,0 +1,1196 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 6,
+    "sql": 3,
+    "first": 0,
+    "retried": 1,
+    "daily_rejected": 8,
+    "started": 1797494977.7496402,
+    "tokens": "输入 323,934  输出 479,068  合计 803,002"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "博汇纸业白卡纸主业吨毛利",
+      "mechanism": "报告以“白卡纸毛利小幅提升”为核心论点：26H1白卡纸收入58.54亿元，同比-1.62%，但毛利率11.29%，同比+0.19pct；文化纸毛利率同比+1.28pct。这说明在收入小幅下滑时，主力纸种单位盈利仍在改善。",
+      "causal_chain": "投资判断：主力纸种吨毛利改善是盈利修复的核心来源。传导路径：白卡纸售价相对成本改善，吨毛利提升，即便销量与收入小幅下降，毛利率仍上行，利润端改善，支撑盈利预测上修。",
+      "observable_variables": [
+        "白卡纸营业收入",
+        "白卡纸毛利率及同比变化",
+        "文化纸毛利率及同比变化",
+        "各纸种收入占比",
+        "白卡纸销量与吨售价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "白卡纸吨毛利或毛利率由纸价与原料成本共同决定，白卡纸价格和浆价存在日频市场报价，可构造价格-成本价差作为吨毛利边际变化的代理。各股按白卡纸收入占比、产能和自制浆比例形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "白卡纸售价相对原料成本改善，吨毛利和毛利率上行；即使销量或收入小幅下降，单位盈利改善仍可支撑利润修复。",
+        "generalized_logic": "适用于有白卡纸或同类纸种价格暴露的纸企，用日频产品价格与原料成本价差刻画吨毛利方向，用低频产品收入占比和产能作为个股敞口。",
+        "removed_constraints": [
+          "解除博汇纸业单一案例和2026H1报告期限制，保留白卡纸价格-成本-吨毛利机制。",
+          "解除只按公司整体毛利率观察的限制，允许用产品价格和原料价格构造日频代理。"
+        ],
+        "retained_constraints": [
+          "必须保留白卡纸产品口径和原料成本机制，不能替换为无关纸种或泛化商品价格。",
+          "必须考虑合同价、库存成本和传导时滞，不能假设市场报价即时完全传导到报表毛利。"
+        ],
+        "proxies": [
+          "白卡纸日度现货价与木浆/废纸价格价差，捕捉吨毛利边际变化；局限是合同价、库存成本和产品结构差异。",
+          "白卡纸收入占比和产能暴露，用于把行业价格冲击转换为个股敞口；局限是低频更新。"
+        ],
+        "daily_driver": "白卡纸每日价格与主要原料每日价格的变动。",
+        "cross_section": "各股白卡纸收入占比、产能规模、自制浆比例和成本传导能力。"
+      }
+    },
+    {
+      "entity": "白卡纸市场价格",
+      "mechanism": "原文给出价格路径：8月28日白卡纸价4410元/吨，26年以来均价4373元/吨，同比+112元/吨；26Q2均价4312元/吨，同比+52元/吨，环比-98元/吨。原文把行业供需边际修复与“打开盈利空间”直接联系到纸价水平。",
+      "causal_chain": "投资判断：白卡纸价格是公司吨盈利的核心外生变量。传导路径：纸价同比抬升，而原料与折旧成本相对刚性，吨毛利与毛利率扩张；纸价环比回落则吨盈利承压，利润弹性双向放大。",
+      "observable_variables": [
+        "白卡纸市场价",
+        "白卡纸年度均价及同比",
+        "白卡纸季度均价及同比、环比",
+        "白卡纸价格与浆价价差"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "白卡纸价格是公司吨盈利的核心外生变量，纸价上行而原料和折旧成本相对刚性时吨毛利扩张，纸价下行则反向压缩，具备清晰投资逻辑。白卡纸现货价有日频来源，可作为每日新增观测；价格本身是行业共同冲击，但可按各股白卡纸收入占比、产能和成本结构构造同日截面差异。",
+      "generalization": {
+        "core_mechanism": "白卡纸价格同比或环比抬升，而原料与折旧成本相对刚性，吨毛利和毛利率扩张；纸价回落则吨盈利承压，利润弹性双向放大。",
+        "generalized_logic": "适用于白卡纸及可比包装纸生产企业，用日频白卡纸价格变动乘以个股白卡纸收入或产能敞口构造截面信号，不限定博汇纸业。",
+        "removed_constraints": [
+          "解除博汇纸业单一公司和2026年特定价格路径限制，保留白卡纸价格到吨盈利的传导。",
+          "解除只观察公司整体财务数据的限制，允许使用日频白卡纸市场价作为外生驱动。"
+        ],
+        "retained_constraints": [
+          "必须保留白卡纸价格机制和成本刚性假设，不能替换为无关商品价格。",
+          "必须考虑合同价、库存成本、产品结构和需求变化对价格传导的削弱。"
+        ],
+        "proxies": [
+          "白卡纸日度现货价、区域价格和纸浆价格，直接刻画纸价与成本边际；局限是合同价和库存成本差异。",
+          "白卡纸收入占比、产能和成本结构，用于构造个股敞口；局限是低频更新。"
+        ],
+        "daily_driver": "白卡纸每日现货价格变动。",
+        "cross_section": "各股白卡纸收入占比、产能规模、成本结构和价格传导能力。"
+      }
+    },
+    {
+      "entity": "博汇纸业上游林浆纸一体化与化学浆自供",
+      "mechanism": "原文称，公司重心转向上游林浆纸一体化，32万吨化学浆扩建项目正有序推进，并将其与成本、竞争壁垒联系起来；风险提示中单列“原料价格波动”，说明原料成本是核心盈利变量。",
+      "causal_chain": "投资判断：提高自制浆比例，可以降低成本，并降低对浆价波动的敞口。传导路径：化学浆产能投产，外购木浆依赖度下降，单位原料成本下降，毛利率对浆价上行的敏感性降低，盈利中枢与稳定性提升。",
+      "observable_variables": [
+        "化学浆产能及扩建进度",
+        "自制浆比例",
+        "外购木浆采购量与采购价格",
+        "单位营业成本",
+        "木浆市场价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "提高自制浆比例可降低外购木浆依赖和浆价波动敞口，从而降低成本并提升盈利稳定性，具备投资逻辑。木浆价格有日频市场报价，可作为每日新增观测；各股按自制浆比例和外购浆成本占比形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "化学浆或自制浆产能提高使外购木浆依赖下降，单位原料成本降低，毛利率对浆价上行的敏感性降低，盈利中枢和稳定性提升。",
+        "generalized_logic": "适用于造纸及浆纸一体化公司，用日频木浆价格变动乘以个股外购浆依赖度构造成本冲击敞口，用自制浆比例刻画敏感度差异。",
+        "removed_constraints": [
+          "解除博汇纸业、32万吨化学浆项目和金光集团特定背景限制，保留自制浆降低外购依赖的机制。",
+          "解除只按项目进度观察的限制，允许用自制浆比例和外购浆成本敞口构造通用规则。"
+        ],
+        "retained_constraints": [
+          "必须保留外购木浆成本敞口和自制浆比例，因为这是成本敏感性的必要条件。",
+          "必须考虑浆种、长协、库存成本和项目投产时点对实际成本的影响。"
+        ],
+        "proxies": [
+          "木浆日度价格，直接刻画外购浆成本冲击；局限是浆种和合同价差异。",
+          "自制浆比例、外购浆/营业成本，用于构造个股敏感度；局限是低频更新和项目进度不确定。"
+        ],
+        "daily_driver": "木浆每日价格变动。",
+        "cross_section": "各股自制浆比例、外购浆成本占比、浆纸一体化程度和原料库存。"
+      }
+    },
+    {
+      "entity": "博汇纸业实控人解决同业竞争承诺与资产整合",
+      "mechanism": "原文称，实控人继续推进兑现解决同业竞争承诺，有望采取多元化方式提升上市公司资产质量、增强业务协同性，并将此作为首次覆盖给予“买入”评级的理由之一。",
+      "causal_chain": "投资判断：同业竞争承诺的履行是资产质量改善与协同增强的触发事件。传导路径：承诺兑现，资产注入或业务整合，上市公司资产质量与业务协同提升，盈利与估值重估。",
+      "observable_variables": [
+        "同业竞争承诺履行进度公告",
+        "资产注入或收购事件与交易金额",
+        "关联交易规模",
+        "整合后毛利率与费用率",
+        "少数股东权益与归母权益结构"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "实控人推进解决同业竞争承诺、资产注入或业务整合可提升上市公司资产质量和协同性，属于事件驱动的投资逻辑。承诺履行和资产重组公告是每日新增信息，事件本身驱动收益，不能删除。该规则可推广为治理承诺履行或资产整合事件，同日按是否发生事件、承诺进度和注入资产规模形成截面差异。",
+      "generalization": {
+        "core_mechanism": "同业竞争承诺兑现带来资产注入或业务整合，上市公司资产质量和业务协同提升，盈利与估值重估。",
+        "generalized_logic": "适用于存在控股股东解决同业竞争、资产注入或重组承诺的上市公司，用公告事件、承诺进度和交易规模构造事件信号，不限定博汇纸业和金光集团。",
+        "removed_constraints": [
+          "解除博汇纸业、金光集团和造纸行业限制，保留承诺履行与资产整合事件机制。",
+          "解除只观察单一公司承诺的限制，允许在具备同类治理事件的公司中推广。"
+        ],
+        "retained_constraints": [
+          "必须保留承诺履行、资产注入或重组公告这一事件本身，因为事件是收益驱动来源。",
+          "必须区分公告、进度和最终实施，不能把未证实传闻当作已发生事件。"
+        ],
+        "proxies": [
+          "承诺履行或资产注入公告事件哑变量、承诺进度阶段，直接对应事件驱动；局限是事件稀疏。",
+          "交易金额/注入资产规模相对市值、整合后毛利率和费用率，辅助衡量影响；局限是低频和不确定性高。"
+        ],
+        "daily_driver": "每日新增的承诺履行、资产注入、重组或业务整合进展公告。",
+        "cross_section": "同日有事件与无事件公司、承诺进度差异、注入资产相对规模和治理结构差异。"
+      }
+    },
+    {
+      "entity": "博汇纸业盈利弹性：收入低速增长与净利润高增长的错位",
+      "mechanism": "原文判断“行业供需格局边际修复打开盈利空间”，并给出预测：26E营业收入同比+6.81%，而归母净利润同比+113.29%；毛利率由2025A的9.6%升至2026E的10.2%、2027E的10.7%、2028E的11.0%，净利率由0.8%升至1.6%、2.1%、2.4%。这体现了低净利率基数下毛利率小幅修复带来的净利润高弹性。",
+      "causal_chain": "投资判断：低净利率基数使毛利率的小幅修复被放大到净利润端。传导路径：供需修复带动毛利率上行，费用相对刚性，净利率成倍抬升，净利润增速远超收入增速，盈利预测大幅上修，支撑PE由高位快速消化。",
+      "observable_variables": [
+        "综合毛利率",
+        "净利率",
+        "营业收入同比增速",
+        "归母净利润同比增速",
+        "毛利率变动对净利率的放大倍数"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "低净利率和费用相对刚性使毛利率小幅修复被放大到净利润端，形成经营杠杆，具备投资逻辑。日频产品价格与原料成本价差可刻画毛利率边际变化，各股按净利率水平、固定成本占比和经营杠杆形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "供需修复带动毛利率小幅上行，费用相对刚性，低净利率基数使净利率成倍抬升，净利润增速远超收入增速，盈利预测上修并消化估值。",
+        "generalized_logic": "适用于低净利率、成本相对刚性的制造业公司，用日频产品价格-原料成本价差变动乘以个股经营杠杆构造盈利弹性信号。",
+        "removed_constraints": [
+          "解除博汇纸业、造纸行业和2026E至2028E预测年份限制，保留低净利率与经营杠杆放大机制。",
+          "解除只依赖研报预测利润表的限制，允许用实际财务数据和日频价差构造通用规则。"
+        ],
+        "retained_constraints": [
+          "必须保留毛利率修复、费用刚性和低净利率基数这些必要条件。",
+          "不能只复刻预测表中的净利润增速数字，必须通过成本刚性和价格-成本价差解释传导。"
+        ],
+        "proxies": [
+          "净利率、毛利率、固定成本/收入，用于刻画经营杠杆；局限是费用粘性和产能利用率会影响弹性。",
+          "产品价格与原料成本日频价差，用于刻画毛利率边际变化；局限是合同价、库存和非经常性项目扰动。"
+        ],
+        "daily_driver": "产品价格与原料成本的每日价差变动。",
+        "cross_section": "各股净利率水平、固定成本占比、经营杠杆和价格-成本敏感度。"
+      }
+    },
+    {
+      "entity": "博汇纸业原料价格波动风险敞口（反向机制）",
+      "mechanism": "风险提示首项为“原料价格波动”；财务摘要中营业成本由2025A的17,324百万元升至2026E的18,376百万元，成本体量远大于净利润体量，因此原料价格变动对利润的杠杆极高。",
+      "causal_chain": "投资判断：原料价格是毛利率的负向驱动，且因成本基数大而具备高利润杠杆。传导路径：木浆或废纸价格上涨，营业成本上升而纸价传导滞后，吨毛利与毛利率压缩，净利润大幅低于预期；原料价格回落则反向增厚利润。",
+      "observable_variables": [
+        "木浆市场价格",
+        "废纸市场价格",
+        "营业成本及营业成本率",
+        "毛利率",
+        "原料库存与库存成本"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0014",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原料成本体量远大于净利润，原料价格上行会压缩吨毛利和毛利率，价格回落则反向增厚利润，具备清晰投资逻辑。木浆、废纸等原料价格有日频报价，可作为每日新增观测；各股按原料成本占比和外购依赖形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "木浆或废纸价格上涨使营业成本上升，而纸价传导滞后，吨毛利和毛利率压缩，净利润低于预期；原料价格回落则反向增厚利润。",
+        "generalized_logic": "适用于造纸及高原料成本制造业公司，用日频原料价格变动乘以个股原料成本敞口构造成本冲击信号，不限定博汇纸业。",
+        "removed_constraints": [
+          "解除博汇纸业、造纸风险提示案例和特定报告期限制，保留原料成本到毛利率的负向传导机制。",
+          "解除只观察营业成本总额的限制，允许用日频原料价格和成本占比构造个股敞口。"
+        ],
+        "retained_constraints": [
+          "必须保留原料价格、营业成本和毛利率这些必要条件。",
+          "必须考虑长协、库存成本、套期保值和产品提价对成本传导的削弱。"
+        ],
+        "proxies": [
+          "木浆、废纸等日度价格，直接刻画原料成本冲击；局限是浆种、废纸质量和合同价差异。",
+          "原料成本/营业成本、外购依赖度，用于构造个股敏感度；局限是低频更新。",
+          "毛利率、营业成本率，辅助验证实际传导；局限是受产品价格和库存成本影响。"
+        ],
+        "daily_driver": "木浆、废纸等原料每日价格变动。",
+        "cross_section": "各股原料成本占营业成本比重、外购依赖度、库存水平和套期保值情况。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "报告指出，26H1归母净利润同比-14.39%，但扣非净利润同比+24.24%；26Q2归母净利润同比-40.82%，扣非净利润同比+245.66%。也就是说，非经常性损益拖累了表观利润，从扣非口径看主业盈利在改善。原文还用经营活动现金流净额同比+70.76%，从侧面验证了“经营主业稳步改善”。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持投资逻辑：非经常性损益拖累表观归母利润，扣非利润与经营现金流改善反映主业盈利质量，市场可能修正预期。但扣非、归母和非经常性损益差异只能随定期报告更新，缺少与机制直接相关的每日新增观测，不能仅靠插值或旧值外推形成日频信号。该规则可复用于有扣非/非经常性损益披露的股票，形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文称，公司锚定东南亚、欧洲、南美三大核心区域持续贡献核心增量，多元化市场格局初步成型；公司聚焦高利润客户，深化产品高端化、差异化升级，“海外营收占比提升有望成为改善盈利的重要支撑”。26H1国内营收-7.51%，海外营收+23.40%至24.29亿元，海外占比提升至25.69%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外营收增长和占比提升可对冲国内需求疲弱并改善盈利结构，具备投资逻辑。但海外收入、分区域收入按半年或年报披露，缺乏公司级日频海外营收观测；贸易、运价或区域需求代理不能直接等同于公司海外收入。该规则可按海外收入占比和区域暴露复用于其他股票。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "26H1石膏护面纸收入2.29亿元，同比-21.16%，但毛利率11.96%，同比+9.96pct；箱板纸收入7.79亿元，同比+18.14%，但毛利率3.36%，同比-2.43pct。原文将此归因于“聚焦高利润客户”与产品结构升级，即收入增速与毛利率在同一年内方向相反。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "纸种间收入结构切换会改变综合毛利率，收缩低毛利业务、扩张高毛利差异化产品可改善盈利，具备投资逻辑。但分纸种收入、毛利率和结构变化按定期报告披露，日频产品价差不能直接观测公司主动的产品结构切换；因此缺少直接日频新增观测。该规则可按分产品收入占比复用于其他公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文明确写道，26H1经营活动现金流净额同比+70.76%，达到16.21亿元，“验证公司经营主业稳步改善”，并把现金流改善与扣非净利润较快增长并列，作为经营改善的证据。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经营现金流增速超过表观利润、现金流与利润匹配度提高，可反映利润含金量和主业改善，具备投资逻辑。但经营现金流、应收账款和存货周转天数按季度或半年披露，缺少与机制直接相关的每日新增观测。该规则可复用于有现金流量表和营运资本数据的股票。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文称，公司旗下多纸种新增产能集中释放已近尾声，行业进入供给消化阶段，重心转向上游林浆纸一体化与下游高附加值产品；并判断“行业供需格局边际修复打开盈利空间”。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业新增产能投放减少、供给进入消化期，可推动纸价和加工利润修复，具备投资逻辑。但新增产能、开工率、审批和投产节奏为低频或行业级数据，缺少与供给消化机制直接相关的每日新增观测；日频纸价只是结果，不能替代供给节奏本身。该规则可按公司产能扩张和资本开支暴露形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文明确写道：“双碳等抬升竞争壁垒促进市场集中度稳步提升”，将其作为行业格局演化方向，并与龙头规模优势凸显并列。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "双碳约束提高行业准入门槛、促进集中度提升，有利于存量龙头，具备投资逻辑。但行业集中度、落后产能淘汰和能耗碳排放约束为低频或行业级共同值，缺少与机制直接相关的每日新增观测。原文未给出个股碳强度或淘汰暴露，难以仅凭该机制形成同日个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文称，公司背靠金光集团优质供应链持续赋能，规模优势不断凸显；并将其与林浆纸一体化、高附加值产品开发并列为竞争壁垒来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "背靠集团供应链可获得采购成本、原料保障和供应稳定性优势，具备投资逻辑。但关联方采购金额、采购单价和毛利率差按定期报告披露，缺少与机制直接相关的每日新增观测。该规则可按集团背景或关联采购占比复用于其他公司，形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文称，45万吨高档信息纸、80万吨高档特种纸项目及32万吨化学浆扩建项目正有序推进，另有多个包装纸技改项目获批，“全部达产后预计将显著提升公司供给能力与产品结构，规模优势不断凸显”。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "在建高端纸种和化学浆项目投产可带来规模扩张与产品结构升级，长期盈利中枢上移，具备投资逻辑。但在建工程、资本开支、项目投产时间和设计产能按季度或公告更新，缺少与机制直接相关的每日新增观测。该规则可按项目储备和资本开支强度复用于其他公司。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "GovernanceAssetIntegrationEvent",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "GovernanceAssetIntegrationEvent",
+            "entity": "具备控股股东解决同业竞争、资产注入或重大资产重组公告事件及总市值数据的股票",
+            "family": "GovernanceEvent",
+            "logic": "原文把实控人推进解决同业竞争承诺、采取多元化方式提升上市公司资产质量和业务协同作为买入理由之一。传导路径是承诺履行或资产整合公告触发资产注入/重组预期，改善资产质量与协同，带来盈利和估值重估。个股差异来自观察日是否新公告相关事件以及交易金额/注入资产规模相对总市值的大小；规模越大，潜在影响越大。",
+            "formula": "GOVERNANCE_RESTRUCTURING_EVENT_FLAG * COALESCE(EVENT_TRANSACTION_AMOUNT, 0) / TOTAL_MARKET_CAP",
+            "operators": {
+              "COALESCE": "若EVENT_TRANSACTION_AMOUNT缺失则返回0，否则返回原值；用于非事件日或事件金额未披露时的条件取值。"
+            },
+            "inputs": {
+              "GOVERNANCE_RESTRUCTURING_EVENT_FLAG": "观察日是否新公告控股股东解决同业竞争承诺履行、资产注入或重大资产重组事件，1/0，日频公告流；需上游从公告中提取事件类型；无相关公告为0。",
+              "EVENT_TRANSACTION_AMOUNT": "该事件公告的交易金额或注入资产规模，元，事件日快照；无事件或未披露为缺失，由COALESCE按0处理。",
+              "TOTAL_MARKET_CAP": "观察日公司总市值，元，日频；取A股日行情估值字段；缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "GOVERNANCE_RESTRUCTURING_EVENT_FLAG",
+              "EVENT_TRANSACTION_AMOUNT",
+              "TOTAL_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新增公告流决定事件标志和交易金额：新公告相关事件时标志置1并带入金额，否则为0；总市值每日更新并在事件日对金额做规模标准化。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；事件公告按观察日当天可得公告判定；总市值取观察日；2020-01-01前记录不读取；无事件日信号为0。",
+            "comparison": "事件日比较注入资产或交易金额相对总市值的规模；非事件日为0。规模越大表示潜在资产质量和协同改善影响越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "事件类型需上游从公司公告中提取；仅在新公告日触发，不把未证实传闻或旧事件状态延续为信号。",
+              "交易金额或注入资产规模缺失时按0处理，会低估事件影响；非事件日按0处理。",
+              "总市值使用观察日A股日行情估值字段，若缺失则因子缺失。",
+              "事件是否最终实施不确定，因子只反映公告日的冲击，不假设承诺必然兑现。",
+              "事件稀疏，非事件日截面信号为0；不添加其他变量制造变化。",
+              "只对具有相关治理/重组公告和总市值数据的股票计算，不限定公司、行业或指数成分。"
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "definition_sha256": "37abb57b8559119beb5247d105e6cac2b3c7bb128ddc18aa68808bffba886fc6"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_content",
+                  "s_event_expdate"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareRestructuringEvents",
+                "columns": [
+                  "s_info_windcode",
+                  "event_id",
+                  "first_ann_date",
+                  "ann_dt",
+                  "event",
+                  "progress",
+                  "totalvaluedeals",
+                  "is_imptrestructuring",
+                  "is_controlchanged",
+                  "type",
+                  "purpose",
+                  "trading_object",
+                  "trading_objectcode"
+                ],
+                "date_filter_column": "first_ann_date"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00904: \"W\".\"EVENT_ID\": invalid identifier"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "GovernanceAssetIntegrationEvent",
+            "entity": "具备有效事件公告标识、事件交易金额及观察日总市值数据的股票",
+            "family": "GovernanceEvent",
+            "logic": "原文把实控人继续推进解决同业竞争承诺、通过资产注入或业务整合提升上市公司资产质量和业务协同作为买入理由之一。传导路径是承诺履行或资产整合公告形成资产注入/重组预期，进而改善上市公司资产质量与协同，带来盈利和估值重估。个股差异来自观察日是否新发生相关治理或资产整合公告，以及事件交易金额相对公司总市值的规模；规模越大，潜在资产质量改善和协同增强的影响越大。",
+            "formula": "QUALIFYING_EVENT_INDICATOR * COALESCE(EVENT_TRANSACTION_AMOUNT, 0) / TOTAL_MARKET_CAP",
+            "operators": {
+              "COALESCE": "若EVENT_TRANSACTION_AMOUNT缺失则返回0，否则返回原值；用于非事件日或事件金额未披露时的条件取值。"
+            },
+            "inputs": {
+              "QUALIFYING_EVENT_INDICATOR": "观察日是否新公告控股股东解决同业竞争承诺履行、资产注入、重大资产重组或业务整合事件，1/0，日频公告流；由上游按公告日期等于观察日从公告及重组事件表提取，无相关新公告为0。",
+              "EVENT_TRANSACTION_AMOUNT": "该观察日合格事件公告所披露的交易金额或注入资产规模合计，元，事件公告日快照；同股同日多个合格事件按已披露金额求和；无事件或未披露为缺失，由COALESCE按0处理。",
+              "TOTAL_MARKET_CAP": "观察日公司总市值，元，日频；取A股日行情估值字段；缺失或非正数则因子缺失。"
+            },
+            "daily_update_variables": [
+              "QUALIFYING_EVENT_INDICATOR",
+              "EVENT_TRANSACTION_AMOUNT",
+              "TOTAL_MARKET_CAP"
+            ],
+            "daily_change_mechanism": "每日新增公告流决定观察日是否出现合格治理或资产整合事件并带入交易金额；总市值逐日更新，在事件日对交易金额做规模标准化。无新公告时事件标识为0，因子取0。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；事件公告按观察日当天可得公告判定，事件金额取公告日快照；总市值取观察日；2020-01-01前记录不读取；窗口不足或数据缺失保留缺失，无合格事件日取0。",
+            "comparison": "事件发生日比较事件交易金额相对观察日总市值的规模；非事件日为0。数值越大表示潜在资产质量和协同改善影响越大，不跨日累计旧事件。",
+            "expected_direction": 1,
+            "assumptions": [
+              "事件类型需上游从公司公告和重组事件数据中提取，仅在新公告日触发，不把未证实传闻或旧事件状态延续为信号。",
+              "同一股票同一观察日若有多条合格事件公告，交易金额按已披露金额求和；若均未披露金额，则COALESCE后为0，会低估事件影响。",
+              "交易金额或注入资产规模缺失时按0处理；非事件日按0处理。",
+              "总市值使用观察日A股日行情估值字段；缺失或非正数时因子缺失。",
+              "事件是否最终实施不确定，因子只反映公告日的潜在冲击，不假设承诺必然兑现。",
+              "事件稀疏，非事件日截面信号为0；不添加其他变量制造变化，也不限定公司、行业或指数成分。"
+            ],
+            "candidate_ids": [
+              "candidate_0012"
+            ],
+            "adjustment": "上一轮Oracle预检报ORA-00904: \"W\".\"EVENT_ID\" invalid identifier，说明AShareRestructuringEvents不能依赖event_id。本版删除event_id作为事件唯一键，改为按s_info_windcode与first_ann_date/ann_dt对齐公告，并使用AShareMajorEvent的s_event_anncedate、s_event_categorycode、s_event_content及AShareRestructuringEvents的first_ann_date、ann_dt、is_imptrestructuring、type、purpose、totalvaluedeals等可用字段生成事件标识和交易金额；公式与经济机制不变，仅修正物理实现路径。依据：错误明确指向event_id不存在，且表摘要只说明重组事件信息，未保证该字段可得。",
+            "definition_sha256": "b0e58913abe515b128dba03eb03c77993c4bc9fc842bab4b49a7431bcc1a153e"
+          },
+          "adjustment": "上一轮Oracle预检报ORA-00904: \"W\".\"EVENT_ID\" invalid identifier，说明AShareRestructuringEvents不能依赖event_id。本版删除event_id作为事件唯一键，改为按s_info_windcode与first_ann_date/ann_dt对齐公告，并使用AShareMajorEvent的s_event_anncedate、s_event_categorycode、s_event_content及AShareRestructuringEvents的first_ann_date、ann_dt、is_imptrestructuring、type、purpose、totalvaluedeals等可用字段生成事件标识和交易金额；公式与经济机制不变，仅修正物理实现路径。依据：错误明确指向event_id不存在，且表摘要只说明重组事件信息，未保证该字段可得。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareMajorEvent",
+                "columns": [
+                  "s_info_windcode",
+                  "s_event_anncedate",
+                  "s_event_hapdate",
+                  "s_event_categorycode",
+                  "s_event_content",
+                  "s_event_expdate"
+                ],
+                "date_filter_column": "s_event_anncedate"
+              },
+              {
+                "table": "AShareRestructuringEvents",
+                "columns": [
+                  "s_info_windcode",
+                  "first_ann_date",
+                  "ann_dt",
+                  "is_imptrestructuring",
+                  "type",
+                  "purpose",
+                  "totalvaluedeals",
+                  "progress",
+                  "event",
+                  "trading_object",
+                  "trading_objectcode"
+                ],
+                "date_filter_column": "first_ann_date"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文把实控人继续推进解决同业竞争承诺、通过资产注入或业务整合提升上市公司资产质量和业务协同作为买入理由之一。传导路径是承诺履行或资产整合公告形成资产注入/重组预期，进而改善上市公司资产质量与协同，带来盈利和估值重估。个股差异来自观察日是否新发生相关治理或资产整合公告，以及事件交易金额相对公司总市值的规模；规模越大，潜在资产质量改善和协同增强的影响越大。",
+      "formula": "QUALIFYING_EVENT_INDICATOR * COALESCE(EVENT_TRANSACTION_AMOUNT, 0) / TOTAL_MARKET_CAP",
+      "daily_update_variables": [
+        "QUALIFYING_EVENT_INDICATOR",
+        "EVENT_TRANSACTION_AMOUNT",
+        "TOTAL_MARKET_CAP"
+      ],
+      "daily_change_mechanism": "每日新增公告流决定观察日是否出现合格治理或资产整合事件并带入交易金额；总市值逐日更新，在事件日对交易金额做规模标准化。无新公告时事件标识为0，因子取0。",
+      "candidate_ids": [
+        "candidate_0012"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "实控人推进解决同业竞争承诺、资产注入或业务整合可提升上市公司资产质量和协同性，属于事件驱动的投资逻辑。承诺履行和资产重组公告是每日新增信息，事件本身驱动收益，不能删除。该规则可推广为治理承诺履行或资产整合事件，同日按是否发生事件、承诺进度和注入资产规模形成截面差异。",
+          "generalization": {
+            "core_mechanism": "同业竞争承诺兑现带来资产注入或业务整合，上市公司资产质量和业务协同提升，盈利与估值重估。",
+            "generalized_logic": "适用于存在控股股东解决同业竞争、资产注入或重组承诺的上市公司，用公告事件、承诺进度和交易规模构造事件信号，不限定博汇纸业和金光集团。",
+            "removed_constraints": [
+              "解除博汇纸业、金光集团和造纸行业限制，保留承诺履行与资产整合事件机制。",
+              "解除只观察单一公司承诺的限制，允许在具备同类治理事件的公司中推广。"
+            ],
+            "retained_constraints": [
+              "必须保留承诺履行、资产注入或重组公告这一事件本身，因为事件是收益驱动来源。",
+              "必须区分公告、进度和最终实施，不能把未证实传闻当作已发生事件。"
+            ],
+            "proxies": [
+              "承诺履行或资产注入公告事件哑变量、承诺进度阶段，直接对应事件驱动；局限是事件稀疏。",
+              "交易金额/注入资产规模相对市值、整合后毛利率和费用率，辅助衡量影响；局限是低频和不确定性高。"
+            ],
+            "daily_driver": "每日新增的承诺履行、资产注入、重组或业务整合进展公告。",
+            "cross_section": "同日有事件与无事件公司、承诺进度差异、注入资产相对规模和治理结构差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"static\", \"error\": \"第 97 行 merge_asof 右表需要按 'next_trade_date' 全局升序。请在参数中显式使用 .sort_values('next_trade_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。\"}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "TOTAL_MARKET_CAP 直接取 AShareEODDerivativeIndicator.s_val_mv，但 Wind 中该字段单位为万元，而因子定义要求总市值与事件交易金额均以元计；当前直接用 s_val_mv 做除法会造成分子分母单位不一致，事件交易金额相对总市值的规模整体偏差约 10^4。应先核对 totalvaluedeals 与 s_val_mv 的实际单位并统一换算为元（如将 s_val_mv 换算为元）后再按公式计算。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareRestructuringEvents.totalvaluedeals 按 Wind 口径通常为万元，而因子要求 EVENT_TRANSACTION_AMOUNT 为元；当前未乘 10000，导致事件金额与总市值单位不一致，因子值放大 10000 倍。应统一换算为元后再计算。；重组事件表可能同一事件存在多条进展记录且共享同一 first_ann_date，当前直接按日期和证券汇总 totalvaluedeals 会重复累加同一事件金额。应先按事件唯一标识（如 trading_objectcode 等）去重，再对同股同日多个不同事件金额求和。；未使用 is_imptrestructuring 字段识别重大资产重组，仅靠文本匹配可能漏掉类型字段未含“重大资产重组”字样但被标记为重大重组的事件。应将 is_imptrestructuring 作为重大资产重组的直接判定条件之一，再与资产注入、业务整合等文本条件合并。；事件公告日直接与交易日历取交集，非交易日公告会被丢弃；日频因子应将非交易日公告映射到下一可得交易日（或按定义明确处理），否则会漏掉周末/节假日公告事件。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "WhiteCardPaperMarginElasticity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "WhiteCardPaperMarginElasticity",
+            "entity": "具备白卡纸日度现货价、已披露白卡纸收入占比、营业总收入和正净利润的股票",
+            "family": "CommodityMarginElasticity",
+            "logic": "原文判断白卡纸价格及吨毛利改善是盈利修复核心：白卡纸售价上行而原料和折旧成本短期刚性时，毛利率改善；在低净利率基数下，费用相对刚性使净利润弹性放大。个股差异来自白卡纸收入占比和经营杠杆（营业总收入/净利润），同等纸价变化下，白卡纸敞口越高、净利率越低的公司盈利弹性越大。",
+            "formula": "RANK((WHITE_CARD_PAPER_SPOT_PRICE / DELAY(WHITE_CARD_PAPER_SPOT_PRICE, 20) - 1) * WHITE_CARD_PAPER_REVENUE_SHARE * (TOTAL_OPERATING_REVENUE / NET_PROFIT))",
+            "operators": {
+              "DELAY": "对每只股票的日频序列取20个A股交易日前的值；min_periods=21，窗口不足返回缺失；不跨股票填充。",
+              "RANK": "每个观察日对具备有效值的股票做横截面百分位排名，升序，0到1，并列取平均排名；排名越高表示纸价上行对高敞口、高经营杠杆公司的边际盈利改善越有利。"
+            },
+            "inputs": {
+              "WHITE_CARD_PAPER_SPOT_PRICE": "白卡纸现货市场价，元/吨，日频；取观察日收盘/现货报价可得的最新值；来源需商品现货报价数据库；缺失则因子缺失，不填充。",
+              "WHITE_CARD_PAPER_REVENUE_SHARE": "公司最新已披露白卡纸产品营业收入占营业总收入的比例，小数，低频（半年/年报）；按公告日对齐，只使用观察日已可得版本；无分部披露或占比缺失则缺失。",
+              "TOTAL_OPERATING_REVENUE": "公司最新已披露营业总收入，元，低频；与净利润取同一报告期并按公告日对齐；缺失则因子缺失。",
+              "NET_PROFIT": "公司最新已披露净利润，元，低频；与营业总收入取同一报告期并按公告日对齐；仅当净利润>0时参与计算，否则缺失。"
+            },
+            "daily_update_variables": [
+              "WHITE_CARD_PAPER_SPOT_PRICE"
+            ],
+            "daily_change_mechanism": "每日新增白卡纸现货价进入20日相对变化计算，改变纸价边际变化项；收入占比、营业总收入和净利润仅在公告日更新，其余时间沿用观察日已可得的最新版本，不引入未来信息。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；纸价相对变化窗口为20个A股交易日；财务和分部数据取观察日已公告的最新报告期；2020-01-01前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "横截面比较经20日白卡纸价格相对变化、白卡纸收入占比和营业总收入/净利润经营杠杆相乘后的排名；排名越高表示纸价上行对高产品敞口、低净利率公司的盈利弹性越有利。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频白卡纸价格到公司毛利率的精确映射；以20日纸价相对变化作为吨毛利边际改善代理，假设短期原料和折旧成本刚性，原料成本变化由独立因子刻画。",
+              "经营杠杆用营业总收入/净利润近似，未区分固定成本和可变成本；费用粘性、产能利用率和非经常性损益会使弹性偏离。",
+              "白卡纸收入占比、营业总收入和净利润使用观察日已公告的最新报告期数据，不使用全样本最新修正值；净利润<=0或分部收入未披露时保留缺失。",
+              "白卡纸现货价需外部商品报价数据库；若该数据不可得，因子覆盖为零，不虚构价格。",
+              "只对具有白卡纸业务披露和正净利润的股票计算，不限定公司、行业或指数成分。"
+            ],
+            "candidate_ids": [
+              "candidate_0003",
+              "candidate_0006",
+              "candidate_0013"
+            ],
+            "definition_sha256": "df99617b24671aa012096ae1f926d2369548ac87871d7b8fd480b63ba726cea4"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 WHITE_CARD_PAPER_SPOT_PRICE：wind_catalog 无白卡纸日度现货价字段或商品现货报价表，无法构造20个A股交易日的白卡纸价格相对变化项。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 WHITE_CARD_PAPER_SPOT_PRICE：wind_catalog 无白卡纸日度现货价字段或商品现货报价表，无法构造20个A股交易日的白卡纸价格相对变化项。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "WhiteCardPaperMarginElasticity",
+            "entity": "具备白卡纸产品收入披露、同报告期营业总收入和正归母净利润，并具有足够日行情与行业分类数据的股票",
+            "family": "CommodityMarginElasticity",
+            "logic": "原文判断白卡纸价格及吨毛利改善是盈利修复核心：白卡纸售价相对原料成本改善时，吨毛利和毛利率上行；在低净利率基数下，费用相对刚性使净利润弹性放大。由于 Wind 目录无白卡纸或纸浆日度现货价，改用同行业 A 股 peer 的 20 个交易日等权复权收益作为白卡纸价格-成本边际变化的市场隐含日频代理。个股差异来自白卡纸产品收入占营业总收入的比例和营业总收入/归母净利润衡量的经营杠杆：同等行业价格冲击下，白卡纸收入敞口越高、净利率越低且净利润为正的公司，边际盈利改善弹性越大。",
+            "formula": "RANK(INDUSTRY_AVG_RET(ADJ_CLOSE, INDUSTRY_CODE, 20) * (WHITE_CARD_PAPER_REVENUE / TOTAL_OPERATING_REVENUE) * (TOTAL_OPERATING_REVENUE / NET_PROFIT))",
+            "operators": {
+              "INDUSTRY_AVG_RET": "每个观察日按 INDUSTRY_CODE 分组；对组内每只股票用 ADJ_CLOSE 计算过去20个A股交易日总收益 ADJ_CLOSE/ADJ_CLOSE_20-1，窗口需至少21个有效收盘价，min_periods=21；取组内除当前股票外所有有效收益的等权算术平均；要求至少3只其他有效股票，否则返回缺失；不跨组、不跨日填充，不剔除极端值。",
+              "RANK": "每个观察日对具备有效原始值的股票做横截面百分位排名，升序，0到1，并列取平均排名；不分组；缺失不参与排名。"
+            },
+            "inputs": {
+              "ADJ_CLOSE": "每只A股观察日经复权处理的日收盘价，元/股，日频，取观察日及前20个A股交易日实际可得快照；由 AShareEODPrices 收盘价和复权因子准备；停牌或缺失导致窗口有效收盘价不足21个时该股行业收益缺失，不填充。",
+              "INDUSTRY_CODE": "每只A股观察日可用的 Wind 行业分类代码，字符串/代码，低频分类快照，按分类生效日或观察日最新可得版本对齐；用于行业分组；缺失则该股不参与行业均值且因子缺失。",
+              "WHITE_CARD_PAPER_REVENUE": "公司最新已披露白卡纸产品营业收入，元，低频（半年/年报），按公告日对齐，与 TOTAL_OPERATING_REVENUE、NET_PROFIT 取同一报告期；无白卡纸产品分部披露或缺失则因子缺失。",
+              "TOTAL_OPERATING_REVENUE": "公司同一报告期营业总收入，元，低频，按公告日对齐；缺失或小于等于0则因子缺失。",
+              "NET_PROFIT": "公司同一报告期归属于母公司股东的净利润，元，低频，按公告日对齐；仅当大于0时参与计算，小于等于0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE"
+            ],
+            "daily_change_mechanism": "每日新增复权收盘价改变组内各股票20个交易日收益及行业等权平均收益，从而改变行业价格冲击项；白卡纸收入、营业总收入和归母净利润仅在公告日更新，其余时间沿用观察日已可得的最新同报告期版本，不引入未来信息。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；行业收益窗口为20个A股交易日并需21个有效复权收盘价；财务和分部数据取观察日已公告的最新同报告期；2020-01-01前记录不读取；窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较行业等权20日收益（市场隐含白卡纸价格-成本边际变化）乘以白卡纸收入占比和营业总收入/归母净利润经营杠杆后的排名；排名越高表示行业价格上行对高白卡纸敞口、低净利率公司的边际盈利改善越有利。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频白卡纸价格到公司毛利率的精确映射；由于 Wind 目录无白卡纸或纸浆日度现货价，使用同行业 A 股 peer 的20日等权复权收益作为白卡纸价格-成本边际变化的市场隐含代理，假设该行业收益在20日窗口内能反映纸价与成本预期变化。",
+              "白卡纸收入占比用白卡纸产品营业收入/营业总收入近似产品敞口，未区分白卡纸销量、合同价、库存成本和产品结构；分部未披露则缺失。",
+              "经营杠杆用营业总收入/归母净利润近似，仅对归母净利润大于0计算；未区分固定成本与可变成本、费用粘性、产能利用率和非经常性损益。",
+              "行业均值按每只股票自身 INDUSTRY_CODE 分组，假设具有白卡纸暴露的公司被归入能代表纸价冲击的行业；若行业分类不能区分白卡纸，则代理误差增大。",
+              "财务和分部数据按公告日对齐同一报告期；若无法取得同报告期分部收入或财务数据则缺失；2020-01-01前记录不读取。",
+              "行业收益代理可能混杂市场情绪、行业供需和成本变化，并非物理现货价，不能保证与白卡纸吨毛利一一对应。",
+              "只对具有白卡纸业务披露、正归母净利润和足够行情/行业数据的股票计算，不限定公司、行业或指数成分。"
+            ],
+            "candidate_ids": [
+              "candidate_0003",
+              "candidate_0006",
+              "candidate_0013"
+            ],
+            "adjustment": "原方案缺少 WHITE_CARD_PAPER_SPOT_PRICE，Wind 目录无白卡纸日度现货价字段，导致无法构造纸价相对变化项。本次改用 AShareEODPrices 的复权收盘价与 AShareIndustriesClass 行业分类，按每只股票自身行业分组计算除自身外 peer 的20个交易日等权收益，作为白卡纸价格-成本边际变化的市场隐含日频代理；保留白卡纸产品收入敞口和营业总收入/归母净利润经营杠杆。选择依据是 Wind 目录有日行情和行业分类表，可让每日行业价格冲击实际进入信号并保留截面差异；该调整不改变“价格冲击×产品敞口×经营杠杆”的核心机制，但将物理现货价替换为行业股价隐含冲击，相关代理误差已在 assumptions 标注。",
+            "definition_sha256": "e91af76b20fe4c0873c7cfd45fc3584dff23a5db7f1896e48c6a56b71f23df77"
+          },
+          "adjustment": "原方案缺少 WHITE_CARD_PAPER_SPOT_PRICE，Wind 目录无白卡纸日度现货价字段，导致无法构造纸价相对变化项。本次改用 AShareEODPrices 的复权收盘价与 AShareIndustriesClass 行业分类，按每只股票自身行业分组计算除自身外 peer 的20个交易日等权收益，作为白卡纸价格-成本边际变化的市场隐含日频代理；保留白卡纸产品收入敞口和营业总收入/归母净利润经营杠杆。选择依据是 Wind 目录有日行情和行业分类表，可让每日行业价格冲击实际进入信号并保留截面差异；该调整不改变“价格冲击×产品敞口×经营杠杆”的核心机制，但将物理现货价替换为行业股价隐含冲击，相关代理误差已在 assumptions 标注。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_sales",
+                  "s_segment_item",
+                  "s_segment_itemcode"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "net_profit_excl_min_int_inc",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断白卡纸价格及吨毛利改善是盈利修复核心：白卡纸售价相对原料成本改善时，吨毛利和毛利率上行；在低净利率基数下，费用相对刚性使净利润弹性放大。由于 Wind 目录无白卡纸或纸浆日度现货价，改用同行业 A 股 peer 的 20 个交易日等权复权收益作为白卡纸价格-成本边际变化的市场隐含日频代理。个股差异来自白卡纸产品收入占营业总收入的比例和营业总收入/归母净利润衡量的经营杠杆：同等行业价格冲击下，白卡纸收入敞口越高、净利率越低且净利润为正的公司，边际盈利改善弹性越大。",
+      "formula": "RANK(INDUSTRY_AVG_RET(ADJ_CLOSE, INDUSTRY_CODE, 20) * (WHITE_CARD_PAPER_REVENUE / TOTAL_OPERATING_REVENUE) * (TOTAL_OPERATING_REVENUE / NET_PROFIT))",
+      "daily_update_variables": [
+        "ADJ_CLOSE"
+      ],
+      "daily_change_mechanism": "每日新增复权收盘价改变组内各股票20个交易日收益及行业等权平均收益，从而改变行业价格冲击项；白卡纸收入、营业总收入和归母净利润仅在公告日更新，其余时间沿用观察日已可得的最新同报告期版本，不引入未来信息。",
+      "candidate_ids": [
+        "candidate_0003",
+        "candidate_0006",
+        "candidate_0013"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "白卡纸吨毛利或毛利率由纸价与原料成本共同决定，白卡纸价格和浆价存在日频市场报价，可构造价格-成本价差作为吨毛利边际变化的代理。各股按白卡纸收入占比、产能和自制浆比例形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "白卡纸售价相对原料成本改善，吨毛利和毛利率上行；即使销量或收入小幅下降，单位盈利改善仍可支撑利润修复。",
+            "generalized_logic": "适用于有白卡纸或同类纸种价格暴露的纸企，用日频产品价格与原料成本价差刻画吨毛利方向，用低频产品收入占比和产能作为个股敞口。",
+            "removed_constraints": [
+              "解除博汇纸业单一案例和2026H1报告期限制，保留白卡纸价格-成本-吨毛利机制。",
+              "解除只按公司整体毛利率观察的限制，允许用产品价格和原料价格构造日频代理。"
+            ],
+            "retained_constraints": [
+              "必须保留白卡纸产品口径和原料成本机制，不能替换为无关纸种或泛化商品价格。",
+              "必须考虑合同价、库存成本和传导时滞，不能假设市场报价即时完全传导到报表毛利。"
+            ],
+            "proxies": [
+              "白卡纸日度现货价与木浆/废纸价格价差，捕捉吨毛利边际变化；局限是合同价、库存成本和产品结构差异。",
+              "白卡纸收入占比和产能暴露，用于把行业价格冲击转换为个股敞口；局限是低频更新。"
+            ],
+            "daily_driver": "白卡纸每日价格与主要原料每日价格的变动。",
+            "cross_section": "各股白卡纸收入占比、产能规模、自制浆比例和成本传导能力。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "白卡纸价格是公司吨盈利的核心外生变量，纸价上行而原料和折旧成本相对刚性时吨毛利扩张，纸价下行则反向压缩，具备清晰投资逻辑。白卡纸现货价有日频来源，可作为每日新增观测；价格本身是行业共同冲击，但可按各股白卡纸收入占比、产能和成本结构构造同日截面差异。",
+          "generalization": {
+            "core_mechanism": "白卡纸价格同比或环比抬升，而原料与折旧成本相对刚性，吨毛利和毛利率扩张；纸价回落则吨盈利承压，利润弹性双向放大。",
+            "generalized_logic": "适用于白卡纸及可比包装纸生产企业，用日频白卡纸价格变动乘以个股白卡纸收入或产能敞口构造截面信号，不限定博汇纸业。",
+            "removed_constraints": [
+              "解除博汇纸业单一公司和2026年特定价格路径限制，保留白卡纸价格到吨盈利的传导。",
+              "解除只观察公司整体财务数据的限制，允许使用日频白卡纸市场价作为外生驱动。"
+            ],
+            "retained_constraints": [
+              "必须保留白卡纸价格机制和成本刚性假设，不能替换为无关商品价格。",
+              "必须考虑合同价、库存成本、产品结构和需求变化对价格传导的削弱。"
+            ],
+            "proxies": [
+              "白卡纸日度现货价、区域价格和纸浆价格，直接刻画纸价与成本边际；局限是合同价和库存成本差异。",
+              "白卡纸收入占比、产能和成本结构，用于构造个股敞口；局限是低频更新。"
+            ],
+            "daily_driver": "白卡纸每日现货价格变动。",
+            "cross_section": "各股白卡纸收入占比、产能规模、成本结构和价格传导能力。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "低净利率和费用相对刚性使毛利率小幅修复被放大到净利润端，形成经营杠杆，具备投资逻辑。日频产品价格与原料成本价差可刻画毛利率边际变化，各股按净利率水平、固定成本占比和经营杠杆形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "供需修复带动毛利率小幅上行，费用相对刚性，低净利率基数使净利率成倍抬升，净利润增速远超收入增速，盈利预测上修并消化估值。",
+            "generalized_logic": "适用于低净利率、成本相对刚性的制造业公司，用日频产品价格-原料成本价差变动乘以个股经营杠杆构造盈利弹性信号。",
+            "removed_constraints": [
+              "解除博汇纸业、造纸行业和2026E至2028E预测年份限制，保留低净利率与经营杠杆放大机制。",
+              "解除只依赖研报预测利润表的限制，允许用实际财务数据和日频价差构造通用规则。"
+            ],
+            "retained_constraints": [
+              "必须保留毛利率修复、费用刚性和低净利率基数这些必要条件。",
+              "不能只复刻预测表中的净利润增速数字，必须通过成本刚性和价格-成本价差解释传导。"
+            ],
+            "proxies": [
+              "净利率、毛利率、固定成本/收入，用于刻画经营杠杆；局限是费用粘性和产能利用率会影响弹性。",
+              "产品价格与原料成本日频价差，用于刻画毛利率边际变化；局限是合同价、库存和非经常性项目扰动。"
+            ],
+            "daily_driver": "产品价格与原料成本的每日价差变动。",
+            "cross_section": "各股净利率水平、固定成本占比、经营杠杆和价格-成本敏感度。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"报告期选择逻辑错误：当前只在“白卡纸收入+利润表均存在”的报告期中取最新，导致新报告期已公告但缺少白卡纸分部或营业总收入/归母净利润时，仍回退使用旧报告期数据。应改为按观察日确定已公告的最新半年/年报报告期，并对该期同时要求白卡纸收入、营业总收入和归母净利润；任一缺失则因子缺失，不得沿用旧期。；白卡纸分部收入识别用 s_segment_item 文本包含“白卡纸”并直接汇总，可能误纳入“白卡纸浆”等非白卡纸产品，或对同一产品的多个相关分部重复加总。应使用确认的白卡纸产品分部代码或精确分部名称，并处理历史修订/重复版本，确保与“白卡纸产品营业收入”口径一致。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"报告期选择逻辑错误：当前只在“白卡纸收入+利润表均存在”的报告期中取最新，导致新报告期已公告但缺少白卡纸分部或营业总收入/归母净利润时，仍回退使用旧报告期数据。应改为按观察日确定已公告的最新半年/年报报告期，并对该期同时要求白卡纸收入、营业总收入和归母净利润；任一缺失则因子缺失，不得沿用旧期。\", \"白卡纸分部收入识别用 s_segment_item 文本包含“白卡纸”并直接汇总，可能误纳入“白卡纸浆”等非白卡纸产品，或对同一产品的多个相关分部重复加总。应使用确认的白卡纸产品分部代码或精确分部名称，并处理历史修订/重复版本，确保与“白卡纸产品营业收入”口径一致。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "分部表按 report_period>=2020-01-01 截断、利润表按 avail_date>=2020-01-01 截断，二者时点口径不一致：2019 年报因公告日在 2020 被利润表保留，但其分部收入因报告期 2019-12-31 被删除，导致 2020 年中一段观察日匹配不到“观察日已公告的最新同报告期”而使因子大面积非必要缺失。应对两张表采用一致的时点处理，允许使用观察日前已公告的 2019 年报等历史期间，2020 界限仅用于限定输出日期。；当同一（证券, 报告期）存在多个 statement_type 时把所有 tot_oper_rev/net_profit 置为缺失，会在利润表同时含合并/单季或不同口径行时误删有效记录，并使营业总收入/归母净利润失去累计口径。应明确且一致地选用合并累计报表口径，而不是在口径不明时一律置空。；行业分类按 (instrument, entry_dt) 去重时依赖 INDUSTRY_CODE 字面排序取最后一条，若同一生效日存在多个行业代码（不同分类层级/口径）会被任意选取，导致行业分组错误并改变行业等权收益与因子。应明确选用的行业分类层级/口径，而不是按代码字面排序去重。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "白卡纸分部收入未按定义限定为半年/年报报告期，当前会使用任意 report_period（如季度）并与累计利润表混用，导致口径不一致；应仅保留 6 月 30 日和 12 月 31 日的分部报告期后再选最新已披露期。；行业分类通过代码尾部零个数选择“最粗层级”属于对编码含义的猜测，且可能选错行业或误删其他层级；应按因子定义使用指定的 Wind 行业代码层级/最新有效快照，不应以尾部零推断层级。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "RawMaterialCostHedge",
+      "entity": "具备日收益、上游原材料行业分类标记和足够滚动窗口有效观测的股票",
+      "family": "InputCostExposure",
+      "logic": "原文将原料价格波动列为核心风险，并判断提高化学浆或自制浆比例可降低外购木浆依赖和浆价波动敞口：原料价格上涨推高营业成本、压缩吨毛利，原料价格回落则反向增厚利润；自制比例越高，盈利对原料价格越不敏感。由于缺少日度原料现货价、原料成本占比和自制比例字段，本因子用上游原材料生产行业股票的等权日收益作为原料价格冲击的市场隐含代理，用个股收益对该冲击的滚动beta刻画净原料成本敏感度；仅取负向敏感度（beta<0）作为成本敞口，beta越接近0表示外购依赖越低或自制/套保程度越高。个股差异来自各股自身日收益与共同原料行业冲击的滚动beta，而非行业筛选。",
+      "formula": "RANK(-CUMRET(GROUP_MEAN(S_DQ_PCTCHANGE, RAW_MATERIALS_INDUSTRY_FLAG), 20) * MAX(0, -ROLLING_BETA(S_DQ_PCTCHANGE, GROUP_MEAN(S_DQ_PCTCHANGE, RAW_MATERIALS_INDUSTRY_FLAG), 120)))",
+      "operators": {
+        "CUMRET": "对 GROUP_MEAN 得到的日收益序列按 20 个 A 股交易日滚动计算复合收益 ∏(1+B_t)-1；min_periods=20，窗口不足返回缺失；不跨股票、不扩展窗口。",
+        "GROUP_MEAN": "每个交易日，对 RAW_MATERIALS_INDUSTRY_FLAG=1 且 S_DQ_PCTCHANGE 有效的全部股票计算等权平均日收益，得到共同原料行业冲击 B_t；同一日所有股票共享同一 B_t；缺失或停牌不参与且不填充；该标记只用于构造基准，不筛选目标股票。",
+        "MAX": "逐股票取 MAX(0, -beta) 的元素级最大值；beta 为正或缺失时该项为0或缺失；用于只保留原料价格上涨会压低收益的负向成本敞口。",
+        "RANK": "每个观察日对具备有效公式值的股票做横截面百分位排名，升序0到1，并列取平均排名；值越高表示在当日20日原料行业收益下，负向成本敞口经价格冲击调整后的预期成本改善越大或成本冲击越小。",
+        "ROLLING_BETA": "对每只股票，在截至观察日的 120 个 A 股交易日窗口内，以其日收益 S_DQ_PCTCHANGE 对同一 B_t 做含截距 OLS 回归，取斜率 beta；min_periods=60 个有效配对观测，ddof 不影响斜率；窗口不足返回缺失；不跨股票填充。"
+      },
+      "inputs": {
+        "S_DQ_PCTCHANGE": "A股日行情中的日涨跌幅，小数，日频；每只股票取观察日收盘后已可得值；用于构造原材料行业等权日收益和个股滚动beta；停牌、缺失或上市不足窗口保留缺失，不填充。来源AShareEODPrices。",
+        "RAW_MATERIALS_INDUSTRY_FLAG": "每只股票观察日是否属于上游原材料生产行业的标记，1/0，日频快照；由AShareIndustriesClass按Wind行业分类映射生成，仅用于形成GROUP_MEAN共同基准，不作为目标股票筛选条件；分类缺失按不参与基准处理，不填充。"
+      },
+      "daily_update_variables": [
+        "S_DQ_PCTCHANGE"
+      ],
+      "daily_change_mechanism": "每个A股交易日新增的个股日收益同时更新：(1) 原材料行业等权日收益及其20日累计冲击；(2) 每只股票对原料行业冲击的120日滚动beta。二者进入公式后改变每只股票的连续得分及横截面排名。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；原料行业冲击累计窗口20个A股交易日；滚动beta窗口120个A股交易日，min_periods=60；所有数据按观察日收盘后实际可得版本对齐；2020-01-01前不读取，窗口不足保留缺失。",
+      "comparison": "横截面比较 -CUMRET * MAX(0,-BETA) 的百分位排名；排名越高表示在当日原料行业收益变化下，个股负向成本敞口带来的预期成本改善越大或成本冲击越小。",
+      "expected_direction": 1,
+      "assumptions": [
+        "wind_catalog无木浆或废纸日度现货价、原料成本占营业成本比例和自制浆比例字段；本因子以原材料生产行业股票等权日收益作为原料价格冲击的市场隐含代理，以个股收益对该冲击的滚动beta作为净成本敏感度。该代理含股票市场风险溢价和需求冲击，不是现货价格本身。",
+        "仅取beta<0部分作为成本敞口：原料行业收益上涨时，负beta股票收益倾向下跌，符合原料成本上升压缩毛利的机制；beta>=0可能是上游受益者或成本转嫁者，不计入负向敞口。",
+        "自制浆比例提高应表现为负beta绝对值下降；原料成本占比越高应表现为负beta绝对值上升。beta同时受产品价格、库存成本、套保、需求和其他风险影响，存在测量误差。",
+        "原材料行业标记由Wind行业分类生成，仅用于构造共同基准，不用于筛选目标股票；目标股票仍为所有具备公式所需有效数据的股票。",
+        "等权行业收益剔除缺失和停牌；滚动beta使用截至观察日可得日收益，不使用未来数据；窗口不足或有效配对少于60个保留缺失。",
+        "未使用原报告公司、项目进度或固定代码作为常量或股票池。"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "行业进入供给消化期，背靠金光赋能规模优势凸显。8 月 28 日，白卡纸价为 4410 元/吨，26 年以来均价为 4373 元/吨，同比+112 元/吨，其中 26Q2 均价为 4312 元/吨，同比+52 元/吨，环比-98 元/吨。公司旗下多纸种新增产能集中释放已近尾声，行业进入供给消化阶段，重心转向上游林浆纸一体化、下游开拓高附加值产品，双碳等抬升竞争壁垒促进市场集中度稳步提升。公司背靠金光集团优质供应链持续赋能，45 万吨高档信息纸、80 万吨高档特种纸项目及 32 万吨化学浆扩建项目正有序推进，另有多个包装纸技改项目获批，全部达产后预计将显著提升公司供给能力与产品结构，规模优势不断凸显。 "
+        },
+        {
+          "source_id": "report_s12",
+          "line_start": 23,
+          "line_end": 23,
+          "quote": "#### 风险提示：原料价格波动，海外市场拓展滞后，下游需求不及预期 "
+        },
+        {
+          "source_id": "report_s30",
+          "line_start": 92,
+          "line_end": 137,
+          "quote": "| [Table_Forcast] 资产负债表（百万元）| 2025A| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- |\n| 货币资金| 2,325| 2,336| 2,733| 3,384 |\n| 交易性金融资产| 26| 36| 41| 46 |\n| 应收款项| 1,668| 1,763| 1,831| 1,955 |\n| 存货| 2,250| 2,410| 2,465| 2,625 |\n| 其他流动资产| 232| 242| 252| 262 |\n| 流动资产合计| 7,541| 7,860| 8,440| 9,432 |\n| 可供出售金融资产| | | |  |\n| 长期投资净额| 0| 0| 0| 0 |\n| 固定资产| 10,807| 11,881| 12,313| 11,969 |\n| 无形资产| 350| 339| 328| 317 |\n| 商誉| 0| 0| 0| 0 |\n| 非流动资产合计| 13,953| 15,519| 16,281| 15,886 |\n| 资产总计| 21,494| 23,379| 24,721| 25,318 |\n| 短期借款| 5,917| 6,717| 7,217| 7,217 |\n| 应付款项| 3,810| 3,981| 4,135| 4,282 |\n| 预收款项| 0| 0| 0| 0 |\n| 一年内到期的非流动负债| 1,598| 1,697| 1,697| 1,697 |\n| 流动负债合计| 11,930| 13,035| 13,715| 13,885 |\n| 长期借款| 1,229| 1,729| 2,029| 2,029 |\n| 其他长期负债| 916| 932| 932| 932 |\n| 长期负债合计| 2,144| 2,660| 2,960| 2,960 |\n| 负债合计| 14,074| 15,696| 16,675| 16,846 |\n| 归属于母公司股东权益合计| 7,419| 7,683| 8,046| 8,472 |\n| 少数股东权益| 0| 0| 0| 0 |\n| 负债和股东权益总计| 21,494| 23,379| 24,721| 25,318 |\n| 利润表（百万元）| 2025A| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- |\n| 营业收入| 19,158| 20,462| 21,361| 22,194 |\n| 营业成本| 17,324| 18,376| 19,084| 19,762 |\n| 营业税金及附加| 66| 72| 75| 78 |\n| 资产减值损失| -57| -40| -40| -40 |\n| 销售费用| 213| 225| 235| 244 |\n| 管理费用| 390| 430| 449| 466 |\n| 财务费用| 372| 352| 342| 352 |\n| 公允价值变动净收益| 0| 0| 0| 0 |\n| 投资净收益| -18| -20| -21| -22 |\n| 营业利润| 180| 387| 531| 623 |\n| 营业外收支净额| 5| 3| 3| 3 |\n| 利润总额| 185| 390| 534| 626 |\n| 所得税| 29| 59| 80| 94 |\n| 净利润| 155| 332| 454| 532 |\n| 归属于母公司净利润| 155| 332| 454| 532 |\n| 少数股东损益| 0| 0| 0| 0 |\n> 资料来源：东北证券 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0008",
+        "candidate_0014"
+      ],
+      "adjustment": "相对方案1：不再要求不可得的PRIMARY_RAW_MATERIAL_SPOT_PRICE、RAW_MATERIAL_COST_SHARE和SELF_SUPPLIED_RAW_MATERIAL_RATIO；改用AShareEODPrices日涨跌幅构造原材料生产行业等权日收益作为原料价格冲击的市场隐含代理，并用个股收益对同一冲击的120日滚动负beta刻画外购原料成本敞口，beta绝对值下降对应自制/套保降低敏感度。该调整保留原料价格冲击→成本敏感度→毛利/盈利的投资链条，同时全部输入为日频可对齐字段；代价是beta为市场隐含复合敞口而非现货成本明细，已在assumptions披露。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "提高自制浆比例可降低外购木浆依赖和浆价波动敞口，从而降低成本并提升盈利稳定性，具备投资逻辑。木浆价格有日频市场报价，可作为每日新增观测；各股按自制浆比例和外购浆成本占比形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "化学浆或自制浆产能提高使外购木浆依赖下降，单位原料成本降低，毛利率对浆价上行的敏感性降低，盈利中枢和稳定性提升。",
+            "generalized_logic": "适用于造纸及浆纸一体化公司，用日频木浆价格变动乘以个股外购浆依赖度构造成本冲击敞口，用自制浆比例刻画敏感度差异。",
+            "removed_constraints": [
+              "解除博汇纸业、32万吨化学浆项目和金光集团特定背景限制，保留自制浆降低外购依赖的机制。",
+              "解除只按项目进度观察的限制，允许用自制浆比例和外购浆成本敞口构造通用规则。"
+            ],
+            "retained_constraints": [
+              "必须保留外购木浆成本敞口和自制浆比例，因为这是成本敏感性的必要条件。",
+              "必须考虑浆种、长协、库存成本和项目投产时点对实际成本的影响。"
+            ],
+            "proxies": [
+              "木浆日度价格，直接刻画外购浆成本冲击；局限是浆种和合同价差异。",
+              "自制浆比例、外购浆/营业成本，用于构造个股敏感度；局限是低频更新和项目进度不确定。"
+            ],
+            "daily_driver": "木浆每日价格变动。",
+            "cross_section": "各股自制浆比例、外购浆成本占比、浆纸一体化程度和原料库存。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0014",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原料成本体量远大于净利润，原料价格上行会压缩吨毛利和毛利率，价格回落则反向增厚利润，具备清晰投资逻辑。木浆、废纸等原料价格有日频报价，可作为每日新增观测；各股按原料成本占比和外购依赖形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "木浆或废纸价格上涨使营业成本上升，而纸价传导滞后，吨毛利和毛利率压缩，净利润低于预期；原料价格回落则反向增厚利润。",
+            "generalized_logic": "适用于造纸及高原料成本制造业公司，用日频原料价格变动乘以个股原料成本敞口构造成本冲击信号，不限定博汇纸业。",
+            "removed_constraints": [
+              "解除博汇纸业、造纸风险提示案例和特定报告期限制，保留原料成本到毛利率的负向传导机制。",
+              "解除只观察营业成本总额的限制，允许用日频原料价格和成本占比构造个股敞口。"
+            ],
+            "retained_constraints": [
+              "必须保留原料价格、营业成本和毛利率这些必要条件。",
+              "必须考虑长协、库存成本、套期保值和产品提价对成本传导的削弱。"
+            ],
+            "proxies": [
+              "木浆、废纸等日度价格，直接刻画原料成本冲击；局限是浆种、废纸质量和合同价差异。",
+              "原料成本/营业成本、外购依赖度，用于构造个股敏感度；局限是低频更新。",
+              "毛利率、营业成本率，辅助验证实际传导；局限是受产品价格和库存成本影响。"
+            ],
+            "daily_driver": "木浆、废纸等原料每日价格变动。",
+            "cross_section": "各股原料成本占营业成本比重、外购依赖度、库存水平和套期保值情况。"
+          }
+        }
+      ],
+      "definition_sha256": "2ec0e1d12aad94b2eda69c8cd7045394dc1ae08b18020211b376b68b0e637887",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "RawMaterialCostHedge",
+            "entity": "具备主要原料日度现货价、已披露原料成本占比和自制原料比例的股票",
+            "family": "InputCostExposure",
+            "logic": "原文把原料价格波动列为风险，同时判断提高化学浆或自制浆比例可降低外购木浆依赖和浆价波动敞口。传导路径是原料价格上涨推高营业成本、压缩吨毛利；原料价格回落则增厚利润。个股差异来自原料成本占营业成本比重和自制原料比例：外购敞口越大、自给率越低的公司，对原料价格变化越敏感。",
+            "formula": "RANK(- (PRIMARY_RAW_MATERIAL_SPOT_PRICE / DELAY(PRIMARY_RAW_MATERIAL_SPOT_PRICE, 20) - 1) * RAW_MATERIAL_COST_SHARE * (1 - SELF_SUPPLIED_RAW_MATERIAL_RATIO))",
+            "operators": {
+              "DELAY": "对每只股票的主要原料日频价格取20个A股交易日前的值；min_periods=21，窗口不足返回缺失；不跨股票填充。",
+              "RANK": "每个观察日对具备有效值的股票做横截面百分位排名，升序，0到1，并列取平均排名；排名越高表示原料价格下行且外购敞口大、自给率低的公司成本改善越明显。"
+            },
+            "inputs": {
+              "PRIMARY_RAW_MATERIAL_SPOT_PRICE": "每只股票按其披露的主要外购原料（木浆或废纸等）对应的日度现货价，元/吨，日频；取观察日可得的最新报价；来源需商品现货报价数据库；无法识别主要原料或价格缺失则缺失。",
+              "RAW_MATERIAL_COST_SHARE": "公司最新已披露主要原料成本占营业成本的比例，小数，低频；按公告日对齐，只使用观察日已可得版本；无成本明细则缺失。",
+              "SELF_SUPPLIED_RAW_MATERIAL_RATIO": "公司最新已披露自制浆或自制原料占同类原料总耗用的比例，小数，低频；按公告日对齐；无披露则缺失。"
+            },
+            "daily_update_variables": [
+              "PRIMARY_RAW_MATERIAL_SPOT_PRICE"
+            ],
+            "daily_change_mechanism": "每日新增主要原料现货价进入20日相对变化计算，改变原料成本冲击项；原料成本占比和自制比例仅在公告日更新，其余时间沿用观察日已可得的最新版本。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；原料价格相对变化窗口为20个A股交易日；成本占比和自制比例取观察日已公告的最新报告期；2020-01-01前记录不读取，窗口或基期不足保留缺失。",
+            "comparison": "横截面比较主要原料20日价格变化乘以原料成本占比和(1-自制原料比例)后的排名；排名越高表示原料价格下行且外购敞口大、自给率低的公司成本改善越明显。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频原料价格到营业成本的精确传导系数；以20日原料价格相对变化作为成本冲击代理，假设合同价、库存成本和套期保值会削弱即时传导。",
+              "主要原料按公司披露识别；若公司混合使用多种原料，使用主营原料或按成本权重加权后的上游准备字段，该权重需在数据准备中固定，不在本公式内动态调整。",
+              "原料成本占比和自制比例来自年报/公告成本明细，按公告日对齐；无披露时保留缺失，不假设未披露即为零。",
+              "自制比例高降低外购敞口，但本因子未捕获自制产能投产时点、平均成本水平下降和固定成本变化。",
+              "原料现货价需外部商品报价数据库；若数据不可得，因子覆盖为零，不虚构价格。",
+              "只对具有原料成本明细和自制比例披露的股票计算，不限定公司、行业或指数成分。"
+            ],
+            "candidate_ids": [
+              "candidate_0008",
+              "candidate_0014"
+            ],
+            "definition_sha256": "f1bb69fb657684677aca46c8999633b6f78875a64ca6542735071e3b43c91b33"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 PRIMARY_RAW_MATERIAL_SPOT_PRICE：wind_catalog 无木浆或废纸等主要原料的日度商品现货报价字段，无法构造20个A股交易日的原料价格相对变化。",
+              "缺少 RAW_MATERIAL_COST_SHARE：wind_catalog 无主要原料成本占营业成本比例的披露字段；AShareSalesSegment 仅提供分部收入/成本，不能直接得到原料成本占比。",
+              "缺少 SELF_SUPPLIED_RAW_MATERIAL_RATIO：wind_catalog 无自制浆或自制原料占同类原料总耗用比例的字段。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 PRIMARY_RAW_MATERIAL_SPOT_PRICE：wind_catalog 无木浆或废纸等主要原料的日度商品现货报价字段，无法构造20个A股交易日的原料价格相对变化。；缺少 RAW_MATERIAL_COST_SHARE：wind_catalog 无主要原料成本占营业成本比例的披露字段；AShareSalesSegment 仅提供分部收入/成本，不能直接得到原料成本占比。；缺少 SELF_SUPPLIED_RAW_MATERIAL_RATIO：wind_catalog 无自制浆或自制原料占同类原料总耗用比例的字段。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RawMaterialCostHedge",
+            "entity": "具备日收益、上游原材料行业分类标记和足够滚动窗口有效观测的股票",
+            "family": "InputCostExposure",
+            "logic": "原文将原料价格波动列为核心风险，并判断提高化学浆或自制浆比例可降低外购木浆依赖和浆价波动敞口：原料价格上涨推高营业成本、压缩吨毛利，原料价格回落则反向增厚利润；自制比例越高，盈利对原料价格越不敏感。由于缺少日度原料现货价、原料成本占比和自制比例字段，本因子用上游原材料生产行业股票的等权日收益作为原料价格冲击的市场隐含代理，用个股收益对该冲击的滚动beta刻画净原料成本敏感度；仅取负向敏感度（beta<0）作为成本敞口，beta越接近0表示外购依赖越低或自制/套保程度越高。个股差异来自各股自身日收益与共同原料行业冲击的滚动beta，而非行业筛选。",
+            "formula": "RANK(-CUMRET(GROUP_MEAN(S_DQ_PCTCHANGE, RAW_MATERIALS_INDUSTRY_FLAG), 20) * MAX(0, -ROLLING_BETA(S_DQ_PCTCHANGE, GROUP_MEAN(S_DQ_PCTCHANGE, RAW_MATERIALS_INDUSTRY_FLAG), 120)))",
+            "operators": {
+              "CUMRET": "对 GROUP_MEAN 得到的日收益序列按 20 个 A 股交易日滚动计算复合收益 ∏(1+B_t)-1；min_periods=20，窗口不足返回缺失；不跨股票、不扩展窗口。",
+              "GROUP_MEAN": "每个交易日，对 RAW_MATERIALS_INDUSTRY_FLAG=1 且 S_DQ_PCTCHANGE 有效的全部股票计算等权平均日收益，得到共同原料行业冲击 B_t；同一日所有股票共享同一 B_t；缺失或停牌不参与且不填充；该标记只用于构造基准，不筛选目标股票。",
+              "MAX": "逐股票取 MAX(0, -beta) 的元素级最大值；beta 为正或缺失时该项为0或缺失；用于只保留原料价格上涨会压低收益的负向成本敞口。",
+              "RANK": "每个观察日对具备有效公式值的股票做横截面百分位排名，升序0到1，并列取平均排名；值越高表示在当日20日原料行业收益下，负向成本敞口经价格冲击调整后的预期成本改善越大或成本冲击越小。",
+              "ROLLING_BETA": "对每只股票，在截至观察日的 120 个 A 股交易日窗口内，以其日收益 S_DQ_PCTCHANGE 对同一 B_t 做含截距 OLS 回归，取斜率 beta；min_periods=60 个有效配对观测，ddof 不影响斜率；窗口不足返回缺失；不跨股票填充。"
+            },
+            "inputs": {
+              "S_DQ_PCTCHANGE": "A股日行情中的日涨跌幅，小数，日频；每只股票取观察日收盘后已可得值；用于构造原材料行业等权日收益和个股滚动beta；停牌、缺失或上市不足窗口保留缺失，不填充。来源AShareEODPrices。",
+              "RAW_MATERIALS_INDUSTRY_FLAG": "每只股票观察日是否属于上游原材料生产行业的标记，1/0，日频快照；由AShareIndustriesClass按Wind行业分类映射生成，仅用于形成GROUP_MEAN共同基准，不作为目标股票筛选条件；分类缺失按不参与基准处理，不填充。"
+            },
+            "daily_update_variables": [
+              "S_DQ_PCTCHANGE"
+            ],
+            "daily_change_mechanism": "每个A股交易日新增的个股日收益同时更新：(1) 原材料行业等权日收益及其20日累计冲击；(2) 每只股票对原料行业冲击的120日滚动beta。二者进入公式后改变每只股票的连续得分及横截面排名。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；原料行业冲击累计窗口20个A股交易日；滚动beta窗口120个A股交易日，min_periods=60；所有数据按观察日收盘后实际可得版本对齐；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "横截面比较 -CUMRET * MAX(0,-BETA) 的百分位排名；排名越高表示在当日原料行业收益变化下，个股负向成本敞口带来的预期成本改善越大或成本冲击越小。",
+            "expected_direction": 1,
+            "assumptions": [
+              "wind_catalog无木浆或废纸日度现货价、原料成本占营业成本比例和自制浆比例字段；本因子以原材料生产行业股票等权日收益作为原料价格冲击的市场隐含代理，以个股收益对该冲击的滚动beta作为净成本敏感度。该代理含股票市场风险溢价和需求冲击，不是现货价格本身。",
+              "仅取beta<0部分作为成本敞口：原料行业收益上涨时，负beta股票收益倾向下跌，符合原料成本上升压缩毛利的机制；beta>=0可能是上游受益者或成本转嫁者，不计入负向敞口。",
+              "自制浆比例提高应表现为负beta绝对值下降；原料成本占比越高应表现为负beta绝对值上升。beta同时受产品价格、库存成本、套保、需求和其他风险影响，存在测量误差。",
+              "原材料行业标记由Wind行业分类生成，仅用于构造共同基准，不用于筛选目标股票；目标股票仍为所有具备公式所需有效数据的股票。",
+              "等权行业收益剔除缺失和停牌；滚动beta使用截至观察日可得日收益，不使用未来数据；窗口不足或有效配对少于60个保留缺失。",
+              "未使用原报告公司、项目进度或固定代码作为常量或股票池。"
+            ],
+            "candidate_ids": [
+              "candidate_0008",
+              "candidate_0014"
+            ],
+            "adjustment": "相对方案1：不再要求不可得的PRIMARY_RAW_MATERIAL_SPOT_PRICE、RAW_MATERIAL_COST_SHARE和SELF_SUPPLIED_RAW_MATERIAL_RATIO；改用AShareEODPrices日涨跌幅构造原材料生产行业等权日收益作为原料价格冲击的市场隐含代理，并用个股收益对同一冲击的120日滚动负beta刻画外购原料成本敞口，beta绝对值下降对应自制/套保降低敏感度。该调整保留原料价格冲击→成本敏感度→毛利/盈利的投资链条，同时全部输入为日频可对齐字段；代价是beta为市场隐含复合敞口而非现货成本明细，已在assumptions披露。",
+            "definition_sha256": "2ec0e1d12aad94b2eda69c8cd7045394dc1ae08b18020211b376b68b0e637887"
+          },
+          "adjustment": "相对方案1：不再要求不可得的PRIMARY_RAW_MATERIAL_SPOT_PRICE、RAW_MATERIAL_COST_SHARE和SELF_SUPPLIED_RAW_MATERIAL_RATIO；改用AShareEODPrices日涨跌幅构造原材料生产行业等权日收益作为原料价格冲击的市场隐含代理，并用个股收益对同一冲击的120日滚动负beta刻画外购原料成本敞口，beta绝对值下降对应自制/套保降低敏感度。该调整保留原料价格冲击→成本敏感度→毛利/盈利的投资链条，同时全部输入为日频可对齐字段；代价是beta为市场隐含复合敞口而非现货成本明细，已在assumptions披露。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _parse_wind_date(series):\n    \"\"\"解析 Wind 日期字段，兼容 datetime、YYYYMMDD 字符串或数值。\"\"\"\n    if pd.api.types.is_datetime64_any_dtype(series):\n        return pd.to_datetime(series, errors=\"coerce\")\n\n    text = (\n        series.astype(\"string\")\n        .str.strip()\n        .str.replace(r\"\\.0$\", \"\", regex=True)\n    )\n    parsed = pd.to_datetime(text, format=\"%Y%m%d\", errors=\"coerce\")\n\n    need_retry = parsed.isna() & text.notna()\n    if need_retry.any():\n        retry = pd.to_datetime(text[need_retry], format=\"mixed\", errors=\"coerce\")\n        parsed = parsed.copy()\n        parsed.loc[need_retry] = retry\n    return parsed\n\n\ndef _clean_wind_code(series):\n    \"\"\"清理 Wind 代码字段，兼容数值转字符串、尾部 .0 和空值。\"\"\"\n    text = (\n        series.astype(\"string\")\n        .str.strip()\n        .str.replace(r\"\\.0$\", \"\", regex=True)\n    )\n    text = text.where(\n        text.notna()\n        & text.ne(\"\")\n        & text.ne(\"None\")\n        & text.ne(\"nan\")\n    )\n    return text\n\n\ndef compute_RawMaterialCostHedge(df):\n    \"\"\"\n    计算 RawMaterialCostHedge 因子。\n\n    公式：\n        RANK(-CUMRET(GROUP_MEAN(S_DQ_PCTCHANGE, RAW_MATERIALS_INDUSTRY_FLAG), 20)\n             * MAX(0, -ROLLING_BETA(S_DQ_PCTCHANGE,\n                                    GROUP_MEAN(S_DQ_PCTCHANGE, RAW_MATERIALS_INDUSTRY_FLAG),\n                                    120)))\n\n    口径：\n        1. AShareIndustriesClass 按 entry_dt/remove_dt 做 point-in-time 有效区间判断，\n           不猜测 cur_sign 的枚举含义。Wind 行业分类一级行业代码为两位，\n           一级行业代码 15 表示材料（原材料生产行业）；仅使用一级行业代码映射，\n           不用子行业编码前缀或业务名称猜测。\n        2. 该原材料行业标记只用于构造 GROUP_MEAN 的共同基准 B_t，\n           不用于筛选目标股票；分类缺失的股票不参与 B_t，但仍保留在目标股票池中。\n        3. B_t 为每个交易日全部原材料行业且日收益有效股票的等权平均日收益。\n        4. CUMRET 对 B_t 按 20 个 A 股交易日滚动复合，min_periods=20。\n        5. 每只股票在 120 个 A 股交易日窗口内对 B_t 做含截距 OLS，\n           取斜率 beta，有效配对 min_periods=60。\n        6. MAX(0, -beta) 只保留负向原料成本敞口；最后按日横截面升序百分位排名。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_pctchange\"],\n        \"AShareIndustriesClass\": [\n            \"s_info_windcode\",\n            \"wind_ind_code\",\n            \"entry_dt\",\n            \"remove_dt\",\n            \"cur_sign\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise TypeError(\"df 必须是字典，键为表名，值为对应的 DataFrame。\")\n\n    for table, columns in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少输入表：{table}\")\n        missing = [col for col in columns if col not in df[table].columns]\n        if missing:\n            raise KeyError(f\"表 {table} 缺少必要字段：{missing}\")\n\n    # 独立工作表，保持传入数据不变\n    eod = df[\"AShareEODPrices\"].copy()\n    ind = df[\"AShareIndustriesClass\"].copy()\n    calendar = df[\"AShareCalendar\"].copy()\n\n    # 建立 2020-01-01 起的 A 股交易日序列\n    calendar_dates = (\n        _parse_wind_date(calendar[\"trade_days\"])\n        .dt.normalize()\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n    )\n    start_date = pd.Timestamp(\"2020-01-01\")\n    trade_days = calendar_dates[calendar_dates >= start_date].reset_index(drop=True)\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n    if trade_days.empty:\n        return empty_result\n\n    # 日行情整理\n    eod[\"date\"] = _parse_wind_date(eod[\"trade_dt\"]).dt.normalize()\n    eod[\"instrument\"] = _clean_wind_code(eod[\"s_info_windcode\"])\n    eod[\"y\"] = pd.to_numeric(eod[\"s_dq_pctchange\"], errors=\"coerce\")\n    eod[\"y\"] = eod[\"y\"].replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n\n    eod = eod.dropna(subset=[\"date\", \"instrument\"])\n    eod = eod[eod[\"date\"] >= start_date]\n    eod = eod[eod[\"date\"].isin(trade_days)]\n    eod = (\n        eod.sort_values([\"date\", \"instrument\"], kind=\"mergesort\")\n        .drop_duplicates([\"date\", \"instrument\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n\n    if eod.empty:\n        return empty_result\n\n    # 每只证券在其 2020 年后首个和最后一个有效行情日之间保留完整交易日面板\n    bounds = (\n        eod.groupby(\"instrument\", as_index=False)\n        .agg(min_date=(\"date\", \"min\"), max_date=(\"date\", \"max\"))\n    )\n\n    trade_day_frame = pd.DataFrame({\"date\": trade_days})\n    trade_day_frame[\"_key\"] = 1\n    bounds[\"_key\"] = 1\n\n    panel = trade_day_frame.merge(bounds, on=\"_key\", how=\"inner\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"min_date\"])\n        & (panel[\"date\"] <= panel[\"max_date\"])\n    ]\n    panel = panel[[\"date\", \"instrument\"]].drop_duplicates().reset_index(drop=True)\n    panel = panel.merge(\n        eod[[\"date\", \"instrument\", \"y\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    # 行业分类整理：只用于构造共同基准 B_t，不筛选目标股票\n    ind[\"instrument\"] = _clean_wind_code(ind[\"s_info_windcode\"])\n    ind[\"entry_dt\"] = _parse_wind_date(ind[\"entry_dt\"]).dt.normalize()\n    ind[\"remove_dt\"] = _parse_wind_date(ind[\"remove_dt\"]).dt.normalize()\n    ind[\"wind_code\"] = _clean_wind_code(ind[\"wind_ind_code\"])\n\n    ind = ind.dropna(subset=[\"instrument\", \"entry_dt\"])\n\n    # Wind 行业分类一级行业代码为两位；一级行业代码 15 表示材料（原材料生产行业）。\n    # 仅使用一级行业代码映射，不猜测子行业编码或业务含义。\n    raw_materials_level1_code = \"15\"\n    ind[\"level1_code\"] = ind[\"wind_code\"].str.slice(0, 2)\n\n    code_present = (\n        ind[\"wind_code\"].notna()\n        & ind[\"wind_code\"].str.len().fillna(0).gt(0)\n    )\n    raw_record = (\n        ind[\"level1_code\"]\n        .eq(raw_materials_level1_code)\n        .fillna(False)\n        .astype(\"float64\")\n    )\n    ind[\"raw_record\"] = raw_record.where(code_present)\n\n    # 同一证券同一 entry_dt 若有重复记录，按确定性排序后保留最后一条。\n    # 不用 cur_sign 猜测枚举含义，只按 entry_dt/remove_dt 判断时点有效性。\n    ind_records = (\n        ind.sort_values(\n            [\"entry_dt\", \"instrument\", \"remove_dt\", \"wind_code\"],\n            na_position=\"last\",\n        )\n        .drop_duplicates([\"entry_dt\", \"instrument\"], keep=\"last\")\n        .sort_values([\"entry_dt\", \"instrument\"])\n        .reset_index(drop=True)\n    )\n\n    # point-in-time 匹配：观察日只使用 entry_dt <= date 的最近一条行业记录\n    if ind_records.empty:\n        panel[\"entry_dt\"] = pd.NaT\n        panel[\"remove_dt\"] = pd.NaT\n        panel[\"raw_record\"] = float(\"nan\")\n    else:\n        panel = pd.merge_asof(\n            panel.sort_values([\"date\", \"instrument\"]),\n            ind_records[\n                [\"instrument\", \"entry_dt\", \"remove_dt\", \"raw_record\"]\n            ].sort_values([\"entry_dt\", \"instrument\"]),\n            left_on=\"date\",\n            right_on=\"entry_dt\",\n            by=\"instrument\",\n            direction=\"backward\",\n            allow_exact_matches=True,\n        )\n\n    panel = panel.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    # 有效分类记录：entry_dt <= date 且 (remove_dt 为空或 date < remove_dt)。\n    date_ok = panel[\"entry_dt\"].notna()\n    remove_ok = panel[\"remove_dt\"].isna() | (panel[\"date\"] < panel[\"remove_dt\"])\n    valid_ind = date_ok & remove_ok\n\n    # 原材料行业为 1，非原材料为 0；无有效分类为 NaN。\n    panel[\"raw_flag\"] = panel[\"raw_record\"].where(valid_ind)\n\n    # GROUP_MEAN：每个交易日对原材料行业且日收益有效的股票等权平均\n    b_series = (\n        panel.loc[\n            panel[\"raw_flag\"].eq(1) & panel[\"y\"].notna(),\n            [\"date\", \"y\"],\n        ]\n        .groupby(\"date\", sort=True)[\"y\"]\n        .mean()\n    )\n    b_series = b_series.reindex(pd.DatetimeIndex(trade_days))\n\n    # CUMRET：对 B_t 按 20 个 A 股交易日滚动复合，min_periods=20\n    b_cum20 = (\n        (1.0 + b_series)\n        .rolling(window=20, min_periods=20)\n        .apply(lambda x: x.prod() - 1.0, raw=True)\n    )\n\n    panel[\"B\"] = panel[\"date\"].map(b_series)\n    panel[\"B_cum20\"] = panel[\"date\"].map(b_cum20)\n\n    # ROLLING_BETA：按证券、按交易日排序，120 日窗口，至少 60 个有效配对观测\n    tmp = panel[[\"instrument\", \"date\", \"y\", \"B\"]].copy()\n    tmp[\"_row_id\"] = tmp.index\n    tmp = tmp.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n\n    valid_pair = tmp[\"y\"].notna() & tmp[\"B\"].notna()\n    valid_pair = valid_pair & tmp[\"y\"].ne(float(\"inf\")) & tmp[\"y\"].ne(float(\"-inf\"))\n    valid_pair = valid_pair & tmp[\"B\"].ne(float(\"inf\")) & tmp[\"B\"].ne(float(\"-inf\"))\n\n    tmp[\"_n\"] = valid_pair.astype(\"float64\")\n    tmp[\"_x\"] = tmp[\"B\"].where(valid_pair, 0.0)\n    tmp[\"_z\"] = tmp[\"y\"].where(valid_pair, 0.0)\n    tmp[\"_xx\"] = tmp[\"_x\"] * tmp[\"_x\"]\n    tmp[\"_xz\"] = tmp[\"_x\"] * tmp[\"_z\"]\n\n    roll_cols = [\"_n\", \"_x\", \"_z\", \"_xx\", \"_xz\"]\n    rolling_sums = (\n        tmp.groupby(\"instrument\", sort=False)[roll_cols]\n        .rolling(window=120, min_periods=1)\n        .sum()\n    )\n    rolling_sums = rolling_sums.reset_index(level=0, drop=True)\n    rolling_sums.columns = [\"n_sum\", \"x_sum\", \"z_sum\", \"xx_sum\", \"xz_sum\"]\n    tmp = tmp.join(rolling_sums)\n\n    denominator = tmp[\"n_sum\"] * tmp[\"xx_sum\"] - tmp[\"x_sum\"] * tmp[\"x_sum\"]\n    numerator = tmp[\"n_sum\"] * tmp[\"xz_sum\"] - tmp[\"x_sum\"] * tmp[\"z_sum\"]\n    beta = numerator / denominator\n    beta = beta.where(tmp[\"n_sum\"] >= 60)\n    beta = beta.where(denominator.ne(0))\n    beta = beta.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n    tmp[\"beta\"] = beta\n\n    beta_by_row = pd.Series(tmp[\"beta\"].values, index=tmp[\"_row_id\"].values)\n    panel[\"beta\"] = beta_by_row.reindex(panel.index)\n\n    # MAX(0, -beta)：仅保留负向原料成本敞口\n    max_negative_beta = (-panel[\"beta\"]).clip(lower=0)\n\n    # -CUMRET * MAX(0, -beta)\n    score = -panel[\"B_cum20\"] * max_negative_beta\n    score = score.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n\n    # RANK：每个观察日横截面百分位排名，升序，并列取平均\n    panel[\"factor\"] = panel.groupby(\"date\", sort=False)[\"score\"].rank(\n        method=\"average\",\n        pct=True,\n        ascending=True,\n    )\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n    )\n\n    result = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_pctchange"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareIndustriesClass",
+            "columns": [
+              "s_info_windcode",
+              "wind_ind_code",
+              "entry_dt",
+              "remove_dt",
+              "cur_sign"
+            ],
+            "date_filter_column": null
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_pctchange AS \"s_dq_pctchange\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.wind_ind_code AS \"wind_ind_code\",\n    w.entry_dt AS \"entry_dt\",\n    w.remove_dt AS \"remove_dt\",\n    w.cur_sign AS \"cur_sign\"\nFROM AShareIndustriesClass w;\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 3,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "RAW_MATERIALS_INDUSTRY_FLAG 被直接置为全缺失，导致 GROUP_MEAN 基准 B_t、20 日 CUMRET、120 日 ROLLING_BETA 与 RANK 全部为空，S_DQ_PCTCHANGE 事实上没有参与任何计算，输出对所有股票都是缺失值，既无日频驱动也无截面差异，等同于未实现因子；必须基于 AShareIndustriesClass 的 wind_ind_code 构造上游原材料行业标记（该标记仅用于生成共同基准 B_t，不得用于筛掉目标股票），再按公式完成全流程计算。；AShareIndustriesClass 被读入后完全未使用，若补上行业标记需按 entry_dt/remove_dt/cur_sign 做 point-in-time 对齐：按观察日匹配当时有效的分类、剔除已移除或失效的记录、不得使用观察日之后才生效的分类；分类缺失的股票不参与基准但必须仍保留在目标股票池中并正常计算因子值。"
+          },
+          {
+            "attempt": 2,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "用 wind_ind_code 以 \"15\" 开头来判定\"上游原材料生产行业\"属于对编码含义的臆测，因子定义并未给出该映射依据；该标记直接决定 GROUP_MEAN 的原材料行业等权日收益 B_t，若映射错误会使基准全为缺失或由错误股票构成，导致整条因子失效。应改用有明确依据的 Wind 行业分类映射（如定义已确认的原材料一级行业代码），若确实无法确定该业务映射应报 [MAPPING]，不得猜测编码含义。；以 cur_sign==\"0\" 且 remove_dt 为空来判定行业记录失效，同样是对枚举含义的臆测，可能误删有效行业记录或保留错误记录，影响 B_t 的时点构成。应按确定的 cur_sign 语义处理，或直接以 entry_dt<=date 且 (remove_dt 为空或 date<remove_dt) 的时点有效性作为唯一依据，不猜测编码。"
+          }
+        ]
+      },
+      "source_report": "124_15820688_8198673271660142820.md",
+      "code_file": "RawMaterialCostHedge.py",
+      "sql_file": "RawMaterialCostHedge.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "1db0ddfef12b1adf10e14327d2c87d5ac8ba4a7e19031392189138bb5a004aa0",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T081437_519200Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "1db0ddfef12b1adf10e14327d2c87d5ac8ba4a7e19031392189138bb5a004aa0",
+    "source_line_count": 262,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 2,
+    "Python_Generation": 9,
+    "Semantic_Review": 8
+  },
+  "generation_completed": true,
+  "source_report": "124_15820688_8198673271660142820.md",
+  "source_index": 35
+}

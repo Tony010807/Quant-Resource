@@ -1,0 +1,560 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 6,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 10,
+    "started": 1797678500.2205691,
+    "tokens": "输入 33,870  输出 40,863  合计 74,733"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "顾家家居内销业务",
+      "mechanism": "内销依托功能智能品类渗透、渠道结构优化、下沉市场拓展，经营质量有望持续改善；公司以战略品类和旗舰产品为核心加大市场进攻力度，坚定推动渠道结构优化。",
+      "causal_chain": "功能智能产品渗透、渠道优化、下沉市场拓展→内销经营质量改善→对冲国内需求承压。预期内销收入与毛利率的边际改善。",
+      "observable_variables": [
+        "国内营收及同比增速",
+        "功能智能产品渗透率",
+        "渠道结构",
+        "下沉市场门店/收入",
+        "电商规模",
+        "零售数字化运营指标"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s15"
+        },
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s46"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "内销改善由功能智能产品渗透和电商渠道扩张驱动，可用日频电商销售/功能智能品类GMV作为直接代理；各股按电商收入占比和功能智能产品敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "功能智能产品渗透、电商与渠道结构优化→内销收入与经营质量改善→对冲国内需求压力。",
+        "generalized_logic": "对具备电商和功能智能品类敞口的家居/耐用消费品公司，日频线上销售增长可代理内销需求与产品渗透；按公司线上收入占比和品类敞口构建截面信号。",
+        "removed_constraints": [
+          "解除对顾家家居单一公司的限制，机制可迁移至具备同类渠道和品类的公司",
+          "解除对特定报告期的限制，使用滚动日频数据"
+        ],
+        "retained_constraints": [
+          "必须能获得与公司相关的日频线上销售或品类销售数据",
+          "需保留功能智能/电商渠道敞口这一必要条件"
+        ],
+        "proxies": [
+          "日频电商平台GMV/销量作为内销需求代理；捕捉线上渠道和功能智能品类渗透，失效于线下/下沉市场主导或公司线上占比过低时"
+        ],
+        "daily_driver": "每日电商平台家居/功能智能品类销售及公司线上GMV变化",
+        "cross_section": "各股线上收入占比、功能智能产品收入占比和渠道结构不同，导致对同一日频线上需求冲击的敞口不同"
+      }
+    },
+    {
+      "entity": "顾家家居产品品类结构",
+      "mechanism": "沙发主业保持双位数增长，功能智能产品持续放量；卧室品类基本平稳；定制业务处于主动战略调整阶段、集成产品收入承压。品类结构影响整体增长与毛利率。",
+      "causal_chain": "沙发/功能智能产品放量→收入增长；定制/集成业务调整→收入拖累；品类结构变化→毛利率变化。预期关注高增长品类占比与调整品类拖累。",
+      "observable_variables": [
+        "沙发营收及增速",
+        "卧室产品营收及增速",
+        "集成产品营收及增速",
+        "定制家具营收及增速",
+        "各品类毛利率",
+        "品类收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s43"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "品类结构影响增长和毛利率，可用日频电商分品类销售/价格数据代理沙发、功能智能、定制等品类需求；各股按品类收入占比形成截面差异。",
+      "generalization": {
+        "core_mechanism": "沙发/功能智能品类放量→收入增长；定制/集成业务调整→收入拖累；品类结构变化→毛利率变化。",
+        "generalized_logic": "对多品类家居公司，日频分品类线上销售增长可代理品类需求；按公司品类收入占比构建截面多空，高增长品类敞口高者受益。",
+        "removed_constraints": [
+          "解除对顾家家居单一公司的限制，可迁移至有分品类披露和线上销售的公司",
+          "解除对特定报告期的限制"
+        ],
+        "retained_constraints": [
+          "需有分品类收入占比或可映射的品类敞口",
+          "需有日频分品类销售/价格数据作为需求代理"
+        ],
+        "proxies": [
+          "日频电商分品类GMV/销量/价格；捕捉品类需求与结构变化，失效于线下工程/定制渠道主导或品类映射不清时"
+        ],
+        "daily_driver": "每日电商平台沙发、功能智能、卧室、定制等品类销售和价格变化",
+        "cross_section": "各股品类收入占比不同，对同一日频品类需求冲击的敏感度不同"
+      }
+    },
+    {
+      "entity": "顾家家居汇率敞口",
+      "mechanism": "26H1归母净利润同比-9.31%，主要受汇兑损失影响；汇兑损失1.06亿元，上年同期为汇兑收益0.22亿元，财务费用率+1.23pct；剔除汇兑影响后利润基本持平或略有下滑。汇率波动通过财务费用影响利润。",
+      "causal_chain": "人民币汇率波动→汇兑损益/财务费用→净利率和归母净利润。外销占比高，汇率是盈利波动的关键风险变量。",
+      "observable_variables": [
+        "汇兑损失/收益",
+        "财务费用率",
+        "海外营收占比",
+        "归母净利润增速",
+        "扣非归母净利润增速",
+        "剔除汇兑影响后的利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s44"
+        },
+        {
+          "source_id": "report_s45"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "汇兑损益通过财务费用影响净利润，日频汇率变化可直接观测；各股按海外收入占比、外币资产负债和套保情况形成截面敞口差异。",
+      "generalization": {
+        "core_mechanism": "人民币汇率波动→汇兑损益/财务费用→净利率和归母净利润。",
+        "generalized_logic": "对存在外币收入、成本或资产负债敞口的公司，日频汇率变动×敞口代理可预测汇兑损益和盈利波动；按海外收入占比、外币净负债等构建截面信号。",
+        "removed_constraints": [
+          "解除对顾家家居单一公司的限制，可迁移至任何有外币敞口的公司",
+          "解除对特定报告期的限制，使用滚动日频汇率"
+        ],
+        "retained_constraints": [
+          "需有海外收入占比、外币资产负债或可估计的汇率敞口",
+          "需区分交易敞口与折算敞口，并考虑套保"
+        ],
+        "proxies": [
+          "海外收入占比×USD/CNY等日频汇率变动；外币净负债×汇率变动；捕捉汇兑损益，失效于套保充分、敞口披露不足或汇率传导被定价抵消时"
+        ],
+        "daily_driver": "每日人民币兑美元/欧元等主要货币汇率变动",
+        "cross_section": "各股海外收入占比、外币资产负债净额和套保比例不同，汇率变动对利润的冲击不同"
+      }
+    },
+    {
+      "entity": "家具行业原材料成本",
+      "mechanism": "原材料价格波动将导致生产成本波动，从而对公司收入和毛利率产生影响；原材料主要包括发泡材料（聚醚、TDI等）、海绵、布料、皮革、木材、五金等。",
+      "causal_chain": "原材料价格上涨→生产成本上升→毛利率和收入承压。预期成本通胀是盈利风险变量。",
+      "observable_variables": [
+        "聚醚价格",
+        "TDI价格",
+        "海绵价格",
+        "布料价格",
+        "皮革价格",
+        "木材价格",
+        "五金价格",
+        "单位生产成本",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s48"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原材料价格波动通过生产成本影响毛利率，日频化工/木材/金属价格可直接观测；各股按原材料成本占比和成本传导能力形成截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格上涨→生产成本上升→毛利率和盈利承压。",
+        "generalized_logic": "对原材料成本占比高的制造企业，日频原材料价格变动×成本权重可代理成本冲击；按公司原材料成本结构和定价能力构建截面信号。",
+        "removed_constraints": [
+          "解除对家具行业和顾家家居的限制，可迁移至使用同类原材料的制造企业",
+          "解除对特定报告期的限制，使用滚动日频价格"
+        ],
+        "retained_constraints": [
+          "需有原材料成本占比或可估计的投入成本权重",
+          "需考虑库存滞后、套保和成本传导"
+        ],
+        "proxies": [
+          "聚醚、TDI、海绵、布料、皮革、木材、五金等日频现货/期货价格加权指数；捕捉投入成本冲击，失效于套保充分、库存周期长或成本占比披露不足时"
+        ],
+        "daily_driver": "每日相关原材料现货/期货价格变动",
+        "cross_section": "各股原材料成本占比、库存水平和定价传导能力不同，对同一成本冲击的毛利率敏感度不同"
+      }
+    },
+    {
+      "entity": "国内家居行业竞争格局",
+      "mechanism": "在新房销售下行、订单减少、行业整合加速等综合因素影响下，中小型家居制造商、品牌商在品牌、渠道、产品质量、服务、管理等方面不具备与龙头企业竞争的能力，短期可能采取低价倾销策略，导致行业价格战、平均利润率下滑。",
+      "causal_chain": "需求下行、行业整合加速→中小厂商低价竞争→行业价格战→平均利润率下滑→公司生产经营承压。预期竞争强度和产品价格是毛利率风险变量。",
+      "observable_variables": [
+        "新房销售",
+        "行业订单",
+        "竞争强度",
+        "产品价格",
+        "行业平均利润率",
+        "公司毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s48"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "行业价格战通过平均利润率影响公司盈利的机制成立，日频电商价格/折扣指数可代理价格战强度；各股按成本优势、品牌渠道和毛利率缓冲形成截面差异。",
+      "generalization": {
+        "core_mechanism": "需求下行、行业整合加速→中小厂商低价倾销→行业价格战→平均利润率下滑→公司盈利承压。",
+        "generalized_logic": "对家居等竞争充分的行业，日频线上价格/折扣指数可代理价格战强度；按公司成本优势、品牌渠道和毛利率缓冲构建截面，高优势公司受价格战冲击较小。",
+        "removed_constraints": [
+          "解除对顾家家居单一公司的限制，可迁移至有日频价格数据的家居/耐用消费品公司",
+          "解除对特定报告期的限制"
+        ],
+        "retained_constraints": [
+          "需有日频产品价格或折扣数据作为价格战代理",
+          "需有公司成本优势/品牌渠道等缓冲变量"
+        ],
+        "proxies": [
+          "日频电商家居产品价格指数、折扣深度、价格离散度；捕捉价格战强度，失效于线下渠道主导、价格数据不具代表性或价格战未传导至公司产品时"
+        ],
+        "daily_driver": "每日电商平台家居产品价格、折扣和竞争性定价变化",
+        "cross_section": "各股成本优势、品牌渠道、产品差异化程度不同，对行业价格战的毛利率敏感度不同"
+      }
+    },
+    {
+      "entity": "房地产与家具需求",
+      "mechanism": "家具行业需求主要来自新房装修和二手房或租赁的翻新装修；房地产市场变化会影响家具行业未来需求，商品房住宅需求增速放缓。",
+      "causal_chain": "房地产销售、装修需求变化→家具行业需求变化→公司收入。预期地产周期是需求端的关键变量。",
+      "observable_variables": [
+        "新房销售",
+        "二手房/租赁成交",
+        "翻新装修需求",
+        "商品房住宅需求增速",
+        "家具行业需求"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s48"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "房地产销售和翻新需求通过家具需求影响公司收入，日频城市商品房/二手房成交可直接观测；各股按区域收入敞口和品类形成截面差异。",
+      "generalization": {
+        "core_mechanism": "房地产销售、二手房/租赁成交和翻新装修需求变化→家具行业需求变化→公司收入。",
+        "generalized_logic": "对家居等地产后周期行业，日频城市商品房/二手房成交可代理装修需求；按公司区域收入敞口和品类构建截面信号。",
+        "removed_constraints": [
+          "解除对顾家家居单一公司的限制，可迁移至地产后周期消费品公司",
+          "解除对特定报告期的限制，使用滚动日频成交数据"
+        ],
+        "retained_constraints": [
+          "需有日频城市房地产成交数据",
+          "需有公司区域收入敞口或可估计的地产需求敏感度"
+        ],
+        "proxies": [
+          "日频30城商品房/二手房成交面积、租赁成交；捕捉装修需求，失效于公司区域敞口与高频城市不匹配、翻新需求占比高但成交数据覆盖不足时"
+        ],
+        "daily_driver": "每日城市商品房、二手房和租赁成交面积变化",
+        "cross_section": "各股区域收入分布、新房/二手房/翻新需求敞口不同，对同一日频地产成交冲击的敏感度不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "外销高增主要系北美、欧洲、东南亚等区域业务规模稳步增长，通过客户结构精细化管理和产品结构优化升级；外销营收占比达到51%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "外销增长与占比影响营收韧性的机制成立，但外销收入、区域业务规模和客户/产品结构均为低频披露，缺乏与机制直接相关的每日新增观测；截面可按海外收入占比区分，但无法形成日频信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "外销由单纯追求规模转向订单结构优化与盈利修复，海外产能矩阵逐步落地，越南、墨西哥产能充分释放，印尼基地待投产，长期增长动能充足。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外产能布局与盈利修复的机制成立，但产能利用率、基地投产进度和订单结构为低频且公司专属数据，缺乏日频观测；截面可按海外产能布局区分，但无法日频化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "26H1国内毛利率42.14%/+2.55pct，主要系高毛利中高端新品占比提升、精益生产管理降本。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率提升由公司自身新品结构和精益生产驱动，缺乏直接日频观测；日频高端品类销售只能间接代理需求，不能刻画公司成本与产品结构。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "26H1毛利率32.49%/-0.40pct，26Q2毛利率31.35%/-2.05pct，毛利率下滑主要受外贸营收占比提升影响；海外毛利率24.24%/-2.12pct，低于国内42.14%/+2.55pct。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "外销占比提升压低整体毛利率的机制成立，但外销占比和毛利率为低频财务数据，缺乏日频观测；截面可按外销占比区分，但无法日频化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "考虑到内销终端需求承压，下调2026-2028年营收和归母净利润预测，对应PE为11.9X、10.9X、10.2X，维持“买入”评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "主要为盈利预测、PE和评级陈述，缺乏可检验的传导机制；日频PE不能刻画内销需求→盈利预测下调的因果链，且评级/预测数字本身不构成因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "内销依托功能智能品类渗透、渠道结构优化、下沉市场拓展，经营质量有望持续改善；公司以战略品类和旗舰产品为核心加大市场进攻力度，坚定推动渠道结构优化。",
+      "reason": "机制依赖日频电商平台GMV、功能智能品类销售或线上渠道景气数据，但Wind A股表索引中没有可逐日观测且能按个股匹配的电商/品类销售表；仅用低频分地区或分产品收入无法形成日频信号，也无法在不改动机制的情况下构造每日截面差异。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "内销改善由功能智能产品渗透和电商渠道扩张驱动，可用日频电商销售/功能智能品类GMV作为直接代理；各股按电商收入占比和功能智能产品敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "功能智能产品渗透、电商与渠道结构优化→内销收入与经营质量改善→对冲国内需求压力。",
+            "generalized_logic": "对具备电商和功能智能品类敞口的家居/耐用消费品公司，日频线上销售增长可代理内销需求与产品渗透；按公司线上收入占比和品类敞口构建截面信号。",
+            "removed_constraints": [
+              "解除对顾家家居单一公司的限制，机制可迁移至具备同类渠道和品类的公司",
+              "解除对特定报告期的限制，使用滚动日频数据"
+            ],
+            "retained_constraints": [
+              "必须能获得与公司相关的日频线上销售或品类销售数据",
+              "需保留功能智能/电商渠道敞口这一必要条件"
+            ],
+            "proxies": [
+              "日频电商平台GMV/销量作为内销需求代理；捕捉线上渠道和功能智能品类渗透，失效于线下/下沉市场主导或公司线上占比过低时"
+            ],
+            "daily_driver": "每日电商平台家居/功能智能品类销售及公司线上GMV变化",
+            "cross_section": "各股线上收入占比、功能智能产品收入占比和渠道结构不同，导致对同一日频线上需求冲击的敞口不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "沙发主业保持双位数增长，功能智能产品持续放量；卧室品类基本平稳；定制业务处于主动战略调整阶段、集成产品收入承压。品类结构影响整体增长与毛利率。",
+      "reason": "机制需要日频分品类（沙发、功能智能、卧室、定制等）销量或价格来度量品类结构与需求，但可用数据仅为低频主营业务构成和财务收入拆分；缺少日频品类观测会使信号只在财报期更新，不符合日频输出要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "品类结构影响增长和毛利率，可用日频电商分品类销售/价格数据代理沙发、功能智能、定制等品类需求；各股按品类收入占比形成截面差异。",
+          "generalization": {
+            "core_mechanism": "沙发/功能智能品类放量→收入增长；定制/集成业务调整→收入拖累；品类结构变化→毛利率变化。",
+            "generalized_logic": "对多品类家居公司，日频分品类线上销售增长可代理品类需求；按公司品类收入占比构建截面多空，高增长品类敞口高者受益。",
+            "removed_constraints": [
+              "解除对顾家家居单一公司的限制，可迁移至有分品类披露和线上销售的公司",
+              "解除对特定报告期的限制"
+            ],
+            "retained_constraints": [
+              "需有分品类收入占比或可映射的品类敞口",
+              "需有日频分品类销售/价格数据作为需求代理"
+            ],
+            "proxies": [
+              "日频电商分品类GMV/销量/价格；捕捉品类需求与结构变化，失效于线下工程/定制渠道主导或品类映射不清时"
+            ],
+            "daily_driver": "每日电商平台沙发、功能智能、卧室、定制等品类销售和价格变化",
+            "cross_section": "各股品类收入占比不同，对同一日频品类需求冲击的敏感度不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "26H1归母净利润同比-9.31%，主要受汇兑损失影响；汇兑损失1.06亿元，上年同期为汇兑收益0.22亿元，财务费用率+1.23pct；剔除汇兑影响后利润基本持平或略有下滑。汇率波动通过财务费用影响利润。",
+      "reason": "机制需要日频人民币汇率变动与个股海外收入/外币资产负债敞口相乘，但Wind A股表索引没有日频汇率表；仅能取得低频海外收入占比和汇兑损益，无法用真实日频观测驱动信号，且不能引入索引外数据或虚构汇率数据。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "汇兑损益通过财务费用影响净利润，日频汇率变化可直接观测；各股按海外收入占比、外币资产负债和套保情况形成截面敞口差异。",
+          "generalization": {
+            "core_mechanism": "人民币汇率波动→汇兑损益/财务费用→净利率和归母净利润。",
+            "generalized_logic": "对存在外币收入、成本或资产负债敞口的公司，日频汇率变动×敞口代理可预测汇兑损益和盈利波动；按海外收入占比、外币净负债等构建截面信号。",
+            "removed_constraints": [
+              "解除对顾家家居单一公司的限制，可迁移至任何有外币敞口的公司",
+              "解除对特定报告期的限制，使用滚动日频汇率"
+            ],
+            "retained_constraints": [
+              "需有海外收入占比、外币资产负债或可估计的汇率敞口",
+              "需区分交易敞口与折算敞口，并考虑套保"
+            ],
+            "proxies": [
+              "海外收入占比×USD/CNY等日频汇率变动；外币净负债×汇率变动；捕捉汇兑损益，失效于套保充分、敞口披露不足或汇率传导被定价抵消时"
+            ],
+            "daily_driver": "每日人民币兑美元/欧元等主要货币汇率变动",
+            "cross_section": "各股海外收入占比、外币资产负债净额和套保比例不同，汇率变动对利润的冲击不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原材料价格波动将导致生产成本波动，从而对公司收入和毛利率产生影响；原材料主要包括发泡材料（聚醚、TDI等）、海绵、布料、皮革、木材、五金等。",
+      "reason": "机制依赖聚醚、TDI、海绵、布料、皮革、木材、五金等原材料的日频价格变动，但Wind A股表索引没有对应日频现货或期货价格表；仅用低频成本占比和毛利率无法体现每日成本冲击，不能构造合格的日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原材料价格波动通过生产成本影响毛利率，日频化工/木材/金属价格可直接观测；各股按原材料成本占比和成本传导能力形成截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格上涨→生产成本上升→毛利率和盈利承压。",
+            "generalized_logic": "对原材料成本占比高的制造企业，日频原材料价格变动×成本权重可代理成本冲击；按公司原材料成本结构和定价能力构建截面信号。",
+            "removed_constraints": [
+              "解除对家具行业和顾家家居的限制，可迁移至使用同类原材料的制造企业",
+              "解除对特定报告期的限制，使用滚动日频价格"
+            ],
+            "retained_constraints": [
+              "需有原材料成本占比或可估计的投入成本权重",
+              "需考虑库存滞后、套保和成本传导"
+            ],
+            "proxies": [
+              "聚醚、TDI、海绵、布料、皮革、木材、五金等日频现货/期货价格加权指数；捕捉投入成本冲击，失效于套保充分、库存周期长或成本占比披露不足时"
+            ],
+            "daily_driver": "每日相关原材料现货/期货价格变动",
+            "cross_section": "各股原材料成本占比、库存水平和定价传导能力不同，对同一成本冲击的毛利率敏感度不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "在新房销售下行、订单减少、行业整合加速等综合因素影响下，中小型家居制造商、品牌商在品牌、渠道、产品质量、服务、管理等方面不具备与龙头企业竞争的能力，短期可能采取低价倾销策略，导致行业价格战、平均利润率下滑。",
+      "reason": "机制需要日频家居产品价格、折扣深度或线上竞争性定价作为价格战强度代理，但Wind A股表索引没有可匹配到个股的日频产品价格/折扣数据；用低频行业利润率或公司毛利率无法反映每日价格战变化。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "行业价格战通过平均利润率影响公司盈利的机制成立，日频电商价格/折扣指数可代理价格战强度；各股按成本优势、品牌渠道和毛利率缓冲形成截面差异。",
+          "generalization": {
+            "core_mechanism": "需求下行、行业整合加速→中小厂商低价倾销→行业价格战→平均利润率下滑→公司盈利承压。",
+            "generalized_logic": "对家居等竞争充分的行业，日频线上价格/折扣指数可代理价格战强度；按公司成本优势、品牌渠道和毛利率缓冲构建截面，高优势公司受价格战冲击较小。",
+            "removed_constraints": [
+              "解除对顾家家居单一公司的限制，可迁移至有日频价格数据的家居/耐用消费品公司",
+              "解除对特定报告期的限制"
+            ],
+            "retained_constraints": [
+              "需有日频产品价格或折扣数据作为价格战代理",
+              "需有公司成本优势/品牌渠道等缓冲变量"
+            ],
+            "proxies": [
+              "日频电商家居产品价格指数、折扣深度、价格离散度；捕捉价格战强度，失效于线下渠道主导、价格数据不具代表性或价格战未传导至公司产品时"
+            ],
+            "daily_driver": "每日电商平台家居产品价格、折扣和竞争性定价变化",
+            "cross_section": "各股成本优势、品牌渠道、产品差异化程度不同，对行业价格战的毛利率敏感度不同"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "家具行业需求主要来自新房装修和二手房或租赁的翻新装修；房地产市场变化会影响家具行业未来需求，商品房住宅需求增速放缓。",
+      "reason": "机制需要日频城市商品房、二手房或租赁成交面积作为装修需求代理，并按个股区域收入敞口映射；Wind A股表索引没有日频城市房地产成交数据，低频区域收入也无法单独生成每日变化的截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "房地产销售和翻新需求通过家具需求影响公司收入，日频城市商品房/二手房成交可直接观测；各股按区域收入敞口和品类形成截面差异。",
+          "generalization": {
+            "core_mechanism": "房地产销售、二手房/租赁成交和翻新装修需求变化→家具行业需求变化→公司收入。",
+            "generalized_logic": "对家居等地产后周期行业，日频城市商品房/二手房成交可代理装修需求；按公司区域收入敞口和品类构建截面信号。",
+            "removed_constraints": [
+              "解除对顾家家居单一公司的限制，可迁移至地产后周期消费品公司",
+              "解除对特定报告期的限制，使用滚动日频成交数据"
+            ],
+            "retained_constraints": [
+              "需有日频城市房地产成交数据",
+              "需有公司区域收入敞口或可估计的地产需求敏感度"
+            ],
+            "proxies": [
+              "日频30城商品房/二手房成交面积、租赁成交；捕捉装修需求，失效于公司区域敞口与高频城市不匹配、翻新需求占比高但成交数据覆盖不足时"
+            ],
+            "daily_driver": "每日城市商品房、二手房和租赁成交面积变化",
+            "cross_section": "各股区域收入分布、新房/二手房/翻新需求敞口不同，对同一日频地产成交冲击的敏感度不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "1316192781a00a1d0c0cc9258d93c7191fbfb99138223d2623ef05dee45490e1",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T111346_800592Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "1316192781a00a1d0c0cc9258d93c7191fbfb99138223d2623ef05dee45490e1",
+    "source_line_count": 357,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "87_eee81ed47422000_9110623502834367201.md",
+  "source_index": 464
+}

@@ -1,0 +1,77 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  16_4545433570_001_3157561823679598761.md
+研报编号  134 / 500
+开始时间  2026-12-18 10:43:02
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[10:43:02] 原文读取完成  14,196 字符（全文读取）
+[10:48:35] Discover  进入审核 8 个
+[10:49:55] Generalize_Review  审核通过 1 个
+[10:50:33] Quantify  完成量化 1 个
+
+最终因子
+  01. GoldVolatilityReplenishmentExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  451.37 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+
+  [通过] GoldVolatilityReplenishmentExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  GoldVolatilityReplenishmentExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：GOLD_PRICE_CLOSE：wind_catalog 中未提供可关联 A 股证券标识与交易日的国内黄金基准日收盘价字段（如上海黄金交易所 Au9999 或黄金期货连续合约收盘价），无法按 A 股交易日计算 20 日已实现波动率及 60 日均值。；FRANCHISE_WHOLESALE_REVENUE_LATEST：AShareSalesSegment 虽包含主营业务项目与主营业务收入字段，但目录中该表没有公告日或实际可得日期字段，无法按观察日当时已披露且未使用未来修正版本的加盟/批发渠道收入进行时点对齐。；TOTAL_REVENUE_SAME_PERIOD：AShareIncome 可提供同报告期营业收入，但该变量必须与同口径加盟/批发收入及实际可得时点联动使用；在黄金日频驱动缺失且加盟/批发收入无法按可得时点对齐时，无法完成因子计算。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 failed because GOLD_PRICE_CLOSE and announcement-date-aligned franchise revenue were unavailable. This reconstruction replaces direct gold price with a daily A-share gold mining industry equal-weight return series computed from AShareEODPrices and AShareIndustriesClass, and explicitly uses REPORT_ANNOUNCEMENT_DATE with LATEST_ANNOUNCED to align segment and total revenue to the observation date. The economic mechanism and candidate_0001 are unchanged; the proxy is documented as an assumpti…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 182.44 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] GoldVolatilityReplenishmentExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] GoldVolatilityReplenishmentExposure  字段映射  ReviewBlocked: TOTAL_REVENUE 未按 statement_type 选择合并报表营业收入口径，同一报告期可能混入母公司/其他口径并因唯一值检查置缺失；需补充 Wind 合并报表类型映射后只取公司营业收入合计。
+  因子耗时  391.16 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  391.19 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 8  审核通过 1  量化 1
+  代码生成    保存 0  跳过 1  失败 0
+  因子计算    无已保存因子
+  Token用量   输入 165,537  输出 179,411  合计 344,948
+  总耗时      1025.00 秒
+================================================================

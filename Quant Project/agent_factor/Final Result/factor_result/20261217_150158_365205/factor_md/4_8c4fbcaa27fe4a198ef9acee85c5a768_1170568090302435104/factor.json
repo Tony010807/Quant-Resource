@@ -1,0 +1,660 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 12,
+    "reviewed": 5,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797658640.233279,
+    "tokens": "输入 75,175  输出 124,065  合计 199,240"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "仙乐健康BF个护业务剥离",
+      "mechanism": "出售BF个护业务确认约1760万元处置收益，一次性增厚表观归母净利；该亏损业务彻底出表后，后续经常性盈利有望改善，但扣非归母净利仍同比下降，需区分一次性收益与经营改善。",
+      "causal_chain": "投资判断：个护剥离是表观利润转增与后续减亏的来源。传导路径：剥离亏损个护业务→确认处置收益并减少并表亏损→归母净利改善、毛利率受结构调整支撑；但一次性收益不改变扣非趋势。预期含义：关注处置收益金额、出表时点及扣非利润是否同步改善。",
+      "observable_variables": [
+        "BF个护业务收入同比",
+        "个护业务是否出表",
+        "处置收益金额",
+        "归母净利润同比",
+        "扣非归母净利润同比",
+        "毛利率同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s22"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出剥离亏损个护业务→确认处置收益、亏损出表→表观与经常性盈利改善的传导；事件公告日、处置收益及标的盈亏状态是可新增观测，且可推广到其他发生资产出售或业务剥离的公司形成同日截面比较。",
+      "generalization": {
+        "core_mechanism": "剥离亏损业务确认一次性处置收益并减少并表亏损，短期抬升表观利润，中期改善经常性盈利；一次性收益与经营改善需分开。",
+        "generalized_logic": "适用于公告出售或剥离子公司、业务线的公司；按事件日、交易对价、处置损益、标的亏损和出表时点构造事件暴露，比较不同公司同类剥离的盈利增厚与经常性改善。",
+        "removed_constraints": [
+          "解除仙乐健康单一公司限制，改为所有披露资产出售或业务剥离事件的股票",
+          "解除BF个护业务名称限制，保留亏损业务出表与处置收益机制"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的剥离事件及处置损益或标的盈亏信息",
+          "必须区分一次性处置收益与扣非或经常性利润改善",
+          "事件本身是信号来源，不得删除"
+        ],
+        "proxies": [
+          "处置收益相对市值或净资产作为一次性增厚代理",
+          "标的亏损和营收作为出表后减亏代理",
+          "公告日事件窗口作为日频观测",
+          "局限：交易完成与会计确认时点可能错配，处置收益不必然代表经营改善"
+        ],
+        "daily_driver": "资产出售或业务剥离公告、交易进展、处置损益确认及出表时点等每日新增事件信息。",
+        "cross_section": "各股是否发生同类剥离、处置收益规模、标的亏损程度、出表时点及一次性与经常性比例不同，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "仙乐健康美洲区业务",
+      "mechanism": "美国关税扰动出口导致美洲收入承压，SNC/个护收入同比-9.1%/-41.7%；但核心业务在手订单稳定，后续修复取决于生产交付、人员管理及软糖二线产能利用率提升，个护剥离和结构调整已推动毛利率+2.4pcts。",
+      "causal_chain": "投资判断：美洲短期承压、后续看修复。传导路径：关税扰动→出口和收入下降；核心订单稳定+交付/人员/产能利用率改善→收入修复；个护剥离与结构优化→毛利率先改善。预期含义：跟踪订单、产能利用率和交付指标判断修复时点。",
+      "observable_variables": [
+        "美洲区收入同比",
+        "SNC收入同比",
+        "个护收入同比",
+        "核心业务在手订单",
+        "软糖二线产能利用率",
+        "生产交付指标",
+        "人员管理指标",
+        "美国关税税率",
+        "美洲区毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s13"
+        },
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持关税扰动压制出口和美洲收入、个股暴露与后续交付及产能修复决定盈利弹性的传导；关税税率和贸易政策公告是每日可新增事件观测，可按公司美国收入或供应链暴露形成截面差异。生产交付和产能利用率低频数据可作辅助，事件本身保留。",
+      "generalization": {
+        "core_mechanism": "关税扰动压制出口收入和区域业务，企业暴露程度与后续交付、产能修复决定盈利弹性；业务剥离和结构优化可先改善毛利率。",
+        "generalized_logic": "适用于有美国或跨境收入暴露的公司；用日频关税政策事件和个股收入、供应链暴露构造截面冲击，比较受关税影响的程度与修复能力。",
+        "removed_constraints": [
+          "解除仙乐健康和美洲区特定业务限制，保留关税冲击与经营修复机制"
+        ],
+        "retained_constraints": [
+          "必须保留关税或贸易政策事件",
+          "必须有可识别的美国收入、进口成本或供应链暴露",
+          "交付、人员和产能利用率只能作为低频辅助条件"
+        ],
+        "proxies": [
+          "美国收入占比、进口或出口占比、海外产能布局、关税税率公告、供应链替代能力",
+          "局限：关税转嫁、豁免、汇率和订单转移会削弱暴露到利润的映射"
+        ],
+        "daily_driver": "关税税率和贸易政策公告、豁免清单及公司暴露披露等每日新增事件信息。",
+        "cross_section": "各股美国收入暴露、生产地、定价权和供应链调整能力不同，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "仙乐健康海外产能扩张（泰国基地）",
+      "mechanism": "泰国一期投产达产是未来一年重点，海外产能释放支撑后续增长；美国关税退税或带来阶段性收益。",
+      "causal_chain": "投资判断：海外产能是中期增长抓手。传导路径：泰国一期投产→产能爬坡/达产→海外供应能力提升→收入增长和成本效率；美国关税退税→阶段性利润增量。预期含义：关注投产进度、达产率及退税金额，区分持续性产能贡献与一次性收益。",
+      "observable_variables": [
+        "泰国一期投产进度",
+        "达产率/产能利用率",
+        "海外产能产量",
+        "美国关税退税金额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持海外产能投产达产提升供应能力并支撑后续增长、关税退税带来阶段性收益的传导；投产、达产、资本开支和退税公告可作为每日新增事件观测，且可推广到其他公告产能扩张的公司形成截面比较。",
+      "generalization": {
+        "core_mechanism": "海外产能投产达产提升供应能力并摊薄成本，驱动后续收入增长；关税退税等属于阶段性收益。",
+        "generalized_logic": "适用于公告资本开支、投产、达产和产能利用率的公司；按项目规模相对现有产能、进度和预期利用率构造事件暴露。",
+        "removed_constraints": [
+          "解除泰国基地和仙乐健康特定项目限制，保留产能扩张事件机制"
+        ],
+        "retained_constraints": [
+          "必须存在可识别的产能扩张、投产或达产事件及进度信息",
+          "需区分持续性产能贡献和一次性退税收益"
+        ],
+        "proxies": [
+          "资本开支、在建工程转固、投产公告、产能利用率、关税退税公告",
+          "局限：爬坡和达产时点不确定，需求不足会使产能闲置"
+        ],
+        "daily_driver": "产能扩张、投产、达产公告、资本开支和退税等每日新增事件信息。",
+        "cross_section": "各股项目规模相对现有产能、投产进度、资金约束和下游需求不同，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "仙乐健康费用率、汇兑损失与所得税",
+      "mechanism": "H1销售/管理/财务费用率分别8.0%/11.2%/3.6%，财务费用率同比+1.5pcts，汇兑损失同比增加2915万元；叠加所得税费用上涨，归母净利率同比-0.4pct。Q2所得税同比+251.7%至1379万元、实际税率+7.4pct至12.1%，费用与税率是毛利率改善的对冲项。",
+      "causal_chain": "投资判断：毛利率改善被费用和税率部分抵消。传导路径：汇兑损失→财务费用率上升；所得税费用/实际税率上升→净利率承压；销售费用率下降和资产处置收益可部分对冲。预期含义：净利率修复需观察费用率和税率，不能只看毛利率。",
+      "observable_variables": [
+        "销售费用率",
+        "管理费用率",
+        "财务费用率",
+        "汇兑损失",
+        "所得税费用",
+        "实际税率",
+        "归母净利率",
+        "扣非归母净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确汇兑损失和税率上升对净利率的抵消，汇率是每日新增观测，税收政策可按事件日观测，费用率低频数据可作条件；可推广到有外币敞口和税率敏感性的公司，按外币资产负债、收入成本和税辖区差异形成截面比较。",
+      "generalization": {
+        "core_mechanism": "毛利率改善被汇兑损失、费用率和税率上升部分抵消，净利率修复取决于这些对冲项。",
+        "generalized_logic": "适用于有外币资产负债或交易敞口、税率敏感性的公司；用日频汇率变动和税收政策事件刻画净利率压力，低频费用率作为辅助条件。",
+        "removed_constraints": [
+          "解除仙乐健康特定汇兑损失金额和税率水平限制，保留汇兑和税率影响净利率机制"
+        ],
+        "retained_constraints": [
+          "必须有可识别外币敞口或税收政策事件",
+          "费用率只能辅助，不能把毛利率单独当作净利率信号",
+          "汇率方向需与记账本位币和套保口径匹配"
+        ],
+        "proxies": [
+          "净外币资产或负债、外币收入或成本占比、汇率日变动、税收政策公告",
+          "局限：汇率影响受记账本位币、套保和折算时点影响，税率事件影响不确定"
+        ],
+        "daily_driver": "汇率日变动、外汇和税收政策公告及公司披露的汇兑或税率事件。",
+        "cross_section": "各股外币敞口、套保比例、记账本位币、税辖区和税率敏感性不同，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "仙乐健康估值",
+      "mechanism": "报告给出2026-2027年EPS预测1.08/1.30元，对应2026年16.6xPE，并展示历史PE Band（20x-55x）和PB Band（1.7x-3.3x）；若盈利修复，当前估值相对历史区间存在修复空间（维持强烈推荐）。",
+      "causal_chain": "投资判断：盈利修复叠加估值处于历史区间低位可能带来股价弹性。传导路径：EPS修复→若PE向历史区间修复→市值上行；图示当前PE约16-17x，低于20x-55x历史PE Band。预期含义：跟踪EPS兑现和估值倍数变化，注意目标估值NA及历史区间不代表未来。",
+      "observable_variables": [
+        "2026E EPS",
+        "2027E EPS",
+        "PE",
+        "PB",
+        "历史PE Band",
+        "历史PB Band",
+        "当前股价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s38"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持盈利修复预期叠加估值处于历史区间低位带来股价弹性的投资判断；股价和PE、PB每日更新，可推广到有可更新盈利预测和日频价格的股票，按估值分位和盈利预测修正形成截面差异。",
+      "generalization": {
+        "core_mechanism": "盈利修复预期叠加估值低于自身历史区间，可能带来EPS与估值双重修复。",
+        "generalized_logic": "适用于有可更新盈利预测和日频价格的股票；用估值分位、盈利预测修正和预期增长比较不同股票的估值修复空间。",
+        "removed_constraints": [
+          "解除仙乐健康单一股票、特定EPS和PE Band限制，保留盈利修复加估值分位机制"
+        ],
+        "retained_constraints": [
+          "必须有日频价格和可更新盈利或净资产口径",
+          "历史区间仅作参照，不能保证均值回归",
+          "需区分盈利兑现与估值波动"
+        ],
+        "proxies": [
+          "PE或PB历史分位、盈利预测修正、PEG、盈利收益率",
+          "局限：历史区间不稳定，盈利预测滞后，低估值可能是价值陷阱"
+        ],
+        "daily_driver": "股价、PE或PB、盈利预测或评级调整及估值分位每日变化。",
+        "cross_section": "各股估值分位、盈利预测修正幅度、预期增速和风险溢价不同，形成同日可比差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "中国区收入受监管趋严、订单释放放缓影响而下滑，但大客户在手项目数同比+51%、老品返单收入同比增加超1亿元，复购增加和产品成本结构优化推动毛利率+0.7pct，是后续收入与盈利修复的先行指标。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持大客户项目储备和老品返单领先收入、成本结构优化领先毛利率的传导；但项目数、返单和区域毛利率为季度或半年披露，没有直接日频新增来源，不能把低频值插值为日频信号。具备区域和订单披露的公司可使用同口径数据形成截面比较，故仅日频项拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "欧洲本地化经营后收入持续兑现，SPG工厂多数时间接近满产，RTG产品贡献收入超6000万元，产能利用率和产品放量驱动欧洲收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持本地化经营、产能利用率和产品放量驱动欧洲收入增长的传导；但SPG产能利用率、RTG收入及欧洲区毛利率属于低频或事件披露，没有直接日频来源。具备区域收入和产能披露的公司仍可做同口径截面比较，故日频项拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "澳新客户合作深化及软胶囊放量驱动亚太收入同比+86.8%，但产品结构变化导致毛利率-12.8pcts，收入高增与盈利质量存在分化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持客户合作深化和软胶囊放量驱动亚太收入高增、但产品结构变化压低毛利率的传导；区域收入、客户订单和产品结构属于低频披露，缺乏直接日频新增观测。具备区域和产品披露的公司可做截面比较，故日频项拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "饮品收入同比+61.7%、毛利率+7.2pcts，主要受高毛利创新产品落地和结构改善驱动；软糖/片剂毛利率也分别提升1.0/1.5pcts，品类结构优化是毛利率改善来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持高毛利创新产品落地和品类结构改善提升毛利率、但品类收入增长分化的传导；分产品收入、分品类毛利率和创新产品占比属于季度或半年披露，没有直接日频新增观测。具备分产品披露的公司可做截面比较，故日频项拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "产品及成本结构优化、欧美毛利率改善推动26H1/单Q2毛利率同比+1.2/+2.9pct至34.3%/36.2%，整体毛利率改善是盈利修复的核心支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持产品及成本结构优化、欧美毛利率改善推动整体毛利率上行并抵消费用和税率压力的传导；整体和区域毛利率属于季度披露，没有直接日频新增观测。具备毛利率和区域披露的公司可做截面比较，故日频项拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "2025年资产减值损失271百万元，营业利润仅8百万元、归母净利137百万元；2026E资产减值损失为0，营业利润/归母净利预计大幅增长，低基数和减值消除带来表观利润修复。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文主要是利润表预测和低基数、减值消除的会计效应，未给出可持续的经济传导或市场定价机制；2026E资产减值损失为零是公司专属预测，不能作为通用截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "报告提示需求疲软、行业竞争加剧、税收政策变动、成本上涨等风险，会压制收入、毛利率和净利率。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅列风险提示，没有具体投资判断、传导强度或可操作方向；需求、竞争、成本和税收均为泛化风险，不能形成可检验因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "出售BF个护业务确认约1760万元处置收益，一次性增厚表观归母净利；该亏损业务彻底出表后，后续经常性盈利有望改善，但扣非归母净利仍同比下降，需区分一次性收益与经营改善。",
+      "reason": "处置收益、标的亏损、出表时点均为事件或财务报表低频信息；原文的一次性收益与经常性改善区分没有可用的日频观测直接进入计算。若用公告后股价漂移替代，会引入原文未论证的事件后漂移机制，故不构造日频因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出剥离亏损个护业务→确认处置收益、亏损出表→表观与经常性盈利改善的传导；事件公告日、处置收益及标的盈亏状态是可新增观测，且可推广到其他发生资产出售或业务剥离的公司形成同日截面比较。",
+          "generalization": {
+            "core_mechanism": "剥离亏损业务确认一次性处置收益并减少并表亏损，短期抬升表观利润，中期改善经常性盈利；一次性收益与经营改善需分开。",
+            "generalized_logic": "适用于公告出售或剥离子公司、业务线的公司；按事件日、交易对价、处置损益、标的亏损和出表时点构造事件暴露，比较不同公司同类剥离的盈利增厚与经常性改善。",
+            "removed_constraints": [
+              "解除仙乐健康单一公司限制，改为所有披露资产出售或业务剥离事件的股票",
+              "解除BF个护业务名称限制，保留亏损业务出表与处置收益机制"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的剥离事件及处置损益或标的盈亏信息",
+              "必须区分一次性处置收益与扣非或经常性利润改善",
+              "事件本身是信号来源，不得删除"
+            ],
+            "proxies": [
+              "处置收益相对市值或净资产作为一次性增厚代理",
+              "标的亏损和营收作为出表后减亏代理",
+              "公告日事件窗口作为日频观测",
+              "局限：交易完成与会计确认时点可能错配，处置收益不必然代表经营改善"
+            ],
+            "daily_driver": "资产出售或业务剥离公告、交易进展、处置损益确认及出表时点等每日新增事件信息。",
+            "cross_section": "各股是否发生同类剥离、处置收益规模、标的亏损程度、出表时点及一次性与经常性比例不同，形成同日可比差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "美国关税扰动出口导致美洲收入承压，SNC/个护收入同比-9.1%/-41.7%；但核心业务在手订单稳定，后续修复取决于生产交付、人员管理及软糖二线产能利用率提升，个护剥离和结构调整已推动毛利率+2.4pcts。",
+      "reason": "关税税率、豁免清单和贸易政策事件不在给定Wind候选表索引中形成可确认的日频字段；美国收入暴露、订单、交付和产能利用率主要来自低频分部或经营数据。缺少与原文机制直接相关的日频观测，不能仅用共同关税冲击或股价反应替代个股暴露。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持关税扰动压制出口和美洲收入、个股暴露与后续交付及产能修复决定盈利弹性的传导；关税税率和贸易政策公告是每日可新增事件观测，可按公司美国收入或供应链暴露形成截面差异。生产交付和产能利用率低频数据可作辅助，事件本身保留。",
+          "generalization": {
+            "core_mechanism": "关税扰动压制出口收入和区域业务，企业暴露程度与后续交付、产能修复决定盈利弹性；业务剥离和结构优化可先改善毛利率。",
+            "generalized_logic": "适用于有美国或跨境收入暴露的公司；用日频关税政策事件和个股收入、供应链暴露构造截面冲击，比较受关税影响的程度与修复能力。",
+            "removed_constraints": [
+              "解除仙乐健康和美洲区特定业务限制，保留关税冲击与经营修复机制"
+            ],
+            "retained_constraints": [
+              "必须保留关税或贸易政策事件",
+              "必须有可识别的美国收入、进口成本或供应链暴露",
+              "交付、人员和产能利用率只能作为低频辅助条件"
+            ],
+            "proxies": [
+              "美国收入占比、进口或出口占比、海外产能布局、关税税率公告、供应链替代能力",
+              "局限：关税转嫁、豁免、汇率和订单转移会削弱暴露到利润的映射"
+            ],
+            "daily_driver": "关税税率和贸易政策公告、豁免清单及公司暴露披露等每日新增事件信息。",
+            "cross_section": "各股美国收入暴露、生产地、定价权和供应链调整能力不同，形成同日可比差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "泰国一期投产达产是未来一年重点，海外产能释放支撑后续增长；美国关税退税或带来阶段性收益。",
+      "reason": "产能扩张、投产、达产和产能利用率属于项目事件或低频经营数据，候选表索引中未见可确认的日频投产进度字段；日频股价变化不能直接代表产能释放。无法在不改造原文机制的前提下构造每日可更新截面信号。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持海外产能投产达产提升供应能力并支撑后续增长、关税退税带来阶段性收益的传导；投产、达产、资本开支和退税公告可作为每日新增事件观测，且可推广到其他公告产能扩张的公司形成截面比较。",
+          "generalization": {
+            "core_mechanism": "海外产能投产达产提升供应能力并摊薄成本，驱动后续收入增长；关税退税等属于阶段性收益。",
+            "generalized_logic": "适用于公告资本开支、投产、达产和产能利用率的公司；按项目规模相对现有产能、进度和预期利用率构造事件暴露。",
+            "removed_constraints": [
+              "解除泰国基地和仙乐健康特定项目限制，保留产能扩张事件机制"
+            ],
+            "retained_constraints": [
+              "必须存在可识别的产能扩张、投产或达产事件及进度信息",
+              "需区分持续性产能贡献和一次性退税收益"
+            ],
+            "proxies": [
+              "资本开支、在建工程转固、投产公告、产能利用率、关税退税公告",
+              "局限：爬坡和达产时点不确定，需求不足会使产能闲置"
+            ],
+            "daily_driver": "产能扩张、投产、达产公告、资本开支和退税等每日新增事件信息。",
+            "cross_section": "各股项目规模相对现有产能、投产进度、资金约束和下游需求不同，形成同日可比差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0009",
+      "mechanism": "H1销售/管理/财务费用率分别8.0%/11.2%/3.6%，财务费用率同比+1.5pcts，汇兑损失同比增加2915万元；叠加所得税费用上涨，归母净利率同比-0.4pct。Q2所得税同比+251.7%至1379万元、实际税率+7.4pct至12.1%，费用与税率是毛利率改善的对冲项。",
+      "reason": "汇兑损失、费用率和实际税率主要来自低频财务披露；日频汇率表未在给定Wind表索引中确认，个股外币敞口也缺少可确认的日频字段。若用日频股价或市场汇率共同值替代，不能体现各股外币资产负债和税辖区差异，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确汇兑损失和税率上升对净利率的抵消，汇率是每日新增观测，税收政策可按事件日观测，费用率低频数据可作条件；可推广到有外币敞口和税率敏感性的公司，按外币资产负债、收入成本和税辖区差异形成截面比较。",
+          "generalization": {
+            "core_mechanism": "毛利率改善被汇兑损失、费用率和税率上升部分抵消，净利率修复取决于这些对冲项。",
+            "generalized_logic": "适用于有外币资产负债或交易敞口、税率敏感性的公司；用日频汇率变动和税收政策事件刻画净利率压力，低频费用率作为辅助条件。",
+            "removed_constraints": [
+              "解除仙乐健康特定汇兑损失金额和税率水平限制，保留汇兑和税率影响净利率机制"
+            ],
+            "retained_constraints": [
+              "必须有可识别外币敞口或税收政策事件",
+              "费用率只能辅助，不能把毛利率单独当作净利率信号",
+              "汇率方向需与记账本位币和套保口径匹配"
+            ],
+            "proxies": [
+              "净外币资产或负债、外币收入或成本占比、汇率日变动、税收政策公告",
+              "局限：汇率影响受记账本位币、套保和折算时点影响，税率事件影响不确定"
+            ],
+            "daily_driver": "汇率日变动、外汇和税收政策公告及公司披露的汇兑或税率事件。",
+            "cross_section": "各股外币敞口、套保比例、记账本位币、税辖区和税率敏感性不同，形成同日可比差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "EarningsRecoveryValuationGap",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "EarningsRecoveryValuationGap",
+            "entity": "具备日频 PE_TTM、PB_MRQ、正的一致预测 FY1 EPS 和正 TTM EPS，且有足够滚动历史窗口的股票",
+            "family": "ValuationRecovery",
+            "logic": "原文判断盈利修复预期叠加估值低于自身历史区间可能带来 EPS 与估值双重修复。传导上，若公司未来盈利预期相对当前 TTM 盈利改善，且当前 PE/PB 低于自身历史中位数，则估值修复空间更大；反之若盈利预期弱或估值高于自身历史，则空间较小。个股差异来自每只股票自身的 PE/PB 时间序列位置、一致预测 FY1 EPS 与 TTM EPS 的相对水平，而不是行业或固定股票池。日频价格变化会改变 PE/PB 当前值及历史分位，因此每日观测实际进入信号。",
+            "formula": "(((ts_median(PE_TTM, 750, 252) - PE_TTM) / ts_median(PE_TTM, 750, 252)) + ((ts_median(PB_MRQ, 750, 252) - PB_MRQ) / ts_median(PB_MRQ, 750, 252))) * (EPS_FY1 / EPS_TTM)",
+            "operators": {
+              "TS_MEDIAN": "按股票分组，在过去750个A股交易日内取该股自身 PE_TTM 或 PB_MRQ 的滚动中位数；min_periods=252，仅使用观察日及之前已可得数据，不向前看；不足252个有效观测则返回缺失。"
+            },
+            "inputs": {
+              "PE_TTM": "每只股票观察日可得的滚动市盈率，日频，来自日行情估值表；仅取正值，非正或缺失视为无效。",
+              "PB_MRQ": "每只股票观察日可得的市净率（MRQ），日频，来自日行情估值表；仅取正值，非正或缺失视为无效。",
+              "EPS_FY1": "每只股票观察日实际可得的一致预测未来第一年每股收益，低频快照，按公告/更新时点对齐；仅取正值，缺失或非正视为无效。",
+              "EPS_TTM": "每只股票观察日实际可得的滚动四季每股收益，低频快照，按公告/报告期可得时点对齐；仅取正值，缺失或非正视为无效。"
+            },
+            "daily_update_variables": [
+              "PE_TTM",
+              "PB_MRQ"
+            ],
+            "daily_change_mechanism": "每日交易价格更新 PE_TTM 和 PB_MRQ，从而改变当前估值相对自身750日滚动中位数的偏离；一致预测和TTM EPS在低频发布时更新，其余交易日沿用最近可得快照但不单独制造变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出，观察日为A股交易日；估值滚动窗口750个交易日、min_periods=252；财务与一致预测输入按观察日实际可得版本对齐，2020-01-01之前记录不读取，窗口不足保留缺失。",
+            "comparison": "比较每只股票自身估值偏离历史中位数的相对幅度与 FY1 EPS/TTM EPS 的乘积；数值越高表示当前 PE/PB 相对自身历史越低且前瞻盈利相对当前盈利越强，按该值降序比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只给单一案例，未规定历史估值窗口；这里用750个交易日滚动中位数作为自身历史区间的可计算近似，并要求至少252个有效交易日。",
+              "PE_TTM、PB_MRQ、EPS_FY1、EPS_TTM均需为正值，否则比率无经济解释，按缺失处理而非填充。",
+              "一致预测和TTM EPS采用观察日实际可得快照，不能使用全样本最新修正值回填，也不能用固定shift替代财务同比口径。",
+              "低估值不保证均值回归，盈利预测可能滞后或失真；信号仅表达原文所述估值修复空间，不构成收益保证。",
+              "每日驱动来自PE/PB的日频变化；若某股仅有低频预测而无有效日频估值，则不进入当日截面。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "按股票和交易日提供 PE_TTM、PB_MRQ 日频估值，作为观察日可得值，用于计算当前估值和滚动历史中位数"
+                ]
+              },
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "按股票提供一致预测 FY1 EPS 的观察日快照，包含发布日期/更新时点，按观察日实际可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "requirements": [
+                  "按股票提供 TTM 每股收益的观察日可得快照，按公告或报告期可得时点对齐，不使用最新修正值回填"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0011"
+            ],
+            "definition_sha256": "432775d50d7825d76b2589d6533d80c25da9fee5a66d513724f218ab17fe43d7"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pe_ttm",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "consen_data_cycle_typ",
+                  "s_est_yeartype",
+                  "eps_avg",
+                  "opdate"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "s_qfa_eps"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断盈利修复预期叠加估值低于自身历史区间可能带来 EPS 与估值双重修复。传导上，若公司未来盈利预期相对当前 TTM 盈利改善，且当前 PE/PB 低于自身历史中位数，则估值修复空间更大；反之若盈利预期弱或估值高于自身历史，则空间较小。个股差异来自每只股票自身的 PE/PB 时间序列位置、一致预测 FY1 EPS 与 TTM EPS 的相对水平，而不是行业或固定股票池。日频价格变化会改变 PE/PB 当前值及历史分位，因此每日观测实际进入信号。",
+      "formula": "(((ts_median(PE_TTM, 750, 252) - PE_TTM) / ts_median(PE_TTM, 750, 252)) + ((ts_median(PB_MRQ, 750, 252) - PB_MRQ) / ts_median(PB_MRQ, 750, 252))) * (EPS_FY1 / EPS_TTM)",
+      "daily_update_variables": [
+        "PE_TTM",
+        "PB_MRQ"
+      ],
+      "daily_change_mechanism": "每日交易价格更新 PE_TTM 和 PB_MRQ，从而改变当前估值相对自身750日滚动中位数的偏离；一致预测和TTM EPS在低频发布时更新，其余交易日沿用最近可得快照但不单独制造变化。",
+      "candidate_ids": [
+        "candidate_0011"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持盈利修复预期叠加估值处于历史区间低位带来股价弹性的投资判断；股价和PE、PB每日更新，可推广到有可更新盈利预测和日频价格的股票，按估值分位和盈利预测修正形成截面差异。",
+          "generalization": {
+            "core_mechanism": "盈利修复预期叠加估值低于自身历史区间，可能带来EPS与估值双重修复。",
+            "generalized_logic": "适用于有可更新盈利预测和日频价格的股票；用估值分位、盈利预测修正和预期增长比较不同股票的估值修复空间。",
+            "removed_constraints": [
+              "解除仙乐健康单一股票、特定EPS和PE Band限制，保留盈利修复加估值分位机制"
+            ],
+            "retained_constraints": [
+              "必须有日频价格和可更新盈利或净资产口径",
+              "历史区间仅作参照，不能保证均值回归",
+              "需区分盈利兑现与估值波动"
+            ],
+            "proxies": [
+              "PE或PB历史分位、盈利预测修正、PEG、盈利收益率",
+              "局限：历史区间不稳定，盈利预测滞后，低估值可能是价值陷阱"
+            ],
+            "daily_driver": "股价、PE或PB、盈利预测或评级调整及估值分位每日变化。",
+            "cross_section": "各股估值分位、盈利预测修正幅度、预期增速和风险溢价不同，形成同日可比差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"一致预测表(est_dt)与财务表(ann_dt)未按各自 date_filter_column 施加“2020-01-01 之前记录不读取”的截断，代码只对交易日历与估值面板做了 2020 截断，导致 2020 早期及 TTM 拼装仍读取 2020 年前的共识快照和历史报告期，与口径不一致；应分别对 cons 的 est_dt、fin 的 ann_dt 按 2020-01-01 过滤后再做可得时点对齐。；EPS_TTM 的“最新报告期”是用最近公告日(ann_dt)所对应的季度确定，而非按观察日可得的最新 report_period(季度)确定；遇到补发、更正、晚披露或历史修订时，会把较早季度误当作最新季，进而拼错四季使 TTM 偏差。应以观察日之前可得记录中的最大 report_period 作为最新季，再取连续四季并各自按可得时点对齐。；EPS_FY1 通过猜测 s_est_yeartype 的字符串取值（FY1/1/1.0/Y1 或包含 FY1）来筛选，且未用 est_report_dt 与 consen_data_cycle_typ 锚定“未来第一年”，可能选错预测年度，或在实际编码不匹配时筛成空集导致因子整体缺失；应按实际字段语义以估算日之后的下一个会计年度（est_report_dt）确定 FY1，并确认编码取值。\", \"evaluation\": {\"static_warnings\": [\"L216 PD011 Use `.to_numpy()` instead of `.values`\"], \"attempts\": 3, \"review\": {\"errors\": [\"一致预测表(est_dt)与财务表(ann_dt)未按各自 date_filter_column 施加“2020-01-01 之前记录不读取”的截断，代码只对交易日历与估值面板做了 2020 截断，导致 2020 早期及 TTM 拼装仍读取 2020 年前的共识快照和历史报告期，与口径不一致；应分别对 cons 的 est_dt、fin 的 ann_dt 按 2020-01-01 过滤后再做可得时点对齐。\", \"EPS_TTM 的“最新报告期”是用最近公告日(ann_dt)所对应的季度确定，而非按观察日可得的最新 report_period(季度)确定；遇到补发、更正、晚披露或历史修订时，会把较早季度误当作最新季，进而拼错四季使 TTM 偏差。应以观察日之前可得记录中的最大 report_period 作为最新季，再取连续四季并各自按可得时点对齐。\", \"EPS_FY1 通过猜测 s_est_yeartype 的字符串取值（FY1/1/1.0/Y1 或包含 FY1）来筛选，且未用 est_report_dt 与 consen_data_cycle_typ 锚定“未来第一年”，可能选错预测年度，或在实际编码不匹配时筛成空集导致因子整体缺失；应按实际字段语义以估算日之后的下一个会计年度（est_report_dt）确定 FY1，并确认编码取值。\"], \"warnings\": [\"用“全部交易日 × 全部证券”构造全笛卡尔面板，并对每个观察日再与 4 个季度做 cross 展开，规模可达数千万行，内存与耗时偏高；可在保留滚动所需日历连续性的前提下约束季度匹配范围并减少无效组合，降低内存与运行开销。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 203 行 merge_asof 右表需要按 'ann_dt' 全局升序。请在参数中显式使用 .sort_values('ann_dt', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 238 行 merge_asof 左表需要按 'date' 全局升序。请在参数中显式使用 .sort_values('date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "80d8507a092ce559ffaa59dddbeef3db07660484bf1b4aacf2073a41f21c4c6d",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T054124_754986Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "80d8507a092ce559ffaa59dddbeef3db07660484bf1b4aacf2073a41f21c4c6d",
+    "source_line_count": 315,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "4_8c4fbcaa27fe4a198ef9acee85c5a768_1170568090302435104.md",
+  "source_index": 289
+}

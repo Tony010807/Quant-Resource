@@ -1,0 +1,1030 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "success",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 4,
+    "sql": 3,
+    "first": 2,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797679048.9304264,
+    "tokens": "输入 169,204  输出 335,754  合计 504,958"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "黄金珠宝板块（老铺黄金、周生生、菜百股份、六福集团、周大福等）",
+      "mechanism": "黄金珠宝兼具弹性与安全边际；金价反弹时黄金珠宝板块受益。",
+      "causal_chain": "原文判断黄金珠宝兼具弹性与安全边际→金价反弹提升黄金珠宝板块弹性，估值与股息提供安全边际→推荐老铺黄金、周生生、菜百股份、六福集团、周大福等；预期金价上行阶段黄金珠宝板块相对收益。",
+      "observable_variables": [
+        "黄金价格",
+        "黄金珠宝公司PB",
+        "股息率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确‘金价反弹，推荐黄金珠宝板块’，具备金价上行→库存/产品价格和收入弹性→盈利预期改善的传导；金价是日频可观测变量，个股黄金业务敞口、库存弹性、PB和股息率可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "金价上行提升黄金珠宝公司库存价值、产品定价和收入弹性，盈利预期改善；低PB/高股息提供安全边际。",
+        "generalized_logic": "适用于有显著黄金珠宝收入或库存敞口的上市股票；用日频金价变化与个股敞口构造信号，估值和股息率作为安全边际维度，不限于原文列举公司。",
+        "removed_constraints": [
+          "解除原文列举公司限制",
+          "解除港股/A股和板块成分限制",
+          "解除单一市场限制"
+        ],
+        "retained_constraints": [
+          "必须有黄金珠宝业务敞口",
+          "金价上行是核心驱动",
+          "安全边际需低PB或高股息条件支持"
+        ],
+        "proxies": [
+          "日频金价收益",
+          "个股黄金业务收入占比、库存占比、历史金价beta",
+          "日频PB和股息率"
+        ],
+        "daily_driver": "每日金价变化，以及每日价格变动更新的PB和股息率。",
+        "cross_section": "各股黄金业务敞口、库存弹性、估值和股息率不同。"
+      }
+    },
+    {
+      "entity": "低PB、高股息防御标的（百胜中国、名创优品、小商品城、江苏国泰）",
+      "mechanism": "低PB、高股息提供防御性，推荐相关标的。",
+      "causal_chain": "原文判断低PB、高股息标的具备防御属性→估值下行空间有限、股息提供安全垫→推荐百胜中国、名创优品、小商品城、江苏国泰；预期市场波动中相对抗跌。",
+      "observable_variables": [
+        "PB",
+        "股息率",
+        "分红率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s34"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确低PB、高股息防御标的；低估值和高股息→下行保护/安全垫→市场波动中相对抗跌，传导清晰；PB和股息率随每日价格更新，可形成日频截面排序。",
+      "generalization": {
+        "core_mechanism": "低PB和高股息提供估值下行保护和股息安全垫，市场波动中相对抗跌。",
+        "generalized_logic": "全市场有有效PB和股息率数据的股票均可比较；不限于原文消费龙头，保留低PB、高股息条件。",
+        "removed_constraints": [
+          "解除原文列举公司限制",
+          "解除消费行业限制",
+          "解除指数成分限制"
+        ],
+        "retained_constraints": [
+          "必须有有效PB和股息率数据",
+          "低PB和高股息是必要条件",
+          "防御属性依赖股息可持续性"
+        ],
+        "proxies": [
+          "日频PB",
+          "日频股息率",
+          "分红率、分红公告"
+        ],
+        "daily_driver": "每日价格变动更新PB和股息率，分红公告更新股息预期。",
+        "cross_section": "个股PB、股息率、分红率和盈利稳定性不同。"
+      }
+    },
+    {
+      "entity": "超跌龙头（百胜中国、名创优品、小商品城、江苏国泰）",
+      "mechanism": "超跌龙头具备反弹机会，推荐相关标的。",
+      "causal_chain": "原文判断部分龙头股价超跌→估值修复与反弹空间→推荐百胜中国、名创优品、小商品城、江苏国泰；预期超跌龙头相对收益。",
+      "observable_variables": [
+        "股价相对跌幅",
+        "PB"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s29"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以‘超跌龙头’作为推荐类别，隐含超跌→估值/情绪修复→反弹的传导；日频累计跌幅可直接构造，个股跌幅和龙头地位形成截面差异。",
+      "generalization": {
+        "core_mechanism": "龙头股短期超跌后，估值和情绪修复带来反弹。",
+        "generalized_logic": "适用于满足龙头条件的股票；用日频累计跌幅或相对行业超额跌幅识别超跌，不限于原文消费龙头。",
+        "removed_constraints": [
+          "解除原文列举公司限制",
+          "解除消费行业限制"
+        ],
+        "retained_constraints": [
+          "必须满足龙头条件（市值、流动性或行业地位）",
+          "必须有超跌条件",
+          "反弹机制依赖价格修复"
+        ],
+        "proxies": [
+          "20/60/120日累计收益或相对行业超额跌幅",
+          "市值排名、成交额、换手率"
+        ],
+        "daily_driver": "每日收盘价和成交数据更新累计跌幅和流动性。",
+        "cross_section": "个股累计跌幅、龙头地位、流动性和基本面状态不同。"
+      }
+    },
+    {
+      "entity": "旅游出行链（OTA、景区、酒店等）",
+      "mechanism": "暑期及中秋国庆出行需求增长/集中释放，构成旅游出行链景气验证。",
+      "causal_chain": "原文披露海南在线旅游预订人次和旅游消费额同比增长、飞猪景区门票和定制游订单增长、携程中秋国庆搜索热度及提前预订增长→出行需求集中释放→利好OTA、景区、酒店等旅游出行链；预期旅游出行板块相对收益。",
+      "observable_variables": [
+        "海南在线旅游预订人次同比",
+        "海南旅游消费额同比",
+        "景区门票预订量同比",
+        "定制游订单同比",
+        "中秋国庆搜索热度环比",
+        "提前30天以上预订产品热度同比",
+        "国内民航需求"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以暑期及中秋国庆出行需求增长和集中释放作为旅游出行链景气验证，可形成出行需求→客流/收入→相关公司盈利改善的投资逻辑；日频民航客流、搜索/预订指数等可作为直接代理，个股旅游收入敞口不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "假期/暑期出行需求集中释放→OTA、景区、酒店等客流和收入增长→盈利预期改善。",
+        "generalized_logic": "适用于有旅游出行收入敞口的上市股票；用日频出行需求指标和个股收入敞口构造，不限于海南或原文平台数据。",
+        "removed_constraints": [
+          "解除海南地域限制",
+          "解除飞猪/携程/航旅纵横单一数据源限制",
+          "解除原文OTA/景区/酒店列举限制"
+        ],
+        "retained_constraints": [
+          "必须有旅游出行收入敞口",
+          "假期/暑期需求释放窗口是机制一部分",
+          "日频指标需与客流或预订直接相关"
+        ],
+        "proxies": [
+          "日频民航旅客量/航班执行量",
+          "日频景区客流或搜索指数",
+          "日频酒店预订/入住率",
+          "OTA搜索和预订指数"
+        ],
+        "daily_driver": "每日民航客流、搜索/预订、景区客流等新增数据。",
+        "cross_section": "各股对海南、景区、酒店、OTA、航空收入的敞口和弹性不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "新消费逐渐步入低基数期，茶饮修复节奏更快，推荐古茗。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有‘低基数→茶饮同比增速更容易回升→推荐古茗’的相对增长判断，可形成投资逻辑；但核心变量是行业/公司营收同比和盈利预测，属于季度或低频数据，低基数本身是日历效应，不能产生每日新增基本面观测。用股价动量替代会改变机制，故日频不成立。茶饮公司之间的收入基数、恢复节奏和盈利预测差异可形成截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "出口与教育等高景气持续验证，推荐相关标的。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有‘出口与教育等高景气持续验证→相关公司增长确定性提升→推荐’的方向，但表述较泛；出口金额为月度、教育营收为季度、盈利预测更新不规律，缺乏与机制直接相关的每日新增观测。可按公司出口/教育收入敞口做截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "AI赋能提升零售/教育等公司运营效率与估值；AI导购、智能客服及会员精细化运营成为零售数字化升级重点。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文只有‘AI赋能型’主题标签和推荐名单；关于AI导购、智能客服、会员运营的证据是行业层面调查，未证明对所列公司收入、盈利或估值的传导，且培育钻石等与AI机制无关。缺少公司级可观测变量和日频来源，无法形成截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "零售业景气回升但实体零售结构分化，便利店/超市增长优于专业店/百货/品牌专卖店。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有零售景气回升和实体零售结构分化的判断，可形成高增长业态相对占优的投资逻辑；但零售业景气指数和分业态零售额为月度数据，缺乏直接日频观测。可按公司业态收入占比做截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "以旧换新政策落地直接带动销售，利好零售。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有以旧换新政策落地直接带动销售的判断，可形成政策刺激→耐用品销售→零售/品牌收入提升的投资逻辑；但覆盖省区和累计带动销售额为低频汇总，缺乏直接日频观测。可按公司品类和区域敞口做截面比较。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "暑期及中秋国庆出行需求增长/集中释放，构成旅游出行链景气验证。",
+      "reason": "原文机制依赖日频出行需求数据（民航客流、景区门票预订、OTA搜索热度、酒店预订等），但Wind A股表索引中没有可直接使用的日频旅游出行需求、预订量或客流字段；仅能获得低频旅游收入敞口和财务数据，无法构造满足日频变化且由真实需求观测驱动的截面信号。用股价或成交数据代替客流会改变原文机制，因此不纳入量化因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以暑期及中秋国庆出行需求增长和集中释放作为旅游出行链景气验证，可形成出行需求→客流/收入→相关公司盈利改善的投资逻辑；日频民航客流、搜索/预订指数等可作为直接代理，个股旅游收入敞口不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "假期/暑期出行需求集中释放→OTA、景区、酒店等客流和收入增长→盈利预期改善。",
+            "generalized_logic": "适用于有旅游出行收入敞口的上市股票；用日频出行需求指标和个股收入敞口构造，不限于海南或原文平台数据。",
+            "removed_constraints": [
+              "解除海南地域限制",
+              "解除飞猪/携程/航旅纵横单一数据源限制",
+              "解除原文OTA/景区/酒店列举限制"
+            ],
+            "retained_constraints": [
+              "必须有旅游出行收入敞口",
+              "假期/暑期需求释放窗口是机制一部分",
+              "日频指标需与客流或预订直接相关"
+            ],
+            "proxies": [
+              "日频民航旅客量/航班执行量",
+              "日频景区客流或搜索指数",
+              "日频酒店预订/入住率",
+              "OTA搜索和预订指数"
+            ],
+            "daily_driver": "每日民航客流、搜索/预订、景区客流等新增数据。",
+            "cross_section": "各股对海南、景区、酒店、OTA、航空收入的敞口和弹性不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "GoldPriceJewelryExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "GoldPriceJewelryExposure",
+            "entity": "A-share stocks with valid daily adjusted close, industry classification for benchmark construction, positive PB, dividend yield, and latest disclosed gold jewelry revenue share.",
+            "family": "CommodityExposureSafety",
+            "logic": "原文判断金价反弹时黄金珠宝板块受益，且低PB、高股息提供安全边际。金价冲击是共同外生变量，但各股黄金珠宝业务收入敞口不同，因此同一金价变化对库存重估、产品定价和盈利弹性的影响不同；估值更低、股息率更高的股票提供更强下行保护。由于Wind A股表索引不含直接日频金价，使用A股黄金采矿业等权日收益作为金价冲击的可交易日频代理，个股黄金珠宝收入占比刻画敞口，PB和股息率刻画安全边际。",
+            "formula": "rank(industry_return_gold_mining(ADJ_CLOSE, INDUSTRY_CODE) * GOLD_REV_SHARE) + rank(-PB) + rank(DIVIDEND_YIELD)",
+            "operators": {
+              "INDUSTRY_RETURN_GOLD_MINING": "At each A-share trading date, compute one-day simple return ADJ_CLOSE_t / ADJ_CLOSE_{t-1} - 1 for each stock with valid adjusted close and point-in-time industry classification mapping to the gold-mining industry; equal-weight average across those stocks; require at least 3 valid gold-mining stocks, otherwise return missing. This benchmark is common to all target stocks and uses industry classification only for benchmark construction.",
+              "RANK": "Same-date cross-sectional percentile rank among all stocks with non-missing operand; ascending order, so larger operand receives larger rank; average ranks for ties; output in [0,1]; missing operand remains missing."
+            },
+            "inputs": {
+              "ADJ_CLOSE": "Each A-share stock's daily adjusted close price, CNY, daily after market close; used to compute one-day returns for the gold-mining benchmark; missing if suspended, not listed, or insufficient history.",
+              "INDUSTRY_CODE": "Each stock's point-in-time Wind industry classification code, daily effective; used to identify the gold-mining industry group for the benchmark; missing if unclassified.",
+              "GOLD_REV_SHARE": "Latest announced share of revenue from gold jewelry business, fraction 0-1, computed from segment revenue divided by total revenue as of the observation date; low-frequency input aligned by announcement date; missing if no segment disclosure or no gold jewelry revenue.",
+              "PB": "Each stock's daily price-to-book ratio, times, daily close; non-positive PB treated as missing.",
+              "DIVIDEND_YIELD": "Each stock's daily dividend yield, percent, based on latest announced dividends and current price as of the observation date; missing if no dividend data."
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE",
+              "INDUSTRY_CODE",
+              "PB",
+              "DIVIDEND_YIELD"
+            ],
+            "daily_change_mechanism": "Each new trading day updates the gold-mining benchmark return through ADJ_CLOSE and INDUSTRY_CODE, and updates individual PB and dividend yield through daily prices; these daily observations change the cross-sectional score even when GOLD_REV_SHARE is unchanged. Gold revenue share updates only when a new segment disclosure becomes available.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; one-day gold-mining benchmark return; latest disclosed segment revenue share as of observation date; daily PB and dividend yield; pre-2020 records ignored; insufficient benchmark peers or missing segment data remain missing.",
+            "comparison": "Cross-sectional sum of three percentile ranks: gold-shock exposure via gold jewelry revenue share, cheapness via low PB, and income safety via high dividend yield. Higher score means stronger positive gold exposure under the current gold-mining return proxy and/or stronger valuation-dividend safety.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind A股表索引未提供直接日频黄金现货价格，因此以A股黄金采矿业等权日收益作为金价冲击的日频代理；该代理可能包含股票市场风险与公司经营噪声，是研究约定而非原文事实。",
+              "黄金珠宝收入占比来自最新可得的主营业务构成披露，并按公告时点对齐；未披露或无法拆分的股票不进入该因子计算。",
+              "低PB和高股息仅作为安全边际的连续排序维度，不设置硬性阈值，以避免任意截断；PB<=0视为缺失。",
+              "行业分类仅用于构造黄金采矿业基准，不用于筛选目标股票，也不限制黄金珠宝公司的行业归属。",
+              "2020-01-01之前的原始记录不读取；窗口不足、停牌或未上市导致的缺失保留为缺失，不做虚构填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Daily adjusted close price per A-share stock, used to compute one-day returns of the gold-mining benchmark.",
+                  "Point-in-time missing values for suspension, non-listing, or insufficient history; no look-ahead."
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Point-in-time Wind industry classification per stock, used only to identify the gold-mining industry group for the daily benchmark, not to filter target stocks."
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "Latest announced main-business revenue composition by product or segment; compute gold jewelry revenue share as gold jewelry segment revenue divided by total revenue as of the observation date.",
+                  "Use only disclosures available by the observation date; missing if no segment revenue disclosure is available."
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "Daily price-to-book ratio per stock; non-positive PB treated as missing.",
+                  "Daily dividend yield per stock; missing if no dividend data."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "4b4d8138574876cefe3c1b4fd66716dfa9fcd604a513f4c744dfeedf2c821414"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "GOLD_REV_SHARE 的可得时点无法表达：AShareSalesSegment 仅提供 report_period（报告期）与 opdate（更新日期），缺少公告日/实际可得时点字段，因此无法按“最近一次公告且截至观察日可得”的口径对齐主营业务构成；opdate 是入库更新时刻，不能替代业务可得时点。",
+                "GOLD_REV_SHARE 的分母缺失：AShareSalesSegment 只提供分部/主营业务收入(s_segment_sales)、成本与利润，缺少与分部收入配套的公司总营业收入物理字段，无法按定义计算“黄金珠宝分部收入/公司总营业收入”的收入占比；不允许改用其他因子表字段自造总营收。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：GOLD_REV_SHARE 的可得时点无法表达：AShareSalesSegment 仅提供 report_period（报告期）与 opdate（更新日期），缺少公告日/实际可得时点字段，因此无法按“最近一次公告且截至观察日可得”的口径对齐主营业务构成；opdate 是入库更新时刻，不能替代业务可得时点。；GOLD_REV_SHARE 的分母缺失：AShareSalesSegment 只提供分部/主营业务收入(s_segment_sales)、成本与利润，缺少与分部收入配套的公司总营业收入物理字段，无法按定义计算“黄金珠宝分部收入/公司总营业收入”的收入占比；不允许改用其他因子表字段自造总营收。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "Daily adjusted close price per A-share stock, used to compute one-day returns of the gold-mining benchmark.",
+                "Point-in-time missing values for suspension, non-listing, or insufficient history; no look-ahead."
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "Point-in-time Wind industry classification code per stock, used only to identify the gold-mining industry group for the daily benchmark, not to filter target stocks.",
+                "Missing industry classification remains missing."
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "Main-business or product segment revenue for the gold jewelry business by report period, including segment name/type and s_segment_sales.",
+                "Use report_period to align with periodic report disclosure dates; do not use opdate as the announcement/availability date.",
+                "Missing if no gold jewelry segment revenue is disclosed or the segment cannot be identified."
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "Total operating revenue by company and report period, used as the denominator for gold jewelry revenue share.",
+                "Use the same report period as the segment revenue and align by announcement/availability date; missing if total operating revenue is unavailable."
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "Actual disclosure date for periodic reports by report period, used to align segment revenue and total operating revenue to the observation date.",
+                "Use only disclosures available by the observation date; handle corrected disclosure dates without look-ahead."
+              ]
+            },
+            {
+              "table": "AShareEODDerivativeIndicator",
+              "requirements": [
+                "Daily price-to-book ratio per stock; non-positive PB treated as missing.",
+                "Daily dividend yield per stock; missing if no dividend data."
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new",
+                  "s_price_div_dps"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断金价反弹时黄金珠宝板块受益，且低PB、高股息提供安全边际。金价冲击是共同外生变量，但各股黄金珠宝业务收入敞口不同，因此同一金价变化对库存重估、产品定价和盈利弹性的影响不同；估值更低、股息率更高的股票提供更强下行保护。由于Wind A股表索引不含直接日频金价，使用A股黄金采矿业等权日收益作为金价冲击的可交易日频代理，个股黄金珠宝收入占比刻画敞口，PB和股息率刻画安全边际。",
+      "formula": "rank(industry_return_gold_mining(ADJ_CLOSE, INDUSTRY_CODE) * GOLD_REV_SHARE) + rank(-PB) + rank(DIVIDEND_YIELD)",
+      "daily_update_variables": [
+        "ADJ_CLOSE",
+        "INDUSTRY_CODE",
+        "PB",
+        "DIVIDEND_YIELD"
+      ],
+      "daily_change_mechanism": "Each new trading day updates the gold-mining benchmark return through ADJ_CLOSE and INDUSTRY_CODE, and updates individual PB and dividend yield through daily prices; these daily observations change the cross-sectional score even when GOLD_REV_SHARE is unchanged. Gold revenue share updates only when a new segment disclosure becomes available.",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确‘金价反弹，推荐黄金珠宝板块’，具备金价上行→库存/产品价格和收入弹性→盈利预期改善的传导；金价是日频可观测变量，个股黄金业务敞口、库存弹性、PB和股息率可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "金价上行提升黄金珠宝公司库存价值、产品定价和收入弹性，盈利预期改善；低PB/高股息提供安全边际。",
+            "generalized_logic": "适用于有显著黄金珠宝收入或库存敞口的上市股票；用日频金价变化与个股敞口构造信号，估值和股息率作为安全边际维度，不限于原文列举公司。",
+            "removed_constraints": [
+              "解除原文列举公司限制",
+              "解除港股/A股和板块成分限制",
+              "解除单一市场限制"
+            ],
+            "retained_constraints": [
+              "必须有黄金珠宝业务敞口",
+              "金价上行是核心驱动",
+              "安全边际需低PB或高股息条件支持"
+            ],
+            "proxies": [
+              "日频金价收益",
+              "个股黄金业务收入占比、库存占比、历史金价beta",
+              "日频PB和股息率"
+            ],
+            "daily_driver": "每日金价变化，以及每日价格变动更新的PB和股息率。",
+            "cross_section": "各股黄金业务敞口、库存弹性、估值和股息率不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: GOLD_REV_SHARE 的可得时点用 AShareIncome 公告日代理，AShareSalesSegment 无公告/修订日期；若分部数据披露或修订晚于利润表公告日，会产生未来数据或漏更新。应使用分部披露/修订日期，缺失时明确为 MAPPING 并保留缺失。；黄金采矿业行业代码 `882411`、合并报表枚举码、币种代码和分部文本匹配均为硬编码猜测，缺少数据字典依据；应使用提供的 Wind 映射或可验证的映射，避免误选/误删记录。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIssuingDatePredict 表虽列入必需列却完全未被使用；GOLD_REV_SHARE 需按公告可得时点对齐并处理历史修订，仅用 AShareIncome 的 actual_ann_dt 无法体现报表实际/更正披露日期，可能引入未来数据或对齐错误。应结合该表的实际及更正披露日期确定分部收入占比的可得时点。；黄金采矿业基准的行业代码被硬编码为 \"882411\"，属猜测编码含义，且未核对 wind_ind_code 实际层级/格式（Wind 行业码常为 10 位等），一旦不匹配则 gold_stocks 为空、基准整列缺失、因子全为 NaN。应依据数据中实际的行业代码与层级确定黄金采矿业分组，而非猜测固定代码。；营业收入去重仅按 statement_type 排序后 keep='last'，可能选中母公司报表或更正前等错误版本，导致 tot_oper_rev 口径不一致，使黄金珠宝收入占比失真。应明确筛选合并报表口径并对历史修订按时点处理。；分部收入按 CNY/RMB/156/人民币 过滤直接丢弃非人民币分部，而主营业务收入为人民币口径，可能误删有效黄金珠宝收入且造成口径不一致。应确认 crncy_code 含义并做一致换算或与主营业务收入口径对齐，避免丢记录。；必需列 s_dq_tradestatus 从未参与筛选，而 ADJ_CLOSE 声明停牌应为缺失；若 Wind 在停牌日沿用价格，则会以零收益污染基准并用陈旧价格计算目标股票。应据交易状态剔除停牌/无效行情记录。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "黄金采矿业识别用 wind_ind_code 文本包含“黄金|采矿业”，但该字段是 Wind 行业编码，通常不含中文；会导致基准为空，若含文本又会把“采矿业”整体纳入。应使用 Wind 黄金采矿业行业代码映射构造基准。；AShareIncome.statement_type 用“合并”文本判断合并报表不可靠，该字段为 Wind 枚举编码；会混入母公司报表，导致总营收和黄金收入占比错误。应使用 Wind 合并报表枚举码筛选。；每个 AShareIncome 公告都会生成事件，若该报告期没有匹配黄金珠宝分部则 gold_rev_share 为 NaN，merge_asof 会用这个 NaN 覆盖此前有效分部占比；应按实际分部披露更新并保留最近一次有效披露，只有明确无黄金珠宝收入时才置缺失。；黄金分部收入为 0 或负值时仍计算 gold_rev_share 并参与排序，但定义要求无黄金珠宝收入视为缺失；应将 gold_seg_sales<=0 或对应占比非正置为缺失并从排名中剔除。；可得日期简单取 actual_ann_dt、ann_dt、opdate 与实际/更正披露日的最大值，会把原始公告推迟到更正日并丢失更正前可用值；应按公告版本处理，原始数据用实际公告日，修订数据从更正公告日起生效。"
+        }
+      ]
+    }
+  ],
+  "factors": [
+    {
+      "name": "LowPBHighDividendDefensive",
+      "entity": "A-share stocks with valid positive PB and valid dividend yield on the observation date.",
+      "family": "DefensiveValuation",
+      "logic": "原文判断低PB、高股息标的具备防御属性：低估值限制下行空间，高股息提供现金回报安全垫。该机制适用于所有具备有效估值和股息数据的股票，个股差异来自每日价格变化带来的PB与股息率横截面差异；不需要行业或指数成分限制。",
+      "formula": "rank(-PB) + rank(DIVIDEND_YIELD)",
+      "operators": {
+        "RANK": "Same-date cross-sectional percentile rank among all stocks with non-missing operand; ascending order, so larger operand receives larger rank; average ranks for ties; output in [0,1]; missing operand remains missing."
+      },
+      "inputs": {
+        "PB": "Each stock's daily price-to-book ratio, times, daily close; non-positive PB treated as missing.",
+        "DIVIDEND_YIELD": "Each stock's daily dividend yield, percent, based on latest announced dividends and current price as of the observation date; missing if no dividend data."
+      },
+      "daily_update_variables": [
+        "PB",
+        "DIVIDEND_YIELD"
+      ],
+      "daily_change_mechanism": "Daily price changes update PB and dividend yield, so the cross-sectional ranks and the combined defensive score change each trading day.",
+      "low_frequency_dependency": false,
+      "period": "Daily output on A-share trading days; current daily PB and dividend yield; no fixed holding window; pre-2020 records ignored; missing values remain missing.",
+      "comparison": "Cross-sectional sum of two percentile ranks: higher score means lower PB and higher dividend yield relative to all valid A-share stocks on the same date.",
+      "expected_direction": 1,
+      "assumptions": [
+        "股息率由最新已公告分红与当日价格计算，若上游只提供已更新到观察日的估值字段则直接使用；分红政策变化可能使该字段具有低频更新成分。",
+        "PB<=0视为缺失，避免负净资产股票获得错误低估值高分。",
+        "不设行业、规模或指数成分限制；所有具备有效PB和股息率的股票按统一规则比较。",
+        "排名为同日横截面百分位，缺失股票不参与排名。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "Daily price-to-book ratio per stock; non-positive PB treated as missing.",
+            "Daily dividend yield per stock; missing if no dividend data."
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "[Table_Summary]  投资观点：1）新消费逐渐步入低基数期，预计茶饮节奏更快：推荐古茗。2）黄金珠宝兼具弹性与安全边际，推荐老铺黄金、周生生、菜百股份、六福集团、周大福等。3）推荐出口与教育等高景气持续验证的标的：学大教育、行动教育、安克创新、致欧科技、绿联科技、中国东方教育等。4）低 PB、高股息的防御标的以及超跌龙头：推荐百胜中国、名创优品、小商品城、江苏国泰。4）AI 赋能型：建议关注培育钻石，推荐康耐特光学、青木科技、孩子王、凯文教育、华凯易佰等。 "
+        },
+        {
+          "source_id": "report_s29",
+          "line_start": 65,
+          "line_end": 146,
+          "quote": "| 三级行业| 标的名称| 股票代码| 收盘价(元)| 市值| | 归母净利润(亿元)| | | PPD| | PB| 评级 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| | | | | (亿元)| 2025A| 2026E| 2027E| 2025A| 2026E| 2027E| 2025A|  |\n| 黄金珠宝| 周大福| 1929.HK| 12.96| 1,279| 90.04| 106.01| 116.89| 14| | | 4.8| 增持 |\n| | 周大生| 002867.SZ| 10.84| 118| 11.03| 12.39| 13.80| | T| | 1.8| 增持 |\n| | 潮宏基| 002345.SZ| 9.73| 86| 4.97| 7.93| 9.41| | n| | 23| 增持 |\n| | 老凤祥| 600612.SH| 33.06| 173| 17.55| 14.63| 15.25| o| 2| TT| 13| 谨慎增持 |\n| | 菜百股份| 605599.SH| 15.34| 119| 11.33| 9.66| 10.65| :| 12| | 2.6| 增持 |\n| | 豫园股份| 600655.SH| 4.54| 177| -48.97| 1.03| 6.32| :| im| | 0.6| 增持 |\n| | 中国黄金| 600916.SH| 7.95| 134| 2.75| 9.86| 11.21| 48| | | 19| 增持 |\n| | 飞亚达| 000026.SZ| 20.31| 2| 0.87| 1.43| 1.84| 3| | | 25| 增持 |\n| | 老铺黄金| 6181.HK| 397.80| 608| 48.68| 65.86| 71.28| !| | 9| 5.5| 增持 |\n| | 周生生| 0116.HK| 14.03| .| 17.17| 29.32| 32.56| | | | 0.7| 增持 |\n| | 六福集团| 0590.HK| 21.70| 127| 11.00| 20.46| 22.49| | | | 1.0| 增持 |\n| 电商| 东方甄选| 1797.HK| 24.54| 224| 0.06| 5.44| 6.08| 3727| | | 4.4| 增持 |\n| | 美团-W| 3690.HK| 78.90| 4.215| -233.55| -98.61| 142.65| -18| 43| | 28| 增持 |\n| | 小商品城| 600415.SH| 12.48| 684| 42.04| 50.09| 56.87| 16| 14| | 3.0| 增持 |\n| | 青木科技| 301110.SZ| 35.37| 46| 1.23| 2.18| 2.72| 9| | | 3.0| 增持 |\n| | 焦点科技| 002315.SZ| 25.68| 106| 5.04| 5.73| 7.38| | | | 3.9| 增持 |\n| | 致欧科技| 301376.SZ| 21.24| 85| 3.36| 4.88| 6.25| | | | | 增持 |\n| | 华凯易佰| 300592.SZ| 16.89| 66| 1.47| 2.82| 3.65| | | | | 增持 |\n| | 安克创新| 300866.SZ| 125.77| 740| 25.45| 32.43| 39.54| 2| | 19| 7.0| 增持 |\n| | 赛维时代| 301381.SZ| 23.86| 97| 2.83| 4.45| 5.67| 54| | | 35| 增持 |\n| | 绿联科技| 301606.SZ| 51.69| 214| 7.05| 10.20| 13.11| | | | 63| 增持 |\n| | 吉宏股份| 002803.SZ| 19.43| 89| 2.77| 3.64| 4.75| | | | 3.3| 增持 |\n| | 万物新生| RERE.N| 4.04| 0| 4.28| 6.64| 9.19| | | | 0.0| 增持 |\n| 超市百货| 家家悦| 603708.SH| 9.31| 5o| 2.01| 2.42| 2.85| 30| | | 25| 增持 |\n| | 永辉超市| 601933.SH| 3.09| 276| -25.52| 2.82| 5.52| -11| | 30| 14.8| 增持 |\n| | 步步高| 002251.SZ| 3.72| 100| 1.13| 5.82| 8.13| 89| | | 1.2| 增持 |\n| | 大商股份| 600694.SH| 14.19| 54| 4.91| 5.42| 6.31| n| | | 0.6| 增持 |\n| | 汇嘉时代| 603101.SH| 7.51| 35| 0.77| 1.18| 1.43| 46| 30| ￥| 23| 增持 |\n| | 重庆百货| 600729.SH| 19.22| 83| 10.45| 10.49| 10.94| | | | f| 增持 |\n| 专业连锁| 博士眼镜| 300622.SZ| 15.72| 50| 1.49| 1.56| 1.87| | | | 5.5| 增持 |\n| | 康耐特光学| 2276.HK| 44.78| 193| 5.58| 7.07| 9.06| 35| | | 9.0| 增持 |\n| | 苏美达| 600710.SH| 10.58| 138| 13.56| 15.09| 16.17| :| | | 1.6| 增持 |\n| | 江苏国泰| 002091.SZ| 7.72| 126| 12.94| 12.85| 13.36| 10| | 0| 0.8| 增持 |\n| | 怡亚通| 002183.SZ| 4.47| 116| -3.19| 1.88| 3.43| -36| 62| 34| 13| 增持 |\n| | 孩子王| 301078.SZ| 7.20| 91| 2.98| 5.31| 6.83| | | | 21| 增持 |\n| | 爱婴室| 603214.SH| 13.94| 10| 0.81| 1.67| 1.91| | | | io| 增持 |\n| | 呜呜很忙| 1768.HK| 428.20| 807| 23.29| 48.01| 63.48| | | | 10.0| 增持 |\n| | 名创优品| 9896.HK| 18.57| 195| 12.05| 27.73| 29.13| | | | 1.8| 增 |\n| | 途虎-W| 9690.HK| 12.00| 85| 4.20| 7.01| 8.32| | | .0| 17| 增持 |\n| | 爱施德| 002416.SZ| 9.49| 118| 3.74| 4.39| 5.04| | | 2| 2.0| 增持 |\n| 免税| 中国中免| 601888.SH| 52.48| 1,090| 35.86| 49.19| 56.74| 30| | | 2.0| 增持 |\n| | 珠免集团| 600185.SH| 4.58| 86| -10.29| 4.68| 6.28| -8| | | 81.7| 增持 |\n| | 王府井| 600859.SH| 9.86| 111| -0.40| 1.60| 1.70| -278| | | 0.6| 增持 |\n| 酒店| 锦江酒店| 600754.SH| 19.16| 204| 9.25| 12.11| 15.02| | | | 1| 增持 |\n| | 首旅酒店| 600258.SH| 11.75| 131| 8.11| 9.21| 10.25| | | | | 增持 |\n| | 华住集团-S| 1179.HK| 37.00| 992| 50.80| 51.35| 60.22| 官| | | | 增持 |\n| 餐饮| 同庆楼| 605108.SH| 12.90| 4| 1.02| 1.09| 1.40| | | | | 增持 |\n| | 海底捞| 6862.HK| 11.74| 566| 40.62| 44.82| 50.80| | | | | 增 |\n| | 九毛九| 9922.HK| 1.16| .| 0.58| 1.59| 2.87| 23| | | 0.4| 增持 |\n| | 广州酒家| 603043.SH| 13.85| 78| 4.88| 5.31| 5.78| 8| | | 20| 增持 |\n| | 百胜中国| 9987.HK| 352.40| 154| 9.29| 10.33| 11.20| | | | 0.4| 增持 |\n| | 蜜雪集团| 2097.HK| 209.80| 689| 58.87| 50.46| 54.37| | | | 2.8| 增持 |\n| | 古茗| 1364.HK| 26.10| 528| 25.75| 34.58| 42.74| | | | 9.1| 增 |\n| | 沪上阿姨| 2589.HK| 81.40| 74| 5.70| 5.95| 6.90| | | | 3.8| 增持 |\n| | 茶百道| 2555.HK| 4.26| 54.39| 8.33| 8.72| 9.52| | | | 14| 增持 |\n| | 小菜园| 0999.HK| 7.68| 78.17| 7.15| 5.56| 6.25| | | | 32| 鞋 |\n| | 达势股份| 1405.HK| 33.30| 37.92| 1.42| 1.96| 2.68| | | | | 增 |\n| | 锅圈| 2517.HK| 1.68| 39.81| 4.33| 5.52| 6.74| | | | | 增 |\n| | 特海国际| 9658.HK| 10.24| 8.49| 0.36| 0.31| 0.53| 2| | | 0.3| 增持 |\n| | 绿茶集团| 6831.HK| 5.26| 30.65| 4.86| 5.98| 7.30| | | | 7| 增持 |\n| | 瑞幸咖啡| LKNCY.0O| 36.16| 0.00| 36.00| 57.00| 68.08| | | | 0.0| 增持 |\n| 景区| 宋城演艺| 300144.SZ| 5.91| 154.18| 8.18| 9.29| 10.19| 15| | | 1.8| 增 |\n| | 黄山旅游| 600054.SH| 11.38| 83.00| 2.92| 3.54| 3.88| 2| | | 17| 增持 |\n| | 天目湖| 603136.SH| 9.28| 25.07| 0.95| 1.13| 1.19| 2| | | 1.8| 增持 |\n| | 长白山| 603099.SH| 39.81| 108.42| 1.29| 1.58| 174| 84| | 62| 2| 增持 |\n| | 九华旅游| 603199.SH| 34.11| 37.75| 2.13| 2.29| 3.05| is| Y| | 25| 增持 |\n| | 三特索道| 002159.SZ| 13.75| 24.38| 1.43| 1.70| 2.07| | | | 1| 增 |\n| | 三峡旅游| 002627.SZ| 7.14| 50.39| 0.64| 1.71| 2.30| 2| | | 1.6| 增持 |\n| | 峨眉山A| 000888.SZ| 10.32| 54.38| 2.20| 2.59| 2.90| 25| 21| i9| 2.0| 增持 |\n| OTA| 众信旅游| 002707.SZ| 5.53| 54.34| 0.07| 0.50| 0.80| 770| 109| 68| 6.1| 增持 |\n| | 同程旅行| 0780.HK| 12.05| 245.42| 23.71| 30.07| 36.00| 1| s| :| !| 增持 |\n| | 携程集团| 9961.HK| 359.20| 2,224.66| 318.39| 171.54| 187.26| | B| | i5| 增持 |\n| | 滴滴出行| DIDIY.OO| 3.69| 0.00| 9.93| -8.75| 64.99| | 0| | 0.0| 增持 |\n| 人力资源服务| 科锐国际| 300662.SZ| 20.63| 40.60| 3.14| 3.62| 4.25| is| | 10| 1.8| 增持 |\n| | 北京人力| 600861.SH| 12.68| 71.78| 11.70| 10.09| 11.16| 3| 女| 6| 1.0| 增持 |\n| | BOSS直聘| 2076.HK| 70.35| 588.91| 27.35| 31.01| 38.27| | 19| s| 2.9| 增持 |\n| 教育| 行动教育| 605098.SH| 55.90| 66.66| 3.20| 4.05| 4.65| | 16| i4| 6.6| 增持 |\n| | 学大教育| 000526.SZ| | | | | | | | | |  |\n请务必阅读正文之后的免责条款部分 2 of 7 "
+        },
+        {
+          "source_id": "report_s34",
+          "line_start": 164,
+          "line_end": 228,
+          "quote": "| 三级行业| 标的名称| 股票代码| 收盘价| 市值(亿| 股息率| | | 分红率| | | ROE|  |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| | | | (元)| 元| 20242025| 2026E| 2023| 2024| 2025| 2023| 2024| 2025 |\n| 钟表珠宝| 周生生| 0116.HK| 13.15| 88.31| 3.8%4.0%| | 40.4%| 42.1%| 38.2%| 8.4%| 6.5%| 12.8% |\n| 钟表珠宝| 周大生| 002867.SZ| 11.22| 121.79| | | 78.4%| 102.1%| 88.6%| 21.2%| 15.9%| 17.2%發 |\n| 钟表珠宝| 菜百股份| 605599.SH| 16.45| 127.94| | | 77.0%| 77.9%| 53.5%| 19.7%| 18.5%|  |\n| 钟表珠宝| 老凤祥| 600612.SH| 33.85| 146.44| | | 46.1%| 46.1%| 49.2%| 20.4%| 黑|  |\n| 钟表珠宝| 周大福| 1929.HK| 11.76| 1,160.65| | | 85.1%| 86.4%| 73.3%| 16.3%| 22.4%| 22.7% |\n| 钟表珠宝| 老铺黄金| 6181.HK| 354.30| 626.20| | | 0.0%66.6%| 74.1%| 78.0%| 34.9%| 54.2%| 64.8% |\n| 钟表珠宝钟表珠宝| 潮宏基六福集团| 002345.SZ0590.HK| 10.4020.64| 92.41121.17| | | 52.0%| 160.6%45.5%| 80.4%58.4%| 9.3%10.6%| 54%14.1%| 13.6%8.4% |\n| 钟表珠宝| 中国黄金| 600916.SH| 68.52| 143.14| | | 77.7%| 71.8%| 90.3%| 13.6%| | 3.8% |\n| 钟表珠宝| 飞亚达| 000026.SZ| 20.07| 76.22| | | 48.7%| 73.7%| 55.8%| 10.3%| |  |\n| 综合电商| 万物新生| RERE.N| 27.40| 60.13| | | 0.0%| 0.0%| 45.0%| | |  |\n| 专业连锁Ⅲ| 爱施德| 002416.SZ| 9.50| 117.73| | | 75.6%| 106.6%| 165.5%| | |  |\n| 专业连锁Ⅲ| 名创优品| 9896.HK| 18.37| 223.05| | | 39.2%| 45.7%| 46.9%| | |  |\n| | 鸣鸣很忙| 1768.HK| 384.74| 838.12| | | 0.0%| 0.0%| 0.0%| | |  |\n| 专业连锁Ⅲ| 爱婴室| 603214.SH| 13.87| 19.22| | | 46.3%| 50.0%| 6518| | |  |\n| 专业连锁Ⅲ| 博士眼镜| 300622.SZ| 14.83| 47.31| | | ¥81.7%| 45.7%| 41.4%| | |  |\n| 专业连锁Ⅲ| 孩子王| 301078.SZ| 7.40| 93.58| | | 52.6%| 46.7%| 31.6%| | |  |\n| 贸易ⅢI| 苏美达| 600710.SH| 10.72| 140.08| | | 41.9%| 42.0%| 40.0%| | |  |\n| 贸易ⅢI| 江苏国泰| 002091.SZ| 7.87| 128.10| | | 30.4%| 58.9%| 59.1%| | |  |\n| 贸易Ⅲ| 怡亚通| 002183.SZ| 4.55| 118.16| | | 36.8%| 29.4%| -8.1%| | |  |\n| 文化用品| 康耐特光学| 2276.HK| 39.36| 196.10| | | 26.1%| 29.9%| 31.0%| | | 25.8%193 |\n| 商业物业经营| 小商品城| 600415.SH| 12.46| 683.25| | | 41.0%| 58.9%| 65.2%| | |  |\n| 商业物业经营| 豫园股份| 600655.SH| 4.68| 182.11| | | 36.5%| 587.2%| 0.0%| | | -149% |\n| 品牌消费电子| 安克创新| 300866.SZ| 124.10| 723.42| | | 80.5%| 52.8%| | | |  |\n| 品牌消费电子| 绿联科技| 301606.SZ| 51.77| 214.80| | | 0.0%| 80.8%| | | |  |\n| 预加工食品| 锅图| 2517.HK| 1.49| 40.99| | | 59.7%| 88.9%| 9.0%| | |  |\n| 学历教育| 天立国际控股| 1773.HK| 0.94| 19.76| | | 30.8%| 30.3%| 80.6%| | |  |\n| 学历教育| 凯文教育| 002659.SZ| 4.58| 27.40| | | 0.0%| 0.0%| | | |  |\n| 人力资源服务| 北京人力| 600861.SH| 13.19| 74.67| | | 8.8%| 8.8%| | | | .9 |\n| 人力资源服务| 科锐国际| 300662.SZ| 20.21| 39.77| | | 4.0%| 7.8%| | | |  |\n| 人力资源服务| BOSS直聘| 2076.HK| 61.41| 578.99| | | 5.8%| 0.0%| | | | 15.7% |\n| 人工景区| 宋城演艺| 300144.SZ| 5.93| 154.71| | | -238.4%| 50.0%| 80.0%| | | 9.9% |\n| 自然景区| 峨眉山A| 000888.SZ| 10.32| 54.38| | | 46.3%| 56.1%| 55.1%| | |  |\n| 自然景区| 九华旅游| 603199.SH| 34.40| 38.07| | | 50.1%| 40.5%| 40.0%| | |  |\n| 自然景区| 天且湖| 603136.SH| 9.27| 25.04| | | 67.9%| 60.7%| 567| | |  |\n| 自然景区| 三特索道| 002159.SZ| 13.80| 24.47| | | 30.6%| 31.2%| | | |  |\n| 自然景区| 黄山旅游| 600054.SH| 11.44| 68.64| | | 36.0%| 39.8%| | | |  |\n| 自然景区汽车综合服务培训教育培训培训培训培训旅游旅游零售Ⅲ旅游零售Ⅲ跨境电商跨境电商跨境电商酒店酒店酒店烘焙食品| 长白山途虎-W中国东方教育行动教育华图山鼎东方甄选学大教育三峡旅游同程旅行众信旅游携程集团中国中免珠免集团焦点科技赛维时代华凯易佰首旅酒店锦江酒店华住集团-S广州酒家| 603099.SH9690.HK0667.HK605098.SH300492.SZ1797.HK000526.SZ002627.SZ0780.HK002707.SZ9961.HK601888.SH600185.SH002315.SZ301381.SZ300592.SZ600258.SH600754.SH1179.HK603043.SH| 39.7610.773.5056.5524.1321.6935.227.2410.495.59301.7153.354.8025.4323.3415.5112.4519.2532.4713.95| 108.2988.6777.6167.4466.43228.4942.9251.09247.0254.932,159.951,095.2890.48104.8894.8760.68139.02190.701,006.0778.91| | | 15.1%0.0%144.9%96.9%0.0%0.0%0.0%53.4%Ii泰AI器59.6%34.8%I49.6%| 15.1%0.0%90.5%99.5%67.6%0.0%0.0%58.6%0.8%118| 0.0%00%53.9%| | 25.1%| 22.0% |\n| 多业态零售| 大商股份| 600694.SH| 14.56| 55.15| | | 56.3%| 53.9%| | | |  |\n| 多业态零售| 重庆百货| 600729.SH| 1954| 86.06| | | 45.4%| 45.6%| | | |  |\n| 多业态零售| 汇嘉时代| 603101.SH| 7.67| 36.08| | | 74.5%| 39.9%| | | |  |\n| 电商服务| 青木科技| 301110.SZ| 35.00| 45.34| | | 76.1%| 81.8%| | | |  |\n| 成品家居| 致欧科技| 301376.SZ| 20.99| 84.48| | | 48.6%| 1| | | |  |\n| 超市| 家家悦| 603708.SH| 9.42| 60.13| | | 88.0%| 165.4%| | | |  |\n| 超市| 永辉超市| 601933.SH| 3.15| 281.14| | | | 0.0%| | | |  |\n| 超市| 步步高| 002251.SZ| 3.80| 102.17| | | | 0.0%| | | |  |\n| 餐饮| 绿茶集团| 6831.HK| 4.54| 30.58| | | | 0.0%| | | | 68.69 |\n| 餐饮| 茶百道| 2555.HK| 3.81| 56.24| | | | 62.6%| | | |  |\n| 餐饮| 小菜园| 0999.HK| 6.66| 78.31| | | | 64.6%| 69.9%| | |  |\n| 餐饮| 海底捞| 6862.HK| 10.52| 586.28| | | 88.3%| 92.0%| 86.0%| 47.4%| | 39.6% |\n| 餐饮| 古茗| 1364.HK| 23.01| 538.14| 00%| | 0.0%| 0.0%| 33.1%| -865.8%| | 78.8% |\n| 餐饮| 九毛九| 9922.HK| 1.00| 13.42| 13.9%| | 41.1%| 43.3%| 41.4%| 13.9%| | 1.8% |\n| 餐饮| 沪上阿姨| 2589.HK| 71.40| 75.12| 00%| | 0.0%| 0.0%| 35.1%| 64.5%| | 32.2% |\n| 餐饮| 百胜中国| 9987.HK| 304.47| 1,041.04| 0.8%| | 13.8%| 15.8%| 19.5%| 12.8%| | 167 |\n| 餐饮| 同庆楼| 605108.SH| 12.95| 33.67| 110| | 349| 31.2%| 00%| 14.4%| 48|  |\n| 餐饮| 蜜雪集团| 2097.HK| 183.03| 694.82| | | | 0.0%| 00%| 34.9%| |  |\n| 餐饮| 达势股份| 1405.HK| 29.82| 39.25| 880.0%| | | 0.0%| 0.0%| -1.9%| 蓝|  |\n| 餐饮| 特海国际| 9658.HK| 9.20| 59.85| 80.0%| | | 00%| 0.0%| 10.1%| | .7 |\n| 餐饮| 瑞幸咖啡| LKNCY.00| 245.20| 694.55| 0.0%| | | 0.0%| 0.0%| 34.9%| | 23.8% |\n| 本地生活服务ⅢI| 美团-W| 3690.HK| 0.00| 4,139.79| 0.0%| | | 0.0%| 0.0%| | | -14.4% |\n| 本地生活服务Ⅲ| 滴滴出行| DIDIY.OO| 25.02| 1,127.88| 0.0%| | 0.0%| 0.0%| 0.0%| | | 1.0% |\n| | | 600859.SH| | | 2.0%| | 31.9%| | | | |  |\n> 数据来源：Wind，国泰海通证券研究 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确低PB、高股息防御标的；低估值和高股息→下行保护/安全垫→市场波动中相对抗跌，传导清晰；PB和股息率随每日价格更新，可形成日频截面排序。",
+          "generalization": {
+            "core_mechanism": "低PB和高股息提供估值下行保护和股息安全垫，市场波动中相对抗跌。",
+            "generalized_logic": "全市场有有效PB和股息率数据的股票均可比较；不限于原文消费龙头，保留低PB、高股息条件。",
+            "removed_constraints": [
+              "解除原文列举公司限制",
+              "解除消费行业限制",
+              "解除指数成分限制"
+            ],
+            "retained_constraints": [
+              "必须有有效PB和股息率数据",
+              "低PB和高股息是必要条件",
+              "防御属性依赖股息可持续性"
+            ],
+            "proxies": [
+              "日频PB",
+              "日频股息率",
+              "分红率、分红公告"
+            ],
+            "daily_driver": "每日价格变动更新PB和股息率，分红公告更新股息预期。",
+            "cross_section": "个股PB、股息率、分红率和盈利稳定性不同。"
+          }
+        }
+      ],
+      "definition_sha256": "60f3599dd2d6994eab17620d5a476196da023707d7f8b3d735f02bdc69993300",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "LowPBHighDividendDefensive",
+            "entity": "A-share stocks with valid positive PB and valid dividend yield on the observation date.",
+            "family": "DefensiveValuation",
+            "logic": "原文判断低PB、高股息标的具备防御属性：低估值限制下行空间，高股息提供现金回报安全垫。该机制适用于所有具备有效估值和股息数据的股票，个股差异来自每日价格变化带来的PB与股息率横截面差异；不需要行业或指数成分限制。",
+            "formula": "rank(-PB) + rank(DIVIDEND_YIELD)",
+            "operators": {
+              "RANK": "Same-date cross-sectional percentile rank among all stocks with non-missing operand; ascending order, so larger operand receives larger rank; average ranks for ties; output in [0,1]; missing operand remains missing."
+            },
+            "inputs": {
+              "PB": "Each stock's daily price-to-book ratio, times, daily close; non-positive PB treated as missing.",
+              "DIVIDEND_YIELD": "Each stock's daily dividend yield, percent, based on latest announced dividends and current price as of the observation date; missing if no dividend data."
+            },
+            "daily_update_variables": [
+              "PB",
+              "DIVIDEND_YIELD"
+            ],
+            "daily_change_mechanism": "Daily price changes update PB and dividend yield, so the cross-sectional ranks and the combined defensive score change each trading day.",
+            "low_frequency_dependency": false,
+            "period": "Daily output on A-share trading days; current daily PB and dividend yield; no fixed holding window; pre-2020 records ignored; missing values remain missing.",
+            "comparison": "Cross-sectional sum of two percentile ranks: higher score means lower PB and higher dividend yield relative to all valid A-share stocks on the same date.",
+            "expected_direction": 1,
+            "assumptions": [
+              "股息率由最新已公告分红与当日价格计算，若上游只提供已更新到观察日的估值字段则直接使用；分红政策变化可能使该字段具有低频更新成分。",
+              "PB<=0视为缺失，避免负净资产股票获得错误低估值高分。",
+              "不设行业、规模或指数成分限制；所有具备有效PB和股息率的股票按统一规则比较。",
+              "排名为同日横截面百分位，缺失股票不参与排名。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "Daily price-to-book ratio per stock; non-positive PB treated as missing.",
+                  "Daily dividend yield per stock; missing if no dividend data."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "60f3599dd2d6994eab17620d5a476196da023707d7f8b3d735f02bdc69993300"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new",
+                  "s_price_div_dps"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_LowPBHighDividendDefensive(df):\n    \"\"\"\n    计算低PB高股息防御因子。\n\n    因子定义：\n        rank(-PB) + rank(DIVIDEND_YIELD)\n\n    其中：\n    - PB 使用 AShareEODDerivativeIndicator.s_val_pb_new；\n    - DIVIDEND_YIELD 使用 AShareEODDerivativeIndicator.s_price_div_dps；\n    - PB <= 0 视为缺失；\n    - 每个排名均为同日横截面百分位排名，忽略缺失值，并列使用平均秩；\n    - 最终仅保留同时具备有效正 PB 和有效股息率的股票；\n    - 仅输出 2020-01-01 起的 A 股交易日。\n\n    参数\n    ----\n    df : dict\n        键为 Wind 原始表名，值为对应原始记录的 DataFrame。\n\n    返回\n    ----\n    pandas.DataFrame\n        恰好包含 date、instrument、factor 三列，按日期和证券排序。\n    \"\"\"\n    required_columns = {\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_val_pb_new\",\n            \"s_price_div_dps\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查所需表和字段是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表: {table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"表 {table} 缺少列: {missing_cols}\")\n\n    # 独立工作表，避免修改传入数据\n    cal = df[\"AShareCalendar\"][required_columns[\"AShareCalendar\"]].copy()\n    ind = df[\"AShareEODDerivativeIndicator\"][\n        required_columns[\"AShareEODDerivativeIndicator\"]\n    ].copy()\n\n    # 交易日历处理\n    cal[\"trade_days\"] = pd.to_datetime(cal[\"trade_days\"], errors=\"coerce\").dt.normalize()\n    cal = cal.dropna(subset=[\"trade_days\"]).drop_duplicates(subset=[\"trade_days\"])\n    cal = cal[cal[\"trade_days\"] >= pd.Timestamp(\"2020-01-01\")]\n    cal = cal.sort_values(\"trade_days\").rename(columns={\"trade_days\": \"date\"})\n\n    if cal.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 日频估值与股息率数据处理\n    ind[\"trade_dt\"] = pd.to_datetime(ind[\"trade_dt\"], errors=\"coerce\").dt.normalize()\n    ind = ind.dropna(subset=[\"trade_dt\", \"s_info_windcode\"])\n    ind[\"s_info_windcode\"] = ind[\"s_info_windcode\"].astype(str).str.strip()\n    ind = ind[ind[\"s_info_windcode\"] != \"\"]\n\n    ind = ind.rename(\n        columns={\n            \"trade_dt\": \"date\",\n            \"s_info_windcode\": \"instrument\",\n            \"s_val_pb_new\": \"pb\",\n            \"s_price_div_dps\": \"div_yield\",\n        }\n    )\n\n    ind[\"pb\"] = pd.to_numeric(ind[\"pb\"], errors=\"coerce\")\n    ind[\"div_yield\"] = pd.to_numeric(ind[\"div_yield\"], errors=\"coerce\")\n\n    # 非有限值转为缺失\n    ind[\"pb\"] = ind[\"pb\"].where(ind[\"pb\"].abs() != float(\"inf\"))\n    ind[\"div_yield\"] = ind[\"div_yield\"].where(ind[\"div_yield\"].abs() != float(\"inf\"))\n\n    # 严格限定在交易日历覆盖的 A 股交易日\n    data = ind.merge(cal[[\"date\"]], on=\"date\", how=\"inner\")\n\n    if data.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 保证每个交易日和证券最多一行\n    data = data.drop_duplicates()\n    data = data.sort_values(\n        [\"date\", \"instrument\", \"pb\", \"div_yield\"], na_position=\"last\"\n    )\n    data = data.drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"first\")\n\n    # 至少保留一个操作数非缺失的记录，减少无意义行\n    data = data[data[\"pb\"].notna() | data[\"div_yield\"].notna()].copy()\n\n    # PB <= 0 视为缺失；rank(-PB) 中，-PB 越大代表 PB 越低\n    data[\"neg_pb_operand\"] = -data[\"pb\"].where(data[\"pb\"] > 0)\n    data[\"div_operand\"] = data[\"div_yield\"]\n\n    # 同日横截面百分位排名，忽略缺失值，并列使用平均秩\n    data[\"rank_neg_pb\"] = data.groupby(\"date\", sort=False)[\"neg_pb_operand\"].rank(\n        method=\"average\", ascending=True, pct=True\n    )\n    data[\"rank_div\"] = data.groupby(\"date\", sort=False)[\"div_operand\"].rank(\n        method=\"average\", ascending=True, pct=True\n    )\n\n    data[\"factor\"] = data[\"rank_neg_pb\"] + data[\"rank_div\"]\n\n    # 最终股票池：有效正 PB 且有效股息率，且两个排名均可得\n    valid = (\n        (data[\"pb\"] > 0)\n        & data[\"div_yield\"].notna()\n        & data[\"factor\"].notna()\n    )\n\n    result = data.loc[valid, [\"date\", \"instrument\", \"factor\"]].copy()\n    result[\"factor\"] = result[\"factor\"].where(result[\"factor\"].abs() != float(\"inf\"))\n    result = result.dropna(subset=[\"factor\"])\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return result[[\"date\", \"instrument\", \"factor\"]]",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_pb_new",
+              "s_price_div_dps"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_pb_new AS \"s_val_pb_new\",\n    w.s_price_div_dps AS \"s_price_div_dps\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "7_999112616_2880444365404158196.md",
+      "code_file": "LowPBHighDividendDefensive.py",
+      "sql_file": "LowPBHighDividendDefensive.sql"
+    },
+    {
+      "name": "OversoldLeaderRebound",
+      "entity": "A-share stocks with sufficient adjusted close history for the 60-trading-day return and valid daily market capitalization.",
+      "family": "ReversalLeader",
+      "logic": "原文判断超跌龙头具备反弹机会：龙头属性提供关注度和流动性基础，短期大幅下跌后估值和情绪修复带来反弹空间。个股差异来自自身60交易日累计跌幅和市值所代理的龙头地位；跌幅越大、市值越大的股票得分越高。",
+      "formula": "rank(-ts_return(ADJ_CLOSE, 60)) * rank(MKT_CAP)",
+      "operators": {
+        "RANK": "Same-date cross-sectional percentile rank among all stocks with non-missing operand; ascending order, so larger operand receives larger rank; average ranks for ties; output in [0,1]; missing operand remains missing.",
+        "TS_RETURN": "For each stock, compute simple cumulative return ADJ_CLOSE_t / ADJ_CLOSE_{t-60} - 1 using adjusted close over 60 trading days ending at the observation date; require 61 valid adjusted-close observations including the base, otherwise missing; no look-ahead."
+      },
+      "inputs": {
+        "ADJ_CLOSE": "Each stock's daily adjusted close price, CNY, daily after market close; used to compute the 60-trading-day cumulative return; missing if suspended, not listed, or insufficient history.",
+        "MKT_CAP": "Each stock's daily market capitalization, CNY, daily close; used as a continuous leader proxy; missing if not available."
+      },
+      "daily_update_variables": [
+        "ADJ_CLOSE",
+        "MKT_CAP"
+      ],
+      "daily_change_mechanism": "Each new trading day updates the 60-trading-day cumulative return and market capitalization, changing the cross-sectional oversold-leader score.",
+      "low_frequency_dependency": false,
+      "period": "Daily output on A-share trading days; 60-trading-day return window; daily market capitalization; pre-2020 records ignored; insufficient history remains missing.",
+      "comparison": "Product of two same-date percentile ranks: oversoldness measured by more negative 60-trading-day return, and leader proxy measured by larger market capitalization. Higher score means a larger-cap stock with a larger recent decline.",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文未给出超跌窗口，采用60个交易日作为季度级别的估值修复观察窗口，属于研究约定。",
+        "龙头地位用市值连续排序代理，不设固定市值阈值，避免任意截断；其余流动性或行业地位维度未纳入主定义。",
+        "超跌为负向累计收益，不区分基本面恶化导致的下跌；该因子仅检验价格修复机制。",
+        "停牌、未上市或历史价格不足导致ts_return缺失的股票不参与排名。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "Daily adjusted close price per stock for computing 60-trading-day cumulative return.",
+            "Missing or suspended prices remain missing; no look-ahead."
+          ]
+        },
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "Daily market capitalization per stock used as a continuous leader proxy.",
+            "Missing market capitalization remains missing."
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8",
+          "line_start": 19,
+          "line_end": 19,
+          "quote": "[Table_Summary]  投资观点：1）新消费逐渐步入低基数期，预计茶饮节奏更快：推荐古茗。2）黄金珠宝兼具弹性与安全边际，推荐老铺黄金、周生生、菜百股份、六福集团、周大福等。3）推荐出口与教育等高景气持续验证的标的：学大教育、行动教育、安克创新、致欧科技、绿联科技、中国东方教育等。4）低 PB、高股息的防御标的以及超跌龙头：推荐百胜中国、名创优品、小商品城、江苏国泰。4）AI 赋能型：建议关注培育钻石，推荐康耐特光学、青木科技、孩子王、凯文教育、华凯易佰等。 "
+        },
+        {
+          "source_id": "report_s29",
+          "line_start": 65,
+          "line_end": 146,
+          "quote": "| 三级行业| 标的名称| 股票代码| 收盘价(元)| 市值| | 归母净利润(亿元)| | | PPD| | PB| 评级 |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| | | | | (亿元)| 2025A| 2026E| 2027E| 2025A| 2026E| 2027E| 2025A|  |\n| 黄金珠宝| 周大福| 1929.HK| 12.96| 1,279| 90.04| 106.01| 116.89| 14| | | 4.8| 增持 |\n| | 周大生| 002867.SZ| 10.84| 118| 11.03| 12.39| 13.80| | T| | 1.8| 增持 |\n| | 潮宏基| 002345.SZ| 9.73| 86| 4.97| 7.93| 9.41| | n| | 23| 增持 |\n| | 老凤祥| 600612.SH| 33.06| 173| 17.55| 14.63| 15.25| o| 2| TT| 13| 谨慎增持 |\n| | 菜百股份| 605599.SH| 15.34| 119| 11.33| 9.66| 10.65| :| 12| | 2.6| 增持 |\n| | 豫园股份| 600655.SH| 4.54| 177| -48.97| 1.03| 6.32| :| im| | 0.6| 增持 |\n| | 中国黄金| 600916.SH| 7.95| 134| 2.75| 9.86| 11.21| 48| | | 19| 增持 |\n| | 飞亚达| 000026.SZ| 20.31| 2| 0.87| 1.43| 1.84| 3| | | 25| 增持 |\n| | 老铺黄金| 6181.HK| 397.80| 608| 48.68| 65.86| 71.28| !| | 9| 5.5| 增持 |\n| | 周生生| 0116.HK| 14.03| .| 17.17| 29.32| 32.56| | | | 0.7| 增持 |\n| | 六福集团| 0590.HK| 21.70| 127| 11.00| 20.46| 22.49| | | | 1.0| 增持 |\n| 电商| 东方甄选| 1797.HK| 24.54| 224| 0.06| 5.44| 6.08| 3727| | | 4.4| 增持 |\n| | 美团-W| 3690.HK| 78.90| 4.215| -233.55| -98.61| 142.65| -18| 43| | 28| 增持 |\n| | 小商品城| 600415.SH| 12.48| 684| 42.04| 50.09| 56.87| 16| 14| | 3.0| 增持 |\n| | 青木科技| 301110.SZ| 35.37| 46| 1.23| 2.18| 2.72| 9| | | 3.0| 增持 |\n| | 焦点科技| 002315.SZ| 25.68| 106| 5.04| 5.73| 7.38| | | | 3.9| 增持 |\n| | 致欧科技| 301376.SZ| 21.24| 85| 3.36| 4.88| 6.25| | | | | 增持 |\n| | 华凯易佰| 300592.SZ| 16.89| 66| 1.47| 2.82| 3.65| | | | | 增持 |\n| | 安克创新| 300866.SZ| 125.77| 740| 25.45| 32.43| 39.54| 2| | 19| 7.0| 增持 |\n| | 赛维时代| 301381.SZ| 23.86| 97| 2.83| 4.45| 5.67| 54| | | 35| 增持 |\n| | 绿联科技| 301606.SZ| 51.69| 214| 7.05| 10.20| 13.11| | | | 63| 增持 |\n| | 吉宏股份| 002803.SZ| 19.43| 89| 2.77| 3.64| 4.75| | | | 3.3| 增持 |\n| | 万物新生| RERE.N| 4.04| 0| 4.28| 6.64| 9.19| | | | 0.0| 增持 |\n| 超市百货| 家家悦| 603708.SH| 9.31| 5o| 2.01| 2.42| 2.85| 30| | | 25| 增持 |\n| | 永辉超市| 601933.SH| 3.09| 276| -25.52| 2.82| 5.52| -11| | 30| 14.8| 增持 |\n| | 步步高| 002251.SZ| 3.72| 100| 1.13| 5.82| 8.13| 89| | | 1.2| 增持 |\n| | 大商股份| 600694.SH| 14.19| 54| 4.91| 5.42| 6.31| n| | | 0.6| 增持 |\n| | 汇嘉时代| 603101.SH| 7.51| 35| 0.77| 1.18| 1.43| 46| 30| ￥| 23| 增持 |\n| | 重庆百货| 600729.SH| 19.22| 83| 10.45| 10.49| 10.94| | | | f| 增持 |\n| 专业连锁| 博士眼镜| 300622.SZ| 15.72| 50| 1.49| 1.56| 1.87| | | | 5.5| 增持 |\n| | 康耐特光学| 2276.HK| 44.78| 193| 5.58| 7.07| 9.06| 35| | | 9.0| 增持 |\n| | 苏美达| 600710.SH| 10.58| 138| 13.56| 15.09| 16.17| :| | | 1.6| 增持 |\n| | 江苏国泰| 002091.SZ| 7.72| 126| 12.94| 12.85| 13.36| 10| | 0| 0.8| 增持 |\n| | 怡亚通| 002183.SZ| 4.47| 116| -3.19| 1.88| 3.43| -36| 62| 34| 13| 增持 |\n| | 孩子王| 301078.SZ| 7.20| 91| 2.98| 5.31| 6.83| | | | 21| 增持 |\n| | 爱婴室| 603214.SH| 13.94| 10| 0.81| 1.67| 1.91| | | | io| 增持 |\n| | 呜呜很忙| 1768.HK| 428.20| 807| 23.29| 48.01| 63.48| | | | 10.0| 增持 |\n| | 名创优品| 9896.HK| 18.57| 195| 12.05| 27.73| 29.13| | | | 1.8| 增 |\n| | 途虎-W| 9690.HK| 12.00| 85| 4.20| 7.01| 8.32| | | .0| 17| 增持 |\n| | 爱施德| 002416.SZ| 9.49| 118| 3.74| 4.39| 5.04| | | 2| 2.0| 增持 |\n| 免税| 中国中免| 601888.SH| 52.48| 1,090| 35.86| 49.19| 56.74| 30| | | 2.0| 增持 |\n| | 珠免集团| 600185.SH| 4.58| 86| -10.29| 4.68| 6.28| -8| | | 81.7| 增持 |\n| | 王府井| 600859.SH| 9.86| 111| -0.40| 1.60| 1.70| -278| | | 0.6| 增持 |\n| 酒店| 锦江酒店| 600754.SH| 19.16| 204| 9.25| 12.11| 15.02| | | | 1| 增持 |\n| | 首旅酒店| 600258.SH| 11.75| 131| 8.11| 9.21| 10.25| | | | | 增持 |\n| | 华住集团-S| 1179.HK| 37.00| 992| 50.80| 51.35| 60.22| 官| | | | 增持 |\n| 餐饮| 同庆楼| 605108.SH| 12.90| 4| 1.02| 1.09| 1.40| | | | | 增持 |\n| | 海底捞| 6862.HK| 11.74| 566| 40.62| 44.82| 50.80| | | | | 增 |\n| | 九毛九| 9922.HK| 1.16| .| 0.58| 1.59| 2.87| 23| | | 0.4| 增持 |\n| | 广州酒家| 603043.SH| 13.85| 78| 4.88| 5.31| 5.78| 8| | | 20| 增持 |\n| | 百胜中国| 9987.HK| 352.40| 154| 9.29| 10.33| 11.20| | | | 0.4| 增持 |\n| | 蜜雪集团| 2097.HK| 209.80| 689| 58.87| 50.46| 54.37| | | | 2.8| 增持 |\n| | 古茗| 1364.HK| 26.10| 528| 25.75| 34.58| 42.74| | | | 9.1| 增 |\n| | 沪上阿姨| 2589.HK| 81.40| 74| 5.70| 5.95| 6.90| | | | 3.8| 增持 |\n| | 茶百道| 2555.HK| 4.26| 54.39| 8.33| 8.72| 9.52| | | | 14| 增持 |\n| | 小菜园| 0999.HK| 7.68| 78.17| 7.15| 5.56| 6.25| | | | 32| 鞋 |\n| | 达势股份| 1405.HK| 33.30| 37.92| 1.42| 1.96| 2.68| | | | | 增 |\n| | 锅圈| 2517.HK| 1.68| 39.81| 4.33| 5.52| 6.74| | | | | 增 |\n| | 特海国际| 9658.HK| 10.24| 8.49| 0.36| 0.31| 0.53| 2| | | 0.3| 增持 |\n| | 绿茶集团| 6831.HK| 5.26| 30.65| 4.86| 5.98| 7.30| | | | 7| 增持 |\n| | 瑞幸咖啡| LKNCY.0O| 36.16| 0.00| 36.00| 57.00| 68.08| | | | 0.0| 增持 |\n| 景区| 宋城演艺| 300144.SZ| 5.91| 154.18| 8.18| 9.29| 10.19| 15| | | 1.8| 增 |\n| | 黄山旅游| 600054.SH| 11.38| 83.00| 2.92| 3.54| 3.88| 2| | | 17| 增持 |\n| | 天目湖| 603136.SH| 9.28| 25.07| 0.95| 1.13| 1.19| 2| | | 1.8| 增持 |\n| | 长白山| 603099.SH| 39.81| 108.42| 1.29| 1.58| 174| 84| | 62| 2| 增持 |\n| | 九华旅游| 603199.SH| 34.11| 37.75| 2.13| 2.29| 3.05| is| Y| | 25| 增持 |\n| | 三特索道| 002159.SZ| 13.75| 24.38| 1.43| 1.70| 2.07| | | | 1| 增 |\n| | 三峡旅游| 002627.SZ| 7.14| 50.39| 0.64| 1.71| 2.30| 2| | | 1.6| 增持 |\n| | 峨眉山A| 000888.SZ| 10.32| 54.38| 2.20| 2.59| 2.90| 25| 21| i9| 2.0| 增持 |\n| OTA| 众信旅游| 002707.SZ| 5.53| 54.34| 0.07| 0.50| 0.80| 770| 109| 68| 6.1| 增持 |\n| | 同程旅行| 0780.HK| 12.05| 245.42| 23.71| 30.07| 36.00| 1| s| :| !| 增持 |\n| | 携程集团| 9961.HK| 359.20| 2,224.66| 318.39| 171.54| 187.26| | B| | i5| 增持 |\n| | 滴滴出行| DIDIY.OO| 3.69| 0.00| 9.93| -8.75| 64.99| | 0| | 0.0| 增持 |\n| 人力资源服务| 科锐国际| 300662.SZ| 20.63| 40.60| 3.14| 3.62| 4.25| is| | 10| 1.8| 增持 |\n| | 北京人力| 600861.SH| 12.68| 71.78| 11.70| 10.09| 11.16| 3| 女| 6| 1.0| 增持 |\n| | BOSS直聘| 2076.HK| 70.35| 588.91| 27.35| 31.01| 38.27| | 19| s| 2.9| 增持 |\n| 教育| 行动教育| 605098.SH| 55.90| 66.66| 3.20| 4.05| 4.65| | 16| i4| 6.6| 增持 |\n| | 学大教育| 000526.SZ| | | | | | | | | |  |\n请务必阅读正文之后的免责条款部分 2 of 7 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以‘超跌龙头’作为推荐类别，隐含超跌→估值/情绪修复→反弹的传导；日频累计跌幅可直接构造，个股跌幅和龙头地位形成截面差异。",
+          "generalization": {
+            "core_mechanism": "龙头股短期超跌后，估值和情绪修复带来反弹。",
+            "generalized_logic": "适用于满足龙头条件的股票；用日频累计跌幅或相对行业超额跌幅识别超跌，不限于原文消费龙头。",
+            "removed_constraints": [
+              "解除原文列举公司限制",
+              "解除消费行业限制"
+            ],
+            "retained_constraints": [
+              "必须满足龙头条件（市值、流动性或行业地位）",
+              "必须有超跌条件",
+              "反弹机制依赖价格修复"
+            ],
+            "proxies": [
+              "20/60/120日累计收益或相对行业超额跌幅",
+              "市值排名、成交额、换手率"
+            ],
+            "daily_driver": "每日收盘价和成交数据更新累计跌幅和流动性。",
+            "cross_section": "个股累计跌幅、龙头地位、流动性和基本面状态不同。"
+          }
+        }
+      ],
+      "definition_sha256": "f60ff48ac54e74c243cf163ef622f7b7cf56e677c5d0c8571822ef9e6522f663",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "OversoldLeaderRebound",
+            "entity": "A-share stocks with sufficient adjusted close history for the 60-trading-day return and valid daily market capitalization.",
+            "family": "ReversalLeader",
+            "logic": "原文判断超跌龙头具备反弹机会：龙头属性提供关注度和流动性基础，短期大幅下跌后估值和情绪修复带来反弹空间。个股差异来自自身60交易日累计跌幅和市值所代理的龙头地位；跌幅越大、市值越大的股票得分越高。",
+            "formula": "rank(-ts_return(ADJ_CLOSE, 60)) * rank(MKT_CAP)",
+            "operators": {
+              "RANK": "Same-date cross-sectional percentile rank among all stocks with non-missing operand; ascending order, so larger operand receives larger rank; average ranks for ties; output in [0,1]; missing operand remains missing.",
+              "TS_RETURN": "For each stock, compute simple cumulative return ADJ_CLOSE_t / ADJ_CLOSE_{t-60} - 1 using adjusted close over 60 trading days ending at the observation date; require 61 valid adjusted-close observations including the base, otherwise missing; no look-ahead."
+            },
+            "inputs": {
+              "ADJ_CLOSE": "Each stock's daily adjusted close price, CNY, daily after market close; used to compute the 60-trading-day cumulative return; missing if suspended, not listed, or insufficient history.",
+              "MKT_CAP": "Each stock's daily market capitalization, CNY, daily close; used as a continuous leader proxy; missing if not available."
+            },
+            "daily_update_variables": [
+              "ADJ_CLOSE",
+              "MKT_CAP"
+            ],
+            "daily_change_mechanism": "Each new trading day updates the 60-trading-day cumulative return and market capitalization, changing the cross-sectional oversold-leader score.",
+            "low_frequency_dependency": false,
+            "period": "Daily output on A-share trading days; 60-trading-day return window; daily market capitalization; pre-2020 records ignored; insufficient history remains missing.",
+            "comparison": "Product of two same-date percentile ranks: oversoldness measured by more negative 60-trading-day return, and leader proxy measured by larger market capitalization. Higher score means a larger-cap stock with a larger recent decline.",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出超跌窗口，采用60个交易日作为季度级别的估值修复观察窗口，属于研究约定。",
+              "龙头地位用市值连续排序代理，不设固定市值阈值，避免任意截断；其余流动性或行业地位维度未纳入主定义。",
+              "超跌为负向累计收益，不区分基本面恶化导致的下跌；该因子仅检验价格修复机制。",
+              "停牌、未上市或历史价格不足导致ts_return缺失的股票不参与排名。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "Daily adjusted close price per stock for computing 60-trading-day cumulative return.",
+                  "Missing or suspended prices remain missing; no look-ahead."
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "Daily market capitalization per stock used as a continuous leader proxy.",
+                  "Missing market capitalization remains missing."
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "f60ff48ac54e74c243cf163ef622f7b7cf56e677c5d0c8571822ef9e6522f663"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_OversoldLeaderRebound(df):\n    \"\"\"\n    计算 OversoldLeaderRebound 因子。\n\n    因子公式：\n        rank(-ts_return(ADJ_CLOSE, 60)) * rank(MKT_CAP)\n\n    其中：\n        ts_return(ADJ_CLOSE, 60) = ADJ_CLOSE_t / ADJ_CLOSE_{t-60} - 1\n        且要求截至观察日包含基期的 61 个交易日调整收盘价均有效。\n\n    截面 rank 按交易日分别计算，升序、平均并列排名、缺失保持缺失，\n    使用百分位排名（pct=True）。最终仅输出 2020-01-01 起的 A 股交易日。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_adjclose\"],\n        \"AShareEODDerivativeIndicator\": [\"s_info_windcode\", \"trade_dt\", \"s_val_mv\"],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表与字段是否齐备\n    if not isinstance(df, dict):\n        raise TypeError(\"df 必须是字典，键为原始表名，值为对应 DataFrame。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少原始表：{table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise KeyError(f\"表 {table} 缺少字段：{missing_cols}\")\n\n    # 使用独立工作表，保持传入数据不变\n    prices = df[\"AShareEODPrices\"][required_columns[\"AShareEODPrices\"]].copy()\n    mcap = df[\"AShareEODDerivativeIndicator\"][required_columns[\"AShareEODDerivativeIndicator\"]].copy()\n    calendar = df[\"AShareCalendar\"][required_columns[\"AShareCalendar\"]].copy()\n\n    # 日期与数值类型处理\n    prices[\"trade_dt\"] = pd.to_datetime(prices[\"trade_dt\"], errors=\"coerce\")\n    mcap[\"trade_dt\"] = pd.to_datetime(mcap[\"trade_dt\"], errors=\"coerce\")\n    calendar[\"trade_days\"] = pd.to_datetime(calendar[\"trade_days\"], errors=\"coerce\")\n\n    prices[\"s_dq_adjclose\"] = pd.to_numeric(prices[\"s_dq_adjclose\"], errors=\"coerce\")\n    mcap[\"s_val_mv\"] = pd.to_numeric(mcap[\"s_val_mv\"], errors=\"coerce\")\n\n    # 清理关键字段缺失的记录\n    prices = prices.dropna(subset=[\"trade_dt\", \"s_info_windcode\"])\n    mcap = mcap.dropna(subset=[\"trade_dt\", \"s_info_windcode\"])\n    calendar = calendar.dropna(subset=[\"trade_days\"])\n\n    prices_valid = prices.dropna(subset=[\"s_dq_adjclose\"])\n    mcap_valid = mcap.dropna(subset=[\"s_val_mv\"])\n\n    trade_days = calendar[\"trade_days\"].drop_duplicates().sort_values().reset_index(drop=True)\n\n    empty_result = pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n    if trade_days.empty or prices_valid.empty or mcap_valid.empty:\n        return empty_result\n\n    # 确定数据的最晚日期，用于限定输出范围\n    data_dates = pd.concat(\n        [prices_valid[\"trade_dt\"], mcap_valid[\"trade_dt\"]],\n        ignore_index=True,\n    ).dropna()\n    if data_dates.empty:\n        return empty_result\n\n    max_data_date = data_dates.max()\n\n    # 将个股日频数据对齐到 A 股交易日历\n    adj_close = prices_valid.pivot_table(\n        index=\"trade_dt\",\n        columns=\"s_info_windcode\",\n        values=\"s_dq_adjclose\",\n        aggfunc=\"mean\",\n    ).sort_index()\n    adj_close = adj_close.reindex(trade_days)\n\n    market_cap = mcap_valid.pivot_table(\n        index=\"trade_dt\",\n        columns=\"s_info_windcode\",\n        values=\"s_val_mv\",\n        aggfunc=\"mean\",\n    ).sort_index()\n    market_cap = market_cap.reindex(trade_days)\n\n    if adj_close.shape[1] == 0 or market_cap.shape[1] == 0:\n        return empty_result\n\n    # 计算 60 交易日累计收益：ADJ_CLOSE_t / ADJ_CLOSE_{t-60} - 1\n    # 要求包含基期在内的 61 个交易日调整收盘价均有效。\n    base_adj_close = adj_close.shift(60)\n    valid_count = adj_close.rolling(window=61, min_periods=61).count()\n    ts_return = adj_close / base_adj_close - 1.0\n    ts_return = ts_return.where(\n        (valid_count == 61) & adj_close.notna() & base_adj_close.notna(),\n        float(\"nan\"),\n    )\n    ts_return = ts_return.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n\n    # 截面百分位排名：升序，平均并列排名，缺失保持缺失。\n    # rank(-ts_return)：累计跌幅越大（收益越负），-ts_return 越大，排名越高。\n    rank_oversold = (-ts_return).rank(\n        axis=1,\n        method=\"average\",\n        pct=True,\n        na_option=\"keep\",\n    )\n    rank_mcap = market_cap.rank(\n        axis=1,\n        method=\"average\",\n        pct=True,\n        na_option=\"keep\",\n    )\n\n    factor = rank_oversold * rank_mcap\n    factor = factor.replace([float(\"inf\"), float(\"-inf\")], float(\"nan\"))\n    factor.index.name = \"date\"\n\n    # 仅保留同时具备价格表和市值表记录的证券，作为可计算因子的证券范围。\n    price_instruments = set(adj_close.columns)\n    mcap_instruments = set(market_cap.columns)\n    common_instruments = sorted(price_instruments & mcap_instruments)\n    if not common_instruments:\n        return empty_result\n\n    # 每个证券的首末有效观测日：使用价格或市值任一有效记录确定范围。\n    # 范围内保留每个 A 股交易日，缺失输入保持 NaN。\n    common_price_dates = prices_valid.loc[\n        prices_valid[\"s_info_windcode\"].isin(common_instruments),\n        [\"s_info_windcode\", \"trade_dt\"],\n    ]\n    common_mcap_dates = mcap_valid.loc[\n        mcap_valid[\"s_info_windcode\"].isin(common_instruments),\n        [\"s_info_windcode\", \"trade_dt\"],\n    ]\n    inst_dates = pd.concat(\n        [common_price_dates, common_mcap_dates],\n        ignore_index=True,\n    ).dropna()\n\n    if inst_dates.empty:\n        return empty_result\n\n    inst_ranges = (\n        inst_dates.groupby(\"s_info_windcode\")[\"trade_dt\"]\n        .agg(first_date=\"min\", last_date=\"max\")\n        .reset_index()\n        .rename(columns={\"s_info_windcode\": \"instrument\"})\n    )\n\n    # 2020-01-01 起的交易日\n    start_date = pd.Timestamp(\"2020-01-01\")\n    output_dates = trade_days[\n        (trade_days >= start_date) & (trade_days <= max_data_date)\n    ]\n    if output_dates.empty:\n        return empty_result\n\n    # 构造证券在其首末观测日之间的日频面板\n    calendar_out = pd.DataFrame({\"date\": output_dates.tolist()})\n    panel = inst_ranges.merge(calendar_out, how=\"cross\")\n    panel = panel[\n        (panel[\"date\"] >= panel[\"first_date\"])\n        & (panel[\"date\"] <= panel[\"last_date\"])\n    ][[\"date\", \"instrument\"]]\n\n    if panel.empty:\n        return empty_result\n\n    # 将宽表因子转换为长表，并与日频面板合并\n    factor_long = (\n        factor.loc[output_dates.tolist(), common_instruments]\n        .reset_index()\n        .melt(\n            id_vars=\"date\",\n            var_name=\"instrument\",\n            value_name=\"factor\",\n        )\n    )\n\n    out = panel.merge(\n        factor_long,\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n    )\n    out = out[[\"date\", \"instrument\", \"factor\"]]\n    out = out.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_val_mv"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_val_mv AS \"s_val_mv\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "7_999112616_2880444365404158196.md",
+      "code_file": "OversoldLeaderRebound.py",
+      "sql_file": "OversoldLeaderRebound.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "1d07049f2e5c29449d758c21e2825b9916b378074768e39f5f800f09dff5e0f2",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T112225_789235Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "1d07049f2e5c29449d758c21e2825b9916b378074768e39f5f800f09dff5e0f2",
+    "source_line_count": 424,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 5,
+    "Semantic_Review": 5,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "7_999112616_2880444365404158196.md",
+  "source_index": 437
+}

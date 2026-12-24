@@ -1,0 +1,194 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  87_eef4e9aa9822000_1895788397544091642.md
+研报编号  469 / 500
+开始时间  2026-12-19 19:17:28
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[19:17:28] 原文读取完成  7,332 字符（全文读取）
+[19:18:24] Discover  进入审核 13 个
+[19:22:07] Generalize_Review  审核通过 10 个
+[19:24:24] Quantify  完成量化 5 个
+
+最终因子
+  01. OffshoreProductMilestone
+  02. OrderBacklogMomentum
+  03. ProjectDelayRisk
+  04. ProjectTransferIncomeIntensity
+  05. RenewableProjectPipelineGrowth
+
+  [阶段耗时] 一、投资逻辑挖掘  416.02 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 5 个因子
+
+[通过] 第 1 组 · 2 个因子 · 3 张表
+  因子：OffshoreProductMilestone, OrderBacklogMomentum
+  表名：AShareCompanyfilings, AShareMajorEvent, AShareTTMAndMRQ
+
+[通过] 第 2 组 · 2 个因子 · 2 张表
+  因子：ProjectDelayRisk, RenewableProjectPipelineGrowth
+  表名：AShareCompanyfilings, AShareMajorEvent
+
+[通过] 第 3 组 · 1 个因子 · 2 张表
+  因子：ProjectTransferIncomeIntensity
+  表名：AShareEquityTransfer, AShareTTMAndMRQ
+
+[自动分组] 5 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 2 个因子
+
+  OffshoreProductMilestone
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareCompanyfilings、AShareTTMAndMRQ
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  OrderBacklogMomentum
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareCompanyfilings、AShareTTMAndMRQ
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 2 个因子
+
+  ProjectDelayRisk
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareCompanyfilings
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  RenewableProjectPipelineGrowth
+    [方案 1/3] Quantify ✓
+      候选表：AShareMajorEvent、AShareCompanyfilings
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  ProjectTransferIncomeIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareEquityTransfer、AShareMajorEvent、AShareTTMAndMRQ
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."SUMMARY": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案因Oracle报错ORA-00904: "W"."SUMMARY": invalid identifier失败，原因是AShareEquityTransfer的摘要字段不可用。本方案删除该无效摘要字段，改用AShareEquityTransfer中的目标公司、交易进度、是否完成/过户标记、转让股权比例或转让股數以及交易对价字段识别项目股权转让事件并提取PROJECT_TRANSFER_AMOUNT；总资产分母保持AShareTTMAndMRQ口径。因子名称、candidate_0005和经济机制不变。
+      候选表：AShareEquityTransfer、AShareTTMAndMRQ
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."TRADE_RESULT": invalid identifier
+
+    [方案 3/3] Quantify ✓
+      调整：方案1因AShareEquityTransfer的摘要字段在Oracle预检中无效而失败，方案2因交易结果字段在Oracle预检中无效而失败。本方案保持因子名称ProjectTransferIncomeIntensity、candidate_0005和经济机制不变，彻底移除这两个无效字段；改用AShareEquityTransfer中经Wind_Mapping可用的目标公司、公告日期、转让比例/转让股数、交易进度、是否转让/完成标记和交易对价字段识别项目公司股权转让事件并提取人民币对价，分母继续使用AShareTTMAndMRQ的最新可得MRQ总资产。公式、窗口和比较口径不变，但物理实现路径改为不依赖摘要和交易结果字段。
+      候选表：AShareEquityTransfer、AShareTTMAndMRQ
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 5 个因子｜首方案通过 4｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 266.51 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/5] OffshoreProductMilestone
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+  [跳过] OffshoreProductMilestone  字段映射  ReviewBlocked: AShareTTMAndMRQ 中的 s_fa_or_ttm 是 TTM/MRQ 类型标志而非营业收入金额，代码将其 pd.to_numeric 后作为分母 ttm_revenue，会得到 NaN 或错误量纲，等于分母整体缺失。需补充/明确真实的 TTM 营业收入金额原始字段并据此计算。
+  因子耗时  219.88 秒
+
+[因子 2/5] OrderBacklogMomentum
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] OrderBacklogMomentum  Python 生成  语义评价，详见 factor.json
+  因子耗时  770.44 秒
+
+[因子 3/5] ProjectDelayRisk
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] ProjectDelayRisk  Python 生成  语义评价，详见 factor.json
+  因子耗时  1975.22 秒
+
+[因子 4/5] ProjectTransferIncomeIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] ProjectTransferIncomeIntensity  Python 生成  语义评价，详见 factor.json
+  因子耗时  1954.99 秒
+
+[因子 5/5] RenewableProjectPipelineGrowth
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] RenewableProjectPipelineGrowth  Python 生成  语义评价，详见 factor.json
+  因子耗时  1393.41 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  6314.00 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 13  审核通过 10  量化 5
+  代码生成    保存 0  跳过 1  失败 4
+  因子计算    无已保存因子
+  Token用量   输入 348,488  输出 1,062,313  合计 1,410,801
+  总耗时      6996.58 秒
+================================================================

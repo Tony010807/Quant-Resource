@@ -1,0 +1,102 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056301_20260831_8601902722950329414.md
+研报编号  107 / 500
+开始时间  2026-12-17 19:57:13
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[19:57:13] 原文读取完成  7,816 字符（全文读取）
+[19:58:03] Discover  进入审核 9 个
+[19:59:52] Generalize_Review  审核通过 2 个
+[20:01:30] Quantify  完成量化 2 个
+
+最终因子
+  01. CommodityPriceNetExposure
+  02. WeatherDisruptionConstructionExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  257.02 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+
+  [通过] CommodityPriceNetExposure
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareIndustriesCode
+
+  [未通过] WeatherDisruptionConstructionExposure
+         → 未匹配到表
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  CommodityPriceNetExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：OIL_PRICE：wind_catalog 中未找到日频布伦特原油价格或收盘价字段，无法计算20个交易日原油价格收益。；COPPER_PRICE：wind_catalog 中未找到日频LME铜价格或收盘价字段，无法计算20个交易日铜价收益。；RAW_MATERIAL_COST：wind_catalog 中未找到营业成本按成本要素拆分的原材料成本金额字段；AShareIncome 仅提供营业成本/营业总成本等合计数，AShareSalesSegment 仅提供主营业务成本按项目，无法重建原材料成本。；COMMODITY_RELATED_REVENUE：AShareSalesSegment 虽提供主营业务收入按项目，但缺少商品相关业务分类标识及与总营收同报告期口径的公告日字段，无法按定义识别商品相关业务收入。；因上述必要输入缺失，无法构建 CommodityPriceNetExposure 公式。
+
+    [方案 2/3] Quantify ✓
+      调整：Direct daily oil/copper prices and raw-material cost breakdown are not mapped in the available Wind tables. The reconstruction keeps the net commodity-price exposure mechanism but changes the physical implementation: commodity revenue exposure is proxied by membership in upstream commodity-producing Wind industries; input-cost exposure is proxied by operating cost / total operating revenue from AShareIncome; the daily commodity shock is proxied by the equal-weight daily return of commodity-produ…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  WeatherDisruptionConstructionExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：REGIONAL_EXTREME_WEATHER_INDICATOR：wind_catalog 中未找到按省份/地区的日频极端天气或气象预警指标字段，无法识别每日受影响的施工区域。；REGIONAL_CONSTRUCTION_REVENUE：AShareSalesSegment 仅提供主营业务收入按项目，未提供省份/地区代码或建筑业务标识，无法将区域建筑收入与日频天气指标按地区关联。；TOTAL_CONSTRUCTION_REVENUE：wind_catalog 中未找到按建筑业务口径的总收入字段；AShareIncome 仅有营业总收入/营业收入，无法确认建筑业务总收入。；因上述必要输入缺失，无法构建 WeatherDisruptionConstructionExposure 公式。
+
+    [方案 2/3] Quantify ✗
+      原因：Previous plan required regional daily severe-weather indicators and regional construction revenue. A possible alternative exposure mapping is company registered province from AShareDescription plus construction revenue share from AShareSalesSegment/Income, but the available Wind capabilities provide no daily province-level extreme-weather, precipitation, or warning field. Without that daily observation, the weather-disruption shock cannot be observed and the signal would degenerate into a generi…
+    [跳过] 2 个量化方案均无法匹配
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 1｜跳过 1｜失败 0
+[阶段耗时] 185.36 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] CommodityPriceNetExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] CommodityPriceNetExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  832.35 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  832.41 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 9  审核通过 2  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 196,306  输出 222,510  合计 418,816
+  总耗时      1274.79 秒
+================================================================

@@ -1,0 +1,334 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 9,
+    "started": 1797675897.147823,
+    "tokens": "输入 74,051  输出 115,798  合计 189,849"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "顺丰同城盈利预测与目标价修正",
+      "mechanism": "1H26经调整净利润略低于预期，主因最后一公里收入放缓；公司据此下调26/27年经调整净利润预测，并下调目标价。盈利预测下修是负面信号，但下调后目标价仍较现价有上行空间，维持跑赢行业评级。",
+      "causal_chain": "最后一公里收入放缓 → 1H26经调整净利润略低于预期 → 下调26/27年经调整净利润预测6%/11% → 目标价下调35%至11.5港币 → 短期盈利修正压力；目标价较现价有43%上行空间 → 维持跑赢行业。",
+      "observable_variables": [
+        "1H26经调整净利润与预期差",
+        "最后一公里收入增速",
+        "经调整净利润预测变化",
+        "营业收入预测调整幅度",
+        "目标价变化",
+        "目标价相对现价上行空间"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s32"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "最后一公里收入放缓导致盈利低于预期并下调经调整净利润预测，形成负向盈利修正压力，具备从基本面放缓到盈利预测下修的投资传导；每日一致预期净利润/营收修正可提供日频新增观测，且可在有分析师覆盖的股票间形成同日修正幅度差异。目标价和评级属于分析师观点，应剔除，仅保留盈利修正机制。",
+      "generalization": {
+        "core_mechanism": "收入放缓或盈利低于预期导致经调整净利润预测下修，形成负向盈利修正压力，进而压制短期预期收益。",
+        "generalized_logic": "对具备分析师覆盖的股票，可用每日一致预期净利润或营收的向下修正幅度构造盈利修正因子；修正越负，短期预期收益越低。",
+        "removed_constraints": [
+          "解除顺丰同城单一公司、港股代码和目标价11.5港币等案例限制；目标价与跑赢行业评级属于分析师观点，不作为原始变量。",
+          "解除最后一公里业务专属口径，保留收入放缓→盈利下修的一般传导。"
+        ],
+        "retained_constraints": [
+          "必须存在可观测的盈利预测下修或收入/利润低于预期的基本面信息；日频一致预期须真实更新，不能插值或机械衰减。",
+          "需区分一次性项目与经营下修，避免把公允价值或股份支付等非经营项误当盈利修正。"
+        ],
+        "proxies": [
+          "每日一致预期EPS/净利润修正幅度；局限是覆盖度、分析师滞后和样本选择偏差。",
+          "营收预测修正作为辅助代理；局限是收入下修未必等比例传导至利润。"
+        ],
+        "daily_driver": "每日新增的分析师一致预期净利润/营收修正及业绩公告后的预期差。",
+        "cross_section": "同一日内不同股票因基本面放缓程度不同而出现盈利预测下修幅度差异，下修幅度更大的股票预期收益更低。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "即时零售需求保持韧性、渗透率提升与流量渠道多极化，使第三方即配履约需求增长；公司凭借第三方中立性、精细化商圈网络运营能力及运力网络灵活性，有望持续获取KA商家订单，带动同城配送订单量和To B收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "即时零售渗透率提升带动第三方即配需求、公司凭中立性和商圈网络获取KA订单，属于可解释的收入增长机制；但订单量、To B收入、商超收入、KA订单量等均为季度/定期披露或公司专属运营数据，缺乏真实日频来源，无法构造每日新增观测，也不能形成同日个股可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "To C业务与顺丰速运业务生态协同，拓展高品质服务场景，推动To C收入稳健增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "与顺丰速运生态协同拓展To C高品质场景并推动收入增长，具备投资含义；但面向消费者配送收入、协同场景数、高品质订单量均为低频或公司专属信息，无日频公开来源，且协同关系高度依赖特定集团生态，难以形成通用同日截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "电商退换货件占比减少导致最后一公里收入增速放缓；与顺丰集团多场景网络融通、拓宽产品矩阵后，收入有望随在顺丰集团大网中的渗透率提升而增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "电商退换货件占比下降拖累最后一公里收入，以及顺丰集团网络融通提升渗透率，构成收入与盈利修正机制；但最后一公里收入、退换货件占比、大网渗透率等均为低频或公司专属数据，缺乏日频观测，无法构造每日新增信号和同日个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "骑手拉新成本下降缓解履约成本压力，推动毛利率修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "骑手拉新成本下降缓解履约成本压力并推动毛利率修复，属于成本端盈利机制；但骑手拉新成本、毛利率、外包成本占比等为季度或公司披露数据，无真实日频来源，不能形成每日新增观测和同日截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "订单规模增长、轻资产运营模式以及AI赋能组织提效，推动销售、管理和研发费用占收入比下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "订单规模增长、轻资产运营和AI提效推动费用率下降，具备盈利弹性逻辑；但销售/管理/研发费用占收入比、订单规模、AI提效等均为低频或难以日频观测的变量，无法构造每日新增信号和同日个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "全场景业务模式覆盖多元配送场景，年活跃商户和月活跃骑手增长形成网络效应与规模效应，提升订单获取和履约能力，支撑收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "年活跃商户和月活跃骑手增长形成网络效应与规模效应，进而支撑订单和收入，属于平台型投资逻辑；但年活跃商户、月活跃骑手、订单量等为年度/月度或公司专属数据，缺乏日频来源，不能形成每日新增观测和同日截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "净利润包含投资标的公允价值溢价，经调整净利润还包含股份支付，导致净利润增速与经调整净利润增速差异较大；经调整净利润更能反映经营盈利质量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "区分投资标的公允价值溢价、股份支付与经调整净利润，可反映盈利质量，具备一定投资含义；但相关变量来自定期财报，净利润、经调整净利润、非经常性损益占比等均为低频数据，无日频来源，无法构造每日新增信号和同日个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "现价对应26/27年12/7倍经调整P/E，目标价对应17/10倍；行业估值中枢下行会压低目标估值倍数，而盈利增长和估值修复空间决定目标价上行空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "P/E和行业估值中枢虽可日频计算并形成截面差异，但原文核心是目标价和评级：行业估值中枢下行导致目标P/E下调、目标价下调，现价相对目标价有上行空间。该链条是分析师目标价设定方法，不是从经济基本面到股票预期收益的可检验机制；仅凭估值倍数和评级不足以构成因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "关联交易比重较大，可能带来对顺丰集团的业务依赖、关联交易定价和治理风险，影响盈利独立性和估值。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "关联交易比重较大可能带来对顺丰集团的业务依赖、定价和治理风险，进而影响盈利独立性和估值，属于风险机制；但关联交易收入/成本占比、业务依赖度等为年度或定期披露数据，无真实日频来源，无法构造每日新增信号和同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "竞争格局恶化或即配需求增长不及预期，会压制订单增长和定价，导致收入与盈利不及预期。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "竞争格局恶化或即配需求增长不及预期会压制订单增速、客单价和盈利，属于行业景气与竞争风险机制；但行业竞争强度、即配需求增速、订单量、客单价、市场份额等缺乏真实日频公开来源，无法构造每日新增观测和同日个股可比差异。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "ConsensusForwardProfitRevision",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ConsensusForwardProfitRevision",
+            "entity": "具备至少5个交易日有效一致预测净利润快照且前一日预测值非零的A股股票",
+            "family": "EarningsRevision",
+            "logic": "原文判断是：最后一公里收入放缓导致1H26经调整净利润略低于预期，分析师因此下调26/27年经调整净利润预测，形成负向盈利修正压力，短期预期收益受到压制；目标价和评级属于分析师观点，不作为因子输入。将该机制推广到有分析师覆盖的股票：若某只股票近期一致预测净利润被向下修正的幅度更大，则其短期盈利预期恶化更明显，预期收益更低；反之，向上修正幅度更大则预期收益更高。个股差异来自每只股票自身的一致预测净利润更新路径，而不是市场共同信号。日频实现使用12个月滚动一致预测净利润的日度快照，先计算逐日百分比修正，再用5个交易日的滚动和度量近期修正压力；预测被下调越多，因子值越负，预期收益越低。",
+            "formula": "SUM((CONSENSUS_NET_PROFIT_FTM - LAG(CONSENSUS_NET_PROFIT_FTM, 1)) / ABS(LAG(CONSENSUS_NET_PROFIT_FTM, 1)), 5)",
+            "operators": {
+              "ABS": "取绝对值；用于处理一致预测净利润为负的情形，并在前一日预测值为零时使表达式不可计算。",
+              "LAG": "对同一股票按交易日取前n期值；n=1；不填充、不插值；若前一日值缺失则当日修正值缺失。",
+              "SUM": "对同一股票按交易日滚动求和；窗口为当前交易日及前4个交易日，共5日；min_periods=5；窗口内任一逐日修正值缺失则结果为缺失；不做部分窗口计算。"
+            },
+            "inputs": {
+              "CONSENSUS_NET_PROFIT_FTM": "每只A股在观察日可获得的一致预测净利润均值，优先为12个月滚动口径（若经调整净利润一致预测可得则同一公式使用经调整口径），单位为人民币元，日频快照；要求按公告/更新时点对齐，仅使用观察日已发布版本；无分析师覆盖、无有效预测或前一日预测值为零时该股当日缺失。"
+            },
+            "daily_update_variables": [
+              "CONSENSUS_NET_PROFIT_FTM"
+            ],
+            "daily_change_mechanism": "每个交易日读取当日可获得的一致预测净利润快照，并与前一交易日快照比较得到逐日净利润预测修正；5日滚动和随新修正进入窗口及旧修正移出窗口而变化，直接反映近期一致预测下修或上修压力。若当日无新预测变化，则逐日修正为零，不进行插值或前填。",
+            "low_frequency_dependency": false,
+            "period": "日频输出，以A股交易日为观察日；使用当前交易日及前4个交易日共5个交易日的逐日一致预测修正；原始记录2020-01-01之前不读取；窗口不足5个有效交易日时保持缺失。",
+            "comparison": "在同一观察日对具备有效一致预测的股票进行横截面比较：5个交易日累计百分比修正越高，表示一致预测净利润上修越强，预期短期收益越高；累计修正越负，表示下修压力越大，预期短期收益越低。基准为该股票自身前一日一致预测值，不使用行业或市场共同值作为信号。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文使用经调整净利润预测，Wind一致预测可能主要提供报表净利润或扣非净利润口径；本因子以可得的一致预测净利润作为代理，若经调整口径可得则优先使用，但非经调整口径可能包含公允价值变动、股份支付等非经营项目，和原文口径存在差异。",
+              "一致预测净利润的更新频率取决于分析师报告和数据库发布节奏；无新报告时逐日修正为零，5日滚动和会随旧修正移出窗口而变化，这是近期修正流量的研究约定，不是对缺失值做机械填充。",
+              "以12个月滚动一致预测净利润替代原文的26/27年度经调整净利润预测，以减少财年切换造成的断点；该代理不改变“盈利预测下修压制短期预期收益”的核心机制。",
+              "前一日一致预测净利润为零时百分比修正不可定义，该股票当日缺失；一致预测接近零时百分比修正可能波动较大，未额外缩尾，以保持公式可复核。",
+              "仅使用一致预测净利润修正，不使用目标价、评级、目标价上行空间或股价水平；原文案例公司、代码和具体下调数值仅作证据，不作为筛选条件、常量或缺失替代值。",
+              "分析师覆盖存在样本选择偏差；无覆盖股票不纳入当日横截面，不虚构预测数据。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareConsensusRollingData",
+                "requirements": [
+                  "按股票和观察日提供最近一期12个月滚动一致预测净利润均值，优先使用经调整净利润口径（若该表可得），单位为人民币元，并包含预测更新日期、基准年度和预测类型；仅使用观察日已发布版本；无覆盖或分母为零时保持缺失。"
+                ]
+              },
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "按股票提供一致预测净利润均值及预测调整/发布信息，用于补充或核对滚动一致预测的日频快照；口径需与滚动表一致；不插值、不前填，缺失保持缺失。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "263fef18997e9a672d13d4e5b0b2135c80efc1cad70c860017420eaa3add3b3e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusRollingData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "opdate",
+                  "net_profit",
+                  "benchmark_yr",
+                  "rolling_type"
+                ],
+                "date_filter_column": "est_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断是：最后一公里收入放缓导致1H26经调整净利润略低于预期，分析师因此下调26/27年经调整净利润预测，形成负向盈利修正压力，短期预期收益受到压制；目标价和评级属于分析师观点，不作为因子输入。将该机制推广到有分析师覆盖的股票：若某只股票近期一致预测净利润被向下修正的幅度更大，则其短期盈利预期恶化更明显，预期收益更低；反之，向上修正幅度更大则预期收益更高。个股差异来自每只股票自身的一致预测净利润更新路径，而不是市场共同信号。日频实现使用12个月滚动一致预测净利润的日度快照，先计算逐日百分比修正，再用5个交易日的滚动和度量近期修正压力；预测被下调越多，因子值越负，预期收益越低。",
+      "formula": "SUM((CONSENSUS_NET_PROFIT_FTM - LAG(CONSENSUS_NET_PROFIT_FTM, 1)) / ABS(LAG(CONSENSUS_NET_PROFIT_FTM, 1)), 5)",
+      "daily_update_variables": [
+        "CONSENSUS_NET_PROFIT_FTM"
+      ],
+      "daily_change_mechanism": "每个交易日读取当日可获得的一致预测净利润快照，并与前一交易日快照比较得到逐日净利润预测修正；5日滚动和随新修正进入窗口及旧修正移出窗口而变化，直接反映近期一致预测下修或上修压力。若当日无新预测变化，则逐日修正为零，不进行插值或前填。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "最后一公里收入放缓导致盈利低于预期并下调经调整净利润预测，形成负向盈利修正压力，具备从基本面放缓到盈利预测下修的投资传导；每日一致预期净利润/营收修正可提供日频新增观测，且可在有分析师覆盖的股票间形成同日修正幅度差异。目标价和评级属于分析师观点，应剔除，仅保留盈利修正机制。",
+          "generalization": {
+            "core_mechanism": "收入放缓或盈利低于预期导致经调整净利润预测下修，形成负向盈利修正压力，进而压制短期预期收益。",
+            "generalized_logic": "对具备分析师覆盖的股票，可用每日一致预期净利润或营收的向下修正幅度构造盈利修正因子；修正越负，短期预期收益越低。",
+            "removed_constraints": [
+              "解除顺丰同城单一公司、港股代码和目标价11.5港币等案例限制；目标价与跑赢行业评级属于分析师观点，不作为原始变量。",
+              "解除最后一公里业务专属口径，保留收入放缓→盈利下修的一般传导。"
+            ],
+            "retained_constraints": [
+              "必须存在可观测的盈利预测下修或收入/利润低于预期的基本面信息；日频一致预期须真实更新，不能插值或机械衰减。",
+              "需区分一次性项目与经营下修，避免把公允价值或股份支付等非经营项误当盈利修正。"
+            ],
+            "proxies": [
+              "每日一致预期EPS/净利润修正幅度；局限是覆盖度、分析师滞后和样本选择偏差。",
+              "营收预测修正作为辅助代理；局限是收入下修未必等比例传导至利润。"
+            ],
+            "daily_driver": "每日新增的分析师一致预期净利润/营收修正及业绩公告后的预期差。",
+            "cross_section": "同一日内不同股票因基本面放缓程度不同而出现盈利预测下修幅度差异，下修幅度更大的股票预期收益更低。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 代码假设 rolling_type == 1 即代表 12 个月滚动口径，这属于对 Wind 枚举编码含义的猜测，缺少可核实的依据；应依据实际数据字典确认 FTM（未来12个月）对应的 rolling_type 取值后再筛选，否则会系统性选错口径。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "12个月滚动口径的识别依赖对 rolling_type 的字符串猜测（含“1”“12”等含义未证实的取值），且必需列 benchmark_yr 被强制要求存在却从不参与任何筛选，违反“不得猜测编码含义”。这会误纳入错误口径或误删有效预测；当同一(股票,日期)有多条记录通过筛选时，去重保留哪条也不确定。应按 Wind 该字段确定的取值/文档映射锁定唯一的12个月滚动口径并正确使用 benchmark_yr，无法确定时应报映射缺失而非猜测子串。；公告可得时间处理存在未来数据风险：把 opdate 缺失的记录直接视为“已发布”纳入，可能在观察日使用了时点不明、实际尚未发布的版本。应仅保留不晚于观察日、确有发布/更新时点的版本，opdate 缺失不应默认可用。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "f9d1da93bf01f692a642c1db2e01e011c2813691ccb961da17602cd705d10a9b",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T102943_950226Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "f9d1da93bf01f692a642c1db2e01e011c2813691ccb961da17602cd705d10a9b",
+    "source_line_count": 560,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 2,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "6_399841_1788249060000_7274610731019340278.md",
+  "source_index": 415
+}

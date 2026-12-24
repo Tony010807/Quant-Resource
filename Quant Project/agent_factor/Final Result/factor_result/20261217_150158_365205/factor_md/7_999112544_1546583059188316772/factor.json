@@ -1,0 +1,412 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797675897.1891549,
+    "tokens": "输入 58,408  输出 89,752  合计 148,160"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "老凤祥黄金珠宝业务",
+      "mechanism": "金价高位大幅波动被报告列为26H1业绩下滑的主要原因之一，金价波动通过影响黄金珠宝消费和经营环境使公司黄金珠宝业务承压。",
+      "causal_chain": "投资判断：金价高位波动→黄金珠宝业务经营环境恶化、消费承压→营收和利润同比下滑→盈利预测下调。预期含义：金价波动率高时，黄金珠宝零售公司业绩和估值承压；金价企稳或回落可能带来消费和盈利修复。",
+      "observable_variables": [
+        "金价水平",
+        "金价波动率",
+        "国内黄金消费结构",
+        "公司黄金珠宝业务收入",
+        "营业收入同比",
+        "归母净利润同比",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s11"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确金价高位大幅波动→黄金珠宝经营环境和消费承压→收入利润下滑。每日金价收益率及已实现波动率是可观测日频共同冲击，各公司按黄金珠宝收入占比、存货/加盟敞口形成截面差异，可构造高波动×高敞口信号。",
+      "generalization": {
+        "core_mechanism": "金价高位大幅波动通过恶化黄金珠宝消费与经营环境，使高黄金珠宝业务敞口公司的收入、毛利率和盈利承压；金价波动回落或企稳可能带来修复。",
+        "generalized_logic": "将老凤祥个案推广到任何具有可识别黄金珠宝业务敞口的上市公司：以每日金价已实现波动率作为共同冲击，以公司黄金珠宝收入占比、黄金存货占比、加盟占比、套保比例等作为暴露度，构造“高波动×高敞口”的截面信号。高暴露公司在高波动期相对承压，低暴露或对冲能力强者相对占优。保留金价波动→消费/经营环境→盈利的传导，不保留老凤祥特定期间、评级和目标价。",
+        "removed_constraints": [
+          "老凤祥单一公司限制，改为具备黄金珠宝业务敞口的其他股票",
+          "2026H1/26H2特定窗口限制，改为每日可更新的金价波动窗口",
+          "报告评级、目标价和具体营收利润数字限制",
+          "A股或特定指数成分限制"
+        ],
+        "retained_constraints": [
+          "公司必须有可识别的黄金珠宝业务收入、存货或渠道敞口",
+          "金价波动需通过消费需求、毛利率或库存等渠道影响盈利",
+          "每日金价数据可得",
+          "公司暴露度数据可得，或可用低频分部数据构造"
+        ],
+        "proxies": [
+          "每日黄金现货/期货价格已实现波动率，捕捉金价波动冲击；局限是波动也受宏观利率、美元和流动性影响，未必纯反映珠宝需求",
+          "公司黄金珠宝收入占比、黄金存货占比、加盟店占比、套保比例，捕捉个股暴露度；局限是分部数据低频更新，套保信息可能缺失"
+        ],
+        "daily_driver": "每日黄金价格收益率及其已实现波动率的新增变化。",
+        "cross_section": "同日各黄金珠宝公司对金价波动的暴露度不同，主要来自黄金珠宝收入占比、黄金存货、加盟比例和套保能力，形成“高波动×高暴露”的相对强弱差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "黄金税收新政落地执行改变加盟渠道金条业务的经营条件，报告明确将26H1业绩承压归因于该政策对加盟渠道金条业务的影响，并预计26H2影响延续。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持税收新政通过加盟渠道金条业务影响收入、利润和估值的投资传导；但新政执行是离散事件，加盟金条收入/销量为低频披露，无法用每日新增观测刻画，事件指示变量会退化为阶跃或旧值，故日频不通过。截面可按各公司加盟金条收入占比或渠道敞口构造差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "报告指出国内黄金消费结构持续分化，叠加金价和税收新政，使公司黄金珠宝业务承压；消费结构变化是传统黄金珠宝需求的重要外生变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "消费结构分化影响传统黄金珠宝品类需求，具备投资传导；但消费结构、分品类消费增速为低频或行业汇总数据，缺乏每日新增观测，日频不通过。截面可按公司品类结构差异推广。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司主动优化加盟渠道，关闭三、四线城市低坪效加盟店、新开一、二线城市加盟店，并推广直营管理、数字化系统和直销金条线上网店接入，以加强终端市场控制力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道调整通过门店效率和同店销售影响盈利，逻辑成立；但门店数、关店/开店数、同店销售均为低频披露，无法形成每日新增信号，日频不通过。截面可按各零售商门店调整和同店数据推广。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司调整经营策略、开发和推出多种品类新产品，带动26H1综合毛利率同比提升3.48pct，产品结构改善对盈利形成一定支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品结构改善提升毛利率并部分对冲收入下滑，具备投资含义；但毛利率、新品品类为季度或事件披露，无每日新增观测，日频不通过。截面可按各公司毛利率和产品结构差异推广。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "26H1销售费用率、管理费用率和财务费用率同比均上升，费用率提升侵蚀利润，抵消毛利率改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "费用率上升侵蚀利润的传导成立；但销售、管理、财务费用率均为定期报告低频数据，无法日频更新，日频不通过。截面可按各公司费用率差异推广。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "26Q2营业收入、归母净利润和扣非归母净利润同比降幅较26Q1显著扩大，显示税收新政和金价波动对经营的压力在Q2集中体现。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "季度同比降幅是会计结果和趋势外推，原文未给出独立于税收/金价冲击的持续收益机制；仅凭Q1/Q2数字不足以构成因子。且为季度低频，无法日频，截面也仅能形成低频比较，不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "报告因26H1业绩承压下调2026年EPS至2.74元（原值2.80元），并参考可比公司估值给予2026年13x PE，将目标价从44.74元下调至35.62元，维持“谨慎增持”。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "下调EPS、目标价和评级是分析师估值输出，不是原文独立经济传导；仅凭预测、目标价和评级数字不足以构成因子。且为单报告事件，无每日新增观测，截面规则也依赖分析师目标价而非个股经营观测，不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "报告参考老铺黄金、周大福、菜百股份、潮宏基、周大生、曼卡龙等可比公司2026E PE，给予老凤祥2026年13x PE，形成目标价估值锚。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "可比公司PE和目标PE是估值锚和分析师输出，原文未论证估值中枢变化通过经营机制预测收益；属于估值表复刻，不能作为独立因子。日频上目标PE和盈利预测非每日新增，截面也依赖分析师目标PE和可比公司选择，不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "报告风险提示指出，税收新政持续影响公司业务，渠道拓展和同店销售存在不及预期风险；若门店拓展或同店销售弱于预期，将拖累收入与业绩。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "渠道拓展和同店销售影响收入盈利的风险传导成立；但门店拓展数和同店增速为低频经营数据，无法每日更新，日频不通过。截面可按各零售商渠道和同店数据推广。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "GoldJewelryVolatilityExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "GoldJewelryVolatilityExposure",
+            "entity": "具备有效日行情、行业分类以及同一报告期黄金珠宝分部收入和营业收入数据的A股股票；缺失数据不纳入计算",
+            "family": "CommodityShockExposure",
+            "logic": "原文指出金价高位大幅波动叠加黄金税收新政和消费结构分化，使公司黄金珠宝业务承压并导致营收和利润同比下滑。将该机制推广为：金价波动是黄金珠宝零售公司面临的共同冲击，黄金珠宝业务收入占比越高的公司，其消费需求、毛利率和经营环境对该冲击越敏感。由于Wind索引未提供日频黄金现货或期货价格表，使用A股黄金矿业行业等权日收益的20日已实现波动率作为金价波动的日频市场代理；个股差异来自黄金珠宝分部收入占营业收入比例。因子值为黄金珠宝收入占比乘以黄金矿业行业收益波动率，高值表示高黄金珠宝敞口公司在高金价波动环境下的相对承压程度更高，预期未来相对收益偏弱。",
+            "formula": "(GOLD_SEGMENT_REV / TOTAL_REV) * TS_STD(GOLD_IND_RET(PCT_CHG, INDUSTRY_CODE), 20)",
+            "operators": {
+              "GOLD_IND_RET": "横截面分组算子：每个交易日按INDUSTRY_CODE识别属于黄金矿业行业的A股股票，对有效PCT_CHG取等权平均，得到当日黄金矿业行业收益；若当日有效成分股少于3只则返回缺失。",
+              "TS_STD": "时间序列算子：对GOLD_IND_RET按股票所在市场公共序列计算20个交易日滚动样本标准差，min_periods=15，ddof=1，不滞后；窗口不足15个有效交易日时返回缺失。"
+            },
+            "inputs": {
+              "PCT_CHG": "每只A股股票的日涨跌幅，单位百分比，日频，来自AShareEODPrices，交易收盘后可得；用于计算黄金矿业行业等权日收益。",
+              "INDUSTRY_CODE": "每只A股股票在观察日有效的Wind行业分类代码，日频对齐，来自AShareIndustriesClass；用于识别黄金矿业行业成分股。",
+              "GOLD_SEGMENT_REV": "每只A股公司最新可得报告期内的黄金珠宝业务分部收入，货币单位，低频，来自AShareSalesSegment；仅使用观察日及之前已公告版本，若公司分部披露确认无黄金珠宝业务则记为0，若分部数据缺失则因子缺失。",
+              "TOTAL_REV": "与GOLD_SEGMENT_REV同一报告期的营业收入，货币单位，低频，来自AShareIncome；仅使用观察日及之前已公告版本，若营业收入小于等于0或缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "PCT_CHG"
+            ],
+            "daily_change_mechanism": "每个交易日新增的PCT_CHG观测进入黄金矿业行业等权日收益计算，并更新20日滚动已实现波动率；该日频共同冲击乘以观察日最新可得的黄金珠宝收入占比，形成逐日可变的个股因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；黄金矿业行业收益波动率使用20个A股交易日滚动窗口，min_periods=15；黄金珠宝分部收入和营业收入使用观察日可得的最新报告期版本；2020-01-01之前记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较个股的黄金珠宝收入占比与黄金矿业行业收益波动率乘积；高值表示更高黄金珠宝敞口暴露于高金价波动环境，预期未来相对收益偏弱。",
+            "expected_direction": -1,
+            "assumptions": [
+              "Wind索引未提供日频黄金现货或期货价格表，因此以A股黄金矿业行业等权日收益的20日已实现波动率作为金价波动的日频市场代理；该代理同时受股票市场风险偏好影响，存在测量噪声。",
+              "黄金珠宝分部收入与营业收入必须来自同一报告期并按公告日对齐，只使用观察日及之前已公告版本，避免前视偏差。",
+              "若公司分部披露确认无黄金珠宝业务，则GOLD_SEGMENT_REV记为0；若分部数据缺失或无法确认，则因子缺失，不进行插值。",
+              "营业收入小于等于0时收入占比无经济意义，因子缺失。",
+              "黄金矿业行业按Wind行业分类识别；若行业分类缺失或当日有效成分股少于3只，则共同冲击缺失。",
+              "黄金税收新政和国内黄金消费结构分化未单独进入公式，因缺少逐日个股层面可观测数据；因子仅刻画金价波动暴露这一可检验机制。",
+              "不设固定股票池，所有满足公式所需有效数据的股票按同一规则逐日计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "A股股票日频交易日期、证券代码和日涨跌幅，用于计算黄金矿业行业等权日收益及20日已实现波动率"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "Wind行业分类代码及有效起止日期，用于逐日识别黄金矿业行业成分股"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务项目拆分的黄金珠宝业务收入、报告期和公告日期，按观察日可得版本对齐"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "与分部收入同一报告期的营业收入、报告期和公告日期，按观察日可得版本对齐，用作黄金珠宝收入占比分母"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "79576fef6f43783d02207b3f813db68e26f08f816d37d86f1623a9c91f023592"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 的字段目录未提供公告日期或实际可得时间字段，无法按观察日及之前已公告版本对齐 GOLD_SEGMENT_REV 的分部收入版本；不能用 opdate 入库更新时间替代业务可得时点。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 的字段目录未提供公告日期或实际可得时间字段，无法按观察日及之前已公告版本对齐 GOLD_SEGMENT_REV 的分部收入版本；不能用 opdate 入库更新时间替代业务可得时点。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "A股股票日频交易日期、证券代码和日涨跌幅（PCT_CHG），用于计算黄金矿业行业等权日收益及20个交易日滚动已实现波动率"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "证券代码、Wind行业分类代码及有效起止日期，用于逐日识别黄金矿业行业成分股并计算等权日收益"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "证券代码、报告期、按主营业务项目拆分的黄金珠宝业务收入及项目名称，用于取得同一报告期黄金珠宝分部收入；需按公告可得时点对齐，缺失则因子缺失"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "证券代码、报告期、实际披露日期及更正披露日期（如有），用于确定AShareSalesSegment同一报告期分部收入在观察日是否已公告可得，避免前视偏差；无可用披露日期时该报告期分部收入视为不可用"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "证券代码、与分部收入同一报告期的营业收入、报告期及公告可得时点，用于计算黄金珠宝收入占比分母；营业收入小于等于0或缺失时因子缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": "entry_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "oper_rev",
+                  "actual_ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文指出金价高位大幅波动叠加黄金税收新政和消费结构分化，使公司黄金珠宝业务承压并导致营收和利润同比下滑。将该机制推广为：金价波动是黄金珠宝零售公司面临的共同冲击，黄金珠宝业务收入占比越高的公司，其消费需求、毛利率和经营环境对该冲击越敏感。由于Wind索引未提供日频黄金现货或期货价格表，使用A股黄金矿业行业等权日收益的20日已实现波动率作为金价波动的日频市场代理；个股差异来自黄金珠宝分部收入占营业收入比例。因子值为黄金珠宝收入占比乘以黄金矿业行业收益波动率，高值表示高黄金珠宝敞口公司在高金价波动环境下的相对承压程度更高，预期未来相对收益偏弱。",
+      "formula": "(GOLD_SEGMENT_REV / TOTAL_REV) * TS_STD(GOLD_IND_RET(PCT_CHG, INDUSTRY_CODE), 20)",
+      "daily_update_variables": [
+        "PCT_CHG"
+      ],
+      "daily_change_mechanism": "每个交易日新增的PCT_CHG观测进入黄金矿业行业等权日收益计算，并更新20日滚动已实现波动率；该日频共同冲击乘以观察日最新可得的黄金珠宝收入占比，形成逐日可变的个股因子值。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确金价高位大幅波动→黄金珠宝经营环境和消费承压→收入利润下滑。每日金价收益率及已实现波动率是可观测日频共同冲击，各公司按黄金珠宝收入占比、存货/加盟敞口形成截面差异，可构造高波动×高敞口信号。",
+          "generalization": {
+            "core_mechanism": "金价高位大幅波动通过恶化黄金珠宝消费与经营环境，使高黄金珠宝业务敞口公司的收入、毛利率和盈利承压；金价波动回落或企稳可能带来修复。",
+            "generalized_logic": "将老凤祥个案推广到任何具有可识别黄金珠宝业务敞口的上市公司：以每日金价已实现波动率作为共同冲击，以公司黄金珠宝收入占比、黄金存货占比、加盟占比、套保比例等作为暴露度，构造“高波动×高敞口”的截面信号。高暴露公司在高波动期相对承压，低暴露或对冲能力强者相对占优。保留金价波动→消费/经营环境→盈利的传导，不保留老凤祥特定期间、评级和目标价。",
+            "removed_constraints": [
+              "老凤祥单一公司限制，改为具备黄金珠宝业务敞口的其他股票",
+              "2026H1/26H2特定窗口限制，改为每日可更新的金价波动窗口",
+              "报告评级、目标价和具体营收利润数字限制",
+              "A股或特定指数成分限制"
+            ],
+            "retained_constraints": [
+              "公司必须有可识别的黄金珠宝业务收入、存货或渠道敞口",
+              "金价波动需通过消费需求、毛利率或库存等渠道影响盈利",
+              "每日金价数据可得",
+              "公司暴露度数据可得，或可用低频分部数据构造"
+            ],
+            "proxies": [
+              "每日黄金现货/期货价格已实现波动率，捕捉金价波动冲击；局限是波动也受宏观利率、美元和流动性影响，未必纯反映珠宝需求",
+              "公司黄金珠宝收入占比、黄金存货占比、加盟店占比、套保比例，捕捉个股暴露度；局限是分部数据低频更新，套保信息可能缺失"
+            ],
+            "daily_driver": "每日黄金价格收益率及其已实现波动率的新增变化。",
+            "cross_section": "同日各黄金珠宝公司对金价波动的暴露度不同，主要来自黄金珠宝收入占比、黄金存货、加盟比例和套保能力，形成“高波动×高暴露”的相对强弱差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少 wind_ind_code 到黄金矿业行业的明确映射，代码将 gold_ind_codes 设为 None，导致 GOLD_IND_RET 和最终因子全部为 NaN，未实现因子；应补充明确映射或按 [MAPPING] 报告，不能以全缺失作为实现。；AShareIncome 的 statement_type 未做合并/母公司口径映射，代码在多个 oper_rev 不一致时直接置缺失，会导致大量股票 TOTAL_REV 缺失；应补充 statement_type 到合并营业收入口径的明确映射并选择合并报表，若无法确定则按 [MAPPING] 报告。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "d67d041cae1e7613abb7f4b20bc0bcc86d2b7ece8177e19c42015cd242fc19d3",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T102911_409657Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "d67d041cae1e7613abb7f4b20bc0bcc86d2b7ece8177e19c42015cd242fc19d3",
+    "source_line_count": 277,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 1,
+    "Semantic_Review": 1,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "7_999112544_1546583059188316772.md",
+  "source_index": 429
+}

@@ -1,0 +1,1252 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 5,
+    "sql": 4,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797661646.2525141,
+    "tokens": "输入 334,336  输出 933,379  合计 1,267,715"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国银河H股（06881.HK）经纪业务",
+      "mechanism": "市场日均股基成交额提升带动代理买卖证券业务净收入和经纪业务净收入增长，并通过盈利预测上修传导至估值。",
+      "causal_chain": "市场日均股基成交额上升→代理买卖证券业务净收入/经纪业务净收入增加→营业收入和归母净利润提升→26E净利润预测上调→支撑目标价和跑赢行业判断。",
+      "observable_variables": [
+        "市场日均股基成交额",
+        "代理买卖证券业务净收入",
+        "经纪业务净收入",
+        "归母净利润",
+        "26E净利润预测"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s45"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确市场日均股基成交额上升会带动代理买卖证券业务净收入和经纪业务净收入，并进一步影响盈利预测与估值；市场成交额是每日新增观测，且不同券商经纪业务收入敞口不同，可形成同日横截面差异。",
+      "generalization": {
+        "core_mechanism": "市场日均股基成交额上升→券商代理买卖证券/经纪业务净收入增加→营业收入和净利润提升→盈利预期与估值上修。",
+        "generalized_logic": "适用于具有证券经纪业务且能获得经纪业务收入敞口的上市券商；用个股经纪业务收入占比或对市场成交额的敏感度替代中国银河H股个案。",
+        "removed_constraints": [
+          "解除中国银河H股单一公司限制",
+          "解除H股上市地限制",
+          "解除26E净利润和目标价等分析师预测常数限制"
+        ],
+        "retained_constraints": [
+          "必须存在证券经纪业务及代理买卖证券收入口径",
+          "市场成交额向经纪收入的传导需有业务敞口"
+        ],
+        "proxies": [
+          "市场日均股基成交额作为每日需求代理",
+          "个股经纪业务净收入占营业收入比重或历史beta作为敞口代理；代理在佣金率大幅变动或业务结构变化时失效"
+        ],
+        "daily_driver": "每日市场日均股基成交额的新增变化",
+        "cross_section": "各券商经纪业务收入占比、佣金率和对市场成交额的敏感度不同"
+      }
+    },
+    {
+      "entity": "中国银河财富管理/金融产品代销业务",
+      "mechanism": "财富管理产品代销收入高速增长，成为手续费及佣金净收入的结构性增长点。",
+      "causal_chain": "财富管理需求/代销规模提升→代销金融产品业务净收入增长→手续费及佣金净收入增加→业绩增长，报告将财富管理列为业绩亮点。",
+      "observable_variables": [
+        "代销金融产品业务净收入",
+        "代销净收入同比增速",
+        "手续费及佣金净收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s24"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将财富管理/代销业务列为业绩亮点，并给出代销金融产品净收入高增，支持代销收入增长向手续费及佣金净收入和业绩传导；每日新基金发行/财富产品销量可作为需求代理，不同券商代销收入敞口不同。",
+      "generalization": {
+        "core_mechanism": "财富管理需求或代销规模提升→代销金融产品业务净收入增长→手续费及佣金净收入增加→业绩增长。",
+        "generalized_logic": "适用于具有金融产品代销/财富管理业务的上市券商或财富管理机构；以代销收入敞口替代中国银河个案。",
+        "removed_constraints": [
+          "解除中国银河单一公司限制",
+          "解除报告期和具体同比增速限制"
+        ],
+        "retained_constraints": [
+          "必须存在代销金融产品业务收入口径",
+          "代销收入需与财富管理需求或销量相关"
+        ],
+        "proxies": [
+          "每日新基金发行规模/数量作为财富管理需求代理",
+          "个股代销净收入占比作为敞口代理；代理在基金发行与代销费率脱钩或市场风险偏好骤变时失效"
+        ],
+        "daily_driver": "每日新基金发行、财富管理产品销量等新增需求观测",
+        "cross_section": "各券商代销金融产品收入占比和财富管理渠道能力不同"
+      }
+    },
+    {
+      "entity": "中国银河融资融券业务",
+      "mechanism": "融资融券规模扩张带来的利息收入增长超过费率下降的负面影响，推动利息净收入增长。",
+      "causal_chain": "期末两融规模上升→融资融券利息收入增加；费率下降部分抵消；规模增长快于费率下降时利息净收入提升。",
+      "observable_variables": [
+        "融资融券规模",
+        "融资融券利率",
+        "融资融券利息收入",
+        "利息净收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s45"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确两融规模扩张带动融资融券利息收入，费率下降形成部分抵消，规模增长快于费率下降时利息净收入提升；市场两融余额是每日观测，不同券商两融业务敞口不同。",
+      "generalization": {
+        "core_mechanism": "融资融券规模上升→融资融券利息收入增加；费率下降部分抵消；规模增长快于费率下降时利息净收入提升。",
+        "generalized_logic": "适用于具有融资融券业务的上市券商；以个股两融业务敞口或历史敏感度替代中国银河个案。",
+        "removed_constraints": [
+          "解除中国银河单一公司限制",
+          "解除具体报告期和费率水平限制"
+        ],
+        "retained_constraints": [
+          "必须存在融资融券利息收入和两融规模口径",
+          "规模与费率共同决定利息净收入"
+        ],
+        "proxies": [
+          "每日市场融资融券余额作为规模代理",
+          "个股两融利息收入占比或两融业务份额作为敞口代理；代理在费率快速下行或风控收缩时失效"
+        ],
+        "daily_driver": "每日市场融资融券余额的新增变化",
+        "cross_section": "各券商两融业务规模、份额和费率不同"
+      }
+    },
+    {
+      "entity": "中国银河投资银行业务",
+      "mechanism": "债券承销额增长和投行净收入增长部分抵消股权承销下滑，承销份额变化影响投行收入。",
+      "causal_chain": "境内企业主体债券承销额增长/份额提升→投行业务净收入增加；A/H股IPO承销下滑形成拖累→投行收入结构分化。",
+      "observable_variables": [
+        "投行业务净收入",
+        "A股IPO承销额",
+        "H股IPO融资额",
+        "境内企业主体债券承销额",
+        "承销份额"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文显示债券承销额和承销份额变化影响投行业务净收入，并可部分抵消股权承销下滑；每日新增股权/债券发行和承销公告可作为日频观测，不同券商承销份额不同。",
+      "generalization": {
+        "core_mechanism": "债券承销额增长/承销份额提升→投行业务净收入增加；股权承销下滑形成拖累，承销份额变化影响投行收入结构。",
+        "generalized_logic": "适用于具有投资银行业务的上市券商；以个股承销份额和承销额敞口替代中国银河个案。",
+        "removed_constraints": [
+          "解除中国银河单一公司限制",
+          "解除具体报告期和单笔承销额限制"
+        ],
+        "retained_constraints": [
+          "必须存在投行业务净收入和承销额/份额口径",
+          "承销额需能转化为投行收入"
+        ],
+        "proxies": [
+          "每日新增股权/债券发行和承销公告作为日频代理",
+          "个股承销份额作为敞口代理；代理在发行节奏与收入确认错配或承销费率大幅变动时失效"
+        ],
+        "daily_driver": "每日新增股权、债券发行及承销公告",
+        "cross_section": "各券商承销份额、债券与股权承销结构不同"
+      }
+    },
+    {
+      "entity": "中国银河投资业务",
+      "mechanism": "金融资产规模扩张及结构变化通过综合投资收益率影响投资业务收入。",
+      "causal_chain": "金融资产规模上升/TPL股票配置增加→投资业务收入对市场表现更敏感；综合投资收益率变化决定投资收入增速→若收益率改善则支撑业绩，若市场波动则增加收益不确定性。",
+      "observable_variables": [
+        "金融资产规模",
+        "交易性金融资产-股票",
+        "其他权益投资",
+        "综合投资收益率",
+        "投资业务收入",
+        "万得全A涨跌幅"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s45"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文显示金融资产规模及TPL股票、OCI权益等结构变化会影响综合投资收益率和投资业务收入，投资收入对市场表现敏感；每日市场涨跌是直接日频观测，不同券商权益资产敞口不同。",
+      "generalization": {
+        "core_mechanism": "金融资产规模及权益/债券结构变化→综合投资收益率变化→投资业务收入波动；市场表现通过持仓敞口影响投资收益。",
+        "generalized_logic": "适用于具有自营投资业务的上市券商或金融机构；以个股金融资产规模和权益敞口替代中国银河个案。",
+        "removed_constraints": [
+          "解除中国银河单一公司限制",
+          "解除具体报告期和资产结构限制"
+        ],
+        "retained_constraints": [
+          "必须披露金融资产规模及权益/债券结构",
+          "投资收入需与市场表现和持仓敞口相关"
+        ],
+        "proxies": [
+          "每日万得全A等市场涨跌幅作为市场收益代理",
+          "个股交易性金融资产-股票、OCI权益占比作为敞口代理；代理在持仓快速调整或对冲比例变化时失效"
+        ],
+        "daily_driver": "每日股票市场涨跌幅及利率/债券市场变化",
+        "cross_section": "各券商金融资产规模、权益仓位和投资收益率敏感度不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "国际业务通过加杠杆和总资产扩张实现利润高增，是公司加杠杆的重要方向。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "国际子公司杠杆和总资产扩张向国际业务利润及公司ROE传导具有投资逻辑，但国际子公司杠杆率、总资产和利润主要来自定期披露，缺乏与机制直接相关的每日新增观测；不能以旧值或无关行情替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "总资产扩张和调整后杠杆率上升提高权益乘数，推动ROE改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "总资产扩张和杠杆率上升通过权益乘数影响ROE具有经济逻辑，但总资产和调整后杠杆率均为定期披露，缺乏每日新增观测；不能以旧值或价格行情替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "营业收入增长快于业务及管理费增长，业务及管理费率下降，提升营业利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "营业收入增长快于业务及管理费增长、费率下降提升营业利润具有投资逻辑，但营业收入和费用均为定期披露，费用控制缺乏每日新增观测；不能以旧费用率或无关行情替代。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "盈利预测上修和ROE改善支撑P/B从当前水平向目标P/B重估，带来上行空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "盈利预测上修和ROE改善支撑P/B重估具有估值逻辑，但核心驱动是盈利预测和ROE的定期修正，缺乏每日新增观测；每日P/B本身只是估值水平，不能替代盈利上修机制。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "财富管理产品代销收入高速增长，成为手续费及佣金净收入的结构性增长点。",
+      "reason": "原文机制为财富管理/代销收入增长，但Wind A股索引无每日新基金发行、财富产品销量或代销规模数据；仅有低频代销净收入，无法构造每日新增观测驱动且个股可比的日频信号。若仅用市场成交额或股价变化替代会改变机制，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将财富管理/代销业务列为业绩亮点，并给出代销金融产品净收入高增，支持代销收入增长向手续费及佣金净收入和业绩传导；每日新基金发行/财富产品销量可作为需求代理，不同券商代销收入敞口不同。",
+          "generalization": {
+            "core_mechanism": "财富管理需求或代销规模提升→代销金融产品业务净收入增长→手续费及佣金净收入增加→业绩增长。",
+            "generalized_logic": "适用于具有金融产品代销/财富管理业务的上市券商或财富管理机构；以代销收入敞口替代中国银河个案。",
+            "removed_constraints": [
+              "解除中国银河单一公司限制",
+              "解除报告期和具体同比增速限制"
+            ],
+            "retained_constraints": [
+              "必须存在代销金融产品业务收入口径",
+              "代销收入需与财富管理需求或销量相关"
+            ],
+            "proxies": [
+              "每日新基金发行规模/数量作为财富管理需求代理",
+              "个股代销净收入占比作为敞口代理；代理在基金发行与代销费率脱钩或市场风险偏好骤变时失效"
+            ],
+            "daily_driver": "每日新基金发行、财富管理产品销量等新增需求观测",
+            "cross_section": "各券商代销金融产品收入占比和财富管理渠道能力不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "BrokerageTurnoverExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "BrokerageTurnoverExposure",
+            "entity": "具有观察日市场股票成交额、已公告经纪业务净收入和营业收入的上市券商",
+            "family": "Brokerage cyclicality",
+            "logic": "原文判断市场日均股基成交额提升会带动代理买卖证券业务净收入和经纪业务净收入，并进一步支撑盈利预测和估值。对每只券商，市场日成交额是每日需求冲击，个股经纪业务净收入占营业收入越高，同一成交额冲击对其收入弹性越大；因此因子值越高，预期收入改善越强，预期收益越高。",
+            "formula": "MARKET_STOCK_TURNOVER * safe_divide(BROKERAGE_NET_REVENUE, OPERATING_REVENUE)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股按观察日计算 BROKERAGE_NET_REVENUE / OPERATING_REVENUE；分母小于等于0或缺失时返回缺失；不分组、不滞后、无窗口；并列不适用。"
+            },
+            "inputs": {
+              "MARKET_STOCK_TURNOVER": "全部A股观察日成交金额汇总，市场股票成交额代理，单位亿元，日频，观察日收盘后可得；缺失或停牌股票不计入汇总。",
+              "BROKERAGE_NET_REVENUE": "个股券商经纪业务净收入，单位亿元，低频财务/经营数据，按观察日已公告的最新报告期取值。",
+              "OPERATING_REVENUE": "个股营业收入，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。"
+            },
+            "daily_update_variables": [
+              "MARKET_STOCK_TURNOVER"
+            ],
+            "daily_change_mechanism": "每日市场股票成交额的新增观测直接进入公式，改变每只券商的因子值；个股差异由经纪业务净收入/营业收入敞口决定。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场成交额取观察日当日；财务敞口取观察日已公告的最新报告期；无额外窗口。",
+            "comparison": "横截面比较个股因子值；市场成交额为公共基准，个股差异来自经纪业务净收入/营业收入。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以全部A股日成交金额汇总代理市场股基成交额，基金成交未纳入，可能低估市场成交额弹性。",
+              "经纪业务净收入取券商专项指标，营业收入取利润表；财务数据按公告日可得版本对齐，不用全样本最新修正值回填。",
+              "分母缺失或小于等于0时因子缺失；不把中国银河案例值作为参数或缺失替代值。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股观察日成交金额，按股票汇总为市场股票成交额，单位亿元；停牌或缺失不计入"
+                ]
+              },
+              {
+                "table": "AShareIBrokerIndicator",
+                "requirements": [
+                  "券商经纪业务净收入，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "4313678b0c772bcd494dd45ee4799da72a1d2476fe98fb1d0be0c86e305fd316"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_amount",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_inc_sec_trading_brok_bus",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断市场日均股基成交额提升会带动代理买卖证券业务净收入和经纪业务净收入，并进一步支撑盈利预测和估值。对每只券商，市场日成交额是每日需求冲击，个股经纪业务净收入占营业收入越高，同一成交额冲击对其收入弹性越大；因此因子值越高，预期收入改善越强，预期收益越高。",
+      "formula": "MARKET_STOCK_TURNOVER * safe_divide(BROKERAGE_NET_REVENUE, OPERATING_REVENUE)",
+      "daily_update_variables": [
+        "MARKET_STOCK_TURNOVER"
+      ],
+      "daily_change_mechanism": "每日市场股票成交额的新增观测直接进入公式，改变每只券商的因子值；个股差异由经纪业务净收入/营业收入敞口决定。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确市场日均股基成交额上升会带动代理买卖证券业务净收入和经纪业务净收入，并进一步影响盈利预测与估值；市场成交额是每日新增观测，且不同券商经纪业务收入敞口不同，可形成同日横截面差异。",
+          "generalization": {
+            "core_mechanism": "市场日均股基成交额上升→券商代理买卖证券/经纪业务净收入增加→营业收入和净利润提升→盈利预期与估值上修。",
+            "generalized_logic": "适用于具有证券经纪业务且能获得经纪业务收入敞口的上市券商；用个股经纪业务收入占比或对市场成交额的敏感度替代中国银河H股个案。",
+            "removed_constraints": [
+              "解除中国银河H股单一公司限制",
+              "解除H股上市地限制",
+              "解除26E净利润和目标价等分析师预测常数限制"
+            ],
+            "retained_constraints": [
+              "必须存在证券经纪业务及代理买卖证券收入口径",
+              "市场成交额向经纪收入的传导需有业务敞口"
+            ],
+            "proxies": [
+              "市场日均股基成交额作为每日需求代理",
+              "个股经纪业务净收入占营业收入比重或历史beta作为敞口代理；代理在佣金率大幅变动或业务结构变化时失效"
+            ],
+            "daily_driver": "每日市场日均股基成交额的新增变化",
+            "cross_section": "各券商经纪业务收入占比、佣金率和对市场成交额的敏感度不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"输出阶段无条件过滤 date >= 2020-01-01，但因子定义和任务未要求该起始日期，会删除 2020 年前所有有效日频观测，导致输出覆盖不完整。应移除该日期截断，按输入数据覆盖的完整交易日输出。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"输出阶段无条件过滤 date >= 2020-01-01，但因子定义和任务未要求该起始日期，会删除 2020 年前所有有效日频观测，导致输出覆盖不完整。应移除该日期截断，按输入数据覆盖的完整交易日输出。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码硬编码 start_date=2020-01-01 并据此截断日历和输出，因子定义未限定起始日期，会丢失 2020 年前所有有效观测；应移除该人为起点，按输入数据实际覆盖的交易日输出。；市场成交额汇总未按 s_dq_tradestatus 排除停牌或状态缺失的股票，仅依赖成交额缺失或为 0；若停牌记录携带非空成交额会被错误计入。应按数据提供的交易状态映射在汇总前过滤停牌和状态缺失记录，且不得猜测未知编码。；statement_type 采用全局 408001000 筛选：只要全表存在该口径，就会删除仅具备其他口径的券商；若全表无该口径且存在多口径则直接返回空表。应基于实际报表口径映射逐股选择，无法映射时报告 [MAPPING]，不能静默误删或置空。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "对 statement_type 的映射与缺失校验是在全量 AShareIncome 上执行的，任何无关非券商记录若存在多个非合并报表口径或无有效口径，都会直接抛出异常并中断整个因子计算，导致本来具备所需数据的券商也无法输出，属于因辅助映射误删其他股票。应将口径映射限制在最终具有经纪业务净收入和营业收入的目标券商范围内，对无法确定口径的个股跳过或保留缺失，而不是让全表抛错终止计算。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "EquityInvestmentMarketBeta",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "EquityInvestmentMarketBeta",
+            "entity": "具有观察日市场收益、已公告交易性股票资产、其他权益工具投资和总资产的上市券商或金融机构",
+            "family": "Proprietary investment",
+            "logic": "原文判断金融资产规模及权益结构变化通过综合投资收益率影响投资业务收入，投资收入对市场表现敏感。市场日收益是每日冲击，个股权益金融资产占总资产越高，同一市场涨跌对其投资收入影响越大；因子值越高，预期投资收入对市场上涨的弹性越大。",
+            "formula": "MARKET_RETURN * safe_divide(TRADING_FINANCIAL_ASSETS_STOCK + OCI_EQUITY_INVESTMENT, TOTAL_ASSETS)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股按观察日计算 (TRADING_FINANCIAL_ASSETS_STOCK + OCI_EQUITY_INVESTMENT) / TOTAL_ASSETS；分母小于等于0或缺失时返回缺失；不分组、不滞后、无窗口；并列不适用。"
+            },
+            "inputs": {
+              "MARKET_RETURN": "全部A股观察日复权涨跌幅等权平均，市场日收益代理，单位小数，日频，观察日收盘后可得。",
+              "TRADING_FINANCIAL_ASSETS_STOCK": "个股交易性金融资产中的股票投资，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。",
+              "OCI_EQUITY_INVESTMENT": "个股其他权益工具投资，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。",
+              "TOTAL_ASSETS": "个股总资产，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。"
+            },
+            "daily_update_variables": [
+              "MARKET_RETURN"
+            ],
+            "daily_change_mechanism": "每日市场收益的新增观测直接进入公式，改变每只券商的因子值；个股差异由权益金融资产/总资产敞口决定。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场收益取观察日当日；财务敞口取观察日已公告的最新报告期；无额外窗口。",
+            "comparison": "横截面比较个股因子值；市场收益为公共基准，个股差异来自权益金融资产/总资产。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以全部A股等权日收益代理万得全A市场收益，未纳入债券和衍生品价格变化。",
+              "权益金融资产口径为交易性金融资产中的股票加其他权益工具投资；未考虑对冲和持仓快速调整。",
+              "财务数据按公告日可得版本对齐；分母缺失或小于等于0时因子缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股观察日复权涨跌幅，按股票等权平均为市场日收益，单位小数"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "交易性金融资产中的股票、其他权益工具投资、总资产，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "34a48cfb3a9de33f5a8d3add330cc463037a836011dd4f5513bb975f4969c02a"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少交易性金融资产中的股票投资字段：AShareBalanceSheet仅提供交易性金融资产总额(tradable_fin_assets)，没有按股票投资拆分的明细，无法重建TRADING_FINANCIAL_ASSETS_STOCK",
+                "缺少其他权益工具投资字段：AShareBalanceSheet仅提供其他权益工具(other_equity_tools)及其他权益工具:优先股(other_equity_tools_p_shr)，这些都是权益侧科目而非资产侧的其他权益工具投资，无法重建OCI_EQUITY_INVESTMENT"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少交易性金融资产中的股票投资字段：AShareBalanceSheet仅提供交易性金融资产总额(tradable_fin_assets)，没有按股票投资拆分的明细，无法重建TRADING_FINANCIAL_ASSETS_STOCK；缺少其他权益工具投资字段：AShareBalanceSheet仅提供其他权益工具(other_equity_tools)及其他权益工具:优先股(other_equity_tools_p_shr)，这些都是权益侧科目而非资产侧的其他权益工具投资，无法重建OCI_EQUITY_INVESTMENT"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "全部A股观察日复权涨跌幅，按股票等权平均为市场日收益，单位小数"
+              ]
+            },
+            {
+              "table": "AShareBalanceSheet",
+              "requirements": [
+                "总资产、交易性金融资产及其他权益工具投资相关资产侧科目，按观察日已公告的最新报告期取值，单位亿元；用于核实交易性金融资产中的股票投资与其他权益工具投资口径"
+              ]
+            },
+            {
+              "table": "AShareIBrokerIndicator",
+              "requirements": [
+                "券商专用金融资产与投资资产明细，含交易性股票投资、其他权益工具投资及总资产，按观察日已公告的最新报告期取值，单位亿元"
+              ]
+            },
+            {
+              "table": "AShareTTMAndMRQ",
+              "requirements": [
+                "最近季度资产与负债明细，用于核实交易性金融资产中的股票投资、其他权益工具投资和总资产口径，按观察日已公告的最新报告期取值，单位亿元"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少交易性金融资产中的股票投资(TRADING_FINANCIAL_ASSETS_STOCK)：AShareBalanceSheet仅有交易性金融资产总额tradable_fin_assets，没有按股票投资拆分的明细；AShareIBrokerIndicator的stocks(股票)为自营证券口径，与交易性金融资产中的股票投资口径不一致，不能替代",
+              "缺少其他权益工具投资(OCI_EQUITY_INVESTMENT)：所有候选表均无资产侧“其他权益工具投资”科目；AShareBalanceSheet的other_equity_tools为权益侧其他权益工具、fin_assets_avail_for_sale为旧准则可供出售金融资产，口径均不一致，无法重建该变量"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少交易性金融资产中的股票投资(TRADING_FINANCIAL_ASSETS_STOCK)：AShareBalanceSheet仅有交易性金融资产总额tradable_fin_assets，没有按股票投资拆分的明细；AShareIBrokerIndicator的stocks(股票)为自营证券口径，与交易性金融资产中的股票投资口径不一致，不能替代；缺少其他权益工具投资(OCI_EQUITY_INVESTMENT)：所有候选表均无资产侧“其他权益工具投资”科目；AShareBalanceSheet的other_equity_tools为权益侧其他权益工具、fin_assets_avail_for_sale为旧准则可供出售金融资产，口径均不一致，无法重建该变量"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "EquityInvestmentMarketBeta",
+            "entity": "具有观察日市场收益、已公告自营权益证券和总资产的上市券商或金融机构",
+            "family": "Proprietary investment market beta",
+            "logic": "原文判断金融资产规模及权益结构变化通过综合投资收益率影响投资业务收入，投资收入对市场表现敏感。市场日收益是每日冲击，个股自营权益证券占总资产越高，同一市场涨跌对其投资收入影响越大；因子值越高，预期投资收入对市场上涨的弹性越大。个股差异来自各券商/金融机构自营权益证券相对总资产的敞口。",
+            "formula": "MARKET_RETURN * SAFE_DIVIDE(SELF_OPERATED_EQUITY_SECURITIES, TOTAL_ASSETS)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股按观察日计算 SELF_OPERATED_EQUITY_SECURITIES / TOTAL_ASSETS；分母小于等于0或缺失时返回缺失；不分组、不滞后、无窗口；并列不适用。"
+            },
+            "inputs": {
+              "MARKET_RETURN": "全部A股观察日复权涨跌幅等权平均，市场日收益代理，单位小数，日频，观察日收盘后可得。",
+              "SELF_OPERATED_EQUITY_SECURITIES": "个股自营权益证券（股票）余额，单位亿元，低频财务/券商专用指标，按观察日已公告的最新报告期取值；作为交易性金融资产中的股票投资与其他权益工具投资的权益敞口代理。",
+              "TOTAL_ASSETS": "个股总资产，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。"
+            },
+            "daily_update_variables": [
+              "MARKET_RETURN"
+            ],
+            "daily_change_mechanism": "每日市场收益的新增观测直接进入公式，改变每只券商/金融机构的因子值；个股差异由自营权益证券/总资产敞口决定。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场收益取观察日当日；自营权益证券和总资产取观察日已公告的最新报告期；无额外窗口。",
+            "comparison": "横截面比较个股因子值；市场收益为公共基准，个股差异来自自营权益证券/总资产敞口。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以全部A股等权日收益代理万得全A市场收益，未纳入债券和衍生品价格变化。",
+              "因交易性金融资产中的股票投资与其他权益工具投资缺少可匹配的资产侧字段，改用券商专用自营权益证券作为权益投资敞口代理；该口径可能包含非股票自营仓位，存在口径误差。",
+              "财务数据按公告日可得版本对齐；分母缺失或小于等于0时因子缺失。",
+              "未考虑对冲、衍生品和持仓快速调整。",
+              "仅覆盖具有券商专用自营权益证券披露的金融机构，其他股票缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "全部A股观察日复权涨跌幅，按股票等权平均为市场日收益，单位小数"
+                ]
+              },
+              {
+                "table": "AShareIBrokerIndicator",
+                "requirements": [
+                  "券商专用自营权益证券（股票）余额，按观察日已公告的最新报告期取值，单位亿元；作为权益投资敞口代理"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "总资产，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "adjustment": "将原公式中不可得的交易性金融资产中的股票投资与其他权益工具投资替换为券商专用自营权益证券（stocks）作为权益投资敞口代理，并保留总资产分母；依据 previous_plans 的映射失败记录，AShareBalanceSheet 无资产侧其他权益工具投资且无股票投资拆分，而 AShareIBrokerIndicator 提供自营证券口径，经济上仍度量券商权益自营对市场收益的敏感度。",
+            "definition_sha256": "8d435b7a72fc704fe509f00a9cc06980b1e93c36aa7e14ff1c9045c372cfe225"
+          },
+          "adjustment": "将原公式中不可得的交易性金融资产中的股票投资与其他权益工具投资替换为券商专用自营权益证券（stocks）作为权益投资敞口代理，并保留总资产分母；依据 previous_plans 的映射失败记录，AShareBalanceSheet 无资产侧其他权益工具投资且无股票投资拆分，而 AShareIBrokerIndicator 提供自营证券口径，经济上仍度量券商权益自营对市场收益的敏感度。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIBrokerIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "stocks"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "tot_assets"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断金融资产规模及权益结构变化通过综合投资收益率影响投资业务收入，投资收入对市场表现敏感。市场日收益是每日冲击，个股自营权益证券占总资产越高，同一市场涨跌对其投资收入影响越大；因子值越高，预期投资收入对市场上涨的弹性越大。个股差异来自各券商/金融机构自营权益证券相对总资产的敞口。",
+      "formula": "MARKET_RETURN * SAFE_DIVIDE(SELF_OPERATED_EQUITY_SECURITIES, TOTAL_ASSETS)",
+      "daily_update_variables": [
+        "MARKET_RETURN"
+      ],
+      "daily_change_mechanism": "每日市场收益的新增观测直接进入公式，改变每只券商/金融机构的因子值；个股差异由自营权益证券/总资产敞口决定。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文显示金融资产规模及TPL股票、OCI权益等结构变化会影响综合投资收益率和投资业务收入，投资收入对市场表现敏感；每日市场涨跌是直接日频观测，不同券商权益资产敞口不同。",
+          "generalization": {
+            "core_mechanism": "金融资产规模及权益/债券结构变化→综合投资收益率变化→投资业务收入波动；市场表现通过持仓敞口影响投资收益。",
+            "generalized_logic": "适用于具有自营投资业务的上市券商或金融机构；以个股金融资产规模和权益敞口替代中国银河个案。",
+            "removed_constraints": [
+              "解除中国银河单一公司限制",
+              "解除具体报告期和资产结构限制"
+            ],
+            "retained_constraints": [
+              "必须披露金融资产规模及权益/债券结构",
+              "投资收入需与市场表现和持仓敞口相关"
+            ],
+            "proxies": [
+              "每日万得全A等市场涨跌幅作为市场收益代理",
+              "个股交易性金融资产-股票、OCI权益占比作为敞口代理；代理在持仓快速调整或对冲比例变化时失效"
+            ],
+            "daily_driver": "每日股票市场涨跌幅及利率/债券市场变化",
+            "cross_section": "各券商金融资产规模、权益仓位和投资收益率敏感度不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"statement_type 未处理，把合并报表与母公司报表等不同报表类型的记录按 (instrument, ann_dt, report_period) 取均值，导致 total_assets 和自营权益金额口径错误，进而使 SAFE_DIVIDE 分母及因子值失真；应先筛选与定义一致的报表类型（如合并报表）再取最新报告期值，而不是跨报表类型平均，若报表类型编码含义无法确认应报 [MAPPING]。；输出标的来源于 AShareEODPrices 全 A 行情构造的 panel，覆盖全部 A 股，非券商/金融机构行因子为 NaN；实体应限定为具有已公告自营权益证券和总资产的券商/金融机构，最终 instrument 应以券商财务表（或与行情、市场收益的交集）为准，而非全市场行情表。；硬编码 start_date=2020-01-01 人为截断了输出日期与标的覆盖范围，定义未要求该起始日；应按各日实际可用数据确定输出范围，不应施加无依据的固定起始日期过滤。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"statement_type 未处理，把合并报表与母公司报表等不同报表类型的记录按 (instrument, ann_dt, report_period) 取均值，导致 total_assets 和自营权益金额口径错误，进而使 SAFE_DIVIDE 分母及因子值失真；应先筛选与定义一致的报表类型（如合并报表）再取最新报告期值，而不是跨报表类型平均，若报表类型编码含义无法确认应报 [MAPPING]。\", \"输出标的来源于 AShareEODPrices 全 A 行情构造的 panel，覆盖全部 A 股，非券商/金融机构行因子为 NaN；实体应限定为具有已公告自营权益证券和总资产的券商/金融机构，最终 instrument 应以券商财务表（或与行情、市场收益的交集）为准，而非全市场行情表。\", \"硬编码 start_date=2020-01-01 人为截断了输出日期与标的覆盖范围，定义未要求该起始日；应按各日实际可用数据确定输出范围，不应施加无依据的固定起始日期过滤。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "最新报告期若分母<=0、分母缺失或分子缺失，代码会先丢弃该事件并回退到更早报告期，导致本应缺失的因子被旧期数据填充；SAFE_DIVIDE 和“最新已公告报告期”要求此时返回缺失，应保留最新期选择结果而不是丢弃后向前回退。；市场日收益按日历前一交易日匹配个股价格，个股前一日停牌/缺价但当日复牌时会丢失该股当日有效复权涨跌幅，等权市场收益不完整；应按每只股票自身上一可得复权收盘价计算当日收益后再等权平均。；代码强制自营权益证券与总资产使用同一 report_period 和同一 statement_type，并从所有会计口径中按最新公告日选择，可能使两个变量不能各自取“观察日已公告的最新报告期”，也可能在不同公告日切换报表口径或误删跨表编码不一致的记录；应按最终定义分别做公告日可得的最新报告期取值，并对报表口径采用一致且有依据的处理。；输出日期被无条件限制为 2020-01-01 之后，因子定义未给出该起点，会删除更早的有效观测；应仅由日历和有效数据决定输出日期，不要引入未声明的固定起始日。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "实现按 statement_type 分别取最新报告期，并强制自营权益与总资产同一口径且多口径敞口完全一致，否则置缺失；该条件不在因子定义中，会在多口径披露、两表口径不一致或浮点微差时误选旧报告期或误删有效敞口。应按最终定义分别取观察日已公告的最新报告期 SELF_OPERATED_EQUITY_SECURITIES 和 TOTAL_ASSETS 直接计算 SAFE_DIVIDE；若必须按报表口径筛选但缺少明确映射，应报 [MAPPING]，不能自行增加一致性条件。"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "MarginBalanceExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "MarginBalanceExposure",
+            "entity": "具有观察日市场两融余额、已公告两融利息收入和营业收入的上市券商",
+            "family": "Margin financing",
+            "logic": "原文判断两融规模扩张带来的利息收入增长超过费率下降的负面影响。市场两融余额是每日规模冲击，个股两融利息收入占营业收入越高，同一余额扩张对其利息净收入弹性越大；因此因子值越高，预期利息收入改善越强。",
+            "formula": "MARKET_MARGIN_BALANCE * safe_divide(MARGIN_INTEREST_INCOME, OPERATING_REVENUE)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股按观察日计算 MARGIN_INTEREST_INCOME / OPERATING_REVENUE；分母小于等于0或缺失时返回缺失；不分组、不滞后、无窗口；并列不适用。"
+            },
+            "inputs": {
+              "MARKET_MARGIN_BALANCE": "交易所融资融券余额汇总，市场两融余额，单位亿元，日频，观察日收盘后可得。",
+              "MARGIN_INTEREST_INCOME": "个股融资融券利息收入，单位亿元，低频经营数据，按观察日已公告的最新报告期取值。",
+              "OPERATING_REVENUE": "个股营业收入，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。"
+            },
+            "daily_update_variables": [
+              "MARKET_MARGIN_BALANCE"
+            ],
+            "daily_change_mechanism": "每日市场两融余额的新增观测直接进入公式，改变每只券商的因子值；个股差异由两融利息收入/营业收入敞口决定。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场两融余额取观察日当日；财务敞口取观察日已公告的最新报告期；无额外窗口。",
+            "comparison": "横截面比较个股因子值；市场两融余额为公共基准，个股差异来自两融利息收入/营业收入。",
+            "expected_direction": 1,
+            "assumptions": [
+              "市场两融余额取交易所汇总口径，未区分融资与融券结构。",
+              "费率下降未单独建模，因子捕捉规模敞口；费率快速下行时信号可能被削弱。",
+              "财务数据按公告日可得版本对齐；分母缺失或小于等于0时因子缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMarginTradeSum",
+                "requirements": [
+                  "交易所融资融券余额汇总，观察日市场两融余额，单位亿元"
+                ]
+              },
+              {
+                "table": "AShareIBrokerIndicator",
+                "requirements": [
+                  "券商融资融券利息收入，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "definition_sha256": "9d374dd753b5f48c47bc735561426666b6efd62f611f9cb5f3fb02ec267c85a0"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少融资融券利息收入字段：AShareIBrokerIndicator与AShareIncome均无融资融券利息收入明细，仅有net_int_inc(利息净收入)等总量口径，无法重建MARGIN_INTEREST_INCOME"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少融资融券利息收入字段：AShareIBrokerIndicator与AShareIncome均无融资融券利息收入明细，仅有net_int_inc(利息净收入)等总量口径，无法重建MARGIN_INTEREST_INCOME"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareMarginTradeSum",
+              "requirements": [
+                "交易所融资融券余额汇总，观察日市场两融余额，单位亿元"
+              ]
+            },
+            {
+              "table": "AShareIBrokerIndicator",
+              "requirements": [
+                "券商融资融券利息收入或利息收入明细，按观察日已公告的最新报告期取值，单位亿元；若仅有净利息收入，保留用于核实口径"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "营业收入，按观察日已公告的最新报告期取值，单位亿元；并核实利息收入是否可拆分融资融券利息收入"
+              ]
+            },
+            {
+              "table": "AShareMarginTrade",
+              "requirements": [
+                "个券融资买入、融券偿还与两融余额，用于核实两融规模及利息收入基础，按观察日已公告的最新报告期取值"
+              ]
+            },
+            {
+              "table": "AShareMarginShortFeeRate",
+              "requirements": [
+                "融资融券费率项目、发布方和生效日，用于核实融资融券利息收入口径与费率假设"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少融资融券利息收入(MARGIN_INTEREST_INCOME)：AShareIBrokerIndicator与AShareIncome均无个股融资融券利息收入明细，仅有int_inc(利息收入)、net_int_inc(利息净收入)、less_int_exp(利息支出)等总量口径，无法拆分出融资融券利息收入"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少融资融券利息收入(MARGIN_INTEREST_INCOME)：AShareIBrokerIndicator与AShareIncome均无个股融资融券利息收入明细，仅有int_inc(利息收入)、net_int_inc(利息净收入)、less_int_exp(利息支出)等总量口径，无法拆分出融资融券利息收入"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "MarginBalanceExposure",
+            "entity": "具有观察日市场两融余额、已公告融出资金余额和营业收入的上市券商",
+            "family": "Margin financing",
+            "logic": "原文判断两融规模扩张带来的融资融券利息收入增长超过费率下降的负面影响。市场两融余额是每日规模冲击；个股融出资金余额/营业收入衡量其两融业务规模相对收入的敞口。同一市场余额扩张下，敞口越高的券商，利息收入对规模扩张越敏感，预期利息净收入改善越强。个股差异来自各券商融出资金余额与营业收入之比。",
+            "formula": "MARKET_MARGIN_BALANCE * safe_divide(BROKER_MARGIN_FINANCING_BALANCE, OPERATING_REVENUE)",
+            "operators": {
+              "SAFE_DIVIDE": "逐股按观察日计算 BROKER_MARGIN_FINANCING_BALANCE / OPERATING_REVENUE；分母小于等于0或缺失时返回缺失；不分组、不滞后、无窗口；并列不适用。"
+            },
+            "inputs": {
+              "MARKET_MARGIN_BALANCE": "交易所融资融券余额汇总，市场两融余额，单位亿元，日频，观察日收盘后可得。",
+              "BROKER_MARGIN_FINANCING_BALANCE": "个股融出资金余额（融资融券业务形成的融出资金），单位亿元，低频资产负债表或券商专用指标数据，按观察日已公告的最新报告期取值；若仅有融资融券业务规模合计，则使用合计口径。",
+              "OPERATING_REVENUE": "个股营业收入，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。"
+            },
+            "daily_update_variables": [
+              "MARKET_MARGIN_BALANCE"
+            ],
+            "daily_change_mechanism": "每日市场两融余额的新增观测直接进入公式，改变每只券商的因子值；个股差异由融出资金余额/营业收入敞口决定。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；市场两融余额取观察日当日；融出资金余额和营业收入取观察日已公告的最新报告期；无额外窗口。",
+            "comparison": "横截面比较个股因子值；市场两融余额为公共基准，个股差异来自融出资金余额/营业收入。",
+            "expected_direction": 1,
+            "assumptions": [
+              "市场两融余额取交易所汇总口径，未区分融资与融券结构。",
+              "以资产负债表或券商专用指标中的融出资金余额作为两融业务规模敞口代理；若券商融出资金包含非融资融券业务，存在测量误差。",
+              "费率下降未单独建模，因子捕捉规模敞口；费率快速下行时信号可能被削弱。",
+              "财务数据按公告日可得版本对齐；分母缺失或小于等于0时因子缺失。",
+              "仅覆盖具有两融业务且披露融出资金和营业收入的上市券商；其他股票缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareMarginTradeSum",
+                "requirements": [
+                  "交易所融资融券余额汇总，观察日市场两融余额，单位亿元，日频"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "券商资产负债表中的融出资金（融资融券业务形成的融出资金）余额，按观察日已公告的最新报告期取值，单位亿元；若仅有融资融券业务规模合计，则使用合计口径"
+                ]
+              },
+              {
+                "table": "AShareIBrokerIndicator",
+                "requirements": [
+                  "券商专用指标中的融资融券业务规模或融出资金余额，按观察日已公告的最新报告期取值，单位亿元；用于与资产负债表口径交叉核实或作为替代实现"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004"
+            ],
+            "adjustment": "上一版因缺少个股融资融券利息收入字段失败。本版改用资产负债表或券商专用指标中的融出资金余额作为两融业务规模敞口，并以营业收入标准化；市场两融余额仍为日频规模冲击。该替代直接对应原文“期末两融规模同比+70%”的规模机制，避免依赖不可得的融资融券利息收入明细。费率下降作为共同抵消项不单独进入横截面公式，在假设中说明。",
+            "definition_sha256": "b84df27c6742d4bb7d02ce53fc63d631e1d2a5e3b56bd1fd20e3b2b8e7a7a040"
+          },
+          "adjustment": "上一版因缺少个股融资融券利息收入字段失败。本版改用资产负债表或券商专用指标中的融出资金余额作为两融业务规模敞口，并以营业收入标准化；市场两融余额仍为日频规模冲击。该替代直接对应原文“期末两融规模同比+70%”的规模机制，避免依赖不可得的融资融券利息收入明细。费率下降作为共同抵消项不单独进入横截面公式，在假设中说明。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareMarginTradeSum",
+                "columns": [
+                  "s_marsum_exchmarket",
+                  "trade_dt",
+                  "s_marsum_margintradebalance"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "lending_funds"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断两融规模扩张带来的融资融券利息收入增长超过费率下降的负面影响。市场两融余额是每日规模冲击；个股融出资金余额/营业收入衡量其两融业务规模相对收入的敞口。同一市场余额扩张下，敞口越高的券商，利息收入对规模扩张越敏感，预期利息净收入改善越强。个股差异来自各券商融出资金余额与营业收入之比。",
+      "formula": "MARKET_MARGIN_BALANCE * safe_divide(BROKER_MARGIN_FINANCING_BALANCE, OPERATING_REVENUE)",
+      "daily_update_variables": [
+        "MARKET_MARGIN_BALANCE"
+      ],
+      "daily_change_mechanism": "每日市场两融余额的新增观测直接进入公式，改变每只券商的因子值；个股差异由融出资金余额/营业收入敞口决定。",
+      "candidate_ids": [
+        "candidate_0004"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确两融规模扩张带动融资融券利息收入，费率下降形成部分抵消，规模增长快于费率下降时利息净收入提升；市场两融余额是每日观测，不同券商两融业务敞口不同。",
+          "generalization": {
+            "core_mechanism": "融资融券规模上升→融资融券利息收入增加；费率下降部分抵消；规模增长快于费率下降时利息净收入提升。",
+            "generalized_logic": "适用于具有融资融券业务的上市券商；以个股两融业务敞口或历史敏感度替代中国银河个案。",
+            "removed_constraints": [
+              "解除中国银河单一公司限制",
+              "解除具体报告期和费率水平限制"
+            ],
+            "retained_constraints": [
+              "必须存在融资融券利息收入和两融规模口径",
+              "规模与费率共同决定利息净收入"
+            ],
+            "proxies": [
+              "每日市场融资融券余额作为规模代理",
+              "个股两融利息收入占比或两融业务份额作为敞口代理；代理在费率快速下行或风控收缩时失效"
+            ],
+            "daily_driver": "每日市场融资融券余额的新增变化",
+            "cross_section": "各券商两融业务规模、份额和费率不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"财务字段对齐时先删除缺失值，导致最新已公告报告期若该字段缺失会错误回退到旧报告期；应保留最新报告期记录，并在该期值为缺失时输出缺失，不得回退旧值。；市场两融余额按日汇总时对缺失交易所过于宽松，任一交易所余额缺失时仍用部分交易所汇总值作为市场余额；应校验当日交易所记录完整性，缺失时返回缺失而非部分和。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"财务字段对齐时先删除缺失值，导致最新已公告报告期若该字段缺失会错误回退到旧报告期；应保留最新报告期记录，并在该期值为缺失时输出缺失，不得回退旧值。\", \"市场两融余额按日汇总时对缺失交易所过于宽松，任一交易所余额缺失时仍用部分交易所汇总值作为市场余额；应校验当日交易所记录完整性，缺失时返回缺失而非部分和。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务表未按统一 statement_type 筛选，且把同一报告期/公告日存在多个 statement_type 的数值直接置空；这会在 Wind 合并/母公司等多口径并存时大量丢失有效值，并可能在取最新公告版本时混用不同报表口径，导致公告时点和因子值错误。应在计算首次公告日和取值前固定一致的 statement_type，再按公告日取最新版本。；交易日历被硬编码从 2020-01-01 开始，最终因子定义没有该起始日期限制，会无故删除 2020 年以前的有效交易日。应使用 AShareCalendar 与市场余额实际可得日期共同确定的完整区间，不应加入未声明的固定起始日。；市场两融余额直接使用 s_marsum_margintradebalance 原值，未按亿元口径换算；若 Wind 原始字段为元，因子会整体放大 1e8。应在乘个股敞口前将市场两融余额统一换算为亿元，并保持财务比率分子分母同单位。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务数据按 first_ann_dt 选择“最新报告期”，会在旧报告期的公告日晚于新报告期时选到旧报告期，违背“观察日已公告的最新报告期”定义；应在观察日已公告记录中选择 report_period 最大的报告期，再取该报告期最新公告版本。；代码无依据地仅保留 2020-01-01 之后的日期，会删除此前有效观测；应移除该硬编码日期过滤，按交易日及市场、财务数据实际可得区间输出，除非最终定义明确要求该起点。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "UnderwritingActivityExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "UnderwritingActivityExposure",
+            "entity": "具有观察日及过去20个交易日承销事件归属金额、已公告营业收入的上市券商",
+            "family": "Investment banking",
+            "logic": "原文判断债券承销额和承销份额增长可部分抵消股权承销下滑。对每只券商，过去20个交易日归属承销金额是近期投行活动观测，营业收入为规模基准；承销活动越强，投行收入改善越明显。",
+            "formula": "safe_divide(rolling_sum(UNDERWRITING_AMOUNT, 20), OPERATING_REVENUE)",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，对观察日及之前20个A股交易日内的 UNDERWRITING_AMOUNT 求和；min_periods=1；无事件日按0计；不滞后；窗口内无事件则为0；并列不适用。",
+              "SAFE_DIVIDE": "逐股按观察日计算 rolling_sum 结果 / OPERATING_REVENUE；分母小于等于0或缺失时返回缺失；不分组、不滞后、无窗口；并列不适用。"
+            },
+            "inputs": {
+              "UNDERWRITING_AMOUNT": "个股作为主承销商在发行日归属的承销金额，单位亿元，日频事件数据；非主承销或非事件日为0；联合主承销按披露份额归属，未披露份额时按主承销商家数等权分摊。",
+              "OPERATING_REVENUE": "个股营业收入，单位亿元，低频财务数据，按观察日已公告的最新报告期取值。"
+            },
+            "daily_update_variables": [
+              "UNDERWRITING_AMOUNT"
+            ],
+            "daily_change_mechanism": "每日新发行承销事件按发行日进入 UNDERWRITING_AMOUNT，20日滚动窗口纳入新事件并移出旧事件，使因子每日变化；无新事件时窗口移出旧事件也会改变值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；承销金额取观察日及之前20个A股交易日；财务敞口取观察日已公告的最新报告期。",
+            "comparison": "横截面比较个股因子值；个股差异来自过去20个交易日归属承销金额/营业收入。",
+            "expected_direction": 1,
+            "assumptions": [
+              "承销金额按主承销商归属到上市券商；联合主承销未披露份额时按主承销商家数等权分摊，属于研究约定。",
+              "20个交易日窗口为研究约定，用于度量近期投行活动；窗口长度不来自原文。",
+              "发行日作为信息可得日；财务数据按公告日可得版本对齐；分母缺失或小于等于0时因子缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareLeadUnderwriter",
+                "requirements": [
+                  "发行日、主承销商、募集金额或承销金额，按主承销商归属到上市券商，单位亿元"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入，按观察日已公告的最新报告期取值，单位亿元"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "34c046897d0de09ff8ad0c06305d522480d9845fbd75592b3b8e43ab8f707759"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareLeadUnderwriter",
+                "columns": [
+                  "s_info_windcode",
+                  "s_info_compcod",
+                  "s_lu_issuedate",
+                  "s_lu_totalissuecollection",
+                  "s_lu_number"
+                ],
+                "date_filter_column": "s_lu_issuedate"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "s_info_compcod",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00904: \"W\".\"S_INFO_COMPCOD\": invalid identifier"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "UnderwritingActivityExposure",
+            "entity": "具有观察日及过去20个A股交易日可归属主承销金额记录，且观察日已公告最近报告期营业收入为正的上市主体",
+            "family": "Investment banking activity",
+            "logic": "原文判断投行业务净收入受承销活动影响：债券承销额增长和承销份额提升可部分抵消股权承销下滑，承销活动越强，投行收入改善越明显。中国银河仅作为证据案例，不作为股票池或计算常量。对每只可观测上市主体，以观察日及之前20个A股交易日归属到该股票的承销金额衡量近期投行承销活动强度，并以观察日已公告的最近报告期营业收入作为规模基准；承销活动相对收入越强，预期投行收入改善越明显。个股差异来自各股票自身近期归属承销金额与其自身营业收入的比值，不是行业或全市场共同信号。",
+            "formula": "safe_divide(rolling_sum(UNDERWRITING_AMOUNT, 20), OPERATING_REVENUE)",
+            "operators": {
+              "ROLLING_SUM": "按股票分组，对观察日及之前20个A股交易日内的 UNDERWRITING_AMOUNT 求和；min_periods=1；无承销事件的交易日按0计入；不滞后；窗口内无任何事件时结果为0；并列不适用。",
+              "SAFE_DIVIDE": "逐股按观察日计算 rolling_sum 结果除以 OPERATING_REVENUE；分母小于等于0或缺失时返回缺失；不分组、不滞后、无窗口；并列不适用。"
+            },
+            "inputs": {
+              "UNDERWRITING_AMOUNT": "个股作为主承销商在发行日归属的承销金额，单位亿元，日频事件数据；非主承销或非事件日为0；联合主承销按披露份额归属，未披露份额时按主承销商家数等权分摊；事件按发行日进入观察日窗口。",
+              "OPERATING_REVENUE": "个股营业收入，单位亿元，低频财务数据；取观察日已公告的最新报告期数值，公告日不得晚于观察日；缺失或小于等于0时作为分母无效。"
+            },
+            "daily_update_variables": [
+              "UNDERWRITING_AMOUNT"
+            ],
+            "daily_change_mechanism": "每日新增承销发行事件按发行日进入 UNDERWRITING_AMOUNT；20个A股交易日滚动窗口纳入新事件并移出旧事件，即使当日无新事件，窗口移出旧事件也会改变因子值。营业收入按公告可得时点更新，不用于制造日频变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；承销金额窗口为观察日及之前20个A股交易日；财务收入取观察日已公告的最新报告期；2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较个股因子值，即过去20个A股交易日归属承销金额相对观察日已公告营业收入的规模；基准为个股自身营业收入，个股差异来自自身承销事件金额与自身收入规模。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文的中国银河承销金额、份额和投行收入仅作机制证据，不作为股票池、计算常量或缺失替代值。",
+              "20个A股交易日窗口为研究约定，用于度量近期投行承销活动；窗口长度不来自原文。",
+              "联合主承销未披露份额时按主承销商家数等权分摊，属于研究约定；无法匹配到上市主体的承销事件不计入，不虚构归属。",
+              "承销金额按发行日作为信息可得日进入窗口；财务数据按观察日已公告版本对齐；若底层承销表只覆盖部分股权或债务承销事件，则因子只反映可观测部分，不补齐不可得债券或H股承销。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareLeadUnderwriter",
+                "requirements": [
+                  "每次发行/承销事件的主承销商名称或可确认的主承销商上市主体标识、发行日期、募集金额或承销金额、主承销商家数；不使用此前报错且不存在的 s_info_compcod 字段",
+                  "联合主承销未披露份额时按主承销商家数等权归属；非主承销或非事件日不计入该股票当日承销金额"
+                ]
+              },
+              {
+                "table": "AShareDescription",
+                "requirements": [
+                  "证券代码、公司全称和/或简称，用于将主承销商名称匹配到可观测的上市主体；仅作实体匹配，不作行业或固定代码清单筛选",
+                  "无法匹配到上市主体的承销事件不计入，不虚构归属"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "按证券代码取观察日已公告的最新报告期营业收入，公告日不得晚于观察日；不使用 s_info_compcod 字段",
+                  "营业收入单位与承销金额保持一致为亿元；缺失或小于等于0时该股票当日因子缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "adjustment": "Plan 2 修正 Plan 1 的物理字段错误：删除 AShareLeadUnderwriter 和 AShareIncome 中不存在且导致 ORA-00904 的 s_info_compcod 选择；改用可用的证券代码/主承销商标识，并在仅有主承销商名称时通过 AShareDescription 的公司全称或简称匹配上市主体。保留 UnderwritingActivityExposure 名称、candidate_0007、20日归属承销金额/营业收入的核心公式和经济机制。",
+            "definition_sha256": "548ced91c98fd9955e58d07057c1b1bd41f3f07b954cfee4771bc62edd86e70f"
+          },
+          "adjustment": "Plan 2 修正 Plan 1 的物理字段错误：删除 AShareLeadUnderwriter 和 AShareIncome 中不存在且导致 ORA-00904 的 s_info_compcod 选择；改用可用的证券代码/主承销商标识，并在仅有主承销商名称时通过 AShareDescription 的公司全称或简称匹配上市主体。保留 UnderwritingActivityExposure 名称、candidate_0007、20日归属承销金额/营业收入的核心公式和经济机制。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareLeadUnderwriter",
+                "columns": [
+                  "s_lu_name",
+                  "s_lu_issuedate",
+                  "s_lu_totalissuecollection",
+                  "s_lu_number"
+                ],
+                "date_filter_column": "s_lu_issuedate"
+              },
+              {
+                "table": "AShareDescription",
+                "columns": [
+                  "s_info_windcode",
+                  "s_info_compname",
+                  "s_info_name"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断投行业务净收入受承销活动影响：债券承销额增长和承销份额提升可部分抵消股权承销下滑，承销活动越强，投行收入改善越明显。中国银河仅作为证据案例，不作为股票池或计算常量。对每只可观测上市主体，以观察日及之前20个A股交易日归属到该股票的承销金额衡量近期投行承销活动强度，并以观察日已公告的最近报告期营业收入作为规模基准；承销活动相对收入越强，预期投行收入改善越明显。个股差异来自各股票自身近期归属承销金额与其自身营业收入的比值，不是行业或全市场共同信号。",
+      "formula": "safe_divide(rolling_sum(UNDERWRITING_AMOUNT, 20), OPERATING_REVENUE)",
+      "daily_update_variables": [
+        "UNDERWRITING_AMOUNT"
+      ],
+      "daily_change_mechanism": "每日新增承销发行事件按发行日进入 UNDERWRITING_AMOUNT；20个A股交易日滚动窗口纳入新事件并移出旧事件，即使当日无新事件，窗口移出旧事件也会改变因子值。营业收入按公告可得时点更新，不用于制造日频变化。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文显示债券承销额和承销份额变化影响投行业务净收入，并可部分抵消股权承销下滑；每日新增股权/债券发行和承销公告可作为日频观测，不同券商承销份额不同。",
+          "generalization": {
+            "core_mechanism": "债券承销额增长/承销份额提升→投行业务净收入增加；股权承销下滑形成拖累，承销份额变化影响投行收入结构。",
+            "generalized_logic": "适用于具有投资银行业务的上市券商；以个股承销份额和承销额敞口替代中国银河个案。",
+            "removed_constraints": [
+              "解除中国银河单一公司限制",
+              "解除具体报告期和单笔承销额限制"
+            ],
+            "retained_constraints": [
+              "必须存在投行业务净收入和承销额/份额口径",
+              "承销额需能转化为投行收入"
+            ],
+            "proxies": [
+              "每日新增股权/债券发行和承销公告作为日频代理",
+              "个股承销份额作为敞口代理；代理在发行节奏与收入确认错配或承销费率大幅变动时失效"
+            ],
+            "daily_driver": "每日新增股权、债券发行及承销公告",
+            "cross_section": "各券商承销份额、债券与股权承销结构不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 实现未使用statement_type进行口径选择，而是在同一证券、报告期、公告日存在多个不同oper_rev时将其置为缺失。Wind AShareIncome通常包含合并报表与母公司报表等多口径，这会导致大量营业收入缺失，不符合“取观察日已公告的最新报告期营业收入”的定义。需要明确并应用statement_type的业务映射以选取正确的营业收入口径。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "386e94cec60bd29b74f7dee3372e4682407e9bb7366d3f8eeb4e7f64a21cad79",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T063327_238113Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "386e94cec60bd29b74f7dee3372e4682407e9bb7366d3f8eeb4e7f64a21cad79",
+    "source_line_count": 700,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 3,
+    "Python_Generation": 10,
+    "Semantic_Review": 10,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399062_1788168352000_1362365820126075276.md",
+  "source_index": 307
+}

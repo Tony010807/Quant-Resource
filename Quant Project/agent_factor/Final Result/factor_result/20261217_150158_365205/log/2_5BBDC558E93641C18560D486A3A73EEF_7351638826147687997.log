@@ -1,0 +1,293 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  2_5BBDC558E93641C18560D486A3A73EEF_7351638826147687997.md
+研报编号  241 / 500
+开始时间  2026-12-18 15:48:53
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:48:53] 原文读取完成  7,845 字符（全文读取）
+[15:49:23] Discover  进入审核 11 个
+[15:50:59] Generalize_Review  审核通过 10 个
+[15:52:49] Quantify  完成量化 7 个
+
+最终因子
+  01. BrokerageRevenueTurnoverElasticity
+  02. MarginBalanceGrowthExposure
+  03. MarketSensitiveRevenueMixExposure
+  04. MergerEventScale
+  05. ROEAndBPSAccumulationValuationRepair
+  06. TradingAssetMarketBeta
+  07. UnderwritingPipelineIntensity
+
+  [阶段耗时] 一、投资逻辑挖掘  236.45 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 7 个因子
+[Wind 字段目录] 7 个因子，13 张表，745 个字段
+[Wind 字段目录] 1 个因子，3 张表，205 个字段
+[Wind 字段目录] 1 个因子，3 张表，205 个字段
+
+  [通过] BrokerageRevenueTurnoverElasticity
+         → AShareEODPrices、AShareIncome
+
+  [通过] MarginBalanceGrowthExposure
+         → AShareBalanceSheet、AShareMarginTrade
+
+  [通过] MarketSensitiveRevenueMixExposure
+         → AShareEODPrices、AShareIncome
+
+  [通过] MergerEventScale
+         → AShareBalanceSheet、AShareMergersAcquisitions
+
+  [通过] ROEAndBPSAccumulationValuationRepair
+         → AShareEODDerivativeIndicator、AShareFinancialIndicator
+
+  [通过] TradingAssetMarketBeta
+         → AShareBalanceSheet、AShareEODPrices
+
+  [通过] UnderwritingPipelineIntensity
+         → AShareBalanceSheet、AShareDescription、AShareLeadUnderwriter
+
+[自动分组] 7 个因子 → 6 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/6 组] 2 个因子
+
+  BrokerageRevenueTurnoverElasticity
+    [方案 1/3] Quantify ✓
+      候选表：AShareIBrokerIndicator、AShareIncome、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  MarketSensitiveRevenueMixExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareIBrokerIndicator、AShareIncome、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/6 组] 1 个因子
+
+  MarginBalanceGrowthExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareMarginTrade、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/6 组] 1 个因子
+
+  MergerEventScale
+    [方案 1/3] Quantify ✓
+      候选表：AShareMergersAcquisitions、AShareBalanceSheet、AShareAnnInf
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/6 组] 1 个因子
+
+  ROEAndBPSAccumulationValuationRepair
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODDerivativeIndicator、AShareFinancialIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 5/6 组] 1 个因子
+
+  TradingAssetMarketBeta
+    [方案 1/3] Quantify ✓
+      候选表：AShareBalanceSheet、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 6/6 组] 1 个因子
+
+  UnderwritingPipelineIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareLeadUnderwriter、AShareSEO、AShareIPO、AShareBalanceSheet、AShareDescription
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：针对计划1的 Oracle 预检失败，删除对 AShareLeadUnderwriter.s_info_compcod 的依赖，不再选择或关联不存在的公司代码字段；承销事件改用主承销商名称、公告或发行日期、发行类型和主承销金额归属到上市证券公司，并通过 AShareDescription 的公司名称或证券简称完成名称匹配。公式结构和经济机制保持不变，仍以滚动主承销金额除以总资产度量承销管线强度。
+      候选表：AShareLeadUnderwriter、AShareDescription、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."ALL_LUSTR": invalid identifier
+
+    [方案 3/3] Quantify ✓
+      调整：计划1因 AShareLeadUnderwriter.s_info_compcod 不存在失败，计划2因 all_lustr 不存在失败。本次删除对不存在的公司代码字段和联合主承销商列表字段的依赖，仅使用 AShareLeadUnderwriter 中实际可得的主承销商名称、发行人证券代码、公告日或发行日、发行类型和发行规模字段，并通过 AShareDescription 的公司名称或证券简称将主承销商名称唯一匹配到上市证券；无法唯一匹配的事件不计入。公式结构和经济机制保持不变，仍以60个A股交易日滚动主承销金额除以最新总资产度量承销管线强度。
+      候选表：AShareLeadUnderwriter、AShareDescription、AShareBalanceSheet
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 7 个因子｜首方案通过 6｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 282.27 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/7] BrokerageRevenueTurnoverElasticity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  687.55 秒
+
+[因子 2/7] MarginBalanceGrowthExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] MarginBalanceGrowthExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  831.84 秒
+
+[因子 3/7] MarketSensitiveRevenueMixExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  489.97 秒
+
+[因子 4/7] MergerEventScale
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [跳过] MergerEventScale  字段映射  ReviewBlocked: 资产负债表总资产未按 statement_type 筛选合并报表，可能混用母公司报表或其他报表类型，导致总资产口径错误；应依据 Wind 数据字典选择合并报表类型（或明确口径）进行筛选。
+  因子耗时  702.47 秒
+
+[因子 5/7] ROEAndBPSAccumulationValuationRepair
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  407.56 秒
+
+[因子 6/7] TradingAssetMarketBeta
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+  [跳过] TradingAssetMarketBeta  字段映射  ReviewBlocked: 仅凭 statement_type 是否包含“合并/consolidated”字符串筛选合并报表，并在不满足时抛错；Wind 的 statement_type 常为数字枚举代码，字符串匹配很可能全部落空而在真实数据上直接失败或误删报表。需按实际映射确定合并报表标识后再筛选，不得臆测编码含义；若无法确定应明确报映射缺口而非用字符串猜测。
+  因子耗时  418.14 秒
+
+[因子 7/7] UnderwritingPipelineIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] UnderwritingPipelineIntensity  Python 生成  语义评价，详见 factor.json
+  因子耗时  944.65 秒
+
+已保存 3 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  4482.33 秒
+
+四、全量因子计算
+================================================================
+[17:12:14] 观察截止日  2026-12-17  本次待算 3 个
+
+[因子 1/3] BrokerageRevenueTurnoverElasticity
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareIncome__actual_ann_dt，608055 行
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 60,805 行  缺失率 99.27%  最高同值占比 0.00%
+  数据读取  68.58 秒（含缓存）
+  输出文件  BrokerageRevenueTurnoverElasticity_factor_values.parquet  8,359,713 行
+  Python 计算  23.477 秒
+  [成功]
+
+[因子 2/3] MarketSensitiveRevenueMixExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareIncome__actual_ann_dt，608055 行
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 60,979 行  缺失率 99.27%  最高同值占比 0.00%
+  数据读取  40.39 秒（含缓存）
+  输出文件  MarketSensitiveRevenueMixExposure_factor_values.parquet  8,362,585 行
+  Python 计算  30.155 秒
+  [成功]
+
+[因子 3/3] ROEAndBPSAccumulationValuationRepair
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [Wind 全量取数] AShareFinancialIndicator__ann_dt，91552 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 6,436,231 行  缺失率 22.99%  最高同值占比 0.00%
+  数据读取  30.28 秒（含缓存）
+  输出文件  ROEAndBPSAccumulationValuationRepair_factor_values.parquet  8,357,980 行
+  Python 计算  49.498 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  296.35 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 11  审核通过 10  量化 7
+  代码生成    保存 3  跳过 2  失败 2
+  因子计算    成功 3  复用 0  失败 0
+  Token用量   输入 330,045  输出 883,079  合计 1,213,124
+  总耗时      5297.49 秒
+================================================================

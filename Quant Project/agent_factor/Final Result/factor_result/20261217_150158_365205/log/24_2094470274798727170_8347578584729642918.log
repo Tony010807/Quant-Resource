@@ -1,0 +1,162 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  24_2094470274798727170_8347578584729642918.md
+研报编号  162 / 500
+开始时间  2026-12-18 13:06:28
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:06:29] 原文读取完成  9,542 字符（全文读取）
+[13:07:40] Discover  进入审核 10 个
+[13:09:22] Generalize_Review  审核通过 5 个
+[13:11:08] Quantify  完成量化 4 个
+
+最终因子
+  01. ForwardEarningsYield
+  02. InsuranceDividendYield
+  03. InsuranceEmbeddedValueYield
+  04. InsuranceInvestmentIncomeExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  279.98 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 4 个因子
+[Wind 字段目录] 4 个因子，5 张表，341 个字段
+[Wind 字段目录] 2 个因子，4 张表，275 个字段
+
+  [通过] ForwardEarningsYield
+         → AShareConsensusData、AShareEODPrices
+
+  [通过] InsuranceDividendYield
+         → AShareDividend、AShareEODPrices
+
+  [通过] InsuranceEmbeddedValueYield
+         → AShareCapitalization、AShareEODPrices、AShareInsuranceIndicator
+
+  [通过] InsuranceInvestmentIncomeExposure
+         → AShareBalanceSheet、AShareEODPrices
+
+[自动分组] 4 个因子 → 4 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/4 组] 1 个因子
+
+  ForwardEarningsYield
+    [方案 1/3] Quantify ✓
+      候选表：AShareConsensusData、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/4 组] 1 个因子
+
+  InsuranceDividendYield
+    [方案 1/3] Quantify ✓
+      候选表：AShareDividend、AShareEODPrices
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/4 组] 1 个因子
+
+  InsuranceEmbeddedValueYield
+    [方案 1/3] Quantify ✓
+      候选表：AShareInsuranceIndicator、AShareEODPrices
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：EVPS：候选表 AShareInsuranceIndicator 未提供每股内含价值字段，且无总股本字段可用于由内含价值总额换算 EVPS；AShareEODPrices 仅提供价格，无法重建 EVPS / PRICE 公式。
+      补选后：AShareInsuranceIndicator、AShareCapitalization、AShareEODPrices
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/4 组] 1 个因子
+
+  InsuranceInvestmentIncomeExposure
+    [方案 1/3] Quantify ✓
+      候选表：AShareInsuranceIndicator、AShareBalanceSheet、AShareEODPrices
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：INVESTMENT_ASSETS：候选表 AShareInsuranceIndicator 未提供投资资产原值字段（仅有总投资收益率、净投资收益率等收益类指标），AShareBalanceSheet 未提供口径一致的投资资产合计字段，无法重建投资资产/总资产敞口；因此无法计算 (INVESTMENT_ASSETS / TOTAL_ASSETS) * MARKET_RETURN。
+      补选后：AShareInsuranceIndicator、AShareBalanceSheet、AShareEODPrices
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 4 个因子｜首方案通过 4｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 82.46 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/4] ForwardEarningsYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 1 次
+  因子耗时  202.99 秒
+
+[因子 2/4] InsuranceDividendYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] InsuranceDividendYield  Python 生成  语义评价，详见 factor.json
+  因子耗时  689.16 秒
+
+[因子 3/4] InsuranceEmbeddedValueYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] InsuranceEmbeddedValueYield  字段映射  ReviewBlocked: AShareCapitalization 的 is_valid、cur_sign 等有效性/现行标记虽在字段清单中声明却未参与筛选，可能纳入已失效或被更正的历史股本记录，得到错误的 tot_shr 与 EVPS；需依据数据字典确认并应用有效/现行记录的筛选口径。
+  因子耗时  539.77 秒
+
+[因子 4/4] InsuranceInvestmentIncomeExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] InsuranceInvestmentIncomeExposure  字段映射  ReviewBlocked: 缺少保险公司行业/实体映射，导致输出包含非保险公司；应提供并应用保险公司范围过滤，或明确说明无法实现。
+  因子耗时  210.06 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1642.03 秒
+
+四、全量因子计算
+================================================================
+[13:39:53] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] ForwardEarningsYield
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareConsensusData__est_dt
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 3,348,102 行  缺失率 59.95%  最高同值占比 0.01%
+  数据读取  294.85 秒（含缓存）
+  输出文件  ForwardEarningsYield_factor_values.parquet  8,359,713 行
+  Python 计算  21.045 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  339.37 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 5  量化 4
+  代码生成    保存 1  跳过 2  失败 1
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 127,895  输出 344,994  合计 472,889
+  总耗时      2344.20 秒
+================================================================

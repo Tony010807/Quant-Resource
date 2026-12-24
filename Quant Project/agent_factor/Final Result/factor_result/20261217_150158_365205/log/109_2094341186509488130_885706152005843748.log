@@ -1,0 +1,172 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  109_2094341186509488130_885706152005843748.md
+研报编号  12 / 500
+开始时间  2026-12-17 15:09:51
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[15:09:52] 原文读取完成  9,594 字符（全文读取）
+[15:10:55] Discover  进入审核 12 个
+[15:12:33] Generalize_Review  审核通过 6 个
+[15:14:22] Quantify  完成量化 6 个
+
+最终因子
+  01. FeedCostPressureExposure
+  02. HogCycleLossDurationExposure
+  03. HogPriceExposureElasticity
+  04. HogShortTermDemandSupplyTightness
+  05. HolidayStockingDemandExposure
+  06. PoultryPriceExposureElasticity
+
+  [阶段耗时] 一、投资逻辑挖掘  270.06 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 6 个因子
+
+  [通过] FeedCostPressureExposure
+         → AShareEODPrices、AShareSWIndustriesClass
+
+  [未通过] HogCycleLossDurationExposure
+         → 未匹配到表
+
+  [通过] HogPriceExposureElasticity
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareSalesSegment
+
+  [未通过] HogShortTermDemandSupplyTightness
+         → 未匹配到表
+
+  [未通过] HolidayStockingDemandExposure
+         → 未匹配到表
+
+  [通过] PoultryPriceExposureElasticity
+         → AShareEODPrices、AShareIncome、AShareIndustriesClass、AShareSalesSegment
+
+[自动分组] 6 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  FeedCostPressureExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少日频玉米期货连续合约收盘价字段 CORN_FUTURES_PRICE；缺少日频豆粕期货连续合约收盘价字段 SOYBEAN_MEAL_FUTURES_PRICE；缺少饲料原料成本字段 FEED_COST。给定 wind_catalog 中未找到可映射的商品期货行情或饲料成本明细，无法重建公式。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 使用 CORN_FUTURES_PRICE、SOYBEAN_MEAL_FUTURES_PRICE 和 FEED_COST，因 Wind 目录缺少商品期货连续合约和饲料成本明细而失败。Plan 2 保留“饲料原料成本冲击 × 个股成本暴露”的经济机制，改用可得的日频 A 股收益：以申万饲料行业等权收益构造共同成本冲击，以个股对该冲击的 60 日滚动 beta 的负部构造成本受损敞口，避免依赖不可得期货和饲料成本字段，同时保持日频驱动和横截面差异。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 3 个因子
+
+  HogCycleLossDurationExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少日频行业生猪养殖利润字段 HOG_FARMING_PROFIT；给定 wind_catalog 中未找到可映射的日度行业养殖利润数据，无法计算连续为负天数。AShareSalesSegment/AShareIncome 可提供收入与营业成本，但不能替代该日频驱动。
+
+    [方案 2/3] Quantify ✗
+      原因：无法在给定 Wind 数据能力中构造原文机制所需的真实日频行业养殖利润/亏损持续期。候选核心要求使用日频生猪价格与玉米、豆粕等饲料成本合成行业日度养殖利润，并据此更新连续亏损天数；当前可用表仅为 A 股股票、财务、公告、资金流等数据，没有日频生猪价格、饲料成本或行业养殖利润字段。AShareEODPrices、AShareMoneyflow、AShareTechIndicators 等日频股票市场数据不能等价代理养殖户现金流压力、产能去化和养殖利润修复，使用它们会改变原文经济机制。AShareSalesSegment、AShareIncome 等低频财务数据只能提供生猪收入占比或成本暴露，且仅随报告期更新，不能驱动日频连续亏损状态。上一方案中的 HOG_FARMING_PROFIT 字段已确认无法映射，且不存在合理替代物理实现路径，因此如实拒绝而非强凑。
+    [跳过] 2 个量化方案均无法匹配
+
+  HogShortTermDemandSupplyTightness
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少日频猪肉批发市场成交量字段 PORK_WHOLESALE_VOLUME；缺少日频生猪屠宰量字段 HOG_SLAUGHTER_VOLUME；给定 wind_catalog 中未找到可映射的农业供需日频数据，无法计算20日增速差。
+
+    [方案 2/3] Quantify ✗
+      原因：前次方案缺口未能在给定 Wind 能力范围内解决：缺少可映射的日频猪肉批发成交量、生猪屠宰量、生猪现货或期货价格数据。财务口径的生猪养殖收入占比虽可用于构造个股敞口，但仅为低频输入，无法单独产生日频信号；使用 A 股生猪养殖股票日收益替代猪价会把原文的猪肉供需—猪价—养殖盈利机制改成股票动量或行业轮动，原文未论证该机制，不能作为合规代理。因此该候选没有不改变经济机制且可观测的日频实现，依据 report_s7 也无法在不虚构数据的情况下完成日频截面因子，予以拒绝。
+    [跳过] 2 个量化方案均无法匹配
+
+  HolidayStockingDemandExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少日频节假日窗口标记字段 HOLIDAY_WINDOW；缺少日频猪肉批发市场成交量字段 PORK_WHOLESALE_VOLUME。AShareCalendar 被禁止且仅提供交易日历，不能提供法定节假日窗口；给定 wind_catalog 中也未找到可映射的猪肉批发成交量日频数据。
+
+    [方案 2/3] Quantify ✗
+      原因：原机制要求保留节假日备货事件，并以节前日度猪肉批发成交量、屠宰量或生猪价格等真实日频需求/价格观测触发信号，再用个股生猪收入占比构造截面敞口。现有 Wind 能力清单没有可直接映射的日度猪肉批发量、屠宰量或生猪现货/期货价格字段；仅用 A 股日行情、资金流或技术指标替代猪价/猪肉需求会改变原文机制，变成行业动量或交易情绪因子。节假日窗口依赖日历触发，而用日历制造信号变化不符合日频机制要求；AShareSalesSegment 与 AShareIncome 只能提供低频生猪收入占比。因此缺少与原文机制直接相关的真实日频观测实际参与计算或触发判断，不能在不虚构数据、不更换经济机制的前提下构造合格的日频截面因子。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 3/3 组] 2 个因子
+
+  HogPriceExposureElasticity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少日频生猪期货连续合约收盘价字段 HOG_FUTURES_PRICE；给定 wind_catalog 中未找到可映射的商品期货行情表，无法计算20日收益率。
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案因缺少日频生猪期货连续合约收盘价字段而失败。本次改用A股生猪养殖相关行业成分股20日收益率的留一均值作为日频猪周期共同冲击代理，保留原核心机制和个股生猪收入占比敞口；依据是原文将猪价周期下行视为养猪业务亏损和盈利弹性的核心驱动，而行业股票日收益可观测且能反映市场对猪价和养猪盈利预期的日度变化。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  PoultryPriceExposureElasticity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少日频黄鸡/肉鸡现货价格字段 POULTRY_SPOT_PRICE；给定 wind_catalog 中未找到可映射的禽类现货价格表，无法计算20日收益率。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 因缺少日度黄鸡或肉鸡现货价格字段而失败。本方案将不可得的现货价格收益替换为禽业同业股票日收益的剔除自身等权平均，作为市场隐含的禽价共同冲击代理；保留个股肉鸡或黄鸡收入占比作为暴露，并保留价格冲击→肉鸡业务利润→公司整体利润的原始机制。该调整解决了 Wind 字段缺失问题，但需注意股票收益代理含噪声，且依赖行业分类和收入披露。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 6 个因子｜首方案通过 0｜重构通过 3｜跳过 3｜失败 0
+[阶段耗时] 383.27 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] FeedCostPressureExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] FeedCostPressureExposure  字段映射  ReviewBlocked: 饲料行业成员识别硬编码了申万数值代码 801014，并依赖 sw_ind_code 中含“饲料”文本，但该字段是数值行业代码，文本匹配分支基本不会触发。AShareSWIndustriesClass 未给出行业名称或分类版本，801014 仅在部分申万分类版本下对应饲料；若底层数据采用其他版本/口径（例如 SW2021 中饲料代码不同），会把错误行业当作饲料，导致饲料成员集合、共同冲击序列及全部因子系统性错误。应依据实际分类版本、用可核实的口径确定饲料行业标识，而非假定固定数字。
+  因子耗时  304.81 秒
+
+[因子 2/3] HogPriceExposureElasticity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] HogPriceExposureElasticity  字段映射  ReviewBlocked: TOTAL_REVENUE 在同一报告期存在多个 statement_type 时，代码按排序保留第一条，可能取到母公司口径而非合并口径营业收入，使收入占比的分母错误。需依据 statement_type 的确定含义选取合并营业收入；若缺少 statement_type 枚举含义的可靠映射而无法实现，应报告为映射缺失。
+  因子耗时  491.78 秒
+
+[因子 3/3] PoultryPriceExposureElasticity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+  [跳过] PoultryPriceExposureElasticity  字段映射  ReviewBlocked: 判定肉鸡/黄鸡养殖或加工行业成员所需的 wind_ind_code 业务映射在给定口径中无依据，AShareIndustriesClass 的行业成员标记无法可靠构造；需补充行业代码映射依据或指定可用的成员判定字段，同时按 entry_dt/remove_dt/cur_sign 做观察日可得性对齐。
+  因子耗时  196.95 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  993.58 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 6  量化 6
+  代码生成    保存 0  跳过 6  失败 0
+  因子计算    无已保存因子
+  Token用量   输入 246,339  输出 284,691  合计 531,030
+  总耗时      1646.93 秒
+================================================================

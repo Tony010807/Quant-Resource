@@ -1,0 +1,299 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797509259.7172508,
+    "tokens": "输入 85,825  输出 36,985  合计 122,810"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "百普赛斯汇兑损失与财务费用率",
+      "mechanism": "1H26因汇率变动导致汇兑损失1764万元，1H25为汇兑收益467.41万元；财务费用率0.89%，同比+8.09pct，主要由于利息收入减少、汇兑损失增加；公司海外业务占比较多，短期汇兑波动对利润影响较大。",
+      "causal_chain": "汇兑损失增加及利息收入减少→财务费用率上升→净利润受侵蚀→利润波动加大。",
+      "observable_variables": [
+        "汇兑损失或汇兑收益",
+        "财务费用率及同比",
+        "利息收入",
+        "海外收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s28"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确汇率变动产生汇兑损失、推高财务费用率并侵蚀净利润，且海外收入占比越高影响越大；该机制可用每日汇率变动乘以公司外币敞口代理，形成个股层面同日可比冲击。保留汇率事件和敞口必要条件，解除百普赛斯个股与生物试剂行业限制。",
+      "generalization": {
+        "core_mechanism": "汇率变动通过海外收入和外币资产负债敞口产生汇兑损益，改变财务费用率和净利润，进而影响盈利预期与相对投资价值。",
+        "generalized_logic": "对所有具有海外收入或外币资产负债敞口的上市公司，用当日汇率变动与最新披露的外币敞口代理相乘，刻画每日汇兑损益冲击；高敞口公司在不利汇率变动下盈利预期相对承压，低敞口或自然对冲较强的公司受影响较小。",
+        "removed_constraints": [
+          "解除百普赛斯单一公司限制，机制可复用于其他具有外币敞口的公司。",
+          "解除生物试剂行业限制，汇兑损益机制适用于任何有海外收入或外币资产负债的公司。",
+          "不要求原文的半年度汇兑损失科目，可用日频汇率与低频披露敞口构造每日冲击代理。"
+        ],
+        "retained_constraints": [
+          "公司必须有海外收入或外币资产负债敞口数据，敞口是机制成立的必要条件。",
+          "汇率变动需对应公司记账本位币和主要结算货币，不能使用无关汇率。",
+          "汇兑损益必须实际进入利润表且未被完全套保或自然对冲，否则信号失效。"
+        ],
+        "proxies": [
+          "海外收入占比作为外币收入敞口代理，依据是原文强调海外业务占比高时汇兑波动影响大；局限是披露低频、可能过时且未反映成本端同币种对冲。",
+          "外币资产减外币负债净敞口作为资产负债表汇兑敞口代理；局限是部分公司不披露细分币种。",
+          "人民币兑美元、欧元、日元等主要结算货币汇率或贸易加权汇率作为每日汇率冲击代理；局限是公司实际结算货币结构可能不同。"
+        ],
+        "daily_driver": "每日汇率变动及由公司外币敞口加权的汇兑损益冲击估计，是每日新增信息；低频披露的海外收入占比或外币净敞口作为暴露参数辅助使用。",
+        "cross_section": "各公司海外收入占比、外币资产负债净敞口、结算货币结构和对冲程度不同，导致同一日汇率变动对盈利预期和投资价值的影响不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "1H26公司新签订单量同比增长超30%，现有销售渠道已覆盖亚太、北美及欧洲等多个地区，并积极开拓国际生物医药公司、生物科技公司、科研院所等终端客户，驱动国内外业务收入保持快速增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "新签订单增长、销售渠道覆盖和终端客户拓展到收入增长再到买入评级的链条构成投资逻辑，但这些变量为低频披露或事件信息，没有与机制直接相关的每日新增观测；不能用旧订单增速或机械衰减替代日频信号。订单增速在披露公司间可比较，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "1H26海外收入3.11亿元，同比+20.6%；国内收入1.89亿元，同比+53.9%，国内外收入均快速增长，且公司海外业务占比较多。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外与国内收入增长、收入结构变化到核心业务增长的投资链条成立，但海外收入、国内收入及占比为半年或季度披露数据，日频只能沿用旧值、插值或机械外推，缺少每日新增观测。跨公司可比较收入结构，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "1H26重组蛋白收入4.02亿元，同比+26.0%，毛利率91.15%，同比+0.05pct；抗体及其他试剂收入0.75亿元，同比+50.9%，毛利率90.78%，同比+0.02pct；技术服务收入0.14亿元，同比+19.4%，核心业务收入增速亮眼。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "重组蛋白、抗体及其他试剂等分产品收入与毛利率到核心业务增长和投资价值的传导成立，但分产品收入及毛利率为定期报告披露的低频、产品口径数据，没有每日新增观测。行业专属指标可只覆盖部分公司，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "1H26毛利率90.27%，同比+0.14pct，毛利率同比略上升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品结构、定价及成本控制影响毛利率，毛利率再影响毛利和利润的机制成立；但整体毛利率是定期财务指标，日频只能使用旧值或插值，缺少每日新增观测。跨公司毛利率比较可行，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "1H26销售/管理/研发费用率分别为28.25%/15.30%/19.11%，同比-1.44/-0.06/-4.15pct；公司持续控制销售、管理及研发费用投入，相应费用率同比下降。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "费用投入控制到销售、管理及研发费用率下降，再到经营效率和利润改善的机制成立；但费用率是定期财务指标，无法用每日新增观测直接刻画。跨公司费用率比较可行，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "1H26因股份支付确认费用1236万元，1H25金额为133万元，影响净利润表现；扣除股份支付影响后1H26净利润1.11亿元，同比+30.1%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "股份支付费用增加会压低表观归母净利润，扣除股份支付后净利润更能反映核心盈利，该盈利质量传导成立；但股份支付费用及调整后净利润为定期或事件披露数据，没有每日新增观测。跨披露公司可比较，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "2Q26收入/归母净利润/扣非归母净利润分别为2.64/0.52/0.44亿元，同比+31.4%/+20.5%/-5.3%，因政府补助及现金管理收益较多，归母净利润表观增速好于扣非归母净利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "政府补助和现金管理收益抬高归母净利润、使其增速好于扣非净利润，提示盈利质量需看扣非，该传导具有一定投资含义；但政府补助为非经常性、事件或定期披露信息，没有每日新增来源，现金管理收益虽与利率相关但候选合并口径不能形成每日新增信号。跨公司可比较非经常性损益占比，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "公司海外业务占比较多，短期汇兑波动对利润影响较大，而PE一致预期未剔除汇兑损失，采用收入预期和PS估值更能反映市场价值，因此切换至PS估值；给予26年14.0x PS，可比公司26年Wind一致预期PS均值9.5x，目标价89.74元，前值64.05元，对应26年47x PE，可比公司一致预期PE均值32x。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文主要是PE受汇兑扰动后切换PS估值、给出目标价和相对可比公司溢价，属于分析师定价方法和目标价判断；未说明当前PS水平或相对PS如何通过经济机制预测未来收益，不能作为独立投资传导。PS可按日计算且可跨股比较，但不足以构成合格投资逻辑。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "维持26-28年归母净利润2.3/3.2/3.8亿元，同比+37.6%/+39.2%/+20.6%，对应EPS 1.36/1.89/2.28元；公司持续加强产品营销及海外拓展，看好后续核心业务收入持续增长、海外保持高增长态势，维持买入评级。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品营销及海外拓展到核心业务收入和盈利预测增长，再到买入评级的链条属于投资逻辑；但盈利预测、EPS和收入增速为分析师预测或定期披露数据，日频只能依赖事件驱动的预测修订或旧值，不能保证每日新增观测。跨公司可比较预测增长，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "市场竞争加剧、海外发展低于预期、汇兑损失超预期可能对公司经营和利润造成负面影响。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "这是风险提示清单，不是具体可检验的收益传导。市场竞争程度和海外发展低于预期缺乏统一可观测口径；汇兑损失部分虽可与candidate_0007重叠并日频化，但本候选将多个异质风险合并，无法形成清晰的个股同日可比因子。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "FXLossExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: candidate_0007的核心机制要求每日汇率变动与个股外币敞口相乘，形成同日可比的汇兑损失冲击。提供的Wind能力清单中没有USD/CNY或其他汇率日行情字段；AShareEODPrices仅为A股日行情，AShareEODDerivativeIndicator为估值指标，均不能提供汇率日变动。AShareFinancialExpense中的汇兑损益为报告期低频数据，单独使用只在公告日更新，不满足日频驱动要求；AShareSalesSegment虽可提供分部收入，但缺少公告日期和明确的海外分类，即使以AShareIncome公告日对齐，仍无法得到每日汇率冲击。用个股日收益、市场资金流或行业相对收益替代汇率变动会改变原文机制，并引入循环或无关变量。因此无法在保留经济机制、日频驱动和截面差异的前提下构造FXLossExposure，拒绝该候选。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确汇率变动产生汇兑损失、推高财务费用率并侵蚀净利润，且海外收入占比越高影响越大；该机制可用每日汇率变动乘以公司外币敞口代理，形成个股层面同日可比冲击。保留汇率事件和敞口必要条件，解除百普赛斯个股与生物试剂行业限制。",
+          "generalization": {
+            "core_mechanism": "汇率变动通过海外收入和外币资产负债敞口产生汇兑损益，改变财务费用率和净利润，进而影响盈利预期与相对投资价值。",
+            "generalized_logic": "对所有具有海外收入或外币资产负债敞口的上市公司，用当日汇率变动与最新披露的外币敞口代理相乘，刻画每日汇兑损益冲击；高敞口公司在不利汇率变动下盈利预期相对承压，低敞口或自然对冲较强的公司受影响较小。",
+            "removed_constraints": [
+              "解除百普赛斯单一公司限制，机制可复用于其他具有外币敞口的公司。",
+              "解除生物试剂行业限制，汇兑损益机制适用于任何有海外收入或外币资产负债的公司。",
+              "不要求原文的半年度汇兑损失科目，可用日频汇率与低频披露敞口构造每日冲击代理。"
+            ],
+            "retained_constraints": [
+              "公司必须有海外收入或外币资产负债敞口数据，敞口是机制成立的必要条件。",
+              "汇率变动需对应公司记账本位币和主要结算货币，不能使用无关汇率。",
+              "汇兑损益必须实际进入利润表且未被完全套保或自然对冲，否则信号失效。"
+            ],
+            "proxies": [
+              "海外收入占比作为外币收入敞口代理，依据是原文强调海外业务占比高时汇兑波动影响大；局限是披露低频、可能过时且未反映成本端同币种对冲。",
+              "外币资产减外币负债净敞口作为资产负债表汇兑敞口代理；局限是部分公司不披露细分币种。",
+              "人民币兑美元、欧元、日元等主要结算货币汇率或贸易加权汇率作为每日汇率冲击代理；局限是公司实际结算货币结构可能不同。"
+            ],
+            "daily_driver": "每日汇率变动及由公司外币敞口加权的汇兑损益冲击估计，是每日新增信息；低频披露的海外收入占比或外币净敞口作为暴露参数辅助使用。",
+            "cross_section": "各公司海外收入占比、外币资产负债净敞口、结算货币结构和对冲程度不同，导致同一日汇率变动对盈利预期和投资价值的影响不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FXLossExposure",
+            "entity": "具有按公告日可得的海外收入与总营业收入数据，且观察日存在可用USD/CNY日度汇率收盘价的A股股票；不限定行业、指数成分或公司名单。",
+            "family": "汇率敞口与盈利敏感性",
+            "logic": "原文表明汇率变动产生汇兑损失、推高财务费用率并侵蚀净利润，且海外业务占比越高受影响越大。将每日USD/CNY变动与公司最新公告的海外收入占比相乘，构造个股每日汇兑损失暴露：人民币相对美元升值时，海外收入占比高的公司承受更大的折算与汇兑损失压力，盈利预期相对承压；人民币贬值时该暴露符号反转，海外收入占比高的公司相对受益。个股差异来自各公司海外收入占比及其最新可得披露，而非共同汇率冲击本身。",
+            "formula": "-1 * ln(USDCNY_CLOSE / USDCNY_PREV_CLOSE) * safe_divide(OVERSEAS_REVENUE, TOTAL_REVENUE)",
+            "operators": {
+              "LN": "逐元素自然对数；输入必须为正，否则输出缺失；不分组、不设窗口。",
+              "SAFE_DIVIDE": "逐元素除法；分母小于等于0或缺失时输出缺失；不分组、不设窗口。"
+            },
+            "inputs": {
+              "USDCNY_CLOSE": "每只股票观察日对应的USD/CNY汇率收盘价，取观察日前一交易日已可得的收盘价，单位人民币/美元，日频；用于避免使用A股收盘时尚未确定的同日汇率信息；缺失时该股票当日因子缺失。",
+              "USDCNY_PREV_CLOSE": "USDCNY_CLOSE所对应交易日的再前一交易日USD/CNY汇率收盘价，单位人民币/美元，日频；与USDCNY_CLOSE同源、同口径；缺失时该股票当日因子缺失。",
+              "OVERSEAS_REVENUE": "公司最新已公告报告期内海外/境外业务收入金额，人民币元，低频（年报、半年报或按公司披露频率）；按公告日可得版本对齐，多个海外地区分部先加总；缺失时该股票当日因子缺失。",
+              "TOTAL_REVENUE": "与OVERSEAS_REVENUE同一报告期、同一公告批次的总营业收入，人民币元，低频；按公告日可得版本对齐；小于等于0或缺失时该股票当日因子缺失。"
+            },
+            "daily_update_variables": [
+              "USDCNY_CLOSE",
+              "USDCNY_PREV_CLOSE"
+            ],
+            "daily_change_mechanism": "每个A股交易日使用前一交易日已可得的USD/CNY收盘价及其前一交易日收盘价计算日对数变动，再乘以最新公告的海外收入占比；汇率日变动每日更新并改变因子值，海外收入占比仅在新公告时更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；汇率采用观察日前一交易日收盘及再前一交易日收盘，避免前视；海外收入与总营收取观察日前已公告的最新同报告期数据；2020-01-01之前原始记录不读取；窗口或基期不足时保留缺失。",
+            "comparison": "横截面按因子值排序；因子值越高表示人民币相对美元升值时海外收入敞口带来的汇兑损失压力越大，预期相对收益越低；行业和指数仅可作基准，不参与筛选。",
+            "expected_direction": -1,
+            "assumptions": [
+              "以USD/CNY日变动代理公司实际多币种汇率冲击；未覆盖欧元、日元等其他结算货币差异。",
+              "以海外收入/总营收代理外币收入敞口；未覆盖外币资产负债净敞口、成本端同币种对冲、套期保值和自然对冲。",
+              "海外收入与总营收取同一报告期、同一公告批次，按公告日可得版本对齐；若公司披露多个海外地区分部，先加总海外收入。",
+              "总营收小于等于0或字段缺失时该股票当日因子缺失，不插值、不用案例公司数值替代。",
+              "汇率日变动滞后一交易日使用，避免前视；节假日沿用最近可得收盘价。",
+              "原文为单公司案例，推广假设汇兑损失通过财务费用侵蚀利润的机制适用于其他具有海外收入敞口的公司；未假设所有公司同幅度传导。",
+              "因子未做行业、市值中性化；横截面比较依赖海外收入占比的可比性。"
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "cf8cb949261daad9adf49b4bcab693815a41d738eb162d3c54ca838b3af6a52e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "USDCNY_CLOSE：提供的 wind_catalog 中未找到 USD/CNY 汇率日收盘价字段，无法取得观察日前一交易日已可得的汇率收盘价，日频驱动变量缺失。",
+              "USDCNY_PREV_CLOSE：提供的 wind_catalog 中未找到与 USDCNY_CLOSE 同源同口径的再前一交易日 USD/CNY 汇率收盘价字段，无法计算日对数汇率变动。",
+              "OVERSEAS_REVENUE：AShareSalesSegment 仅有 report_period 与 s_segment_sales、s_segment_item、s_segment_itemcode 等字段，缺少公告日期或实际可得日期，无法按公告日可得版本对齐最新海外收入；同时目录未提供明确的海外地区分类字段，无法按定义直接识别并加总海外收入。",
+              "TOTAL_REVENUE：AShareIncome 可提供营业收入、报告期和公告日期，但因 USDCNY_CLOSE、USDCNY_PREV_CLOSE 与按公告日可得的 OVERSEAS_REVENUE 缺失，因子所需日频驱动和低频敞口无法完整构造，故不返回部分映射。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：USDCNY_CLOSE：提供的 wind_catalog 中未找到 USD/CNY 汇率日收盘价字段，无法取得观察日前一交易日已可得的汇率收盘价，日频驱动变量缺失。；USDCNY_PREV_CLOSE：提供的 wind_catalog 中未找到与 USDCNY_CLOSE 同源同口径的再前一交易日 USD/CNY 汇率收盘价字段，无法计算日对数汇率变动。；OVERSEAS_REVENUE：AShareSalesSegment 仅有 report_period 与 s_segment_sales、s_segment_item、s_segment_itemcode 等字段，缺少公告日期或实际可得日期，无法按公告日可得版本对齐最新海外收入；同时目录未提供明确的海外地区分类字段，无法按定义直接识别并加总海外收入。；TOTAL_REVENUE：AShareIncome 可提供营业收入、报告期和公告日期，但因 USDCNY_CLOSE、USDCNY_PREV_CLOSE 与按公告日可得的 OVERSEAS_REVENUE 缺失，因子所需日频驱动和低频敞口无法完整构造，故不返回部分映射。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: candidate_0007的核心机制要求每日汇率变动与个股外币敞口相乘，形成同日可比的汇兑损失冲击。提供的Wind能力清单中没有USD/CNY或其他汇率日行情字段；AShareEODPrices仅为A股日行情，AShareEODDerivativeIndicator为估值指标，均不能提供汇率日变动。AShareFinancialExpense中的汇兑损益为报告期低频数据，单独使用只在公告日更新，不满足日频驱动要求；AShareSalesSegment虽可提供分部收入，但缺少公告日期和明确的海外分类，即使以AShareIncome公告日对齐，仍无法得到每日汇率冲击。用个股日收益、市场资金流或行业相对收益替代汇率变动会改变原文机制，并引入循环或无关变量。因此无法在保留经济机制、日频驱动和截面差异的前提下构造FXLossExposure，拒绝该候选。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "51805fdca1bf9c8a64791b5979de49a67a2b039e624593df4f1128c817547d6f",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T121126_582804Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "51805fdca1bf9c8a64791b5979de49a67a2b039e624593df4f1128c817547d6f",
+    "source_line_count": 479,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "16_4544647675_001_963054318912857910.md",
+  "source_index": 113
+}

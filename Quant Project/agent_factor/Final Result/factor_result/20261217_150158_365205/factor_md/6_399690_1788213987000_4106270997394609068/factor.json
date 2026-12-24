@@ -1,0 +1,384 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797668280.824628,
+    "tokens": "输入 120,750  输出 331,598  合计 452,348"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "上汽集团相对可比公司估值",
+      "mechanism": "可比公司估值表显示上汽2026E P/E 10.8x、P/S 0.2x，低于比亚迪（20.6x/0.9x）、长城汽车（13.0x/0.5x）、长安汽车（34.6x/0.4x）、赛力斯（43.1x/0.6x）、江淮汽车（30.2x/0.6x）等可比公司；结合报告目标P/E和39%上行空间，可形成相对估值折价修复假设。",
+      "causal_chain": "上汽P/E、P/S低于可比公司→相对估值折价→若基本面改善或市场认知修复→估值折价收窄→股价上行；预期上汽与可比公司的P/E、P/S差距是观测变量。",
+      "observable_variables": [
+        "上汽P/E",
+        "上汽P/S",
+        "可比公司P/E",
+        "可比公司P/S",
+        "目标P/E"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s54"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "相对可比公司P/E、P/S折价，若基本面不恶化且市场认知修复，折价收窄可带来股价上行，属于相对估值修复机制。当前P/E、P/S可由每日股价和一致预期更新，形成日频新增观测；同日可在具备正盈利和可比口径的股票间比较相对估值折价。",
+      "generalization": {
+        "core_mechanism": "个股相对可比公司P/E、P/S存在折价→若基本面或市场认知修复→相对折价收窄→股价上行。",
+        "generalized_logic": "在可比行业组内，具备正盈利和可比预测口径的股票，相对估值折价可作为价值修复候选；需控制盈利质量、成长性和周期差异，避免价值陷阱。",
+        "removed_constraints": [
+          "上汽单一公司",
+          "报告给定目标价14.5元和39%空间",
+          "特定可比公司列表"
+        ],
+        "retained_constraints": [
+          "相对估值倍数",
+          "同行业或可比业务",
+          "正盈利和一致预测口径",
+          "折价修复需基本面不恶化"
+        ],
+        "proxies": [
+          "滚动或前瞻P/E相对行业中位数",
+          "P/S相对可比组",
+          "估值分位数"
+        ],
+        "daily_driver": "每日股价变化更新P/E、P/S及相对分位；一致预期修正可日频更新，形成每日新增相对估值观测。",
+        "cross_section": "各股相对行业或可比组的P/E、P/S折价、盈利质量和成长差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "自主品牌（上汽乘用车、智己）与新能源车销量高增，已成为公司销量增长的重要驱动力；整体销量同比微降但环比提升，结构改善支撑收入环比增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "自主品牌与新能源销量增长通过销量结构改善传导至收入与盈利，属于可理解的投资逻辑；但核心观测为月度/季度销量与财务数据，缺乏与机制直接相关的每日新增观测，日频只能沿用旧值或依赖新闻情绪，因此不通过日频检验。截面维度可按各车企品牌销量增速和新能源渗透率比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "Q2销量环比提升、产品结构改善，1H26毛利率12.6%、同比+3.0ppt，毛利贡献增强，盈利质量持续提升；主业毛利改善可抵御汇率及金融资产波动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销量环比改善和产品结构改善传导至毛利率上升、毛利贡献增强，属于经营质量改善机制；但毛利率、销量环比和核心利润均为季度披露或低频数据，缺乏直接日频新增观测，因此不通过日频检验。截面可比较不同车企毛利率变化与销量结构。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "1H26归母净利润同比-14.4%，但剔除汇兑损益和减值影响后的核心经营归母净利润78.7亿元、同比+72%；汇兑损益由+28.8亿元转为-19.7亿元、公允价值变动收益同比减少38.8亿元至-2.7亿元，造成报表利润噪声，主业毛利改善有效抵御汇率及金融资产波动。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "汇兑、公允价值变动和减值等非经常性项目拖累报表利润，而核心经营利润改善形成预期差，具备投资传导机制；但核心与报表利润背离主要来自季度财务披露，缺乏稳定直接日频来源。日频分析师调整后盈利预测修正并非普遍可得，且事件后漂移属于旧值延续，因此不通过日频检验。截面可比较不同公司非经常性项目敞口和核心利润背离。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "毛利率从2024A 10.2%提升至2026E 11.0%、2027E 11.2%，归母净利润增速（2026E 9.1%、2027E 8.2%）高于营业收入增速（3.8%、3.2%），毛利改善驱动盈利增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率提升使单位收入毛利增加，并推动净利润增速高于收入增速，属于盈利增长机制；但毛利率和利润增速为季度或预测数据，缺乏直接日频新增观测，因此不通过日频检验。截面可比较不同公司毛利率趋势和利润增速差。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司启动西班牙基地建设，在哈萨克斯坦等地布局KD工厂，MG在比利时、卢森堡设立直属销售公司，出海模式逐步转向本地化生产运营；自主品牌竞争力提升与全球化经营能力强化有望带动后续盈利稳步向好。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外基地、KD工厂和直属销售公司推动本地化运营，进而改善海外销量与盈利，具备出海效率传导逻辑；但布局进展为项目公告事件，非每日连续新增观测，日频只能依赖旧状态或新闻情绪，因此不通过日频检验。截面可比较不同车企海外本地化程度和海外收入暴露。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司完善MG、智己和尚界产品矩阵，MG4/4X搭载二代半固态电池，智己LS9/LS8实现自研线控转向量产，智能电动技术加速落地有望驱动销量增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "半固态电池、线控转向等新技术量产上车提升产品竞争力并驱动新车型销量，具备技术到销量的传导机制；但新车和技术发布为离散事件，非每日连续新增观测，日频只能沿用事件状态，因此不通过日频检验。截面可比较不同车企新技术上车进度和新车型数量。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "现价对应26/27年11/10倍P/E，维持26/27年盈利预测基本不变，目标价14.5元对应26/27年15/14倍P/E，有39%上行空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选主要基于分析师目标价、评级和目标P/E上行空间，属于分析师观点而非独立经济机制；当前P/E低于目标P/E并不构成通用市场力量。目标价和评级为低频主观变量，无法形成可复用的日频截面信号。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "分析师基于市场风险偏好变化下调目标价22%，但维持26/27年盈利预测和跑赢评级；目标价调整主要来自估值倍数变化，而非盈利预测变化。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "市场风险偏好变化影响估值倍数，进而影响目标价或股价，具备一定经济含义；但原文只给出单一公司目标价下调，核心观测是分析师目标P/E调整，非每日新增数据。若仅使用市场风险偏好，只能得到共同市场值，缺少原文支持的个股敞口，无法形成同日可比截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "行业竞争激烈、下游需求承压、自主品牌经营不及预期，可能削弱自主品牌销量增长与盈利改善逻辑。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选是行业竞争、需求承压和自主品牌经营不及预期的通用风险提示，没有明确的投资判断、可观测变量和预期收益方向；行业竞争和需求也缺乏可直接复现的个股日频观测，无法形成截面信号。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "IndustryRelativeValuationDiscount",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "IndustryRelativeValuationDiscount",
+            "entity": "具备观察日收盘价、总股本、正的一致预期净利润和营业收入、行业分类的股票",
+            "family": "Relative valuation",
+            "logic": "原文以上汽集团相对可比公司 P/E、P/S 折价作为估值修复依据：个股当前 P/E、P/S 低于同行业可比公司中位数，意味着市场对其盈利或收入给予较低定价；若基本面不恶化且市场认知修复，相对折价收窄，股价获得上行。个股差异来自各自市值、预测净利润/营业收入和行业分组；每日收盘价和行业中位数重算使信号随日频观测变化。",
+            "formula": "(industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_NET_PROFIT, INDUSTRY_CODE) - CLOSE_PRICE * TOTAL_SHARES / FORECAST_NET_PROFIT) / industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_NET_PROFIT, INDUSTRY_CODE) + (industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_REVENUE, INDUSTRY_CODE) - CLOSE_PRICE * TOTAL_SHARES / FORECAST_REVENUE) / industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_REVENUE, INDUSTRY_CODE)",
+            "operators": {
+              "INDUSTRY_MEDIAN": "按 INDUSTRY_CODE 分组，在每一 A 股交易日对组内所有有效股票取中位数；min_periods=5，缺失值剔除，不插值，不向后填充；中位数含当前股票自身；若组内有效值少于5个则返回缺失。"
+            },
+            "inputs": {
+              "CLOSE_PRICE": "每只股票观察日未复权收盘价，日频，来自日行情；停牌或缺失不填充。",
+              "TOTAL_SHARES": "每只股票观察日有效的总股本（股），按股本变动日期对齐；缺失不填充。",
+              "FORECAST_NET_PROFIT": "每只股票观察日可得的最新一致预期下一财年净利润，与市值同币种同单位；仅正数有效，非正或缺失不参与。",
+              "FORECAST_REVENUE": "每只股票观察日可得的最新一致预期下一财年营业收入，与市值同币种同单位；仅正数有效，非正或缺失不参与。",
+              "INDUSTRY_CODE": "每只股票观察日有效的行业分类代码，用于分组计算行业中位数；缺失不参与。"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE",
+              "TOTAL_SHARES",
+              "FORECAST_NET_PROFIT",
+              "FORECAST_REVENUE",
+              "INDUSTRY_CODE"
+            ],
+            "daily_change_mechanism": "每日收盘价和总股本更新市值，行业中位数每日重算；一致预期和行业分类在公告/调整日更新，其余日期沿用观察日可得最新版本。新增日频价格观测会改变个股 P/E、P/S 及行业中位数，从而改变因子值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；使用观察日未复权收盘价、观察日有效总股本、观察日可得最新一致预期和行业分类；无历史窗口，2020-01-01前不读取，缺失保留。",
+            "comparison": "个股 P/E 和 P/S 相对其所属行业当日有效股票中位数的折价幅度，等权相加；折价越大表示相对越便宜。",
+            "expected_direction": 1,
+            "assumptions": [
+              "以观察日有效行业分类作为可比公司组的代理；原文可比公司表仅作证据，不构成固定股票池。",
+              "一致预期净利润和营业收入取观察日可得的最新预测，按公告时点对齐，不使用未来信息；净利润或营业收入非正时相应倍数视为缺失。",
+              "总市值按未复权收盘价乘以观察日有效总股本计算；若原始数据为流通市值或不同币种，需由上游统一为总市值和同一币种，公式不另加汇率项。",
+              "行业中位数要求至少5只有效股票，否则该股票当日因子缺失；不插值、不回填。",
+              "P/E 与 P/S 等权相加，未控制盈利质量、成长性和周期差异；低估值可能反映基本面恶化，因子仅度量相对估值折价。",
+              "2020-01-01前原始记录不读取，窗口或基期不足时保留缺失。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "观察日未复权收盘价，日频，用于计算总市值；停牌或缺失不填充。"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "观察日有效的总股本（股），按股本变动日期对齐；缺失不填充。"
+                ]
+              },
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "观察日可得的最新一致预期下一财年净利润和营业收入，按公告时点对齐；仅正数有效，缺失不填充。"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "观察日有效的行业分类代码，用于分组计算行业中位数；缺失不参与。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "04e08339c87d8358abc8ad2c8fd2283c60b60f79ef6a91b686a0cc09d05db8a2"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "change_dt",
+                  "ann_dt",
+                  "tot_shr",
+                  "is_valid",
+                  "cur_sign"
+                ],
+                "date_filter_column": "change_dt"
+              },
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "consen_data_cycle_typ",
+                  "s_est_yeartype",
+                  "net_profit_avg",
+                  "main_bus_inc_avg"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": "entry_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文以上汽集团相对可比公司 P/E、P/S 折价作为估值修复依据：个股当前 P/E、P/S 低于同行业可比公司中位数，意味着市场对其盈利或收入给予较低定价；若基本面不恶化且市场认知修复，相对折价收窄，股价获得上行。个股差异来自各自市值、预测净利润/营业收入和行业分组；每日收盘价和行业中位数重算使信号随日频观测变化。",
+      "formula": "(industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_NET_PROFIT, INDUSTRY_CODE) - CLOSE_PRICE * TOTAL_SHARES / FORECAST_NET_PROFIT) / industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_NET_PROFIT, INDUSTRY_CODE) + (industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_REVENUE, INDUSTRY_CODE) - CLOSE_PRICE * TOTAL_SHARES / FORECAST_REVENUE) / industry_median(CLOSE_PRICE * TOTAL_SHARES / FORECAST_REVENUE, INDUSTRY_CODE)",
+      "daily_update_variables": [
+        "CLOSE_PRICE",
+        "TOTAL_SHARES",
+        "FORECAST_NET_PROFIT",
+        "FORECAST_REVENUE",
+        "INDUSTRY_CODE"
+      ],
+      "daily_change_mechanism": "每日收盘价和总股本更新市值，行业中位数每日重算；一致预期和行业分类在公告/调整日更新，其余日期沿用观察日可得最新版本。新增日频价格观测会改变个股 P/E、P/S 及行业中位数，从而改变因子值。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "相对可比公司P/E、P/S折价，若基本面不恶化且市场认知修复，折价收窄可带来股价上行，属于相对估值修复机制。当前P/E、P/S可由每日股价和一致预期更新，形成日频新增观测；同日可在具备正盈利和可比口径的股票间比较相对估值折价。",
+          "generalization": {
+            "core_mechanism": "个股相对可比公司P/E、P/S存在折价→若基本面或市场认知修复→相对折价收窄→股价上行。",
+            "generalized_logic": "在可比行业组内，具备正盈利和可比预测口径的股票，相对估值折价可作为价值修复候选；需控制盈利质量、成长性和周期差异，避免价值陷阱。",
+            "removed_constraints": [
+              "上汽单一公司",
+              "报告给定目标价14.5元和39%空间",
+              "特定可比公司列表"
+            ],
+            "retained_constraints": [
+              "相对估值倍数",
+              "同行业或可比业务",
+              "正盈利和一致预测口径",
+              "折价修复需基本面不恶化"
+            ],
+            "proxies": [
+              "滚动或前瞻P/E相对行业中位数",
+              "P/S相对可比组",
+              "估值分位数"
+            ],
+            "daily_driver": "每日股价变化更新P/E、P/S及相对分位；一致预期修正可日频更新，形成每日新增相对估值观测。",
+            "cross_section": "各股相对行业或可比组的P/E、P/S折价、盈利质量和成长差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"一致预期筛选未使用 `consen_data_cycle_typ` 和 `s_est_yeartype` 来识别正确的年度/下一财年预测，且对同一证券、同一报告期、同一估计日的多条记录按 `net_profit_avg`、`main_bus_inc_avg` 数值大小任意保留，可能选错一致预期口径；应按字段定义筛选正确类型/年度，若缺少必要映射则报 [MAPPING]。；用全量 `est_report_dt` 的众数推断财年末日时读取了观察日之后的一致预期记录，存在未来数据/历史修订泄漏；应按每个观察日可得信息确定财年，或直接使用已映射的预测年度字段，避免用未来记录影响历史日期。\", \"evaluation\": {\"static_warnings\": [\"L250 F841 Local variable `current_fy_end` is assigned to but never used\"], \"attempts\": 3, \"review\": {\"errors\": [\"一致预期筛选未使用 `consen_data_cycle_typ` 和 `s_est_yeartype` 来识别正确的年度/下一财年预测，且对同一证券、同一报告期、同一估计日的多条记录按 `net_profit_avg`、`main_bus_inc_avg` 数值大小任意保留，可能选错一致预期口径；应按字段定义筛选正确类型/年度，若缺少必要映射则报 [MAPPING]。\", \"用全量 `est_report_dt` 的众数推断财年末日时读取了观察日之后的一致预期记录，存在未来数据/历史修订泄漏；应按每个观察日可得信息确定财年，或直接使用已映射的预测年度字段，避免用未来记录影响历史日期。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "总股本、行业分类、一致预期等辅助表未按日期截断到 2020-01-01 后，as-of 会沿用 2020 前记录，违反“2020-01-01前不读取，缺失保留”；应先将各原始表按日期列过滤到 2020-01-01 起再计算。；行情表未使用 s_dq_tradestatus 排除停牌/无效行情，停牌日可能用旧收盘价参与市值和行业中位数；应按交易状态将停牌日 CLOSE_PRICE 置为缺失后再去重计算。；一致预期未使用 consen_data_cycle_typ、s_est_yeartype 限定下一财年年度口径，且仅按 est_report_dt 年份并任意去重，可能取到季度或非目标周期预测；应按映射筛选下一财年年度一致预期后再取观察日可得最新值。；总股本记录未按 is_valid 过滤，可能用无效股本变动记录参与市值；应先保留有效记录再做 as-of 对齐。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "一致预期“下一财年”的选取同时叠加了 s_est_yeartype==FY2、est_report_dt.year==date.year+1 以及 est_report_dt 必须为 12 月 31 日这三重条件，并且对 consen_data_cycle_typ / s_est_yeartype 猜测了 \"1\"/\"2\" 数值编码。FY2 是否等同于观察日的“下一财年”属于对 Wind 枚举含义的假设，一旦不符（例如 FY2 实为 year+2）就会选错或漏掉有效预测；同时非 12 月财年的公司会被过滤掉，导致相应股票 P/E、P/S 缺失或取到陈旧预测值。应依据字段真实语义，用单一且一致的口径在观察日取“可获得的最新一期下一财年”预测，不要靠猜测的数值编码或固定日历年+1 锚定。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "bb9207dba72bacff037d520eaeda304ef56dfd8f5aafbc012ab3552a8d4ab861",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T082226_020942Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "bb9207dba72bacff037d520eaeda304ef56dfd8f5aafbc012ab3552a8d4ab861",
+    "source_line_count": 501,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "6_399690_1788213987000_4106270997394609068.md",
+  "source_index": 357
+}

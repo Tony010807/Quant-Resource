@@ -1,0 +1,135 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399217_1788214824000_601355233208102724.md
+研报编号  313 / 500
+开始时间  2026-12-19 14:42:24
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[14:42:24] 原文读取完成  17,572 字符（全文读取）
+[14:43:56] Discover  进入审核 12 个
+[14:46:23] Generalize_Review  审核通过 4 个
+[14:47:59] Quantify  完成量化 2 个
+
+最终因子
+  01. BankRealEstateLoanExposureToPropertyRisk
+  02. BankRealEstateNPLExposureToPropertyRisk
+
+  [阶段耗时] 一、投资逻辑挖掘  335.52 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+[Wind 字段目录] 2 个因子，3 张表，102 个字段
+[Wind 字段目录] 2 个因子，3 张表，102 个字段
+[Wind 字段目录] 1 个因子，4 张表，265 个字段
+[Wind 字段目录] 1 个因子，4 张表，265 个字段
+[Wind 字段目录] 2 个因子，3 张表，102 个字段
+
+  [通过] BankRealEstateLoanExposureToPropertyRisk
+         → AShareBankIndicator、AShareEODPrices、AShareIndustriesClass
+
+  [通过] BankRealEstateNPLExposureToPropertyRisk
+         → AShareEODPrices、AShareIndustriesClass
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  BankRealEstateLoanExposureToPropertyRisk
+    [方案 1/3] Quantify ✓
+      候选表：AShareBankIndicator、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 缺少 PERSONAL_HOUSING_LOAN_BALANCE（个人住房贷款余额）字段，无法按定义构造银行房地产贷款敞口。；AShareBankIndicator 缺少 DEVELOPMENT_LOAN_BALANCE（房地产开发贷款余额）字段；total_loan 仅为贷款总额，不能替代个人住房贷款与开发贷余额。；缺少上述银行房地产贷款敞口变量时，无法按公式 (个人住房贷款余额 + 开发贷余额)/总贷款 * 房地产行业日收益 计算因子。
+      补选后：AShareBankIndicator、AShareEODPrices、AShareIndustriesClass
+    补选表 ✓ → Wind_Mapping ✗
+      原因：AShareBankIndicator 候选字段中缺少 PERSONAL_HOUSING_LOAN_BALANCE（个人住房贷款余额），无法构造个人住房贷款敞口。；AShareBankIndicator 候选字段中缺少 DEVELOPMENT_LOAN_BALANCE（房地产开发贷款余额）；total_loan 仅为贷款总额，不能替代个人住房贷款余额与开发贷余额。；缺少上述必要银行房地产贷款敞口变量时，无法按公式 (个人住房贷款余额 + 开发贷余额)/总贷款 * 房地产行业日收益 计算因子。
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：前两轮直接使用AShareBankIndicator的个人住房贷款余额和房地产开发贷款余额字段失败，Wind表索引确认这些拆分字段不可得，无法按(个人住房贷款余额+开发贷款余额)/总贷款构造直接敞口。本轮保持名称、全部candidate_ids和“银行房地产贷款敞口上升→对房地产风险更敏感”的核心机制，仅将物理实现路径改为：用银行个股日收益对等权房地产行业日收益的60个交易日滚动beta作为市场隐含房地产信用敞口，并乘以当日房地产行业收益形成条件敏感度。TOTAL_LOANS仅作为银行适用性条件，不用于截面排序。依据是前次mapping_failure明确缺少个人住房贷款和开发贷款余额字段；调整后用AShareEODPrices和AShareIndustriesClass的日频收益与行业归属计算个股敞口，保留同一房地产行业冲击下高敞口银行与低敞口银行的条件差异。
+      候选表：AShareBankIndicator、AShareEODPrices、AShareIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  BankRealEstateNPLExposureToPropertyRisk
+    [方案 1/3] Quantify ✓
+      候选表：AShareBankIndicator、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 缺少 REAL_ESTATE_NPL_RATIO（房地产贷款不良率，含对公房地产与个人按揭口径）字段，无法按定义构造银行房地产不良敞口。；npl_ratio 为整体不良贷款比例，不是房地产贷款不良率，不能替代 REAL_ESTATE_NPL_RATIO。；缺少房地产贷款不良率时，无法按公式 房地产贷款不良率 * 房地产行业日收益 计算因子。
+      补选后：AShareBankIndicator、AShareEODPrices、AShareIndustriesClass
+    补选表 ✓ → Wind_Mapping ✗
+      原因：AShareBankIndicator 候选字段中缺少 REAL_ESTATE_NPL_RATIO（房地产贷款不良率，含对公房地产与个人按揭合并或加权口径），无法构造银行房地产不良敞口。；npl_ratio 为整体不良贷款比例，不是房地产贷款不良率，不能替代 REAL_ESTATE_NPL_RATIO。；缺少房地产贷款不良率时，无法按公式 房地产贷款不良率 * 房地产行业日收益 计算因子。
+
+    [方案 2/3] Quantify ✓
+      调整：上一方案因AShareBankIndicator缺少房地产贷款不良率字段而失败，且整体不良率不能替代。本次保留房地产风险向银行资产质量传导的同一经济机制，但更换银行侧物理实现：不再要求房地产贷款不良率，改用各银行房地产相关贷款敞口比例（对公房地产业贷款与个人住房按揭贷款合计/总贷款）作为未来不良压力的敏感度；同时增加AShareBalanceSheet用于总贷款分母。日频房地产行业等权收益仍作为共同房地产风险冲击，个股差异由银行自身敞口比例产生。
+      候选表：AShareBankIndicator、AShareBalanceSheet、AShareEODPrices、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareBankIndicator 候选字段中缺少对公房地产业贷款余额、个人住房按揭贷款余额或两者合并的房地产相关贷款余额字段，无法构造 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 的分子。；AShareBankIndicator 的 total_loan 可作为总贷款分母，AShareBalanceSheet 的 loans_and_adv_granted 可作为发放贷款及垫款总额，但均不能提供房地产相关贷款拆分，无法单独重建房地产相关贷款敞口比例。；npl_ratio 是整体不良贷款比例，不是房地产相关贷款敞口比例，不能替代 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO。；由于公式必需的银行侧敏感度变量 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 缺少必要业务字段，无法按定义完成映射。
+      补选后：AShareBankIndicator、AShareBalanceSheet、AShareEODPrices、AShareIndustriesClass
+    补选表 ✓ → Wind_Mapping ✗
+      原因：AShareBankIndicator 候选字段中缺少对公房地产业贷款余额、个人住房按揭贷款余额或两者合并的房地产相关贷款余额，无法构造 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 的分子。；AShareBankIndicator.total_loan 与 AShareBalanceSheet.loans_and_adv_granted 只能作为总贷款/发放贷款及垫款分母，不能提供房地产相关贷款拆分。；AShareBankIndicator.npl_ratio 是整体不良贷款比例，不是房地产相关贷款敞口比例，不能替代 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO。；由于公式必需的银行侧敏感度变量 BANK_REAL_ESTATE_LOAN_EXPOSURE_RATIO 缺少必要业务字段，无法按定义完成映射。
+
+    [方案 3/3] Quantify ✓
+      调整：前两轮方案均因AShareBankIndicator缺少房地产贷款不良率及房地产相关贷款拆分字段而失败，且整体不良率不能替代房地产专属口径。本方案保留同一经济机制和条件敞口结构，但更换银行侧物理实现：不再要求房地产贷款不良率或贷款拆分，改用每只银行股日收益率对A股房地产行业等权日收益率的60日滚动贝塔作为银行房地产风险敞口的市场隐含日频代理，再乘以当日房地产行业等权日收益率。该调整使用可得的AShareEODPrices和AShareIndustriesClass，避免重复缺失字段，同时保持个股差异来自各银行自身贝塔、日频变化来自价格和行业收益更新。
+      候选表：AShareEODPrices、AShareIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 2｜跳过 0｜失败 0
+[阶段耗时] 324.00 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] BankRealEstateLoanExposureToPropertyRisk
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] BankRealEstateLoanExposureToPropertyRisk  Python 生成  语义评价，详见 factor.json
+  因子耗时  1145.94 秒
+
+[因子 2/2] BankRealEstateNPLExposureToPropertyRisk
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] BankRealEstateNPLExposureToPropertyRisk  字段映射  ReviewBlocked: Wind 行业分类仅给出 wind_ind_code，缺少将其对应到“银行”与“房地产”行业的必要业务映射依据；应按可获得的 Wind 行业代码体系（或行业分类层级/名称字段）建立该映射后识别成分股，而不是以映射缺失为由放弃整个因子计算；如确认数据中确实无任何可用依据，需明确按字段缺口处理。
+  因子耗时  40.09 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1186.07 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 4  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 234,860  输出 286,060  合计 520,920
+  总耗时      1845.59 秒
+================================================================

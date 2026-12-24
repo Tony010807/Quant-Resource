@@ -1,0 +1,13 @@
+# 因子提取结果
+
+投资逻辑研究假设及配套 SQL、Python 代码。
+
+代码已通过生成校验，实际计算和回测在后续阶段执行。
+
+来源研报：3_533345_20260831173200_1949781644008739073.md
+状态：failed
+
+未完成阶段：generate_python；ValueError: {"stage": "code", "error": "一致预期快照选取用“全历史出现次数最多的 consen_data_cycle_typ 与 s_est_yeartype”为每只股票固定唯一枚举，再按“最近前瞻年度否则最近过期年度”规则在每个 est_dt 挑预测期，这属于猜测枚举字段含义且非定义所要求，会丢弃观察日真正最新、当前预测年度的一致预期，造成本不该有的缺失或取值失真。应按观察日、单一明确口径/预测年度统一选取最新快照，不应按历史频率裁剪记录。；计算 20 日 TS_DELTA 时，lag 段按 instrument、est_report_dt、consen_data_cycle_typ、s_est_yeartype 精确匹配取值，一旦最新预测期在前后 20 个交易日内发生切换就会取不到 lag 而把 delta 置空；TS_DELTA 应是对已按同一口径构造好的日频 CONSENSUS_NET_PROFIT_CURRENT 序列做“当前值减 20 交易日前值（min_periods=15）”，不应因预测期标签变化而断档，同时 min_periods 的有效样本计数应基于原始一致预期观测而非前向填充后的日序列。", "evaluation": {"static_warnings": ["L222 PD011 Use `.to_numpy()` instead of `.values`", "L250 PD011 Use `.to_numpy()` instead of `.values`", "L353 PD011 Use `.to_numpy()` instead of `.values`", "L402 PD011 Use `.to_numpy()` instead of `.values`", "L403 PD011 Use `.to_numpy()` instead of `.values`", "L404 PD011 Use `.to_numpy()` instead of `.values`", "L405 PD011 Use `.to_numpy()` instead of `.values`"], "attempts": 3, "review": {"errors": ["一致预期快照选取用“全历史出现次数最多的 consen_data_cycle_typ 与 s_est_yeartype”为每只股票固定唯一枚举，再按“最近前瞻年度否则最近过期年度”规则在每个 est_dt 挑预测期，这属于猜测枚举字段含义且非定义所要求，会丢弃观察日真正最新、当前预测年度的一致预期，造成本不该有的缺失或取值失真。应按观察日、单一明确口径/预测年度统一选取最新快照，不应按历史频率裁剪记录。", "计算 20 日 TS_DELTA 时，lag 段按 instrument、est_report_dt、consen_data_cycle_typ、s_est_yeartype 精确匹配取值，一旦最新预测期在前后 20 个交易日内发生切换就会取不到 lag 而把 delta 置空；TS_DELTA 应是对已按同一口径构造好的日频 CONSENSUS_NET_PROFIT_CURRENT 序列做“当前值减 20 交易日前值（min_periods=15）”，不应因预测期标签变化而断档，同时 min_periods 的有效样本计数应基于原始一致预期观测而非前向填充后的日序列。"], "warnings": [], "mapping": []}}}
+未完成阶段：generate_python；ValueError: {"stage": "code", "error": "当同一股票同一报告期存在多个 statement_type（合并报表与母公司报表并存）时，当前逻辑把该期归母净利润和总资产整体置为缺失，会误删绝大多数有效记录，导致因子大面积缺失。应通过有效映射选取包含归母净利润的合并报表口径（或利用净利字段可得性筛选合并口径），不能因存在多口径就整体置空；若确实无法区分口径，按 [MAPPING] 处理而非全部置空。；TS_DELTA 的一致性判断把 pre_cons_cycle、pre_cons_yeartype（公告前一致预期口径）也纳入 same_identity，相当于要求两端历史公告口径相同；一旦报告期切换，约 20 个交易日内会误使修正项缺失，压低覆盖并偏离“同一预测年度和口径”的本意。应以当期一致预期自身的 cycle、yeartype、est_report_dt 在两端一致作为约束，而非绑定公告前口径。", "evaluation": {"static_warnings": [], "attempts": 3, "review": {"errors": ["当同一股票同一报告期存在多个 statement_type（合并报表与母公司报表并存）时，当前逻辑把该期归母净利润和总资产整体置为缺失，会误删绝大多数有效记录，导致因子大面积缺失。应通过有效映射选取包含归母净利润的合并报表口径（或利用净利字段可得性筛选合并口径），不能因存在多口径就整体置空；若确实无法区分口径，按 [MAPPING] 处理而非全部置空。", "TS_DELTA 的一致性判断把 pre_cons_cycle、pre_cons_yeartype（公告前一致预期口径）也纳入 same_identity，相当于要求两端历史公告口径相同；一旦报告期切换，约 20 个交易日内会误使修正项缺失，压低覆盖并偏离“同一预测年度和口径”的本意。应以当期一致预期自身的 cycle、yeartype、est_report_dt 在两端一致作为约束，而非绑定公告前口径。"], "warnings": [], "mapping": []}}}
+本次没有成功提取到此研报的因子。
+

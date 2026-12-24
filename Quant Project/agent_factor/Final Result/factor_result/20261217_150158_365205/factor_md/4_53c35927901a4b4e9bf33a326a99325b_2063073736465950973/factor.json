@@ -1,0 +1,1211 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 8,
+    "sql": 3,
+    "first": 0,
+    "retried": 2,
+    "daily_rejected": 0,
+    "started": 1797658640.0292492,
+    "tokens": "输入 237,362  输出 957,021  合计 1,194,383"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "行业（通过“守正出奇”投资景气度识别）",
+      "mechanism": "借助市场投资具有前瞻性和行业投资轮转现象，用正向筛选因子与负向剔除因子识别可能成为市场投资主线的行业。",
+      "causal_chain": "行业轮动加快且市场投资具前瞻性 → 以边际上行贝塔、超预期报告等正向因子筛选，并以交易热度、关注情绪负向剔除 → 得到行业投资景气度 → 景气度高的行业更可能成为后续市场投资主线，预期获得相对收益。",
+      "observable_variables": [
+        "“守正出奇”复合指标",
+        "边际上行贝塔",
+        "超预期报告",
+        "交易热度",
+        "关注热度/点击量数据"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确将行业投资景气度与行业轮动、市场投资前瞻性及相对收益联系起来，并用正向因子（边际上行贝塔、超预期报告）和负向因子（交易热度、关注情绪）构建复合信号。该复合信号可由每日个股收益、分析师报告、成交与关注度数据更新，且可迁移到个股层面形成横截面差异。",
+      "generalization": {
+        "core_mechanism": "行业轮动加快且市场投资具前瞻性 → 以边际上行贝塔、超预期报告等正向因子和交易热度、关注情绪等负向因子构建投资景气度 → 高景气行业更可能成为后续市场主线并获得相对收益。",
+        "generalized_logic": "将行业层面的投资景气度复合信号迁移到个股层面：对每只股票分别计算其边际上行贝塔、超预期事件、交易热度和关注情绪，并按相同方向合成个股投资景气度；高景气度股票预期跑赢低景气度股票。",
+        "removed_constraints": [
+          "解除行业聚合限制：原报告以行业为计算对象，但各子指标均可按个股口径计算，迁移到个股不改变正向/负向因子的经济含义。",
+          "解除对特定行业轮动策略的依赖：保留因子方向与复合逻辑，不要求属于同一行业或指数成分。"
+        ],
+        "retained_constraints": [
+          "保留正向因子（边际上行贝塔、超预期报告）和负向因子（交易热度、关注情绪）的方向与复合关系。",
+          "保留市场投资前瞻性和行业/个股轮动作为收益来源的必要条件。",
+          "需要每日可得的个股收益、分析师报告、交易和关注度数据。"
+        ],
+        "proxies": [
+          "边际上行贝塔可用个股对市场上涨日的上行贝塔或滚动上行捕获率代理；超预期报告可用盈利公告或分析师预测上调事件代理；交易热度可用换手率、成交额等代理；关注情绪可用每日点击量、搜索量或新闻关注度代理。代理需与原始机制同向，若数据频率不足或覆盖偏差大则失效。"
+        ],
+        "daily_driver": "每日新增的个股收益、分析师报告/预测修正、成交与换手数据、点击/搜索关注度等观测，用于更新各子因子及复合景气度。",
+        "cross_section": "同日各股票在边际上行贝塔、超预期事件、交易热度和关注情绪上的差异，形成可比的个股景气度排序。"
+      }
+    },
+    {
+      "entity": "行业（边际上行贝塔因子）",
+      "mechanism": "刻画“市场发动机”的边际上行贝塔作为正向筛选因子；市场投资的前瞻性使边际上行贝塔较高的行业更可能成为投资主线。",
+      "causal_chain": "行业边际上行贝塔上升 → 该行业体现市场发动机特征 → 在投资景气度打分中获得正向加分 → 更可能进入行业轮动组合并取得相对收益。",
+      "observable_variables": [
+        "边际上行贝塔"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将边际上行贝塔作为正向“市场发动机”因子，认为较高贝塔的行业更可能成为投资主线。贝塔可由每日个股与市场收益滚动估计，且个股间存在横截面差异。",
+      "generalization": {
+        "core_mechanism": "行业边际上行贝塔上升 → 该行业体现市场发动机特征 → 在投资景气度中获得正向加分 → 更可能成为市场主线并取得相对收益。",
+        "generalized_logic": "将行业边际上行贝塔迁移为个股上行贝塔：计算每只股票对市场上涨日的边际敏感度，高上行贝塔股票预期在后续轮动中跑赢低上行贝塔股票。",
+        "removed_constraints": [
+          "解除行业聚合限制：贝塔可按个股收益与市场收益估计，不必须按行业聚合。",
+          "解除特定行业轮动组合限制：保留上行贝塔作为正向信号，不限定行业或指数成分。"
+        ],
+        "retained_constraints": [
+          "保留“边际上行贝塔”作为正向筛选因子的方向。",
+          "需要足够日频收益序列估计上行贝塔，且市场组合定义需一致。"
+        ],
+        "proxies": [
+          "边际上行贝塔可用个股对市场上涨日的滚动贝塔、上行捕获率或下行/上行贝塔差代理；代理捕捉的是股票对市场上行冲击的敏感度，若市场状态划分不稳定或样本窗口过短则失效。"
+        ],
+        "daily_driver": "每日个股与市场收益的新增观测，用于滚动更新上行贝塔估计。",
+        "cross_section": "同日各股票对市场上行冲击的敏感度不同，形成上行贝塔的横截面差异。"
+      }
+    },
+    {
+      "entity": "行业（超预期报告因子）",
+      "mechanism": "描述超预期事件的超预期报告因子作为正向筛选因子进入投资景气度。",
+      "causal_chain": "行业出现超预期事件或报告 → 超预期报告因子得分提升 → 投资景气度获得正向加分 → 行业更可能成为市场主线并取得相对收益。",
+      "observable_variables": [
+        "超预期报告"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将超预期报告作为正向筛选因子，超预期事件提升投资景气度并指向相对收益。超预期事件可按个股识别，每日新增公告或预测修正提供更新，个股间存在事件差异。",
+      "generalization": {
+        "core_mechanism": "行业出现超预期事件或报告 → 超预期报告因子得分提升 → 投资景气度获得正向加分 → 行业更可能成为市场主线并取得相对收益。",
+        "generalized_logic": "将行业超预期报告因子迁移为个股超预期事件因子：对每只股票识别盈利公告、分析师预测或实际业绩超预期事件，超预期股票预期跑赢未超预期股票。",
+        "removed_constraints": [
+          "解除行业聚合限制：超预期事件可按个股识别，不必须汇总到行业。",
+          "解除特定报告来源限制：保留超预期事件的正向含义，不限定报告发布机构或行业。"
+        ],
+        "retained_constraints": [
+          "保留超预期事件作为正向筛选因子的方向。",
+          "需要可识别事件日期和超预期幅度的日频或事件数据。"
+        ],
+        "proxies": [
+          "超预期报告可用盈利公告实际值减预期值、分析师预测上调幅度或公告后异常收益代理；代理捕捉的是预期差，若预期基准不可得或事件窗口重叠则失效。"
+        ],
+        "daily_driver": "每日新增的盈利公告、分析师预测修正或超预期事件记录。",
+        "cross_section": "同日不同股票是否发生超预期事件及超预期幅度不同，形成横截面差异。"
+      }
+    },
+    {
+      "entity": "行业（交易热度因子）",
+      "mechanism": "交易热度因子用于防止交易过热，作为负向剔除因子进入投资景气度。",
+      "causal_chain": "行业交易热度升高 → 反映交易过热风险 → 在投资景气度中负向扣分或剔除 → 降低该行业在轮动组合中的推荐权重，预期规避过热后的弱收益。",
+      "observable_variables": [
+        "交易热度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将交易热度作为负向剔除因子，用于防止交易过热并规避过热后的弱收益。交易热度可由每日成交数据更新，个股间存在热度差异。",
+      "generalization": {
+        "core_mechanism": "行业交易热度升高 → 反映交易过热风险 → 在投资景气度中负向扣分或剔除 → 降低推荐权重，预期规避过热后的弱收益。",
+        "generalized_logic": "将行业交易热度迁移为个股交易热度：高换手、高成交额或高波动股票视为交易过热，预期未来相对收益较低。",
+        "removed_constraints": [
+          "解除行业聚合限制：交易热度可按个股成交数据计算。",
+          "解除特定行业轮动组合限制：保留交易过热的负向含义，不限定行业。"
+        ],
+        "retained_constraints": [
+          "保留交易热度作为负向剔除因子的方向。",
+          "需要日频成交额、换手率或波动率等交易数据。"
+        ],
+        "proxies": [
+          "交易热度可用换手率、成交额、成交波动或价格成交弹性代理；代理捕捉交易拥挤度，若市场流动性结构变化或数据未复权则失效。"
+        ],
+        "daily_driver": "每日新增的个股成交量、成交额、换手率和波动数据。",
+        "cross_section": "同日各股票交易热度不同，形成负向排序差异。"
+      }
+    },
+    {
+      "entity": "行业（关注情绪因子）",
+      "mechanism": "基于点击量数据的关注情绪因子作为负向剔除因子，用于防止关注度过高。",
+      "causal_chain": "行业相关点击量或关注热度上升 → 关注情绪因子升高 → 在投资景气度中负向扣分 → 降低推荐权重，预期规避高关注拥挤风险。",
+      "observable_variables": [
+        "点击量数据",
+        "关注热度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s23"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将基于点击量数据的关注情绪作为负向剔除因子，高关注度对应拥挤风险并降低推荐权重。点击/搜索等关注度数据可按日更新，个股间存在关注度差异。",
+      "generalization": {
+        "core_mechanism": "行业相关点击量或关注热度上升 → 关注情绪因子升高 → 在投资景气度中负向扣分 → 降低推荐权重，预期规避高关注拥挤风险。",
+        "generalized_logic": "将行业关注情绪迁移为个股关注情绪：高点击、高搜索或高新闻关注度股票视为拥挤，预期未来相对收益较低。",
+        "removed_constraints": [
+          "解除行业聚合限制：关注度可按个股代码、名称或新闻标的匹配。",
+          "解除特定点击数据源限制：保留关注热度的负向含义，不限定数据供应商。"
+        ],
+        "retained_constraints": [
+          "保留关注情绪作为负向剔除因子的方向。",
+          "需要日频可得的点击量、搜索量或新闻关注度数据，并与股票正确匹配。"
+        ],
+        "proxies": [
+          "关注情绪可用每日点击量、搜索指数、股吧发帖量或新闻提及次数代理；代理捕捉散户/媒体关注拥挤度，若数据覆盖偏差大或存在机器人流量则失效。"
+        ],
+        "daily_driver": "每日新增的个股点击量、搜索量或新闻关注度观测。",
+        "cross_section": "同日各股票关注热度不同，形成负向横截面差异。"
+      }
+    },
+    {
+      "entity": "行业（净利润预期变化因子）",
+      "mechanism": "基于分析师盈利预测变化率，经降噪打分得到净利润预期变化因子；盈利预期调整反映行业基本面预期变化，并进入分析师预期维度。",
+      "causal_chain": "分析师上调行业盈利预测或盈利预测变化率提高 → 净利润预期变化因子提高 → 分析师预期得分提高 → 行业在轮动中更可能被推荐，预期获得相对收益。",
+      "observable_variables": [
+        "分析师盈利预测变化率",
+        "净利润预期变化因子/净利润边际变化"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将基于分析师盈利预测变化率的净利润预期变化因子作为正向信号，盈利预测上调指向行业预期改善和相对收益。分析师预测修正可按日更新，个股间存在修正差异。",
+      "generalization": {
+        "core_mechanism": "分析师上调行业盈利预测或盈利预测变化率提高 → 净利润预期变化因子提高 → 分析师预期得分提高 → 行业在轮动中更可能被推荐，预期获得相对收益。",
+        "generalized_logic": "将行业净利润预期变化迁移为个股盈利预测修正因子：计算每只股票分析师盈利预测的边际变化，上调股票预期跑赢下调股票。",
+        "removed_constraints": [
+          "解除行业聚合限制：盈利预测变化可按个股汇总或取中位数计算。",
+          "解除特定行业轮动组合限制：保留盈利预测修正的正向含义，不限定行业。"
+        ],
+        "retained_constraints": [
+          "保留盈利预测变化率作为正向信号的方向。",
+          "需要日频或事件频的分析师盈利预测数据，并做降噪处理。"
+        ],
+        "proxies": [
+          "净利润预期变化可用分析师一致预期净利润的月度/周度变化、预测上调家数占比或降噪打分代理；代理捕捉基本面预期修正，若分析师覆盖稀疏或预测滞后则失效。"
+        ],
+        "daily_driver": "每日新增的分析师盈利预测发布与修正记录。",
+        "cross_section": "同日各股票盈利预测修正幅度和方向不同，形成横截面差异。"
+      }
+    },
+    {
+      "entity": "行业（行业预期调整得分因子）",
+      "mechanism": "引入分析师市场影响力算法，构建行业预期调整得分因子；分析师预期调整经影响力加权后形成行业预期变化得分。",
+      "causal_chain": "行业中分析师预期调整且影响力较高的分析师调整被赋予更高权重 → 行业预期调整得分提高 → 分析师预期维度得分提高 → 行业更可能进入推荐组合，预期获得相对收益。",
+      "observable_variables": [
+        "行业预期调整得分",
+        "分析师市场影响力"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文引入分析师市场影响力算法构建行业预期调整得分因子，影响力较高的分析师调整被赋予更高权重并指向相对收益。该加权调整可按个股计算并每日更新，个股间存在差异。",
+      "generalization": {
+        "core_mechanism": "行业中分析师预期调整且影响力较高的分析师调整被赋予更高权重 → 行业预期调整得分提高 → 分析师预期维度得分提高 → 行业更可能进入推荐组合，预期获得相对收益。",
+        "generalized_logic": "将行业预期调整得分迁移为个股影响力加权预期调整因子：对每只股票的分析师预测调整按分析师历史预测准确性或市场影响力加权，高加权调整股票预期跑赢低加权调整股票。",
+        "removed_constraints": [
+          "解除行业聚合限制：影响力加权调整可按个股计算。",
+          "解除特定行业轮动组合限制：保留影响力加权的正向含义，不限定行业。"
+        ],
+        "retained_constraints": [
+          "保留分析师市场影响力加权和预期调整的正向方向。",
+          "需要分析师历史预测记录以估计影响力，并需要日频预测调整数据。"
+        ],
+        "proxies": [
+          "分析师影响力可用历史预测准确性、覆盖股票规模或机构排名代理；预期调整可用预测净利润或评级变化代理。代理捕捉信息含量高的分析师调整，若影响力估计不稳定或数据稀疏则失效。"
+        ],
+        "daily_driver": "每日新增的分析师预测调整及其影响力权重。",
+        "cross_section": "同日各股票获得的分析师调整幅度和影响力权重不同，形成横截面差异。"
+      }
+    },
+    {
+      "entity": "行业（积极评级数量因子）",
+      "mechanism": "通过统一评级分类和精选券商方法构建积极评级数量因子；积极评级数量作为分析师预期维度中的正向信号。",
+      "causal_chain": "精选券商给出更多积极评级 → 积极评级数量因子提高 → 分析师预期得分提高 → 行业更可能被推荐，预期获得相对收益。",
+      "observable_variables": [
+        "积极评级数量",
+        "统一评级分类",
+        "精选券商"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文通过统一评级分类和精选券商方法构建积极评级数量因子，积极评级数量作为分析师预期维度中的正向信号。评级发布和调整可按日更新，个股间存在积极评级数量差异。",
+      "generalization": {
+        "core_mechanism": "精选券商给出更多积极评级 → 积极评级数量因子提高 → 分析师预期得分提高 → 行业更可能被推荐，预期获得相对收益。",
+        "generalized_logic": "将行业积极评级数量迁移为个股积极评级数量因子：统计每只股票来自精选券商的积极评级数量或占比，高积极评级股票预期跑赢低积极评级股票。",
+        "removed_constraints": [
+          "解除行业聚合限制：积极评级数量可按个股统计。",
+          "解除特定行业轮动组合限制：保留积极评级的正向含义，不限定行业。"
+        ],
+        "retained_constraints": [
+          "保留精选券商和统一评级分类方法，以保持评级质量。",
+          "需要日频或事件频的券商评级数据。"
+        ],
+        "proxies": [
+          "积极评级数量可用买入/增持评级家数、评级上调家数或评级得分代理；代理捕捉券商乐观情绪，若评级存在系统性偏差或覆盖稀疏则失效。"
+        ],
+        "daily_driver": "每日新增的券商评级发布、上调或积极评级记录。",
+        "cross_section": "同日各股票获得的积极评级数量和来源不同，形成横截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "综合多维交易数据形成行业技术指标综合打分，作为行业轮动的一个维度；原文未逐一说明各子指标方向，本候选仅按综合得分越高越可能进入推荐组合表述。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文仅描述量价指标综合打分及进入行业轮动排名，未说明各子指标为何以及如何通过风险补偿、行为偏差或基本面传导至未来收益；候选也承认未逐一说明子指标方向。该综合得分属于模型/技术打分，缺乏独立的经济机制，不能作为投资逻辑因子。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "引入分析师市场影响力算法，构建行业预期调整得分因子；分析师预期调整经影响力加权后形成行业预期变化得分。",
+      "reason": "该候选要求按分析师市场影响力或历史预测准确性加权预期调整，但Wind索引没有稳定可得的分析师影响力、历史预测准确性或机构排名字段；用覆盖数量或评级简单替代会改变原机制，无法构造可复核的日频截面权重，因此拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文引入分析师市场影响力算法构建行业预期调整得分因子，影响力较高的分析师调整被赋予更高权重并指向相对收益。该加权调整可按个股计算并每日更新，个股间存在差异。",
+          "generalization": {
+            "core_mechanism": "行业中分析师预期调整且影响力较高的分析师调整被赋予更高权重 → 行业预期调整得分提高 → 分析师预期维度得分提高 → 行业更可能进入推荐组合，预期获得相对收益。",
+            "generalized_logic": "将行业预期调整得分迁移为个股影响力加权预期调整因子：对每只股票的分析师预测调整按分析师历史预测准确性或市场影响力加权，高加权调整股票预期跑赢低加权调整股票。",
+            "removed_constraints": [
+              "解除行业聚合限制：影响力加权调整可按个股计算。",
+              "解除特定行业轮动组合限制：保留影响力加权的正向含义，不限定行业。"
+            ],
+            "retained_constraints": [
+              "保留分析师市场影响力加权和预期调整的正向方向。",
+              "需要分析师历史预测记录以估计影响力，并需要日频预测调整数据。"
+            ],
+            "proxies": [
+              "分析师影响力可用历史预测准确性、覆盖股票规模或机构排名代理；预期调整可用预测净利润或评级变化代理。代理捕捉信息含量高的分析师调整，若影响力估计不稳定或数据稀疏则失效。"
+            ],
+            "daily_driver": "每日新增的分析师预测调整及其影响力权重。",
+            "cross_section": "同日各股票获得的分析师调整幅度和影响力权重不同，形成横截面差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "NetProfitForecastRevision",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "NetProfitForecastRevision",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "AnalystExpectationRevision",
+            "logic": "原文用分析师盈利预测变化率构造净利润预期变化因子，并采用降噪打分法；盈利预期上调反映基本面预期改善，预期上调股票未来相对收益更高。个股差异来自每只股票自身一致预期净利润轨迹的变化。",
+            "formula": "NET_PROFIT_REVISION(CONSENSUS_NET_PROFIT, 20, 10)",
+            "operators": {
+              "NET_PROFIT_REVISION": "每只股票独立；窗口为截至观察日最近20个交易日CONSENSUS_NET_PROFIT，min_periods=10；计算(当前值-窗口均值)/ABS(窗口均值)；窗口均值为0或有效值不足返回缺失。"
+            },
+            "inputs": {
+              "CONSENSUS_NET_PROFIT": "每只股票日度分析师一致预期净利润均值，元，日频快照；取观察日实际可得版本，预测期保持一致；缺失日不参与滚动均值。"
+            },
+            "daily_update_variables": [
+              "CONSENSUS_NET_PROFIT"
+            ],
+            "daily_change_mechanism": "每日新的分析师一致预期净利润快照进入20日窗口并移出旧值，改变修正率；无新预测时按最近可得快照计算。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；20交易日滚动均值，min_periods=10；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "同日个股一致预期净利润20日修正率横截面比较；修正率越高表示盈利预期越上调，预期相对收益越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文净利润预期变化因子基于分析师盈利预测变化率；这里用一致预期净利润相对过去20日均值的变化作为降噪修正率。",
+              "使用观察日可得的一致预期快照，不使用全样本最新修正值回填。",
+              "预测期必须一致；若覆盖分析师过少或预测期不匹配则保留缺失。",
+              "以窗口均值的绝对值作分母，避免负利润时方向失真；分母为0时缺失。",
+              "分析师预测为事件驱动数据，可能连续多日同值；每日新增预测记录会更新信号，不做插值或机械衰减。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "个股日度分析师一致预期净利润均值，按观察日可得版本记录，预测期保持一致，金额单位统一；需至少10个有效历史交易日用于滚动均值。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0007"
+            ],
+            "definition_sha256": "950bce8526e8cb3ea238fc25040a6064ac7169cc2196e68b434c476c23acfd20"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "net_profit_avg"
+                ],
+                "date_filter_column": "est_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文用分析师盈利预测变化率构造净利润预期变化因子，并采用降噪打分法；盈利预期上调反映基本面预期改善，预期上调股票未来相对收益更高。个股差异来自每只股票自身一致预期净利润轨迹的变化。",
+      "formula": "NET_PROFIT_REVISION(CONSENSUS_NET_PROFIT, 20, 10)",
+      "daily_update_variables": [
+        "CONSENSUS_NET_PROFIT"
+      ],
+      "daily_change_mechanism": "每日新的分析师一致预期净利润快照进入20日窗口并移出旧值，改变修正率；无新预测时按最近可得快照计算。",
+      "candidate_ids": [
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将基于分析师盈利预测变化率的净利润预期变化因子作为正向信号，盈利预测上调指向行业预期改善和相对收益。分析师预测修正可按日更新，个股间存在修正差异。",
+          "generalization": {
+            "core_mechanism": "分析师上调行业盈利预测或盈利预测变化率提高 → 净利润预期变化因子提高 → 分析师预期得分提高 → 行业在轮动中更可能被推荐，预期获得相对收益。",
+            "generalized_logic": "将行业净利润预期变化迁移为个股盈利预测修正因子：计算每只股票分析师盈利预测的边际变化，上调股票预期跑赢下调股票。",
+            "removed_constraints": [
+              "解除行业聚合限制：盈利预测变化可按个股汇总或取中位数计算。",
+              "解除特定行业轮动组合限制：保留盈利预测修正的正向含义，不限定行业。"
+            ],
+            "retained_constraints": [
+              "保留盈利预测变化率作为正向信号的方向。",
+              "需要日频或事件频的分析师盈利预测数据，并做降噪处理。"
+            ],
+            "proxies": [
+              "净利润预期变化可用分析师一致预期净利润的月度/周度变化、预测上调家数占比或降噪打分代理；代理捕捉基本面预期修正，若分析师覆盖稀疏或预测滞后则失效。"
+            ],
+            "daily_driver": "每日新增的分析师盈利预测发布与修正记录。",
+            "cross_section": "同日各股票盈利预测修正幅度和方向不同，形成横截面差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"滚动均值通过 merge_asof 将缺失日回填为最近快照，导致缺失日参与 20 日窗口，违反“缺失日不参与滚动均值”和 min_periods=10 按有效值计数的要求；应仅用实际存在的 CONSENSUS_NET_PROFIT 快照计算窗口均值，当前值可按最近可得快照取用，但窗口内缺失日不得计入。；输出被截断到最后一个 est_dt（max_est），最后一条预测之后不再生成日频因子；但定义要求无新预测时按最近可得快照继续计算，应使用完整交易日历或数据期末生成观察日，并让最后快照向后延续。；代码用 est_report_dt >= est_dt 过滤预测期，会删除报告期已结束但尚未公告、仍属有效一致预期的记录（如年报公告前的当年预测），这不是“预测期保持一致”的必要条件；应仅按观察日可得性和预测期一致性选择快照，不应强制预测报告期晚于估计日。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"滚动均值通过 merge_asof 将缺失日回填为最近快照，导致缺失日参与 20 日窗口，违反“缺失日不参与滚动均值”和 min_periods=10 按有效值计数的要求；应仅用实际存在的 CONSENSUS_NET_PROFIT 快照计算窗口均值，当前值可按最近可得快照取用，但窗口内缺失日不得计入。\", \"输出被截断到最后一个 est_dt（max_est），最后一条预测之后不再生成日频因子；但定义要求无新预测时按最近可得快照继续计算，应使用完整交易日历或数据期末生成观察日，并让最后快照向后延续。\", \"代码用 est_report_dt >= est_dt 过滤预测期，会删除报告期已结束但尚未公告、仍属有效一致预期的记录（如年报公告前的当年预测），这不是“预测期保持一致”的必要条件；应仅按观察日可得性和预测期一致性选择快照，不应强制预测报告期晚于估计日。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "按 est_report_dt 分预测期计算后，要求同一股票同一交易日“有且仅有一个预测期可算”，否则整体置为缺失（count_valid!=1），会使绝大多数有分析师覆盖的股票因同时存在近端与远端等多个预测期而几乎全部变为缺失；定义只约束“滚动窗口内预测期保持一致”，分预测期计算本身已满足该条件，并未要求丢弃多预测期观测。应对每只股票按统一口径选定一个一致的预测期（如最近的预测报告期）后据以计算，而不是在多预测期均可算时置缺失。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码用全样本 `est_report_dt` 的 `transform(\"max\")` 选定唯一预测期，会把未来才可得的报告期提前用于早期观察日，构成未来数据；早期观察日对应的目标报告期往往尚未可得，导致这些股票早期有效快照被误删、起始覆盖推迟，且偏向选择最长预测期使口径不一致，违背“取观察日实际可得版本、禁止未来数据”。应按每个观察日当时实际可得且口径一致的预测期（如各日可得的同一前向报告期）来确定，而不是用全样本最大值。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [
+    {
+      "name": "InvestmentSentimentComposite",
+      "entity": "具备公式所需有效数据的股票",
+      "family": "IndustryRotationInvestmentSentiment",
+      "logic": "原文认为行业轮动加快且市场投资具有前瞻性，可用正向因子和负向因子合成投资景气度，高景气度行业更可能成为后续市场主线并取得相对收益。迁移到个股层面后，个股差异来自每只股票自身的上行贝塔、业绩超预期事件、交易热度和零售关注度：对市场上行敏感、出现正向预期差、交易不过热且关注度不拥挤的股票获得更高景气度评分，预期跑赢相反特征的股票。",
+      "formula": "RANK_PCT(UPSIDE_BETA(STOCK_RET, MARKET_RET, 60, 40), 1) + RANK_PCT(EVENT_SURPRISE(ACTUAL_PROFIT, CONSENSUS_PROFIT, EVENT_DATE, 20), 1) - RANK_PCT(RELATIVE_TURNOVER(TURNOVER_RATE, 20, 250, 120), 1) - RANK_PCT(RETAIL_ATTENTION(RETAIL_BUY_AMOUNT, TOTAL_AMOUNT, 20, 15), 1)",
+      "operators": {
+        "EVENT_SURPRISE": "每只股票独立；取观察日及之前20个交易日内最近一次EVENT_DATE；若存在且ACTUAL_PROFIT、CONSENSUS_PROFIT有效且CONSENSUS_PROFIT不等于0，返回(ACTUAL_PROFIT-CONSENSUS_PROFIT)/ABS(CONSENSUS_PROFIT)；无事件返回0；分母为0返回缺失；多个事件取最近。",
+        "RANK_PCT": "同一交易日横截面；对非缺失值按ascending=1方向排百分位，值越大排名越高，输出[0,1]；并列取平均秩；n=1时输出0.5；缺失不参与排名且保留缺失。",
+        "RELATIVE_TURNOVER": "每只股票独立；分子为最近20个有效交易日TURNOVER_RATE均值，min_periods=15；分母为最近250个有效交易日TURNOVER_RATE均值，min_periods=120；分母小于等于0或分子缺失返回缺失。",
+        "RETAIL_ATTENTION": "每只股票独立；分子为最近20个交易日RETAIL_BUY_AMOUNT均值，min_periods=15；分母为同一20日TOTAL_AMOUNT均值，min_periods=15；分母小于等于0或任一缺失返回缺失。",
+        "UPSIDE_BETA": "每只股票独立计算；窗口为截至观察日的60个交易日，至少40个满足MARKET_RET>0且两收益均有效的交易日；仅用这些正市场收益日计算beta=sum((r_i-mean_i)*(r_m-mean_m))/sum((r_m-mean_m)^2)；市场方差为0或有效日不足返回缺失。"
+      },
+      "inputs": {
+        "STOCK_RET": "每只股票日收益率，小数，日频；由AShareEODPrices复权收盘价计算，观察日收盘后可得；缺失日不进入滚动窗口。",
+        "MARKET_RET": "A股全市场基准日收益率，小数，日频；由同期全市场流通市值加权价格收益构造，作为所有股票共同基准；缺失日不进入滚动窗口。",
+        "EVENT_DATE": "每只股票最近一次业绩快报或公告的公告日期，日频事件字段；仅使用观察日已披露记录。",
+        "ACTUAL_PROFIT": "每只股票业绩快报或公告的实际净利润，元，事件频；取与EVENT_DATE对应报告期，观察日已披露版本。",
+        "CONSENSUS_PROFIT": "每只股票在EVENT_DATE之前最近可得的一致预期净利润，元，事件频；预测期与ACTUAL_PROFIT匹配，观察日可得版本。",
+        "TURNOVER_RATE": "每只股票日换手率，小数或百分比但全样本一致，日频；由AShareEODDerivativeIndicator提供。",
+        "RETAIL_BUY_AMOUNT": "每只股票日度小单或散户买入金额，元，日频；由AShareMoneyflow提供。",
+        "TOTAL_AMOUNT": "每只股票日度总成交金额，元，日频；由AShareMoneyflow提供，与小单买入金额同口径同日。"
+      },
+      "daily_update_variables": [
+        "STOCK_RET",
+        "MARKET_RET",
+        "TURNOVER_RATE",
+        "RETAIL_BUY_AMOUNT",
+        "TOTAL_AMOUNT",
+        "EVENT_DATE"
+      ],
+      "daily_change_mechanism": "每日个股收益与市场收益更新上行贝塔；每日换手率更新交易热度；每日小单买入与总成交额更新关注度；业绩快报公告进入或退出20日事件窗口会改变超预期分项。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；上行贝塔60交易日窗口，交易热度20日与250日窗口，关注度20日窗口，业绩事件20交易日窗口；2020-01-01前不读取；窗口不足保留缺失。",
+      "comparison": "同日横截面百分位比较；综合分越高表示投资景气度越高，预期相对收益越高。各分项按方向先转换后等权相加。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文行业层面复合景气度迁移到个股层面，保留四因子方向与等权复合关系，不限定行业或指数成分。",
+        "市场基准为A股全市场流通市值加权日收益；若不可得，可用等权全市场收益替代，但必须全样本口径一致。",
+        "上行贝塔仅用市场正收益日估计，作为市场发动机特征代理；60日窗口至少40个有效正收益日。",
+        "超预期用业绩快报实际净利润相对事件前一致预期净利润；无事件记0中性；若预期为0则该事件分项缺失。",
+        "交易热度用20日换手率均值除以250日换手率均值，高热度作为负向剔除。",
+        "Wind索引无点击量、搜索量或新闻关注度日频字段，关注情绪使用小单或散户买入额占总成交额20日均值代理；高零售关注视为拥挤负向，若数据覆盖偏差大则代理失效。",
+        "所有分项在同一交易日横截面做百分位；任一分项缺失则该股当日综合分缺失，不填充。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "个股日收盘价或日收益率，按交易日和证券代码记录，用于计算个股日收益；复权口径需一致。",
+            "全市场基准日收益率，可由同表全样本按流通市值加权聚合或指数行情上游准备，并与个股交易日对齐。",
+            "缺失收益不计入滚动窗口。"
+          ]
+        },
+        {
+          "table": "AShareEODDerivativeIndicator",
+          "requirements": [
+            "个股日换手率，按交易日和证券代码记录，单位统一为小数或百分比但在全样本中保持一致。"
+          ]
+        },
+        {
+          "table": "AShareProfitExpress",
+          "requirements": [
+            "个股业绩快报或公告的实际净利润、公告日期、报告期，金额单位统一；以观察日已披露版本为准。"
+          ]
+        },
+        {
+          "table": "AShareConsensusData",
+          "requirements": [
+            "个股在业绩事件前最近可得的一致预期净利润，预测期与快报报告期匹配，金额单位一致；以观察日可得版本为准。"
+          ]
+        },
+        {
+          "table": "AShareMoneyflow",
+          "requirements": [
+            "个股日度小单或散户买入金额与总成交金额，按交易日和证券代码记录，金额单位一致。"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22",
+          "line_start": 47,
+          "line_end": 47,
+          "quote": "近年来，A 股市场中的行业投资轮转切换速度频繁加快。为此，我们在最新报告中提出了“守正出奇”的市场投资景气度指标，并结合往期报告中的量价指标和分析师预期指标，复合形成了“预期共振”行业轮动策略（见图 1）。 "
+        },
+        {
+          "source_id": "report_s23",
+          "line_start": 49,
+          "line_end": 49,
+          "quote": "【投资景气度】1借助市场投资具有前瞻性的特点，构建出一个相对有效的投资景气度指标。在指标构建中，我们采用了“守正出奇”的构建思路，运用市场数据和另类数据相结合的方式，构建了两个正向筛选因子和两个负向剔除因子：刻画“市场发动机”的边际上行贝塔因子、描述超预期事件的超预期报告因子；防止交易过热的交易热度因子、基于点击量数据的关注情绪因子。 "
+        },
+        {
+          "source_id": "report_s30",
+          "line_start": 98,
+          "line_end": 113,
+          "quote": "**连接线与标注文字：**\n*   从“超预期报告”指向“边际上行贝塔”。\n*   从“边际上行贝塔”指向“投资景气”，旁边标注文字“正向”。\n*   从“关注热度”指向“投资景气”，旁边标注文字“负向”。\n*   从“交易热度”指向“投资景气”。\n*   从“个股涨跌”指向“拥挤度”，上方标注文字“FAMA、GARCH”。\n*   从“个股涨跌”有一条虚线指向“量价指标”。\n*   从“个股成交量”指向“量价指标”。\n*   从“盈利预期”分出两条线，分别指向“调整得分”和“预期变化”。\n*   从“投资评级”指向“评级得分”。\n*   一个大的花括号将“调整得分”、“预期变化”、“评级得分”括起，指向“分析师预期”。\n*   从“拥挤度”有一条曲线指向“量价指标”。\n*   从“量价指标”指向“行业轮动”。\n*   从“分析师预期”指向“行业轮动”。\n*   从“行业轮动”有一条虚线箭头指向“行业涨跌”。\n*   从“行业涨跌”有一条虚线箭头指回“行业轮动”，旁边标注文字“相互影响”。\")"
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0001",
+        "candidate_0002",
+        "candidate_0003",
+        "candidate_0004",
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确将行业投资景气度与行业轮动、市场投资前瞻性及相对收益联系起来，并用正向因子（边际上行贝塔、超预期报告）和负向因子（交易热度、关注情绪）构建复合信号。该复合信号可由每日个股收益、分析师报告、成交与关注度数据更新，且可迁移到个股层面形成横截面差异。",
+          "generalization": {
+            "core_mechanism": "行业轮动加快且市场投资具前瞻性 → 以边际上行贝塔、超预期报告等正向因子和交易热度、关注情绪等负向因子构建投资景气度 → 高景气行业更可能成为后续市场主线并获得相对收益。",
+            "generalized_logic": "将行业层面的投资景气度复合信号迁移到个股层面：对每只股票分别计算其边际上行贝塔、超预期事件、交易热度和关注情绪，并按相同方向合成个股投资景气度；高景气度股票预期跑赢低景气度股票。",
+            "removed_constraints": [
+              "解除行业聚合限制：原报告以行业为计算对象，但各子指标均可按个股口径计算，迁移到个股不改变正向/负向因子的经济含义。",
+              "解除对特定行业轮动策略的依赖：保留因子方向与复合逻辑，不要求属于同一行业或指数成分。"
+            ],
+            "retained_constraints": [
+              "保留正向因子（边际上行贝塔、超预期报告）和负向因子（交易热度、关注情绪）的方向与复合关系。",
+              "保留市场投资前瞻性和行业/个股轮动作为收益来源的必要条件。",
+              "需要每日可得的个股收益、分析师报告、交易和关注度数据。"
+            ],
+            "proxies": [
+              "边际上行贝塔可用个股对市场上涨日的上行贝塔或滚动上行捕获率代理；超预期报告可用盈利公告或分析师预测上调事件代理；交易热度可用换手率、成交额等代理；关注情绪可用每日点击量、搜索量或新闻关注度代理。代理需与原始机制同向，若数据频率不足或覆盖偏差大则失效。"
+            ],
+            "daily_driver": "每日新增的个股收益、分析师报告/预测修正、成交与换手数据、点击/搜索关注度等观测，用于更新各子因子及复合景气度。",
+            "cross_section": "同日各股票在边际上行贝塔、超预期事件、交易热度和关注情绪上的差异，形成可比的个股景气度排序。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将边际上行贝塔作为正向“市场发动机”因子，认为较高贝塔的行业更可能成为投资主线。贝塔可由每日个股与市场收益滚动估计，且个股间存在横截面差异。",
+          "generalization": {
+            "core_mechanism": "行业边际上行贝塔上升 → 该行业体现市场发动机特征 → 在投资景气度中获得正向加分 → 更可能成为市场主线并取得相对收益。",
+            "generalized_logic": "将行业边际上行贝塔迁移为个股上行贝塔：计算每只股票对市场上涨日的边际敏感度，高上行贝塔股票预期在后续轮动中跑赢低上行贝塔股票。",
+            "removed_constraints": [
+              "解除行业聚合限制：贝塔可按个股收益与市场收益估计，不必须按行业聚合。",
+              "解除特定行业轮动组合限制：保留上行贝塔作为正向信号，不限定行业或指数成分。"
+            ],
+            "retained_constraints": [
+              "保留“边际上行贝塔”作为正向筛选因子的方向。",
+              "需要足够日频收益序列估计上行贝塔，且市场组合定义需一致。"
+            ],
+            "proxies": [
+              "边际上行贝塔可用个股对市场上涨日的滚动贝塔、上行捕获率或下行/上行贝塔差代理；代理捕捉的是股票对市场上行冲击的敏感度，若市场状态划分不稳定或样本窗口过短则失效。"
+            ],
+            "daily_driver": "每日个股与市场收益的新增观测，用于滚动更新上行贝塔估计。",
+            "cross_section": "同日各股票对市场上行冲击的敏感度不同，形成上行贝塔的横截面差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将超预期报告作为正向筛选因子，超预期事件提升投资景气度并指向相对收益。超预期事件可按个股识别，每日新增公告或预测修正提供更新，个股间存在事件差异。",
+          "generalization": {
+            "core_mechanism": "行业出现超预期事件或报告 → 超预期报告因子得分提升 → 投资景气度获得正向加分 → 行业更可能成为市场主线并取得相对收益。",
+            "generalized_logic": "将行业超预期报告因子迁移为个股超预期事件因子：对每只股票识别盈利公告、分析师预测或实际业绩超预期事件，超预期股票预期跑赢未超预期股票。",
+            "removed_constraints": [
+              "解除行业聚合限制：超预期事件可按个股识别，不必须汇总到行业。",
+              "解除特定报告来源限制：保留超预期事件的正向含义，不限定报告发布机构或行业。"
+            ],
+            "retained_constraints": [
+              "保留超预期事件作为正向筛选因子的方向。",
+              "需要可识别事件日期和超预期幅度的日频或事件数据。"
+            ],
+            "proxies": [
+              "超预期报告可用盈利公告实际值减预期值、分析师预测上调幅度或公告后异常收益代理；代理捕捉的是预期差，若预期基准不可得或事件窗口重叠则失效。"
+            ],
+            "daily_driver": "每日新增的盈利公告、分析师预测修正或超预期事件记录。",
+            "cross_section": "同日不同股票是否发生超预期事件及超预期幅度不同，形成横截面差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将交易热度作为负向剔除因子，用于防止交易过热并规避过热后的弱收益。交易热度可由每日成交数据更新，个股间存在热度差异。",
+          "generalization": {
+            "core_mechanism": "行业交易热度升高 → 反映交易过热风险 → 在投资景气度中负向扣分或剔除 → 降低推荐权重，预期规避过热后的弱收益。",
+            "generalized_logic": "将行业交易热度迁移为个股交易热度：高换手、高成交额或高波动股票视为交易过热，预期未来相对收益较低。",
+            "removed_constraints": [
+              "解除行业聚合限制：交易热度可按个股成交数据计算。",
+              "解除特定行业轮动组合限制：保留交易过热的负向含义，不限定行业。"
+            ],
+            "retained_constraints": [
+              "保留交易热度作为负向剔除因子的方向。",
+              "需要日频成交额、换手率或波动率等交易数据。"
+            ],
+            "proxies": [
+              "交易热度可用换手率、成交额、成交波动或价格成交弹性代理；代理捕捉交易拥挤度，若市场流动性结构变化或数据未复权则失效。"
+            ],
+            "daily_driver": "每日新增的个股成交量、成交额、换手率和波动数据。",
+            "cross_section": "同日各股票交易热度不同，形成负向排序差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将基于点击量数据的关注情绪作为负向剔除因子，高关注度对应拥挤风险并降低推荐权重。点击/搜索等关注度数据可按日更新，个股间存在关注度差异。",
+          "generalization": {
+            "core_mechanism": "行业相关点击量或关注热度上升 → 关注情绪因子升高 → 在投资景气度中负向扣分 → 降低推荐权重，预期规避高关注拥挤风险。",
+            "generalized_logic": "将行业关注情绪迁移为个股关注情绪：高点击、高搜索或高新闻关注度股票视为拥挤，预期未来相对收益较低。",
+            "removed_constraints": [
+              "解除行业聚合限制：关注度可按个股代码、名称或新闻标的匹配。",
+              "解除特定点击数据源限制：保留关注热度的负向含义，不限定数据供应商。"
+            ],
+            "retained_constraints": [
+              "保留关注情绪作为负向剔除因子的方向。",
+              "需要日频可得的点击量、搜索量或新闻关注度数据，并与股票正确匹配。"
+            ],
+            "proxies": [
+              "关注情绪可用每日点击量、搜索指数、股吧发帖量或新闻提及次数代理；代理捕捉散户/媒体关注拥挤度，若数据覆盖偏差大或存在机器人流量则失效。"
+            ],
+            "daily_driver": "每日新增的个股点击量、搜索量或新闻关注度观测。",
+            "cross_section": "同日各股票关注热度不同，形成负向横截面差异。"
+          }
+        }
+      ],
+      "definition_sha256": "5a4137afb0bd9dea4ca83b8ec9b711928086592de8540e16c6f83fe9e09a2812",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InvestmentSentimentComposite",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "IndustryRotationInvestmentSentiment",
+            "logic": "原文认为行业轮动加快且市场投资具有前瞻性，可用正向因子和负向因子合成投资景气度，高景气度行业更可能成为后续市场主线并取得相对收益。迁移到个股层面后，个股差异来自每只股票自身的上行贝塔、业绩超预期事件、交易热度和零售关注度：对市场上行敏感、出现正向预期差、交易不过热且关注度不拥挤的股票获得更高景气度评分，预期跑赢相反特征的股票。",
+            "formula": "RANK_PCT(UPSIDE_BETA(STOCK_RET, MARKET_RET, 60, 40), 1) + RANK_PCT(EVENT_SURPRISE(ACTUAL_PROFIT, CONSENSUS_PROFIT, EVENT_DATE, 20), 1) - RANK_PCT(RELATIVE_TURNOVER(TURNOVER_RATE, 20, 250, 120), 1) - RANK_PCT(RETAIL_ATTENTION(RETAIL_BUY_AMOUNT, TOTAL_AMOUNT, 20, 15), 1)",
+            "operators": {
+              "EVENT_SURPRISE": "每只股票独立；取观察日及之前20个交易日内最近一次EVENT_DATE；若存在且ACTUAL_PROFIT、CONSENSUS_PROFIT有效且CONSENSUS_PROFIT不等于0，返回(ACTUAL_PROFIT-CONSENSUS_PROFIT)/ABS(CONSENSUS_PROFIT)；无事件返回0；分母为0返回缺失；多个事件取最近。",
+              "RANK_PCT": "同一交易日横截面；对非缺失值按ascending=1方向排百分位，值越大排名越高，输出[0,1]；并列取平均秩；n=1时输出0.5；缺失不参与排名且保留缺失。",
+              "RELATIVE_TURNOVER": "每只股票独立；分子为最近20个有效交易日TURNOVER_RATE均值，min_periods=15；分母为最近250个有效交易日TURNOVER_RATE均值，min_periods=120；分母小于等于0或分子缺失返回缺失。",
+              "RETAIL_ATTENTION": "每只股票独立；分子为最近20个交易日RETAIL_BUY_AMOUNT均值，min_periods=15；分母为同一20日TOTAL_AMOUNT均值，min_periods=15；分母小于等于0或任一缺失返回缺失。",
+              "UPSIDE_BETA": "每只股票独立计算；窗口为截至观察日的60个交易日，至少40个满足MARKET_RET>0且两收益均有效的交易日；仅用这些正市场收益日计算beta=sum((r_i-mean_i)*(r_m-mean_m))/sum((r_m-mean_m)^2)；市场方差为0或有效日不足返回缺失。"
+            },
+            "inputs": {
+              "STOCK_RET": "每只股票日收益率，小数，日频；由AShareEODPrices复权收盘价计算，观察日收盘后可得；缺失日不进入滚动窗口。",
+              "MARKET_RET": "A股全市场基准日收益率，小数，日频；由同期全市场流通市值加权价格收益构造，作为所有股票共同基准；缺失日不进入滚动窗口。",
+              "EVENT_DATE": "每只股票最近一次业绩快报或公告的公告日期，日频事件字段；仅使用观察日已披露记录。",
+              "ACTUAL_PROFIT": "每只股票业绩快报或公告的实际净利润，元，事件频；取与EVENT_DATE对应报告期，观察日已披露版本。",
+              "CONSENSUS_PROFIT": "每只股票在EVENT_DATE之前最近可得的一致预期净利润，元，事件频；预测期与ACTUAL_PROFIT匹配，观察日可得版本。",
+              "TURNOVER_RATE": "每只股票日换手率，小数或百分比但全样本一致，日频；由AShareEODDerivativeIndicator提供。",
+              "RETAIL_BUY_AMOUNT": "每只股票日度小单或散户买入金额，元，日频；由AShareMoneyflow提供。",
+              "TOTAL_AMOUNT": "每只股票日度总成交金额，元，日频；由AShareMoneyflow提供，与小单买入金额同口径同日。"
+            },
+            "daily_update_variables": [
+              "STOCK_RET",
+              "MARKET_RET",
+              "TURNOVER_RATE",
+              "RETAIL_BUY_AMOUNT",
+              "TOTAL_AMOUNT",
+              "EVENT_DATE"
+            ],
+            "daily_change_mechanism": "每日个股收益与市场收益更新上行贝塔；每日换手率更新交易热度；每日小单买入与总成交额更新关注度；业绩快报公告进入或退出20日事件窗口会改变超预期分项。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；上行贝塔60交易日窗口，交易热度20日与250日窗口，关注度20日窗口，业绩事件20交易日窗口；2020-01-01前不读取；窗口不足保留缺失。",
+            "comparison": "同日横截面百分位比较；综合分越高表示投资景气度越高，预期相对收益越高。各分项按方向先转换后等权相加。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文行业层面复合景气度迁移到个股层面，保留四因子方向与等权复合关系，不限定行业或指数成分。",
+              "市场基准为A股全市场流通市值加权日收益；若不可得，可用等权全市场收益替代，但必须全样本口径一致。",
+              "上行贝塔仅用市场正收益日估计，作为市场发动机特征代理；60日窗口至少40个有效正收益日。",
+              "超预期用业绩快报实际净利润相对事件前一致预期净利润；无事件记0中性；若预期为0则该事件分项缺失。",
+              "交易热度用20日换手率均值除以250日换手率均值，高热度作为负向剔除。",
+              "Wind索引无点击量、搜索量或新闻关注度日频字段，关注情绪使用小单或散户买入额占总成交额20日均值代理；高零售关注视为拥挤负向，若数据覆盖偏差大则代理失效。",
+              "所有分项在同一交易日横截面做百分位；任一分项缺失则该股当日综合分缺失，不填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价或日收益率，按交易日和证券代码记录，用于计算个股日收益；复权口径需一致。",
+                  "全市场基准日收益率，可由同表全样本按流通市值加权聚合或指数行情上游准备，并与个股交易日对齐。",
+                  "缺失收益不计入滚动窗口。"
+                ]
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "requirements": [
+                  "个股日换手率，按交易日和证券代码记录，单位统一为小数或百分比但在全样本中保持一致。"
+                ]
+              },
+              {
+                "table": "AShareProfitExpress",
+                "requirements": [
+                  "个股业绩快报或公告的实际净利润、公告日期、报告期，金额单位统一；以观察日已披露版本为准。"
+                ]
+              },
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "个股在业绩事件前最近可得的一致预期净利润，预测期与快报报告期匹配，金额单位一致；以观察日可得版本为准。"
+                ]
+              },
+              {
+                "table": "AShareMoneyflow",
+                "requirements": [
+                  "个股日度小单或散户买入金额与总成交金额，按交易日和证券代码记录，金额单位一致。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001",
+              "candidate_0002",
+              "candidate_0003",
+              "candidate_0004",
+              "candidate_0005"
+            ],
+            "definition_sha256": "5a4137afb0bd9dea4ca83b8ec9b711928086592de8540e16c6f83fe9e09a2812"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_turn",
+                  "s_dq_mv"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareProfitExpress",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "report_period",
+                  "net_profit_excl_min_int_inc"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "net_profit_avg"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareMoneyflow",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "buy_value_small_order",
+                  "buy_value_exlarge_order",
+                  "buy_value_large_order",
+                  "buy_value_med_order"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef _parse_dates(s):\n    \"\"\"将 Wind 常见日期格式统一转换为 pandas Timestamp 并归一到日频。\"\"\"\n    if pd.api.types.is_datetime64_any_dtype(s):\n        return pd.to_datetime(s, errors=\"coerce\").dt.normalize()\n    if pd.api.types.is_numeric_dtype(s):\n        s = s.round().astype(\"Int64\").astype(str)\n    else:\n        s = s.astype(str)\n    return pd.to_datetime(s, errors=\"coerce\").dt.normalize()\n\n\ndef _finite_or_nan(s):\n    \"\"\"将非有限值转为 NaN。\"\"\"\n    s = pd.to_numeric(s, errors=\"coerce\")\n    return s.where(s.notna() & (s != float(\"inf\")) & (s != float(\"-inf\")))\n\n\ndef _grouped_rolling_mean(df, col, window, min_periods):\n    \"\"\"按证券分组、按当前行顺序做滚动均值，并按原索引对齐。\"\"\"\n    s = (\n        df.groupby(\"instrument\", sort=False)[col]\n        .rolling(window=window, min_periods=min_periods)\n        .mean()\n    )\n    s.index = s.index.droplevel(0)\n    return s.reindex(df.index)\n\n\ndef _grouped_rolling_sum(df, col, window, min_periods=1):\n    \"\"\"按证券分组、按当前行顺序做滚动求和，并按原索引对齐。\"\"\"\n    s = (\n        df.groupby(\"instrument\", sort=False)[col]\n        .rolling(window=window, min_periods=min_periods)\n        .sum()\n    )\n    s.index = s.index.droplevel(0)\n    return s.reindex(df.index)\n\n\ndef _rank_pct_by_date(df, col):\n    \"\"\"同一交易日横截面百分位排名；n=1 时非缺失值记为 0.5，缺失保留缺失。\"\"\"\n    cnt = df.groupby(\"date\", sort=False)[col].transform(\"count\")\n    r = df.groupby(\"date\", sort=False)[col].rank(\n        method=\"average\", pct=True, ascending=True, na_option=\"keep\"\n    )\n    r = r.mask((cnt == 1) & df[col].notna(), 0.5)\n    return r\n\n\ndef _empty_result():\n    return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n\ndef compute_InvestmentSentimentComposite(df):\n    \"\"\"\n    投资景气度复合因子。\n\n    公式：\n        RANK_PCT(UPSIDE_BETA) + RANK_PCT(EVENT_SURPRISE)\n        - RANK_PCT(RELATIVE_TURNOVER) - RANK_PCT(RETAIL_ATTENTION)\n\n    处理要点：\n    1. 仅使用 2020-01-01 及以后的数据建立日频观察面板，窗口不足保留缺失。\n    2. 上行贝塔仅使用市场收益为正且个股与市场收益均有效的交易日估计。\n    3. 业绩超预期事件按公告日识别，一致预期取公告日之前最近且预测期匹配的版本。\n    4. 换手率按有效观测序列滚动，再对齐到日频面板；关注度按日频面板滚动。\n    5. 四个分项在同一交易日横截面做百分位排名，任一分项缺失则综合分缺失。\n    \"\"\"\n    required_columns = {\n        \"AShareEODPrices\": [\"s_info_windcode\", \"trade_dt\", \"s_dq_adjclose\"],\n        \"AShareEODDerivativeIndicator\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_turn\",\n            \"s_dq_mv\",\n        ],\n        \"AShareProfitExpress\": [\n            \"s_info_windcode\",\n            \"ann_dt\",\n            \"report_period\",\n            \"net_profit_excl_min_int_inc\",\n        ],\n        \"AShareConsensusData\": [\n            \"s_info_windcode\",\n            \"est_dt\",\n            \"est_report_dt\",\n            \"net_profit_avg\",\n        ],\n        \"AShareMoneyflow\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"buy_value_small_order\",\n            \"buy_value_exlarge_order\",\n            \"buy_value_large_order\",\n            \"buy_value_med_order\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    if not isinstance(df, dict):\n        raise TypeError(\"df 必须是按表名索引的字典。\")\n\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise KeyError(f\"缺少数据表：{table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise KeyError(f\"表 {table} 缺少字段：{missing}\")\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # ------------------------------------------------------------------\n    # 交易日历\n    # ------------------------------------------------------------------\n    cal_raw = df[\"AShareCalendar\"][required_columns[\"AShareCalendar\"]].copy()\n    cal_raw[\"trade_days\"] = _parse_dates(cal_raw[\"trade_days\"])\n    cal_raw = cal_raw.dropna(subset=[\"trade_days\"])\n    cal_days = pd.DatetimeIndex(\n        cal_raw[\"trade_days\"].drop_duplicates().sort_values()\n    )\n    cal_days = cal_days[cal_days >= start_date]\n    if len(cal_days) == 0:\n        return _empty_result()\n\n    # ------------------------------------------------------------------\n    # 个股复权收盘价与日收益\n    # ------------------------------------------------------------------\n    price = df[\"AShareEODPrices\"][required_columns[\"AShareEODPrices\"]].copy()\n    price.columns = [\"instrument\", \"date\", \"adjclose\"]\n    price[\"date\"] = _parse_dates(price[\"date\"])\n    price[\"adjclose\"] = pd.to_numeric(price[\"adjclose\"], errors=\"coerce\")\n    price = price.dropna(subset=[\"instrument\", \"date\"])\n    price = price[price[\"date\"] >= start_date]\n    if price.empty:\n        return _empty_result()\n\n    max_data_date = price[\"date\"].max()\n    dates = cal_days[cal_days <= max_data_date]\n    if len(dates) == 0:\n        return _empty_result()\n\n    price = price[price[\"date\"].isin(dates)].copy()\n    price = price.dropna(subset=[\"adjclose\"])\n    if price.empty:\n        return _empty_result()\n\n    universe = sorted(price[\"instrument\"].unique().tolist())\n    if len(universe) == 0:\n        return _empty_result()\n\n    price = price.sort_values([\"instrument\", \"date\"], kind=\"mergesort\")\n    price = price.drop_duplicates([\"instrument\", \"date\"], keep=\"last\")\n\n    # 只在可得交易日上计算收益；缺失日不进入滚动窗口。\n    price[\"stock_ret\"] = price.groupby(\"instrument\", sort=False)[\"adjclose\"].pct_change(\n        fill_method=None\n    )\n    price[\"stock_ret\"] = _finite_or_nan(price[\"stock_ret\"])\n\n    # ------------------------------------------------------------------\n    # 流通市值、换手率、市场收益\n    # ------------------------------------------------------------------\n    deriv = df[\"AShareEODDerivativeIndicator\"][\n        required_columns[\"AShareEODDerivativeIndicator\"]\n    ].copy()\n    deriv.columns = [\"instrument\", \"date\", \"turnover_rate\", \"float_mv\"]\n    deriv[\"date\"] = _parse_dates(deriv[\"date\"])\n    deriv[\"turnover_rate\"] = pd.to_numeric(deriv[\"turnover_rate\"], errors=\"coerce\")\n    deriv[\"float_mv\"] = pd.to_numeric(deriv[\"float_mv\"], errors=\"coerce\")\n    deriv = deriv.dropna(subset=[\"instrument\", \"date\"])\n    deriv = deriv[deriv[\"date\"].isin(dates)]\n    deriv = deriv.sort_values([\"instrument\", \"date\"], kind=\"mergesort\")\n    deriv = deriv.drop_duplicates([\"instrument\", \"date\"], keep=\"last\")\n\n    # 全市场流通市值加权日收益；统一使用该口径，无有效权重时保留缺失，不逐日回退。\n    mkt_input = price[[\"date\", \"instrument\", \"stock_ret\"]].merge(\n        deriv[[\"date\", \"instrument\", \"float_mv\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n        sort=False,\n    )\n    mkt_input = mkt_input[mkt_input[\"stock_ret\"].notna()].copy()\n    mkt_input[\"_w\"] = mkt_input[\"float_mv\"].where(mkt_input[\"float_mv\"] > 0)\n    mkt_input[\"_ret_w\"] = mkt_input[\"stock_ret\"] * mkt_input[\"_w\"]\n\n    mkt_agg = (\n        mkt_input.groupby(\"date\", sort=False)\n        .agg(\n            _sum_ret_w=(\"_ret_w\", \"sum\"),\n            _sum_w=(\"_w\", \"sum\"),\n        )\n        .reset_index()\n    )\n    mkt_agg[\"market_ret\"] = mkt_agg[\"_sum_ret_w\"] / mkt_agg[\"_sum_w\"].where(\n        mkt_agg[\"_sum_w\"] > 0\n    )\n    mkt_agg[\"market_ret\"] = _finite_or_nan(mkt_agg[\"market_ret\"])\n    mkt_ret = mkt_agg[[\"date\", \"market_ret\"]]\n\n    # ------------------------------------------------------------------\n    # 资金流：散户买入额与总成交额\n    # AShareMoneyflow 未直接给出总成交额字段；四个买卖档位买入金额求和后\n    # 为总买入金额，成交撮合下与小单买入额同口径且等于总成交金额。\n    # ------------------------------------------------------------------\n    mf = df[\"AShareMoneyflow\"][required_columns[\"AShareMoneyflow\"]].copy()\n    mf.columns = [\n        \"instrument\",\n        \"date\",\n        \"buy_small\",\n        \"buy_exlarge\",\n        \"buy_large\",\n        \"buy_med\",\n    ]\n    mf[\"date\"] = _parse_dates(mf[\"date\"])\n    for col in [\"buy_small\", \"buy_exlarge\", \"buy_large\", \"buy_med\"]:\n        mf[col] = pd.to_numeric(mf[col], errors=\"coerce\")\n    mf = mf.dropna(subset=[\"instrument\", \"date\"])\n    mf = mf[mf[\"date\"].isin(dates)]\n    mf = mf.sort_values([\"instrument\", \"date\"], kind=\"mergesort\")\n    mf = mf.drop_duplicates([\"instrument\", \"date\"], keep=\"last\")\n\n    mf[\"retail_buy_amount\"] = mf[\"buy_small\"]\n    # 要求四个档位同时有效，避免用部分分项低估总成交额。\n    mf[\"total_amount\"] = mf[\n        [\"buy_small\", \"buy_exlarge\", \"buy_large\", \"buy_med\"]\n    ].sum(axis=1, min_count=4)\n    mf[\"total_amount\"] = _finite_or_nan(mf[\"total_amount\"])\n\n    # ------------------------------------------------------------------\n    # 日频观察面板\n    # ------------------------------------------------------------------\n    panel = pd.MultiIndex.from_product(\n        [dates, universe], names=[\"date\", \"instrument\"]\n    ).to_frame(index=False)\n\n    panel = panel.merge(\n        price[[\"date\", \"instrument\", \"stock_ret\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n        sort=False,\n    )\n    panel = panel.merge(mkt_ret, on=\"date\", how=\"left\", sort=False)\n    panel = panel.merge(\n        deriv[[\"date\", \"instrument\", \"turnover_rate\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n        sort=False,\n    )\n    panel = panel.merge(\n        mf[[\"date\", \"instrument\", \"retail_buy_amount\", \"total_amount\"]],\n        on=[\"date\", \"instrument\"],\n        how=\"left\",\n        sort=False,\n    )\n\n    panel = panel.sort_values([\"instrument\", \"date\"], kind=\"mergesort\").reset_index(\n        drop=True\n    )\n\n    # ------------------------------------------------------------------\n    # 交易热度：先按证券剔除缺失的换手率观测，在有效观测序列上滚动，\n    # 再按日期对齐到日频面板；缺失日沿用最近有效观测的滚动均值。\n    # ------------------------------------------------------------------\n    turn_valid = panel.loc[\n        panel[\"turnover_rate\"].notna(), [\"date\", \"instrument\", \"turnover_rate\"]\n    ].copy()\n    if not turn_valid.empty:\n        turn_valid = turn_valid.sort_values(\n            [\"instrument\", \"date\"], kind=\"mergesort\"\n        ).reset_index(drop=True)\n        turn_valid[\"turn_mean_20\"] = (\n            turn_valid.groupby(\"instrument\", sort=False)[\"turnover_rate\"]\n            .rolling(window=20, min_periods=15)\n            .mean()\n            .reset_index(level=0, drop=True)\n        )\n        turn_valid[\"turn_mean_250\"] = (\n            turn_valid.groupby(\"instrument\", sort=False)[\"turnover_rate\"]\n            .rolling(window=250, min_periods=120)\n            .mean()\n            .reset_index(level=0, drop=True)\n        )\n        panel = panel.drop(\n            columns=[\"turn_mean_20\", \"turn_mean_250\"], errors=\"ignore\"\n        )\n        panel = panel.merge(\n            turn_valid[[\"date\", \"instrument\", \"turn_mean_20\", \"turn_mean_250\"]],\n            on=[\"date\", \"instrument\"],\n            how=\"left\",\n            sort=False,\n        )\n        panel = panel.sort_values([\"instrument\", \"date\"], kind=\"mergesort\")\n        panel[[\"turn_mean_20\", \"turn_mean_250\"]] = panel.groupby(\n            \"instrument\", sort=False\n        )[[\"turn_mean_20\", \"turn_mean_250\"]].ffill()\n        panel = panel.sort_values([\"date\", \"instrument\"], kind=\"mergesort\").reset_index(\n            drop=True\n        )\n    else:\n        panel[\"turn_mean_20\"] = float(\"nan\")\n        panel[\"turn_mean_250\"] = float(\"nan\")\n\n    panel[\"relative_turnover\"] = panel[\"turn_mean_20\"] / panel[\n        \"turn_mean_250\"\n    ].where(panel[\"turn_mean_250\"] > 0)\n    panel[\"relative_turnover\"] = _finite_or_nan(panel[\"relative_turnover\"])\n\n    # ------------------------------------------------------------------\n    # 零售关注度：20 日散户买入额均值 / 20 日总成交额均值\n    # ------------------------------------------------------------------\n    panel[\"retail_mean_20\"] = _grouped_rolling_mean(\n        panel, \"retail_buy_amount\", 20, 15\n    )\n    panel[\"total_mean_20\"] = _grouped_rolling_mean(panel, \"total_amount\", 20, 15)\n    panel[\"retail_attention\"] = panel[\"retail_mean_20\"] / panel[\n        \"total_mean_20\"\n    ].where(panel[\"total_mean_20\"] > 0)\n    panel[\"retail_attention\"] = _finite_or_nan(panel[\"retail_attention\"])\n\n    # ------------------------------------------------------------------\n    # 上行贝塔：最近 60 个交易日中，市场收益为正且两收益均有效的日子，\n    # 至少 40 个；仅用这些日子估计 beta。\n    # ------------------------------------------------------------------\n    panel[\"_valid_pos\"] = (\n        (panel[\"market_ret\"] > 0)\n        & panel[\"market_ret\"].notna()\n        & panel[\"stock_ret\"].notna()\n    ).astype(float)\n    panel[\"_x\"] = panel[\"market_ret\"].where(panel[\"_valid_pos\"] > 0, 0.0)\n    panel[\"_y\"] = panel[\"stock_ret\"].where(panel[\"_valid_pos\"] > 0, 0.0)\n    panel[\"_xy\"] = panel[\"_x\"] * panel[\"_y\"]\n    panel[\"_x2\"] = panel[\"_x\"] * panel[\"_x\"]\n\n    panel[\"_cnt\"] = _grouped_rolling_sum(panel, \"_valid_pos\", 60, 1)\n    panel[\"_sx\"] = _grouped_rolling_sum(panel, \"_x\", 60, 1)\n    panel[\"_sy\"] = _grouped_rolling_sum(panel, \"_y\", 60, 1)\n    panel[\"_sxy\"] = _grouped_rolling_sum(panel, \"_xy\", 60, 1)\n    panel[\"_sx2\"] = _grouped_rolling_sum(panel, \"_x2\", 60, 1)\n\n    n_safe = panel[\"_cnt\"].where(panel[\"_cnt\"] > 0)\n    mean_x = panel[\"_sx\"] / n_safe\n    mean_y = panel[\"_sy\"] / n_safe\n    var_x = panel[\"_sx2\"] / n_safe - mean_x * mean_x\n    cov_xy = panel[\"_sxy\"] / n_safe - mean_x * mean_y\n\n    upside_beta = cov_xy / var_x\n    upside_beta = upside_beta.where((panel[\"_cnt\"] >= 40) & (var_x > 0))\n    panel[\"upside_beta\"] = _finite_or_nan(upside_beta)\n\n    # ------------------------------------------------------------------\n    # 业绩超预期事件\n    # 实际值来自业绩快报/公告；一致预期取公告日之前最近且预测期匹配的版本。\n    # ------------------------------------------------------------------\n    pe = df[\"AShareProfitExpress\"][required_columns[\"AShareProfitExpress\"]].copy()\n    pe.columns = [\"instrument\", \"ann_dt\", \"report_period\", \"actual_profit\"]\n    pe[\"ann_dt\"] = _parse_dates(pe[\"ann_dt\"])\n    pe[\"report_period\"] = _parse_dates(pe[\"report_period\"])\n    pe[\"actual_profit\"] = pd.to_numeric(pe[\"actual_profit\"], errors=\"coerce\")\n    pe = pe.dropna(subset=[\"instrument\", \"ann_dt\", \"report_period\"])\n    pe = pe[pe[\"ann_dt\"] >= start_date]\n    if not pe.empty:\n        pe = (\n            pe.groupby(\n                [\"instrument\", \"ann_dt\", \"report_period\"],\n                as_index=False,\n                sort=False,\n            )[\"actual_profit\"]\n            .mean()\n        )\n\n    cs = df[\"AShareConsensusData\"][required_columns[\"AShareConsensusData\"]].copy()\n    cs.columns = [\"instrument\", \"est_dt\", \"report_period\", \"consensus_profit\"]\n    cs[\"est_dt\"] = _parse_dates(cs[\"est_dt\"])\n    cs[\"report_period\"] = _parse_dates(cs[\"report_period\"])\n    cs[\"consensus_profit\"] = pd.to_numeric(cs[\"consensus_profit\"], errors=\"coerce\")\n    cs = cs.dropna(subset=[\"instrument\", \"est_dt\", \"report_period\"])\n    cs = cs[cs[\"est_dt\"] >= start_date]\n    if not cs.empty:\n        cs = (\n            cs.groupby(\n                [\"instrument\", \"report_period\", \"est_dt\"],\n                as_index=False,\n                sort=False,\n            )[\"consensus_profit\"]\n            .mean()\n        )\n\n    if not pe.empty and not cs.empty:\n        left_pe = pe.sort_values(\n            [\"ann_dt\", \"instrument\", \"report_period\"], kind=\"mergesort\"\n        )\n        right_cs = cs.sort_values(\n            [\"est_dt\", \"instrument\", \"report_period\"], kind=\"mergesort\"\n        )\n        matched = pd.merge_asof(\n            left_pe,\n            right_cs,\n            left_on=\"ann_dt\",\n            right_on=\"est_dt\",\n            by=[\"instrument\", \"report_period\"],\n            direction=\"backward\",\n            allow_exact_matches=False,\n        )\n    else:\n        matched = pe.copy()\n        matched[\"est_dt\"] = pd.NaT\n        matched[\"consensus_profit\"] = float(\"nan\")\n\n    matched[\"event_surprise\"] = (\n        matched[\"actual_profit\"] - matched[\"consensus_profit\"]\n    ) / matched[\"consensus_profit\"].abs()\n    matched.loc[\n        matched[\"actual_profit\"].isna()\n        | matched[\"consensus_profit\"].isna()\n        | (matched[\"consensus_profit\"] == 0),\n        \"event_surprise\",\n    ] = float(\"nan\")\n    matched[\"event_surprise\"] = _finite_or_nan(matched[\"event_surprise\"])\n\n    # 将公告日映射到不早于公告日的首个交易日。\n    if not matched.empty:\n        cal_series = pd.Series(dates)\n        idx = cal_series.searchsorted(matched[\"ann_dt\"].to_numpy(), side=\"left\")\n        matched[\"event_idx\"] = idx\n        valid_eff = idx < len(cal_series)\n        matched[\"effective_date\"] = pd.NaT\n        if valid_eff.any():\n            matched.loc[valid_eff, \"effective_date\"] = cal_series.iloc[\n                idx[valid_eff]\n            ].to_numpy()\n        matched.loc[~valid_eff, \"event_idx\"] = -1\n\n        ev = matched[matched[\"event_idx\"] >= 0].copy()\n    else:\n        ev = matched.copy()\n\n    if not ev.empty:\n        # 同一证券同一生效交易日有多条事件时，取最近公告日；同日再按报告期确定性保留。\n        ev = ev.sort_values(\n            [\"instrument\", \"effective_date\", \"ann_dt\", \"report_period\"],\n            kind=\"mergesort\",\n        )\n        ev = ev.drop_duplicates([\"instrument\", \"effective_date\"], keep=\"last\")\n\n        panel = panel.reset_index(drop=True)\n        panel[\"_row_id\"] = panel.index\n        date_idx_map = {d: i for i, d in enumerate(dates)}\n        panel[\"date_idx\"] = panel[\"date\"].map(date_idx_map)\n\n        left_ev = panel[[\"_row_id\", \"date\", \"instrument\", \"date_idx\"]].sort_values(\n            [\"date\", \"instrument\"], kind=\"mergesort\"\n        )\n        right_ev = ev[\n            [\"effective_date\", \"instrument\", \"event_idx\", \"event_surprise\"]\n        ].sort_values([\"effective_date\", \"instrument\"], kind=\"mergesort\")\n\n        panel_ev = pd.merge_asof(\n            left_ev,\n            right_ev,\n            left_on=\"date\",\n            right_on=\"effective_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n        )\n\n        panel_ev[\"event_component\"] = 0.0\n        days_since = panel_ev[\"date_idx\"] - panel_ev[\"event_idx\"]\n        # 观察日及之前 20 个交易日内：days_since 取 0 到 19，共 20 个交易日。\n        within_20 = (\n            panel_ev[\"effective_date\"].notna()\n            & (days_since >= 0)\n            & (days_since <= 19)\n        )\n        panel_ev.loc[within_20, \"event_component\"] = panel_ev.loc[\n            within_20, \"event_surprise\"\n        ]\n\n        panel = panel.merge(\n            panel_ev[[\"_row_id\", \"event_component\"]],\n            on=\"_row_id\",\n            how=\"left\",\n            sort=False,\n        )\n        panel = panel.drop(columns=[\"_row_id\"])\n    else:\n        panel[\"event_component\"] = 0.0\n\n    if \"date_idx\" in panel.columns:\n        panel = panel.drop(columns=[\"date_idx\"])\n\n    # ------------------------------------------------------------------\n    # 横截面排名与综合分\n    # ------------------------------------------------------------------\n    panel = panel.sort_values([\"date\", \"instrument\"], kind=\"mergesort\").reset_index(\n        drop=True\n    )\n\n    panel[\"rank_beta\"] = _rank_pct_by_date(panel, \"upside_beta\")\n    panel[\"rank_event\"] = _rank_pct_by_date(panel, \"event_component\")\n    panel[\"rank_turn\"] = _rank_pct_by_date(panel, \"relative_turnover\")\n    panel[\"rank_retail\"] = _rank_pct_by_date(panel, \"retail_attention\")\n\n    panel[\"factor\"] = (\n        panel[\"rank_beta\"]\n        + panel[\"rank_event\"]\n        - panel[\"rank_turn\"]\n        - panel[\"rank_retail\"]\n    )\n    panel[\"factor\"] = _finite_or_nan(panel[\"factor\"])\n\n    out = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    out = out[out[\"date\"] >= start_date]\n    out = (\n        out.drop_duplicates([\"date\", \"instrument\"])\n        .sort_values([\"date\", \"instrument\"], kind=\"mergesort\")\n        .reset_index(drop=True)\n    )\n    return out",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_adjclose"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareEODDerivativeIndicator",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_turn",
+              "s_dq_mv"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareProfitExpress",
+            "columns": [
+              "s_info_windcode",
+              "ann_dt",
+              "report_period",
+              "net_profit_excl_min_int_inc"
+            ],
+            "date_filter_column": "ann_dt"
+          },
+          {
+            "table": "AShareConsensusData",
+            "columns": [
+              "s_info_windcode",
+              "est_dt",
+              "est_report_dt",
+              "net_profit_avg"
+            ],
+            "date_filter_column": "est_dt"
+          },
+          {
+            "table": "AShareMoneyflow",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "buy_value_small_order",
+              "buy_value_exlarge_order",
+              "buy_value_large_order",
+              "buy_value_med_order"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_adjclose AS \"s_dq_adjclose\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_turn AS \"s_dq_turn\",\n    w.s_dq_mv AS \"s_dq_mv\"\nFROM AShareEODDerivativeIndicator w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.ann_dt AS \"ann_dt\",\n    w.report_period AS \"report_period\",\n    w.net_profit_excl_min_int_inc AS \"net_profit_excl_min_int_inc\"\nFROM AShareProfitExpress w\nWHERE w.ann_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.est_dt AS \"est_dt\",\n    w.est_report_dt AS \"est_report_dt\",\n    w.net_profit_avg AS \"net_profit_avg\"\nFROM AShareConsensusData w\nWHERE w.est_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.buy_value_small_order AS \"buy_value_small_order\",\n    w.buy_value_exlarge_order AS \"buy_value_exlarge_order\",\n    w.buy_value_large_order AS \"buy_value_large_order\",\n    w.buy_value_med_order AS \"buy_value_med_order\"\nFROM AShareMoneyflow w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "RELATIVE_TURNOVER 的滚动均值实现错误。算子要求“最近20个有效交易日”和“最近250个有效交易日”的 TURNOVER_RATE 均值，即应先按证券剔除缺失的换手率观测，再在有效观测序列上做20/250窗口滚动，min_periods分别为15/120，最后按日期回填。当前代码在包含缺失日的全交易日面板上直接 rolling，窗口按日历交易日计数，缺失日会占用窗口且不会向前补足有效观测，导致均值、缺失位置和因子值偏离定义。应改为按证券对有效 TURNOVER_RATE 序列滚动计算后再对齐到日频面板。；业绩超预期事件窗口存在 off-by-one。算子要求“观察日及之前20个交易日内”最近一次事件，即窗口应为观察日往前19个交易日至观察日（共20个交易日）。当前代码用 days_since <= 20，实际包含21个交易日，会错误纳入第20个交易日前的事件，改变 event_component 和排名。应将窗口上界改为19（或等价地按20个交易日窗口实现）。；市场收益构造的缺失回退不一致。假设要求若使用等权全市场收益替代，必须全样本口径一致；当前代码在部分日期用流通市值加权、无有效权重时逐日退化为等权，导致 MARKET_RET 序列混合两种口径，进而影响 UPSIDE_BETA。应统一选择一种市场收益构造（全样本流通市值加权，或全样本等权），不要按日混合回退。"
+          }
+        ]
+      },
+      "source_report": "4_53c35927901a4b4e9bf33a326a99325b_2063073736465950973.md",
+      "code_file": "InvestmentSentimentComposite.py",
+      "sql_file": "InvestmentSentimentComposite.sql"
+    },
+    {
+      "name": "PositiveRatingRatio",
+      "entity": "具备公式所需有效数据的股票",
+      "family": "AnalystRating",
+      "logic": "原文将积极评级数量作为分析师预期维度中的正向信号，积极评级增多表示券商乐观预期增强，预期获得相对收益。个股差异来自每只股票过去20个交易日获得的积极评级占比不同。",
+      "formula": "POSITIVE_RATING_RATIO(RATING_SCORE, RATING_DATE, 20, 5)",
+      "operators": {
+        "POSITIVE_RATING_RATIO": "每只股票独立；取RATING_DATE在观察日及之前20个交易日内的有效评级记录；分母为记录数，分子为RATING_SCORE=1的积极评级记录数；记录数小于5或分母为0返回缺失；同一机构同日重复只保留最新一条。"
+      },
+      "inputs": {
+        "RATING_SCORE": "每只股票评级记录的积极标识，1=买入、增持、跑赢行业等积极评级，0=中性或消极；事件频，按观察日已披露记录。",
+        "RATING_DATE": "每只股票评级记录的公告日期，日频事件字段；用于判断20交易日窗口。"
+      },
+      "daily_update_variables": [
+        "RATING_SCORE",
+        "RATING_DATE"
+      ],
+      "daily_change_mechanism": "每日新增评级记录进入20日窗口，旧记录到期移出，改变积极评级占比。",
+      "low_frequency_dependency": false,
+      "period": "日频输出；过去20个交易日评级事件窗口，min_ratings=5；2020-01-01前不读取，无覆盖保留缺失。",
+      "comparison": "同日个股过去20交易日积极评级占比横截面比较；占比越高表示券商积极评级越集中，预期相对收益越高。",
+      "expected_direction": 1,
+      "assumptions": [
+        "原文使用精选券商方法，但Wind索引没有稳定可得的券商质量或历史评级准确性字段；这里使用全部覆盖机构的积极评级占比作为代理，未保留精选券商约束。",
+        "统一评级映射为买入、增持、跑赢行业等记1，中性、持有、减持、卖出等记0；映射规则全样本一致。",
+        "同一机构同日多条评级按最新一条处理；至少5条评级记录才计入，避免覆盖过少噪声。",
+        "无评级覆盖的股票保留缺失，不填充；不设行业限制。",
+        "评级发布为事件驱动数据，可能连续多日同值；每日新增评级记录会改变窗口内占比。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareStockRating",
+          "requirements": [
+            "个股日度或事件级投资评级记录，包含评级日期、机构、原始评级及统一映射后的积极、中性、消极标识；同一机构同日多条时保留最新或按统一去重规则处理。"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25",
+          "line_start": 53,
+          "line_end": 53,
+          "quote": "【分析师预期】3首先，延用了之前在预期共振因子中的降噪打分法，基于分析师盈利预测变化率得到净利润预期变化因子；其次，通过引入分析师市场影响力算法，构建得到行业预期调整得分因子；再次，设计了统一评级分类方法，并通过精选券商的方法，构建得到积极评级数量因子。 "
+        },
+        {
+          "source_id": "report_s30",
+          "line_start": 98,
+          "line_end": 113,
+          "quote": "**连接线与标注文字：**\n*   从“超预期报告”指向“边际上行贝塔”。\n*   从“边际上行贝塔”指向“投资景气”，旁边标注文字“正向”。\n*   从“关注热度”指向“投资景气”，旁边标注文字“负向”。\n*   从“交易热度”指向“投资景气”。\n*   从“个股涨跌”指向“拥挤度”，上方标注文字“FAMA、GARCH”。\n*   从“个股涨跌”有一条虚线指向“量价指标”。\n*   从“个股成交量”指向“量价指标”。\n*   从“盈利预期”分出两条线，分别指向“调整得分”和“预期变化”。\n*   从“投资评级”指向“评级得分”。\n*   一个大的花括号将“调整得分”、“预期变化”、“评级得分”括起，指向“分析师预期”。\n*   从“拥挤度”有一条曲线指向“量价指标”。\n*   从“量价指标”指向“行业轮动”。\n*   从“分析师预期”指向“行业轮动”。\n*   从“行业轮动”有一条虚线箭头指向“行业涨跌”。\n*   从“行业涨跌”有一条虚线箭头指回“行业轮动”，旁边标注文字“相互影响”。\")"
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文通过统一评级分类和精选券商方法构建积极评级数量因子，积极评级数量作为分析师预期维度中的正向信号。评级发布和调整可按日更新，个股间存在积极评级数量差异。",
+          "generalization": {
+            "core_mechanism": "精选券商给出更多积极评级 → 积极评级数量因子提高 → 分析师预期得分提高 → 行业更可能被推荐，预期获得相对收益。",
+            "generalized_logic": "将行业积极评级数量迁移为个股积极评级数量因子：统计每只股票来自精选券商的积极评级数量或占比，高积极评级股票预期跑赢低积极评级股票。",
+            "removed_constraints": [
+              "解除行业聚合限制：积极评级数量可按个股统计。",
+              "解除特定行业轮动组合限制：保留积极评级的正向含义，不限定行业。"
+            ],
+            "retained_constraints": [
+              "保留精选券商和统一评级分类方法，以保持评级质量。",
+              "需要日频或事件频的券商评级数据。"
+            ],
+            "proxies": [
+              "积极评级数量可用买入/增持评级家数、评级上调家数或评级得分代理；代理捕捉券商乐观情绪，若评级存在系统性偏差或覆盖稀疏则失效。"
+            ],
+            "daily_driver": "每日新增的券商评级发布、上调或积极评级记录。",
+            "cross_section": "同日各股票获得的积极评级数量和来源不同，形成横截面差异。"
+          }
+        }
+      ],
+      "definition_sha256": "cde2c1861ecb7582bdcc606c6e114fca3e9e6f6ae276eeb62f7b46169c5cc2cf",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PositiveRatingRatio",
+            "entity": "具备公式所需有效数据的股票",
+            "family": "AnalystRating",
+            "logic": "原文将积极评级数量作为分析师预期维度中的正向信号，积极评级增多表示券商乐观预期增强，预期获得相对收益。个股差异来自每只股票过去20个交易日获得的积极评级占比不同。",
+            "formula": "POSITIVE_RATING_RATIO(RATING_SCORE, RATING_DATE, 20, 5)",
+            "operators": {
+              "POSITIVE_RATING_RATIO": "每只股票独立；取RATING_DATE在观察日及之前20个交易日内的有效评级记录；分母为记录数，分子为RATING_SCORE=1的积极评级记录数；记录数小于5或分母为0返回缺失；同一机构同日重复只保留最新一条。"
+            },
+            "inputs": {
+              "RATING_SCORE": "每只股票评级记录的积极标识，1=买入、增持、跑赢行业等积极评级，0=中性或消极；事件频，按观察日已披露记录。",
+              "RATING_DATE": "每只股票评级记录的公告日期，日频事件字段；用于判断20交易日窗口。"
+            },
+            "daily_update_variables": [
+              "RATING_SCORE",
+              "RATING_DATE"
+            ],
+            "daily_change_mechanism": "每日新增评级记录进入20日窗口，旧记录到期移出，改变积极评级占比。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；过去20个交易日评级事件窗口，min_ratings=5；2020-01-01前不读取，无覆盖保留缺失。",
+            "comparison": "同日个股过去20交易日积极评级占比横截面比较；占比越高表示券商积极评级越集中，预期相对收益越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文使用精选券商方法，但Wind索引没有稳定可得的券商质量或历史评级准确性字段；这里使用全部覆盖机构的积极评级占比作为代理，未保留精选券商约束。",
+              "统一评级映射为买入、增持、跑赢行业等记1，中性、持有、减持、卖出等记0；映射规则全样本一致。",
+              "同一机构同日多条评级按最新一条处理；至少5条评级记录才计入，避免覆盖过少噪声。",
+              "无评级覆盖的股票保留缺失，不填充；不设行业限制。",
+              "评级发布为事件驱动数据，可能连续多日同值；每日新增评级记录会改变窗口内占比。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareStockRating",
+                "requirements": [
+                  "个股日度或事件级投资评级记录，包含评级日期、机构、原始评级及统一映射后的积极、中性、消极标识；同一机构同日多条时保留最新或按统一去重规则处理。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "cde2c1861ecb7582bdcc606c6e114fca3e9e6f6ae276eeb62f7b46169c5cc2cf"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareStockRating",
+                "columns": [
+                  "s_info_windcode",
+                  "s_est_estnewtime_inst",
+                  "s_est_institute",
+                  "s_est_rating_inst",
+                  "opdate"
+                ],
+                "date_filter_column": "s_est_estnewtime_inst"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_PositiveRatingRatio(df):\n    \"\"\"\n    计算 PositiveRatingRatio 因子。\n\n    因子定义：\n    对每只股票，在观察日及之前 20 个交易日内，统计有效评级记录中\n    RATING_SCORE=1（积极评级）的记录数占比。\n    同一机构同日重复评级只保留最新一条；有效评级记录数小于 5 或分母为 0 时返回缺失。\n    仅输出 2020-01-01 起的 A 股交易日，每个交易日和证券最多一行。\n\n    参数\n    ----------\n    df : dict\n        键为 Wind 原始表名，值为对应原始记录的 DataFrame。\n        必须包含 AShareStockRating 和 AShareCalendar 两张表。\n\n    返回\n    ----------\n    pandas.DataFrame\n        包含 date、instrument、factor 三列的日频 DataFrame。\n    \"\"\"\n    required_columns = {\n        \"AShareStockRating\": [\n            \"s_info_windcode\",\n            \"s_est_estnewtime_inst\",\n            \"s_est_institute\",\n            \"s_est_rating_inst\",\n            \"opdate\",\n        ],\n        \"AShareCalendar\": [\"trade_days\"],\n    }\n\n    # 检查输入表和列是否齐备\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少表: {table}\")\n        missing = [c for c in cols if c not in df[table].columns]\n        if missing:\n            raise ValueError(f\"表 {table} 缺少列: {missing}\")\n\n    # 使用独立工作表，保持传入数据不变\n    ratings_raw = df[\"AShareStockRating\"].copy()\n    calendar = df[\"AShareCalendar\"].copy()\n\n    # 建立交易日历，仅保留 2020-01-01 起的 A 股交易日\n    calendar[\"trade_days\"] = pd.to_datetime(\n        calendar[\"trade_days\"], errors=\"coerce\"\n    ).dt.normalize()\n    trade_days = (\n        calendar[\"trade_days\"]\n        .dropna()\n        .drop_duplicates()\n        .sort_values()\n    )\n    trade_days = trade_days[\n        trade_days >= pd.Timestamp(\"2020-01-01\")\n    ].reset_index(drop=True)\n\n    if trade_days.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 证券范围：使用原始评级表中出现的全部股票，保留无评级覆盖股票的缺失语义\n    raw_instrument = ratings_raw[\"s_info_windcode\"].astype(\"string\").str.strip()\n    instruments = raw_instrument.dropna()\n    instruments = (\n        instruments[instruments != \"\"]\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n\n    if instruments.empty:\n        return pd.DataFrame(columns=[\"date\", \"instrument\", \"factor\"])\n\n    # 处理评级数据\n    ratings = ratings_raw.copy()\n    ratings[\"instrument\"] = (\n        ratings[\"s_info_windcode\"].astype(\"string\").str.strip()\n    )\n    ratings[\"rating_date\"] = pd.to_datetime(\n        ratings[\"s_est_estnewtime_inst\"], errors=\"coerce\"\n    ).dt.normalize()\n    ratings[\"opdate_dt\"] = pd.to_datetime(ratings[\"opdate\"], errors=\"coerce\")\n    ratings[\"institute\"] = (\n        ratings[\"s_est_institute\"].astype(\"string\").str.strip()\n    )\n\n    ratings = ratings[\n        ratings[\"instrument\"].notna() & (ratings[\"instrument\"] != \"\")\n    ]\n    ratings = ratings[ratings[\"rating_date\"].notna()]\n    ratings = ratings[ratings[\"rating_date\"] >= pd.Timestamp(\"2020-01-01\")]\n\n    max_trade_day = trade_days.iloc[-1]\n    ratings = ratings[ratings[\"rating_date\"] <= max_trade_day]\n\n    # 仅将确实缺失或无效的评级文本视为无效，不用未列举词剔除有效评级\n    invalid_tokens = {\n        \"\",\n        \"nan\",\n        \"none\",\n        \"null\",\n        \"n/a\",\n        \"n.a.\",\n        \"n.a\",\n        \"na\",\n        \"nat\",\n        \"-\",\n        \"--\",\n        \"——\",\n        \"无\",\n        \"缺失\",\n        \"无评级\",\n        \"未评级\",\n        \"暂无\",\n        \"不适用\",\n    }\n\n    if ratings.empty:\n        daily = pd.DataFrame(\n            columns=[\"date\", \"instrument\", \"positive\", \"total\"]\n        )\n    else:\n        rating_text = (\n            ratings[\"s_est_rating_inst\"].astype(\"string\").str.strip()\n        )\n        text_lower = rating_text.str.lower()\n        invalid_mask = text_lower.isin(invalid_tokens) | text_lower.str.contains(\n            \"无评级|未评级|暂无|不适用\",\n            regex=True,\n            na=False,\n        )\n        valid_rating = (\n            rating_text.notna()\n            & (rating_text != \"\")\n            & (~invalid_mask.fillna(False))\n        )\n        ratings = ratings[valid_rating].copy()\n\n        if ratings.empty:\n            daily = pd.DataFrame(\n                columns=[\"date\", \"instrument\", \"positive\", \"total\"]\n            )\n        else:\n            # 统一映射：积极评级记 1；其余有效评级记 0，不再因未列举词丢弃记录\n            ratings[\"rating_text\"] = (\n                ratings[\"s_est_rating_inst\"].astype(\"string\").str.strip()\n            )\n            positive_pattern = (\n                \"买入|增持|跑赢行业|(?<!不)推荐|强烈推荐|优于大市|强于大市|\"\n                \"超配|增配|outperform|buy|add|overweight|accumulate|recommend\"\n            )\n            is_positive = ratings[\"rating_text\"].str.contains(\n                positive_pattern,\n                case=False,\n                regex=True,\n                na=False,\n            )\n            ratings[\"RATING_SCORE\"] = is_positive.astype(float)\n\n            # 同一机构同日重复只保留最新一条。\n            # 机构缺失或无法识别的记录不参与去重，保留为独立有效评级记录。\n            ident_mask = (\n                ratings[\"institute\"].notna()\n                & (ratings[\"institute\"] != \"\")\n            )\n            inst_lower = ratings[\"institute\"].str.lower()\n            inst_invalid = inst_lower.isin(invalid_tokens) | inst_lower.str.contains(\n                \"未披露|不适用|暂无\",\n                regex=True,\n                na=False,\n            )\n            ident_mask = ident_mask & (~inst_invalid.fillna(False))\n\n            ident = ratings[ident_mask].copy()\n            non_ident = ratings[~ident_mask].copy()\n\n            if not ident.empty:\n                ident = ident.sort_values(\n                    [\n                        \"instrument\",\n                        \"rating_date\",\n                        \"institute\",\n                        \"opdate_dt\",\n                    ],\n                    ascending=[True, True, True, True],\n                    na_position=\"first\",\n                )\n                ident = ident.drop_duplicates(\n                    subset=[\"instrument\", \"rating_date\", \"institute\"],\n                    keep=\"last\",\n                )\n\n            ratings = pd.concat(\n                [ident, non_ident],\n                ignore_index=True,\n                sort=False,\n            )\n\n            # 将评级日期映射到下一个交易日，确保非交易日评级在随后交易日进入窗口\n            trade_days_df = pd.DataFrame({\"trade_day\": trade_days.tolist()})\n            trade_days_df = trade_days_df.sort_values(\"trade_day\")\n            ratings = ratings.sort_values(\"rating_date\")\n\n            ratings = pd.merge_asof(\n                ratings,\n                trade_days_df,\n                left_on=\"rating_date\",\n                right_on=\"trade_day\",\n                direction=\"forward\",\n            )\n            ratings = ratings[ratings[\"trade_day\"].notna()].copy()\n            ratings[\"event_date\"] = ratings[\"trade_day\"]\n\n            # 每日每股票统计积极评级数与有效评级总数\n            daily = (\n                ratings.groupby(\n                    [\"event_date\", \"instrument\"],\n                    as_index=False,\n                )\n                .agg(\n                    positive=(\"RATING_SCORE\", \"sum\"),\n                    total=(\"RATING_SCORE\", \"size\"),\n                )\n                .rename(columns={\"event_date\": \"date\"})\n            )\n\n    # 构建日频面板：交易日 × 证券\n    panel = pd.MultiIndex.from_product(\n        [trade_days.tolist(), instruments.tolist()],\n        names=[\"date\", \"instrument\"],\n    ).to_frame(index=False)\n\n    panel = panel.merge(daily, on=[\"date\", \"instrument\"], how=\"left\")\n    panel[\"positive\"] = panel[\"positive\"].fillna(0)\n    panel[\"total\"] = panel[\"total\"].fillna(0)\n    panel = panel.sort_values([\"instrument\", \"date\"]).reset_index(drop=True)\n\n    # 过去 20 个交易日滚动求和\n    panel[\"positive_roll\"] = (\n        panel.groupby(\"instrument\")[\"positive\"]\n        .rolling(20, min_periods=1)\n        .sum()\n        .reset_index(level=0, drop=True)\n    )\n    panel[\"total_roll\"] = (\n        panel.groupby(\"instrument\")[\"total\"]\n        .rolling(20, min_periods=1)\n        .sum()\n        .reset_index(level=0, drop=True)\n    )\n\n    # 计算积极评级占比\n    panel[\"factor\"] = panel[\"positive_roll\"] / panel[\"total_roll\"]\n    panel[\"factor\"] = panel[\"factor\"].replace(\n        [float(\"inf\"), -float(\"inf\")], float(\"nan\")\n    )\n    panel.loc[panel[\"total_roll\"] < 5, \"factor\"] = float(\"nan\")\n    panel.loc[panel[\"total_roll\"] == 0, \"factor\"] = float(\"nan\")\n\n    result = panel[[\"date\", \"instrument\", \"factor\"]].copy()\n    result = result.sort_values([\"date\", \"instrument\"]).reset_index(drop=True)\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareStockRating",
+            "columns": [
+              "s_info_windcode",
+              "s_est_estnewtime_inst",
+              "s_est_institute",
+              "s_est_rating_inst",
+              "opdate"
+            ],
+            "date_filter_column": "s_est_estnewtime_inst"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.s_est_estnewtime_inst AS \"s_est_estnewtime_inst\",\n    w.s_est_institute AS \"s_est_institute\",\n    w.s_est_rating_inst AS \"s_est_rating_inst\",\n    w.opdate AS \"opdate\"\nFROM AShareStockRating w\nWHERE w.s_est_estnewtime_inst >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 2,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": [
+          {
+            "attempt": 1,
+            "stage": "code",
+            "step": "语义评价",
+            "error": "评级映射只识别列举的买入/增持/跑赢行业及中性/持有/减持/卖出，其他有效评级值被置为缺失并剔除，导致分母和分子少计、占比失真；应按统一映射将积极评级记1、非积极评级记0，仅剔除评级值确实缺失或无效的记录，不得因未列举词而丢弃有效评级记录。；计算前剔除 s_est_institute 为空的评级记录，会误删仍具备 RATING_SCORE 和 RATING_DATE 的有效评级，改变分母/分子并可能使本应有效的股票变为缺失；同一机构同日去重只应作用于可识别机构的重复记录，不应预先删除机构缺失记录。"
+          }
+        ]
+      },
+      "source_report": "4_53c35927901a4b4e9bf33a326a99325b_2063073736465950973.md",
+      "code_file": "PositiveRatingRatio.py",
+      "sql_file": "PositiveRatingRatio.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "4f898220940cc4e192fa34c6cce6249fd6289168a63aa197d0850e83b9701283",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T054223_956939Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4f898220940cc4e192fa34c6cce6249fd6289168a63aa197d0850e83b9701283",
+    "source_line_count": 285,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 7,
+    "Semantic_Review": 7
+  },
+  "generation_completed": true,
+  "source_report": "4_53c35927901a4b4e9bf33a326a99325b_2063073736465950973.md",
+  "source_index": 282
+}

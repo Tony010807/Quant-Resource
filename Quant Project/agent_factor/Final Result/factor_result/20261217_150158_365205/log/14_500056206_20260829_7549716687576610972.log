@@ -1,0 +1,87 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056206_20260829_7549716687576610972.md
+研报编号  77 / 500
+开始时间  2026-12-17 17:57:47
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[17:57:47] 原文读取完成  24,927 字符（全文读取）
+[18:01:10] Discover  进入审核 17 个
+[18:02:30] Generalize_Review  审核通过 1 个
+[18:03:01] Quantify  完成量化 1 个
+
+最终因子
+  01. FVTPLMarketExposureElasticity
+
+  [阶段耗时] 一、投资逻辑挖掘  313.57 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+
+  [通过] FVTPLMarketExposureElasticity
+         → AShareBalanceSheet、AShareEODPrices
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  FVTPLMarketExposureElasticity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少统一宽基A股指数日收益率字段（BENCHMARK_INDEX_RETURN）：wind_catalog 中未找到可映射的指数日行情表或指数日收益率字段，无法按定义计算基准指数日收益。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 failed because Wind catalog lacks a unified broad-market index daily return field. Plan 2 replaces BENCHMARK_INDEX_RETURN with CROSS_SECTIONAL_MEAN(STOCK_DAILY_RETURN), an equal-weighted average of individual A-share daily returns from AShareEODPrices, preserving the common market shock × individual FVTPL/equity exposure mechanism. The daily market return is now constructed from available stock-level daily data rather than an index field.
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 129.78 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] FVTPLMarketExposureElasticity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] FVTPLMarketExposureElasticity  Python 生成  语义评价，详见 factor.json
+  因子耗时  572.69 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  572.72 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 17  审核通过 1  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 223,644  输出 207,370  合计 431,014
+  总耗时      1016.07 秒
+================================================================

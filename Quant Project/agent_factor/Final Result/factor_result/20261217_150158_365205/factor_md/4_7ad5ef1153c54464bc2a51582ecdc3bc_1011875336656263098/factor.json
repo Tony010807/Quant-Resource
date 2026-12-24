@@ -1,0 +1,1514 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 11,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 4,
+    "started": 1797658640.0292492,
+    "tokens": "输入 247,809  输出 487,972  合计 735,781"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "集运行业及集运股（中远海控、德翔海运等）",
+      "mechanism": "美线、东南亚线需求好于预期，台风导致运力紧张，推动集运运价上行；Q2业绩环比改善、Q3业绩预计大幅好转，构成短期推荐集运股的依据。",
+      "causal_chain": "出口需求好于预期且台风扰动船期→有效运力收紧→SCFI/CCFI及美线、东南亚线运价上涨→集运公司营收和利润改善→Q2/Q3业绩兑现→推荐集运股。",
+      "observable_variables": [
+        "SCFI",
+        "CCFI",
+        "SCFI美东航线运价",
+        "SCFI美西航线运价",
+        "SCFI欧洲航线运价",
+        "SCFI地中海航线运价",
+        "SCFI东南亚航线运价",
+        "中国出口金额同比",
+        "分区域出口同比增速",
+        "台风及港口效率",
+        "集运公司季度归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s4"
+        },
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s100"
+        },
+        {
+          "source_id": "report_s101"
+        },
+        {
+          "source_id": "report_s102"
+        },
+        {
+          "source_id": "report_s115"
+        },
+        {
+          "source_id": "report_s159"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确给出出口需求超预期、台风扰动导致有效运力收紧、航线运价上行、集运公司营收利润改善并推荐集运股的传导链；日频可用港口拥堵、台风和航线运价代理刻画，不同集运公司的航线与即期运价敞口可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "出口需求好于预期且台风扰动船期→有效运力收紧→航线运价上涨→集运公司营收和利润改善→股价表现。",
+        "generalized_logic": "适用于具有集装箱运输业务和航线收入敞口的上市航运公司；以受影响航线的运价或拥堵变化匹配公司航线敞口，而非限定中远海控、德翔海运或2026年Q2/Q3。",
+        "removed_constraints": [
+          "解除中远海控、德翔海运等具体公司限制",
+          "解除2026年Q2/Q3业绩兑现窗口和单次报告日期",
+          "解除美线、东南亚线的具体案例标签，但保留按公司实际航线敞口匹配"
+        ],
+        "retained_constraints": [
+          "必须具备集装箱航运业务和航线收入敞口",
+          "运价向营收利润传导需成立",
+          "台风、港口拥堵等运力扰动事件作为驱动时不得删除"
+        ],
+        "proxies": [
+          "日频港口拥堵/等泊时间、台风与港口关闭事件",
+          "日频航线即期报价或货代报价；SCFI/CCFI周度数据可作为验证，不能用旧值填充成日频"
+        ],
+        "daily_driver": "每日新增的航线运价、港口拥堵/等泊和台风扰动。",
+        "cross_section": "各公司航线收入占比、即期与长协比例、船队规模不同，对同一航线运价冲击的弹性不同。"
+      }
+    },
+    {
+      "entity": "油轮行业及油轮股（中远海能、招商南油等）",
+      "mechanism": "霍尔木兹海峡、曼德海峡通行风险促使船东调整部署，STS过驳和航程拉长挤占有效运力；OPEC+解除减产和大西洋货盘释放增加运输需求，VLCC运价维持高位，Q2业绩符合预期、Q3环比改善、Q4景气抬升。",
+      "causal_chain": "地缘风险与制裁→船舶部署调整、STS过驳、航程拉长→有效运力收紧；OPEC+增产与大西洋货盘释放→运输需求增加→VLCC TCE上涨→油轮公司盈利改善→推荐油轮股。",
+      "observable_variables": [
+        "VLCC TD3C-TCE（中东线）",
+        "VLCC西非线TCE",
+        "TC7-TCE",
+        "BDTI",
+        "BCTI",
+        "CTFI",
+        "霍尔木兹海峡通行船舶数量",
+        "OPEC+产量/减产执行",
+        "中东及大西洋货盘",
+        "美国对伊制裁事件"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s105"
+        },
+        {
+          "source_id": "report_s106"
+        },
+        {
+          "source_id": "report_s107"
+        },
+        {
+          "source_id": "report_s109"
+        },
+        {
+          "source_id": "report_s110"
+        },
+        {
+          "source_id": "report_s115"
+        },
+        {
+          "source_id": "report_s177"
+        },
+        {
+          "source_id": "report_s184"
+        },
+        {
+          "source_id": "report_s194"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出地缘风险与制裁、STS过驳和航程拉长收紧有效运力，OPEC+增产与大西洋货盘增加需求，VLCC TCE上涨并改善油轮盈利的完整传导；VLCC TCE、BDTI、CTFI和海峡通行可日频观测，油轮公司VLCC与成品油轮敞口不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "地缘风险与制裁→船舶部署调整、STS过驳、航程拉长→有效运力收紧；OPEC+增产与大西洋货盘释放→运输需求增加→VLCC TCE上涨→油轮公司盈利改善。",
+        "generalized_logic": "适用于具有VLCC或成品油轮敞口的上市油轮公司；用日频TCE/航线运价和海峡通行数据匹配公司船队与航线敞口，不限定中远海能、招商南油。",
+        "removed_constraints": [
+          "解除中远海能、招商南油等具体公司限制",
+          "解除2026年报告日期和单次伊朗-阿曼协议细节",
+          "解除具体季度业绩窗口"
+        ],
+        "retained_constraints": [
+          "必须具备油轮运输业务和VLCC或成品油轮敞口",
+          "地缘、制裁或海峡通行事件作为驱动时不得删除",
+          "运价向盈利传导需成立"
+        ],
+        "proxies": [
+          "日频VLCC TD3C/西非线TCE、BDTI、CTFI",
+          "霍尔木兹/曼德海峡通行船舶数和AIS船位",
+          "OPEC+产量与减产执行月度数据辅助"
+        ],
+        "daily_driver": "每日TCE/运价、海峡通行与制裁/航运事件。",
+        "cross_section": "各公司VLCC与成品油轮占比、航线暴露、船队位置和运力部署不同，对同一运价冲击的弹性不同。"
+      }
+    },
+    {
+      "entity": "干散货运输行业",
+      "mechanism": "台风持续扰乱船期，矿商集中询盘和煤炭货盘释放，导致有效运力收紧，各船型运价上涨；中期关注干散货补库持续性。",
+      "causal_chain": "台风扰动船期、港口作业效率下降→有效运力供给收紧；矿商询盘和煤炭货盘释放→运输需求增加→BDI/BCI/BPI等运价上涨→干散货公司盈利改善。",
+      "observable_variables": [
+        "BDI",
+        "BCI",
+        "BPI",
+        "BSI",
+        "BHSI",
+        "澳大利亚矿商询盘",
+        "巴西铁矿出货",
+        "煤炭货盘",
+        "台风及港口效率",
+        "FFA远期合约价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s111"
+        },
+        {
+          "source_id": "report_s112"
+        },
+        {
+          "source_id": "report_s113"
+        },
+        {
+          "source_id": "report_s114"
+        },
+        {
+          "source_id": "report_s115"
+        },
+        {
+          "source_id": "report_s176"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出台风扰动船期、港口效率下降和矿商询盘、煤炭货盘释放共同推升干散货运价的机制；BDI/BCI/BPI等为日频指数，干散货公司船型结构不同可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "台风扰动船期、港口作业效率下降→有效运力供给收紧；矿商询盘和煤炭货盘释放→运输需求增加→BDI/BCI/BPI等运价上涨→干散货公司盈利改善。",
+        "generalized_logic": "适用于具有海岬型、巴拿马型等干散货船队的上市公司；按船型和航线敞口匹配运价冲击，不限定具体台风案例。",
+        "removed_constraints": [
+          "解除台风沙德尔单次事件和2026年具体周度日期",
+          "解除具体公司或推荐名单限制"
+        ],
+        "retained_constraints": [
+          "必须具备干散货运输业务和相应船型敞口",
+          "供给扰动或货盘释放事件作为驱动时不得删除",
+          "运价向盈利传导需成立"
+        ],
+        "proxies": [
+          "日频BDI、BCI、BPI、BSI、BHSI和FFA",
+          "AIS港口拥堵、台风路径；矿商询盘和煤炭货盘可用低频或事件数据辅助"
+        ],
+        "daily_driver": "每日运价指数、FFA、港口拥堵和台风扰动。",
+        "cross_section": "各公司Capesize/Panamax等船型结构、航线和货种敞口不同，对运价上涨弹性不同。"
+      }
+    },
+    {
+      "entity": "中远海特/多用途及特种船运输",
+      "mechanism": "汽车出口维持高景气，带动多用途/特种船运输需求，Q2业绩符合预期，Q3业绩有望环比继续增长。",
+      "causal_chain": "汽车出口高景气→多用途/特种船运输需求增加→中远海特Q3业绩环比增长→推荐中远海特。",
+      "observable_variables": [
+        "汽车出口量/金额同比",
+        "中远海特季度归母净利润",
+        "多用途船运价/订舱需求"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s115"
+        },
+        {
+          "source_id": "report_s117"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出汽车出口高景气带动多用途/特种船运输需求、进而推动业绩环比增长的传导；可用日频汽车滚装船离港、多用途船活动和运价代理刻画，具有汽车运输船队敞口的公司可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "汽车出口高景气→汽车运输/多用途/特种船运输需求增加→运价或舱位利用率提升→公司业绩改善。",
+        "generalized_logic": "适用于具有汽车运输、多用途或特种船队及汽车出口相关收入的上市航运公司；不限定中远海特，按船队和货种敞口匹配。",
+        "removed_constraints": [
+          "解除中远海特单一公司限制",
+          "解除2026Q2/Q3业绩窗口和具体推荐名单",
+          "解除单次报告日期"
+        ],
+        "retained_constraints": [
+          "必须具备汽车运输/多用途/特种船业务或相关收入敞口",
+          "汽车出口需求向航运需求和盈利传导需成立"
+        ],
+        "proxies": [
+          "日频AIS汽车滚装船/多用途船离港与港口车辆吞吐",
+          "日频PCTC/多用途船运价或订舱价；月度汽车出口数据辅助"
+        ],
+        "daily_driver": "每日汽车出口航运需求、滚装船离港/舱位和运价。",
+        "cross_section": "各公司汽车运输/多用途船队规模、汽车出口货种和航线敞口不同，受益程度不同。"
+      }
+    },
+    {
+      "entity": "头部高速公路公司（招商公路、皖通高速等）",
+      "mechanism": "头部高速中期业绩基本符合预期，全年业绩稳健、派息预期稳定，建议优选个股配置；公路货车通行量增长提供基本面支撑。",
+      "causal_chain": "公路货车通行量和客运量变化→通行费收入→高速公司业绩稳健→派息预期稳定→配置价值提升。",
+      "observable_variables": [
+        "公路货车通行量周度",
+        "公路客运量月度",
+        "高速公路公司归母净利润",
+        "股息率/派息率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s122"
+        },
+        {
+          "source_id": "report_s125"
+        },
+        {
+          "source_id": "report_s126"
+        },
+        {
+          "source_id": "report_s203"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出货车和客运通行量变化影响通行费收入、高速公司业绩和派息预期，进而影响配置价值的传导；路段级日频车流或货车GPS可作代理，各高速公司路段区位和货车占比不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "货车/客运通行量变化→通行费收入→高速公司业绩稳健→派息预期稳定→配置价值变化。",
+        "generalized_logic": "适用于拥有收费公路资产、通行费收入可披露的上市高速公司；按路段车流和货车占比匹配，不限定招商公路、皖通高速。",
+        "removed_constraints": [
+          "解除招商公路、皖通高速等具体标的限制",
+          "解除2026年中期业绩窗口",
+          "解除官方周度发布频率限制"
+        ],
+        "retained_constraints": [
+          "必须具备收费公路收费业务",
+          "车流向通行费收入传导需成立",
+          "派息稳定性作为投资逻辑的必要条件"
+        ],
+        "proxies": [
+          "日频货车GPS、交通拥堵、收费站车流或路段级通行量",
+          "官方周度货车通行量和月度客运量作验证"
+        ],
+        "daily_driver": "每日路段车流、货车通行量和拥堵。",
+        "cross_section": "各公司路段区位、货车占比、收费期限和派息能力不同，对车流变化的收入弹性不同。"
+      }
+    },
+    {
+      "entity": "港口（青岛港、招商港口等）",
+      "mechanism": "港口是稳定且永续的现金流资产，当前估值在基础设施资产中偏低，HALO概念有望催化，叠加国际地缘关系变化，港口作为仅次于航运的战略资源，配置价值提升。",
+      "causal_chain": "稳定永续现金流+低估值→HALO概念或地缘事件催化→战略资源属性重估→港口配置价值提升。",
+      "observable_variables": [
+        "港口货物吞吐量",
+        "港口集装箱吞吐量",
+        "港口公司估值",
+        "港口公司股息率",
+        "国际地缘政治事件",
+        "HALO概念相关催化"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s124"
+        },
+        {
+          "source_id": "report_s127"
+        },
+        {
+          "source_id": "report_s205"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出稳定永续现金流、估值偏低和战略资源/地缘催化提升港口配置价值的判断；日频估值、股息率和AIS港口活动可刻画，各港口估值、区位和货种结构不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "稳定永续现金流+估值偏低+战略资源属性或地缘催化→港口资产重估→配置价值提升。",
+        "generalized_logic": "适用于具有稳定港口装卸/物流现金流和可观测估值的上市港口公司；以估值、现金流和港口活动/地缘事件匹配，不限定青岛港、招商港口。",
+        "removed_constraints": [
+          "解除青岛港、招商港口等具体标的限制",
+          "解除HALO概念标签作为事实的限制，仅保留为催化代理",
+          "解除2026年报告日期"
+        ],
+        "retained_constraints": [
+          "必须具备港口运营现金流和估值数据",
+          "吞吐量或港口活动向收入利润传导需成立",
+          "地缘或战略资源催化作为事件驱动时不得删除"
+        ],
+        "proxies": [
+          "日频估值/股息率",
+          "AIS船舶挂靠、港口拥堵和日频吞吐量代理；月度吞吐量辅助",
+          "地缘事件和HALO概念关注度仅作为催化代理，失效于无催化或估值已充分反映时"
+        ],
+        "daily_driver": "每日估值/股息率、港口挂靠和吞吐活动、地缘事件。",
+        "cross_section": "各港口估值、现金流稳定性、货种、区位和战略资产属性不同，重估弹性不同。"
+      }
+    },
+    {
+      "entity": "铁路运输（煤炭运输通道、高铁）",
+      "mechanism": "煤炭运输通道或将受益于煤炭需求改善；高铁或将受益于京沪线及合蚌线公布票价上浮20%带来的弹性。",
+      "causal_chain": "煤炭需求改善→铁路煤炭运量和货物周转量提升→煤炭运输收入增长；高铁票价上浮→客运收入弹性→铁路盈利改善。",
+      "observable_variables": [
+        "铁路货物周转量",
+        "国家铁路运输货物量",
+        "煤炭需求/价格",
+        "高铁票价上浮幅度",
+        "铁路旅客周转量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s123"
+        },
+        {
+          "source_id": "report_s127"
+        },
+        {
+          "source_id": "report_s204"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出煤炭需求改善提升铁路煤炭运量和收入、高铁票价上浮带来客运收入弹性的机制；日频煤炭价格和铁路货运活动可作代理，铁路公司货运/客运收入结构不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "煤炭需求改善→铁路煤炭运量和周转量提升→煤炭运输收入增长；高铁票价上浮→客运收入弹性→铁路盈利改善。",
+        "generalized_logic": "适用于具有煤炭运输或高铁客运业务的上市铁路公司；按货运/客运收入结构匹配，不限定具体线路。",
+        "removed_constraints": [
+          "解除京沪线、合蚌线等具体线路限制",
+          "解除2026年7月数据和单次票价上浮幅度限制",
+          "解除具体推荐标的限制"
+        ],
+        "retained_constraints": [
+          "必须具备铁路货运或高铁客运业务",
+          "煤炭需求或票价向收入利润传导需成立",
+          "票价调整事件作为驱动时不得删除"
+        ],
+        "proxies": [
+          "日频动力煤价格、煤炭库存",
+          "日频铁路货运或车流代理；月度铁路周转量和周度国家铁路货运量辅助",
+          "票价调整公告事件"
+        ],
+        "daily_driver": "每日煤炭价格/库存、铁路货运活动和票价政策事件。",
+        "cross_section": "各公司煤炭货运占比、客运占比、线路和票价弹性不同。"
+      }
+    },
+    {
+      "entity": "航空行业及航司",
+      "mechanism": "暑运进入尾声，主要指标环比回落但客座率维持高位；国际油价有所回落，若成本压力缓解，当前板块市值处于疫情以来低位，有望催化盈利及市值弹性。",
+      "causal_chain": "布伦特原油价格回落→航油成本下降→航司盈利改善；客座率维持高位→收入端有支撑→低市值下盈利和估值弹性释放。",
+      "observable_variables": [
+        "布伦特原油价格",
+        "航空煤油价格",
+        "民航旅客量",
+        "国内客座率",
+        "国际及地区客流",
+        "RPK",
+        "ASK",
+        "国内票价",
+        "飞机日利用率",
+        "航司季度盈利"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s138"
+        },
+        {
+          "source_id": "report_s139"
+        },
+        {
+          "source_id": "report_s258"
+        },
+        {
+          "source_id": "report_s308"
+        },
+        {
+          "source_id": "report_s309"
+        },
+        {
+          "source_id": "report_s334"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出油价回落降低航油成本、客座率高位支撑收入、低市值下盈利和估值弹性释放的传导；布伦特和航煤价格可日频观测，航司燃油成本占比和国际航线敞口不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "油价回落→航油成本下降；客座率维持高位→收入端有支撑；低估值或低市值→盈利和估值弹性释放。",
+        "generalized_logic": "适用于上市航空公司；按燃油成本占比、国际/国内航线、客座率和估值弹性匹配，不限定具体航司。",
+        "removed_constraints": [
+          "解除具体航司限制",
+          "解除2026年暑运窗口",
+          "解除伊朗-阿曼事件作为唯一油价驱动的限制，保留油价事件本身"
+        ],
+        "retained_constraints": [
+          "必须具备航空客运业务和燃油成本敞口",
+          "油价向成本、客座率向收入传导需成立",
+          "油价或地缘事件作为驱动时不得删除"
+        ],
+        "proxies": [
+          "日频布伦特原油和航煤价格",
+          "日频航班量、客座率或票价代理；周度航班管家数据辅助"
+        ],
+        "daily_driver": "每日油价、航班量和票价/客座率。",
+        "cross_section": "各航司燃油成本占比、国际航线暴露、客座率和估值水平不同。"
+      }
+    },
+    {
+      "entity": "航空物流/货代（东航物流、中国外运）",
+      "mechanism": "TAC上海出境空运价格指数同比+18.5%，空运价格处于较高水平，支撑航空物流及货代收入与盈利。",
+      "causal_chain": "TAC上海出境空运价格指数上涨→航空物流/货代单位收入提升→盈利改善→推荐东航物流、中国外运。",
+      "observable_variables": [
+        "TAC上海出境空运价格指数周环比",
+        "TAC上海出境空运价格指数同比",
+        "空运货量",
+        "航空物流/货代公司盈利"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s143"
+        },
+        {
+          "source_id": "report_s361"
+        }
+      ],
+      "candidate_id": "candidate_0011",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出空运价格指数上涨提升航空物流/货代单位收入和盈利的传导；可用日频空运航班/腹舱运力和空运现货报价代理，东航物流、中国外运等空运收入敞口不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "空运价格指数上涨→航空物流/货代单位收入提升→盈利改善→推荐。",
+        "generalized_logic": "适用于具有跨境空运或货代业务收入的上市公司；按空运收入敞口匹配价格变化，不限定东航物流、中国外运。",
+        "removed_constraints": [
+          "解除东航物流、中国外运具体标的限制",
+          "解除2026年报告日期",
+          "解除TAC单一指数频率限制"
+        ],
+        "retained_constraints": [
+          "必须具备航空物流/货代业务和空运收入敞口",
+          "空运价格向收入利润传导需成立"
+        ],
+        "proxies": [
+          "日频空运航班/腹舱运力和航班计划",
+          "日频空运现货报价；周度TAC指数作验证"
+        ],
+        "daily_driver": "每日空运价格或运力/航班活动。",
+        "cross_section": "各公司空运收入占比、货代与承运人模式、航线敞口不同。"
+      }
+    },
+    {
+      "entity": "集运/出口链（中美、中欧贸易关系）",
+      "mechanism": "中美、中欧贸易关系走向仍存在不确定性，美国考虑以产能过剩为由加征7.5%关税，欧盟对华贸易逆差扩大，可能影响中国出口需求和集运运价。",
+      "causal_chain": "关税加征或贸易摩擦升级→中国对美/对欧出口需求下降→集运货量减少→运价承压。",
+      "observable_variables": [
+        "美国对华加征关税税率",
+        "中国对美出口同比",
+        "中国对欧出口同比",
+        "欧盟对华贸易逆差",
+        "贸易谈判事件"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s104"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出关税加征或贸易摩擦升级→中国对美/对欧出口需求下降→集运货量减少→运价承压的负向传导；贸易政策事件可日频跟踪，航运/物流公司的美线、欧线收入敞口不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "关税加征或贸易摩擦升级→中国对美/对欧出口需求下降→集运货量减少→运价承压。",
+        "generalized_logic": "适用于具有美线、欧线或出口链收入敞口的上市航运/物流公司；以贸易政策事件和公司区域收入敞口匹配，不限定具体7.5%税率或2026年8月事件。",
+        "removed_constraints": [
+          "解除7.5%具体税率假设",
+          "解除2026年8月单次事件和具体商务部/欧盟表述",
+          "解除具体推荐标的限制"
+        ],
+        "retained_constraints": [
+          "必须具备美线/欧线或出口链收入敞口",
+          "贸易政策事件向出口需求和集运货量传导需成立",
+          "关税或贸易摩擦事件作为驱动时不得删除"
+        ],
+        "proxies": [
+          "日频关税/贸易政策新闻事件",
+          "日频航线运价和AIS货流；月度出口和贸易差额辅助"
+        ],
+        "daily_driver": "每日贸易政策/关税事件和航线运价/货流。",
+        "cross_section": "各公司美线/欧线收入占比、出口链暴露和航线结构不同，受贸易摩擦冲击不同。"
+      }
+    },
+    {
+      "entity": "高股息集运/油轮标的（中远海控、德翔海运等）",
+      "mechanism": "中远海控、德翔海运等股息率仍然较高，在Q2业绩环比改善、Q3业绩预计大幅好转的背景下，高股息率提升配置吸引力。",
+      "causal_chain": "盈利改善+高股息率→股息配置吸引力上升→估值修复或股价支撑。",
+      "observable_variables": [
+        "股息率",
+        "归母净利润",
+        "分红率",
+        "Q2/Q3业绩增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s115"
+        }
+      ],
+      "candidate_id": "candidate_0014",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出盈利改善叠加高股息率提升股息配置吸引力、进而支撑估值的逻辑；股息率可按日计算，航运公司股息率、派息率和盈利周期不同可形成截面。",
+      "generalization": {
+        "core_mechanism": "盈利改善+高股息率→股息配置吸引力上升→估值修复或股价支撑。",
+        "generalized_logic": "适用于盈利和分红可观测的上市航运公司；按股息率、派息可持续性和盈利改善匹配，不限定中远海控、德翔海运。",
+        "removed_constraints": [
+          "解除中远海控、德翔海运等具体标的限制",
+          "解除2026Q2/Q3业绩窗口"
+        ],
+        "retained_constraints": [
+          "必须具备可持续派息和盈利改善条件",
+          "股息率向配置吸引力和估值支撑传导需成立"
+        ],
+        "proxies": [
+          "日频股息率和估值",
+          "分红公告和盈利预测修正；季度利润和派息率辅助"
+        ],
+        "daily_driver": "每日股息率和估值变化，叠加分红/盈利公告事件。",
+        "cross_section": "各公司股息率、派息率、盈利周期和资产负债表不同，股息吸引力不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "反内卷政策基调延续，行业总体竞争可控，单票收入修复，盈利有望持续高增长；当前行业估值性价比和中长期配置价值较高。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "反内卷政策→价格战缓和→单票收入修复→盈利改善的传导成立，各快递公司份额和价格敏感度不同可形成截面；但原文可用数据为月度业务量/收入/单票收入与周度揽收投递，缺乏与单票收入或政策强度直接对应的日频新增观测，不能用周度值沿用或插值成日频。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "7月快递公司业务量增速和市占率分化，申通、圆通业务量增速领先，份额提升；单票收入增速韵达、顺丰领先，份额与价格共同影响盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出业务量增速、市占率和单票收入增速分化影响快递公司收入弹性和盈利的截面逻辑；但这些公司经营数据均为月度披露，缺乏公司级日频业务量或单票收入来源，不能仅用月度值沿用或插值成日频。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0012",
+      "mechanism": "双子星联盟计划测试红海/苏伊士航线，但全球港口运营效率较低、燃油成本较高，复航并未造成运力过剩，预计对干线运价直接影响较弱。",
+      "is_investment_logic": false,
+      "has_daily_signal": true,
+      "is_cross_sectional": false,
+      "reason": "原文只是评估双子星联盟测试红海/苏伊士复航对干线运价的直接影响较弱，未形成清晰的预期收益方向或可检验的投资判断；同时该事件主要是行业共同冲击，原文未给出个股敞口差异。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "美线、东南亚线需求好于预期，台风导致运力紧张，推动集运运价上行；Q2业绩环比改善、Q3业绩预计大幅好转，构成短期推荐集运股的依据。",
+      "reason": "核心日频驱动是SCFI/CCFI分航线运价、台风和港口拥堵，以及公司分航线收入敞口；Wind A股表索引没有日频运价、AIS、台风或港口等泊数据。若改用航运行业股价收益作为运价代理，会把机制变成行业动量信号，且无法保留台风/有效运力扰动这一必要条件，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确给出出口需求超预期、台风扰动导致有效运力收紧、航线运价上行、集运公司营收利润改善并推荐集运股的传导链；日频可用港口拥堵、台风和航线运价代理刻画，不同集运公司的航线与即期运价敞口可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "出口需求好于预期且台风扰动船期→有效运力收紧→航线运价上涨→集运公司营收和利润改善→股价表现。",
+            "generalized_logic": "适用于具有集装箱运输业务和航线收入敞口的上市航运公司；以受影响航线的运价或拥堵变化匹配公司航线敞口，而非限定中远海控、德翔海运或2026年Q2/Q3。",
+            "removed_constraints": [
+              "解除中远海控、德翔海运等具体公司限制",
+              "解除2026年Q2/Q3业绩兑现窗口和单次报告日期",
+              "解除美线、东南亚线的具体案例标签，但保留按公司实际航线敞口匹配"
+            ],
+            "retained_constraints": [
+              "必须具备集装箱航运业务和航线收入敞口",
+              "运价向营收利润传导需成立",
+              "台风、港口拥堵等运力扰动事件作为驱动时不得删除"
+            ],
+            "proxies": [
+              "日频港口拥堵/等泊时间、台风与港口关闭事件",
+              "日频航线即期报价或货代报价；SCFI/CCFI周度数据可作为验证，不能用旧值填充成日频"
+            ],
+            "daily_driver": "每日新增的航线运价、港口拥堵/等泊和台风扰动。",
+            "cross_section": "各公司航线收入占比、即期与长协比例、船队规模不同，对同一航线运价冲击的弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "霍尔木兹海峡、曼德海峡通行风险促使船东调整部署，STS过驳和航程拉长挤占有效运力；OPEC+解除减产和大西洋货盘释放增加运输需求，VLCC运价维持高位，Q2业绩符合预期、Q3环比改善、Q4景气抬升。",
+      "reason": "核心日频驱动是VLCC TCE、BDTI/CTFI、霍尔木兹/曼德海峡通行和制裁事件；Wind A股表索引没有这些油运运价、海峡通行或制裁事件字段。用油运股股价收益代理会改变原文的地缘—运力—运价机制，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出地缘风险与制裁、STS过驳和航程拉长收紧有效运力，OPEC+增产与大西洋货盘增加需求，VLCC TCE上涨并改善油轮盈利的完整传导；VLCC TCE、BDTI、CTFI和海峡通行可日频观测，油轮公司VLCC与成品油轮敞口不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "地缘风险与制裁→船舶部署调整、STS过驳、航程拉长→有效运力收紧；OPEC+增产与大西洋货盘释放→运输需求增加→VLCC TCE上涨→油轮公司盈利改善。",
+            "generalized_logic": "适用于具有VLCC或成品油轮敞口的上市油轮公司；用日频TCE/航线运价和海峡通行数据匹配公司船队与航线敞口，不限定中远海能、招商南油。",
+            "removed_constraints": [
+              "解除中远海能、招商南油等具体公司限制",
+              "解除2026年报告日期和单次伊朗-阿曼协议细节",
+              "解除具体季度业绩窗口"
+            ],
+            "retained_constraints": [
+              "必须具备油轮运输业务和VLCC或成品油轮敞口",
+              "地缘、制裁或海峡通行事件作为驱动时不得删除",
+              "运价向盈利传导需成立"
+            ],
+            "proxies": [
+              "日频VLCC TD3C/西非线TCE、BDTI、CTFI",
+              "霍尔木兹/曼德海峡通行船舶数和AIS船位",
+              "OPEC+产量与减产执行月度数据辅助"
+            ],
+            "daily_driver": "每日TCE/运价、海峡通行与制裁/航运事件。",
+            "cross_section": "各公司VLCC与成品油轮占比、航线暴露、船队位置和运力部署不同，对同一运价冲击的弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0003",
+      "mechanism": "台风持续扰乱船期，矿商集中询盘和煤炭货盘释放，导致有效运力收紧，各船型运价上涨；中期关注干散货补库持续性。",
+      "reason": "核心日频驱动是BDI/BCI/BPI、FFA、台风扰动和矿商询盘/煤炭货盘；Wind A股表索引没有这些干散货运价和港口扰动字段。用干散货股股价收益代理不能忠实度量运价冲击，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出台风扰动船期、港口效率下降和矿商询盘、煤炭货盘释放共同推升干散货运价的机制；BDI/BCI/BPI等为日频指数，干散货公司船型结构不同可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "台风扰动船期、港口作业效率下降→有效运力供给收紧；矿商询盘和煤炭货盘释放→运输需求增加→BDI/BCI/BPI等运价上涨→干散货公司盈利改善。",
+            "generalized_logic": "适用于具有海岬型、巴拿马型等干散货船队的上市公司；按船型和航线敞口匹配运价冲击，不限定具体台风案例。",
+            "removed_constraints": [
+              "解除台风沙德尔单次事件和2026年具体周度日期",
+              "解除具体公司或推荐名单限制"
+            ],
+            "retained_constraints": [
+              "必须具备干散货运输业务和相应船型敞口",
+              "供给扰动或货盘释放事件作为驱动时不得删除",
+              "运价向盈利传导需成立"
+            ],
+            "proxies": [
+              "日频BDI、BCI、BPI、BSI、BHSI和FFA",
+              "AIS港口拥堵、台风路径；矿商询盘和煤炭货盘可用低频或事件数据辅助"
+            ],
+            "daily_driver": "每日运价指数、FFA、港口拥堵和台风扰动。",
+            "cross_section": "各公司Capesize/Panamax等船型结构、航线和货种敞口不同，对运价上涨弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "汽车出口维持高景气，带动多用途/特种船运输需求，Q2业绩符合预期，Q3业绩有望环比继续增长。",
+      "reason": "核心日频驱动是汽车出口量、滚装船/多用途船离港和运价/舱位；Wind A股表索引没有日频汽车出口航运活动或PCTC运价字段。仅用航运业务收入占比和股价无法体现汽车出口向特种船需求的传导，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出汽车出口高景气带动多用途/特种船运输需求、进而推动业绩环比增长的传导；可用日频汽车滚装船离港、多用途船活动和运价代理刻画，具有汽车运输船队敞口的公司可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "汽车出口高景气→汽车运输/多用途/特种船运输需求增加→运价或舱位利用率提升→公司业绩改善。",
+            "generalized_logic": "适用于具有汽车运输、多用途或特种船队及汽车出口相关收入的上市航运公司；不限定中远海特，按船队和货种敞口匹配。",
+            "removed_constraints": [
+              "解除中远海特单一公司限制",
+              "解除2026Q2/Q3业绩窗口和具体推荐名单",
+              "解除单次报告日期"
+            ],
+            "retained_constraints": [
+              "必须具备汽车运输/多用途/特种船业务或相关收入敞口",
+              "汽车出口需求向航运需求和盈利传导需成立"
+            ],
+            "proxies": [
+              "日频AIS汽车滚装船/多用途船离港与港口车辆吞吐",
+              "日频PCTC/多用途船运价或订舱价；月度汽车出口数据辅助"
+            ],
+            "daily_driver": "每日汽车出口航运需求、滚装船离港/舱位和运价。",
+            "cross_section": "各公司汽车运输/多用途船队规模、汽车出口货种和航线敞口不同，受益程度不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0005",
+      "mechanism": "头部高速中期业绩基本符合预期，全年业绩稳健、派息预期稳定，建议优选个股配置；公路货车通行量增长提供基本面支撑。",
+      "reason": "核心机制依赖路段级日频车流和货车通行量向通行费收入传导；Wind A股表索引没有日频路段车流或收费数据。仅用财务、股息和股价构造会成为低频红利/价值信号，不能保留车流这一日频驱动，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出货车和客运通行量变化影响通行费收入、高速公司业绩和派息预期，进而影响配置价值的传导；路段级日频车流或货车GPS可作代理，各高速公司路段区位和货车占比不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "货车/客运通行量变化→通行费收入→高速公司业绩稳健→派息预期稳定→配置价值变化。",
+            "generalized_logic": "适用于拥有收费公路资产、通行费收入可披露的上市高速公司；按路段车流和货车占比匹配，不限定招商公路、皖通高速。",
+            "removed_constraints": [
+              "解除招商公路、皖通高速等具体标的限制",
+              "解除2026年中期业绩窗口",
+              "解除官方周度发布频率限制"
+            ],
+            "retained_constraints": [
+              "必须具备收费公路收费业务",
+              "车流向通行费收入传导需成立",
+              "派息稳定性作为投资逻辑的必要条件"
+            ],
+            "proxies": [
+              "日频货车GPS、交通拥堵、收费站车流或路段级通行量",
+              "官方周度货车通行量和月度客运量作验证"
+            ],
+            "daily_driver": "每日路段车流、货车通行量和拥堵。",
+            "cross_section": "各公司路段区位、货车占比、收费期限和派息能力不同，对车流变化的收入弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "煤炭运输通道或将受益于煤炭需求改善；高铁或将受益于京沪线及合蚌线公布票价上浮20%带来的弹性。",
+      "reason": "核心机制依赖日频煤炭价格/库存、铁路货运活动或票价调整事件向铁路收入利润传导；Wind A股表索引没有日频煤炭、铁路货运或票价事件字段。仅用财务和股价无法构造忠实日频信号，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出煤炭需求改善提升铁路煤炭运量和收入、高铁票价上浮带来客运收入弹性的机制；日频煤炭价格和铁路货运活动可作代理，铁路公司货运/客运收入结构不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "煤炭需求改善→铁路煤炭运量和周转量提升→煤炭运输收入增长；高铁票价上浮→客运收入弹性→铁路盈利改善。",
+            "generalized_logic": "适用于具有煤炭运输或高铁客运业务的上市铁路公司；按货运/客运收入结构匹配，不限定具体线路。",
+            "removed_constraints": [
+              "解除京沪线、合蚌线等具体线路限制",
+              "解除2026年7月数据和单次票价上浮幅度限制",
+              "解除具体推荐标的限制"
+            ],
+            "retained_constraints": [
+              "必须具备铁路货运或高铁客运业务",
+              "煤炭需求或票价向收入利润传导需成立",
+              "票价调整事件作为驱动时不得删除"
+            ],
+            "proxies": [
+              "日频动力煤价格、煤炭库存",
+              "日频铁路货运或车流代理；月度铁路周转量和周度国家铁路货运量辅助",
+              "票价调整公告事件"
+            ],
+            "daily_driver": "每日煤炭价格/库存、铁路货运活动和票价政策事件。",
+            "cross_section": "各公司煤炭货运占比、客运占比、线路和票价弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "暑运进入尾声，主要指标环比回落但客座率维持高位；国际油价有所回落，若成本压力缓解，当前板块市值处于疫情以来低位，有望催化盈利及市值弹性。",
+      "reason": "核心日频驱动是布伦特/航煤价格、航班量、客座率和票价；Wind A股表索引没有燃油价格、航班运行或客座率字段。仅用航司股价或财务数据无法体现油价→航油成本→盈利的传导，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出油价回落降低航油成本、客座率高位支撑收入、低市值下盈利和估值弹性释放的传导；布伦特和航煤价格可日频观测，航司燃油成本占比和国际航线敞口不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "油价回落→航油成本下降；客座率维持高位→收入端有支撑；低估值或低市值→盈利和估值弹性释放。",
+            "generalized_logic": "适用于上市航空公司；按燃油成本占比、国际/国内航线、客座率和估值弹性匹配，不限定具体航司。",
+            "removed_constraints": [
+              "解除具体航司限制",
+              "解除2026年暑运窗口",
+              "解除伊朗-阿曼事件作为唯一油价驱动的限制，保留油价事件本身"
+            ],
+            "retained_constraints": [
+              "必须具备航空客运业务和燃油成本敞口",
+              "油价向成本、客座率向收入传导需成立",
+              "油价或地缘事件作为驱动时不得删除"
+            ],
+            "proxies": [
+              "日频布伦特原油和航煤价格",
+              "日频航班量、客座率或票价代理；周度航班管家数据辅助"
+            ],
+            "daily_driver": "每日油价、航班量和票价/客座率。",
+            "cross_section": "各航司燃油成本占比、国际航线暴露、客座率和估值水平不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0011",
+      "mechanism": "TAC上海出境空运价格指数同比+18.5%，空运价格处于较高水平，支撑航空物流及货代收入与盈利。",
+      "reason": "核心日频驱动是TAC上海出境空运价格指数、空运航班/腹舱运力和空运现货报价；Wind A股表索引没有这些空运价格或运力字段。仅用公司财务和股价无法体现空运价格向货代/物流单位收入的传导，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0011",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出空运价格指数上涨提升航空物流/货代单位收入和盈利的传导；可用日频空运航班/腹舱运力和空运现货报价代理，东航物流、中国外运等空运收入敞口不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "空运价格指数上涨→航空物流/货代单位收入提升→盈利改善→推荐。",
+            "generalized_logic": "适用于具有跨境空运或货代业务收入的上市公司；按空运收入敞口匹配价格变化，不限定东航物流、中国外运。",
+            "removed_constraints": [
+              "解除东航物流、中国外运具体标的限制",
+              "解除2026年报告日期",
+              "解除TAC单一指数频率限制"
+            ],
+            "retained_constraints": [
+              "必须具备航空物流/货代业务和空运收入敞口",
+              "空运价格向收入利润传导需成立"
+            ],
+            "proxies": [
+              "日频空运航班/腹舱运力和航班计划",
+              "日频空运现货报价；周度TAC指数作验证"
+            ],
+            "daily_driver": "每日空运价格或运力/航班活动。",
+            "cross_section": "各公司空运收入占比、货代与承运人模式、航线敞口不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "中美、中欧贸易关系走向仍存在不确定性，美国考虑以产能过剩为由加征7.5%关税，欧盟对华贸易逆差扩大，可能影响中国出口需求和集运运价。",
+      "reason": "核心驱动是关税/贸易政策事件和分区域出口货流；Wind A股表索引没有日频关税事件、贸易政策文本或分航线货流字段。仅用公司区域收入敞口无法形成日频触发或日变化，故拒绝。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出关税加征或贸易摩擦升级→中国对美/对欧出口需求下降→集运货量减少→运价承压的负向传导；贸易政策事件可日频跟踪，航运/物流公司的美线、欧线收入敞口不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "关税加征或贸易摩擦升级→中国对美/对欧出口需求下降→集运货量减少→运价承压。",
+            "generalized_logic": "适用于具有美线、欧线或出口链收入敞口的上市航运/物流公司；以贸易政策事件和公司区域收入敞口匹配，不限定具体7.5%税率或2026年8月事件。",
+            "removed_constraints": [
+              "解除7.5%具体税率假设",
+              "解除2026年8月单次事件和具体商务部/欧盟表述",
+              "解除具体推荐标的限制"
+            ],
+            "retained_constraints": [
+              "必须具备美线/欧线或出口链收入敞口",
+              "贸易政策事件向出口需求和集运货量传导需成立",
+              "关税或贸易摩擦事件作为驱动时不得删除"
+            ],
+            "proxies": [
+              "日频关税/贸易政策新闻事件",
+              "日频航线运价和AIS货流；月度出口和贸易差额辅助"
+            ],
+            "daily_driver": "每日贸易政策/关税事件和航线运价/货流。",
+            "cross_section": "各公司美线/欧线收入占比、出口链暴露和航线结构不同，受贸易摩擦冲击不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "PortCashFlowValuation",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PortCashFlowValuation",
+            "entity": "具有可识别港口业务收入、TTM经营现金流、营业收入、收盘价和总股本有效数据的股票",
+            "family": "Infrastructure cash-flow valuation",
+            "logic": "原文判断港口是稳定且永续的现金流资产，当前估值在基础设施资产中偏低，战略资源属性或催化可能带来重估。传导机制为：港口业务产生稳定现金流→市场以市值定价该现金流→现金流相对市值越便宜，配置吸引力越高。个股差异来自各公司港口业务收入占比和自身经营现金流/市值比；每日收盘价和总股本变化改变估值分母，因此同一规则下不同股票会因业务敞口和估值差异产生可排序信号。",
+            "formula": "OPERATING_CASH_FLOW_TTM * PORT_REVENUE / TOTAL_REVENUE / (CLOSE_PRICE * TOTAL_SHARES)",
+            "operators": {},
+            "inputs": {
+              "OPERATING_CASH_FLOW_TTM": "个股经营活动产生的现金流量净额TTM，元，低频财务数据，按公告日实际可得版本对齐",
+              "PORT_REVENUE": "个股主营业务构成中港口装卸、码头、港口物流等港口相关业务收入，元，低频，按公告日实际可得版本对齐",
+              "TOTAL_REVENUE": "个股营业收入合计，元，低频，按公告日实际可得版本对齐",
+              "CLOSE_PRICE": "个股日收盘价，元/股，日频，按观察日可得",
+              "TOTAL_SHARES": "个股总股本，股，按变动日/观察日可得版本"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化改变市值分母，从而改变港口业务现金流估值收益率；经营现金流TTM、港口业务收入和营业收入按公告日对齐后保持至下一次更新，总股本在变动日更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；财务和业务收入采用TTM口径并按公告日对齐；价格日频；2020-01-01前记录不读取，窗口或公告数据不足时保留缺失。",
+            "comparison": "个股经营活动现金流TTM乘以港口业务收入占比，再除以收盘价与总股本乘积得到的市值；同日横截面比较，值越高表示港口业务稳定现金流相对市值越便宜。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出统一估值公式；本因子以经营现金流TTM/市值的现金流估值收益率作为“稳定永续现金流资产估值偏低”的可观测代理。",
+              "港口业务收入由主营业务构成表中港口装卸、码头、港口物流等相关业务收入加总识别；无法识别港口业务或营业收入非正、总市值非正的股票记为缺失。",
+              "直接日频港口吞吐量、AIS挂靠和地缘事件催化不在Wind A股表索引中，本因子不纳入这些无法稳定量化的催化；仅保留现金流和估值这一核心可观测机制。",
+              "现金流和分业务收入按观察时点实际可得版本对齐，不使用未来修正值回填；财务数据缺失或窗口不足时保留缺失，不虚构覆盖。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价，日频，按观察日可得"
+                ]
+              },
+              {
+                "table": "AShareCapitalization",
+                "requirements": [
+                  "总股本，按变动日/观察日可得版本"
+                ]
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "requirements": [
+                  "经营活动产生的现金流量净额TTM，按公告日对齐，按观察时点实际可得版本"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成中的港口装卸、码头、港口物流等港口业务收入，按公告日对齐"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入合计，按公告日对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0006"
+            ],
+            "definition_sha256": "10c5194cac4c6e8fdab77a8aba6e99d1c9a0346a7aa4ff5e41877e2b101a49ee"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareTTMAndMRQ 缺少公告日期字段，无法按公告日实际可得版本对齐经营活动产生的现金流量净额TTM",
+                "AShareSalesSegment 缺少公告日期字段，无法按公告日实际可得版本对齐港口业务收入"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareTTMAndMRQ 缺少公告日期字段，无法按公告日实际可得版本对齐经营活动产生的现金流量净额TTM；AShareSalesSegment 缺少公告日期字段，无法按公告日实际可得版本对齐港口业务收入"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日收盘价，日频，按观察日可得"
+              ]
+            },
+            {
+              "table": "AShareCapitalization",
+              "requirements": [
+                "总股本，按变动日/观察日可得版本"
+              ]
+            },
+            {
+              "table": "AShareCashFlow",
+              "requirements": [
+                "经营活动产生的现金流量净额及报告期、公告日期，用于计算TTM并仅按公告日实际可得版本对齐"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成中的港口装卸、码头、港口物流等港口相关业务收入，及报告期标识，用于按公告日实际可得版本对齐"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "营业收入合计及报告期、公告日期，按公告日对齐"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际披露日期及更正披露日期，用于将经营活动现金流TTM和港口业务收入按观察时点实际可得版本对齐"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "change_dt",
+                  "ann_dt",
+                  "tot_shr",
+                  "is_valid",
+                  "cur_sign"
+                ],
+                "date_filter_column": "change_dt"
+              },
+              {
+                "table": "AShareCashFlow",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "net_cash_flows_oper_act"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断港口是稳定且永续的现金流资产，当前估值在基础设施资产中偏低，战略资源属性或催化可能带来重估。传导机制为：港口业务产生稳定现金流→市场以市值定价该现金流→现金流相对市值越便宜，配置吸引力越高。个股差异来自各公司港口业务收入占比和自身经营现金流/市值比；每日收盘价和总股本变化改变估值分母，因此同一规则下不同股票会因业务敞口和估值差异产生可排序信号。",
+      "formula": "OPERATING_CASH_FLOW_TTM * PORT_REVENUE / TOTAL_REVENUE / (CLOSE_PRICE * TOTAL_SHARES)",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化改变市值分母，从而改变港口业务现金流估值收益率；经营现金流TTM、港口业务收入和营业收入按公告日对齐后保持至下一次更新，总股本在变动日更新。",
+      "candidate_ids": [
+        "candidate_0006"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出稳定永续现金流、估值偏低和战略资源/地缘催化提升港口配置价值的判断；日频估值、股息率和AIS港口活动可刻画，各港口估值、区位和货种结构不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "稳定永续现金流+估值偏低+战略资源属性或地缘催化→港口资产重估→配置价值提升。",
+            "generalized_logic": "适用于具有稳定港口装卸/物流现金流和可观测估值的上市港口公司；以估值、现金流和港口活动/地缘事件匹配，不限定青岛港、招商港口。",
+            "removed_constraints": [
+              "解除青岛港、招商港口等具体标的限制",
+              "解除HALO概念标签作为事实的限制，仅保留为催化代理",
+              "解除2026年报告日期"
+            ],
+            "retained_constraints": [
+              "必须具备港口运营现金流和估值数据",
+              "吞吐量或港口活动向收入利润传导需成立",
+              "地缘或战略资源催化作为事件驱动时不得删除"
+            ],
+            "proxies": [
+              "日频估值/股息率",
+              "AIS船舶挂靠、港口拥堵和日频吞吐量代理；月度吞吐量辅助",
+              "地缘事件和HALO概念关注度仅作为催化代理，失效于无催化或估值已充分反映时"
+            ],
+            "daily_driver": "每日估值/股息率、港口挂靠和吞吐活动、地缘事件。",
+            "cross_section": "各港口估值、现金流稳定性、货种、区位和战略资产属性不同，重估弹性不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"总股本仅保留 cur_sign 标记为“当前”的记录，丢失历史股本变动版本，导致观察日无法按变动日回填历史总股本、市值和因子；应保留所有 is_valid 有效历史记录并按 change_dt 向前取最新。；财务、分业务收入和总股本的可得日取与 ann_dt/correct 的较晚者，和声明的 actual_ann_dt、s_stm_actual_issuingdate、change_dt 生效日不一致，会延迟已知数据；应按声明日期生效，仅在声明日期缺失时回退。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"总股本仅保留 cur_sign 标记为“当前”的记录，丢失历史股本变动版本，导致观察日无法按变动日回填历史总股本、市值和因子；应保留所有 is_valid 有效历史记录并按 change_dt 向前取最新。\", \"财务、分业务收入和总股本的可得日取与 ann_dt/correct 的较晚者，和声明的 actual_ann_dt、s_stm_actual_issuingdate、change_dt 生效日不一致，会延迟已知数据；应按声明日期生效，仅在声明日期缺失时回退。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareCashFlow 和 AShareIncome 都有 statement_type，但实现未按合并报表口径筛选，母公司报表与合并报表可能混用或在同公告日冲突时被置空；应先用 Wind 映射固定为合并报表后再做版本对齐、TTM 和收入占比计算。；口径要求财务和业务收入采用 TTM 并按公告日对齐，但 PORT_REVENUE 和 TOTAL_REVENUE 取的是最新单期报告值，未构造 TTM；应基于公告可得版本计算 TTM 港口收入与 TTM 营业收入，或至少保证分母收入与现金流 TTM 的期间口径一致。；AShareCapitalization 的 is_valid、cur_sign 未参与筛选，无效或非当前股本记录可能被选为总股本；应按 Wind 字段定义过滤有效版本后再按变动日/公告日对齐，若映射不可确定需报 MAPPING 而不是直接忽略。；经营现金流 TTM 由四个单季值分别按各自最新可得版本加总，在中间季度发生历史修订时会混用不同版本链，使 TTM 偏离统一累计口径；应改用统一累计值公式（如当期累计 + 上年年报累计 - 上年同期累计）或确保四个单季值来自同一版本链。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "Undeclared input column: statement_type"
+        }
+      ]
+    },
+    {
+      "stage": "generate_python",
+      "name": "ShippingHighDividendEarningsImprovement",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ShippingHighDividendEarningsImprovement",
+            "entity": "具有可识别航运业务收入、TTM现金分红、收盘价、营业收入、TTM归母净利润及上年同期TTM归母净利润有效数据的股票",
+            "family": "Shipping dividend quality",
+            "logic": "原文判断高股息集运/油轮标的在盈利改善背景下股息配置吸引力上升，进而支撑估值。传导机制为：公司盈利改善并维持分红→TTM现金股息率具有吸引力→在航运业务敞口下，股息配置需求提升→估值修复或股价支撑。个股差异来自各自TTM现金股息率、航运业务收入占比和盈利同比改善幅度；每日收盘价变化改变股息率分母，使信号按日更新。",
+            "formula": "CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE * SHIPPING_REVENUE / TOTAL_REVENUE * NET_PROFIT_TTM / NET_PROFIT_TTM_PRIOR_YEAR",
+            "operators": {},
+            "inputs": {
+              "CASH_DIVIDEND_PER_SHARE_TTM": "个股观察日前12个月内已除息的每股现金分红之和，元/股，日频快照，按公告日/除息日可得版本构造",
+              "CLOSE_PRICE": "个股日收盘价，元/股，日频，按观察日可得",
+              "SHIPPING_REVENUE": "个股主营业务构成中航运相关业务收入，元，低频，按公告日实际可得版本对齐",
+              "TOTAL_REVENUE": "个股营业收入合计，元，低频，按公告日实际可得版本对齐",
+              "NET_PROFIT_TTM": "个股归母净利润TTM，元，低频，按公告日实际可得版本对齐",
+              "NET_PROFIT_TTM_PRIOR_YEAR": "个股上年同期归母净利润TTM，元，低频，按公告日实际可得版本对齐"
+            },
+            "daily_update_variables": [
+              "CLOSE_PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化改变TTM现金股息率的分母，从而改变信号值；现金分红TTM在除息/公告日更新，航运业务收入、营业收入和盈利TTM按公告日对齐后保持至下一次更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；现金分红采用观察日前12个月已除息口径；盈利和业务收入采用TTM口径并按公告日对齐；2020-01-01前记录不读取，窗口或公告数据不足时保留缺失。",
+            "comparison": "个股TTM现金股息率乘以航运业务收入占比，再乘以TTM归母净利润相对上年同期的倍数；同日横截面比较，值越高表示高股息、航运敞口和盈利改善的组合越有吸引力。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只列举中远海控、德翔海运等高股息航运标的，未给出统一公式；本因子要求航运业务收入占比为正、上年同期归母净利润为正、营业收入为正，否则记为缺失。",
+              "现金股息率采用观察日前12个月已除息的每股现金分红之和除以当日收盘价；不使用未公告分红或未来分红回填。",
+              "航运业务收入由主营业务构成表中集运、油轮、干散货、航运等相关业务收入加总识别；无法识别航运业务的公司不计算。",
+              "盈利改善采用TTM归母净利润同比倍数，按公告日实际可得版本对齐；不包含分析师Q3盈利预测，因无一致预期字段时以已披露TTM盈利替代。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价，日频，按观察日可得"
+                ]
+              },
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每股现金分红、公告日、除息日，用于构造观察日前12个月已除息现金分红TTM快照"
+                ]
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "requirements": [
+                  "归母净利润TTM及上年同期TTM，按公告日对齐，按观察时点实际可得版本"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务构成中的航运业务收入，按公告日对齐"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业收入合计，按公告日对齐"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0014"
+            ],
+            "definition_sha256": "b315aafe6f52d7267bbd7e3f47f9ddd6cab889b13baa5a304e5ed8438e1880d6"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少公告日期字段，无法按公告日实际可得版本对齐航运业务收入"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日期字段，无法按公告日实际可得版本对齐航运业务收入"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日收盘价，日频，按观察日可得"
+              ]
+            },
+            {
+              "table": "AShareDividend",
+              "requirements": [
+                "每股现金分红、公告日、除息日，用于构造观察日前12个月已除息现金分红TTM快照"
+              ]
+            },
+            {
+              "table": "AShareTTMAndMRQ",
+              "requirements": [
+                "归母净利润TTM及上年同期TTM，按公告日对齐，按观察时点实际可得版本"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "主营业务构成中的航运相关业务收入，及报告期标识，用于按公告日实际可得版本对齐"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "营业收入合计及报告期、公告日期，按公告日对齐"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告实际披露日期及更正披露日期，用于将航运业务收入按观察时点实际可得版本对齐，并辅助盈利TTM按公告日对齐"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ex_dt",
+                  "cash_dvd_per_sh_after_tax"
+                ],
+                "date_filter_column": "ex_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_netprofit_ttm"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断高股息集运/油轮标的在盈利改善背景下股息配置吸引力上升，进而支撑估值。传导机制为：公司盈利改善并维持分红→TTM现金股息率具有吸引力→在航运业务敞口下，股息配置需求提升→估值修复或股价支撑。个股差异来自各自TTM现金股息率、航运业务收入占比和盈利同比改善幅度；每日收盘价变化改变股息率分母，使信号按日更新。",
+      "formula": "CASH_DIVIDEND_PER_SHARE_TTM / CLOSE_PRICE * SHIPPING_REVENUE / TOTAL_REVENUE * NET_PROFIT_TTM / NET_PROFIT_TTM_PRIOR_YEAR",
+      "daily_update_variables": [
+        "CLOSE_PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化改变TTM现金股息率的分母，从而改变信号值；现金分红TTM在除息/公告日更新，航运业务收入、营业收入和盈利TTM按公告日对齐后保持至下一次更新。",
+      "candidate_ids": [
+        "candidate_0014"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0014",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出盈利改善叠加高股息率提升股息配置吸引力、进而支撑估值的逻辑；股息率可按日计算，航运公司股息率、派息率和盈利周期不同可形成截面。",
+          "generalization": {
+            "core_mechanism": "盈利改善+高股息率→股息配置吸引力上升→估值修复或股价支撑。",
+            "generalized_logic": "适用于盈利和分红可观测的上市航运公司；按股息率、派息可持续性和盈利改善匹配，不限定中远海控、德翔海运。",
+            "removed_constraints": [
+              "解除中远海控、德翔海运等具体标的限制",
+              "解除2026Q2/Q3业绩窗口"
+            ],
+            "retained_constraints": [
+              "必须具备可持续派息和盈利改善条件",
+              "股息率向配置吸引力和估值支撑传导需成立"
+            ],
+            "proxies": [
+              "日频股息率和估值",
+              "分红公告和盈利预测修正；季度利润和派息率辅助"
+            ],
+            "daily_driver": "每日股息率和估值变化，叠加分红/盈利公告事件。",
+            "cross_section": "各公司股息率、派息率、盈利周期和资产负债表不同，股息吸引力不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"航运业务收入公告日对齐错误：代码优先使用 s_stm_actual_issuingdate 并对每个报告期取最早公告日，若 AShareSalesSegment 中为更正后数据，会在更正公告前使用该数据，造成未来数据。应按实际可得版本使用更正日/最晚公告日，或对多版本分别对齐。；TTM归母净利润公告日对齐存在未来数据风险：AShareTTMAndMRQ 无公告日，代码用利润表首次公告日作为 TTM 值可用日，但 TTM 值可能来自后续修订。应在该报告期实际可得日（如最晚公告日）才使用该 TTM 值，或使用带版本/公告日的数据源。；航运业务收入识别关键词过窄：仅匹配“航运、集运、油轮、干散货”，可能漏掉“集装箱运输”等航运相关业务，导致 SHIPPING_REVENUE 缺失。应结合 s_segment_itemcode 或补充“集装箱”“运输”等关键词，按定义识别航运业务收入。；现金分红 TTM 对无分红记录填 0 可能将数据缺失误判为 0 分红。定义要求窗口或公告数据不足时保留缺失；应区分“无分红”与“无记录”，无有效分红记录时保留 NaN。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"航运业务收入公告日对齐错误：代码优先使用 s_stm_actual_issuingdate 并对每个报告期取最早公告日，若 AShareSalesSegment 中为更正后数据，会在更正公告前使用该数据，造成未来数据。应按实际可得版本使用更正日/最晚公告日，或对多版本分别对齐。\", \"TTM归母净利润公告日对齐存在未来数据风险：AShareTTMAndMRQ 无公告日，代码用利润表首次公告日作为 TTM 值可用日，但 TTM 值可能来自后续修订。应在该报告期实际可得日（如最晚公告日）才使用该 TTM 值，或使用带版本/公告日的数据源。\", \"航运业务收入识别关键词过窄：仅匹配“航运、集运、油轮、干散货”，可能漏掉“集装箱运输”等航运相关业务，导致 SHIPPING_REVENUE 缺失。应结合 s_segment_itemcode 或补充“集装箱”“运输”等关键词，按定义识别航运业务收入。\", \"现金分红 TTM 对无分红记录填 0 可能将数据缺失误判为 0 分红。定义要求窗口或公告数据不足时保留缺失；应区分“无分红”与“无记录”，无有效分红记录时保留 NaN。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 266 行 merge_asof 左表需要按 'lower_date' 全局升序。请在参数中显式使用 .sort_values('lower_date', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "使用 merge_asof 仅按公告日取最近一条，会把较晚公告的旧报告期重述当作最新 TTM/航运收入，导致盈利、航运收入、营业收入及同比使用过期报告期；应先按观察日选出已公告的最新 report_period，再在该报告期内取最新公告版本。；未按 statement_type 过滤合并/归母口径，而是对同一报告期同一公告日按最小 statement_type 任意保留，可能混入母公司报表或非归母净利润，导致 NET_PROFIT_TTM、TOTAL_REVENUE 口径错误；应按 Wind 映射固定使用合并报表/归母口径。；ttm_events 和 ship_events 在 merge_asof 前仅按公告日、证券排序，未按 report_period 排序；同一公告日有多个报告期时会任意取一条，可能取到旧报告期；应保证同一公告日下最新报告期排在最后或改用显式筛选最新报告期。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "fdb9eacbf66b3db34512ead9c937d0ef35be17ce225172487a6f6bbb59b47fb5",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T054849_231815Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "fdb9eacbf66b3db34512ead9c937d0ef35be17ce225172487a6f6bbb59b47fb5",
+    "source_line_count": 1321,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 6,
+    "Semantic_Review": 4,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "4_7ad5ef1153c54464bc2a51582ecdc3bc_1011875336656263098.md",
+  "source_index": 287
+}

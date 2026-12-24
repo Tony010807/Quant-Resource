@@ -1,0 +1,215 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 8,
+    "started": 1797494827.2101886,
+    "tokens": "输入 31,065  输出 24,119  合计 55,184"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "古井贡酒价格体系与产品均价",
+      "mechanism": "控货挺价、货折减少推动单季度毛利率提升，价格体系修复先于销量企稳。",
+      "causal_chain": "原文判断价格体系先于销量修复→公司控货挺价并减少货折→实际成交价与产品均价企稳、毛利率提升→随后销量企稳→盈利改善；预期投资含义：单季度毛利率同比与分产品均价同比是价格体系修复的先行信号，可领先于收入同比拐点。",
+      "observable_variables": [
+        "单季度毛利率及同比",
+        "年份原浆均价同比",
+        "古井贡酒均价同比",
+        "黄鹤楼及其他均价同比",
+        "货折或销售折扣力度",
+        "分产品销量同比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s13"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确控货挺价、货折减少→价格体系修复→毛利率提升→销量企稳。可用核心产品日度批发价、零售价或批零价差作为价格体系修复的日频代理；该代理直接对应机制，低频毛利率用于验证。不同公司按自身核心产品日度价格变化形成同日可比差异。",
+      "generalization": {
+        "core_mechanism": "公司控货挺价并减少货折→实际成交价与产品均价企稳、毛利率提升→随后销量企稳→盈利改善。",
+        "generalized_logic": "适用于有核心产品日度价格数据的消费品公司；用公司自身核心产品价格修复强度作为价格体系修复的领先信号，不限定古井贡酒或白酒。",
+        "removed_constraints": [
+          "解除古井贡酒单一公司限制，可迁移至有产品价格数据的消费品公司。",
+          "解除白酒行业限制，但保留控货挺价/减少货折这一价格修复机制。",
+          "解除仅用季度毛利率的限制，允许日度产品价格作为直接代理。"
+        ],
+        "retained_constraints": [
+          "必须存在可观测的核心产品价格或价差数据。",
+          "必须保留价格体系修复先于销量企稳的传导顺序。"
+        ],
+        "proxies": [
+          "核心产品日度批发价、零售价、批零价差：直接捕捉价格体系修复；局限是数据覆盖有限、投机性报价和产品结构变化可能失真。",
+          "日度产品价格指数：可平滑单点报价噪声；局限是可能混入非公司控货因素。"
+        ],
+        "daily_driver": "核心产品日度批发/零售价格及价差变化。",
+        "cross_section": "各公司核心产品价格修复强度、价格带暴露、渠道控制力差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司主动控货、收缩渠道，以短期报表收入换取渠道库存与价盘健康；经销商净减少反映渠道去化与主动调整。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有明确投资判断与传导：主动控货、经销商净减少→渠道库存去化、价盘修复→后续打款发货恢复。但经销商净增减、渠道库存为半年/季度披露，缺乏真实日频来源；日频股价或成交不能直接刻画渠道去化，故日频项不成立。该规则可复用于披露经销商网络的消费类公司，按净变动/总数标准化形成个股差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "消费需求向100-300元轴心价位集中，大众价位产品销量韧性相对较强，价位带布局完整的公司抗周期能力更强。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有需求向100-300元集中、大众价位销量韧性、完整价位带布局的投资判断。但分产品销量/均价/收入结构为定期披露，日频只能看到产品价格，无法直接观测销量与产品结构迁移；缺乏真实日频来源，故日频不成立。可复用于有分产品收入披露的公司，按价位带收入占比和增速差异构造截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "行业调整期主销华中区域降幅相对较小、省内份额稳固，省外华北等市场调整更深，区域结构差异反映基本盘稳固度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文以华中主销区降幅较小、省外调整更深判断基本盘稳固度，有投资含义。但分区域收入为定期披露，缺乏日频区域销售数据；日频股价不能替代区域基本面，故日频不成立。可复用于披露区域收入的公司，按区域集中度和区域增速差异构造截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "销售和管理费用刚性，收入下滑时费用率被动抬升、净利率承压；收入企稳后费用率摊薄带来利润弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有费用刚性→收入下滑时费用率被动抬升→净利率承压，收入企稳后费用率摊薄放大利润弹性的传导。但费用率、净利率为季度/年度财务数据，无真实日频来源；日频行情不能直接刻画费用刚性，故日频不成立。可复用于有财务报表的公司，按费用率同比与营收增速缺口形成截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "合同负债下降反映渠道打款意愿偏弱，是需求和渠道信心的领先指标。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确合同负债下降反映渠道打款意愿偏弱，是收入领先指标。但合同负债余额及同比为季度披露，无真实日频来源；日频预收款或股价不能直接替代，故日频不成立。可复用于有合同负债/预收款科目的公司，按余额同比和占营收比重形成截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "公司自2025Q2起已连续调整五个季度，在2025H2低基数下，下半年有望实现筑底企稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文以连续调整五个季度和2025H2低基数判断同比降幅收窄、预期企稳，有投资含义。但连续调整季度数和基数效应依赖季度财务数据，日频只能构造价格动量等无关变量；缺乏直接日频来源，故日频不成立。可复用于有季度财务的公司，按调整时长和基数高低形成截面。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "行业整体由加速出清逐步进入筑底阶段，呈现“先调整、先企稳”的梯次修复特征，消费需求向100-300元轴心价位集中。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文有行业出清→先调整先企稳→价位带布局完整者率先修复的行业轮动判断。但核心是行业共同阶段，日频缺乏真实行业出清观测；且该候选主要给出行业层面共同值，未定义可复用的个股敞口规则，不能形成同日个股截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "渠道基础扎实叠加下半年低基数企稳，驱动2027-2028年收入与净利润恢复正增长，进而带来估值修复。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "核心是分析师EPS预测、PE和目标价/评级，属于预测与评级输出；原文未给出独立于预测的日频可观测经济机制。低基数企稳的机制已由其他候选覆盖，本候选不能仅凭预测增速和PE构成可检验因子。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0002",
+      "mechanism": "控货挺价、货折减少推动单季度毛利率提升，价格体系修复先于销量企稳。",
+      "reason": "原文机制依赖核心产品实际成交价、批发价、零售价或批零价差等日频价格体系指标，并要求价格修复先于销量企稳。现有可得数据仅能提供季度毛利率、分产品收入/均价同比等低频财务信息及日频股票行情，缺少可验证的公司核心产品日频价格或价差数据。若以股票日收益、成交活跃度或行业指数替代，会改变“控货挺价—价格体系修复—毛利率改善—销量企稳”的原始机制，且无原文证据支持；若仅用季度毛利率同比，则信号只在低频披露时更新，无法由真实日频观测驱动。因此该候选无法在不虚构数据或更换机制的前提下构造合格日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确控货挺价、货折减少→价格体系修复→毛利率提升→销量企稳。可用核心产品日度批发价、零售价或批零价差作为价格体系修复的日频代理；该代理直接对应机制，低频毛利率用于验证。不同公司按自身核心产品日度价格变化形成同日可比差异。",
+          "generalization": {
+            "core_mechanism": "公司控货挺价并减少货折→实际成交价与产品均价企稳、毛利率提升→随后销量企稳→盈利改善。",
+            "generalized_logic": "适用于有核心产品日度价格数据的消费品公司；用公司自身核心产品价格修复强度作为价格体系修复的领先信号，不限定古井贡酒或白酒。",
+            "removed_constraints": [
+              "解除古井贡酒单一公司限制，可迁移至有产品价格数据的消费品公司。",
+              "解除白酒行业限制，但保留控货挺价/减少货折这一价格修复机制。",
+              "解除仅用季度毛利率的限制，允许日度产品价格作为直接代理。"
+            ],
+            "retained_constraints": [
+              "必须存在可观测的核心产品价格或价差数据。",
+              "必须保留价格体系修复先于销量企稳的传导顺序。"
+            ],
+            "proxies": [
+              "核心产品日度批发价、零售价、批零价差：直接捕捉价格体系修复；局限是数据覆盖有限、投机性报价和产品结构变化可能失真。",
+              "日度产品价格指数：可平滑单点报价噪声；局限是可能混入非公司控货因素。"
+            ],
+            "daily_driver": "核心产品日度批发/零售价格及价差变化。",
+            "cross_section": "各公司核心产品价格修复强度、价格带暴露、渠道控制力差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "02cdd96d59f3660b9f3fde37434200d75fbd567ce6ba6c19b0fad60e0fff3954",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T080937_680554Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "02cdd96d59f3660b9f3fde37434200d75fbd567ce6ba6c19b0fad60e0fff3954",
+    "source_line_count": 287,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "124_15820682_2606226885602626914.md",
+  "source_index": 34
+}

@@ -1,0 +1,147 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056271_20260831_8970215262040425590.md
+研报编号  102 / 500
+开始时间  2026-12-17 19:07:58
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[19:07:58] 原文读取完成  88,911 字符（全文读取）
+[19:09:44] Discover  进入审核 27 个
+[19:11:48] Generalize_Review  审核通过 7 个
+[19:13:16] Quantify  完成量化 5 个
+
+最终因子
+  01. CostPlusInventoryFXHedge
+  02. CottonInventoryAppreciation
+  03. FXAppreciationExportExposure
+  04. HighDividendDefensive
+  05. LowValuationLowFundHolding
+
+  [阶段耗时] 一、投资逻辑挖掘  318.31 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 5 个因子
+
+  [未通过] CostPlusInventoryFXHedge
+         → 未匹配到表
+
+  [未通过] CottonInventoryAppreciation
+         → 未匹配到表
+
+  [未通过] FXAppreciationExportExposure
+         → 未匹配到表
+
+  [通过] HighDividendDefensive
+         → AShareCashFlow、AShareDividend、AShareEODDerivativeIndicator、AShareIncome
+
+  [通过] LowValuationLowFundHolding
+         → AShareDividend、AShareEODDerivativeIndicator、AShareinstHolderDerData
+
+[自动分组] 5 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 3 个因子
+
+  CostPlusInventoryFXHedge
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 RAW_MATERIAL_PRICE_INDEX：wind_catalog 未提供原材料价格指数/PPI 等日频公共价格序列字段；缺少 USDCNY：wind_catalog 未提供美元兑人民币即期汇率日频字段；缺少 EXPORT_REVENUE_RATIO：无直接海外收入或出口收入占比字段；AShareSalesSegment 为主营业务构成且无标准化地区口径，不能直接重建该变量
+
+    [方案 2/3] Quantify ✗
+      原因：原机制要求以日频原材料价格变化和美元兑人民币汇率变化驱动个股库存与成本转嫁敞口，但 Wind 目录未提供日频原材料价格指数/PPI 或美元兑人民币即期汇率字段；用行业指数或航空指数等替代会改变机制为行业轮动或无关贝塔，不能忠实复现。同时缺少标准化海外收入/出口收入占比字段，AShareSalesSegment 无统一地区口径，无法可靠构造出口敞口。若仅保留存货/营收和毛利率稳定性则退化为低频静态特征，缺少原文机制所需的真实日频观测参与信号计算，故拒绝。
+    [跳过] 2 个量化方案均无法匹配
+
+  CottonInventoryAppreciation
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 COTTON_FUTURES_CLOSE：wind_catalog 未提供郑棉/棉花期货或现货日频收盘价字段；缺少 COTTON_COST_RATIO：无直接棉花成本占营业成本比例字段；AShareSalesSegment 无标准化棉花成本口径，不能直接重建该变量
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1失败于Wind缺少直接棉花期货收盘价和标准棉花成本占营业成本比例。本版保留CottonInventoryAppreciation的名称、candidate_0004和经济机制，但改用不同的物理实现路径：用其他棉花业务暴露A股的日频复权收盘价构造市场隐含棉花冲击，替代不可得的棉花期货/现货价格；用AShareSalesSegment可披露的棉花相关业务收入占比替代不可得的棉花成本占比；仍保留存货/营业收入和毛利率稳定性作为库存强度与成本转嫁能力代理。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+    [失败] 详见 factor.json
+
+  FXAppreciationExportExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 USDCNY：wind_catalog 未提供美元兑人民币即期汇率日频字段；缺少 EXPORT_REVENUE_RATIO：无直接海外收入或出口收入占比字段；AShareSalesSegment 为主营业务构成且无标准化地区口径，不能直接重建该变量
+
+    [方案 2/3] Quantify ✗
+      原因：Plan 1 的两个核心字段缺口仍未解决：提供的 Wind 能力目录中未识别到可用于逐日计算的美元兑人民币汇率原始字段，且主营业务构成表没有可验证的标准化地区或出口收入口径来重建个股出口收入占比。若缺少日频汇率共同冲击，则只能保留静态出口占比，无法形成随交易日变化的汇率敞口信号；若缺少个股出口敞口，则又退化为全市场共同信号。用无关行情变量替代汇率或出口敞口会改变原文机制，因此按规则拒绝，不再以改名、改窗口或改参数重复失败方案。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 2/3 组] 1 个因子
+
+  HighDividendDefensive
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  LowValuationLowFundHolding
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 5 个因子｜首方案通过 2｜重构通过 0｜跳过 2｜失败 1
+[阶段耗时] 395.69 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] HighDividendDefensive
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] HighDividendDefensive  Python 生成  语义评价，详见 factor.json
+  因子耗时  1005.84 秒
+
+[因子 2/2] LowValuationLowFundHolding
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] LowValuationLowFundHolding  字段映射  ReviewBlocked: 未实现 FUND_HOLDING_RATIO，代码将整列置为缺失，导致公式中的 rank_cs(FUND_HOLDING_RATIO) 项无法计算、最终 factor 全为缺失；需补充 AShareinstHolderDerData.s_holder_holdercategory 的公募基金枚举映射，并按 ann_date/report_period 取观察日已披露最新值计算占流通市值比例，不能以缺失列继续输出。
+  因子耗时  1894.33 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2900.20 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 27  审核通过 7  量化 5
+  代码生成    保存 0  跳过 3  失败 2
+  因子计算    无已保存因子
+  Token用量   输入 351,324  输出 631,732  合计 983,056
+  总耗时      3614.22 秒
+================================================================

@@ -1,0 +1,1091 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "partial",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 5,
+    "sql": 4,
+    "first": 1,
+    "retried": 0,
+    "daily_rejected": 4,
+    "started": 1797570388.9829655,
+    "tokens": "输入 127,895  输出 344,994  合计 472,889"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中国人寿投资资产与投资收益",
+      "mechanism": "投资资产达7.95万亿元、较2025年末+7.0%，2026H1总投资收益3,145.04亿元、同比+146.7%，总投资收益率5.58%、同比提升229bp；原文明确“投资收益大幅提升”，投资收益通过利润表传导至归母净利润和净资产收益率。",
+      "causal_chain": "投资判断：投资收益显著提升是2026H1业绩高增的核心来源之一，支撑“增持”。传导路径：投资资产扩张+总投资收益率提升→总投资收益同比+146.7%→归母净利润同比+228.6%、加权平均净资产收益率21.07%（同比+13.24个百分点）。预期投资含义：投资资产规模、总投资收益和总投资收益率是观测盈利弹性的核心变量。",
+      "observable_variables": [
+        "投资资产",
+        "投资资产较上年末增速",
+        "总投资收益",
+        "总投资收益同比增速",
+        "总投资收益率",
+        "总投资收益率同比变化",
+        "归母净利润",
+        "归母净利润同比增速",
+        "加权平均净资产收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确投资收益大幅提升并通过利润表传导至归母净利润和ROE，支持投资判断；可用日频权益/债券市场收益结合投资资产敞口构造日频投资收益代理；不同保险公司投资资产规模、资产配置和久期不同，形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "投资资产扩张与投资收益率提升→总投资收益增加→归母净利润和ROE改善→盈利弹性与估值变化。",
+        "generalized_logic": "适用于持有较大投资资产、利润对投资收益敏感的保险公司；将案例公司的投资资产和收益率替换为各公司可得的投资资产、资产配置及市场收益代理。",
+        "removed_constraints": [
+          "解除仅限中国人寿的案例限制，因机制适用于具有投资资产的保险公司。",
+          "解除仅限2026H1的时间限制，可用滚动窗口和最新披露数据。"
+        ],
+        "retained_constraints": [
+          "必须保留投资资产或投资组合敞口这一必要条件。",
+          "必须保留投资收益通过利润表影响净利润和ROE的传导。",
+          "需要可得的投资资产或资产配置数据。"
+        ],
+        "proxies": [
+          "用权益指数和债券指数日收益按投资资产敞口加权作为日频投资收益代理；捕捉市场波动对投资组合价值的影响，失效于资产配置披露缺失或会计分类重大变化。",
+          "用投资资产/总资产或投资资产/市值作为敞口代理；捕捉相对敏感度，失效于负债久期和会计匹配差异。"
+        ],
+        "daily_driver": "每日权益、债券市场指数收益及利率变化，结合最新投资资产敞口形成日频投资收益冲击。",
+        "cross_section": "各公司投资资产规模、权益/债券配置比例、久期和会计分类不同，导致对同日市场冲击的利润敏感度不同。"
+      }
+    },
+    {
+      "entity": "中国人寿股东回报与中期分红",
+      "mechanism": "归母净利润同比+228.6%、加权平均净资产收益率同比提升13.24个百分点，董事会建议派发中期股息每股0.358元、同比+50.4%；原文将盈利高增与分红提升并列陈述，形成盈利增长向股东回报传导的机制。",
+      "causal_chain": "投资判断：盈利高增和分红提升增强股东回报，报告维持“增持”。传导路径：归母净利润和加权平均净资产收益率提升→中期股息每股0.358元、同比+50.4%→股东现金回报增加。预期投资含义：归母净利润增速、净资产收益率和每股股息增速是观测股东回报改善的变量。",
+      "observable_variables": [
+        "归母净利润",
+        "归母净利润同比增速",
+        "加权平均净资产收益率",
+        "加权平均净资产收益率同比变化",
+        "中期股息每股",
+        "中期股息同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s20"
+        },
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将净利润和ROE高增与中期股息提升并列，支持盈利增长向股东现金回报传导；可用最新每股股息/股价构造日频股息率代理；不同公司分红水平、盈利增长和估值不同形成截面差异。",
+      "generalization": {
+        "core_mechanism": "归母净利润和ROE提升→每股股息增加→股东现金回报改善→股息率或股东收益率变化。",
+        "generalized_logic": "适用于有稳定分红披露的上市公司；将案例公司的DPS和利润增速替换为各公司最新披露的DPS、盈利增速和股价。",
+        "removed_constraints": [
+          "解除仅限中国人寿的案例限制。",
+          "解除仅限中期分红的限制，可用TTM股息或最近年度分红。"
+        ],
+        "retained_constraints": [
+          "必须保留盈利或现金流对分红的支撑。",
+          "必须保留股东现金回报这一投资含义。",
+          "需要可得分红和利润数据。"
+        ],
+        "proxies": [
+          "用最新每股股息/股价构造日频股息率；捕捉股东现金回报，失效于分红政策突变或一次性特别股息。",
+          "用盈利增速和ROE辅助判断分红可持续性；低频数据辅助，不单独作为日频信号。"
+        ],
+        "daily_driver": "每日股价变化带来的股息率变动，以及最新分红公告或盈利公告的更新。",
+        "cross_section": "各公司股息率、盈利增速、ROE和分红政策不同，形成同日截面差异。"
+      }
+    },
+    {
+      "entity": "中国人寿利润对资本市场波动的敏感性",
+      "mechanism": "利润表中投资收益和公允价值变动损益是营业收入的重要组成，2026E投资收益1,904亿元、公允价值变动损益659亿元；原文风险提示首列“资本市场波动”。资本市场波动通过投资收益和公允价值变动损益传导至营业利润和归母净利润。",
+      "causal_chain": "投资判断：资本市场波动是公司业绩的主要风险来源，需纳入“增持”评级的下行情景。传导路径：资本市场波动→投资收益/公允价值变动损益变化→营业利润和归母净利润波动→净资产收益率和估值承压。预期投资含义：投资收益和公允价值变动损益的规模及占营业收入比重可用于衡量利润对市场波动的敏感性；市场下行时盈利风险上升。",
+      "observable_variables": [
+        "投资收益",
+        "公允价值变动损益",
+        "营业收入",
+        "投资收益占营业收入比重",
+        "公允价值变动损益占营业收入比重",
+        "总投资收益率",
+        "归母净利润",
+        "加权平均净资产收益率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s25"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文风险提示明确资本市场波动通过投资收益和公允价值变动损益影响利润，支持利润对市场波动的敏感性机制；日频市场收益是直接驱动；不同公司投资资产敞口和会计分类不同形成截面差异。",
+      "generalization": {
+        "core_mechanism": "资本市场波动→投资收益和公允价值变动损益变化→营业利润和归母净利润波动→ROE和估值承压。",
+        "generalized_logic": "适用于持有投资资产、利润受市场波动影响的金融企业；将案例公司的利润敏感性替换为各公司对市场因子的历史暴露或资产敞口。",
+        "removed_constraints": [
+          "解除仅限中国人寿的案例限制。",
+          "解除仅限2026E预测数据的限制，可用滚动历史估计。"
+        ],
+        "retained_constraints": [
+          "必须保留资本市场波动这一事件驱动。",
+          "必须保留投资收益或公允价值变动到利润的传导。",
+          "需要可估计的市场暴露或资产配置数据。"
+        ],
+        "proxies": [
+          "用个股对权益/债券市场指数的滚动beta或下行beta作为日频敏感性代理；捕捉利润对市场波动的暴露，失效于资产配置和会计政策突变。",
+          "用投资资产/总资产、权益投资占比作为敞口代理；捕捉相对敏感度，失效于数据缺失。"
+        ],
+        "daily_driver": "每日权益市场收益、债券收益率变化及市场波动率，结合公司市场暴露形成日频利润冲击。",
+        "cross_section": "各公司投资资产规模、权益/债券配置、久期和会计分类不同，导致同日市场冲击下利润敏感度不同。"
+      }
+    },
+    {
+      "entity": "中国人寿新业务价值、内含价值与PEV估值",
+      "mechanism": "2026H1新业务价值同比+33.7%、集团内含价值较2025年末+10.0%；预测期内新业务价值和集团内含价值继续增长，每股内含价值由51.93元升至70.62元，而PEV由0.49倍降至0.36倍；原文维持“增持”，估值表呈现内含价值增长与PEV估值倍数之间的落差。",
+      "causal_chain": "投资判断：新业务价值和内含价值增长支撑“增持”。传导路径：新业务价值增长→集团内含价值和每股内含价值上升→若股价未同步反映，PEV估值倍数下降→估值吸引力提升。预期投资含义：新业务价值增速、内含价值增速、每股内含价值和PEV是观测估值修复的核心变量。",
+      "observable_variables": [
+        "新业务价值",
+        "新业务价值同比增速",
+        "集团内含价值",
+        "集团内含价值较上年末增速",
+        "每股内含价值",
+        "PEV",
+        "收盘价",
+        "总市值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s24"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确新业务价值和内含价值增长支撑增持，且PEV估值表呈现内含价值增长与估值倍数；日频PEV=股价/最新每股内含价值可构造；不同保险公司NBV增速、EVPS和PEV不同形成截面差异。",
+      "generalization": {
+        "core_mechanism": "新业务价值增长→集团内含价值和每股内含价值上升→PEV估值吸引力变化→股价回报。",
+        "generalized_logic": "适用于披露内含价值和新业务价值的寿险公司；将案例公司的NBV/EV替换为各公司同口径披露，并用日频股价计算PEV。",
+        "removed_constraints": [
+          "解除仅限中国人寿的案例限制。",
+          "解除仅限2026H1的时间限制，可用最新披露的滚动EV。"
+        ],
+        "retained_constraints": [
+          "必须保留新业务价值或内含价值增长这一价值创造机制。",
+          "必须保留PEV估值这一投资含义。",
+          "需要可得的EVPS和NBV数据。"
+        ],
+        "proxies": [
+          "用日频PEV（股价/最新EVPS）作为估值代理；捕捉内含价值增长与价格落差，失效于EV假设和折现率重大调整。",
+          "用NBV增速和EV增速辅助判断PEV合理性；低频数据辅助。"
+        ],
+        "daily_driver": "每日股价变化带来的PEV变动，以及最新NBV/EV披露的更新。",
+        "cross_section": "各公司NBV增速、EVPS、PEV和估值折价不同，形成同日截面差异。"
+      }
+    },
+    {
+      "entity": "中国人寿盈利预测与PE/PB估值",
+      "mechanism": "预测2026E-2028E归母净利润同比+18.2%/+12.5%/+14.5%，每股收益由6.44元升至8.30元；在2026年8月28日收盘价计算下，PE由3.9倍降至3.1倍、PB由0.9倍降至0.5倍。原文维持“增持”，盈利增长与估值倍数下行构成估值支撑。",
+      "causal_chain": "投资判断：盈利增长使PE/PB估值倍数下行，支撑“增持”。传导路径：归母净利润和每股收益增长→在股价不变假设下PE/PB下降→估值吸引力提升。预期投资含义：归母净利润预测增速、每股收益、PE和PB是观测盈利增长与估值匹配度的变量。",
+      "observable_variables": [
+        "归母净利润预测",
+        "归母净利润同比增速",
+        "每股收益",
+        "PE",
+        "PB",
+        "收盘价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s31"
+        },
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s19"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以盈利增长和PE/PB估值倍数下行支撑增持，属于盈利增长与估值匹配的投资逻辑；日频PE/PB可由股价和最新EPS/BPS计算；不同公司盈利增速和估值不同形成截面差异。",
+      "generalization": {
+        "core_mechanism": "归母净利润和每股收益增长→PE/PB估值倍数变化→估值吸引力与预期回报。",
+        "generalized_logic": "适用于有盈利预测和每股收益/净资产数据的上市公司；将案例公司的预测利润和PE/PB替换为各公司一致预期或最新财报数据。",
+        "removed_constraints": [
+          "解除仅限中国人寿的案例限制。",
+          "解除仅限2026E-2028E预测期的限制，可用滚动预测或TTM。"
+        ],
+        "retained_constraints": [
+          "必须保留盈利增长或每股收益这一价值驱动。",
+          "必须保留PE/PB估值匹配这一投资含义。",
+          "需要可得的EPS/BPS和股价。"
+        ],
+        "proxies": [
+          "用日频PE（股价/最新EPS）和PB（股价/最新BPS）作为估值代理；捕捉盈利增长与估值匹配，失效于盈利预测大幅修正或净资产质量变化。",
+          "用盈利增速和ROE辅助判断估值合理性；低频数据辅助。"
+        ],
+        "daily_driver": "每日股价变化带来的PE/PB变动，以及最新盈利预测或财报的更新。",
+        "cross_section": "各公司盈利增速、EPS、BPS、PE/PB和行业估值不同，形成同日截面差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "2026H1总保费同比+2.2%，但新单保费同比+11.6%、首年期交保费同比+24.7%、十年期及以上首年期交保费同比+19.2%，新单和长期期交增速显著快于总保费；原文以“新单与价值增长提速”概括该现象，即新单扩张与期限结构拉长推动新业务价值增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持新单保费、首年期交和长期期交增长通过新业务价值影响内含价值的投资逻辑，且不同保险公司的新单增速可形成截面差异；但新单保费、首年期交和十年期以上期交均为半年度/季度披露，缺乏与机制直接相关的日频新增观测，日频股价不能直接刻画新单增长，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文列示人寿保险、年金保险、健康保险新单保费占比分别为22.80%、42.49%、31.55%，并称浮动收益型业务实现强劲增长；产品结构多元化和浮动收益型扩张构成新单增长的结构性解释。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅列示人寿、年金、健康险新单占比及浮动收益型业务增长，未论证产品结构如何影响新业务价值率或投资回报，缺乏可检验的传导机制；且产品结构为低频披露，无日频来源，故三项均不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "个险渠道首年期交保费同比+17.9%、十年期及以上首年期交保费同比+19.2%；银保渠道总保费同比+12.4%、首年期交保费同比+49.3%；总销售人力约66万人、个险销售人力约61万人。原文概括为“渠道多元化发展”，即个险与银保共同驱动首年期交和新业务价值增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持个险与银保渠道首年期交增长通过新业务价值影响公司价值的机制，不同保险公司渠道结构可形成截面差异；但分渠道保费和销售人力为半年度披露，无日频来源，日频股价不能直接刻画渠道首年期交增长，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "期末核心偿付能力充足率156.80%、综合偿付能力充足率197.78%，原文明确“偿付能力充足”；在维持“增持”的框架下，偿付能力充足被视为支持业务扩张、投资资产配置和分红持续性的资本基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "偿付能力充足率可作为资本约束和业务扩张、分红可持续性的低频条件，不同保险公司充足率可形成截面差异；但核心/综合偿付能力充足率为季度或半年度披露，无日频来源，原文也未给出日频资本约束变化，故 has_daily_signal=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文称公司“稳居寿险龙头，大众客群广泛”，并据此维持“增持”；龙头地位和广泛大众客群构成总保费、新单保费和销售人力持续增长的需求基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "龙头地位和广泛客群可作为业务韧性的定性投资逻辑，不同公司市场份额和客群基础可形成截面差异；但该优势为低频或定性描述，无日频来源，原文未给出可观测的份额或客群日频变化，故 has_daily_signal=false。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "InsuranceDividendYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceDividendYield",
+            "entity": "具备有效每股股息和日频收盘价的上市公司",
+            "family": "Shareholder Return",
+            "logic": "归母净利润和ROE提升增强分红能力，盈利增长向股东现金回报传导，体现为每股股息增加和股息率变化。个股差异来自每股股息和股价：在相同股价下，每股股息越高的公司股东现金回报越高；同一公司股价每日变化也会改变股息率。该因子直接度量股东现金回报相对股价的水平。",
+            "formula": "DPS_TTM / PRICE",
+            "operators": {},
+            "inputs": {
+              "DPS_TTM": "每只股票最近12个月已公告每股股息，人民币元/股，低频分红数据，按公告日和除权除息日实际可得版本对齐；缺失保留缺失",
+              "PRICE": "每只股票观察日收盘价，人民币元，日频；缺失保留缺失"
+            },
+            "daily_update_variables": [
+              "PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化改变股息率；每股股息仅在分红公告或除权除息事件时更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每股股息取最近12个月已公告口径；价格取观察日收盘价；2020-01-01之前原始记录不读取，窗口不足时保留缺失。",
+            "comparison": "横截面比较股息率；数值越高表示单位股价对应的股东现金回报越高。",
+            "expected_direction": 1,
+            "assumptions": [
+              "使用最近12个月已公告每股股息作为股东现金回报代理，未区分普通股息与特别股息。",
+              "分红政策突变、一次性特别股息和除权除息口径差异可能造成噪声。",
+              "缺失每股股息或收盘价的股票在当日不参与计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareDividend",
+                "requirements": [
+                  "每股股息、公告日、除权除息日，用于计算最近12个月每股股息；按公告日实际可得版本对齐；缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "日收盘价，观察日收盘可得；单位人民币元；缺失保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "4f50f1468ba5924fdfc024fca766ff204a568f431f60b550167f4b39d14462e3"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareDividend",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "dvd_ann_dt",
+                  "ex_dt",
+                  "report_period",
+                  "cash_dvd_per_sh_pre_tax",
+                  "cash_dvd_per_sh_after_tax",
+                  "s_div_progress",
+                  "is_changed"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "归母净利润和ROE提升增强分红能力，盈利增长向股东现金回报传导，体现为每股股息增加和股息率变化。个股差异来自每股股息和股价：在相同股价下，每股股息越高的公司股东现金回报越高；同一公司股价每日变化也会改变股息率。该因子直接度量股东现金回报相对股价的水平。",
+      "formula": "DPS_TTM / PRICE",
+      "daily_update_variables": [
+        "PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化改变股息率；每股股息仅在分红公告或除权除息事件时更新。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将净利润和ROE高增与中期股息提升并列，支持盈利增长向股东现金回报传导；可用最新每股股息/股价构造日频股息率代理；不同公司分红水平、盈利增长和估值不同形成截面差异。",
+          "generalization": {
+            "core_mechanism": "归母净利润和ROE提升→每股股息增加→股东现金回报改善→股息率或股东收益率变化。",
+            "generalized_logic": "适用于有稳定分红披露的上市公司；将案例公司的DPS和利润增速替换为各公司最新披露的DPS、盈利增速和股价。",
+            "removed_constraints": [
+              "解除仅限中国人寿的案例限制。",
+              "解除仅限中期分红的限制，可用TTM股息或最近年度分红。"
+            ],
+            "retained_constraints": [
+              "必须保留盈利或现金流对分红的支撑。",
+              "必须保留股东现金回报这一投资含义。",
+              "需要可得分红和利润数据。"
+            ],
+            "proxies": [
+              "用最新每股股息/股价构造日频股息率；捕捉股东现金回报，失效于分红政策突变或一次性特别股息。",
+              "用盈利增速和ROE辅助判断分红可持续性；低频数据辅助，不单独作为日频信号。"
+            ],
+            "daily_driver": "每日股价变化带来的股息率变动，以及最新分红公告或盈利公告的更新。",
+            "cross_section": "各公司股息率、盈利增速、ROE和分红政策不同，形成同日截面差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"代码在 2020 年初起就直接用截至 2020+ 的公告做滚动累计，对所有交易日输出 DPS_TTM/PRICE；但对 2021-01-01 之前的观察日，其“最近 12 个月”窗口会延伸到 2020-01-01 之前（这段原始记录按口径不读取），窗口并不完整。口径明确要求“2020-01-01 之前原始记录不读取，窗口不足时保留缺失”，因此这类窗口不足的日期应保留缺失，而不是用截断后的部分公告求和。当前做法在 2020 全年会系统性低估股息率并产生虚假截面值。建议：当观察日的 12 个月回看窗口未被可读分红数据完整覆盖时（例如日期早于由数据起始日推满 12 个月的时点），DPS_TTM 直接置缺失。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"代码在 2020 年初起就直接用截至 2020+ 的公告做滚动累计，对所有交易日输出 DPS_TTM/PRICE；但对 2021-01-01 之前的观察日，其“最近 12 个月”窗口会延伸到 2020-01-01 之前（这段原始记录按口径不读取），窗口并不完整。口径明确要求“2020-01-01 之前原始记录不读取，窗口不足时保留缺失”，因此这类窗口不足的日期应保留缺失，而不是用截断后的部分公告求和。当前做法在 2020 全年会系统性低估股息率并产生虚假截面值。建议：当观察日的 12 个月回看窗口未被可读分红数据完整覆盖时（例如日期早于由数据起始日推满 12 个月的时点），DPS_TTM 直接置缺失。\"], \"warnings\": [\"用 trade_days × 存在分红事件证券的完整笛卡尔网格做全局 cumsum，会生成约数千交易日 × 数千证券的巨型中间表（千万行级），内存和耗时偏高。建议只在最终需要输出的 (date, instrument) 上计算累计 DPS，或在事件有效区间上直接取区间内观察日，避免物化整张日频网格。\"], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 149 行 merge_asof 右表需要按 'trade_days' 全局升序。请在参数中显式使用 .sort_values('trade_days', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "DPS_TTM 的可得时点错误地取 max(ann_dt, ex_dt) 并要求 ex_dt 非缺失，导致分红公告后至除权前的已公告每股股息未被计入，且 12 个月窗口整体从除权日后移；按定义应在分红公告日即可使用已公告 DPS，并在除权除息事件发生时按实际可得版本更新。修正建议：以公告日（ann_dt，若 dvd_ann_dt 经映射确认为实际公告日则按映射）作为已公告可得起点，ex_dt 用于实际版本/除权事件对齐，不应要求两者同时存在才纳入。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "InsuranceEmbeddedValueYield",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceEmbeddedValueYield",
+            "entity": "具备有效每股内含价值和日频收盘价的上市寿险公司",
+            "family": "Insurance Valuation",
+            "logic": "新业务价值增长和内含价值积累提升每股内含价值，若股价未同步反映，则PEV估值倍数下降、内含价值收益率上升，估值吸引力增强。个股差异来自每股内含价值和股价：在相同股价下，每股内含价值越高的寿险公司，单位价格对应的内含价值越充足。该因子用每股内含价值/股价度量PEV的倒数，直接反映内含价值增长与价格之间的估值落差。",
+            "formula": "EVPS / PRICE",
+            "operators": {},
+            "inputs": {
+              "EVPS": "每只寿险公司最新公告的每股内含价值，人民币元/股，低频保险专用数据，按公告日实际可得版本对齐；缺失保留缺失",
+              "PRICE": "每只股票观察日收盘价，人民币元，日频；缺失保留缺失"
+            },
+            "daily_update_variables": [
+              "PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化改变内含价值收益率；每股内含价值仅在新业务价值或内含价值披露时更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；每股内含价值取最新已公告口径；价格取观察日收盘价；2020-01-01之前原始记录不读取，窗口不足时保留缺失。",
+            "comparison": "横截面比较内含价值收益率（PEV倒数）；数值越高表示相对内含价值越便宜。",
+            "expected_direction": 1,
+            "assumptions": [
+              "假设不同寿险公司的每股内含价值口径可比，未调整精算假设、折现率和会计政策差异。",
+              "新业务价值和内含价值增长通过最新披露的EVPS进入因子，未单独建模NBV增速。",
+              "缺失EVPS或收盘价的股票在当日不参与计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareInsuranceIndicator",
+                "requirements": [
+                  "新业务价值、集团内含价值、每股内含价值等保险专用指标，按公告日实际可得版本对齐；缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "日收盘价，观察日收盘可得；单位人民币元；缺失保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "b6588ec2d2aa4111b18f39489d377c87c193cc586e5b3b951d143e38b3ef0f59"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "EVPS：候选表 AShareInsuranceIndicator 未提供每股内含价值字段，且无总股本字段可用于由内含价值总额换算 EVPS；AShareEODPrices 仅提供价格，无法重建 EVPS / PRICE 公式。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：EVPS：候选表 AShareInsuranceIndicator 未提供每股内含价值字段，且无总股本字段可用于由内含价值总额换算 EVPS；AShareEODPrices 仅提供价格，无法重建 EVPS / PRICE 公式。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareInsuranceIndicator",
+              "requirements": [
+                "新业务价值、内含价值总额及/或每股内含价值、实际资本等保险专用指标；按公告日实际可得版本对齐；缺失保留缺失"
+              ]
+            },
+            {
+              "table": "AShareCapitalization",
+              "requirements": [
+                "总股本或总股本变动记录，用于将内含价值总额换算为每股内含价值 EVPS；按公告日及股本变动日期对齐；缺失保留缺失"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "观察日收盘价 PRICE，人民币元；日频；缺失保留缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareInsuranceIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "opdate",
+                  "statement_type",
+                  "report_type",
+                  "intrinsic_value_life"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareCapitalization",
+                "columns": [
+                  "s_info_windcode",
+                  "change_dt",
+                  "ann_dt",
+                  "opdate",
+                  "tot_shr",
+                  "is_valid",
+                  "cur_sign"
+                ],
+                "date_filter_column": "change_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "新业务价值增长和内含价值积累提升每股内含价值，若股价未同步反映，则PEV估值倍数下降、内含价值收益率上升，估值吸引力增强。个股差异来自每股内含价值和股价：在相同股价下，每股内含价值越高的寿险公司，单位价格对应的内含价值越充足。该因子用每股内含价值/股价度量PEV的倒数，直接反映内含价值增长与价格之间的估值落差。",
+      "formula": "EVPS / PRICE",
+      "daily_update_variables": [
+        "PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化改变内含价值收益率；每股内含价值仅在新业务价值或内含价值披露时更新。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确新业务价值和内含价值增长支撑增持，且PEV估值表呈现内含价值增长与估值倍数；日频PEV=股价/最新每股内含价值可构造；不同保险公司NBV增速、EVPS和PEV不同形成截面差异。",
+          "generalization": {
+            "core_mechanism": "新业务价值增长→集团内含价值和每股内含价值上升→PEV估值吸引力变化→股价回报。",
+            "generalized_logic": "适用于披露内含价值和新业务价值的寿险公司；将案例公司的NBV/EV替换为各公司同口径披露，并用日频股价计算PEV。",
+            "removed_constraints": [
+              "解除仅限中国人寿的案例限制。",
+              "解除仅限2026H1的时间限制，可用最新披露的滚动EV。"
+            ],
+            "retained_constraints": [
+              "必须保留新业务价值或内含价值增长这一价值创造机制。",
+              "必须保留PEV估值这一投资含义。",
+              "需要可得的EVPS和NBV数据。"
+            ],
+            "proxies": [
+              "用日频PEV（股价/最新EVPS）作为估值代理；捕捉内含价值增长与价格落差，失效于EV假设和折现率重大调整。",
+              "用NBV增速和EV增速辅助判断PEV合理性；低频数据辅助。"
+            ],
+            "daily_driver": "每日股价变化带来的PEV变动，以及最新NBV/EV披露的更新。",
+            "cross_section": "各公司NBV增速、EVPS、PEV和估值折价不同，形成同日截面差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareCapitalization 的 is_valid、cur_sign 等有效性/现行标记虽在字段清单中声明却未参与筛选，可能纳入已失效或被更正的历史股本记录，得到错误的 tot_shr 与 EVPS；需依据数据字典确认并应用有效/现行记录的筛选口径。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "InsuranceInvestmentIncomeExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InsuranceInvestmentIncomeExposure",
+            "entity": "具备有效投资资产、总资产及日频市场收益数据的上市保险公司",
+            "family": "Insurance Investment Income",
+            "logic": "保险公司持有较大投资资产，资本市场波动通过投资资产组合价值、投资收益和公允价值变动损益传导至营业利润、归母净利润和ROE。个股差异来自投资资产/总资产敞口：同一日市场收益下，投资资产占比越高的保险公司，利润对市场波动的敏感度越大。该因子将投资资产敞口与当日市场收益结合，衡量投资资产扩张和投资收益率变化对盈利弹性的影响，同时覆盖投资收益水平与市场波动敏感性两条原文机制。",
+            "formula": "(INVESTMENT_ASSETS / TOTAL_ASSETS) * MARKET_RETURN",
+            "operators": {},
+            "inputs": {
+              "INVESTMENT_ASSETS": "每只保险公司最新公告的投资资产，人民币元，低频财务数据，按公告日实际可得版本对齐；缺失保留缺失",
+              "TOTAL_ASSETS": "每只保险公司最新公告的总资产，人民币元，低频财务数据，按公告日实际可得版本对齐；缺失保留缺失",
+              "MARKET_RETURN": "A股全市场等权日收益率，小数，日频，由AShareEODPrices全部A股日涨跌幅等权平均计算，观察日收盘可得；缺失保留缺失"
+            },
+            "daily_update_variables": [
+              "MARKET_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日新增的市场日收益进入公式，改变投资资产敞口对应的投资收益冲击；投资资产和总资产仅在新的财务公告披露时更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；投资资产和总资产取最新已公告报告期；市场收益取观察日当日；2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较投资资产敞口乘以同一日市场收益；数值越高表示当日市场变动对投资资产和利润的正面影响越大，数值越低表示负面影响越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频投资组合收益，使用A股全市场等权日收益作为资本市场波动的代理变量。",
+              "投资资产/总资产作为利润对市场波动敏感度的敞口代理，未单独建模权益、债券、久期和会计分类差异。",
+              "投资资产和总资产按公告日实际可得版本对齐，不使用全样本最新值回填。",
+              "缺失投资资产、总资产或市场收益的股票在当日不参与计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareInsuranceIndicator",
+                "requirements": [
+                  "最新公告的投资资产、总投资收益、总投资收益率等保险专用指标，按公告日可得版本对齐；缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "最新公告的总资产，按公告日可得版本对齐；单位人民币元；缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "日收盘价、日涨跌幅，用于计算个股价格及等权市场日收益；观察日收盘可得；缺失保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0004",
+              "candidate_0007"
+            ],
+            "definition_sha256": "51afe048e170f248bbc5525003b6b7da36348530b4341be2cd66cbf60fbd1aa3"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "INVESTMENT_ASSETS：候选表 AShareInsuranceIndicator 未提供投资资产原值字段（仅有总投资收益率、净投资收益率等收益类指标），AShareBalanceSheet 未提供口径一致的投资资产合计字段，无法重建投资资产/总资产敞口；因此无法计算 (INVESTMENT_ASSETS / TOTAL_ASSETS) * MARKET_RETURN。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：INVESTMENT_ASSETS：候选表 AShareInsuranceIndicator 未提供投资资产原值字段（仅有总投资收益率、净投资收益率等收益类指标），AShareBalanceSheet 未提供口径一致的投资资产合计字段，无法重建投资资产/总资产敞口；因此无法计算 (INVESTMENT_ASSETS / TOTAL_ASSETS) * MARKET_RETURN。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareInsuranceIndicator",
+              "requirements": [
+                "投资资产合计/投资资产原值、总投资收益、总投资收益率等保险专用指标；按公告日实际可得版本对齐；缺失保留缺失"
+              ]
+            },
+            {
+              "table": "AShareBalanceSheet",
+              "requirements": [
+                "总资产；以及交易性金融资产、债权投资、其他债权投资、可供出售金融资产、持有至到期投资等投资资产分项（若未单列投资资产合计，需提供可汇总为 INVESTMENT_ASSETS 的分项）；按公告日实际可得报告期对齐；单位人民币元；缺失保留缺失"
+              ]
+            },
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "全部A股观察日日涨跌幅（或收盘价用于计算日收益），用于构造等权市场日收益率 MARKET_RETURN；观察日收盘可得；缺失保留缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "opdate",
+                  "statement_type",
+                  "tot_assets",
+                  "tradable_fin_assets",
+                  "fin_assets_avail_for_sale",
+                  "held_to_mty_invest",
+                  "rcv_invest"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "保险公司持有较大投资资产，资本市场波动通过投资资产组合价值、投资收益和公允价值变动损益传导至营业利润、归母净利润和ROE。个股差异来自投资资产/总资产敞口：同一日市场收益下，投资资产占比越高的保险公司，利润对市场波动的敏感度越大。该因子将投资资产敞口与当日市场收益结合，衡量投资资产扩张和投资收益率变化对盈利弹性的影响，同时覆盖投资收益水平与市场波动敏感性两条原文机制。",
+      "formula": "(INVESTMENT_ASSETS / TOTAL_ASSETS) * MARKET_RETURN",
+      "daily_update_variables": [
+        "MARKET_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日新增的市场日收益进入公式，改变投资资产敞口对应的投资收益冲击；投资资产和总资产仅在新的财务公告披露时更新。",
+      "candidate_ids": [
+        "candidate_0004",
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确投资收益大幅提升并通过利润表传导至归母净利润和ROE，支持投资判断；可用日频权益/债券市场收益结合投资资产敞口构造日频投资收益代理；不同保险公司投资资产规模、资产配置和久期不同，形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "投资资产扩张与投资收益率提升→总投资收益增加→归母净利润和ROE改善→盈利弹性与估值变化。",
+            "generalized_logic": "适用于持有较大投资资产、利润对投资收益敏感的保险公司；将案例公司的投资资产和收益率替换为各公司可得的投资资产、资产配置及市场收益代理。",
+            "removed_constraints": [
+              "解除仅限中国人寿的案例限制，因机制适用于具有投资资产的保险公司。",
+              "解除仅限2026H1的时间限制，可用滚动窗口和最新披露数据。"
+            ],
+            "retained_constraints": [
+              "必须保留投资资产或投资组合敞口这一必要条件。",
+              "必须保留投资收益通过利润表影响净利润和ROE的传导。",
+              "需要可得的投资资产或资产配置数据。"
+            ],
+            "proxies": [
+              "用权益指数和债券指数日收益按投资资产敞口加权作为日频投资收益代理；捕捉市场波动对投资组合价值的影响，失效于资产配置披露缺失或会计分类重大变化。",
+              "用投资资产/总资产或投资资产/市值作为敞口代理；捕捉相对敏感度，失效于负债久期和会计匹配差异。"
+            ],
+            "daily_driver": "每日权益、债券市场指数收益及利率变化，结合最新投资资产敞口形成日频投资收益冲击。",
+            "cross_section": "各公司投资资产规模、权益/债券配置比例、久期和会计分类不同，导致对同日市场冲击的利润敏感度不同。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文风险提示明确资本市场波动通过投资收益和公允价值变动损益影响利润，支持利润对市场波动的敏感性机制；日频市场收益是直接驱动；不同公司投资资产敞口和会计分类不同形成截面差异。",
+          "generalization": {
+            "core_mechanism": "资本市场波动→投资收益和公允价值变动损益变化→营业利润和归母净利润波动→ROE和估值承压。",
+            "generalized_logic": "适用于持有投资资产、利润受市场波动影响的金融企业；将案例公司的利润敏感性替换为各公司对市场因子的历史暴露或资产敞口。",
+            "removed_constraints": [
+              "解除仅限中国人寿的案例限制。",
+              "解除仅限2026E预测数据的限制，可用滚动历史估计。"
+            ],
+            "retained_constraints": [
+              "必须保留资本市场波动这一事件驱动。",
+              "必须保留投资收益或公允价值变动到利润的传导。",
+              "需要可估计的市场暴露或资产配置数据。"
+            ],
+            "proxies": [
+              "用个股对权益/债券市场指数的滚动beta或下行beta作为日频敏感性代理；捕捉利润对市场波动的暴露，失效于资产配置和会计政策突变。",
+              "用投资资产/总资产、权益投资占比作为敞口代理；捕捉相对敏感度，失效于数据缺失。"
+            ],
+            "daily_driver": "每日权益市场收益、债券收益率变化及市场波动率，结合公司市场暴露形成日频利润冲击。",
+            "cross_section": "各公司投资资产规模、权益/债券配置、久期和会计分类不同，导致同日市场冲击下利润敏感度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少保险公司行业/实体映射，导致输出包含非保险公司；应提供并应用保险公司范围过滤，或明确说明无法实现。"
+    }
+  ],
+  "factors": [
+    {
+      "name": "ForwardEarningsYield",
+      "entity": "具备有效一致预期每股收益和日频收盘价的上市公司",
+      "family": "Earnings Valuation",
+      "logic": "归母净利润和每股收益增长使PE/PB估值倍数变化，盈利增长与估值匹配度影响预期回报。个股差异来自一致预期每股收益和股价：在相同股价下，预期每股收益越高的公司，单位价格对应的盈利越充足。该因子用一致预期EPS/股价度量前瞻盈利收益率，直接反映盈利增长与估值之间的匹配关系。",
+      "formula": "EPS_FORWARD / PRICE",
+      "operators": {},
+      "inputs": {
+        "EPS_FORWARD": "每只股票最新可得的一致预期每股收益，人民币元/股，低频预测数据，按预测日期实际可得版本对齐；缺失保留缺失",
+        "PRICE": "每只股票观察日收盘价，人民币元，日频；缺失保留缺失"
+      },
+      "daily_update_variables": [
+        "PRICE"
+      ],
+      "daily_change_mechanism": "每日收盘价变化改变前瞻盈利收益率；一致预期EPS仅在预测发布或修订时更新。",
+      "low_frequency_dependency": true,
+      "period": "日频输出；一致预期EPS取最新可得预测年度；价格取观察日收盘价；2020-01-01之前原始记录不读取，窗口不足时保留缺失。",
+      "comparison": "横截面比较前瞻盈利收益率；数值越高表示相对预期盈利越便宜。",
+      "expected_direction": 1,
+      "assumptions": [
+        "使用最新一致预期EPS作为盈利增长代理，未单独建模PE和PB的账面价值口径。",
+        "一致预期可能滞后或存在分析师覆盖偏差，预测修订和缺失值不进行插值。",
+        "缺失EPS_FORWARD或收盘价的股票在当日不参与计算。"
+      ],
+      "candidate_tables": [
+        {
+          "table": "AShareConsensusData",
+          "requirements": [
+            "一致预期每股收益、预测年度、预测日期，取最新可得预测；按预测日期实际可得版本对齐；缺失保留缺失"
+          ]
+        },
+        {
+          "table": "AShareEODPrices",
+          "requirements": [
+            "日收盘价，观察日收盘可得；单位人民币元；缺失保留缺失"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28",
+          "line_start": 60,
+          "line_end": 71,
+          "quote": "| 会计年度| 2025A| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- |\n| 营业收入(亿元)| 6,157| 6,366| 6,843| 7,475 |\n| 同比增长(%)| 16.5%| 3.4%| 7.5%| 9.2% |\n| 归属股东净利润(亿元)| 1,541| 1,822| 2,049| 2,345 |\n| 同比增长(%)| 44.1%| 18.2%| 12.5%| 14.5% |\n| 新业务价值（亿元）| 458| 528| 574| 631 |\n| 同比增长(%)| 35.7%| 15.3%| 8.7%| 9.9% |\n| 集团内含价值（亿元）| 14,679| 16,278| 17,956| 19,960 |\n| 同比增长(%)| 4.8%| 10.9%| 10.3%| 11.2% |\n| 每股内含价值（元）| 51.93| 57.59| 63.53| 70.62 |\n> 数据来源：wind，兴业证券经济与金融研究院整理 "
+        },
+        {
+          "source_id": "report_s31",
+          "line_start": 83,
+          "line_end": 127,
+          "quote": "| 合并利润表| | | |  |\n| --- | --- | --- | --- | --- |\n| (人民币，亿元)| 2025A| 2026E| 2027E| 2028E |\n| 营业收入| 6,157| 6,366| 6,843| 7,475 |\n| 保险服务收入| 2,141| 2,351| 2,595| 2,864 |\n| 利息收入| 1,283| 1,329| 1,331| 1,228 |\n| 投资收益| 1,985| 1,904| 2,157| 2,503 |\n| 公允价值变动损益| 633| 659| 630| 744 |\n| 其他业务收入| 116| 122| 128| 135 |\n| 资产处置损益| 1| 1| 1| 1 |\n| 营业支出| -4,337| -4,215| -4,423| -4,706 |\n| 保险服务费用| -1,487| -1,633| -1,802| -1,989 |\n| 分出保费的分摊| -58| -63| -70| -77 |\n| 承保财务损益| -2,589| -2,341| -2,364| -2,449 |\n| 利息支出| -42| -46| -50| -55 |\n| 手续费及佣金支出| -18| -18| -20| -22 |\n| 税金及附加| -21| -22| -24| -26 |\n| 业务及管理费| -81| -85| -88| -86 |\n| 信用减值损失| -2| -2| -2| -2 |\n| 其他业务成本| -66| -70| -73| -77 |\n| 营业利润| 1,820| 2,151| 2,419| 2,769 |\n| 加：营业外收入| 0| 0| 1| 1 |\n| 减：营业外支出| -4| -4| -5| -5 |\n| 利润总额| 1,816| 2,147| 2,415| 2,764 |\n| 减：所得税费用| -251| -296| -333| -382 |\n| 净利润| 1,566| 1,851| 2,082| 2,383 |\n| 归属于母公司股东的净利润| 1,541| 1,822| 2,049| 2,345 |\n| 少数股东损益| 2,474| 2,925| 3,290| 3,766 |\n| 关键指标（单位：亿元）| 2025A| 2026E| 2027E| 2028E |\n| --- | --- | --- | --- | --- |\n| 营业收入| 6,157| 6,366| 6,843| 7,475 |\n| YOY| 16.5%| 3.4%| 7.5%| 9.2% |\n| 归属于母公司股东的净利润| 1,541| 1,822| 2,049| 2,345 |\n| YOY| 44.1%| 18.2%| 12.5%| 14.5% |\n| 集团内含价值| 14,679| 16,278| 17,956| 19,960 |\n| YOY| 4.8%| 10.9%| 10.3%| 11.2% |\n| 新业务价值| 4 5 8| 5 2 8| 5 7 4| 6 3 1 |\n| YOY| 35.7%| 15.3%| 8.7%| 9.9% |\n| EPS（元）| 5 . 4 5| 6 . 4 4| 7 . 2 5| 8 . 3 0 |\n| BPS（元）| 21.06| 29.42| 38.96| 49.75 |\n| EVPS（元）| 51.93| 57.59| 63.53| 70.62 |\n| PE（倍）| 4.7| 3.9| 3.5| 3.1 |\n| PB（倍）| 1.2| 0.9| 0.7| 0.5 |\n| PEV（倍）| 0.49| 0.44| 0.40| 0.36 |\n> 数据来源：wind、兴业证券经济与金融研究院 "
+        },
+        {
+          "source_id": "report_s33",
+          "line_start": 131,
+          "line_end": 131,
+          "quote": "估值指标依照 2026 年 8 月 28 日收盘价计算 "
+        },
+        {
+          "source_id": "report_s19",
+          "line_start": 42,
+          "line_end": 42,
+          "quote": "⚫  我们的观点：中国人寿稳居寿险龙头，大众客群广泛。我们维持公司“增持”评级，建议投资者关注。 "
+        }
+      ],
+      "candidate_ids": [
+        "candidate_0010"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以盈利增长和PE/PB估值倍数下行支撑增持，属于盈利增长与估值匹配的投资逻辑；日频PE/PB可由股价和最新EPS/BPS计算；不同公司盈利增速和估值不同形成截面差异。",
+          "generalization": {
+            "core_mechanism": "归母净利润和每股收益增长→PE/PB估值倍数变化→估值吸引力与预期回报。",
+            "generalized_logic": "适用于有盈利预测和每股收益/净资产数据的上市公司；将案例公司的预测利润和PE/PB替换为各公司一致预期或最新财报数据。",
+            "removed_constraints": [
+              "解除仅限中国人寿的案例限制。",
+              "解除仅限2026E-2028E预测期的限制，可用滚动预测或TTM。"
+            ],
+            "retained_constraints": [
+              "必须保留盈利增长或每股收益这一价值驱动。",
+              "必须保留PE/PB估值匹配这一投资含义。",
+              "需要可得的EPS/BPS和股价。"
+            ],
+            "proxies": [
+              "用日频PE（股价/最新EPS）和PB（股价/最新BPS）作为估值代理；捕捉盈利增长与估值匹配，失效于盈利预测大幅修正或净资产质量变化。",
+              "用盈利增速和ROE辅助判断估值合理性；低频数据辅助。"
+            ],
+            "daily_driver": "每日股价变化带来的PE/PB变动，以及最新盈利预测或财报的更新。",
+            "cross_section": "各公司盈利增速、EPS、BPS、PE/PB和行业估值不同，形成同日截面差异。"
+          }
+        }
+      ],
+      "definition_sha256": "9db2ffb328d031693569e919dd5d8e5555dcc43cb578fe2d82393ee71b0370d0",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ForwardEarningsYield",
+            "entity": "具备有效一致预期每股收益和日频收盘价的上市公司",
+            "family": "Earnings Valuation",
+            "logic": "归母净利润和每股收益增长使PE/PB估值倍数变化，盈利增长与估值匹配度影响预期回报。个股差异来自一致预期每股收益和股价：在相同股价下，预期每股收益越高的公司，单位价格对应的盈利越充足。该因子用一致预期EPS/股价度量前瞻盈利收益率，直接反映盈利增长与估值之间的匹配关系。",
+            "formula": "EPS_FORWARD / PRICE",
+            "operators": {},
+            "inputs": {
+              "EPS_FORWARD": "每只股票最新可得的一致预期每股收益，人民币元/股，低频预测数据，按预测日期实际可得版本对齐；缺失保留缺失",
+              "PRICE": "每只股票观察日收盘价，人民币元，日频；缺失保留缺失"
+            },
+            "daily_update_variables": [
+              "PRICE"
+            ],
+            "daily_change_mechanism": "每日收盘价变化改变前瞻盈利收益率；一致预期EPS仅在预测发布或修订时更新。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；一致预期EPS取最新可得预测年度；价格取观察日收盘价；2020-01-01之前原始记录不读取，窗口不足时保留缺失。",
+            "comparison": "横截面比较前瞻盈利收益率；数值越高表示相对预期盈利越便宜。",
+            "expected_direction": 1,
+            "assumptions": [
+              "使用最新一致预期EPS作为盈利增长代理，未单独建模PE和PB的账面价值口径。",
+              "一致预期可能滞后或存在分析师覆盖偏差，预测修订和缺失值不进行插值。",
+              "缺失EPS_FORWARD或收盘价的股票在当日不参与计算。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "一致预期每股收益、预测年度、预测日期，取最新可得预测；按预测日期实际可得版本对齐；缺失保留缺失"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "日收盘价，观察日收盘可得；单位人民币元；缺失保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0010"
+            ],
+            "definition_sha256": "9db2ffb328d031693569e919dd5d8e5555dcc43cb578fe2d82393ee71b0370d0"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "eps_avg",
+                  "s_est_yeartype"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "type": "逻辑构造",
+      "code": "import pandas as pd\n\n\ndef compute_ForwardEarningsYield(df):\n    \"\"\"\n    计算前瞻盈利收益率 ForwardEarningsYield = EPS_FORWARD / PRICE。\n\n    数据口径：\n    - EPS_FORWARD：AShareConsensusData 中按预测日期 est_dt 实际可得的一致预期每股收益。\n      同一预测日期若存在多个预测年度，按预测报告期 est_report_dt 的最大值作为最新可得预测年度；\n      不猜测 s_est_yeartype 的枚举含义。\n    - PRICE：AShareEODPrices 中观察日收盘价 s_dq_close。\n    - 观察日：AShareCalendar.trade_days 中 2020-01-01 起的 A 股交易日。\n\n    返回 date、instrument、factor 三列的日频 DataFrame。\n    \"\"\"\n    required_columns = {\n        \"AShareConsensusData\": [\n            \"s_info_windcode\",\n            \"est_dt\",\n            \"est_report_dt\",\n            \"eps_avg\",\n            \"s_est_yeartype\",\n        ],\n        \"AShareEODPrices\": [\n            \"s_info_windcode\",\n            \"trade_dt\",\n            \"s_dq_close\",\n        ],\n        \"AShareCalendar\": [\n            \"trade_days\",\n        ],\n    }\n\n    # 检查输入表与字段是否齐备，不修改传入数据。\n    for table, cols in required_columns.items():\n        if table not in df:\n            raise ValueError(f\"缺少输入表：{table}\")\n        missing_cols = [c for c in cols if c not in df[table].columns]\n        if missing_cols:\n            raise ValueError(f\"输入表 {table} 缺少字段：{missing_cols}\")\n\n    empty_result = pd.DataFrame(\n        {\n            \"date\": pd.Series(dtype=\"datetime64[ns]\"),\n            \"instrument\": pd.Series(dtype=\"object\"),\n            \"factor\": pd.Series(dtype=\"float64\"),\n        }\n    )\n\n    start_date = pd.Timestamp(\"2020-01-01\")\n\n    # 1. 交易日历\n    calendar = df[\"AShareCalendar\"].copy()\n    calendar[\"trade_days\"] = pd.to_datetime(\n        calendar[\"trade_days\"], errors=\"coerce\"\n    )\n    calendar = calendar.dropna(subset=[\"trade_days\"])\n    calendar_dates = (\n        calendar[\"trade_days\"]\n        .drop_duplicates()\n        .sort_values()\n        .reset_index(drop=True)\n    )\n    calendar_dates = calendar_dates[calendar_dates >= start_date]\n    if calendar_dates.empty:\n        return empty_result\n\n    # 2. 日频价格\n    prices = df[\"AShareEODPrices\"].copy()\n    prices = prices.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"trade_dt\": \"date\",\n            \"s_dq_close\": \"price\",\n        }\n    )\n    prices[\"date\"] = pd.to_datetime(prices[\"date\"], errors=\"coerce\")\n    prices[\"instrument\"] = prices[\"instrument\"].astype(\"string\")\n    prices[\"price\"] = pd.to_numeric(prices[\"price\"], errors=\"coerce\")\n    prices = prices.dropna(subset=[\"instrument\", \"date\"])\n    prices = prices[prices[\"date\"] >= start_date]\n    if prices.empty:\n        return empty_result\n\n    max_observation_date = prices[\"date\"].max()\n    observation_dates = calendar_dates[calendar_dates <= max_observation_date]\n    if observation_dates.empty:\n        return empty_result\n\n    # 严格使用交易日历中的日期。\n    prices = prices[prices[\"date\"].isin(observation_dates)]\n    if prices.empty:\n        return empty_result\n\n    prices[\"instrument\"] = prices[\"instrument\"].astype(str)\n    prices = prices[[\"date\", \"instrument\", \"price\"]]\n\n    # 保证每个交易日、每只证券最多一条价格记录。\n    prices = (\n        prices.sort_values([\"date\", \"instrument\"], kind=\"mergesort\")\n        .drop_duplicates(subset=[\"date\", \"instrument\"], keep=\"last\")\n        .reset_index(drop=True)\n    )\n\n    # 3. 一致预期 EPS\n    consensus = df[\"AShareConsensusData\"].copy()\n    consensus = consensus.rename(\n        columns={\n            \"s_info_windcode\": \"instrument\",\n            \"est_dt\": \"avail_date\",\n            \"eps_avg\": \"eps_forward\",\n        }\n    )\n    consensus[\"avail_date\"] = pd.to_datetime(\n        consensus[\"avail_date\"], errors=\"coerce\"\n    )\n    consensus[\"est_report_dt\"] = pd.to_datetime(\n        consensus[\"est_report_dt\"], errors=\"coerce\"\n    )\n    consensus[\"instrument\"] = consensus[\"instrument\"].astype(\"string\")\n    consensus[\"eps_forward\"] = pd.to_numeric(\n        consensus[\"eps_forward\"], errors=\"coerce\"\n    )\n    consensus = consensus.dropna(subset=[\"instrument\", \"avail_date\"])\n    consensus = consensus[consensus[\"avail_date\"] >= start_date]\n    consensus = consensus[consensus[\"avail_date\"] <= max_observation_date]\n\n    if consensus.empty:\n        result = prices.copy()\n        result[\"factor\"] = float(\"nan\")\n    else:\n        consensus[\"instrument\"] = consensus[\"instrument\"].astype(str)\n\n        # 同一预测日期可能存在多个预测年度，按预测报告期最大者作为最新可得预测年度。\n        # 不根据 s_est_yeartype 猜测枚举值或筛选业务含义。\n        consensus = consensus[\n            [\"instrument\", \"avail_date\", \"est_report_dt\", \"eps_forward\"]\n        ]\n        consensus = consensus.sort_values(\n            [\"instrument\", \"avail_date\", \"est_report_dt\"],\n            ascending=[True, True, True],\n            na_position=\"first\",\n            kind=\"mergesort\",\n        )\n        consensus = consensus.drop_duplicates(\n            subset=[\"instrument\", \"avail_date\"], keep=\"last\"\n        )\n\n        consensus = consensus.sort_values(\n            [\"avail_date\", \"instrument\"], kind=\"mergesort\"\n        )\n        prices = prices.sort_values(\n            [\"date\", \"instrument\"], kind=\"mergesort\"\n        )\n\n        result = pd.merge_asof(\n            prices,\n            consensus[[\"avail_date\", \"instrument\", \"eps_forward\"]],\n            left_on=\"date\",\n            right_on=\"avail_date\",\n            by=\"instrument\",\n            direction=\"backward\",\n            allow_exact_matches=True,\n        )\n\n        # 公式计算：EPS_FORWARD / PRICE。\n        result[\"factor\"] = result[\"eps_forward\"] / result[\"price\"]\n        result[\"factor\"] = result[\"factor\"].replace(\n            [float(\"inf\"), float(\"-inf\")], float(\"nan\")\n        )\n        result[\"factor\"] = result[\"factor\"].astype(float)\n\n    result = result[[\"date\", \"instrument\", \"factor\"]]\n    result = result.sort_values(\n        [\"date\", \"instrument\"], kind=\"mergesort\"\n    ).reset_index(drop=True)\n    result[\"date\"] = pd.to_datetime(result[\"date\"], errors=\"coerce\")\n    result[\"instrument\"] = result[\"instrument\"].astype(str)\n    result[\"factor\"] = pd.to_numeric(result[\"factor\"], errors=\"coerce\")\n\n    return result",
+      "wind_query": {
+        "mapping": [
+          {
+            "table": "AShareConsensusData",
+            "columns": [
+              "s_info_windcode",
+              "est_dt",
+              "est_report_dt",
+              "eps_avg",
+              "s_est_yeartype"
+            ],
+            "date_filter_column": "est_dt"
+          },
+          {
+            "table": "AShareEODPrices",
+            "columns": [
+              "s_info_windcode",
+              "trade_dt",
+              "s_dq_close"
+            ],
+            "date_filter_column": "trade_dt"
+          },
+          {
+            "table": "AShareCalendar",
+            "columns": [
+              "trade_days"
+            ],
+            "date_filter_column": "trade_days"
+          }
+        ],
+        "sql": "SELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.est_dt AS \"est_dt\",\n    w.est_report_dt AS \"est_report_dt\",\n    w.eps_avg AS \"eps_avg\",\n    w.s_est_yeartype AS \"s_est_yeartype\"\nFROM AShareConsensusData w\nWHERE w.est_dt >= '20200101';\n\nSELECT\n    w.s_info_windcode AS \"s_info_windcode\",\n    w.trade_dt AS \"trade_dt\",\n    w.s_dq_close AS \"s_dq_close\"\nFROM AShareEODPrices w\nWHERE w.trade_dt >= '20200101';\n\nSELECT\n    w.trade_days AS \"trade_days\"\nFROM AShareCalendar w\nWHERE w.trade_days >= '20200101'",
+        "unmapped": []
+      },
+      "python_validation": {
+        "static_warnings": [],
+        "attempts": 1,
+        "review": {
+          "errors": [],
+          "warnings": [],
+          "mapping": []
+        },
+        "decision": "PASS",
+        "rejections": []
+      },
+      "source_report": "24_2094470274798727170_8347578584729642918.md",
+      "code_file": "ForwardEarningsYield.py",
+      "sql_file": "ForwardEarningsYield.sql"
+    }
+  ],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "4c49ca189c7dca3b633990e84e1fb0d90688b49831e3a04ff61bc9c5f296fb23",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T051108_954902Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4c49ca189c7dca3b633990e84e1fb0d90688b49831e3a04ff61bc9c5f296fb23",
+    "source_line_count": 285,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 6,
+    "Semantic_Review": 5,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470274798727170_8347578584729642918.md",
+  "source_index": 162
+}

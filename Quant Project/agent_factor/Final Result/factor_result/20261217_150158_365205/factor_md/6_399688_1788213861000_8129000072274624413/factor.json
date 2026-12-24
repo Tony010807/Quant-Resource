@@ -1,0 +1,313 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 7,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 5,
+    "started": 1797668037.6294687,
+    "tokens": "输入 83,338  输出 42,254  合计 125,592"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "中联重科",
+      "mechanism": "汇率上升/人民币汇率波动通过汇兑损益影响财务费用，进而拖累净利率和归母净利润；1H26汇兑亏损8.2亿元（去年同期盈利4.4亿元），2Q26财务费用率同比+5.2ppt，公司业绩低于预期主要由于汇率影响。",
+      "causal_chain": "汇率上升→汇兑亏损增加→财务费用及财务费用率上升→净利率下降→归母净利润和扣非归母净利润承压→盈利预测与目标价下调。",
+      "observable_variables": [
+        "汇率",
+        "汇兑损益",
+        "财务费用",
+        "财务费用率",
+        "净利率",
+        "归母净利润",
+        "扣非归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s29"
+        },
+        {
+          "source_id": "report_s36"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出完整的投资传导链：汇率变动→汇兑损益（1H26汇兑亏损8.2亿元，去年同期盈利4.4亿元）→财务费用及财务费用率上升（2Q26同比+5.2ppt）→净利率与归母净利润承压→下调2026/2027年盈利预测和目标价。这是基本面投资判断，不是单纯罗列指标。日频方面，汇率是真实存在的每日新增观测，个股外币净敞口系数来自最近一期财报，属于允许的低频辅助数据；信号由“当日汇率变动×个股敞口”构成，不是沿用旧值或拼接无关行情。截面上，同日汇率冲击对各股财务费用的影响取决于各自的外币货币性资产负债净额、海外收入与成本币种结构及套保比例，因而可以形成同日可比差异。中联重科只是机制的证据来源，不应把范围限定为该公司或工程机械行业；只要公司披露外币敞口和财务费用结构，就可以按同一口径计算。",
+      "generalization": {
+        "core_mechanism": "汇率变动→持有外币净敞口的公司产生汇兑损益→汇兑损益计入财务费用，推高或压低财务费用率→净利率与归母净利润同向承压或改善→盈利预期与估值调整。原文约定：汇兑亏损记为对利润的负向冲击。",
+        "generalized_logic": "把中联重科的汇兑损失个案迁移为所有存在外币货币性敞口或多币种结算的上市公司：个股对同一汇率冲击的盈利敏感度等于其外币净敞口与成本收入币种错配程度。这是对原文机制的合理外推，并非原文已陈述的跨行业事实；原文只证明了工程机械出口企业存在该传导。",
+        "removed_constraints": [
+          "取消‘中联重科’单一主体限制：公司只是机制证据，计算口径可复用于任何披露外币敞口的上市公司",
+          "取消工程机械行业限制：汇兑损益经由财务费用传导，与行业属性无关，只与敞口结构有关",
+          "取消A股、港股等上市地限制：只要有相应的财务披露和汇率数据即可纳入每日有效样本"
+        ],
+        "retained_constraints": [
+          "必须有可计量的外币货币性资产或负债，或存在以外币计价的收入与成本，否则汇兑损益机制不成立",
+          "汇兑损益须计入财务费用并影响经常性净利润；如果被一次性项目、资本化或套保会计完全隔离，则剔除",
+          "保留原文的损益方向约定：汇兑损失为负向、汇兑收益为正向"
+        ],
+        "proxies": [
+          "外币净敞口（外币货币性资产减外币货币性负债）除以总资产：衡量单位汇率变动下的汇兑损益敏感度；局限是仅随财报更新，期内敞口可能漂移，且衍生品对冲未完全披露",
+          "海外收入占比或出口收入占比：作为外币敞口的替代；局限是海外收入未必形成外币净负债，且可能有自然对冲或本地化生产",
+          "历史财务费用中汇兑损益对汇率变动的回归敏感度：衡量已实现敏感度；局限是样本期短，套保政策变化会削弱稳定性",
+          "按公司主要结算币种（美元、欧元等）加权的汇率变动：衡量实际结算结构；局限是币种权重披露不全时需近似，近似误差会影响个股排序"
+        ],
+        "daily_driver": "每日人民币兑美元、欧元等主要结算货币的汇率变动，是每日新增观测；个股外币敞口系数来自最近一期财报，仅作低频辅助，不单独产生信号。",
+        "cross_section": "同一汇率变动日，各股外币净敞口占总资产的比例、外币负债期限结构、海外收入与成本币种错配程度以及套保比例不同，导致汇兑损益对财务费用率和净利率的边际冲击不同，从而形成同日可比的截面强弱差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "国内和海外收入增速及毛利率分化影响综合毛利率；1H26国内收入同比增长12.5%、海外收入同比增长5.1%，国内毛利率同比-2.68ppt、海外毛利率同比+0.21ppt，2Q26综合毛利率同比减少1.6ppt至26.0%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "国内、海外收入增速与分部毛利率通过收入结构影响综合毛利率，再传导至净利率与盈利水平，方向上是成立的投资判断，且各股海外收入占比和分部毛利率之差不同，可以形成截面差异。但核心变量（国内收入增速、海外收入增速、国内毛利率、海外毛利率、海外收入占比）都来自定期报告的分部披露，按季或半年更新；在两次披露之间只能沿用旧值或插值，无法形成每日新增观测。原文也没有论证任何日频价格或订单变量可以独立刻画分部毛利率变化，因此不通过日频检验。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "行业挖机需求持续超预期且出口景气，公司挖机国内和出口销售增速领跑行业，小挖快速上量、百吨级以上超大挖和出口规模排名靠前，支撑挖机业务持续突破。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业挖机销量与出口景气向公司挖机销量、收入和份额传导，是清晰的投资逻辑；各股挖机业务收入占比与出口占比不同，行业销量冲击对各自收入弹性的影响不同，可以形成截面差异。但核心驱动是工程机械协会的月度销量数据，公司层面的挖机销售规模同比披露频率更低；在日频层面只能沿用最近一次月度值，属于机械沿用旧值，不满足每日新增观测要求。用股价或成交量拼接替代行业销量属于无关行情拼接，同样不可接受。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "综合毛利率下降直接拖累净利率和归母净利润；2Q26综合毛利率同比减少1.6ppt至26.0%，净利率同比下降2ppt至8.6%，归母净利润同比减少10.1%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "毛利率下降拖累净利率与归母净利润，方向上支持投资判断，且各股毛利率变动幅度可以横向比较，因此截面构造空间成立。但该链条本质上是同一报告期利润表内的会计分解：综合毛利率、净利率、归母净利润均为定期报告披露的已实现结果，按季更新，披露间隙没有每日新增信息，只能沿用旧值。原文没有提供任何独立的日频领先变量（如产品价格指数、原材料成本指数）来刻画毛利率的每日变化，因此不通过日频检验。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "销售/管理/研发/财务费用率变化影响营业利润率和净利率；2Q26销售费用率同比+1.5ppt、财务费用率同比+5.2ppt，研发费用率同比-1.0ppt、管理费用率同比-0.4ppt，整体费用压力拖累盈利。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销售、管理、研发费用率与财务费用率上升通过营业利润率拖累净利率与归母净利润，是成立的投资判断；各股费用率水平和结构不同，可以形成截面差异。但整体费用率由多项构成，其中销售、管理、研发费用率只有季度披露，没有每日新增来源；财务费用率中的汇兑部分虽可由汇率日频驱动，但那已属于candidate_0001的机制，若只保留该部分则改变了本候选“整体费用压力”的口径，因此本候选不通过日频检验。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "经营性现金流持续改善，2Q26经营性现金流14.85亿元，高于2Q25的10.12亿元，反映现金创造能力增强。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经营性现金流改善反映现金创造能力与财务质量提升（2Q26为14.85亿元，高于2Q25的10.12亿元），可以作为投资判断中的质量维度；各股经营现金流与净利润之比、经营现金流与收入之比不同，可以形成截面差异。但经营性现金流是季度或半年度披露的报表数据，日频层面没有新增观测，只能沿用旧值或按报告期机械摊薄，因此不通过日频检验。原文也未论证任何日频代理（如票据、应收周转）与经营现金流的稳定关系。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "考虑汇兑影响下调2026/2027年归母净利润16.6%/17.2%至50.66/60.48亿元，目标价下调18%至9.0元/8.2元，分别对应32%/30%上行空间，维持跑赢行业评级。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该候选描述的是分析师因汇兑影响下调2026/2027年归母净利润预测、下调目标价并维持评级的结论，以及由目标价反推的上行空间。归母净利润预测值、目标价、P/E和评级都是研究产出或定价结论，不是个股基本面传导机制，也不能作为可独立观测的原始变量；上行空间和评级属于事后结果。原文没有提供新的因果驱动变量可供跨股票复用，因此三项均不成立。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "FXNetExposureShock",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 上一轮 Wind_Mapping 已确认：Wind A 股表索引中没有可关联个股的日频人民币汇率变量，AShareBalanceSheet 也没有外币货币性资产/负债明细，因此无法按原机制计算“每日汇率变动 × 个股外币净敞口/总资产”的截面信号。AShareFinancialExpense 仅提供低频历史汇兑损益或财务费用明细，不能替代日频汇率冲击；若改用海外收入占比等低频替代，会改变原机制且仍缺少真实日频驱动，不能构成合规的日频因子。故如实拒绝，避免仅改名称、窗口或参数重复失败方案。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出完整的投资传导链：汇率变动→汇兑损益（1H26汇兑亏损8.2亿元，去年同期盈利4.4亿元）→财务费用及财务费用率上升（2Q26同比+5.2ppt）→净利率与归母净利润承压→下调2026/2027年盈利预测和目标价。这是基本面投资判断，不是单纯罗列指标。日频方面，汇率是真实存在的每日新增观测，个股外币净敞口系数来自最近一期财报，属于允许的低频辅助数据；信号由“当日汇率变动×个股敞口”构成，不是沿用旧值或拼接无关行情。截面上，同日汇率冲击对各股财务费用的影响取决于各自的外币货币性资产负债净额、海外收入与成本币种结构及套保比例，因而可以形成同日可比差异。中联重科只是机制的证据来源，不应把范围限定为该公司或工程机械行业；只要公司披露外币敞口和财务费用结构，就可以按同一口径计算。",
+          "generalization": {
+            "core_mechanism": "汇率变动→持有外币净敞口的公司产生汇兑损益→汇兑损益计入财务费用，推高或压低财务费用率→净利率与归母净利润同向承压或改善→盈利预期与估值调整。原文约定：汇兑亏损记为对利润的负向冲击。",
+            "generalized_logic": "把中联重科的汇兑损失个案迁移为所有存在外币货币性敞口或多币种结算的上市公司：个股对同一汇率冲击的盈利敏感度等于其外币净敞口与成本收入币种错配程度。这是对原文机制的合理外推，并非原文已陈述的跨行业事实；原文只证明了工程机械出口企业存在该传导。",
+            "removed_constraints": [
+              "取消‘中联重科’单一主体限制：公司只是机制证据，计算口径可复用于任何披露外币敞口的上市公司",
+              "取消工程机械行业限制：汇兑损益经由财务费用传导，与行业属性无关，只与敞口结构有关",
+              "取消A股、港股等上市地限制：只要有相应的财务披露和汇率数据即可纳入每日有效样本"
+            ],
+            "retained_constraints": [
+              "必须有可计量的外币货币性资产或负债，或存在以外币计价的收入与成本，否则汇兑损益机制不成立",
+              "汇兑损益须计入财务费用并影响经常性净利润；如果被一次性项目、资本化或套保会计完全隔离，则剔除",
+              "保留原文的损益方向约定：汇兑损失为负向、汇兑收益为正向"
+            ],
+            "proxies": [
+              "外币净敞口（外币货币性资产减外币货币性负债）除以总资产：衡量单位汇率变动下的汇兑损益敏感度；局限是仅随财报更新，期内敞口可能漂移，且衍生品对冲未完全披露",
+              "海外收入占比或出口收入占比：作为外币敞口的替代；局限是海外收入未必形成外币净负债，且可能有自然对冲或本地化生产",
+              "历史财务费用中汇兑损益对汇率变动的回归敏感度：衡量已实现敏感度；局限是样本期短，套保政策变化会削弱稳定性",
+              "按公司主要结算币种（美元、欧元等）加权的汇率变动：衡量实际结算结构；局限是币种权重披露不全时需近似，近似误差会影响个股排序"
+            ],
+            "daily_driver": "每日人民币兑美元、欧元等主要结算货币的汇率变动，是每日新增观测；个股外币敞口系数来自最近一期财报，仅作低频辅助，不单独产生信号。",
+            "cross_section": "同一汇率变动日，各股外币净敞口占总资产的比例、外币负债期限结构、海外收入与成本币种错配程度以及套保比例不同，导致汇兑损益对财务费用率和净利率的边际冲击不同，从而形成同日可比的截面强弱差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [
+            "补选表 ✓"
+          ],
+          "definition": {
+            "name": "FXNetExposureShock",
+            "entity": "披露外币货币性资产/负债和总资产，且上游提供日频汇率的 A 股股票",
+            "family": "Foreign exchange exposure",
+            "logic": "原文证据显示中联重科1H26汇兑亏损8.2亿元（去年同期盈利4.4亿元），2Q26财务费用率同比+5.2ppt，净利率下降，盈利预测和目标价下调。机制为汇率变动通过外币净敞口产生汇兑损益，计入财务费用，影响净利率和归母净利润。外推到所有披露外币货币性净敞口的股票：同一日汇率冲击下，外币净敞口/总资产越大的公司，单位总资产的汇兑损益冲击越大；净外币资产在人民币升值时受损，净外币负债受益。个股差异来自各自净敞口和总资产，而非共同汇率值。",
+            "formula": "-FX_CHANGE * NET_FX_EXPOSURE / TOTAL_ASSETS",
+            "operators": {},
+            "inputs": {
+              "FX_CHANGE": "人民币兑主要结算货币贸易加权汇率的日对数变动，正值为人民币升值；日频；观察日收盘后可得；缺失保留空",
+              "NET_FX_EXPOSURE": "最近一期已公告财报的外币货币性资产减外币货币性负债，人民币金额；低频；按公告日可得；缺失保留空",
+              "TOTAL_ASSETS": "同一报告期总资产，人民币金额；低频；按公告日可得；缺失保留空"
+            },
+            "daily_update_variables": [
+              "FX_CHANGE"
+            ],
+            "daily_change_mechanism": "每日FX_CHANGE变化直接改变信号；NET_FX_EXPOSURE和TOTAL_ASSETS在两次财报间不变，但每日汇率变动仍改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；FX_CHANGE为观察日当日变动；NET_FX_EXPOSURE和TOTAL_ASSETS取观察日之前最近一期已公告财报，持有至下一期公告；2020-01-01前不读取，窗口不足保留缺失。",
+            "comparison": "同日横截面比较单位总资产的外币重估损益；正值表示汇率变动对利润为正，负值为负；不设行业或指数基准。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只证明中联重科个案；本因子将机制外推至所有披露外币货币性净敞口的 A 股，属于研究约定。",
+              "日频汇率不在 Wind A 股表索引中，需外部日频定盘价；若上游未提供，因子缺失。",
+              "外币净敞口取最近一期已公告财报，按公告日对齐，无前视；未披露则缺失，不插值。",
+              "总资产与净敞口同一报告期；缺失则缺失。",
+              "未建模套保和自然对冲；若对冲充分，信号被高估。",
+              "汇率变动用人民币贸易加权或美元兑人民币作为共同冲击；个股差异来自净敞口/总资产。",
+              "汇兑损益计入财务费用并影响经常性利润；若被资本化或一次性项目隔离，机制减弱。",
+              "2020-01-01前数据不读取；上市不足或财报缺失保留空。",
+              "不将海外收入占比作为替代，因为其对应收入翻译机制而非财务费用汇兑损益机制。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareBalanceSheet",
+                "requirements": [
+                  "按观察日最近一期已公告财报取总资产、外币货币性资产、外币货币性负债；外币净敞口=外币货币性资产-外币货币性负债；缺失保留空，不插值"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "ed9cc318fa8bb5d5ee2e0e7a491c5a62dbbff6ccc653b0db3bea054d6628bc80"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "缺少定义所需的日频汇率变量 FX_CHANGE 对应的 A 股业务表字段；候选表 AShareBalanceSheet 不提供人民币贸易加权汇率或美元兑人民币等日频汇率定盘价，且不能用低频财务字段替代。",
+                "缺少外币货币性资产字段；AShareBalanceSheet 仅有 monetary_cap（货币资金）等本币或总额口径字段，无法按外币货币性资产口径取值。",
+                "缺少外币货币性负债字段，无法重建 NET_FX_EXPOSURE = 外币货币性资产 - 外币货币性负债。",
+                "虽然 AShareBalanceSheet 提供 tot_assets、report_period、ann_dt 等字段，但缺少外币净敞口必要明细，故无法按同一报告期、按公告日对齐计算该因子。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少定义所需的日频汇率变量 FX_CHANGE 对应的 A 股业务表字段；候选表 AShareBalanceSheet 不提供人民币贸易加权汇率或美元兑人民币等日频汇率定盘价，且不能用低频财务字段替代。；缺少外币货币性资产字段；AShareBalanceSheet 仅有 monetary_cap（货币资金）等本币或总额口径字段，无法按外币货币性资产口径取值。；缺少外币货币性负债字段，无法重建 NET_FX_EXPOSURE = 外币货币性资产 - 外币货币性负债。；虽然 AShareBalanceSheet 提供 tot_assets、report_period、ann_dt 等字段，但缺少外币净敞口必要明细，故无法按同一报告期、按公告日对齐计算该因子。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareBalanceSheet",
+              "requirements": [
+                "按观察日之前最近一期已公告财报取同一报告期的总资产（TOTAL_ASSETS）及报告期、公告日，按公告日对齐，缺失保留空不插值",
+                "核查表内是否披露外币货币性资产、外币货币性负债或外币项目明细，用于计算 NET_FX_EXPOSURE=外币货币性资产-外币货币性负债；若未披露则保留该表供核实总资产分母与敞口来源"
+              ]
+            },
+            {
+              "table": "AShareFinancialExpense",
+              "requirements": [
+                "按同一报告期和公告日取汇兑损益、财务费用及明细，用于核实汇率变动经财务费用影响利润的传导口径",
+                "作为汇兑损益和财务费用明细的核验/辅助数据，不替代 NET_FX_EXPOSURE 变量定义"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少定义所需的日频汇率驱动变量 FX_CHANGE：候选表 AShareBalanceSheet、AShareFinancialExpense 均不提供人民币贸易加权汇率或美元兑人民币等日频汇率定盘价字段，也不提供可关联 A 股证券标识的日频汇率观测；不能用财务费用中的汇兑损益历史值或低频财务字段替代日频汇率变动。",
+              "缺少外币货币性资产字段：AShareBalanceSheet 仅有 monetary_cap（货币资金）、cash_deposits_central_bank、time_deposits 等本币或总额口径字段，未提供按外币货币性资产口径拆分的明细，无法构建 NET_FX_EXPOSURE 的资产端。",
+              "缺少外币货币性负债字段：AShareBalanceSheet 的 st_borrow、lt_borrow、notes_payable、bonds_payable 等均为总额口径负债科目，未提供外币货币性负债明细，无法构建 NET_FX_EXPOSURE = 外币货币性资产 - 外币货币性负债。",
+              "AShareBalanceSheet 虽提供 tot_assets、report_period、ann_dt、actual_ann_dt、statement_type 等可用于总资产分母及按公告日对齐的字段，但 NET_FX_EXPOSURE 必要明细缺失，无法按同一报告期、按公告日对齐重建公式，故不单独映射部分字段。",
+              "AShareFinancialExpense 仅提供汇兑损益、利息支出、手续费等财务费用明细，可作为传导口径的核验辅助，但不包含外币货币性资产/负债存量口径，不能替代 NET_FX_EXPOSURE，且缺少日频汇率输入，无法用于本因子计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少定义所需的日频汇率驱动变量 FX_CHANGE：候选表 AShareBalanceSheet、AShareFinancialExpense 均不提供人民币贸易加权汇率或美元兑人民币等日频汇率定盘价字段，也不提供可关联 A 股证券标识的日频汇率观测；不能用财务费用中的汇兑损益历史值或低频财务字段替代日频汇率变动。；缺少外币货币性资产字段：AShareBalanceSheet 仅有 monetary_cap（货币资金）、cash_deposits_central_bank、time_deposits 等本币或总额口径字段，未提供按外币货币性资产口径拆分的明细，无法构建 NET_FX_EXPOSURE 的资产端。；缺少外币货币性负债字段：AShareBalanceSheet 的 st_borrow、lt_borrow、notes_payable、bonds_payable 等均为总额口径负债科目，未提供外币货币性负债明细，无法构建 NET_FX_EXPOSURE = 外币货币性资产 - 外币货币性负债。；AShareBalanceSheet 虽提供 tot_assets、report_period、ann_dt、actual_ann_dt、statement_type 等可用于总资产分母及按公告日对齐的字段，但 NET_FX_EXPOSURE 必要明细缺失，无法按同一报告期、按公告日对齐重建公式，故不单独映射部分字段。；AShareFinancialExpense 仅提供汇兑损益、利息支出、手续费等财务费用明细，可作为传导口径的核验辅助，但不包含外币货币性资产/负债存量口径，不能替代 NET_FX_EXPOSURE，且缺少日频汇率输入，无法用于本因子计算。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 上一轮 Wind_Mapping 已确认：Wind A 股表索引中没有可关联个股的日频人民币汇率变量，AShareBalanceSheet 也没有外币货币性资产/负债明细，因此无法按原机制计算“每日汇率变动 × 个股外币净敞口/总资产”的截面信号。AShareFinancialExpense 仅提供低频历史汇兑损益或财务费用明细，不能替代日频汇率冲击；若改用海外收入占比等低频替代，会改变原机制且仍缺少真实日频驱动，不能构成合规的日频因子。故如实拒绝，避免仅改名称、窗口或参数重复失败方案。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "05f6fae7bec8e57fe891d70dbde1e048dc5efb09ebf59950f06a7cc4ab2a85e8",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T081844_247191Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "05f6fae7bec8e57fe891d70dbde1e048dc5efb09ebf59950f06a7cc4ab2a85e8",
+    "source_line_count": 481,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 2,
+    "Quantify": 2,
+    "Wind_Mapping": 2,
+    "Python_Generation": 0,
+    "Semantic_Review": 0,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "6_399688_1788213861000_8129000072274624413.md",
+  "source_index": 356
+}

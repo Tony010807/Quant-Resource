@@ -1,0 +1,85 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  6_399853_1788252469000_4102825900162418063.md
+研报编号  417 / 500
+开始时间  2026-12-19 17:52:29
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[17:52:29] 原文读取完成  15,334 字符（全文读取）
+[17:53:43] Discover  进入审核 10 个
+[17:55:59] Generalize_Review  审核通过 4 个
+[17:57:37] Quantify  完成量化 1 个
+
+最终因子
+  01. IndustryRelativePS
+
+  [阶段耗时] 一、投资逻辑挖掘  308.37 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+[Wind 字段目录] 1 个因子，4 张表，103 个字段
+[Wind 字段目录] 1 个因子，4 张表，164 个字段
+[Wind 字段目录] 1 个因子，4 张表，184 个字段
+
+  [通过] IndustryRelativePS
+         → AShareCapitalization、AShareEODPrices、AShareIncome、AShareIndustriesClass
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  IndustryRelativePS
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareCapitalization、AShareTTMHistory、AShareIndustriesClass
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 resolves the Oracle precheck failure ORA-00942 by replacing the unavailable AShareTTMHistory physical source with AShareTTMAndMRQ for TTM revenue. The factor name, candidate ID, economic mechanism, formula, industry-median comparison, and low-frequency alignment rules are retained; only the physical implementation path for TTM revenue changes.
+      候选表：AShareEODPrices、AShareCapitalization、AShareTTMAndMRQ、AShareIndustriesClass
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareTTMAndMRQ 缺少公告日期（ann_dt）字段，无法按最新披露可得时点对齐 TTM_REVENUE；opdate 是更新日期，不能替代公告日。
+      补选后：AShareEODPrices、AShareCapitalization、AShareIncome、AShareIndustriesClass
+    补选表 ✓ → Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 175.59 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] IndustryRelativePS
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] IndustryRelativePS  审核回复格式  ReviewBlocked: RD-Agent 审核回复格式无法识别，未放行
+  因子耗时  235.99 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  236.02 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 4  量化 1
+  代码生成    保存 0  跳过 0  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 96,211  输出 107,429  合计 203,640
+  总耗时      719.99 秒
+================================================================

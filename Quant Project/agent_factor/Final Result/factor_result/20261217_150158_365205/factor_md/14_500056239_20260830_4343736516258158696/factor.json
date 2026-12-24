@@ -1,0 +1,622 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 3,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 4,
+    "started": 1797503107.279361,
+    "tokens": "输入 305,327  输出 264,503  合计 569,830"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "科锐国际招聘业务（猎头、RPO）",
+      "mechanism": "原文判断招聘业务边际改善明显：猎头/RPO收入增速高于灵活用工，且毛利率显著更高；猎头毛利率同比+8.6pp至37.7%、RPO毛利率42.8%，高毛利招聘业务占比提升带动整体毛利率和盈利改善。",
+      "causal_chain": "企业招聘需求回暖/招聘效率提升→猎头与RPO收入增长（26H1猎头+23.3%、RPO+40.1%）→高毛利业务收入占比上升（猎头毛利率37.7%、RPO 42.8% vs 灵活用工4.1%）→整体毛利率和净利率改善→盈利增长与估值修复。",
+      "observable_variables": [
+        "猎头业务收入及同比增速",
+        "RPO业务收入及同比增速",
+        "灵活用工业务收入及同比增速",
+        "猎头业务毛利率",
+        "RPO业务毛利率",
+        "灵活用工业务毛利率",
+        "各业务收入占比",
+        "整体毛利率",
+        "归母净利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s5"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以自然语言给出完整链条：招聘业务效率提升带动毛利率改善——猎头/RPO收入增速（+23.3%/+40.1%）高于灵活用工（+14.8%），且分部毛利率37.7%/42.8%远高于灵活用工4.1%，高毛利业务收入占比上升推动整体毛利率与净利率改善，属可检验的投资传导。案例公司只是证据来源，可替换为任何同时经营高、低毛利业务且披露分部收入与分部毛利率的公司。日频端可由行业招聘需求的高频代理（在线招聘职位发布量、PMI从业人员分项等）刻画“招聘需求回暖”这一环，个股以招聘类收入占比作为敞口形成同日可比差异；分部结构数据按披露日更新，仅作低频辅助，不作为唯一日频来源。",
+      "generalization": {
+        "core_mechanism": "企业招聘需求回暖→猎头/RPO等高毛利招聘业务收入增速快于低毛利灵活用工→高毛利业务收入占比上升→综合毛利率与净利率改善→盈利增长与估值修复",
+        "generalized_logic": "把“科锐国际26H1分部结构改善”抽象为通用规则：凡披露业务线收入与业务线毛利率、且同时经营高毛利与低毛利业务的公司，均可计算高毛利业务收入占比变化及其毛利率溢价，占比上升幅度越大、溢价越高，综合毛利率改善弹性越大。不限定人力资源服务行业，也不限定A股。",
+        "removed_constraints": [
+          "解除科锐国际单一公司限制，公司只是机制的证据来源",
+          "解除人力资源服务行业标签，机制本质是业务结构变化对综合毛利率的加权影响",
+          "解除26H1这一特定报告期，改为按各公司披露日滚动更新",
+          "解除中资/A股范围限制，具备分部披露的市场均可"
+        ],
+        "retained_constraints": [
+          "必须能获得业务线（分部）收入与分部毛利率，否则无法计算结构变化",
+          "公司必须同时存在高毛利与低毛利业务，毛利率差异真实存在是机制前提",
+          "“招聘需求回暖”必须能被外生需求冲击识别，不能由公司自身提价解释"
+        ],
+        "proxies": [
+          "行业招聘需求高频指数（在线招聘职位发布量、招聘平台岗位数、PMI从业人员分项）作为需求回暖的日频代理，捕捉链条第一环；局限：只覆盖收入端需求，无法直接观测毛利率，且在招聘需求由AI替代等结构性因素驱动时会误判",
+          "个股招聘类业务收入占比（最近披露值）作为敞口权重；局限：低频，结构可能在两次披露间变化",
+          "分部毛利率溢价（高毛利业务毛利率减灵活用工毛利率）作为弹性系数；局限：依赖半年报/年报披露口径一致性"
+        ],
+        "daily_driver": "每日新增的行业招聘需求高频指标变化（职位发布量、从业人员分项等），叠加个股在披露日更新的分部收入占比与分部毛利率",
+        "cross_section": "各公司高毛利招聘类业务收入占比、高毛利与低毛利业务之间的毛利率溢价不同，对同一招聘需求回暖冲击的毛利率改善弹性不同，形成同日可比差异"
+      }
+    },
+    {
+      "entity": "科锐国际灵活用工业务及外包在岗人数",
+      "mechanism": "原文判断外包人数延续增长、研发岗占比继续提升：外包在岗人数为灵活用工收入提供量的支撑，技术研发岗位占比提升优化人员结构，可能提升服务附加值和收入质量。",
+      "causal_chain": "企业灵活用工需求增加→外包在岗人数增长（26H1 5.4万余人，同比+9.1%）→灵活用工营收增长（26H1 +14.8%）→收入韧性；技术研发岗位占比升至72.2%（同比+1.4pp）→高附加值岗位占比提升→毛利率/单价改善。",
+      "observable_variables": [
+        "外包在岗人数",
+        "外包在岗人数同比增速",
+        "技术研发岗位在职人员结构占比",
+        "灵活用工业务收入及同比增速",
+        "灵活用工业务毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s6"
+        },
+        {
+          "source_id": "report_s7"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将外包在岗人数5.4万余人（同比+9.1%）与灵活用工收入+14.8%并列，并把技术研发岗位占比升至72.2%与盈利能力优化放在同一论证段落，构成“人数规模支撑收入、岗位结构提升附加值”的传导。该机制不依赖科锐国际专属事实，可换为任何按人头计费、披露在岗/派遣人数与岗位结构的人力资源或外包服务公司。日频端用行业用工需求高频代理刻画需求边际，人数与岗位结构按披露日更新作辅助；各公司在岗人数增速、高附加值岗位占比和灵活用工收入占比不同，可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "企业灵活用工需求上升→外包在岗人数增长→灵活用工收入增长；技术研发等高附加值岗位占比提升→服务单价与毛利率改善",
+        "generalized_logic": "把案例抽象为“人头规模×岗位结构”的两段机制：在岗人数增速刻画收入量的韧性，高附加值岗位占比刻画收入质量与毛利率方向。适用于任何以派驻/外包人头计费、披露在岗人数或岗位结构的公司，不限定行业与市场；岗位结构对毛利率的传导在原文仅为“可能”，应作为弱假设并单独检验。",
+        "removed_constraints": [
+          "解除科锐国际单一公司限制",
+          "解除26H1报告期限制，改为按披露日滚动",
+          "解除人力资源服务行业标签，按人头计费的外包/派遣/驻场服务公司均适用"
+        ],
+        "retained_constraints": [
+          "必须披露在岗人数或等价的派驻人员规模，否则失去“量”的可观测基础",
+          "收入须与人数高度相关（按人头计费模式），若为项目制或成果计费则人数与收入脱钩",
+          "岗位结构数据须与毛利率口径可对应，否则结构升级只是描述"
+        ],
+        "proxies": [
+          "PMI从业人员分项、制造业与蓝领招聘职位发布指数作为用工需求日频代理；局限：偏宏观、月度或周度，不能精确对应单个公司订单",
+          "在岗人数同比增速与高附加值岗位占比（最近披露值）作为个股敞口；局限：季度/半年度更新，频率低",
+          "灵活用工业务收入占比作为收入弹性权重；局限：占比变化可能由并购而非内生需求驱动"
+        ],
+        "daily_driver": "每日新增的行业用工需求高频指标（职位发布量、从业人员分项）变化，配合披露日更新的在岗人数增速与岗位结构占比",
+        "cross_section": "各公司灵活用工收入占比、在岗人数增速、高附加值岗位占比不同，对同一用工需求冲击的收入与毛利率弹性不同"
+      }
+    },
+    {
+      "entity": "宏观经济与企业用工需求",
+      "mechanism": "原文风险提示宏观经济波动、企业用工需求波动会影响招聘及灵活用工业务收入，是业绩风险来源。",
+      "causal_chain": "宏观下行/企业用工需求下降→猎头、RPO、灵活用工需求减少→营收和利润承压；若用工需求回暖则业务修复。",
+      "observable_variables": [
+        "宏观经济指标",
+        "企业用工需求",
+        "招聘业务收入同比增速",
+        "灵活用工业务收入同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s6"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文风险提示明确“宏观经济波动、企业用工需求波动”会影响招聘及灵活用工业务收入，反向即用工需求回暖→猎头/RPO/灵活用工需求修复→营收与利润改善，这是有经济机制的暴露度逻辑，不依赖科锐国际专属事实。行业用工需求存在月度到周/日频代理（PMI从业人员分项、在线招聘职位发布量、招聘平台岗位数），个股以招聘与灵活用工收入占比作为敞口权重，可构造“共同需求冲击×个股敞口”的同日截面差异，符合“从个股对共同冲击的不同敞口推断推广方向”。需注意原文是风险提示而非正向推荐，反向使用属审核方推广假设，应标注。",
+      "generalization": {
+        "core_mechanism": "宏观与企业用工需求变化→招聘、RPO与灵活用工服务需求→人力资源服务类公司收入与盈利同向变化",
+        "generalized_logic": "把“需求波动是风险来源”反转为暴露度规则：对用工需求敏感度高的公司，在需求上行期收入弹性更大、下行期承压更明显。适用于任何收入与用工需求高度相关的公司（人力资源服务、招聘平台、外包与派遣服务），以行业需求高频指标作为冲击、个股业务占比作为暴露，不限定市场与行业。",
+        "removed_constraints": [
+          "解除科锐国际单一公司限制",
+          "解除人力资源服务行业标签，按“收入对用工需求的敞口”筛选对象",
+          "解除26H1报告期限制，改为按日频/周频滚动"
+        ],
+        "retained_constraints": [
+          "用工需求冲击必须是外生的宏观或行业冲击，不能被公司自身行为解释",
+          "必须能识别公司收入对用工需求的敞口（招聘/灵活用工收入占比），否则无法形成截面差异",
+          "原文为风险提示，反向使用需明确标注为推广假设"
+        ],
+        "proxies": [
+          "PMI从业人员分项（月度）作为用工需求方向代理；局限：月度非日频、偏制造业",
+          "在线招聘职位发布量/招聘平台岗位数（日或周频）作为需求高频代理；局限：第三方覆盖与口径不稳定，行业代表性偏差",
+          "个股招聘与灵活用工收入占比作为敞口权重；局限：低频披露，敞口可能在两次披露间变化"
+        ],
+        "daily_driver": "每日/每周新增的招聘职位发布量与用工需求指标变化，反映企业招聘意愿的边际变化",
+        "cross_section": "各公司招聘、RPO与灵活用工收入占比不同，对同一用工需求冲击的收入与利润弹性不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文判断AI赋能禾蛙平台经营数据高增长，AI产品矩阵完善（Team Agent、Mira Day）并赋能各业务线，有望带动技术服务收入高增与盈利水平改善，降本增效仍有空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文对AI的表述为“有望带动”“降本增效或仍有空间”，属方向性展望。“禾蛙平台经营数据”“AI产品落地/孵化（Team Agent、Mira Day）”没有公开、结构化、可每日新增的观测来源，只能依赖公告事件与非结构化文本，无法构造与机制直接相关的日频信号；“有望”式表述也无法形成可检验的超预期刻画。截面层面，技术服务收入仅0.5亿元（占营收约0.6%），且AI赋能是否落地高度公司专属，难以形成同日可比的个股差异。故仅经济机制方向成立，日频与截面两项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文判断国内业务表现优于海外：国内营收同增15.3%至67.6亿元，高于港澳台及海外营收同增12.0%，国内需求韧性支撑整体增长。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文只陈述国内营收同增15.3%、高于海外12.0%，是分部增速的比较性描述，没有给出地区需求差异的来源，也没有论证“国内占比提升→整体增长/盈利”的独立传导（在加权平均意义下近乎恒等，不构成超额收益来源）。“国内优于海外”本身不是投资判断到传导机制的链条。日频端，地区分部收入仅半年披露，地区需求也没有可归因到个股的日频来源；截面端虽各公司国内外占比不同，但原文未论证地区冲击的驱动，无法据此构造有经济依据的差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文判断盈利能力小幅优化：销售/管理/研发费用率同比下降，收入增长摊薄费用，归母/扣非净利率同比提升，经营杠杆释放利润弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文“盈利能力小幅优化”配合销售/管理/研发费用率同比下降（1.0%/1.6%/0.4%，同比-0.3/-0.2/+0.0pp）与归母/扣非净利率同比+0.1/+0.1pp，支持“收入增长摊薄费用→净利率提升→利润增速快于营收”的经营杠杆链条，且扣非归母+25.8%高于营收+14.8%，机制成立。但费用率与净利率只有季度/半年度披露，费用管控的边际变化没有日频来源，公司级收入也无日频数据；若改用分析师预测修正，则属于预期修正这一不同机制，不能冒充本机制的直接观测。故日频一项不成立。截面端各公司费用率水平与收入增速不同，计算规则可复用。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文判断Q2扣非与归母增速差异源于政府补贴与去年同期确认时点差异：归母净利润同比-13.3%而扣非归母+47.4%，扣非指标更能反映经营改善，补贴时点造成表观利润扰动。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文只是对26Q2归母净利润同比-13.3%与扣非归母+47.4%的差异做归因（政府补贴与去年同期确认时点不同），属于对报表数据的解释，并未论证“扣非与归母背离可预测收益”或“市场会误读表观利润”。政府补贴金额与确认时点不可从公开日频数据观测，非经常性损益项目滞后且不可预期，无法构造与机制直接相关的每日新增观测；截面构造也只能得到季报口径的非经常性损益比率，缺乏原文论证的投资含义。故三项均不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文判断公司业绩增长韧性凸显，参考可比公司给予26年18xPE：预计26-28年归母净利润3.6/4.2/4.9亿元，对应PE 11.0/9.4/8.1x，增长韧性带来估值重估和合理价值33.01元。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "候选内容为盈利预测、18xPE目标估值、合理价值33.01元与“买入”评级，属分析师研究约定与评级结论，不是“投资判断→传导机制→可观测变量→预期投资含义”的因果链。PE倍数是案例公司专属的估值常数，换到其他股票没有通用选择规则；盈利预测本身是模型输出而非原始变量。不构成投资逻辑因子。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文风险提示AI产品布局不及预期，可能使技术服务收入高增和降本增效无法兑现，影响盈利改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "与candidate_0003同源：原文只说“AI产品布局不及预期”是风险，反向即“AI落地顺利→技术服务收入高增、降本增效”。方向上有经济机制，但AI产品落地进度、禾蛙平台经营数据均无公开日频结构化观测，只能依赖公告事件；且原文未给出AI投入与费用节约之间的可量化对应关系，无法构造与机制直接相关的每日新增观测。截面端AI落地属公司专属事件，技术服务收入占比极低，难以形成有依据的同日可比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文数据显示灵活用工收入占比高且毛利率仅4.1%（同比-0.4pp），即使猎头/RPO毛利率改善，整体毛利率仅小幅提升（26H1 +0.04pp）且26Q2同比下降0.1pp，低毛利业务结构对整体盈利弹性形成稀释。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "机制方向成立：低毛利灵活用工收入占比高且毛利率仅4.1%（同比-0.4pp），会稀释猎头/RPO毛利率改善，整体毛利率26H1仅+0.04pp、26Q2同比-0.1pp，说明盈利弹性取决于收入结构优化程度，这是有经济依据的结构稀释逻辑，可复用为“高毛利业务占比×毛利率溢价”的通用规则。但该机制的核心变量是分部收入占比与分部毛利率的静态结构，只有半年报/年报披露，没有可刻画结构变化的每日新增观测；行业需求类高频代理只能刻画收入总量，不能反映结构占比变动。故日频一项不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0011",
+      "mechanism": "财务预测表显示营收和归母净利润增长，但经营活动现金流净额显著低于净利润（2026E 83 vs 归母361；2027E 59 vs 423），营运资金变动持续为负，应收及预付上升；盈利增长伴随营运资金占用扩大，若回款或客户账期恶化，现金流和盈利质量承压。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "候选机制（收入扩张→应收及预付与营运资金占用上升→经营现金流净额低于净利润→盈利质量下降→估值折价）是审核方从报表数字自行推导的。原文仅有资产负债表与现金流量表的数字列示，没有任何自然语言论证“经营现金流低于净利润”的投资含义或定价后果，属于“仅出现指标名与数字”的情形，不得据此补造应计质量机制。数据层面，应收、营运资金变动、经营现金流均为定期报告口径，没有每日新增观测来源。截面端“净利润减经营现金流”类指标技术上可复用于具备财报数据的股票，但机制缺乏原文依据，不予采纳。"
+    },
+    {
+      "status": "rejected",
+      "stage": "quantify",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文风险提示宏观经济波动、企业用工需求波动会影响招聘及灵活用工业务收入，是业绩风险来源。",
+      "reason": "原文仅将宏观经济与企业用工需求波动列为风险提示，未形成可检验的正向收益判断；其需求冲击敞口与candidate_0001、candidate_0002使用的同一日频需求代理重复，单独构造会变成同一机制的暴露度变体。若强行反向使用，需额外假设风险提示可转为正向信号，依据不足。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文风险提示明确“宏观经济波动、企业用工需求波动”会影响招聘及灵活用工业务收入，反向即用工需求回暖→猎头/RPO/灵活用工需求修复→营收与利润改善，这是有经济机制的暴露度逻辑，不依赖科锐国际专属事实。行业用工需求存在月度到周/日频代理（PMI从业人员分项、在线招聘职位发布量、招聘平台岗位数），个股以招聘与灵活用工收入占比作为敞口权重，可构造“共同需求冲击×个股敞口”的同日截面差异，符合“从个股对共同冲击的不同敞口推断推广方向”。需注意原文是风险提示而非正向推荐，反向使用属审核方推广假设，应标注。",
+          "generalization": {
+            "core_mechanism": "宏观与企业用工需求变化→招聘、RPO与灵活用工服务需求→人力资源服务类公司收入与盈利同向变化",
+            "generalized_logic": "把“需求波动是风险来源”反转为暴露度规则：对用工需求敏感度高的公司，在需求上行期收入弹性更大、下行期承压更明显。适用于任何收入与用工需求高度相关的公司（人力资源服务、招聘平台、外包与派遣服务），以行业需求高频指标作为冲击、个股业务占比作为暴露，不限定市场与行业。",
+            "removed_constraints": [
+              "解除科锐国际单一公司限制",
+              "解除人力资源服务行业标签，按“收入对用工需求的敞口”筛选对象",
+              "解除26H1报告期限制，改为按日频/周频滚动"
+            ],
+            "retained_constraints": [
+              "用工需求冲击必须是外生的宏观或行业冲击，不能被公司自身行为解释",
+              "必须能识别公司收入对用工需求的敞口（招聘/灵活用工收入占比），否则无法形成截面差异",
+              "原文为风险提示，反向使用需明确标注为推广假设"
+            ],
+            "proxies": [
+              "PMI从业人员分项（月度）作为用工需求方向代理；局限：月度非日频、偏制造业",
+              "在线招聘职位发布量/招聘平台岗位数（日或周频）作为需求高频代理；局限：第三方覆盖与口径不稳定，行业代表性偏差",
+              "个股招聘与灵活用工收入占比作为敞口权重；局限：低频披露，敞口可能在两次披露间变化"
+            ],
+            "daily_driver": "每日/每周新增的招聘职位发布量与用工需求指标变化，反映企业招聘意愿的边际变化",
+            "cross_section": "各公司招聘、RPO与灵活用工收入占比不同，对同一用工需求冲击的收入与利润弹性不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "name": "StaffingHeadcountQualityDemandElasticity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在不改变原文机制的前提下构造日频截面因子。原文核心依赖外包/派遣在岗人数、其同比增速、高附加值/技术研发岗位占比及灵活用工需求边际变化；Wind 目录中没有可映射的外包/派遣在岗人数、同口径上年同期人数、高附加值岗位占比或日频行业招聘需求指数。AShareIntroduction 的员工总数不能替代外包在岗人数，研发费用或员工薪酬也不能替代岗位结构占比。若仅用低频披露值构造信号，则信号只在公告日更新、其余交易日沿用旧值，缺少与原文机制直接相关的真实日频观测参与计算；若引入日行情、资金流或行业收益等日频变量，则会把机制替换为市场动量/资金流或行业轮动，不符合原文“人数规模支撑收入、岗位结构提升附加值”的传导逻辑。因此本轮不输出强凑定义。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将外包在岗人数5.4万余人（同比+9.1%）与灵活用工收入+14.8%并列，并把技术研发岗位占比升至72.2%与盈利能力优化放在同一论证段落，构成“人数规模支撑收入、岗位结构提升附加值”的传导。该机制不依赖科锐国际专属事实，可换为任何按人头计费、披露在岗/派遣人数与岗位结构的人力资源或外包服务公司。日频端用行业用工需求高频代理刻画需求边际，人数与岗位结构按披露日更新作辅助；各公司在岗人数增速、高附加值岗位占比和灵活用工收入占比不同，可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "企业灵活用工需求上升→外包在岗人数增长→灵活用工收入增长；技术研发等高附加值岗位占比提升→服务单价与毛利率改善",
+            "generalized_logic": "把案例抽象为“人头规模×岗位结构”的两段机制：在岗人数增速刻画收入量的韧性，高附加值岗位占比刻画收入质量与毛利率方向。适用于任何以派驻/外包人头计费、披露在岗人数或岗位结构的公司，不限定行业与市场；岗位结构对毛利率的传导在原文仅为“可能”，应作为弱假设并单独检验。",
+            "removed_constraints": [
+              "解除科锐国际单一公司限制",
+              "解除26H1报告期限制，改为按披露日滚动",
+              "解除人力资源服务行业标签，按人头计费的外包/派遣/驻场服务公司均适用"
+            ],
+            "retained_constraints": [
+              "必须披露在岗人数或等价的派驻人员规模，否则失去“量”的可观测基础",
+              "收入须与人数高度相关（按人头计费模式），若为项目制或成果计费则人数与收入脱钩",
+              "岗位结构数据须与毛利率口径可对应，否则结构升级只是描述"
+            ],
+            "proxies": [
+              "PMI从业人员分项、制造业与蓝领招聘职位发布指数作为用工需求日频代理；局限：偏宏观、月度或周度，不能精确对应单个公司订单",
+              "在岗人数同比增速与高附加值岗位占比（最近披露值）作为个股敞口；局限：季度/半年度更新，频率低",
+              "灵活用工业务收入占比作为收入弹性权重；局限：占比变化可能由并购而非内生需求驱动"
+            ],
+            "daily_driver": "每日新增的行业用工需求高频指标（职位发布量、从业人员分项）变化，配合披露日更新的在岗人数增速与岗位结构占比",
+            "cross_section": "各公司灵活用工收入占比、在岗人数增速、高附加值岗位占比不同，对同一用工需求冲击的收入与毛利率弹性不同"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "StaffingHeadcountQualityDemandElasticity",
+            "entity": "披露外包/派遣在岗人数及高附加值岗位占比、且当日有行业招聘需求指数观测的A股股票",
+            "family": "StaffingHeadcountQuality",
+            "logic": "原文判断企业灵活用工需求增加时，外包在岗人数增长为灵活用工收入提供量的支撑；技术研发等高附加值岗位占比提升可优化人员结构并改善服务附加值和收入质量。日频行业用工需求指数刻画需求边际变化；个股在岗人数同比增速与高附加值岗位占比变化刻画同一冲击下不同公司的收入韧性和结构改善弹性。个股差异来自各公司自身人数增速、岗位结构和披露口径，而非固定公司或行业名单。",
+            "formula": "((OUTSOURCING_HEADCOUNT / OUTSOURCING_HEADCOUNT_PRIOR_YEAR) - 1) * (HIGH_VALUE_JOB_SHARE - HIGH_VALUE_JOB_SHARE_PRIOR_YEAR) * (DEMAND_INDEX / DELAY(DEMAND_INDEX, 1) - 1)",
+            "operators": {
+              "DELAY": "对公共日频序列DEMAND_INDEX取前一A股交易日值；不分组；min_periods=2；前一交易日缺失则结果缺失；不插值、不回填。"
+            },
+            "inputs": {
+              "OUTSOURCING_HEADCOUNT": "每只股票最近公告的外包/派遣在岗人数；人；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "OUTSOURCING_HEADCOUNT_PRIOR_YEAR": "上年同期同口径外包/派遣在岗人数；人；低频；按观察日可得的上年同期快照对齐；缺失则缺失。",
+              "HIGH_VALUE_JOB_SHARE": "最近公告的高附加值或技术研发岗位在职人员占比；小数；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "HIGH_VALUE_JOB_SHARE_PRIOR_YEAR": "上年同期同口径高附加值或技术研发岗位占比；小数；低频；按观察日可得的上年同期快照对齐；缺失则缺失。",
+              "DEMAND_INDEX": "行业招聘需求日频指数，如在线招聘职位发布量或等价日频招聘需求指数；指数点/无量纲；日频；每个A股交易日可得；缺失或前一交易日缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "DEMAND_INDEX"
+            ],
+            "daily_change_mechanism": "每日新增的DEMAND_INDEX观测通过DEMAND_INDEX/DELAY(DEMAND_INDEX,1)-1进入公式，改变同一股票信号值；在岗人数、岗位占比及上年同期快照仅在公告日更新，其余交易日沿用最近可得版本。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；观察日为A股交易日；在岗人数、岗位占比和上年同期快照取观察日已公告的最新报告期同口径数据；DEMAND_INDEX取当日值，DELAY为前一交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "每个交易日对具备完整数据的股票按因子值横截面排序；因子值越高表示在岗人数增长与高附加值岗位占比改善对当日用工需求正向冲击的弹性越大，预期收益越高；并列按股票代码稳定排序，不设固定股票池。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频用工需求指数，采用第三方或行业在线招聘职位发布量等日频指数作为企业用工需求边际变化的代理；该指数为行业共同冲击，个股差异来自人数增速和岗位结构。",
+              "高附加值岗位占比按原文技术研发岗位占比口径理解；若公司披露口径不同，需映射到高附加值或技术研发岗位占比，无法映射则缺失。",
+              "在岗人数、岗位占比和上年同期快照按公告日实际可得版本对齐，不使用最新修正值回填；仅披露当期水平而无上年同期时缺失。",
+              "人数与收入按人头计费模式相关是机制前提；项目制或成果计费公司不适用，若无法识别则缺失。",
+              "DEMAND_INDEX缺失或前一交易日缺失时因子缺失，不插值、不填充。",
+              "2020-01-01之前原始记录不读取；上市或披露窗口不足时保留缺失。",
+              "因子为日频截面研究信号，不构成收益保证。"
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "aa671c8bbfe801e916d6d94c52dd2276631475ee0825cd4ad445ee1c01453d5f"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "DEMAND_INDEX：完整 wind_catalog 中未找到可映射的日频行业招聘需求指数（如在线招聘职位发布量或等价日频指数）字段；该类变量若仅为行业/市场汇总值，缺少可关联 A 股证券标识的个股日频字段，无法实现 DEMAND_INDEX / DELAY(DEMAND_INDEX,1) - 1。",
+              "OUTSOURCING_HEADCOUNT / OUTSOURCING_HEADCOUNT_PRIOR_YEAR：目录中未找到可映射的外包/派遣在岗人数及同口径上年同期人数字段；AShareIntroduction 的 s_info_totalemployees 是员工总数，不能替代外包/派遣在岗人数口径。",
+              "HIGH_VALUE_JOB_SHARE / HIGH_VALUE_JOB_SHARE_PRIOR_YEAR：目录中未找到可映射的高附加值或技术研发岗位在职人员占比及同口径上年同期占比字段，无法计算岗位结构变化。",
+              "因公式必需日频驱动变量 DEMAND_INDEX 及关键低频变量均缺失，本因子 mapping 为空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：DEMAND_INDEX：完整 wind_catalog 中未找到可映射的日频行业招聘需求指数（如在线招聘职位发布量或等价日频指数）字段；该类变量若仅为行业/市场汇总值，缺少可关联 A 股证券标识的个股日频字段，无法实现 DEMAND_INDEX / DELAY(DEMAND_INDEX,1) - 1。；OUTSOURCING_HEADCOUNT / OUTSOURCING_HEADCOUNT_PRIOR_YEAR：目录中未找到可映射的外包/派遣在岗人数及同口径上年同期人数字段；AShareIntroduction 的 s_info_totalemployees 是员工总数，不能替代外包/派遣在岗人数口径。；HIGH_VALUE_JOB_SHARE / HIGH_VALUE_JOB_SHARE_PRIOR_YEAR：目录中未找到可映射的高附加值或技术研发岗位在职人员占比及同口径上年同期占比字段，无法计算岗位结构变化。；因公式必需日频驱动变量 DEMAND_INDEX 及关键低频变量均缺失，本因子 mapping 为空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在不改变原文机制的前提下构造日频截面因子。原文核心依赖外包/派遣在岗人数、其同比增速、高附加值/技术研发岗位占比及灵活用工需求边际变化；Wind 目录中没有可映射的外包/派遣在岗人数、同口径上年同期人数、高附加值岗位占比或日频行业招聘需求指数。AShareIntroduction 的员工总数不能替代外包在岗人数，研发费用或员工薪酬也不能替代岗位结构占比。若仅用低频披露值构造信号，则信号只在公告日更新、其余交易日沿用旧值，缺少与原文机制直接相关的真实日频观测参与计算；若引入日行情、资金流或行业收益等日频变量，则会把机制替换为市场动量/资金流或行业轮动，不符合原文“人数规模支撑收入、岗位结构提升附加值”的传导逻辑。因此本轮不输出强凑定义。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "HighMarginBusinessMixDemandElasticity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "HighMarginBusinessMixDemandElasticity",
+            "entity": "披露分部收入与分部毛利率、且当日有行业招聘需求指数观测的A股股票",
+            "family": "BusinessMixGrossMargin",
+            "logic": "原文判断招聘需求回暖时，猎头/RPO等高毛利招聘业务收入增速快于低毛利灵活用工，高毛利业务收入占比上升会带动综合毛利率和净利率改善，进而带来盈利增长与估值修复。日频行业招聘需求指数刻画需求回暖这一共同冲击；个股高毛利业务收入占比的同比变化与高、低毛利业务之间的毛利率溢价刻画同一冲击下不同公司的毛利率改善弹性。个股差异来自各公司自身分部结构、毛利率溢价和占比变化，而非固定公司或行业名单。",
+            "formula": "((HIGH_MARGIN_SEGMENT_REVENUE / TOTAL_REVENUE) - (HIGH_MARGIN_SEGMENT_REVENUE_PRIOR_YEAR / TOTAL_REVENUE_PRIOR_YEAR)) * (HIGH_MARGIN_SEGMENT_GROSS_MARGIN - LOW_MARGIN_SEGMENT_GROSS_MARGIN) * (DEMAND_INDEX / DELAY(DEMAND_INDEX, 1) - 1)",
+            "operators": {
+              "DELAY": "对公共日频序列DEMAND_INDEX取前一A股交易日值；不分组；min_periods=2；前一交易日缺失则结果缺失；不插值、不回填。"
+            },
+            "inputs": {
+              "HIGH_MARGIN_SEGMENT_REVENUE": "每只股票最近公告分部报告中毛利率最高业务线的营业收入；元；低频（半年/年报）；按公告日实际可得版本对齐；缺失或仅有单一业务线时缺失。",
+              "TOTAL_REVENUE": "同一报告期合并口径营业收入；元；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "HIGH_MARGIN_SEGMENT_REVENUE_PRIOR_YEAR": "同一高毛利业务线上年同期营业收入；元；低频；按观察日可得的上年同期快照对齐；缺失则缺失。",
+              "TOTAL_REVENUE_PRIOR_YEAR": "上年同期合并口径营业收入；元；低频；按观察日可得的上年同期快照对齐；缺失则缺失。",
+              "HIGH_MARGIN_SEGMENT_GROSS_MARGIN": "高毛利业务线毛利率；小数；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "LOW_MARGIN_SEGMENT_GROSS_MARGIN": "低毛利业务线毛利率；小数；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "DEMAND_INDEX": "行业招聘需求日频指数，如在线招聘职位发布量或等价日频招聘需求指数；指数点/无量纲；日频；每个A股交易日可得；缺失或前一交易日缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "DEMAND_INDEX"
+            ],
+            "daily_change_mechanism": "每日新增的DEMAND_INDEX观测通过DEMAND_INDEX/DELAY(DEMAND_INDEX,1)-1进入公式，改变同一股票信号值；分部收入、毛利率及上年同期快照仅在公告日更新，其余交易日沿用最近可得版本。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；观察日为A股交易日；分部收入、毛利率和上年同期快照取观察日已公告的最新报告期同口径数据；DEMAND_INDEX取当日值，DELAY为前一交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "每个交易日对具备完整数据的股票按因子值横截面排序；因子值越高表示高毛利业务占比改善幅度与毛利率溢价对当日招聘需求正向冲击的弹性越大，预期收益越高；并列按股票代码稳定排序，不设固定股票池。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频招聘需求指数，采用第三方或行业在线招聘职位发布量等日频指数作为需求回暖代理；该指数为行业共同冲击，个股差异来自分部结构。",
+              "高毛利与低毛利业务线按最近公告分部报告中毛利率最高和最低的业务线定义；若只有单一业务线或毛利率缺失，则因子缺失。",
+              "分部收入、毛利率和上年同期快照按公告日实际可得版本对齐，不使用最新修正值回填；同一业务线分类在当期与上年同期保持一致，分类变化则缺失。",
+              "总营收取同一报告期合并口径；若分部收入合计与总营收口径不一致，按披露原值计算，不做额外调整。",
+              "DEMAND_INDEX缺失或前一交易日缺失时因子缺失，不插值、不填充。",
+              "2020-01-01之前原始记录不读取；上市或披露窗口不足时保留缺失。",
+              "因子为日频截面研究信号，不构成收益保证。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "0e5a2a80fda3eb73113ed31ef04be85941a7a03ab787bb47a1625da16c5ba1ad"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "DEMAND_INDEX：完整 wind_catalog 中未找到可映射的日频行业招聘需求指数（如在线招聘职位发布量或等价日频指数）字段；该类变量若仅为行业/市场汇总值，缺少可关联 A 股证券标识的个股日频字段，无法实现 DEMAND_INDEX / DELAY(DEMAND_INDEX,1) - 1。",
+              "分部收入与分部毛利率：AShareSalesSegment 提供 s_segment_sales、s_segment_cost、s_segment_item、s_segment_itemcode、report_period、s_info_windcode，可辅助推导业务线收入与毛利率；AShareIssuingDatePredict 提供报告期与实际披露日期用于可得时点对齐。但因公式必需的日频 DEMAND_INDEX 无法映射，且仅有行业汇总值时不能按规则输出部分映射，故本因子 mapping 为空数组。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：DEMAND_INDEX：完整 wind_catalog 中未找到可映射的日频行业招聘需求指数（如在线招聘职位发布量或等价日频指数）字段；该类变量若仅为行业/市场汇总值，缺少可关联 A 股证券标识的个股日频字段，无法实现 DEMAND_INDEX / DELAY(DEMAND_INDEX,1) - 1。；分部收入与分部毛利率：AShareSalesSegment 提供 s_segment_sales、s_segment_cost、s_segment_item、s_segment_itemcode、report_period、s_info_windcode，可辅助推导业务线收入与毛利率；AShareIssuingDatePredict 提供报告期与实际披露日期用于可得时点对齐。但因公式必需的日频 DEMAND_INDEX 无法映射，且仅有行业汇总值时不能按规则输出部分映射，故本因子 mapping 为空数组。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "HighMarginBusinessMixDemandElasticity",
+            "entity": "披露至少两条业务线收入与毛利率、且观察日有一致预测营业收入及前一交易日快照的A股股票",
+            "family": "BusinessMixGrossMargin",
+            "logic": "原文判断招聘需求回暖时，猎头/RPO等高毛利招聘业务收入增速快于低毛利灵活用工，高毛利业务收入占比上升，叠加高毛利业务与低毛利业务之间的毛利率溢价，带动综合毛利率和净利率改善，进而盈利增长与估值修复。由于Wind目录中没有可映射的日频行业招聘职位发布量，本方案用每只股票当日可得的一致预测营业收入环比变化作为需求端的高频市场预期代理；该代理直接反映分析师对企业收入需求的最新预期修订，且个股在高毛利业务占比变化和毛利率溢价上的差异决定同一需求预期改善对综合毛利率的弹性。个股差异来自各公司自身分部结构、毛利率溢价和占比变化，不使用固定公司或行业名单。",
+            "formula": "((HIGH_MARGIN_SEGMENT_REVENUE / TOTAL_REVENUE) - (HIGH_MARGIN_SEGMENT_REVENUE_PRIOR_YEAR / TOTAL_REVENUE_PRIOR_YEAR)) * (HIGH_MARGIN_SEGMENT_GROSS_MARGIN - LOW_MARGIN_SEGMENT_GROSS_MARGIN) * (CONSENSUS_REVENUE_FORECAST / DELAY(CONSENSUS_REVENUE_FORECAST, 1) - 1)",
+            "operators": {
+              "DELAY": "按股票分别取该股前一A股交易日的一致预测营业收入快照；不分组；min_periods=2；前一交易日缺失则因子缺失；不插值、不回填、不用未来修订值。"
+            },
+            "inputs": {
+              "HIGH_MARGIN_SEGMENT_REVENUE": "每只股票最近公告分部报告中毛利率最高业务线的营业收入；元；低频（半年/年报）；按公告日实际可得版本对齐；缺失或仅有单一业务线时缺失。",
+              "TOTAL_REVENUE": "同一报告期合并口径营业收入；元；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "HIGH_MARGIN_SEGMENT_REVENUE_PRIOR_YEAR": "同一高毛利业务线上年同期营业收入；元；低频；按观察日可得的上年同期快照对齐；缺失则缺失。",
+              "TOTAL_REVENUE_PRIOR_YEAR": "上年同期合并口径营业收入；元；低频；按观察日可得的上年同期快照对齐；缺失则缺失。",
+              "HIGH_MARGIN_SEGMENT_GROSS_MARGIN": "高毛利业务线毛利率；小数；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "LOW_MARGIN_SEGMENT_GROSS_MARGIN": "低毛利业务线毛利率；小数；低频；按公告日实际可得版本对齐；缺失则缺失。",
+              "CONSENSUS_REVENUE_FORECAST": "每只股票当日可得的一致预测营业收入（未来12个月或最近完整财年，数据源内固定一种口径）；元；日频快照；取观察日收盘前已发布的最新值；缺失或前一交易日缺失则因子缺失。"
+            },
+            "daily_update_variables": [
+              "CONSENSUS_REVENUE_FORECAST"
+            ],
+            "daily_change_mechanism": "每日新增或更新的一致预测营业收入通过 CONSENSUS_REVENUE_FORECAST / DELAY(CONSENSUS_REVENUE_FORECAST,1) - 1 进入公式；预测未修订时信号可连续同值，出现新预测时改变；分部收入、毛利率及上年同期快照仅在公告日更新，其余交易日沿用最近可得版本。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；观察日为A股交易日；分部收入、毛利率和上年同期快照取观察日已公告的最新报告期同口径数据；CONSENSUS_REVENUE_FORECAST取当日快照，DELAY为前一交易日；2020-01-01前记录不读取，窗口不足保留缺失。",
+            "comparison": "每个交易日对具备完整数据的股票按因子值横截面排序；因子值越高表示高毛利业务占比改善幅度与毛利率溢价对当日一致预测营业收入改善的弹性越大，预期收益越高；并列按股票代码稳定排序，不设固定股票池。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文未给出日频招聘需求指数；因Wind目录无该字段，改用每只股票当日可得的一致预测营业收入环比变化作为需求端高频市场预期代理，属于研究约定，不视为原文事实。",
+              "高毛利与低毛利业务线按最近公告分部报告中毛利率最高和最低的业务线定义；若只有单一业务线或毛利率缺失，则因子缺失。",
+              "分部收入、毛利率和上年同期快照按公告日实际可得版本对齐，不使用最新修正值回填；同一业务线分类在当期与上年同期保持一致，分类变化则缺失。",
+              "总营收取同一报告期合并口径；若分部收入合计与总营收口径不一致，按披露原值计算，不做额外调整。",
+              "一致预测营业收入取观察日已发布的日频快照；不同数据源口径固定一种，不混用；缺失或前一交易日缺失时因子缺失，不插值、不填充。",
+              "2020-01-01之前原始记录不读取；上市或披露窗口不足时保留缺失。",
+              "因子为日频截面研究信号，不构成收益保证。"
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "针对上一轮DEMAND_INDEX无法在Wind目录映射的缺口，将原日频行业招聘需求指数替换为每只股票当日可得的一致预测营业收入环比变化作为需求端高频代理；保留高毛利业务收入占比变化、毛利率溢价和原有经济机制，不改变选股逻辑、不限定公司或行业名单。该替代为研究约定，原文未直接给出；分部数据仍按公告日实际可得版本对齐。",
+            "definition_sha256": "52b251efd64f15fbeded4cc83dca91e7d75007aa7ea7e20ccddfa744275e43e9"
+          },
+          "adjustment": "针对上一轮DEMAND_INDEX无法在Wind目录映射的缺口，将原日频行业招聘需求指数替换为每只股票当日可得的一致预测营业收入环比变化作为需求端高频代理；保留高毛利业务收入占比变化、毛利率溢价和原有经济机制，不改变选股逻辑、不限定公司或行业名单。该替代为研究约定，原文未直接给出；分部数据仍按公告日实际可得版本对齐。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusRollingData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_oper_revenue",
+                  "rolling_type",
+                  "benchmark_yr"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales",
+                  "s_segment_cost",
+                  "crncy_code"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "actual_ann_dt",
+                  "ann_dt",
+                  "statement_type",
+                  "oper_rev",
+                  "crncy_code"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断招聘需求回暖时，猎头/RPO等高毛利招聘业务收入增速快于低毛利灵活用工，高毛利业务收入占比上升，叠加高毛利业务与低毛利业务之间的毛利率溢价，带动综合毛利率和净利率改善，进而盈利增长与估值修复。由于Wind目录中没有可映射的日频行业招聘职位发布量，本方案用每只股票当日可得的一致预测营业收入环比变化作为需求端的高频市场预期代理；该代理直接反映分析师对企业收入需求的最新预期修订，且个股在高毛利业务占比变化和毛利率溢价上的差异决定同一需求预期改善对综合毛利率的弹性。个股差异来自各公司自身分部结构、毛利率溢价和占比变化，不使用固定公司或行业名单。",
+      "formula": "((HIGH_MARGIN_SEGMENT_REVENUE / TOTAL_REVENUE) - (HIGH_MARGIN_SEGMENT_REVENUE_PRIOR_YEAR / TOTAL_REVENUE_PRIOR_YEAR)) * (HIGH_MARGIN_SEGMENT_GROSS_MARGIN - LOW_MARGIN_SEGMENT_GROSS_MARGIN) * (CONSENSUS_REVENUE_FORECAST / DELAY(CONSENSUS_REVENUE_FORECAST, 1) - 1)",
+      "daily_update_variables": [
+        "CONSENSUS_REVENUE_FORECAST"
+      ],
+      "daily_change_mechanism": "每日新增或更新的一致预测营业收入通过 CONSENSUS_REVENUE_FORECAST / DELAY(CONSENSUS_REVENUE_FORECAST,1) - 1 进入公式；预测未修订时信号可连续同值，出现新预测时改变；分部收入、毛利率及上年同期快照仅在公告日更新，其余交易日沿用最近可得版本。",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以自然语言给出完整链条：招聘业务效率提升带动毛利率改善——猎头/RPO收入增速（+23.3%/+40.1%）高于灵活用工（+14.8%），且分部毛利率37.7%/42.8%远高于灵活用工4.1%，高毛利业务收入占比上升推动整体毛利率与净利率改善，属可检验的投资传导。案例公司只是证据来源，可替换为任何同时经营高、低毛利业务且披露分部收入与分部毛利率的公司。日频端可由行业招聘需求的高频代理（在线招聘职位发布量、PMI从业人员分项等）刻画“招聘需求回暖”这一环，个股以招聘类收入占比作为敞口形成同日可比差异；分部结构数据按披露日更新，仅作低频辅助，不作为唯一日频来源。",
+          "generalization": {
+            "core_mechanism": "企业招聘需求回暖→猎头/RPO等高毛利招聘业务收入增速快于低毛利灵活用工→高毛利业务收入占比上升→综合毛利率与净利率改善→盈利增长与估值修复",
+            "generalized_logic": "把“科锐国际26H1分部结构改善”抽象为通用规则：凡披露业务线收入与业务线毛利率、且同时经营高毛利与低毛利业务的公司，均可计算高毛利业务收入占比变化及其毛利率溢价，占比上升幅度越大、溢价越高，综合毛利率改善弹性越大。不限定人力资源服务行业，也不限定A股。",
+            "removed_constraints": [
+              "解除科锐国际单一公司限制，公司只是机制的证据来源",
+              "解除人力资源服务行业标签，机制本质是业务结构变化对综合毛利率的加权影响",
+              "解除26H1这一特定报告期，改为按各公司披露日滚动更新",
+              "解除中资/A股范围限制，具备分部披露的市场均可"
+            ],
+            "retained_constraints": [
+              "必须能获得业务线（分部）收入与分部毛利率，否则无法计算结构变化",
+              "公司必须同时存在高毛利与低毛利业务，毛利率差异真实存在是机制前提",
+              "“招聘需求回暖”必须能被外生需求冲击识别，不能由公司自身提价解释"
+            ],
+            "proxies": [
+              "行业招聘需求高频指数（在线招聘职位发布量、招聘平台岗位数、PMI从业人员分项）作为需求回暖的日频代理，捕捉链条第一环；局限：只覆盖收入端需求，无法直接观测毛利率，且在招聘需求由AI替代等结构性因素驱动时会误判",
+              "个股招聘类业务收入占比（最近披露值）作为敞口权重；局限：低频，结构可能在两次披露间变化",
+              "分部毛利率溢价（高毛利业务毛利率减灵活用工毛利率）作为弹性系数；局限：依赖半年报/年报披露口径一致性"
+            ],
+            "daily_driver": "每日新增的行业招聘需求高频指标变化（职位发布量、从业人员分项等），叠加个股在披露日更新的分部收入占比与分部毛利率",
+            "cross_section": "各公司高毛利招聘类业务收入占比、高毛利与低毛利业务之间的毛利率溢价不同，对同一招聘需求回暖冲击的毛利率改善弹性不同，形成同日可比差异"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 分部表和利润表均含 crncy_code，但代码未处理币种，若存在非人民币记录会混用单位。需明确币种映射或统一折算/过滤为人民币。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "274d0f50da881f12a9a08409520f300f8e0ba419d7719d11c3935b1ffd91c669",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T102940_452641Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "274d0f50da881f12a9a08409520f300f8e0ba419d7719d11c3935b1ffd91c669",
+    "source_line_count": 327,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "14_500056239_20260830_4343736516258158696.md",
+  "source_index": 91
+}

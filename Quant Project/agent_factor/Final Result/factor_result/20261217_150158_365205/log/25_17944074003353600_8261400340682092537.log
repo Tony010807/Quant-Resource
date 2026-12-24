@@ -1,0 +1,107 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  25_17944074003353600_8261400340682092537.md
+研报编号  210 / 500
+开始时间  2026-12-18 14:35:18
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[14:35:18] 原文读取完成  8,823 字符（全文读取）
+[14:36:00] Discover  进入审核 13 个
+[14:37:56] Generalize_Review  审核通过 2 个
+[14:39:10] Quantify  完成量化 2 个
+
+最终因子
+  01. DrugPipelineApprovalEventIntensity
+  02. OverseasRegistrationExportEventIntensity
+
+  [阶段耗时] 一、投资逻辑挖掘  232.14 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+[Wind 字段目录] 2 个因子，3 张表，28 个字段
+
+  [通过] DrugPipelineApprovalEventIntensity
+         → AShareAnnInf、AShareCompanyfilings、AShareMajorEvent
+
+  [通过] OverseasRegistrationExportEventIntensity
+         → AShareAnnInf、AShareCompanyfilings、AShareMajorEvent
+
+[自动分组] 2 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 2 个因子
+
+  DrugPipelineApprovalEventIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareAnnInf、AShareCompanyfilings、AShareMajorEvent
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  OverseasRegistrationExportEventIntensity
+    [方案 1/3] Quantify ✓
+      候选表：AShareAnnInf、AShareCompanyfilings、AShareMajorEvent
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 2｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 11.88 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] DrugPipelineApprovalEventIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+  [失败] DrugPipelineApprovalEventIntensity  Python 生成  语义评价，详见 factor.json
+  因子耗时  820.37 秒
+
+[因子 2/2] OverseasRegistrationExportEventIntensity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] OverseasRegistrationExportEventIntensity  字段映射  ReviewBlocked: 声明用“重大事件类型”（AShareMajorEvent.s_event_categorycode）作为海外事件识别来源，但实现完全未使用该列，仅凭 s_event_content 文本匹配，导致只能由事件类型代码判定的重大事件被漏计、日频事件计数偏低；需提供该类别代码枚举映射后按类型识别，若映射不可得应明确标注无法实现。
+  因子耗时  472.86 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1293.27 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 13  审核通过 2  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 115,412  输出 251,025  合计 366,437
+  总耗时      1537.31 秒
+================================================================

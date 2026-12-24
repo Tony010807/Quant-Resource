@@ -1,0 +1,1233 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 23,
+    "reviewed": 5,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 18,
+    "started": 1797499921.377925,
+    "tokens": "输入 364,477  输出 388,260  合计 752,737"
+  },
+  "candidate_count": 4,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "运动鞋服代工企业",
+      "mechanism": "美国关税政策明朗化降低下单不确定性，下游客户订单节奏恢复正常",
+      "causal_chain": "原文判断伴随美国关税政策逐步明朗化→品牌客户减少观望、恢复正常下单和出货节奏→代工企业订单恢复、营收增速改善",
+      "observable_variables": [
+        "美国关税政策变化/不确定性",
+        "下游客户下单节奏",
+        "品牌客户采购订单",
+        "运动代工企业营收同比增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s279"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“美国关税政策明朗化→品牌客户减少观望、下单节奏恢复→代工订单和营收改善”的传导机制；关税政策公告和贸易摩擦新闻可形成日频新增观测；个股美国收入敞口和海外产能布局不同可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "美国关税政策不确定性下降→品牌客户观望减少、下单和出货节奏恢复→代工订单与营收改善",
+        "generalized_logic": "适用于对美出口或海外产能占比较高的纺织服装代工企业；以日频关税政策新闻或不确定性指数与个股美国收入敞口交互构建信号。",
+        "removed_constraints": [
+          "具体品牌客户",
+          "26Q2",
+          "运动鞋服代工名单"
+        ],
+        "retained_constraints": [
+          "存在美国关税或贸易政策冲击",
+          "代工企业订单与品牌客户下单节奏相关",
+          "个股有可度量的美国或海外收入敞口"
+        ],
+        "proxies": [
+          "日频关税政策新闻或不确定性指数",
+          "美国收入占比",
+          "海外产能占比"
+        ],
+        "daily_driver": "每日关税政策公告、贸易摩擦新闻及政策不确定性指数变化",
+        "cross_section": "个股美国收入占比、海外产能布局和客户结构不同，对关税明朗化的订单弹性不同"
+      }
+    },
+    {
+      "entity": "运动鞋服代工龙头",
+      "mechanism": "海外产能稀缺性凸显，拥有较多海外产能的龙头获得更强订单获取和议价能力",
+      "causal_chain": "原文判断近年来拥有较多海外产能的运动鞋服代工龙头其产能稀缺性有望进一步凸显→品牌客户为确保供应稳定和贸易摩擦下的产能安全，倾向将订单集中到海外产能布局完善的龙头→龙头订单份额和盈利稳定性提升",
+      "observable_variables": [
+        "海外产能占比",
+        "海外产能布局国家/地区",
+        "产能利用率",
+        "订单份额",
+        "代工龙头营收增速"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s21"
+        },
+        {
+          "source_id": "report_s279"
+        },
+        {
+          "source_id": "report_s280"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“贸易摩擦下海外产能稀缺性上升→品牌客户向海外产能完善的代工龙头集中订单→龙头份额和议价能力提升”的机制；日频贸易政策新闻可改变海外产能稀缺性定价；个股海外产能占比和布局不同可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "贸易摩擦或关税环境下海外产能稀缺性上升→品牌客户向海外产能布局完善的代工龙头集中订单→龙头份额和议价能力提升",
+        "generalized_logic": "适用于具备海外产能的纺织服装代工企业；以日频贸易政策新闻与个股海外产能占比交互，捕捉产能稀缺性重估。",
+        "removed_constraints": [
+          "具体龙头名单",
+          "运动鞋服行业限定",
+          "26Q2"
+        ],
+        "retained_constraints": [
+          "海外产能布局是订单承接必要条件",
+          "品牌客户有供应链安全或关税规避需求",
+          "个股海外产能占比可度量"
+        ],
+        "proxies": [
+          "日频贸易政策或关税新闻",
+          "海外产能占比",
+          "海外产能国家分布"
+        ],
+        "daily_driver": "每日贸易政策、关税及供应链转移新闻",
+        "cross_section": "个股海外产能占比、布局区域和客户结构不同，受益于订单集中程度不同"
+      }
+    },
+    {
+      "entity": "运动鞋服代工企业",
+      "mechanism": "原材料价格、关税和劳动力成本波动通过成本传导影响代工毛利率",
+      "causal_chain": "原文提示需密切关注原材料价格、关税政策、劳动力成本波动并跟踪各类成本传导→成本上升若不能向下游传导，将压缩代工毛利率；若可传导则影响较小→成本传导能力是盈利分化的变量",
+      "observable_variables": [
+        "原材料价格",
+        "美国关税税率/政策",
+        "劳动力成本",
+        "代工毛利率",
+        "成本传导/产品提价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s279"
+        },
+        {
+          "source_id": "report_s287"
+        },
+        {
+          "source_id": "report_s290"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“原材料、关税和劳动力成本波动→成本传导能力差异→代工毛利率分化”的机制；原材料价格和关税新闻可形成日频观测；个股成本敞口、海外产能和议价能力不同可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料、关税和劳动力成本波动→成本传导能力差异→代工毛利率和盈利分化",
+        "generalized_logic": "适用于纺织服装代工企业；以日频原材料价格或关税新闻与个股成本敞口交互，检验成本冲击对毛利率的截面影响。",
+        "removed_constraints": [
+          "具体成本项",
+          "运动鞋服行业限定",
+          "26Q2"
+        ],
+        "retained_constraints": [
+          "成本占营业成本比重可度量",
+          "成本传导存在时滞和定价能力差异",
+          "关税或原材料价格是外生冲击"
+        ],
+        "proxies": [
+          "日频棉花、化纤或原油价格",
+          "关税新闻",
+          "劳动力成本指数",
+          "毛利率"
+        ],
+        "daily_driver": "每日原材料价格、关税政策新闻及运费或劳动力成本相关高频数据",
+        "cross_section": "个股原材料成本占比、海外产能布局、客户议价和成本传导能力不同"
+      }
+    },
+    {
+      "entity": "代表性海外运动鞋服品牌",
+      "mechanism": "产品创新、经典款复兴及世界杯等赛事催化驱动品牌收入加速",
+      "causal_chain": "原文显示阿迪达斯世界杯相关产品带动足球业务+39%、服装+35%；亚瑟士运动时尚品类+75.6%；哥伦比亚经典款复兴和联名系列成功→产品周期和赛事营销提升终端需求→品牌收入增速和订单提升",
+      "observable_variables": [
+        "世界杯相关产品收入/足球品类增速",
+        "新品/经典款销售额",
+        "运动时尚品类增速",
+        "营销费用/需求创造费用"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s91"
+        },
+        {
+          "source_id": "report_s94"
+        },
+        {
+          "source_id": "report_s101"
+        },
+        {
+          "source_id": "report_s123"
+        },
+        {
+          "source_id": "report_s273"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“产品创新、经典款复兴或赛事营销→终端需求提升→品牌收入加速”的机制；赛事日程、产品发布和搜索热度可形成日频观测；品牌对赛事或新品周期的暴露不同可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "产品创新、经典款复兴或赛事营销→终端需求提升→品牌收入加速",
+        "generalized_logic": "适用于有产品周期或赛事营销暴露的运动品牌；以日频赛事日历、产品发布和搜索热度构建事件暴露信号。",
+        "removed_constraints": [
+          "具体品牌",
+          "具体赛事",
+          "26Q2"
+        ],
+        "retained_constraints": [
+          "品牌有可识别的产品周期或赛事营销",
+          "终端需求对事件有反应",
+          "事件暴露可度量"
+        ],
+        "proxies": [
+          "日频赛事日历或比赛结果",
+          "产品发布新闻",
+          "搜索热度或社交媒体声量",
+          "品牌收入增速"
+        ],
+        "daily_driver": "每日赛事日程、产品发布和搜索或社交热度变化",
+        "cross_section": "品牌对世界杯或新品周期的暴露程度和产品结构不同"
+      }
+    },
+    {
+      "entity": "运动鞋服供应链",
+      "mechanism": "全球供应链紧张推升货运成本并造成短期短缺与后续库存积压",
+      "causal_chain": "原文提示若全球供应链紧张→货运成本提升、短期货品短缺、未来货品积压→公司业绩和库存运营风险上升",
+      "observable_variables": [
+        "全球供应链紧张度",
+        "货运成本",
+        "短期货品短缺",
+        "库存积压",
+        "公司业绩"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s287"
+        }
+      ],
+      "candidate_id": "candidate_0022",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备“全球供应链紧张→货运成本上升、短期短缺和后续库存积压→公司业绩和库存风险”的机制；运价和港口拥堵可形成日频观测；个股运费成本占比和库存水平不同可形成截面差异。",
+      "generalization": {
+        "core_mechanism": "全球供应链紧张→货运成本上升、短期短缺和后续库存积压→公司业绩和库存风险",
+        "generalized_logic": "适用于跨境物流依赖度高的纺织服装供应链企业；以日频运价或港口拥堵与个股运费或库存敞口交互。",
+        "removed_constraints": [
+          "具体行业",
+          "具体公司"
+        ],
+        "retained_constraints": [
+          "企业有跨境物流或货运成本敞口",
+          "供应链紧张可度量",
+          "库存风险与物流周期相关"
+        ],
+        "proxies": [
+          "日频集装箱运价或干散货运价",
+          "港口拥堵指数",
+          "运费占成本比",
+          "库存周转"
+        ],
+        "daily_driver": "每日运价指数、港口拥堵和供应链中断新闻",
+        "cross_section": "个股运费成本占比、库存水平和供应链布局不同"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "海外品牌单季营收增速环比改善、去库顺利，带动下游客户下单节奏恢复，进而支撑代工企业营收增速",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“海外品牌营收增速环比改善与去库→下游订单节奏恢复→代工企业营收改善”的传导机制，属于投资逻辑；但核心变量为品牌季度营收和库销比，缺乏直接相关的每日新增观测，不能构造日频信号；代工企业客户结构不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "品牌库销比回落与库存去化推动补库订单，库存水平健康时代工订单可持续",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“品牌库销比回落与库存去化→补库订单可见度提升→代工订单和产能利用率改善”的机制；但库销比、DIO和库存同比均为季度低频，缺乏直接日频新增观测；代工企业品牌客户敞口不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "25H2关税与贸易摩擦造成低基数，26H2代工业绩增速有望快于26H1",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "25H2低基数导致26H2同比增速高属于会计基数效应，不是可检验的经济传导机制；基数已知且无每日新增信息；仅比较基数高低不能形成有经济含义的同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "品牌端供应商集中化趋势助力制造端龙头份额持续提升",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“品牌供应商集中化→订单向龙头集中→制造端份额提升”的机制；但供应商集中度和客户份额为年度或低频数据，缺乏直接日频新增观测；代工企业客户份额和供应商地位不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "全球产能布局与优质下游客户构成长期护城河，支撑长期业绩稳健增长",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“全球产能布局与优质客户构成护城河→长期业绩稳健增长”的长期投资逻辑；但护城河、客户质量和产能布局均为低频定性变量，缺乏直接日频新增观测；企业间产能和客户质量差异可形成截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "26Q2单季度服装品类增速优于鞋类，品类结构影响品牌收入表现",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“服装品类增速高于鞋类→服装占比高的品牌收入更优”的机制；但分品类营收为季度披露，缺乏直接日频新增观测；品牌品类结构不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "区域营收增速分化，EMEA环比提升且长期复合增速领先，地区收入暴露影响品牌增长",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“区域营收增速分化→区域收入暴露影响品牌增长”的机制；但分地区营收为季度披露，缺乏直接日频新增观测；品牌区域收入结构不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "专注跑步、户外细分赛道的品牌维持较高营收增速",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“跑步或户外细分赛道需求韧性→小而美品牌营收高增→供应商订单受益”的机制；但品牌营收和赛道定位为季度或低频数据，缺乏直接日频新增观测；品牌赛道定位和代工客户结构不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "直营/DTC渠道增长快于批发，渠道结构影响收入增长和库存管理",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“DTC渠道增长快于批发→渠道结构影响品牌收入和库存管理”的机制；但分渠道营收为季度披露，缺乏直接日频新增观测；品牌渠道结构不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "毛利率改善与SG&A费用控制带来净利润增速高于收入增速的盈利弹性",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“毛利率改善与SG&A费用控制→净利率扩张→净利润增速快于收入”的机制；但毛利率、费用率和净利润为季度披露，缺乏直接日频新增观测；品牌盈利弹性不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "品牌库存结构健康度和主动库存管理影响全价销售、毛利率及后续订单",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“库存结构健康或主动库存管理→全价销售和毛利率改善→补货订单可持续”的机制；但库存、DIO和全价销售为季度低频，缺乏直接日频新增观测；品牌库存管理能力不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "零售销售增速持续快于库存增速，库存压力可控，支撑后续订单",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文具备“零售销售增速快于库存→库存压力可控→补库订单支撑”的行业需求机制；但美国零售和库存为月度行业数据，缺乏日频新增观测；且为行业共同值，无法形成个股同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "外需温和复苏、内需总体稳健，终端零售增长支撑行业需求",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文具备“外需或内需终端零售增长→行业需求支撑”的机制；但零售数据为月度宏观行业指标，缺乏日频新增观测；且为行业共同值，无法形成个股同日截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "营收增速指引上调/下调反映品牌未来收入预期，影响品牌及上游供应商订单",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“营收指引上修或下修→未来收入预期和订单变化”的机制；但指引修订为事件驱动，不是日频连续观测；品牌指引修订方向不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "批发订单发货时点后移造成季度收入确认扰动",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“批发订单发货时点后移→季度收入确认扰动”的机制；但发货和收入确认为季度低频，缺乏直接日频新增观测；品牌发货节奏不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0020",
+      "mechanism": "日本入境消费需求旺盛推动品牌销售",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“日本入境消费需求→Onitsuka Tiger等品牌销售”的机制；但入境旅游和品牌销售为月度或季度低频，缺乏直接日频新增观测；品牌日本收入暴露不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "主动减少低效批发和不健康库存带来短期收入拖累，但改善长期品牌健康和盈利质量",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文具备“主动减少低效批发或不健康库存→短期收入拖累→长期品牌健康和盈利质量改善”的机制；但批发收入和库存为季度低频，缺乏直接日频新增观测；品牌去库存力度不同可形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0023",
+      "mechanism": "全球宏观经济波动通过终端消费影响服装行业需求",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文具备“全球宏观波动→终端消费→服装行业需求”的宏观风险机制；但宏观和零售数据为月度或季度低频，缺乏日频新增观测；且为行业共同值，无法形成个股同日截面差异。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0013",
+      "mechanism": "产品创新、经典款复兴及世界杯等赛事催化驱动品牌收入加速",
+      "reason": "原文机制依赖具体品牌的产品创新、经典款复兴、赛事营销和终端需求变化，但A股日频数据中没有可稳定映射到上市公司的品牌级日度搜索热度、产品发布或赛事暴露字段；营收、营销费用等低频变量无法逐日改变信号。仅用公共赛事日历乘以营销费用会退化为机械共同事件，缺乏原文要求的个股产品周期信息，无法满足真实日频截面计算要求。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“产品创新、经典款复兴或赛事营销→终端需求提升→品牌收入加速”的机制；赛事日程、产品发布和搜索热度可形成日频观测；品牌对赛事或新品周期的暴露不同可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "产品创新、经典款复兴或赛事营销→终端需求提升→品牌收入加速",
+            "generalized_logic": "适用于有产品周期或赛事营销暴露的运动品牌；以日频赛事日历、产品发布和搜索热度构建事件暴露信号。",
+            "removed_constraints": [
+              "具体品牌",
+              "具体赛事",
+              "26Q2"
+            ],
+            "retained_constraints": [
+              "品牌有可识别的产品周期或赛事营销",
+              "终端需求对事件有反应",
+              "事件暴露可度量"
+            ],
+            "proxies": [
+              "日频赛事日历或比赛结果",
+              "产品发布新闻",
+              "搜索热度或社交媒体声量",
+              "品牌收入增速"
+            ],
+            "daily_driver": "每日赛事日程、产品发布和搜索或社交热度变化",
+            "cross_section": "品牌对世界杯或新品周期的暴露程度和产品结构不同"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "InputCostShockExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "InputCostShockExposure",
+            "entity": "A股上市公司中同时具备日频原材料价格指数及最近公告营业成本和营业收入数据的股票",
+            "family": "CostShockTransmission",
+            "logic": "原文提示原材料价格、关税和劳动力成本波动需要通过成本传导影响代工毛利率，若成本上升不能向下游传导则压缩毛利率。个股差异来自成本强度：营业成本占营业收入越高的公司，在原材料价格下跌时毛利改善弹性越大，在原材料价格上涨时毛利压缩风险也越大。公式用原材料价格指数的20日变化乘以营业成本强度，构建成本冲击暴露信号。",
+            "formula": "(-1) * delta(RAW_MATERIAL_PRICE_INDEX, 20) * (OPERATING_COST_TTM / REVENUE_TTM)",
+            "operators": {
+              "DELTA": "按股票与观察日分组，取RAW_MATERIAL_PRICE_INDEX当前值减20个交易日前值；窗口20，min_periods=21；缺失返回空；不填充、不滞后。"
+            },
+            "inputs": {
+              "RAW_MATERIAL_PRICE_INDEX": "日频原材料价格指数，单位指数点，来源为公开商品价格或综合成本相关指数；T日收盘前可得则用于T日，否则顺延至下一交易日；缺失不填充。",
+              "OPERATING_COST_TTM": "个股最近已公告TTM营业成本，单位元，低频；按公告日对齐；缺失不填充。",
+              "REVENUE_TTM": "个股同一报告期TTM营业收入，单位元，低频；按公告日对齐；为零时缺失。"
+            },
+            "daily_update_variables": [
+              "RAW_MATERIAL_PRICE_INDEX"
+            ],
+            "daily_change_mechanism": "每日更新原材料价格指数，其20个交易日变化直接改变信号值；营业成本和营业收入在低频公告更新前保持不变，公告后按新快照对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；A股交易日；2020-01-01起；原材料价格20个交易日变化；营业成本和营业收入按观察日最近已公告TTM快照对齐；窗口不足或缺失保留空值。",
+            "comparison": "同日横截面比较公式值，以同日全市场具备有效数据的股票为排序基准；值越高表示原材料价格下跌时高成本强度企业的毛利改善弹性越大，原材料价格上涨时则相反。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原材料价格指数为外部日频代理，原文未指定具体品种；选择与纺织服装成本相关的综合商品价格指数或原材料价格指数。",
+              "营业成本强度用TTM营业成本除以TTM营业收入，作为原材料、人工等成本敞口的统一代理；未区分具体成本项。",
+              "成本传导能力未单独建模，由成本强度暴露近似；这是原文未给出的研究约定。",
+              "TTM字段按公告日对齐；分母为零或缺失返回空值；不按行业、指数成分或公司名单筛选。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "95aab60040e0bd66ca6edb0d6de6ed51a4248e101507bf3dc61682aeb9eb6f2e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "RAW_MATERIAL_PRICE_INDEX：给定 wind_catalog 中未提供可映射的日频原材料价格指数字段，无法计算20个交易日变化。",
+              "OPERATING_COST_TTM/REVENUE_TTM：财务原始字段可部分对应，但缺少日频原材料价格驱动变量，公式无法按定义实现。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：RAW_MATERIAL_PRICE_INDEX：给定 wind_catalog 中未提供可映射的日频原材料价格指数字段，无法计算20个交易日变化。；OPERATING_COST_TTM/REVENUE_TTM：财务原始字段可部分对应，但缺少日频原材料价格驱动变量，公式无法按定义实现。"
+        },
+        {
+          "number": 2,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InputCostShockExposure",
+            "entity": "具备日行情、行业分类及最近已公告TTM营业成本和营业收入数据的A股股票",
+            "family": "CostShockTransmission",
+            "logic": "原文判断原材料价格、关税和劳动力成本波动会通过成本传导影响代工毛利率：成本上升若不能向下游传导，将压缩毛利率；成本下降或可传导时则改善毛利。个股差异来自成本强度，营业成本占营业收入越高的公司，对投入成本冲击的毛利弹性越大。由于Wind目录无直接日频原材料价格指数，本方案以A股上游原材料行业股票的等权日收益作为共同投入成本冲击的日频代理，并与个股TTM营业成本/营业收入交互：上游成本代理20日上升时，高成本强度公司面临更大毛利压缩风险，预期收益较低；上游成本代理20日下降时，高成本强度公司毛利改善弹性更大。行业分类仅用于构造共同成本冲击基准，不用于筛选目标股票。",
+            "formula": "(-1) * DELTA(UPSTREAM_COST_RETURN(PCT_CHG, INDUSTRY_CODE), 20) * (OPERATING_COST_TTM / REVENUE_TTM)",
+            "operators": {
+              "DELTA": "按观察日对UPSTREAM_COST_RETURN时间序列取当前值减20个交易日前值；窗口20，min_periods=21；缺失返回空；不填充、不滞后。",
+              "UPSTREAM_COST_RETURN": "按交易日计算共同成本冲击基准：对每个交易日，取INDUSTRY_CODE属于上游原材料行业（农业、化工、化纤、纺织原料等与纺织服装成本相关的Wind/中信/申万行业）的全部A股股票，等权平均其当日PCT_CHG；剔除PCT_CHG缺失或停牌样本；min_periods=5；不填充、不滞后；行业清单仅用于构造基准，不筛选目标股票。"
+            },
+            "inputs": {
+              "PCT_CHG": "个股日涨跌幅，统一为小数，日频；取自A股日行情并按除权除息调整；观察日收盘后可得；缺失或停牌不填充。",
+              "INDUSTRY_CODE": "个股所属Wind/中信/申万行业分类代码，日频快照；用于识别上游原材料行业以构造共同成本冲击基准，不用于筛选目标股票；缺失不填充。",
+              "OPERATING_COST_TTM": "个股最近已公告TTM营业成本，单位元，低频；由上游按公告日对齐至观察日，公告前沿用最近可得快照；缺失不填充。",
+              "REVENUE_TTM": "个股同一报告期TTM营业收入，单位元，低频；由上游按公告日对齐至观察日，公告前沿用最近可得快照；为零或缺失返回空值。"
+            },
+            "daily_update_variables": [
+              "PCT_CHG"
+            ],
+            "daily_change_mechanism": "每日新增PCT_CHG改变上游原材料行业等权日收益基准，进而改变其20个交易日变化；营业成本和营业收入仅在公告更新时改变成本强度，公告前沿用最近快照。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；A股交易日；2020-01-01起；上游成本基准为当日等权日收益，DELTA窗口20个交易日，min_periods=21；财务TTM按观察日最近已公告快照对齐；窗口不足或缺失保留空值。",
+            "comparison": "同日横截面比较公式值，以同日全市场具备有效数据的股票为排序基准；值越高表示上游成本冲击下降或个股成本强度较低，预期毛利改善/压缩风险较小。",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind目录无直接日频原材料价格指数，使用A股上游原材料行业股票等权日收益作为投入成本冲击的日频代理；这是原文未给出的研究约定，不声称等同于实际原材料价格。",
+              "上游原材料行业清单基于Wind/中信/申万行业分类，仅用于构造共同成本冲击基准，不用于筛选目标股票；行业分类缺失的股票不参与基准构造。",
+              "营业成本强度用TTM营业成本除以TTM营业收入，作为原材料、人工等投入成本敞口的统一代理；未单独区分原材料、关税和劳动力成本，也未单独建模成本传导能力。",
+              "财务TTM字段按公告日对齐，不使用全样本最新修正值回填；分母为零或缺失返回空值。",
+              "日行情收益率按除权除息调整；停牌或缺失样本不参与上游基准均值，目标股票自身财务或行情缺失时保留空值。"
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "adjustment": "上一方案因Wind字典无RAW_MATERIAL_PRICE_INDEX而失败。本方案改用AShareEODPrices的个股日涨跌幅PCT_CHG与AShareIndustriesClass行业分类构造上游原材料行业等权日收益，作为共同投入成本冲击基准；保留20日成本冲击变化与TTM营业成本/营业收入成本强度的交互。该调整仅替换不可得的物理数据源，不改变成本冲击→毛利率传导机制。",
+            "definition_sha256": "04046f2f2e3f5693eedfeabf2d17945cf4b39fa5759e4d432c86cc8d019b77cb"
+          },
+          "adjustment": "上一方案因Wind字典无RAW_MATERIAL_PRICE_INDEX而失败。本方案改用AShareEODPrices的个股日涨跌幅PCT_CHG与AShareIndustriesClass行业分类构造上游原材料行业等权日收益，作为共同投入成本冲击基准；保留20日成本冲击变化与TTM营业成本/营业收入成本强度的交互。该调整仅替换不可得的物理数据源，不改变成本冲击→毛利率传导机制。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "less_oper_cost",
+                  "oper_rev",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 2,
+      "logic": "原文判断原材料价格、关税和劳动力成本波动会通过成本传导影响代工毛利率：成本上升若不能向下游传导，将压缩毛利率；成本下降或可传导时则改善毛利。个股差异来自成本强度，营业成本占营业收入越高的公司，对投入成本冲击的毛利弹性越大。由于Wind目录无直接日频原材料价格指数，本方案以A股上游原材料行业股票的等权日收益作为共同投入成本冲击的日频代理，并与个股TTM营业成本/营业收入交互：上游成本代理20日上升时，高成本强度公司面临更大毛利压缩风险，预期收益较低；上游成本代理20日下降时，高成本强度公司毛利改善弹性更大。行业分类仅用于构造共同成本冲击基准，不用于筛选目标股票。",
+      "formula": "(-1) * DELTA(UPSTREAM_COST_RETURN(PCT_CHG, INDUSTRY_CODE), 20) * (OPERATING_COST_TTM / REVENUE_TTM)",
+      "daily_update_variables": [
+        "PCT_CHG"
+      ],
+      "daily_change_mechanism": "每日新增PCT_CHG改变上游原材料行业等权日收益基准，进而改变其20个交易日变化；营业成本和营业收入仅在公告更新时改变成本强度，公告前沿用最近快照。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“原材料、关税和劳动力成本波动→成本传导能力差异→代工毛利率分化”的机制；原材料价格和关税新闻可形成日频观测；个股成本敞口、海外产能和议价能力不同可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料、关税和劳动力成本波动→成本传导能力差异→代工毛利率和盈利分化",
+            "generalized_logic": "适用于纺织服装代工企业；以日频原材料价格或关税新闻与个股成本敞口交互，检验成本冲击对毛利率的截面影响。",
+            "removed_constraints": [
+              "具体成本项",
+              "运动鞋服行业限定",
+              "26Q2"
+            ],
+            "retained_constraints": [
+              "成本占营业成本比重可度量",
+              "成本传导存在时滞和定价能力差异",
+              "关税或原材料价格是外生冲击"
+            ],
+            "proxies": [
+              "日频棉花、化纤或原油价格",
+              "关税新闻",
+              "劳动力成本指数",
+              "毛利率"
+            ],
+            "daily_driver": "每日原材料价格、关税政策新闻及运费或劳动力成本相关高频数据",
+            "cross_section": "个股原材料成本占比、海外产能布局、客户议价和成本传导能力不同"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"AShareIncome 未按 statement_type 口径过滤，同一证券同一 report_period、同一公告日通常同时存在合并报表与母公司报表，后续 drop_duplicates(['instrument','report_period','avail_date']) 会任意保留其中一条，使营业成本/营业收入混用甚至错取，TTM 数值失真；应先依实际数据把 statement_type 限定为单一一致口径（如合并报表）再做报告期去重与 TTM 累计。；构造上游等权日收益时未剔除停牌样本：代码虽在 required_columns 中要求 s_dq_tradestatus，但从未使用，停牌日 s_dq_pctchange 常为 0 而非缺失，会被当作有效收益计入均值使基准向 0 偏；应依据该字段实际编码在计算 UPSTREAM_COST_RETURN 时剔除停牌样本（仅影响基准，不改变目标股票输出范围）。；未按“统一为小数”处理 s_dq_pctchange 单位：Wind 日行情该字段一般为百分比（百分点），代码直接使用未除以 100，导致 upstream 收益、DELTA 及因子绝对值整体放大约 100 倍；应按口径转换为小数后再参与计算。；上游行业仅按精确名称选取且用“化学原料”“化学纤维”替代定义列举的“化工”“化纤”，既可能遗漏其它化工子行业使共同成本冲击代理变窄，也可能因字典实际 industryname 与硬编码名称不一致导致上游股票集为空、因子全空；应结合 AShareIndustriesCode 的实际层级与名称（含 levelnum、used 有效标记）核对并覆盖定义所指的化工类行业。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"AShareIncome 未按 statement_type 口径过滤，同一证券同一 report_period、同一公告日通常同时存在合并报表与母公司报表，后续 drop_duplicates(['instrument','report_period','avail_date']) 会任意保留其中一条，使营业成本/营业收入混用甚至错取，TTM 数值失真；应先依实际数据把 statement_type 限定为单一一致口径（如合并报表）再做报告期去重与 TTM 累计。\", \"构造上游等权日收益时未剔除停牌样本：代码虽在 required_columns 中要求 s_dq_tradestatus，但从未使用，停牌日 s_dq_pctchange 常为 0 而非缺失，会被当作有效收益计入均值使基准向 0 偏；应依据该字段实际编码在计算 UPSTREAM_COST_RETURN 时剔除停牌样本（仅影响基准，不改变目标股票输出范围）。\", \"未按“统一为小数”处理 s_dq_pctchange 单位：Wind 日行情该字段一般为百分比（百分点），代码直接使用未除以 100，导致 upstream 收益、DELTA 及因子绝对值整体放大约 100 倍；应按口径转换为小数后再参与计算。\", \"上游行业仅按精确名称选取且用“化学原料”“化学纤维”替代定义列举的“化工”“化纤”，既可能遗漏其它化工子行业使共同成本冲击代理变窄，也可能因字典实际 industryname 与硬编码名称不一致导致上游股票集为空、因子全空；应结合 AShareIndustriesCode 的实际层级与名称（含 levelnum、used 有效标记）核对并覆盖定义所指的化工类行业。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "上游原材料行业用 industriesname 的子串（如“农业”“化工”“化纤”“纺织原料”）匹配且不区分行业层级，会同时误纳（含“农业”字样的非原料行业，如农业机械）与漏纳（原料行业名常为“化学原料”“化学纤维”“纺织制造”等不含精确关键词的行业），导致共同成本冲击基准成分不完整或失真；应改用一组明确、经校验的上游行业代码（统一同一层级）来构造基准，而非做宽松子串匹配。；财务表被硬编码为 statement_type==408001000 且无代码字典/映射依据，属于猜测枚举含义；若实际口径使用的合并或调整报表代码不同，会误删有效记录，使 TTM 营业成本/营业收入缺失或取错版本，进而扭曲成本强度。应基于明确的报表类型映射选取并兼容调整报表，避免无依据的魔法编码过滤。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "交易日历 `trade_days` 在计算 DELTA 之前就被过滤为 >=2020-01-01，且 `prices` 也按该截断后的日历取数，导致上游等权日收益序列没有 2020 年之前的历史，DELTA 的 20 个交易日回看无法引用更早数据，2020 年初约 20 个交易日的 delta（及因子）会被错误地置为缺失。应保留完整交易日历与行情历史计算 UPSTREAM_COST_RETURN 与 DELTA，再仅对最终输出按 2020-01-01 过滤。；上游行业集合构造有问题：候选名单包含 '纺织制造'，其属下游纺织加工而非原材料上游，混入会改变基准成分；同时用“按名称覆盖数挑选单一 levelnum”的启发式，会把位于其它分类层级的有效上游行业（如农业等）排除，从而使等权基准股票池与最终定义不一致。应严格按定义的上游原材料行业构造，逐个名称用其自身分类层级映射到代码，并移除 '纺织制造' 等非上游行业；同时确保名称匹配能在实际 industriesname 上得到非空结果，避免静默产生全缺失基准。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "OverseasCapacityScarcity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 该候选的核心必要条件为海外生产基地产能占比/总产能，以及日频贸易政策或关税冲击。给定 Wind 能力摘要中没有海外产能、总产能、海外产能国家分布或产能利用率的结构化字段；AShareSalesSegment 仅能提供主营业务或地区收入构成，不能等同海外产能，且海外收入可能来自出口而非海外生产，符号可能与“海外产能规避关税、承接订单集中”的机制相反。给定能力中亦无可映射的日频贸易政策/关税新闻指数；若用海外收入占比与日频行情收益价差构造市场隐含贸易紧张代理，会改变原文机制并依赖未证实的代理，属于为凑日频而改造逻辑。前次方案的 TRADE_TENSION_INDEX、OVERSEAS_CAPACITY、TOTAL_CAPACITY 均不可映射，且无合理替代物理实现，故拒绝。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“贸易摩擦下海外产能稀缺性上升→品牌客户向海外产能完善的代工龙头集中订单→龙头份额和议价能力提升”的机制；日频贸易政策新闻可改变海外产能稀缺性定价；个股海外产能占比和布局不同可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "贸易摩擦或关税环境下海外产能稀缺性上升→品牌客户向海外产能布局完善的代工龙头集中订单→龙头份额和议价能力提升",
+            "generalized_logic": "适用于具备海外产能的纺织服装代工企业；以日频贸易政策新闻与个股海外产能占比交互，捕捉产能稀缺性重估。",
+            "removed_constraints": [
+              "具体龙头名单",
+              "运动鞋服行业限定",
+              "26Q2"
+            ],
+            "retained_constraints": [
+              "海外产能布局是订单承接必要条件",
+              "品牌客户有供应链安全或关税规避需求",
+              "个股海外产能占比可度量"
+            ],
+            "proxies": [
+              "日频贸易政策或关税新闻",
+              "海外产能占比",
+              "海外产能国家分布"
+            ],
+            "daily_driver": "每日贸易政策、关税及供应链转移新闻",
+            "cross_section": "个股海外产能占比、布局区域和客户结构不同，受益于订单集中程度不同"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "OverseasCapacityScarcity",
+            "entity": "A股上市公司中同时具备日频贸易紧张指数及最近公告海外产能和总产能数据的股票",
+            "family": "SupplyChainCapacity",
+            "logic": "原文判断贸易摩擦或关税环境下，拥有较多海外产能的代工龙头其产能稀缺性上升，品牌客户为保障供应安全和关税规避会向海外产能布局完善的企业集中订单，龙头份额和议价能力提升。个股差异来自海外产能占比：同等贸易紧张程度下，海外产能占比越高的公司越能承接订单集中，预期收益越强。公式用贸易紧张指数的20日均值乘以海外产能占比。",
+            "formula": "mean(TRADE_TENSION_INDEX, 20) * (OVERSEAS_CAPACITY / TOTAL_CAPACITY)",
+            "operators": {
+              "MEAN": "按股票与观察日分组，对TRADE_TENSION_INDEX做20个交易日简单移动平均；窗口20，min_periods=20；缺失返回空；不填充。"
+            },
+            "inputs": {
+              "TRADE_TENSION_INDEX": "日频贸易摩擦或关税紧张程度指数，无量纲，来源为公开新闻或政策文本；T日收盘前可得则用于T日，否则顺延至下一交易日；缺失不填充。",
+              "OVERSEAS_CAPACITY": "个股最近公告或年报披露的海外生产基地产能，单位与总产能一致，低频；按公告日对齐；未披露或口径不可比则缺失。",
+              "TOTAL_CAPACITY": "个股同一公告口径的总产能，单位与海外产能一致；为零时缺失。"
+            },
+            "daily_update_variables": [
+              "TRADE_TENSION_INDEX"
+            ],
+            "daily_change_mechanism": "每日更新贸易紧张指数并计算20日均值，均值变化直接改变信号值；海外产能占比在低频公告更新前保持不变，公告后按新快照对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；A股交易日；2020-01-01起；贸易紧张指数20个交易日移动平均；海外产能和总产能按观察日最近已公告快照对齐；窗口不足或缺失保留空值。",
+            "comparison": "同日横截面比较公式值，以同日全市场具备有效数据的股票为排序基准；值越高表示贸易紧张程度高时海外产能稀缺性带来的订单集中受益越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "贸易紧张指数为外部日频代理，原文未指定具体指数；以公开新闻或政策文本构建的标准化指数度量贸易摩擦强度。",
+              "海外产能和总产能来自公司公告或年报的结构化字段；未披露或口径不可比时缺失，不以海外收入替代海外产能。",
+              "产能数据低频更新；日频变化由贸易紧张指数驱动，不使用日历或机械衰减制造变化。",
+              "不按行业、指数成分或公司名单筛选，任何具备数据的A股股票按同一公式计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "81549231d6b58a96876ccb60cc97899c20113c685179c5023c7634c6875e9a76"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "TRADE_TENSION_INDEX：给定 wind_catalog 中未提供可映射的日频贸易紧张或关税政策指数字段，无法计算20个交易日移动平均。",
+              "OVERSEAS_CAPACITY：给定 wind_catalog 中未找到海外生产基地产能字段。",
+              "TOTAL_CAPACITY：给定 wind_catalog 中未找到与海外产能同一公告口径的总产能字段。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：TRADE_TENSION_INDEX：给定 wind_catalog 中未提供可映射的日频贸易紧张或关税政策指数字段，无法计算20个交易日移动平均。；OVERSEAS_CAPACITY：给定 wind_catalog 中未找到海外生产基地产能字段。；TOTAL_CAPACITY：给定 wind_catalog 中未找到与海外产能同一公告口径的总产能字段。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 该候选的核心必要条件为海外生产基地产能占比/总产能，以及日频贸易政策或关税冲击。给定 Wind 能力摘要中没有海外产能、总产能、海外产能国家分布或产能利用率的结构化字段；AShareSalesSegment 仅能提供主营业务或地区收入构成，不能等同海外产能，且海外收入可能来自出口而非海外生产，符号可能与“海外产能规避关税、承接订单集中”的机制相反。给定能力中亦无可映射的日频贸易政策/关税新闻指数；若用海外收入占比与日频行情收益价差构造市场隐含贸易紧张代理，会改变原文机制并依赖未证实的代理，属于为凑日频而改造逻辑。前次方案的 TRADE_TENSION_INDEX、OVERSEAS_CAPACITY、TOTAL_CAPACITY 均不可映射，且无合理替代物理实现，故拒绝。"
+        }
+      ]
+    },
+    {
+      "name": "TariffClarityUSExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 上一轮已暴露的缺口无法在给定 Wind 能力内可靠修复：日频关税政策不确定性指数没有可证明可得的字段；美国分部收入即使来自主营业务构成，也缺少可与观察日对齐的实际公告时间戳，无法按信息可得时点使用。若改用日频行情、资金流或分析师预测作为关税明朗化或下游订单恢复的代理，将偏离原文“关税政策明朗化→品牌客户减少观望、下单和出货节奏恢复→代工订单与营收改善”的机制，且无法从个股美国收入敞口形成有依据的截面暴露。因此如实拒绝，不重复上一轮失败定义，也不以无关日频变量强凑因子。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“美国关税政策明朗化→品牌客户减少观望、下单节奏恢复→代工订单和营收改善”的传导机制；关税政策公告和贸易摩擦新闻可形成日频新增观测；个股美国收入敞口和海外产能布局不同可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "美国关税政策不确定性下降→品牌客户观望减少、下单和出货节奏恢复→代工订单与营收改善",
+            "generalized_logic": "适用于对美出口或海外产能占比较高的纺织服装代工企业；以日频关税政策新闻或不确定性指数与个股美国收入敞口交互构建信号。",
+            "removed_constraints": [
+              "具体品牌客户",
+              "26Q2",
+              "运动鞋服代工名单"
+            ],
+            "retained_constraints": [
+              "存在美国关税或贸易政策冲击",
+              "代工企业订单与品牌客户下单节奏相关",
+              "个股有可度量的美国或海外收入敞口"
+            ],
+            "proxies": [
+              "日频关税政策新闻或不确定性指数",
+              "美国收入占比",
+              "海外产能占比"
+            ],
+            "daily_driver": "每日关税政策公告、贸易摩擦新闻及政策不确定性指数变化",
+            "cross_section": "个股美国收入占比、海外产能布局和客户结构不同，对关税明朗化的订单弹性不同"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "TariffClarityUSExposure",
+            "entity": "A股上市公司中同时具备日频关税不确定性指数及最近公告美国分部收入和营业收入数据的股票",
+            "family": "TradePolicyExposure",
+            "logic": "原文判断美国关税政策逐步明朗化会降低品牌客户观望，使下游下单和出货节奏恢复正常，代工订单与营收增速改善。个股差异来自美国收入敞口：同等关税不确定性下降时，美国分部收入占比越高的公司，订单恢复弹性越大，预期收益越强。公式用关税不确定性指数的20日下降幅度乘以美国收入占比，刻画同一政策明朗化冲击下不同个股的暴露差异。",
+            "formula": "(-1) * delta(TARIFF_UNCERTAINTY_INDEX, 20) * (US_SEGMENT_REVENUE / TOTAL_REVENUE)",
+            "operators": {
+              "DELTA": "按股票与观察日分组，取TARIFF_UNCERTAINTY_INDEX当前值减20个交易日前值；窗口20，min_periods=21；缺失返回空；不填充、不滞后。"
+            },
+            "inputs": {
+              "TARIFF_UNCERTAINTY_INDEX": "日频美国/对华关税政策不确定性指数，无量纲，来源为公开新闻或政策文本构建；T日收盘前可得则用于T日，否则顺延至下一交易日；缺失不填充。",
+              "US_SEGMENT_REVENUE": "个股最近已公告的美国地区分部营业收入，单位元，低频；按公告日对齐；未披露美国分部则缺失。",
+              "TOTAL_REVENUE": "个股同一报告期营业收入合计，单位元，低频；按公告日对齐；为零时缺失。"
+            },
+            "daily_update_variables": [
+              "TARIFF_UNCERTAINTY_INDEX"
+            ],
+            "daily_change_mechanism": "每日更新关税不确定性指数，其20个交易日变化直接改变信号值；美国收入占比在低频公告更新前保持不变，公告后按新快照对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；A股交易日；2020-01-01起；20个交易日窗口；美国分部收入和总收入按观察日最近已公告快照对齐，公告前不可用；窗口不足或缺失保留空值。",
+            "comparison": "同日横截面比较公式值，以同日全市场具备有效数据的股票为排序基准；值越高表示关税不确定性下降时美国收入敞口带来的订单恢复弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "关税不确定性指数为外部日频代理，原文未指定具体指数；以新闻或政策文本构建的标准化指数仅用于度量政策明朗化变化。",
+              "美国分部收入来自主营业务构成或分部披露；未披露美国分部的公司不纳入当日计算，不以海外收入或其他地区收入替代。",
+              "分部收入与总收入使用同一报告期口径；公告日之前不可用；分母为零或缺失返回空值。",
+              "20日变化仅作为政策明朗化的日频度量，不引入机械衰减、插值或填充。",
+              "不按行业、指数成分或公司名单筛选，任何具备数据的A股股票按同一公式计算。"
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "cf5e95826ce14994bdcc5ee039920672efd7246527557b6c9093360c916f8265"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "TARIFF_UNCERTAINTY_INDEX：给定 wind_catalog 中未提供可映射的日频关税政策不确定性指数字段，无法计算20个交易日变化。",
+              "US_SEGMENT_REVENUE：需要美国地区分部收入及公告日；AShareSalesSegment 仅有主营业务项目、收入、报告期等字段，缺少公告日字段，无法按公告日对齐。",
+              "TOTAL_REVENUE：可由利润表营业收入字段提供，但缺少日频关税不确定性驱动变量，公式无法按定义实现。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：TARIFF_UNCERTAINTY_INDEX：给定 wind_catalog 中未提供可映射的日频关税政策不确定性指数字段，无法计算20个交易日变化。；US_SEGMENT_REVENUE：需要美国地区分部收入及公告日；AShareSalesSegment 仅有主营业务项目、收入、报告期等字段，缺少公告日字段，无法按公告日对齐。；TOTAL_REVENUE：可由利润表营业收入字段提供，但缺少日频关税不确定性驱动变量，公式无法按定义实现。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 上一轮已暴露的缺口无法在给定 Wind 能力内可靠修复：日频关税政策不确定性指数没有可证明可得的字段；美国分部收入即使来自主营业务构成，也缺少可与观察日对齐的实际公告时间戳，无法按信息可得时点使用。若改用日频行情、资金流或分析师预测作为关税明朗化或下游订单恢复的代理，将偏离原文“关税政策明朗化→品牌客户减少观望、下单和出货节奏恢复→代工订单与营收改善”的机制，且无法从个股美国收入敞口形成有依据的截面暴露。因此如实拒绝，不重复上一轮失败定义，也不以无关日频变量强凑因子。"
+        }
+      ]
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "FreightInventoryRisk",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "FreightInventoryRisk",
+            "entity": "A股上市公司中同时具备日频运价指数及最近公告存货和营业收入数据的股票",
+            "family": "SupplyChainRisk",
+            "logic": "原文提示全球供应链紧张会推升货运成本，并可能导致短期货品短缺和后续库存积压，提升公司库存运营风险并影响业绩。个股差异来自库存强度：存货相对营业收入越高的公司，在运价上升和供应链紧张时库存积压风险越大，在运价回落时风险缓释弹性也越大。公式用运价指数的20日变化乘以存货收入比，构建供应链冲击暴露信号。",
+            "formula": "(-1) * delta(FREIGHT_RATE_INDEX, 20) * (INVENTORY / REVENUE_TTM)",
+            "operators": {
+              "DELTA": "按股票与观察日分组，取FREIGHT_RATE_INDEX当前值减20个交易日前值；窗口20，min_periods=21；缺失返回空；不填充、不滞后。"
+            },
+            "inputs": {
+              "FREIGHT_RATE_INDEX": "日频集装箱或干散货运价指数，单位指数点，来源为公开运价数据；T日收盘前可得则用于T日，否则顺延至下一交易日；缺失不填充。",
+              "INVENTORY": "个股最近已公告存货账面价值，单位元，低频；按公告日对齐；缺失不填充。",
+              "REVENUE_TTM": "个股同一报告期TTM营业收入，单位元，低频；按公告日对齐；为零时缺失。"
+            },
+            "daily_update_variables": [
+              "FREIGHT_RATE_INDEX"
+            ],
+            "daily_change_mechanism": "每日更新运价指数，其20个交易日变化直接改变信号值；存货和营业收入在低频公告更新前保持不变，公告后按新快照对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；A股交易日；2020-01-01起；运价20个交易日变化；存货和营业收入按观察日最近已公告快照对齐；窗口不足或缺失保留空值。",
+            "comparison": "同日横截面比较公式值，以同日全市场具备有效数据的股票为排序基准；值越高表示运价下跌时高库存强度企业的库存风险缓释越大，运价上升时则相反。",
+            "expected_direction": 1,
+            "assumptions": [
+              "运价指数为外部日频代理，原文未指定具体运价指数；选择公开集装箱或干散货运价指数。",
+              "存货收入比作为库存积压风险的统一代理；未单独度量运费成本占营业成本比例。",
+              "存货和营业收入按公告日对齐；分母为零或缺失返回空值；不按行业、指数成分或公司名单筛选。",
+              "20日运价变化用于度量供应链紧张变化，不填充、不插值；窗口不足保留空值。"
+            ],
+            "candidate_ids": [
+              "candidate_0022"
+            ],
+            "definition_sha256": "40b3d4f6dd4aa95d029196d1b3965229c060bf19399ce8ada6e2767533e3f85e"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "FREIGHT_RATE_INDEX：给定 wind_catalog 中未提供可映射的日频集装箱或干散货运价指数表/字段，无法计算20个交易日变化。",
+              "INVENTORY/REVENUE_TTM：虽有财务表可提供存货和营业收入原始值，但缺少日频运价驱动变量，公式无法按定义实现。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：FREIGHT_RATE_INDEX：给定 wind_catalog 中未提供可映射的日频集装箱或干散货运价指数表/字段，无法计算20个交易日变化。；INVENTORY/REVENUE_TTM：虽有财务表可提供存货和营业收入原始值，但缺少日频运价驱动变量，公式无法按定义实现。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "FreightInventoryRisk",
+            "entity": "具备日频航运/货运行业价格指数及最近公告存货和TTM营业收入数据的A股股票",
+            "family": "SupplyChainRisk",
+            "logic": "原文提示全球供应链紧张会推升货运成本，并造成短期货品短缺和后续库存积压，提升库存运营风险并拖累业绩。个股差异来自库存强度：存货相对TTM营业收入越高，在货运成本/供应链压力上升时库存积压和业绩下修风险越大。由于Wind目录无直接日频运价指数，改用可得的航运/货运行业等权价格指数作为货运成本压力的日频代理，并以20个交易日变化与个股存货收入比交互，构造供应链库存风险暴露。",
+            "formula": "(SHIPPING_INDUSTRY_INDEX / LAG(SHIPPING_INDUSTRY_INDEX, 20) - 1) * (INVENTORY / REVENUE_TTM)",
+            "operators": {
+              "LAG": "按观察日取同一SHIPPING_INDUSTRY_INDEX在20个A股交易日前的值；窗口20，min_periods=21；缺失返回空；不填充、不插值、不滞后。"
+            },
+            "inputs": {
+              "SHIPPING_INDUSTRY_INDEX": "日频航运/货运行业等权价格指数点位，由Wind AShareEODPrices日收盘价与AShareIndustriesClass行业分类按日等权构造；T日收盘后可得并用于T日信号；缺失不填充。",
+              "INVENTORY": "个股最近已公告存货账面价值，单位元，低频；按公告日对齐至观察日；缺失不填充。",
+              "REVENUE_TTM": "个股同一报告期最近已公告TTM营业收入，单位元，低频；按公告日对齐至观察日；为零或缺失返回空值。"
+            },
+            "daily_update_variables": [
+              "SHIPPING_INDUSTRY_INDEX"
+            ],
+            "daily_change_mechanism": "每日更新的航运/货运行业价格指数改变其20个交易日变化，从而改变公式中的货运压力项；存货和TTM营业收入在低频公告更新前保持不变，公告后按新快照对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；A股交易日；2020-01-01起；航运/货运行业指数取20个交易日变化；存货和TTM营业收入按观察日最近已公告快照对齐；窗口不足或缺失保留空值。",
+            "comparison": "同日横截面比较公式值；值越高表示货运/供应链压力上升时高库存强度企业的库存积压风险越大，预期未来收益越低。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文未指定具体运价指数；Wind目录无直接日频集装箱或干散货运价指数，故以航运/货运行业等权价格指数的20日变化作为货运成本压力的日频代理。",
+              "存货收入比作为库存积压风险的统一代理；未单独度量运费成本占营业成本比例。",
+              "存货和TTM营业收入按公告日对齐；分母为零或缺失返回空值；不按行业、指数成分或公司名单筛选。",
+              "20日变化用于度量供应链/货运压力变化，不填充、不插值；窗口不足保留空值。"
+            ],
+            "candidate_ids": [
+              "candidate_0022"
+            ],
+            "adjustment": "将原方案中不可得的FREIGHT_RATE_INDEX替换为可由Wind AShareEODPrices与AShareIndustriesClass构造的SHIPPING_INDUSTRY_INDEX，并保留20日变化与存货收入比交互的核心机制；同时将公式方向改为正的风险暴露口径，预期方向设为-1。",
+            "definition_sha256": "4b597c577f3cf8d77b8aa06f2920238eae6bed53dd08357dca99852c1b1e255f"
+          },
+          "adjustment": "将原方案中不可得的FREIGHT_RATE_INDEX替换为可由Wind AShareEODPrices与AShareIndustriesClass构造的SHIPPING_INDUSTRY_INDEX，并保留20日变化与存货收入比交互的核心机制；同时将公式方向改为正的风险暴露口径，预期方向设为-1。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "inventories",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "oper_rev_ttm",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "FreightInventoryRisk",
+            "entity": "具备日频航运/货运行业等权价格指数及最近已公告存货和TTM营业收入有效数据的A股股票",
+            "family": "SupplyChainRisk",
+            "logic": "原文判断全球供应链紧张会推升货运成本，并造成短期货品短缺与后续库存积压，从而提升库存运营风险并拖累业绩。我们用申万航运/物流行业等权日频价格指数作为货运成本与供应链压力的市场级代理，其20个交易日变化捕捉压力上升或缓解；用个股存货/TTM营业收入度量库存积压暴露。二者交互得到个股风险暴露：同样货运压力变化下，存货收入比越高，库存积压和业绩下修风险越大；货运转松时高库存企业的缓释弹性也更大。个股差异来自存货收入比，日频差异来自货运代理指数变化；行业指数仅作为共同冲击基准，不按行业、指数成分或公司名单筛选股票。",
+            "formula": "(SHIPPING_FREIGHT_PROXY_INDEX / LAG(SHIPPING_FREIGHT_PROXY_INDEX, 20) - 1) * (INVENTORY / REVENUE_TTM)",
+            "operators": {
+              "LAG": "按股票与观察日分组，取SHIPPING_FREIGHT_PROXY_INDEX在20个A股交易日前的值；窗口20，min_periods=21；缺失返回空；不填充、不插值、不额外滞后。"
+            },
+            "inputs": {
+              "SHIPPING_FREIGHT_PROXY_INDEX": "日频航运/货运行业等权价格指数点位，单位指数点；由Wind AShareEODPrices日收盘价与AShareSWIndustriesClass申万行业分类按日等权构造，行业归属按观察日有效分类；T日收盘后更新，信号用于下一交易日；缺失不填充。",
+              "INVENTORY": "个股最近已公告存货账面价值，单位元，低频；来源AShareBalanceSheet，按公告日ann_dt对齐至观察日并取最近已公告快照；缺失不填充。",
+              "REVENUE_TTM": "个股同一报告期最近已公告TTM营业收入，单位元，低频；来源AShareTTMAndMRQ，按公告日ann_dt对齐至观察日并取最近已公告快照；为零或缺失返回空值。"
+            },
+            "daily_update_variables": [
+              "SHIPPING_FREIGHT_PROXY_INDEX"
+            ],
+            "daily_change_mechanism": "每日更新的SHIPPING_FREIGHT_PROXY_INDEX改变其20个交易日变化，从而改变公式中的货运压力项；INVENTORY和REVENUE_TTM在低频公告更新前保持不变，公告后按新快照对齐。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；A股交易日；2020-01-01起；SHIPPING_FREIGHT_PROXY_INDEX取20个交易日变化；INVENTORY和REVENUE_TTM按观察日最近已公告快照对齐；窗口不足或缺失保留空值。",
+            "comparison": "同日横截面比较公式值；值越高表示货运压力上升与高存货收入比叠加的库存风险暴露越大，预期未来收益越低；以同日全市场具备有效数据的股票为排序基准。",
+            "expected_direction": -1,
+            "assumptions": [
+              "原文未指定具体运价指数，Wind目录无直接日频集装箱或干散货运价字段；以申万航运/物流行业等权价格指数作为货运成本与供应链压力的日频代理，理由是航运物流股价对运价和供应链紧张敏感，且能形成市场级共同冲击。",
+              "以存货/TTM营业收入作为库存积压风险暴露的统一代理；未直接度量运费占营业成本比例或短期短缺强度。",
+              "行业分类按观察日有效归属，等权构造避免市值权重；不按行业、指数成分或公司名单筛选，所有具备数据的股票统一计算。",
+              "财务数据按公告日对齐；分母为零或缺失返回空值；不填充、不插值。",
+              "20日变化用于度量供应链/货运压力变化；窗口不足保留空值；2020-01-01之前原始记录不读取。",
+              "该因子是风险暴露排序，不是收益预测的精确幅度；未做行业中性化。"
+            ],
+            "candidate_ids": [
+              "candidate_0022"
+            ],
+            "adjustment": "针对上一轮Oracle预检中AShareTTMHistory/AShareIndustriesClass相关表不存在导致的失败，改由AShareSWIndustriesClass与AShareEODPrices构造航运/货运行业等权日频价格指数，并以AShareTTMAndMRQ的TTM营业收入替代AShareTTMHistory，保留20日货运压力变化与个股存货收入比交互的核心机制；不改变经济机制、因子名称和candidate_0022。",
+            "definition_sha256": "e83941a66c64ff0efb3494ef18bc4326d5eac71a2ad22d8db6e726cd6b80070e"
+          },
+          "adjustment": "针对上一轮Oracle预检中AShareTTMHistory/AShareIndustriesClass相关表不存在导致的失败，改由AShareSWIndustriesClass与AShareEODPrices构造航运/货运行业等权日频价格指数，并以AShareTTMAndMRQ的TTM营业收入替代AShareTTMHistory，保留20日货运压力变化与个股存货收入比交互的核心机制；不改变经济机制、因子名称和candidate_0022。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "sw_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "industriesalias",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "inventories",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_or_ttm",
+                  "opdate"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文判断全球供应链紧张会推升货运成本，并造成短期货品短缺与后续库存积压，从而提升库存运营风险并拖累业绩。我们用申万航运/物流行业等权日频价格指数作为货运成本与供应链压力的市场级代理，其20个交易日变化捕捉压力上升或缓解；用个股存货/TTM营业收入度量库存积压暴露。二者交互得到个股风险暴露：同样货运压力变化下，存货收入比越高，库存积压和业绩下修风险越大；货运转松时高库存企业的缓释弹性也更大。个股差异来自存货收入比，日频差异来自货运代理指数变化；行业指数仅作为共同冲击基准，不按行业、指数成分或公司名单筛选股票。",
+      "formula": "(SHIPPING_FREIGHT_PROXY_INDEX / LAG(SHIPPING_FREIGHT_PROXY_INDEX, 20) - 1) * (INVENTORY / REVENUE_TTM)",
+      "daily_update_variables": [
+        "SHIPPING_FREIGHT_PROXY_INDEX"
+      ],
+      "daily_change_mechanism": "每日更新的SHIPPING_FREIGHT_PROXY_INDEX改变其20个交易日变化，从而改变公式中的货运压力项；INVENTORY和REVENUE_TTM在低频公告更新前保持不变，公告后按新快照对齐。",
+      "candidate_ids": [
+        "candidate_0022"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0022",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备“全球供应链紧张→货运成本上升、短期短缺和后续库存积压→公司业绩和库存风险”的机制；运价和港口拥堵可形成日频观测；个股运费成本占比和库存水平不同可形成截面差异。",
+          "generalization": {
+            "core_mechanism": "全球供应链紧张→货运成本上升、短期短缺和后续库存积压→公司业绩和库存风险",
+            "generalized_logic": "适用于跨境物流依赖度高的纺织服装供应链企业；以日频运价或港口拥堵与个股运费或库存敞口交互。",
+            "removed_constraints": [
+              "具体行业",
+              "具体公司"
+            ],
+            "retained_constraints": [
+              "企业有跨境物流或货运成本敞口",
+              "供应链紧张可度量",
+              "库存风险与物流周期相关"
+            ],
+            "proxies": [
+              "日频集装箱运价或干散货运价",
+              "港口拥堵指数",
+              "运费占成本比",
+              "库存周转"
+            ],
+            "daily_driver": "每日运价指数、港口拥堵和供应链中断新闻",
+            "cross_section": "个股运费成本占比、库存水平和供应链布局不同"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 代码硬编码 statement_type 为 \"408001000\" 并假定为合并报表口径，但因子定义未指定报表类型，该映射缺乏依据；应使用有依据的报表类型映射或不过滤报表类型。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "REVENUE_TTM 使用 AShareTTMAndMRQ.opdate 对齐观察日，而因子定义要求按公告日 ann_dt 对齐；代码未使用已提供的 AShareIncome.ann_dt，可能把公告前数据纳入计算，产生未来数据。应通过 AShareIncome 按证券、报告期和报表类型取得公告日，再用该公告日对齐 TTM 营业收入。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "财务报表未按报表类型统一筛选，按公告日排序后去重会在同证券同公告日的多条记录中任意保留一个 statement_type，可能混用母公司报表与合并报表，导致存货和 TTM 营业收入口径错误；应明确并固定使用定义要求的报表类型并同时约束两张表。；代理指数行业筛选仅按名称/别名包含“航运/物流”模糊匹配，未用 levelnum 锁定目标申万层级，可能同时纳入航运港口、港口或不同层级的物流行业，造成代理指数成分错误；应明确目标行业层级并只保留对应行业代码。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "36a7c1765a5b64adc6ad040027d73f3394886ce3c2b95280b0f62a8c56a359d9",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T093713_220668Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "36a7c1765a5b64adc6ad040027d73f3394886ce3c2b95280b0f62a8c56a359d9",
+    "source_line_count": 1405,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 6,
+    "Wind_Mapping": 3,
+    "Python_Generation": 6,
+    "Semantic_Review": 6
+  },
+  "generation_completed": true,
+  "source_report": "14_500055966_20260829_7152917329963326518.md",
+  "source_index": 62
+}

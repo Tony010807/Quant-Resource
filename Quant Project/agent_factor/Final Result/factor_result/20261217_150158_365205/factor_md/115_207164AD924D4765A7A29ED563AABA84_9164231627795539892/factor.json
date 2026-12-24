@@ -1,0 +1,684 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 31,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 29,
+    "started": 1797491698.1242046,
+    "tokens": "输入 211,189  输出 413,101  合计 624,290"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "新泉股份相对可比公司的估值折价",
+      "mechanism": "公司2026-2028年PE分别为27.58、22.49、19.89倍，而选取的三花智控、拓普集团、斯菱智驱等向机器人关节模组及核心零部件转型的汽车零部件可比公司平均PE为67.50、56.26、50.52倍，公司估值相对较低。",
+      "causal_chain": "报告判断公司估值低于可比公司→若公司座椅、海外产能和机器人第二曲线增长兑现，相对估值折价有望修复→首次覆盖给予“买入”评级，预期估值修复和业绩增长共同带来回报。",
+      "observable_variables": [
+        "公司PE",
+        "可比公司平均PE",
+        "EPS",
+        "归母净利润",
+        "市值",
+        "机器人业务进展"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s33"
+        },
+        {
+          "source_id": "report_s330"
+        },
+        {
+          "source_id": "report_s332"
+        },
+        {
+          "source_id": "report_s333"
+        },
+        {
+          "source_id": "report_s334"
+        }
+      ],
+      "candidate_id": "candidate_0027",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文给出相对可比公司PE折价及估值修复判断，属于相对估值型投资逻辑；日频可用收盘价与最新盈利预测计算前瞻PE，并与同日可比组中位比较；截面差异来自各股自身PE、盈利增长和业务转型暴露。该逻辑不依赖新泉专属常数，可迁移到业务和成长属性可比的股票池。",
+      "generalization": {
+        "core_mechanism": "相对估值折价：股票的前瞻PE低于业务与成长属性可比的公司，若其增长兑现或预期不恶化，估值折价收窄带来超额收益。",
+        "generalized_logic": "在汽车零部件及向机器人核心零部件延伸等可比股票池中，按同日可得的前瞻PE相对可比组中位或行业中位构造相对估值信号；低相对PE且盈利预测未恶化的股票预期跑赢。保留可比业务/成长属性这一必要条件，不限定新泉股份。",
+        "removed_constraints": [
+          "解除新泉股份单一公司限制，允许复用于具备可比业务和盈利预测的股票。",
+          "解除原文三家具体可比公司和2026-2028年具体PE数值，改为同日动态可比组。",
+          "解除首次覆盖和买入评级，仅保留相对估值折价与修复机制。"
+        ],
+        "retained_constraints": [
+          "必须存在可用的前瞻盈利预测或TTM盈利，否则PE无经济含义。",
+          "可比组需业务结构、成长阶段和转型属性相近，避免跨行业直接比较。",
+          "低估值必须结合盈利预测未恶化和增长兑现条件，否则可能是价值陷阱。"
+        ],
+        "proxies": [
+          "前瞻PE相对可比组中位数：直接对应原文相对估值折价；失效于盈利预测滞后或可比组构成不稳定。",
+          "TTM PE或EV/EBITDA：在前瞻预测缺失时替代；失效于周期盈利波动和资本结构差异。",
+          "PEG：在成长差异较大时补充；失效于增长预测误差。"
+        ],
+        "daily_driver": "每日收盘价和最新一致预期EPS/EPS修订形成的前瞻PE变化，以及同日可比组中位PE变化。",
+        "cross_section": "各股票自身PE、盈利增长、座椅/海外/机器人业务暴露和可比组归属不同，形成同日相对估值差异。"
+      }
+    },
+    {
+      "entity": "海外市场开拓、贸易政策与汇率波动风险",
+      "mechanism": "公司全球化布局加速，海外市场受营商环境、人文环境、政策环境影响较大，且汇率波动可能带来汇兑损益风险，影响海外业务盈利。",
+      "causal_chain": "报告判断海外市场开拓存在不确定性和贸易相关风险→海外基地投产、客户导入及贸易政策变化影响海外收入，汇率波动影响财务费用和汇兑损益→若海外拓展不及预期或汇率不利，公司盈利可能承压。",
+      "observable_variables": [
+        "海外收入占比",
+        "海外基地投产进度",
+        "贸易政策变化",
+        "汇率波动",
+        "汇兑损益",
+        "财务费用率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s338"
+        },
+        {
+          "source_id": "report_s160"
+        }
+      ],
+      "candidate_id": "candidate_0030",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确海外收入占比、汇率波动和汇兑损益会影响财务费用及海外盈利，属于汇率与海外敞口风险传导；日频可用最新海外收入/外币敞口乘以每日汇率变动构造信号，贸易政策公告可作为事件调节；截面差异来自各股海外收入占比、结算币种和外币资产负债。",
+      "generalization": {
+        "core_mechanism": "海外收入或外币敞口越大的股票，汇率波动和贸易政策冲击越容易通过汇兑损益、财务费用和海外毛利率传导至盈利，形成负面冲击。",
+        "generalized_logic": "对具有海外收入或外币资产负债的股票，按最新披露的海外收入占比/外币净敞口乘以每日汇率变动构造汇率暴露信号；高敞口且本币升值或外币贬值时预期相对承压。贸易政策事件可作为调节变量。不限定新泉股份。",
+        "removed_constraints": [
+          "解除新泉股份单一公司限制，允许复用于有海外收入或外币敞口的股票。",
+          "解除具体海外基地和2026年事件限制，保留海外敞口这一必要条件。",
+          "解除具体汇兑损益数值，改用每日汇率变动和最新披露敞口构造。"
+        ],
+        "retained_constraints": [
+          "必须有海外收入占比或外币资产负债敞口披露，否则无法形成个股暴露。",
+          "汇率变动方向需与公司记账/结算币种匹配，不能直接用无关汇率。",
+          "贸易政策冲击需有可识别事件和暴露方向；海外收入占比不能无限外推。"
+        ],
+        "proxies": [
+          "海外收入占比×人民币有效汇率变动：捕捉收入折算和竞争力冲击；失效于自然对冲和定价权。",
+          "外币净负债/资产×对应货币汇率变动：捕捉汇兑损益；失效于对冲政策和套期会计。",
+          "历史汇兑损益对汇率变动的敏感度beta：在敞口披露不足时替代；失效于结构变化。"
+        ],
+        "daily_driver": "每日汇率和货币对变动、贸易政策公告事件，以及最新披露的海外收入/外币敞口。",
+        "cross_section": "各股海外收入占比、结算币种、外币资产负债和对冲政策不同，形成同日汇率与贸易冲击下的差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司2024年位居中国第二大汽车内饰件系统解决方案供应商，行业CR5较高且公司具备全链条方案供应能力，市场份额和客户定点带来规模效应与订单可见度。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“行业地位/份额→定点与规模效应→收入盈利”的传导；但2024年排名、CR5和市场份额均为年度或披露频率数据，属于静态快照，缺少与机制直接相关的每日新增观测。截面可用各公司内饰分部收入/行业规模构造份额差异，但日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司拥有完整汽车饰件产品系列，客户覆盖商用车和乘用车头部企业，并通过22个生产基地、6个研发中心及海外基地实现本地化配套，提升交付效率并降低运输成本。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产品系列、客户覆盖、生产基地和研发中心布局可通过本地化配套影响交付与成本，具备投资逻辑；但这些为年报或公告中的低频结构变量，不能形成持续日频信号。截面可按生产基地/海外配套/客户覆盖比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "公司通过把握国产自主品牌崛起和新能源汽车发展浪潮，深度绑定吉利、上汽、奇瑞、特斯拉等客户并获取定点车型，实现营业收入和归母净利润的阶梯式增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "核心客户绑定和车型周期放量可传导至配套收入，逻辑成立；但历史CAGR是回看数据，客户销量和定点为月度或事件数据，不能直接构造每日新增观测。截面可按客户收入敞口区分，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "汽车行业向移动智能终端转型，智能座舱多屏互联、语音交互、场景化控制、车规级芯片、增强显示、抬头显示及生物传感等配置提升，使内饰件从功能性载体转变为交互中心，带动内饰件单车价值量提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "智能座舱配置提升带动内饰件交互功能和ASP，经济机制成立；但渗透率、配置率为月度/年度或车型披露低频数据，缺少日频更新。截面可按智能座舱相关收入敞口构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "消费升级与品牌高端化提升消费者对内饰品质、科技和设计的支付意愿，智能座舱率先在中高端车型配置，推动内饰件市场扩容，且高端车型内饰件增速显著高于中低端。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "中高端车型销量和智能座舱配置提升可推动高价值内饰需求，机制成立；但分价格带销量、市场CAGR为月度或年度预测数据，不能作为每日新增信号。截面可按高端车型客户/产品敞口构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "外饰件成为传感器载体和动态信息界面，照明、显示、电子与设计深度融合，使外饰件从静态设计元素演变为交互功能载体，提升外饰件产品竞争力和价值量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "外饰件作为感知、显示和交互载体可提升单车价值，逻辑成立；但照明/显示配置率、传感器数量为车型披露和年度数据，缺少日频观测。截面可按外饰电子融合产品收入占比区分，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "模块化生产将众多单个部件预组装为完整功能模块交付，能够缩短OEM新车研发周期、减少生产线装配工序和单个部件数量，使价值创造向具备模块化设计、集成及同步工程能力的供应商集中。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "模块化生产提高OEM装配效率并把价值向集成供应商集中，机制成立；但模块化渗透率、研发周期、装配工序为年度或项目制低频变量，不能形成日频信号。截面可按模块化收入占比构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "中国外饰件市场规模预计从2025年的982亿元增长至2029年的1,255亿元，CAGR约6.5%，行业需求增长为外饰件供应商提供收入扩张空间。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "外饰件行业规模增长可为供应商提供收入扩张空间，投资逻辑成立；但市场规模、CAGR为年度预测，汽车产量为月度数据，无法形成每日新增观测。截面可用各公司外饰收入暴露构造差异，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "汽车座椅从基础产品转变为智能座舱核心要素，通过电子控制单元、传感器及制动器链接中央计算平台，成为座舱内智能、情感感知终端，单车价值量从传统不到2,000元向数千元乃至上万元跃升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "座椅电子化、传感器化提升单车价值量，传导机制成立；但座椅ASP、智能座椅渗透率为年度或车型披露低频数据，缺少日频更新。截面可按智能座椅相关收入敞口区分，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "中国汽车座椅总成市场规模预计从2025年的1,781亿元增长至2029年的2,670亿元，CAGR约12.6%；海外市场从3,867亿元增长至4,783亿元，CAGR约4.4%，整体市场规模接近内外饰件总和，国内市场增速显著高于汽车行业。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "座椅总成市场规模扩张和国内高增速可支持座椅业务增长，逻辑成立；但市场规模和CAGR为年度预测，不能作为每日新增观测。截面可按座椅收入占比构造暴露，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "公司2025年收购安徽瑞琪70%股权进入座椅总成业务，已拥有36万套整椅产能并处于产能爬坡期，计划通过港股IPO募资扩产，并优先为奇瑞等核心客户实现批量稳定供货。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "收购进入座椅总成、产能爬坡和核心客户定点可传导至座椅收入及ASP，机制成立；但并购、产能和定点为一次性或季度事件，事件后目标变量静态，缺少持续日频新增信息。截面可按座椅产能/客户定点比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "公司自2021年起在墨西哥、斯洛伐克、德国、马来西亚等地建设仪表板、门内护板、座椅背板等产能，累计投入约20亿元，海外本地化配套具备更高毛利率并服务海外客户新增车型。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外本地化产能可贴近客户、降低运输成本并改善毛利率，逻辑成立；但海外基地投产、资本开支为公告事件，海外收入和毛利率为定期披露，不能形成持续日频信号。截面可按海外产能和收入占比区分，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "公司海外收入占比自2019年开启海外业务后逐年提升，但国内外业务毛利率整体呈下滑趋势，当前海外业务毛利率略高于国内，收入结构改善与毛利率下行同时存在。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "海外收入占比提升但毛利率下行会影响收入增长向利润的转化，具备风险型投资逻辑；但海外收入占比和毛利率为半年/年度数据，无法构造每日新增观测。截面可按海外收入占比和毛利率趋势比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "公司前五大客户收入占总营收比重长期维持高位，2025年约77.9%，核心客户整车销量不及预期可能带动公司业绩下滑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "客户集中度高使核心客户销量波动直接传导至公司订单和业绩，风险机制成立；但前五大客户占比为年度披露，客户销量为月度数据，不能形成日频信号。截面可按客户集中度和客户销量暴露区分，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0015",
+      "mechanism": "随着全球化布局推进及新产品开发，公司管理费用率、研发费用率和财务费用率上升，净利率从2023年的7.61%下滑至2026H1的5.13%，费用端对利润形成压制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "全球化与新产品开发推高管理、研发和财务费用率并压制净利率，逻辑成立；但费用率、人员数为季度/年度数据，汇兑损益也非每日可归属到个股的稳定观测，日频不成立。截面可按费用率与全球化投入比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0016",
+      "mechanism": "公司表观综合毛利率从2016年的24.6%下跌至2025年的18.0%，但考虑2022年、2024年销售费用会计政策变更后，原文以“实际盈利能力”观察，发现盈利能力相对稳定，2026H1达到19.47%的新高。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销售费用会计政策变更会扭曲表观毛利率，调整后盈利能力的观察具有投资判断意义；但毛利率、销售费用率为季度数据，会计政策变更为一次性事件，缺少日频新增观测。截面可对同类调整公司比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0017",
+      "mechanism": "公司2026年发布限制性股权激励计划，拟授予2,600万股、占总股本3.64%，授予价格25.91元/股，覆盖不超过860人，并设置2026-2028年营业收入目标值200/240/300亿元、触发值180/216/270亿元，绑定核心团队与股东利益。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "股权激励可绑定核心团队并提供增长目标，具备治理与增长信号意义；但激励计划为一次性公告，考核目标在公告后静态，不能持续提供每日新增观测，事件后沿用目标值属于静态变量。截面可比较激励覆盖与目标强度，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0018",
+      "mechanism": "公司2026年正式向香港联合交易所递交H股发行上市资料，募集资金拟用于汽车座椅国内产能扩张、海外产能布局、研发下一代技术及材料、补充营运资金，以加速全球化及新兴业务布局。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "H股上市和募资可支持座椅、海外产能及研发投入，机制成立；但申报、审核、发行是离散事件，募资用途在公告后静态，缺少持续日频信号。截面可按H股进度和募投方向比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0019",
+      "mechanism": "公司积极布局机器人新兴产业，成立常州新泉智能机器人有限公司，与凯迪股份战略合作并转让新泉机器人30%股权，参股中科摩通，搭建具身智能供应链生态，切入机器人核心零部件赛道。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "通过子公司、合资和参股搭建机器人供应链可形成第二曲线，逻辑成立；但相关投资、合作、研发和量产均为公告或低频事件，无法形成持续每日新增观测。截面可按机器人业务暴露区分，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0020",
+      "mechanism": "凯迪股份深耕线性驱动三十余年，具备机电一体化整体解决方案能力，应用覆盖智能家居、智慧办公、汽车零部件、工业传动、机器人等领域，并自2025年以来投资墨的智能、辉星动力等具身智能产业链公司。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "凯迪股份的线性驱动和机电一体化能力可与其机器人投资形成协同，间接支持合资公司竞争力；但投资标的、持股比例和产品进展为公告/低频信息，缺少日频信号。截面可按机器人硬件投资和机电能力比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0021",
+      "mechanism": "中科摩通孵化于中科院，具备人形机器人全品类核心零部件专属产线技术能力，覆盖减速机、关节模组、空心杯电机、精密丝杠、无框力矩电机、机器人总装等自动化装配和在线检测解决方案，可降低综合人力成本30%以上并提升产品一致性和良率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "参股中科摩通可绑定机器人核心零部件自动化装配与检测能力，对新泉机器人业务降本增效有传导；但参股、估值和设备能力为公告/静态信息，研发量产进度低频，日频不成立。截面可按自动化设备投资暴露比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0022",
+      "mechanism": "公司坚持绑定核心客户并积极拓展潜在客户，共享产业红利，通过深度服务核心客户获取新车型定点并扩大客户基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "绑定核心客户并拓展潜在客户可提高新车型定点与收入可见度，逻辑成立；但客户定点、前五大客户占比和新客户贡献为年度或事件数据，缺少日频观测。截面可按客户集中度与新定点比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0023",
+      "mechanism": "公司瞄准高成长细分赛道，拓展产品品类以支撑ASP持续提升，产品从内饰件延伸至外饰件、座椅及机器人核心零部件。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "从内饰向外饰、座椅和机器人零部件扩张可提升单车ASP和收入规模，机制成立；但产品品类、分业务收入和ASP为年度/季度或车型披露低频数据，不能形成日频信号。截面可按品类扩张和ASP暴露比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0024",
+      "mechanism": "公司推进全球产能布局，配套国内外本地化产能，并加强人才团队建设，以提升全球客户响应能力和本地化配套效率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "全球产能布局和本地化配套可提升客户响应与运营效率，逻辑成立；但生产基地、海外员工和产能利用率为年度/季度披露，无法提供每日新增观测。截面可按海外产能和本地化率比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0025",
+      "mechanism": "公司坚持Tier1定位，协同客户完成研发-量产，实现高速响应及高效降本，增强客户粘性和项目获取能力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "Tier1定位和同步开发可缩短客户研发周期、增强粘性并降本，机制成立；但Tier1项目数、同步开发项目和研发周期为项目制/年度数据，不能构造日频信号。截面可按Tier1配套能力比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0026",
+      "mechanism": "公司前期大规模投建的仪表盘总成及门板总成等业务正处在产能快速释放阶段，新布局的汽车座椅进一步带动整车ASP提升，并有望成为业绩第二成长曲线。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "前期产能释放和座椅ASP提升可驱动收入增长，逻辑成立；但产能利用率、分产品收入为季度数据，2026-2028年收入拆分是分析师预测值，不能作为每日新增观测。截面可按产能释放和产品结构比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0028",
+      "mechanism": "公司实际控制人唐志华、唐美华通过新泉投资等合计持有新泉股份35.39%股权，控制权稳定，有利于长期战略执行和治理稳定。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "控制权稳定可降低治理风险并支持长期战略，具备治理型投资逻辑；但实际控制人持股和一致行动结构为定期披露，权益变动为偶发事件，不能形成持续日频信号。截面可按控制权集中度比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0029",
+      "mechanism": "汽车产业进入成熟阶段，行业增速放缓且市场竞争激烈，整车企业竞争带来的降价和回款压力可能进一步向上游配套零部件企业传导。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "行业增速放缓和整车竞争可通过降价、回款压力传导至零部件毛利率、应收账款和现金流，风险机制成立；但汽车产量、降价、应收周转为月度/季度数据，缺少直接日频观测。截面可按客户结构和应收暴露比较，日频不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0031",
+      "mechanism": "公司自2025年开始布局具身智能零部件产业，当前具身智能处在行业初期，未来发展进程存在较大不确定性，若产品研发与量产落地不及预期，第二成长曲线可能无法兑现。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "具身智能处于初期，研发、客户验证和量产进度不及预期会削弱第二曲线贡献，风险逻辑成立；但这些进展为公告/事件或季度披露，无法形成持续日频信号。截面可按机器人业务暴露和进展阶段比较，日频不成立。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "RelativeForwardPEIndustryDiscount",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RelativeForwardPEIndustryDiscount",
+            "entity": "Stocks with positive close, positive consensus forward EPS, non-missing industry code, and at least five same-industry peers with valid positive forward PE on the observation date.",
+            "family": "Relative valuation",
+            "logic": "The report argues that a stock trading at a lower forward PE than comparable companies can re-rate if growth expectations are met. For any stock, compute forward PE from daily close and consensus forward EPS, then compare it with the same-day median forward PE of its industry peers. A higher industry-median-to-stock PE ratio indicates a larger relative valuation discount; if the discount is not caused by deteriorating fundamentals, the stock is expected to outperform as the discount narrows. Cross-sectional differences come from each stock's own price, forward EPS, and industry peer group.",
+            "formula": "industry_median(CLOSE / FORWARD_EPS, INDUSTRY_CODE) / (CLOSE / FORWARD_EPS)",
+            "operators": {
+              "INDUSTRY_MEDIAN": "On each A-share trading day, group by INDUSTRY_CODE; compute the median of CLOSE/FORWARD_EPS over stocks with CLOSE>0, FORWARD_EPS>0, and non-missing values; min_periods=5 valid peers; if fewer than 5 valid peers, output missing; median ignores missing values; no lookahead; ties do not affect the median."
+            },
+            "inputs": {
+              "CLOSE": "Each stock's unadjusted daily closing price in CNY per share, observed after market close on each A-share trading day; missing if suspended or unavailable.",
+              "FORWARD_EPS": "Each stock's latest available consensus forward EPS in CNY per share, updated daily from analyst consensus as of the observation date; missing if no valid consensus estimate.",
+              "INDUSTRY_CODE": "Each stock's Wind or CITICS industry classification code at level 2, used only as the peer-group benchmark; missing if not classified."
+            },
+            "daily_update_variables": [
+              "CLOSE",
+              "FORWARD_EPS"
+            ],
+            "daily_change_mechanism": "Each trading day's close and latest consensus forward EPS update the stock's forward PE and the same-day industry median forward PE, changing the relative discount signal.",
+            "low_frequency_dependency": false,
+            "period": "Daily output on A-share trading days; forward EPS and close are aligned to the observation date; industry median is computed same day; no lookahead.",
+            "comparison": "Stock's forward PE relative to the same-day median forward PE of its industry peers; higher ratio means cheaper relative valuation.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Consensus forward EPS may be missing or stale; the latest available value as of the observation date is used without backfilling future revisions.",
+              "Industry classification is a coarse proxy for comparable business and growth attributes; it does not directly capture robot-component transformation exposure.",
+              "Stocks with non-positive forward EPS are excluded because PE has no meaningful economic interpretation.",
+              "At least five valid same-industry peers are required to reduce instability in the median benchmark.",
+              "No forecast-revision filter is added because the original evidence directly supports relative PE discount, not a specific revision rule.",
+              "The original report's specific comparable companies and PE values are not used as constants or filters."
+            ],
+            "candidate_ids": [
+              "candidate_0027"
+            ],
+            "definition_sha256": "e7253a9d6adf3fbb411584ce05fee96dda1e505d503c6cc0419a3e3164a8e453"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareConsensusRollingData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_eps",
+                  "rolling_type",
+                  "benchmark_yr"
+                ],
+                "date_filter_column": "est_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "The report argues that a stock trading at a lower forward PE than comparable companies can re-rate if growth expectations are met. For any stock, compute forward PE from daily close and consensus forward EPS, then compare it with the same-day median forward PE of its industry peers. A higher industry-median-to-stock PE ratio indicates a larger relative valuation discount; if the discount is not caused by deteriorating fundamentals, the stock is expected to outperform as the discount narrows. Cross-sectional differences come from each stock's own price, forward EPS, and industry peer group.",
+      "formula": "industry_median(CLOSE / FORWARD_EPS, INDUSTRY_CODE) / (CLOSE / FORWARD_EPS)",
+      "daily_update_variables": [
+        "CLOSE",
+        "FORWARD_EPS"
+      ],
+      "daily_change_mechanism": "Each trading day's close and latest consensus forward EPS update the stock's forward PE and the same-day industry median forward PE, changing the relative discount signal.",
+      "candidate_ids": [
+        "candidate_0027"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0027",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文给出相对可比公司PE折价及估值修复判断，属于相对估值型投资逻辑；日频可用收盘价与最新盈利预测计算前瞻PE，并与同日可比组中位比较；截面差异来自各股自身PE、盈利增长和业务转型暴露。该逻辑不依赖新泉专属常数，可迁移到业务和成长属性可比的股票池。",
+          "generalization": {
+            "core_mechanism": "相对估值折价：股票的前瞻PE低于业务与成长属性可比的公司，若其增长兑现或预期不恶化，估值折价收窄带来超额收益。",
+            "generalized_logic": "在汽车零部件及向机器人核心零部件延伸等可比股票池中，按同日可得的前瞻PE相对可比组中位或行业中位构造相对估值信号；低相对PE且盈利预测未恶化的股票预期跑赢。保留可比业务/成长属性这一必要条件，不限定新泉股份。",
+            "removed_constraints": [
+              "解除新泉股份单一公司限制，允许复用于具备可比业务和盈利预测的股票。",
+              "解除原文三家具体可比公司和2026-2028年具体PE数值，改为同日动态可比组。",
+              "解除首次覆盖和买入评级，仅保留相对估值折价与修复机制。"
+            ],
+            "retained_constraints": [
+              "必须存在可用的前瞻盈利预测或TTM盈利，否则PE无经济含义。",
+              "可比组需业务结构、成长阶段和转型属性相近，避免跨行业直接比较。",
+              "低估值必须结合盈利预测未恶化和增长兑现条件，否则可能是价值陷阱。"
+            ],
+            "proxies": [
+              "前瞻PE相对可比组中位数：直接对应原文相对估值折价；失效于盈利预测滞后或可比组构成不稳定。",
+              "TTM PE或EV/EBITDA：在前瞻预测缺失时替代；失效于周期盈利波动和资本结构差异。",
+              "PEG：在成长差异较大时补充；失效于增长预测误差。"
+            ],
+            "daily_driver": "每日收盘价和最新一致预期EPS/EPS修订形成的前瞻PE变化，以及同日可比组中位PE变化。",
+            "cross_section": "各股票自身PE、盈利增长、座椅/海外/机器人业务暴露和可比组归属不同，形成同日相对估值差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"一致预期 EPS 的选取在未明确映射的情况下强制要求 rolling_type 和 benchmark_yr 非空，按 rolling_type 字典序任选一条，并优先选择 benchmark_yr 严格晚于 est_dt 年份的记录；这些额外条件可能误删有效记录或选错前瞻 EPS。应按因子定义以 est_dt 和 est_eps 确定最新可得值，或使用明确映射的 rolling_type/benchmark_yr 规则。；行业分类直接使用 wind_ind_code 作为 INDUSTRY_CODE，未按 level 2 过滤；若该表包含多级行业代码，会混用不同层级计算同行业中位数，导致分组错误。应使用明确映射的 level 2 字段或过滤条件。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"一致预期 EPS 的选取在未明确映射的情况下强制要求 rolling_type 和 benchmark_yr 非空，按 rolling_type 字典序任选一条，并优先选择 benchmark_yr 严格晚于 est_dt 年份的记录；这些额外条件可能误删有效记录或选错前瞻 EPS。应按因子定义以 est_dt 和 est_eps 确定最新可得值，或使用明确映射的 rolling_type/benchmark_yr 规则。\", \"行业分类直接使用 wind_ind_code 作为 INDUSTRY_CODE，未按 level 2 过滤；若该表包含多级行业代码，会混用不同层级计算同行业中位数，导致分组错误。应使用明确映射的 level 2 字段或过滤条件。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "行业中枢未按日期分组：当前只用 industry_code 对全样本计算 count/median，导致行业中位数和有效样本数跨日混合，早期日期会使用未来交易日数据，且 min_periods=5 无法按日生效。应按 date 和 industry_code 分组计算当日有效正前瞻 PE 的数量和中位数，仅当日有效样本数不少于 5 时保留中位数。；一致预期 EPS 未按 rolling_type/benchmark_yr 的预测期限口径筛选，代码对同一证券同一 est_dt 的多条不同期限记录取中位数，可能混合不同预测期限，不能保证得到定义要求的最新 forward EPS。应按明确的 forward 预测期限字段选择记录；若该业务映射无依据，应报 [MAPPING] 而不是用跨期限中位数替代。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "一致预期 EPS 在选取\"观测日最近可得\"之前就先按 est_eps>0 过滤，会导致当最新一致预期已转为非正时，反而回填并使用更早的正值估计（形成陈旧数据复活），与\"取观测日最新可得一致预期、再判断 FORWARD_EPS>0\"的要求不符。应先按 est_dt 取最新可得记录，再对选取后的 forward_eps 施加正值/有限值判断；若最新值为非正则该股票当日应为缺失。；代码硬编码 start_date=\"2020-01-01\" 限制交易日与输出范围，因子定义只要求\"A 股交易日按日输出\"，并未要求 2020 年后才开始，该人为起点会丢弃 2020 年前的有效交易日/股票，造成与定义不一致的覆盖缺失。应移除人为起始日期限制，改由行情与日历的实际覆盖自然决定计算区间。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "OverseasRevenueFXExposure",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: Plan 1 的缺口无法在给定 Wind 能力内解决：没有任何外汇/汇率表提供 USD/CNY 或其他币种的日频收盘价、中间价或日收益率，因此无法构造每日汇率冲击这一原文机制所需的日频驱动项；AShareSalesSegment 仍缺少可稳定识别海外/境内地区的数值字段及对应公告可得时点，AShareIncome 只有总营收，无法按观察时点逐股重建“最新披露海外收入/总营收”；AShareFinancialExpense/AShareFinancialIndicator 即便能提供汇兑损益或财务费用，也只是报告期低频信息，不能替代每日汇率变动。若改用个股日收益、行业收益差或资金流作为汇率/贸易冲击代理，会把原机制改为收益动量、行业轮动或资金流机制，原文证据不支持。故该候选无法同时满足日频驱动、个股海外敞口差异和同日截面可排序要求，如实拒绝。",
+      "candidate_ids": [
+        "candidate_0030"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0030",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确海外收入占比、汇率波动和汇兑损益会影响财务费用及海外盈利，属于汇率与海外敞口风险传导；日频可用最新海外收入/外币敞口乘以每日汇率变动构造信号，贸易政策公告可作为事件调节；截面差异来自各股海外收入占比、结算币种和外币资产负债。",
+          "generalization": {
+            "core_mechanism": "海外收入或外币敞口越大的股票，汇率波动和贸易政策冲击越容易通过汇兑损益、财务费用和海外毛利率传导至盈利，形成负面冲击。",
+            "generalized_logic": "对具有海外收入或外币资产负债的股票，按最新披露的海外收入占比/外币净敞口乘以每日汇率变动构造汇率暴露信号；高敞口且本币升值或外币贬值时预期相对承压。贸易政策事件可作为调节变量。不限定新泉股份。",
+            "removed_constraints": [
+              "解除新泉股份单一公司限制，允许复用于有海外收入或外币敞口的股票。",
+              "解除具体海外基地和2026年事件限制，保留海外敞口这一必要条件。",
+              "解除具体汇兑损益数值，改用每日汇率变动和最新披露敞口构造。"
+            ],
+            "retained_constraints": [
+              "必须有海外收入占比或外币资产负债敞口披露，否则无法形成个股暴露。",
+              "汇率变动方向需与公司记账/结算币种匹配，不能直接用无关汇率。",
+              "贸易政策冲击需有可识别事件和暴露方向；海外收入占比不能无限外推。"
+            ],
+            "proxies": [
+              "海外收入占比×人民币有效汇率变动：捕捉收入折算和竞争力冲击；失效于自然对冲和定价权。",
+              "外币净负债/资产×对应货币汇率变动：捕捉汇兑损益；失效于对冲政策和套期会计。",
+              "历史汇兑损益对汇率变动的敏感度beta：在敞口披露不足时替代；失效于结构变化。"
+            ],
+            "daily_driver": "每日汇率和货币对变动、贸易政策公告事件，以及最新披露的海外收入/外币敞口。",
+            "cross_section": "各股海外收入占比、结算币种、外币资产负债和对冲政策不同，形成同日汇率与贸易冲击下的差异。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "OverseasRevenueFXExposure",
+            "entity": "Stocks with a non-missing latest disclosed overseas revenue ratio and available USD/CNY daily close on the observation date.",
+            "family": "FX exposure",
+            "logic": "The report flags that overseas revenue and exchange-rate movements affect financial expenses and overseas profitability. For any stock, use the latest disclosed overseas revenue share as its exposure to RMB movements. When RMB depreciates (USD/CNY rises), high-exposure stocks benefit from translated overseas revenue and improved competitiveness; when RMB appreciates, they are hurt. Multiplying the daily USD/CNY return by the stock's overseas revenue share gives a stock-specific signal. Cross-sectional differences come from each stock's overseas revenue share; the common FX shock alone is not a valid signal.",
+            "formula": "OVERSEAS_REVENUE_RATIO * (USDCNY_CLOSE / LAG(USDCNY_CLOSE, 1) - 1)",
+            "operators": {
+              "LAG": "For the common USDCNY_CLOSE series, take the value on the previous A-share trading day; min_periods=1; if the previous value is missing, output missing; no lookahead."
+            },
+            "inputs": {
+              "OVERSEAS_REVENUE_RATIO": "Each stock's latest disclosed overseas revenue divided by total revenue, as a fraction, from annual or semi-annual segment disclosures, aligned to the announcement date; missing if not disclosed.",
+              "USDCNY_CLOSE": "Daily closing spot exchange rate USD/CNY in CNY per USD, observed after market close on each A-share trading day; missing on non-trading days or if unavailable."
+            },
+            "daily_update_variables": [
+              "USDCNY_CLOSE"
+            ],
+            "daily_change_mechanism": "Each trading day's USD/CNY close changes the FX return; multiplied by the latest disclosed overseas revenue ratio, it changes the stock's exposure-weighted signal.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; FX return is from the previous trading day to the current trading day; overseas revenue ratio is the latest disclosed value available as of the observation date; no lookahead.",
+            "comparison": "Cross-sectional exposure-weighted FX return; higher value means more favorable exposure to RMB depreciation or less harm from RMB appreciation.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Overseas revenue ratio is taken from the latest segment disclosure available on the observation date; if not disclosed, the stock is excluded.",
+              "USD/CNY spot is used as a proxy for RMB exchange-rate movements; other currency exposures and natural hedges are not separately modeled.",
+              "The sign assumes RMB depreciation benefits overseas revenue translation and competitiveness for high-exposure stocks; hedging and foreign-currency liability effects are ignored.",
+              "Trade-policy events are not separately quantified because no systematic daily stock-specific trade-policy exposure series is available; the FX channel is the quantifiable part of the candidate.",
+              "Missing FX or overseas revenue data are not interpolated or backfilled.",
+              "The original company-specific overseas bases and 2026 events are not used as constants or filters."
+            ],
+            "candidate_ids": [
+              "candidate_0030"
+            ],
+            "definition_sha256": "e2faf35b9e50e01c8466f9082318079d17105d4ff9cba7f6e9704f38f479b80c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "缺少 USD/CNY 即期汇率日收盘价（USDCNY_CLOSE）：wind_catalog 中没有任何外汇/汇率表（如即期汇率、中间价等）提供 USD/CNY 日频收盘字段，而该变量是公式的日频驱动项（USDCNY_CLOSE / LAG(USDCNY_CLOSE,1) - 1），缺失则无法构造每日汇率变动信号。",
+              "海外收入占比（OVERSEAS_REVENUE_RATIO）缺少明确的地区/海外维度字段与可得时点：AShareSalesSegment 仅有主营业务项目文本(s_segment_item)与项目类别码(s_segment_itemcode)，没有可直接识别“海外/境内”地区分类的字段，也没有对应的披露可得日期用于时点对齐；AShareIncome 仅提供总营收(oper_rev/tot_oper_rev)与公告日，无法据此稳定重建“最新披露海外收入/总营收”。因此该因子无法按定义计算。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：缺少 USD/CNY 即期汇率日收盘价（USDCNY_CLOSE）：wind_catalog 中没有任何外汇/汇率表（如即期汇率、中间价等）提供 USD/CNY 日频收盘字段，而该变量是公式的日频驱动项（USDCNY_CLOSE / LAG(USDCNY_CLOSE,1) - 1），缺失则无法构造每日汇率变动信号。；海外收入占比（OVERSEAS_REVENUE_RATIO）缺少明确的地区/海外维度字段与可得时点：AShareSalesSegment 仅有主营业务项目文本(s_segment_item)与项目类别码(s_segment_itemcode)，没有可直接识别“海外/境内”地区分类的字段，也没有对应的披露可得日期用于时点对齐；AShareIncome 仅提供总营收(oper_rev/tot_oper_rev)与公告日，无法据此稳定重建“最新披露海外收入/总营收”。因此该因子无法按定义计算。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: Plan 1 的缺口无法在给定 Wind 能力内解决：没有任何外汇/汇率表提供 USD/CNY 或其他币种的日频收盘价、中间价或日收益率，因此无法构造每日汇率冲击这一原文机制所需的日频驱动项；AShareSalesSegment 仍缺少可稳定识别海外/境内地区的数值字段及对应公告可得时点，AShareIncome 只有总营收，无法按观察时点逐股重建“最新披露海外收入/总营收”；AShareFinancialExpense/AShareFinancialIndicator 即便能提供汇兑损益或财务费用，也只是报告期低频信息，不能替代每日汇率变动。若改用个股日收益、行业收益差或资金流作为汇率/贸易冲击代理，会把原机制改为收益动量、行业轮动或资金流机制，原文证据不支持。故该候选无法同时满足日频驱动、个股海外敞口差异和同日截面可排序要求，如实拒绝。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "e22cfcefe62001217a8df75ba880f9991c6ef5086028257f0e607161f78a0265",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T072045_798960Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "e22cfcefe62001217a8df75ba880f9991c6ef5086028257f0e607161f78a0265",
+    "source_line_count": 1416,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 2,
+    "Wind_Mapping": 1,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "115_207164AD924D4765A7A29ED563AABA84_9164231627795539892.md",
+  "source_index": 14
+}

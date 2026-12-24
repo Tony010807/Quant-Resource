@@ -1,0 +1,269 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  24_2094470276505808897_2052677471746814060.md
+研报编号  163 / 500
+开始时间  2026-12-18 13:10:51
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[13:10:51] 原文读取完成  20,167 字符（全文读取）
+[13:11:12] Discover  进入审核 7 个
+[13:12:43] Generalize_Review  审核通过 5 个
+[13:14:28] Quantify  完成量化 3 个
+
+最终因子
+  01. CommercialRentalDividendQuality
+  02. DividendIncreasePerPrice
+  03. PropertyManagementSustainableDividend
+
+  [阶段耗时] 一、投资逻辑挖掘  216.96 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 3 个因子
+[Wind 字段目录] 3 个因子，6 张表，228 个字段
+[Wind 字段目录] 2 个因子，6 张表，349 个字段
+
+  [通过] CommercialRentalDividendQuality
+         → AShareCashFlow、AShareDividend、AShareEODPrices、AShareIncome、AShareSalesSegment
+
+  [通过] DividendIncreasePerPrice
+         → AShareCapitalization、AShareDividend、AShareEODPrices
+
+  [通过] PropertyManagementSustainableDividend
+         → AShareDividend、AShareEODPrices、AShareIncome、AShareSalesSegment、AShareTTMAndMRQ
+
+[自动分组] 3 个因子 → 3 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/3 组] 1 个因子
+
+  CommercialRentalDividendQuality
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareDividend、AShareTTMHistory、AShareSalesSegment、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 replaces the failed previous physical path through AShareTTMHistory, which could not pass Oracle precheck (ORA-00942), with latest consolidated annual operating cash flow from AShareCashFlow and latest consolidated annual net profit and total operating revenue from AShareIncome. The commercial rental revenue share still uses AShareSalesSegment, and dividend yield still uses AShareDividend and AShareEODPrices. This preserves the original economic mechanism—rental exposure, cash conversion …
+      候选表：AShareEODPrices、AShareDividend、AShareCashFlow、AShareIncome、AShareSalesSegment
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/3 组] 1 个因子
+
+  DividendIncreasePerPrice
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareDividend、AShareCapitalization
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/3 组] 1 个因子
+
+  PropertyManagementSustainableDividend
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODPrices、AShareDividend、AShareTTMHistory、AShareSalesSegment、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 2 replaces AShareTTMHistory with AShareTTMAndMRQ because the previous Oracle precheck failed with ORA-00942: table or view does not exist. The factor name, candidate_id, economic mechanism and formula are unchanged. TTM operating cash flow, current TTM net profit and prior-year same-period TTM net profit are now sourced from AShareTTMAndMRQ report-period snapshots available as of each observation date; AShareIncome remains only for total operating revenue aligned to the segment reporting pe…
+      候选表：AShareEODPrices、AShareDividend、AShareTTMAndMRQ、AShareSalesSegment、AShareIncome
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 3 个因子｜首方案通过 1｜重构通过 2｜跳过 0｜失败 0
+[阶段耗时] 308.57 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/3] CommercialRentalDividendQuality
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  557.71 秒
+
+[因子 2/3] DividendIncreasePerPrice
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] DividendIncreasePerPrice  Python 生成  语义评价，详见 factor.json
+  因子耗时  1542.48 秒
+
+[因子 3/3] PropertyManagementSustainableDividend
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] PropertyManagementSustainableDividend  Python 生成  语义评价，详见 factor.json
+  因子耗时  1309.03 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3409.36 秒
+
+四、全量因子计算
+================================================================
+[14:16:27] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CommercialRentalDividendQuality
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareDividend__ann_dt
+    [Wind 全量取数] AShareCashFlow__actual_ann_dt，604739 行
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareCalendar__trade_days
+  [失败] CommercialRentalDividendQuality  MemoryError: Unable to allocate 300. MiB for an array with shape (4, 9816653) and data type datetime64[ns]
+
+  [阶段耗时] 四、全量因子计算  131.93 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 7  审核通过 5  量化 3
+  代码生成    保存 1  跳过 0  失败 2
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 256,424  输出 725,150  合计 981,574
+  总耗时      4067.86 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[13:46:48] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CommercialRentalDividendQuality
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareDividend__ann_dt
+    [缓存] AShareCashFlow__actual_ann_dt
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareCalendar__trade_days
+  [失败] CommercialRentalDividendQuality  ValueError: You are trying to merge on datetime64[ns] and object columns for key 'report_period'. If you wish to proceed you should use pd.concat
+
+  [阶段耗时] 四、全量因子计算  85.33 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 7  审核通过 5  量化 3
+  代码生成    保存 1  跳过 0  失败 2
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 256,424  输出 725,150  合计 981,574
+  总耗时      85.40 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:17:15] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CommercialRentalDividendQuality
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareDividend__ann_dt
+    [缓存] AShareCashFlow__actual_ann_dt
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareCalendar__trade_days
+  [失败] CommercialRentalDividendQuality  ValueError: You are trying to merge on datetime64[ns] and object columns for key 'report_period'. If you wish to proceed you should use pd.concat
+
+  [阶段耗时] 四、全量因子计算  73.37 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 7  审核通过 5  量化 3
+  代码生成    保存 1  跳过 0  失败 2
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 256,424  输出 725,150  合计 981,574
+  总耗时      73.45 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[18:44:45] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CommercialRentalDividendQuality
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareDividend__ann_dt
+    [缓存] AShareCashFlow__actual_ann_dt
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareCalendar__trade_days
+  [失败] CommercialRentalDividendQuality  MemoryError: Unable to allocate 63.8 MiB for an array with shape (1, 8359713) and data type float64
+
+  [阶段耗时] 四、全量因子计算  24.70 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 7  审核通过 5  量化 3
+  代码生成    保存 1  跳过 0  失败 2
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 256,424  输出 725,150  合计 981,574
+  总耗时      24.76 秒
+================================================================
+
+四、全量因子计算
+================================================================
+[20:02:58] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] CommercialRentalDividendQuality
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareDividend__ann_dt
+    [缓存] AShareCashFlow__actual_ann_dt
+    [缓存] AShareIncome__actual_ann_dt
+    [缓存] AShareSalesSegment__report_period
+    [缓存] AShareCalendar__trade_days
+  [失败] CommercialRentalDividendQuality  ValueError: You are trying to merge on datetime64[ns] and object columns for key 'report_period'. If you wish to proceed you should use pd.concat
+
+  [阶段耗时] 四、全量因子计算  69.14 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 7  审核通过 5  量化 3
+  代码生成    保存 1  跳过 0  失败 2
+  因子计算    成功 0  复用 0  失败 1
+  Token用量   输入 256,424  输出 725,150  合计 981,574
+  总耗时      69.15 秒
+================================================================

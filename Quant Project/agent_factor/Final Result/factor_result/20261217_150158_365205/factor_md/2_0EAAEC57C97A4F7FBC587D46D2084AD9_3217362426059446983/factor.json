@@ -1,0 +1,1167 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 11,
+    "reviewed": 7,
+    "sql": 3,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797579862.9358702,
+    "tokens": "输入 111,739  输出 194,684  合计 306,423"
+  },
+  "candidate_count": 3,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "工业品价格与PPI反弹的持续性",
+      "mechanism": "原油和有色金属价格上行、供给收缩、成本约束、秋旺预期以及光伏设备/新能源车低价内卷缓解，推动原材料购进价格和出厂价格指数二次抬头；但油价进一步上行动力有限且下半年基数抬升，PPI同比难以突破6月前高。",
+      "causal_chain": "上游大宗价格上行→原材料购进价格+3.4、出厂价格+2.6→PPI环比边际修复、同比略反弹；但油价上行动力有限且基数抬升→PPI难以突破6月前高→预期投资含义：通胀不构成持续上行压力，对债市偏友好；上游商品价格反弹空间受限。",
+      "observable_variables": [
+        "布伦特原油现货价格",
+        "有色金属价格",
+        "原材料购进价格指数",
+        "出厂价格指数",
+        "PPI同比",
+        "PPI环比",
+        "基数/翘尾因素",
+        "光伏设备价格",
+        "新能源车价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s62"
+        },
+        {
+          "source_id": "report_s63"
+        },
+        {
+          "source_id": "report_s66"
+        },
+        {
+          "source_id": "report_s79"
+        }
+      ],
+      "candidate_id": "candidate_0003",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文具备完整机制：上游原油/有色价格、供给约束、成本、秋旺及行业价格竞争缓和推动购进和出厂价格反弹，但油价上行动力有限且基数抬升，PPI同比难破前高，通胀不构成持续压力。日频可用原油、有色、黑色、建材等商品价格更新PPI nowcast；截面可按个股收入/成本对PPI或上游商品价格的敏感度分组，形成同日差异。",
+      "generalization": {
+        "core_mechanism": "上游大宗价格与供给约束推动原材料购进和出厂价格反弹，但油价进一步上行空间有限且基数抬升，PPI同比反弹受限，通胀不构成持续上行压力。",
+        "generalized_logic": "将月度PPI/价格分项信号迁移为股票对PPI或上游成本敞口的分组：当每日商品价格与基数调整后的PPI nowcast显示反弹受限时，上游资源品追涨受限，成本回落受益或成本转嫁能力强的下游股票相对占优。行业专属价格指标可只覆盖部分股票。",
+        "removed_constraints": [
+          "解除仅限8月单月和中国制造业PMI的时点与样本限制。",
+          "解除仅讨论债市和商品、不涉及股票的限制，可迁移到有成本/收入价格敞口的股票。",
+          "不要求原文列出的具体分项完全可得，可用同口径日频商品价格代理。"
+        ],
+        "retained_constraints": [
+          "保留PPI由上游价格、供给约束和基数共同驱动的机制。",
+          "保留油价是价格走势关键变量、下半年基数抬升限制PPI同比高度的必要条件。",
+          "不能删除PPI/成本传导这一核心链条。"
+        ],
+        "proxies": [
+          "布伦特原油、有色金属价格、南华工业品指数等作为PPI环比/同比nowcast；局限是商品价格不等于PPI，权重和传导时滞会失效。",
+          "行业价格竞争代理可用光伏、新能源车等分项价格；局限是行业自律和产能周期变化会影响持续性。"
+        ],
+        "daily_driver": "每日原油、有色、黑色、建材等商品价格变化，以及据此更新的PPI环比/同比nowcast。",
+        "cross_section": "按个股营业收入或成本对PPI/上游商品价格的敏感性分组，上游资源、下游制造、成本转嫁能力不同形成同日可比差异；缺乏成本披露时用行业暴露。"
+      }
+    },
+    {
+      "entity": "原油价格的地缘风险溢价",
+      "mechanism": "地缘冲突是油价重要支撑，但市场已充分计入风险溢价；8月最后一周冲突再次激化、美国公布对伊朗新一轮制裁后，油价不涨反跌，显示油价冲高基础不稳固，进一步上行动力有限。",
+      "causal_chain": "地缘冲突升级→市场提前计入风险溢价→利好落地后油价反跌→油价上行乏力→上游价格和PPI上行风险受限→预期投资含义：能源多头/通胀交易追涨性价比低，债市输入性通胀压力有限。",
+      "observable_variables": [
+        "地缘冲突事件",
+        "美国对伊朗制裁",
+        "布伦特原油现货价格",
+        "事件后油价反应",
+        "风险溢价"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s63"
+        },
+        {
+          "source_id": "report_s66"
+        },
+        {
+          "source_id": "report_s71"
+        },
+        {
+          "source_id": "report_s72"
+        }
+      ],
+      "candidate_id": "candidate_0004",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持投资判断：地缘冲突和制裁已被市场提前计入风险溢价，事件落地后油价不涨反跌，显示油价冲高基础不稳，进一步上行有限，输入性通胀压力受限。日频可用事件公告和每日油价异常反应刻画；截面可按油气收入占比、能源成本占比区分受益和受损股票。",
+      "generalization": {
+        "core_mechanism": "地缘冲突或制裁是油价支撑，但市场提前计入风险溢价后，事件落地反而引发油价不涨或下跌，显示油价进一步上行乏力，输入性通胀和能源多头追涨性价比下降。",
+        "generalized_logic": "将事件驱动油价风险溢价迁移为股票多空：在地缘/制裁事件窗口，按个股油气收入或能源成本敞口分组；若事件后油价未确认上行，则减配油气多头和通胀受益链，相对增配油价成本敏感的下游。事件本身是信号的一部分，不能删除。",
+        "removed_constraints": [
+          "解除仅限8月最后一周和美国对伊朗制裁的特定案例。",
+          "解除仅讨论能源多头和债市的资产范围，可迁移到股票市场。",
+          "不限定单一地缘事件类型，但需保留事件公告和事件后价格反应。"
+        ],
+        "retained_constraints": [
+          "保留地缘冲突/制裁事件本身驱动油价风险溢价的机制。",
+          "保留市场已提前计入风险溢价、事件落地后价格反应才是有信息量的必要条件。",
+          "不能只用油价水平替代事件后异常反应。"
+        ],
+        "proxies": [
+          "布伦特/WTI每日价格、事件窗口油价超额反应、油气股相对收益；局限是油价同时受库存、供需和宏观需求干扰。",
+          "制裁公告、冲突升级新闻等事件代理；局限是事件预期程度不同，重复事件可能失效。"
+        ],
+        "daily_driver": "每日油价变化、地缘/制裁事件公告及事件后油价异常反应。",
+        "cross_section": "按油气收入占比、能源成本占比、替代能源敞口区分受益/受损股票，事件日形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "建筑业与基建景气",
+      "mechanism": "8月建筑业PMI整体低位继续下行，但新订单和从业人员反弹约2个点；房建仍是主要拖累，基建已有企稳迹象，土木工程建筑业商务活动指数回升2个百分点至52以上；若9月天气好转、基建资金进一步到位形成实物工作量，建筑业景气有望底部回升。",
+      "causal_chain": "建筑业新订单和从业人员回升+基建资金到位+天气好转→施工活动改善→基建链需求企稳；房建偏弱制约整体弹性→预期投资含义：基建/建筑链存在底部修复交易，债市需关注基建实物工作量对经济的托底。",
+      "observable_variables": [
+        "建筑业PMI",
+        "建筑业新订单指数",
+        "建筑业从业人员指数",
+        "土木工程建筑业商务活动指数",
+        "天气",
+        "基建资金到位",
+        "实物工作量"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s82"
+        },
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s84"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持基建链底部修复投资判断：建筑业新订单和从业人员反弹、基建资金到位和天气好转可能推动施工实物工作量，房建偏弱制约整体弹性。日频可用水泥/钢材价格、基建开工和资金到位新闻；截面可按基建/房建收入占比和区域项目暴露分组。",
+      "generalization": {
+        "core_mechanism": "建筑业新订单和从业人员反弹、基建资金到位及天气好转推动施工实物工作量，房建偏弱制约整体弹性，基建链存在底部修复交易。",
+        "generalized_logic": "将建筑/基建景气信号迁移为股票分组：当高频基建活动、资金到位和天气条件改善时，做多基建收入敞口高、房建敞口低的股票；若房建拖累或资金未形成实物工作量，则信号减弱。",
+        "removed_constraints": [
+          "解除仅限8月单月和中国建筑业PMI的时点与样本限制。",
+          "解除仅讨论债市和建筑链案例，可覆盖有基建/房建收入数据的股票。",
+          "不要求原文土木工程指数每日可得，可用高频基建活动代理。"
+        ],
+        "retained_constraints": [
+          "保留新订单/从业人员/资金到位/天气→施工实物工作量的传导链。",
+          "保留房建偏弱对建筑业整体弹性的制约。",
+          "不能只用天气或只用PMI替代资金到位与施工活动。"
+        ],
+        "proxies": [
+          "水泥/钢材价格、挖掘机销量或开工小时、地方政府债发行、基建项目开工新闻；局限是建材价格受供给影响，资金到实物工作量有时滞。",
+          "天气异常代理；局限是天气影响因区域和施工阶段而异。"
+        ],
+        "daily_driver": "每日水泥/钢材等建材价格、基建项目开工和资金到位新闻、天气异常。",
+        "cross_section": "按基建/房建收入占比、区域项目暴露、建材需求弹性分组，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "房地产销售与地产投资",
+      "mechanism": "新一轮房地产政策聚焦销售制度、信贷制度和公积金地方细则，降低购房者烂尾焦虑、托底销售，但不足以支撑成交放量；预售门槛提高和期房开盘延后减少短期新房供应；房企回款效率变低，短期地产投资可能更疲软。",
+      "causal_chain": "政策组合拳→销售端托底但不放量；预售和资金监管趋严→新房供应减少、房企回款变慢→地产投资走弱→预期投资含义：地产销售弱修复、投资端利空，地产链和建材需求承压，债市基本面获得支撑。",
+      "observable_variables": [
+        "房地产政策",
+        "现房销售要求",
+        "预售门槛",
+        "预售资金监管",
+        "房贷期限",
+        "新房供应",
+        "期房开盘时间",
+        "房企回款效率",
+        "地产销售成交",
+        "地产投资"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s18"
+        },
+        {
+          "source_id": "report_s19"
+        },
+        {
+          "source_id": "report_s83"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持地产销售托底但投资更弱的投资判断：政策降低烂尾焦虑但不足以放量，预售门槛提高和期房开盘延后减少短期供应，房企回款变慢使地产投资更疲软。日频可用新房/二手房成交和政策公告；截面可按现房/期房销售占比、预售依赖度和地产链收入敞口分组。",
+      "generalization": {
+        "core_mechanism": "房地产政策组合托底销售但不足以放量；预售门槛提高和期房开盘延后减少短期新房供应；房企回款变慢使地产投资更弱，地产链和建材需求承压。",
+        "generalized_logic": "将地产政策及高频销售/投资数据迁移为股票分组：政策偏托底销售但压制投资时，低配地产开发/建材/投资链，相对配置现房销售、二手房或轻资产政策受益方向；按个股预售/现房、回款和投资敞口区分。",
+        "removed_constraints": [
+          "解除8月底特定政策案例和仅中国地产市场的范围。",
+          "解除仅讨论债市和地产链案例，可迁移到其他地产政策组合和股票。",
+          "不要求原文政策细则逐条可得，可用政策方向和预售/资金监管变化代理。"
+        ],
+        "retained_constraints": [
+          "保留政策同时影响销售和投资、预售/资金监管改变供应和回款的机制。",
+          "保留政策事件本身，不能删除房地产政策冲击。",
+          "不能把销售托底简单等同于投资扩张。"
+        ],
+        "proxies": [
+          "30城新房/二手房成交、按揭利率、预售资金监管政策、房企回款和拿地数据；局限是城市分化和政策执行差异。",
+          "地产政策公告和高频成交代理；局限是政策预期可能提前定价。"
+        ],
+        "daily_driver": "每日新房/二手房成交、房地产政策公告、按揭和房企融资新闻。",
+        "cross_section": "按现房/期房销售占比、预售依赖度、回款周期、地产链收入敞口分组。"
+      }
+    },
+    {
+      "entity": "政策驱动的内需改善",
+      "mechanism": "7月政治局会议后扩内需政策陆续落地，“两重”“两新”加码、“六张网”建设提速、“109项重大工程”加快开工，为8月需求改善提供支撑；但订单改善未带动生产端，政策效果可能偏阶段性。",
+      "causal_chain": "政策加码→项目开工和设备更新→新订单、采购量和进口改善→需求脉冲；企业扩产意愿弱→政策传导至生产有限→预期投资含义：基建/设备更新链偏政策主题交易，经济托底而非反转，债市趋势性利空不足。",
+      "observable_variables": [
+        "政治局会议政策",
+        "两重两新",
+        "六张网",
+        "109项重大工程",
+        "新订单指数",
+        "采购量",
+        "进口指数",
+        "项目开工"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s14"
+        },
+        {
+          "source_id": "report_s49"
+        },
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持政策驱动内需的投资判断：扩内需政策加码、项目开工和设备更新推动新订单/采购/进口改善，但生产端响应弱，政策效果偏阶段性，基建/设备更新是主题交易而非反转。日频可用政策公告、专项债发行、项目开工和设备销量；截面可按基建/设备更新收入占比分组。",
+      "generalization": {
+        "core_mechanism": "扩内需政策加码通过项目开工和设备更新推动新订单、采购量和进口改善，但企业扩产和生产响应有限，政策效果偏阶段性脉冲，基建/设备更新链偏主题交易。",
+        "generalized_logic": "将政策驱动的内需事件迁移为股票分组：在政策落地和项目开工高频证据出现时，做多基建/设备更新收入敞口高的股票；若生产、库存和用工未确认，则控制持续性暴露。事件本身是信号的一部分。",
+        "removed_constraints": [
+          "解除7月政治局会议、“两重”“两新”、“六张网”、“109项重大工程”等具体政策案例限制。",
+          "解除仅讨论债市和宏观判断，可迁移到政策敏感股票。",
+          "不要求原文政策清单每日可得，可用政策公告和项目开工高频代理。"
+        ],
+        "retained_constraints": [
+          "保留政策事件→项目开工/设备更新→订单和采购改善的传导链。",
+          "保留生产端未响应则政策效果持续性存疑的必要条件。",
+          "不能删除政策事件，也不能仅用行业动量替代政策传导。"
+        ],
+        "proxies": [
+          "政策公告、专项债发行、项目开工、设备销量；局限是政策到订单有时滞，事件日集中。",
+          "高频基建活动代理；局限是政策主题交易可能提前定价。"
+        ],
+        "daily_driver": "每日政策公告、专项债发行、项目开工和设备更新高频数据。",
+        "cross_section": "按基建/设备更新收入占比、政府客户占比、区域政策暴露分组，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "外需边际改善",
+      "mechanism": "8月新出口订单指数回升0.5个点至扩张区间，进口指数回升1.1个点，内外需同步改善；但报告强调外需波动，经济企稳仍需政策呵护。",
+      "causal_chain": "新出口订单回升→外需边际改善→制造业需求获得支撑；外需波动→改善持续性不确定→预期投资含义：出口链短期改善、趋势谨慎，债市外需托底但不足以扭转基本面。",
+      "observable_variables": [
+        "新出口订单指数",
+        "进口指数",
+        "外需波动"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s39"
+        },
+        {
+          "source_id": "report_s84"
+        }
+      ],
+      "candidate_id": "candidate_0008",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持外需边际改善但持续性谨慎的投资判断：新出口订单和进口指数回升显示内外需改善，但外需波动使趋势不确定。日频可用港口吞吐、集装箱运价和主要出口目的地景气；截面可按海外收入占比和出口地区分布分组。",
+      "generalization": {
+        "core_mechanism": "新出口订单和进口指数回升显示外需边际改善，但外需波动使改善持续性不确定，出口链短期改善、趋势谨慎。",
+        "generalized_logic": "将外需边际变化迁移为股票分组：当高频出口/进口指标改善时，做多海外收入敞口高的股票；若波动指标显示改善不稳，则降低持续性权重。",
+        "removed_constraints": [
+          "解除仅限8月单月PMI和仅中国外需的时点与样本限制。",
+          "解除仅讨论债市和宏观外需，可迁移到有海外收入数据的股票。",
+          "不要求原文新出口订单日频可得，可用港口和运价高频代理。"
+        ],
+        "retained_constraints": [
+          "保留新出口订单/进口→外需→出口链需求的传导链。",
+          "保留外需波动使改善持续性存疑的必要条件。",
+          "不能把港口运价简单等同于企业订单。"
+        ],
+        "proxies": [
+          "集装箱运价、港口吞吐量、主要出口目的地PMI、出口订单高频；局限是运价受运力和供给影响，港口吞吐不等于企业订单。",
+          "进口指数代理；局限是进口受内需和价格共同影响。"
+        ],
+        "daily_driver": "每日港口吞吐、集装箱运价、主要出口目的地高频景气。",
+        "cross_section": "按海外收入占比、出口地区分布、产品可贸易性分组，形成同日可比差异。"
+      }
+    },
+    {
+      "entity": "光伏设备与新能源车行业价格竞争",
+      "mechanism": "前期光伏设备、新能源车等行业存在低价内卷现象，经历一段时间竞争秩序优化后，价格对PPI的下拉效应减弱。",
+      "causal_chain": "行业竞争秩序优化→低价内卷缓解→相关产品价格拖累减弱→PPI下行压力减轻→预期投资含义：光伏设备/新能源车价格和盈利边际修复，通胀下行压力减弱但幅度有限。",
+      "observable_variables": [
+        "光伏设备价格",
+        "新能源车价格",
+        "行业竞争秩序优化",
+        "PPI分项"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s62"
+        }
+      ],
+      "candidate_id": "candidate_0010",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持行业价格竞争缓和的投资判断：光伏设备、新能源车低价内卷经竞争秩序优化后价格拖累减弱，PPI下行压力减轻，相关产品价格和盈利边际修复。日频可用光伏组件/硅料、新能源车终端价格和折扣；截面可按行业价格暴露和产能出清程度分组。",
+      "generalization": {
+        "core_mechanism": "光伏设备、新能源车等行业低价内卷经竞争秩序优化后价格拖累减弱，对PPI的下拉效应减轻，相关产品价格和盈利边际修复。",
+        "generalized_logic": "将行业价格竞争秩序变化迁移为股票分组：当每日光伏组件/新能源车等价格止跌或回升、行业自律和竞争秩序改善时，做多相关行业价格弹性高的股票；若价格仍下跌，则信号失效。行业专属指标可只覆盖相关股票。",
+        "removed_constraints": [
+          "解除仅作为PPI分项和8月案例的限制。",
+          "解除仅讨论通胀和债市判断，可迁移到光伏、新能源车及类似行业股票。",
+          "不要求原文列出每日价格序列，可用行业现货和终端价格代理。"
+        ],
+        "retained_constraints": [
+          "保留竞争秩序优化→价格拖累减弱→盈利/PPI压力减轻的机制。",
+          "保留行业价格数据作为必要条件。",
+          "不能把行业价格竞争改善简单等同于需求扩张。"
+        ],
+        "proxies": [
+          "光伏组件/硅料价格、新能源车成交价和折扣、行业自律政策；局限是价格受需求和产能周期影响，竞争秩序改善未必持续。",
+          "PPI分项价格代理；局限是分项更新频率低于每日现货。"
+        ],
+        "daily_driver": "每日光伏组件/硅料、新能源车终端价格和折扣、行业竞争政策新闻。",
+        "cross_section": "按行业价格暴露、产能出清程度、成本曲线位置分组；行业专属指标只覆盖相关股票。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "8月新订单和新出口订单回升至扩张区间，但生产、原材料库存、从业人员和生产经营活动预期未同步改善，企业备产招人扩产意愿有限，需求修复更可能是气候扰动消退叠加政策落地的阶段性脉冲，而非经济趋势性反转。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持宏观投资判断：新订单改善但生产、库存、用工和预期未同步，需求修复偏脉冲，债市趋势性上行风险有限，需求敏感资产不宜线性外推。但核心信号依赖月度PMI分项之间的背离，日频商品价格等只能间接代理需求，无法直接刻画“订单回升而生产/库存/用工/预期未响应”的组合；若用PMI则只能沿用月度旧值。截面可按个股对制造业需求的收入敏感度构造，但日频信号不成立，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "7月异常天气导致新订单指数异常回落2.7个点，8月回升2.1个点；若在7-8月内部平滑气候因素，8月新订单较6月仅回落0.6个点，接近往年7-8月淡季表现，8月需求改善更多是深坑修复，底部反转意义被削弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文是对单月PMI天气扰动与基数效应的数据解读，投资含义仅是不要将8月反弹外推为复苏。天气虽可日频观测，但无法稳定映射为个股新订单敞口；若按区域天气暴露构造个股差异，需依赖案例月份和特定天气冲击，不能形成通用截面规则。日频和截面均不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原材料库存指数连续第4个月在临界值以下回落，产成品库存也下降，企业并未因订单回升而准备扩产，补库意愿弱。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持库存周期投资判断：订单回升但原材料和产成品库存下降，企业未启动补库，周期品补库需求弱、增长动能偏弱。但核心观测是月度PMI库存分项，日频商品库存只能覆盖部分行业，且不能同时刻画订单回升与库存下降的背离；若用月度库存则只能沿用旧值。截面可按库存强度分组，但日频信号不足，故不通过。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "企业生产经营预期指数环比回落0.3，趋势值回升势头放缓，叠加从业人员和原材料库存走弱，企业扩产意愿偏弱；图中并列展示企业中长贷余额增速，可作为验证企业信贷需求的观测变量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持企业预期走弱→扩产和招工谨慎→内生动能修复放缓→债市有基本面支撑、周期股盈利预期受限的投资判断。但生产经营活动预期和企业中长贷余额增速均为月度/低频，缺少与机制直接相关的每日新增观测；截面可按资本开支或信贷依赖度分组，但日频不成立，故不通过。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0004",
+      "mechanism": "地缘冲突是油价重要支撑，但市场已充分计入风险溢价；8月最后一周冲突再次激化、美国公布对伊朗新一轮制裁后，油价不涨反跌，显示油价冲高基础不稳固，进一步上行动力有限。",
+      "reason": "该机制需要地缘冲突或制裁事件时间戳及事件后油价异常反应，Wind A股表索引无商品价格和事件数据；仅用油气股行业收益会退化为普通行业beta，无法保留风险溢价落地后油价不涨反跌的核心条件。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0004",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持投资判断：地缘冲突和制裁已被市场提前计入风险溢价，事件落地后油价不涨反跌，显示油价冲高基础不稳，进一步上行有限，输入性通胀压力受限。日频可用事件公告和每日油价异常反应刻画；截面可按油气收入占比、能源成本占比区分受益和受损股票。",
+          "generalization": {
+            "core_mechanism": "地缘冲突或制裁是油价支撑，但市场提前计入风险溢价后，事件落地反而引发油价不涨或下跌，显示油价进一步上行乏力，输入性通胀和能源多头追涨性价比下降。",
+            "generalized_logic": "将事件驱动油价风险溢价迁移为股票多空：在地缘/制裁事件窗口，按个股油气收入或能源成本敞口分组；若事件后油价未确认上行，则减配油气多头和通胀受益链，相对增配油价成本敏感的下游。事件本身是信号的一部分，不能删除。",
+            "removed_constraints": [
+              "解除仅限8月最后一周和美国对伊朗制裁的特定案例。",
+              "解除仅讨论能源多头和债市的资产范围，可迁移到股票市场。",
+              "不限定单一地缘事件类型，但需保留事件公告和事件后价格反应。"
+            ],
+            "retained_constraints": [
+              "保留地缘冲突/制裁事件本身驱动油价风险溢价的机制。",
+              "保留市场已提前计入风险溢价、事件落地后价格反应才是有信息量的必要条件。",
+              "不能只用油价水平替代事件后异常反应。"
+            ],
+            "proxies": [
+              "布伦特/WTI每日价格、事件窗口油价超额反应、油气股相对收益；局限是油价同时受库存、供需和宏观需求干扰。",
+              "制裁公告、冲突升级新闻等事件代理；局限是事件预期程度不同，重复事件可能失效。"
+            ],
+            "daily_driver": "每日油价变化、地缘/制裁事件公告及事件后油价异常反应。",
+            "cross_section": "按油气收入占比、能源成本占比、替代能源敞口区分受益/受损股票，事件日形成同日可比差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "新一轮房地产政策聚焦销售制度、信贷制度和公积金地方细则，降低购房者烂尾焦虑、托底销售，但不足以支撑成交放量；预售门槛提高和期房开盘延后减少短期新房供应；房企回款效率变低，短期地产投资可能更疲软。",
+      "reason": "该机制需要房地产政策细则、预售资金监管、现房/期房销售占比及日频新房成交数据；Wind A股表索引无政策事件和日频地产销售数据，仅用地产股收益无法区分销售托底与投资走弱。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持地产销售托底但投资更弱的投资判断：政策降低烂尾焦虑但不足以放量，预售门槛提高和期房开盘延后减少短期供应，房企回款变慢使地产投资更疲软。日频可用新房/二手房成交和政策公告；截面可按现房/期房销售占比、预售依赖度和地产链收入敞口分组。",
+          "generalization": {
+            "core_mechanism": "房地产政策组合托底销售但不足以放量；预售门槛提高和期房开盘延后减少短期新房供应；房企回款变慢使地产投资更弱，地产链和建材需求承压。",
+            "generalized_logic": "将地产政策及高频销售/投资数据迁移为股票分组：政策偏托底销售但压制投资时，低配地产开发/建材/投资链，相对配置现房销售、二手房或轻资产政策受益方向；按个股预售/现房、回款和投资敞口区分。",
+            "removed_constraints": [
+              "解除8月底特定政策案例和仅中国地产市场的范围。",
+              "解除仅讨论债市和地产链案例，可迁移到其他地产政策组合和股票。",
+              "不要求原文政策细则逐条可得，可用政策方向和预售/资金监管变化代理。"
+            ],
+            "retained_constraints": [
+              "保留政策同时影响销售和投资、预售/资金监管改变供应和回款的机制。",
+              "保留政策事件本身，不能删除房地产政策冲击。",
+              "不能把销售托底简单等同于投资扩张。"
+            ],
+            "proxies": [
+              "30城新房/二手房成交、按揭利率、预售资金监管政策、房企回款和拿地数据；局限是城市分化和政策执行差异。",
+              "地产政策公告和高频成交代理；局限是政策预期可能提前定价。"
+            ],
+            "daily_driver": "每日新房/二手房成交、房地产政策公告、按揭和房企融资新闻。",
+            "cross_section": "按现房/期房销售占比、预售依赖度、回款周期、地产链收入敞口分组。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0010",
+      "mechanism": "前期光伏设备、新能源车等行业存在低价内卷现象，经历一段时间竞争秩序优化后，价格对PPI的下拉效应减弱。",
+      "reason": "该机制需要光伏组件/硅料、新能源车终端价格及行业竞争秩序日频数据；Wind A股表索引无产品价格数据，仅用相关股票组合收益会变成行业动量，不能代表价格竞争缓解。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0010",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持行业价格竞争缓和的投资判断：光伏设备、新能源车低价内卷经竞争秩序优化后价格拖累减弱，PPI下行压力减轻，相关产品价格和盈利边际修复。日频可用光伏组件/硅料、新能源车终端价格和折扣；截面可按行业价格暴露和产能出清程度分组。",
+          "generalization": {
+            "core_mechanism": "光伏设备、新能源车等行业低价内卷经竞争秩序优化后价格拖累减弱，对PPI的下拉效应减轻，相关产品价格和盈利边际修复。",
+            "generalized_logic": "将行业价格竞争秩序变化迁移为股票分组：当每日光伏组件/新能源车等价格止跌或回升、行业自律和竞争秩序改善时，做多相关行业价格弹性高的股票；若价格仍下跌，则信号失效。行业专属指标可只覆盖相关股票。",
+            "removed_constraints": [
+              "解除仅作为PPI分项和8月案例的限制。",
+              "解除仅讨论通胀和债市判断，可迁移到光伏、新能源车及类似行业股票。",
+              "不要求原文列出每日价格序列，可用行业现货和终端价格代理。"
+            ],
+            "retained_constraints": [
+              "保留竞争秩序优化→价格拖累减弱→盈利/PPI压力减轻的机制。",
+              "保留行业价格数据作为必要条件。",
+              "不能把行业价格竞争改善简单等同于需求扩张。"
+            ],
+            "proxies": [
+              "光伏组件/硅料价格、新能源车成交价和折扣、行业自律政策；局限是价格受需求和产能周期影响，竞争秩序改善未必持续。",
+              "PPI分项价格代理；局限是分项更新频率低于每日现货。"
+            ],
+            "daily_driver": "每日光伏组件/硅料、新能源车终端价格和折扣、行业竞争政策新闻。",
+            "cross_section": "按行业价格暴露、产能出清程度、成本曲线位置分组；行业专属指标只覆盖相关股票。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "ExportDemandExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ExportDemandExposure",
+            "entity": "具备有效日频行情、行业分类及最新报告期海外收入或主营业务构成数据的A股股票",
+            "family": "ExternalDemandExposure",
+            "logic": "原文判断新出口订单和进口指数回升显示外需边际改善，但外需波动使改善持续性不确定，出口链短期改善、趋势谨慎。对个股而言，海外收入占比越高，对外需边际改善越敏感；当出口导向行业组合日收益上行时，高海外收入占比股票预期相对收益上升。个股差异来自海外收入占比。",
+            "formula": "EXPORT_BASKET_RETURN * (OVERSEAS_REVENUE / TOTAL_REVENUE)",
+            "operators": {},
+            "inputs": {
+              "EXPORT_BASKET_RETURN": "出口导向行业股票等权组合的日收益率，按观察日收盘价相对前一交易日收盘价计算，单位小数；由个股日行情和观察日有效行业分类构建，缺失或停牌日不参与组合。",
+              "OVERSEAS_REVENUE": "每只股票最新可得报告期按主营业务或地区披露的海外营业收入，单位元；按观察日实际可得版本对齐，无法识别时缺失。",
+              "TOTAL_REVENUE": "每只股票最新可得报告期的总营业收入，单位元；按观察日实际可得版本对齐，缺失或为零时海外收入占比缺失。"
+            },
+            "daily_update_variables": [
+              "EXPORT_BASKET_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日出口导向行业股票等权组合的日收益率变化，与个股海外收入占比相乘，改变截面信号值；海外收入占比在报告期更新前保持不变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；出口导向组合日收益按观察日收盘价相对前一交易日收盘价计算；海外收入采用观察日可得的最新报告期，2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较个股海外收入占比与出口导向组合日收益的交互值；基准为出口导向行业等权组合日收益，数值越高表示外需改善时海外收入敞口越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "海外收入按主营业务或地区披露文本识别，无法识别时缺失。",
+              "出口导向行业组合日收益代理外需边际变化，未直接使用港口吞吐或集装箱运价。",
+              "外需波动、汇率和运价未单独建模，可能影响信号稳定性。",
+              "不预设固定出口行业代码或公司名单，组合成分随观察日有效分类变化。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价及复权因子，按观察日可得价格计算出口导向行业股票等权组合日收益率",
+                  "缺失或停牌日不参与组合收益计算"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股Wind行业分类及归属区间，按观察日有效分类构建出口导向行业等权组合",
+                  "分类缺失或归属区间不覆盖观察日时该股票不进入组合"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务或地区披露的海外营业收入及总营业收入，按观察日可得的最新报告期",
+                  "海外收入无法识别或总营业收入为零时占比缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0008"
+            ],
+            "definition_sha256": "1a1245e9f2773d792b04804abf02df2f7d2e3b1b68ce84e851f04a56bd18e44c"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少公告日/实际可得时间字段，无法按观察日对齐最新可得报告期；缺少报表类型和版本时间字段，无法区分报表类型及修订版本。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日/实际可得时间字段，无法按观察日对齐最新可得报告期；缺少报表类型和版本时间字段，无法区分报表类型及修订版本。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日收盘价及复权因子，按观察日收盘价相对前一交易日收盘价计算出口导向行业股票等权组合日收益率；缺失或停牌日不参与组合收益计算"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类及归属区间，按观察日有效分类识别出口导向行业并构建等权组合；分类缺失或归属区间不覆盖观察日时该股票不进入组合"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按主营业务项目或地区披露的海外营业收入及可对应的总营业收入，按报告期和披露文本识别海外收入；无法识别时缺失",
+                "保留原表用于核实海外收入拆分口径；若表内缺少公告日或版本字段，使用定期报告披露日期表按报告期和报告类型对齐实际可得版本"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告的报告期、报告类型、实际披露日期及更正披露日期，用于将海外收入按观察日实际可得版本对齐；2020-01-01之前原始记录不读取"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "按报告期披露的总营业收入，含报表类型、修订版本和公告或实际可得日期，用于计算海外收入占比分母并按观察日对齐最新可得版本；总营业收入缺失或为零时占比缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_adjfactor",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt"
+                ],
+                "date_filter_column": "report_period"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断新出口订单和进口指数回升显示外需边际改善，但外需波动使改善持续性不确定，出口链短期改善、趋势谨慎。对个股而言，海外收入占比越高，对外需边际改善越敏感；当出口导向行业组合日收益上行时，高海外收入占比股票预期相对收益上升。个股差异来自海外收入占比。",
+      "formula": "EXPORT_BASKET_RETURN * (OVERSEAS_REVENUE / TOTAL_REVENUE)",
+      "daily_update_variables": [
+        "EXPORT_BASKET_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日出口导向行业股票等权组合的日收益率变化，与个股海外收入占比相乘，改变截面信号值；海外收入占比在报告期更新前保持不变。",
+      "candidate_ids": [
+        "candidate_0008"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0008",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持外需边际改善但持续性谨慎的投资判断：新出口订单和进口指数回升显示内外需改善，但外需波动使趋势不确定。日频可用港口吞吐、集装箱运价和主要出口目的地景气；截面可按海外收入占比和出口地区分布分组。",
+          "generalization": {
+            "core_mechanism": "新出口订单和进口指数回升显示外需边际改善，但外需波动使改善持续性不确定，出口链短期改善、趋势谨慎。",
+            "generalized_logic": "将外需边际变化迁移为股票分组：当高频出口/进口指标改善时，做多海外收入敞口高的股票；若波动指标显示改善不稳，则降低持续性权重。",
+            "removed_constraints": [
+              "解除仅限8月单月PMI和仅中国外需的时点与样本限制。",
+              "解除仅讨论债市和宏观外需，可迁移到有海外收入数据的股票。",
+              "不要求原文新出口订单日频可得，可用港口和运价高频代理。"
+            ],
+            "retained_constraints": [
+              "保留新出口订单/进口→外需→出口链需求的传导链。",
+              "保留外需波动使改善持续性存疑的必要条件。",
+              "不能把港口运价简单等同于企业订单。"
+            ],
+            "proxies": [
+              "集装箱运价、港口吞吐量、主要出口目的地PMI、出口订单高频；局限是运价受运力和供给影响，港口吞吐不等于企业订单。",
+              "进口指数代理；局限是进口受内需和价格共同影响。"
+            ],
+            "daily_driver": "每日港口吞吐、集装箱运价、主要出口目的地高频景气。",
+            "cross_section": "按海外收入占比、出口地区分布、产品可贸易性分组，形成同日可比差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 缺少出口导向行业映射，代码将 EXPORT_BASKET_RETURN 全部置为缺失，最终因子全缺失；需提供/使用 Wind 行业到出口导向行业的映射，或按定义可实现的代理构建等权组合，不能直接输出全缺失。；缺少 statement_type 到合并报表的映射，当前将同一证券同一报告期存在多个 statement_type 的记录全部剔除，导致总营业收入大量缺失；需使用正确的合并报表类型或明确规则。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "InfrastructurePolicyDemandExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "补选表 ✓",
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "InfrastructurePolicyDemandExposure",
+            "entity": "具备有效日频行情、行业分类及最新报告期主营业务构成数据的A股股票",
+            "family": "PolicyInfrastructureDemand",
+            "logic": "原文判断扩内需政策加码、项目开工和设备更新推动新订单、采购量和进口改善，但生产端响应有限，政策效果偏阶段性；同时建筑业新订单和从业人员反弹、基建资金到位和天气好转可能推动施工实物工作量，房建偏弱制约整体弹性。对个股而言，基建与设备更新收入占比越高、房建收入占比越低，对政策驱动需求的边际改善越敏感；当基建与设备更新行业组合日收益上行时，高净敞口股票预期相对收益上升。个股差异来自主营业务收入结构。",
+            "formula": "INFRA_EQUIPMENT_BASKET_RETURN * ((INFRASTRUCTURE_REVENUE + EQUIPMENT_REVENUE - HOUSING_REVENUE) / TOTAL_REVENUE)",
+            "operators": {},
+            "inputs": {
+              "INFRA_EQUIPMENT_BASKET_RETURN": "基建与设备更新行业股票等权组合的日收益率，按观察日收盘价相对前一交易日收盘价计算，单位小数；由个股日行情和观察日有效行业分类构建，缺失或停牌日不参与组合。",
+              "INFRASTRUCTURE_REVENUE": "每只股票最新可得报告期按主营业务项目披露的基建相关营业收入，单位元；按观察日实际可得版本对齐，缺失按零处理但需在占比中保留可识别性。",
+              "EQUIPMENT_REVENUE": "每只股票最新可得报告期按主营业务项目披露的设备更新相关营业收入，单位元；按观察日实际可得版本对齐，缺失按零处理但需在占比中保留可识别性。",
+              "HOUSING_REVENUE": "每只股票最新可得报告期按主营业务项目披露的房建相关营业收入，单位元；按观察日实际可得版本对齐，缺失按零处理但需在占比中保留可识别性。",
+              "TOTAL_REVENUE": "每只股票最新可得报告期的总营业收入，单位元；按观察日实际可得版本对齐，缺失或为零时占比缺失。"
+            },
+            "daily_update_variables": [
+              "INFRA_EQUIPMENT_BASKET_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日基建与设备更新行业股票等权组合的日收益率变化，与个股净基建/设备收入占比相乘，改变截面信号值；收入结构在报告期更新前保持不变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；基建与设备更新组合日收益按观察日收盘价相对前一交易日收盘价计算；主营业务收入采用观察日可得的最新报告期，2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较个股净基建/设备收入占比与基建设备组合日收益的交互值；基准为基建与设备更新行业等权组合日收益，数值越高表示政策驱动需求改善时净敞口越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "基建、设备更新和房建收入按主营业务构成披露文本识别，无法识别时相关收入按零处理并保留占比可识别性。",
+              "基建与设备更新行业组合日收益代理政策落地和项目开工的需求冲击，未直接使用PMI或项目开工数据。",
+              "政策到实物工作量存在时滞，房建收入作为负向拖累的设定是研究约定。",
+              "不预设固定行业代码或公司名单，组合成分随观察日有效分类变化。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价及复权因子，按观察日可得价格计算基建与设备更新行业股票等权组合日收益率",
+                  "缺失或停牌日不参与组合收益计算"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股Wind行业分类及归属区间，按观察日有效分类构建基建与设备更新行业等权组合",
+                  "分类缺失或归属区间不覆盖观察日时该股票不进入组合"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "按主营业务项目披露的基建、设备更新、房建相关营业收入及总营业收入，按观察日可得的最新报告期",
+                  "项目名称按披露文本识别，无法识别或总营业收入为零时相关占比缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005",
+              "candidate_0007"
+            ],
+            "definition_sha256": "a943c75971d3112b3d35a04187e2897e294a3015f5c0cec45ef0a4df7734ac14"
+          },
+          "adjustment": "",
+          "mapping_failure": {
+            "selection": {
+              "mapping": [],
+              "unmapped": [
+                "AShareSalesSegment 缺少公告日/实际可得时间字段，无法按观察日对齐最新可得报告期；缺少报表类型和版本时间字段，无法区分报表类型及修订版本。"
+              ]
+            },
+            "error": "WindFieldsUnmapped: Wind 字典无法匹配：AShareSalesSegment 缺少公告日/实际可得时间字段，无法按观察日对齐最新可得报告期；缺少报表类型和版本时间字段，无法区分报表类型及修订版本。"
+          },
+          "reselected_tables": [
+            {
+              "table": "AShareEODPrices",
+              "requirements": [
+                "个股日收盘价及复权因子，按观察日收盘价相对前一交易日收盘价计算基建与设备更新行业股票等权组合日收益率；缺失或停牌日不参与组合收益计算"
+              ]
+            },
+            {
+              "table": "AShareIndustriesClass",
+              "requirements": [
+                "个股Wind行业分类及归属区间，按观察日有效分类识别基建与设备更新行业并构建等权组合；分类缺失或归属区间不覆盖观察日时该股票不进入组合"
+              ]
+            },
+            {
+              "table": "AShareSalesSegment",
+              "requirements": [
+                "按主营业务项目披露的基建、设备更新、房建相关营业收入及可对应的总营业收入，按报告期和披露文本识别项目收入；无法识别时相关收入按零处理但保留占比可识别性",
+                "保留原表用于核实主营业务收入拆分口径；若表内缺少公告日或版本字段，使用定期报告披露日期表按报告期和报告类型对齐实际可得版本"
+              ]
+            },
+            {
+              "table": "AShareIssuingDatePredict",
+              "requirements": [
+                "定期报告的报告期、报告类型、实际披露日期及更正披露日期，用于将基建、设备更新、房建收入按观察日实际可得版本对齐；2020-01-01之前原始记录不读取"
+              ]
+            },
+            {
+              "table": "AShareIncome",
+              "requirements": [
+                "按报告期披露的总营业收入，含报表类型、修订版本和公告或实际可得日期，用于计算净基建/设备收入占比分母并按观察日对齐最新可得版本；总营业收入缺失或为零时占比缺失"
+              ]
+            }
+          ],
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_adjfactor",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "tot_oper_rev",
+                  "statement_type",
+                  "ann_dt",
+                  "actual_ann_dt"
+                ],
+                "date_filter_column": "report_period"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断扩内需政策加码、项目开工和设备更新推动新订单、采购量和进口改善，但生产端响应有限，政策效果偏阶段性；同时建筑业新订单和从业人员反弹、基建资金到位和天气好转可能推动施工实物工作量，房建偏弱制约整体弹性。对个股而言，基建与设备更新收入占比越高、房建收入占比越低，对政策驱动需求的边际改善越敏感；当基建与设备更新行业组合日收益上行时，高净敞口股票预期相对收益上升。个股差异来自主营业务收入结构。",
+      "formula": "INFRA_EQUIPMENT_BASKET_RETURN * ((INFRASTRUCTURE_REVENUE + EQUIPMENT_REVENUE - HOUSING_REVENUE) / TOTAL_REVENUE)",
+      "daily_update_variables": [
+        "INFRA_EQUIPMENT_BASKET_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日基建与设备更新行业股票等权组合的日收益率变化，与个股净基建/设备收入占比相乘，改变截面信号值；收入结构在报告期更新前保持不变。",
+      "candidate_ids": [
+        "candidate_0005",
+        "candidate_0007"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持基建链底部修复投资判断：建筑业新订单和从业人员反弹、基建资金到位和天气好转可能推动施工实物工作量，房建偏弱制约整体弹性。日频可用水泥/钢材价格、基建开工和资金到位新闻；截面可按基建/房建收入占比和区域项目暴露分组。",
+          "generalization": {
+            "core_mechanism": "建筑业新订单和从业人员反弹、基建资金到位及天气好转推动施工实物工作量，房建偏弱制约整体弹性，基建链存在底部修复交易。",
+            "generalized_logic": "将建筑/基建景气信号迁移为股票分组：当高频基建活动、资金到位和天气条件改善时，做多基建收入敞口高、房建敞口低的股票；若房建拖累或资金未形成实物工作量，则信号减弱。",
+            "removed_constraints": [
+              "解除仅限8月单月和中国建筑业PMI的时点与样本限制。",
+              "解除仅讨论债市和建筑链案例，可覆盖有基建/房建收入数据的股票。",
+              "不要求原文土木工程指数每日可得，可用高频基建活动代理。"
+            ],
+            "retained_constraints": [
+              "保留新订单/从业人员/资金到位/天气→施工实物工作量的传导链。",
+              "保留房建偏弱对建筑业整体弹性的制约。",
+              "不能只用天气或只用PMI替代资金到位与施工活动。"
+            ],
+            "proxies": [
+              "水泥/钢材价格、挖掘机销量或开工小时、地方政府债发行、基建项目开工新闻；局限是建材价格受供给影响，资金到实物工作量有时滞。",
+              "天气异常代理；局限是天气影响因区域和施工阶段而异。"
+            ],
+            "daily_driver": "每日水泥/钢材等建材价格、基建项目开工和资金到位新闻、天气异常。",
+            "cross_section": "按基建/房建收入占比、区域项目暴露、建材需求弹性分组，形成同日可比差异。"
+          }
+        },
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持政策驱动内需的投资判断：扩内需政策加码、项目开工和设备更新推动新订单/采购/进口改善，但生产端响应弱，政策效果偏阶段性，基建/设备更新是主题交易而非反转。日频可用政策公告、专项债发行、项目开工和设备销量；截面可按基建/设备更新收入占比分组。",
+          "generalization": {
+            "core_mechanism": "扩内需政策加码通过项目开工和设备更新推动新订单、采购量和进口改善，但企业扩产和生产响应有限，政策效果偏阶段性脉冲，基建/设备更新链偏主题交易。",
+            "generalized_logic": "将政策驱动的内需事件迁移为股票分组：在政策落地和项目开工高频证据出现时，做多基建/设备更新收入敞口高的股票；若生产、库存和用工未确认，则控制持续性暴露。事件本身是信号的一部分。",
+            "removed_constraints": [
+              "解除7月政治局会议、“两重”“两新”、“六张网”、“109项重大工程”等具体政策案例限制。",
+              "解除仅讨论债市和宏观判断，可迁移到政策敏感股票。",
+              "不要求原文政策清单每日可得，可用政策公告和项目开工高频代理。"
+            ],
+            "retained_constraints": [
+              "保留政策事件→项目开工/设备更新→订单和采购改善的传导链。",
+              "保留生产端未响应则政策效果持续性存疑的必要条件。",
+              "不能删除政策事件，也不能仅用行业动量替代政策传导。"
+            ],
+            "proxies": [
+              "政策公告、专项债发行、项目开工、设备销量；局限是政策到订单有时滞，事件日集中。",
+              "高频基建活动代理；局限是政策主题交易可能提前定价。"
+            ],
+            "daily_driver": "每日政策公告、专项债发行、项目开工和设备更新高频数据。",
+            "cross_section": "按基建/设备更新收入占比、政府客户占比、区域政策暴露分组，形成同日可比差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: AShareIncome 的 statement_type 未做任何筛选，可能混入母公司报表等非合并口径记录，导致 TOTAL_REVENUE 口径错误。需按合并报表口径筛选或明确该枚举映射后再取总营收。"
+    },
+    {
+      "stage": "wind_mapping",
+      "name": "UpstreamCommodityCostExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "UpstreamCommodityCostExposure",
+            "entity": "具备有效日频行情、行业分类及最新报告期营业收入和营业成本数据的A股股票",
+            "family": "CommodityCostExposure",
+            "logic": "原文判断原油和有色金属等上游价格反弹，但油价进一步上行动力有限且下半年基数抬升，PPI同比难以突破前高，通胀不构成持续上行压力。对个股而言，营业成本占营业收入越高，对上游投入品价格变化越敏感；当上游商品价格组合日收益上行时，高成本占比企业面临成本压力，预期相对收益下降；当上游价格回落时，成本压力缓解，预期相对收益上升。因此用负向的上游商品组合日收益乘以个股成本占比构造日频截面信号，个股差异来自成本占比不同。",
+            "formula": "-1 * UPSTREAM_COMMODITY_BASKET_RETURN * (OPERATING_COST / OPERATING_REVENUE)",
+            "operators": {},
+            "inputs": {
+              "UPSTREAM_COMMODITY_BASKET_RETURN": "上游资源品行业股票等权组合的日收益率，按观察日收盘价相对前一交易日收盘价计算，单位小数；由个股日行情和观察日有效行业分类构建，缺失或停牌日不参与组合。",
+              "OPERATING_COST": "每只股票最新可得报告期的营业成本，单位元；按观察日实际可得版本对齐，缺失保留缺失。",
+              "OPERATING_REVENUE": "每只股票最新可得报告期的营业收入，单位元；按观察日实际可得版本对齐，缺失或为零时成本占比缺失。"
+            },
+            "daily_update_variables": [
+              "UPSTREAM_COMMODITY_BASKET_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日上游资源品行业股票等权组合的日收益率变化，与个股成本占比相乘，改变截面信号值；财务成本占比在报告期更新前保持不变。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；上游商品组合日收益按观察日收盘价相对前一交易日收盘价计算；财务成本占比采用观察日可得的最新报告期，2020-01-01之前原始记录不读取，窗口或基期不足时保留缺失。",
+            "comparison": "横截面比较个股成本占比与上游商品组合日收益的交互值；基准为上游资源品行业等权组合日收益，数值越高表示上游价格下跌时成本缓解弹性越大。",
+            "expected_direction": 1,
+            "assumptions": [
+              "上游商品价格变化用A股上游资源品行业股票等权日收益代理，未直接使用商品期货价格。",
+              "财务成本占比使用最新可得报告期，未披露或营业收入为零时缺失。",
+              "行业分类采用观察日有效版本，分类调整可能改变组合成分。",
+              "商品价格向PPI和个股盈利的传导存在时滞、权重差异和套期保值影响。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "个股日收盘价及复权因子，按观察日可得价格计算上游资源品行业股票等权组合日收益率",
+                  "缺失或停牌日不参与组合收益计算"
+                ]
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "requirements": [
+                  "个股Wind行业分类及归属区间，按观察日有效分类识别上游资源品行业并构建等权组合",
+                  "分类缺失或归属区间不覆盖观察日时该股票不进入组合"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "营业成本、营业收入，按观察日实际可得的最新报告期口径",
+                  "营业收入为零或缺失时成本占比保留缺失"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0003"
+            ],
+            "definition_sha256": "ce30eeb1f78066c2a1c8e57e10b7a250cdac174faa55d31c0a07275ec191f03c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_close",
+                  "s_dq_adjfactor",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "opdate",
+                  "less_oper_cost",
+                  "oper_rev"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断原油和有色金属等上游价格反弹，但油价进一步上行动力有限且下半年基数抬升，PPI同比难以突破前高，通胀不构成持续上行压力。对个股而言，营业成本占营业收入越高，对上游投入品价格变化越敏感；当上游商品价格组合日收益上行时，高成本占比企业面临成本压力，预期相对收益下降；当上游价格回落时，成本压力缓解，预期相对收益上升。因此用负向的上游商品组合日收益乘以个股成本占比构造日频截面信号，个股差异来自成本占比不同。",
+      "formula": "-1 * UPSTREAM_COMMODITY_BASKET_RETURN * (OPERATING_COST / OPERATING_REVENUE)",
+      "daily_update_variables": [
+        "UPSTREAM_COMMODITY_BASKET_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日上游资源品行业股票等权组合的日收益率变化，与个股成本占比相乘，改变截面信号值；财务成本占比在报告期更新前保持不变。",
+      "candidate_ids": [
+        "candidate_0003"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0003",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文具备完整机制：上游原油/有色价格、供给约束、成本、秋旺及行业价格竞争缓和推动购进和出厂价格反弹，但油价上行动力有限且基数抬升，PPI同比难破前高，通胀不构成持续压力。日频可用原油、有色、黑色、建材等商品价格更新PPI nowcast；截面可按个股收入/成本对PPI或上游商品价格的敏感度分组，形成同日差异。",
+          "generalization": {
+            "core_mechanism": "上游大宗价格与供给约束推动原材料购进和出厂价格反弹，但油价进一步上行空间有限且基数抬升，PPI同比反弹受限，通胀不构成持续上行压力。",
+            "generalized_logic": "将月度PPI/价格分项信号迁移为股票对PPI或上游成本敞口的分组：当每日商品价格与基数调整后的PPI nowcast显示反弹受限时，上游资源品追涨受限，成本回落受益或成本转嫁能力强的下游股票相对占优。行业专属价格指标可只覆盖部分股票。",
+            "removed_constraints": [
+              "解除仅限8月单月和中国制造业PMI的时点与样本限制。",
+              "解除仅讨论债市和商品、不涉及股票的限制，可迁移到有成本/收入价格敞口的股票。",
+              "不要求原文列出的具体分项完全可得，可用同口径日频商品价格代理。"
+            ],
+            "retained_constraints": [
+              "保留PPI由上游价格、供给约束和基数共同驱动的机制。",
+              "保留油价是价格走势关键变量、下半年基数抬升限制PPI同比高度的必要条件。",
+              "不能删除PPI/成本传导这一核心链条。"
+            ],
+            "proxies": [
+              "布伦特原油、有色金属价格、南华工业品指数等作为PPI环比/同比nowcast；局限是商品价格不等于PPI，权重和传导时滞会失效。",
+              "行业价格竞争代理可用光伏、新能源车等分项价格；局限是行业自律和产能周期变化会影响持续性。"
+            ],
+            "daily_driver": "每日原油、有色、黑色、建材等商品价格变化，以及据此更新的PPI环比/同比nowcast。",
+            "cross_section": "按个股营业收入或成本对PPI/上游商品价格的敏感性分组，上游资源、下游制造、成本转嫁能力不同形成同日可比差异；缺乏成本披露时用行业暴露。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 上游资源品行业对应的 wind_ind_code 集合缺失，无法构建等权组合日收益。需补充上游行业代码范围或明确映射依据，不能因缺少该映射就放弃整个因子。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "0c506e18879582c52cac6527d661b71fd2c9a28dc611c0e98e3d8185ed8e92e0",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T075432_208834Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "0c506e18879582c52cac6527d661b71fd2c9a28dc611c0e98e3d8185ed8e92e0",
+    "source_line_count": 389,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 3,
+    "Wind_Reselect": 1
+  },
+  "generation_completed": true,
+  "source_report": "2_0EAAEC57C97A4F7FBC587D46D2084AD9_3217362426059446983.md",
+  "source_index": 238
+}

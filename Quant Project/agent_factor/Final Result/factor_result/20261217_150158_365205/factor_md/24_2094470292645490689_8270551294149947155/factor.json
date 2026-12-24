@@ -1,0 +1,371 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 10,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 7,
+    "started": 1797571319.556216,
+    "tokens": "输入 68,395  输出 112,742  合计 181,137"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "千味央厨小食、冷冻调理菜肴及其他品类",
+      "mechanism": "26H1毛利率23.74%、同比+0.14pct，主要系猪肉成本红利贡献下，小食、冷冻调理菜肴及其他毛利率同比+1.58pct、+2.49pct；成本下降对品类毛利率形成支撑。",
+      "causal_chain": "投资判断：猪肉成本下降→小食、冷冻调理菜肴及其他品类毛利率提升→26H1整体毛利率微增→预期成本红利对盈利形成支撑，但可能被线上占比提升及促销投入部分抵消。",
+      "observable_variables": [
+        "猪肉成本",
+        "小食毛利率同比",
+        "冷冻调理菜肴及其他毛利率同比",
+        "26H1毛利率",
+        "品类收入占比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s33"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确猪肉成本红利→小食、冷冻调理菜肴及其他毛利率同比+1.58pct/+2.49pct→整体毛利率+0.14pct，构成投入成本下行→单位成本下降→毛利率与盈利改善的可投资传导。日频端存在直接相关的每日新增观测：生猪出场价或猪肉批发价的日度变动，直接刻画该机制的投入成本冲击；个股用营业成本中的猪肉原料占比作为敞口，把共同价格冲击转换为个股当日成本冲击增量。截面上各股猪肉成本占比、定价模式与锁价周期不同，同一猪价冲击下毛利敏感度存在真实差异，规则可复用于多家食品加工或餐饮供应链公司，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "猪肉等原材料成本下降→单位营业成本降低→相关品类毛利率提升→整体盈利能力改善",
+        "generalized_logic": "将案例公司替换为任何猪肉原料占营业成本一定比例、且产品售价和促销策略可观测的食品加工或餐饮供应链公司；用每日猪价变动乘以个股猪肉成本敞口，构造成本冲击因子。",
+        "removed_constraints": [
+          "解除对千味央厨单一公司及小食、冷冻调理菜肴品类的限定；只要公司有猪肉成本敞口即可。",
+          "解除对特定报告期成本红利的限定；保留原材料价格向毛利率传导的机制。"
+        ],
+        "retained_constraints": [
+          "必须能取得或合理估计个股猪肉原料成本占营业成本比例。",
+          "必须保留原材料成本变化向毛利率传导这一必要条件；若公司锁价或售价同步调整，传导会弱化。"
+        ],
+        "proxies": [
+          "生猪出场价、猪肉批发价或生猪期货价格可作为每日成本冲击代理；捕捉投入成本变化，局限在于未覆盖锁价、库存成本和产品结构变化。",
+          "个股猪肉成本占比可用年报营业成本拆分或行业投入产出表估计；低频更新，属于辅助敞口数据。"
+        ],
+        "daily_driver": "每日生猪或猪肉价格变动，以及由个股猪肉成本敞口转换得到的每日成本冲击增量。",
+        "cross_section": "各公司猪肉原料成本占比、采购锁价周期、产品定价能力和品类结构不同，同一猪价冲击下毛利率敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "直营渠道收入同比+40.22%，其中第二大客户收入同比+138.59%主要系合作产品数量提升，线上收入同比+131.71%，定制化客户与线上渠道共同贡献增长；同期经销渠道收入同比-4.12%，传统流通承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有清晰的渠道结构传导：定制客户合作产品数量提升、线上放量→直营/线上收入高增→对冲经销下滑→整体营收+18.17%，构成投资判断。但直营收入同比、前五大/第一大/第二大客户收入同比、线上收入同比均来自半年报或季报披露的渠道拆分，属于低频存量统计；没有与客户合作产品数量、线上动销直接相关的每日新增观测，日频只能沿用旧值或插值，故 has_daily_signal=false。渠道拆分规则可复用于其他披露直营/经销/线上收入的消费公司，截面成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "26H1经销渠道收入同比下滑，报告预计与流通批发等渠道大环境承压有关；26H1末经销商合计1432家，较期初1952家净减520家，可侧面验证传统渠道的调整。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文给出流通批发渠道承压、经销商净减520家→经销收入-4.12%→拖累整体收入的经营传导，可作为投资判断。但经销商数量、经销渠道收入同比均为半年报低频口径；流通批发渠道景气度在原文中只是定性推测，社零或批零景气为月度且属于行业共同值，不能形成个股每日新增观测，故 has_daily_signal=false。经销商数量与渠道收入拆分可在其他消费品公司间同口径复用，截面成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "报告认为公司直营大客户合作稳定、经销小B端客户持续扩张，叠加以销定产带来的高周转、研发创新带来的高附加值；随着对第一大客户依赖度边际下降，以及新零售渠道、电商渠道开拓，预计收入稳健增长、盈利能力平稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文有第一大客户依赖度边际下降、新零售/电商/经销小B拓展→收入来源多元化→收入稳健、盈利平稳→估值稳定性提升的完整投资判断与传导。但客户集中度、渠道收入结构、经销小B数量均只在定期报告披露，不存在刻画集中度边际下降的每日新增观测；毛利率、净利率亦为季度频率，故 has_daily_signal=false。集中度指标对多数有前五大客户披露的公司可同口径计算，截面成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "线上收入同比+131.71%，但线上投流推广加大使26H1销售费率8.78%、同比+1.92pct，总费率18.71%、同比+0.89pct，归母净利率3.05%、同比-0.99pct；收入增长伴随费用投入，利润承压。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "线上放量→投流推广加大→销售费率+1.92pct→归母净利率-0.99pct是清晰的收入-费用-利润率传导，支持投资判断。但线上收入、销售费用率、投流费用均来自半年报，投流费用更是未单独披露的定性归因，没有每日新增观测；用季度费用率做日频属于沿用旧值，故 has_daily_signal=false。若其他公司披露线上渠道收入与销售费用率，同一规则可复用并形成截面差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0006",
+      "mechanism": "26Q2毛利率22.47%、同比-0.19pct，报告预计与产品结构影响及线下流通促销投入加大有关；产品结构变化和促销投入对毛利率形成负向影响。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文对26Q2毛利率-0.19pct的归因是产品结构影响及线下流通促销投入加大，但产品结构未给出具体方向或口径，线下流通促销投入也未量化，仅是利润表变动的定性解释。缺乏可观测变量→预期投资含义的完整链条，故 is_investment_logic=false；同时该归因只在季报中出现，无每日新增观测，变量模糊也无法形成可复用的截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "报告预计部分子公司亏损未确认递延资产，造成所得税存在一定负向扰动；所得税费用及有效税率变化对净利润形成压制。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "子公司亏损未确认递延所得税资产→所得税负向扰动→归母净利率承压是可理解的税务传导，图1也显示所得税对净利润增速贡献为负，方向上支持盈利判断。但递延所得税资产确认、子公司盈亏只在定期报告披露，所得税费用与有效税率亦为季度频率，且原文未给出可预测的确认时点，没有每日新增观测，故 has_daily_signal=false。有效税率和递延所得税数据对多数公司可同口径计算，截面成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司为速冻面米餐饮供应链第一股，直营大客户合作稳定，经销小B端客户持续扩张，叠加以销定产带来的高周转、研发创新带来的高附加值；报告预计公司实现收入稳健增长及盈利能力平稳。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "以销定产→高周转、研发创新→高附加值→收入稳健增长与盈利平稳属于经营质量到盈利稳定性的传导，可构造质量类投资判断。但资产周转率、存货、研发费用率、毛利率全部为财报口径，存货与周转的日频近似只能靠插值或沿用旧值，且研发创新带来高附加值缺乏可观测的每日代理，故 has_daily_signal=false。周转率、研发强度等在同业公司间可同口径比较，截面方向成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "26Q2收入同比+11.76%，除盒马等定制客户、线上贡献外，报告预计餐饮大客户26Q1的上新也逐步起量；大客户新品上新对Q2收入形成增量。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "餐饮大客户26Q1上新逐步起量→26Q2收入+11.76%获得增量是有事件驱动的投资判断，但大客户新品上新没有系统化、结构化的每日观测来源，且其贡献难以与盒马等定制客户、线上贡献分离；在截面上，新品上新属于特定客户与特定供应商之间的专属关系，无法对任意公司形成同口径规则，故 has_daily_signal=false、is_cross_sectional=false。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "风险提示指出，B端客户降本诉求加剧下份额竞争加剧；客户降本与行业竞争可能对产品价格、份额和毛利率形成压力。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "该条来自风险提示，仅列出B端客户降本诉求加剧下份额竞争加剧的风险名称，未说明传导路径的量级与方向，也没有B端客户降本诉求、行业份额竞争强度的可观测口径，不构成完整的投资判断链条，故 is_investment_logic=false；同样不存在与降本诉求相关的每日新增观测，且为行业共同风险、无个股观测来源，故 has_daily_signal=false、is_cross_sectional=false。"
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "PorkCostReliefExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PorkCostReliefExposure",
+            "entity": "具备最新已公告猪肉相关分项营业成本、同一报告期营业成本合计、当日有效日收益及当日可得猪企等权收益基准的股票。",
+            "family": "CommodityCostExposure",
+            "logic": "原文证据显示，猪肉成本红利推动小食、冷冻调理菜肴等品类毛利率同比提升，并进一步支撑整体毛利率微增，形成“猪肉等原材料成本下降→相关品类单位营业成本降低→毛利率改善→盈利能力改善”的投资传导。将该机制推广到任何披露猪肉相关业务分项成本的公司：猪肉相关分项营业成本占总营业成本比例越高，单位成本对猪肉价格冲击越敏感。由于可用 A 股表索引中没有生猪或猪肉现货、期货价格表，本因子采用申万生猪养殖、畜牧养殖等猪企的等权日收益作为市场隐含的猪价/猪周期冲击代理；猪企等权日收益越低，越倾向于代理猪肉成本压力缓解。个股差异来自各公司最新公告的猪肉相关分项成本占比：在同一个猪企等权日收益冲击下，占比越高的公司成本改善敏感度越高。因子值越高，表示当日猪价冲击代理所隐含的猪肉成本缓解对该股单位成本改善越有利。",
+            "formula": "-1 * pork_segment_cost_share(SEGMENT_COST, TOTAL_OPERATING_COST, PORK_SEGMENT_FLAG) * hog_industry_mean_return(STOCK_DAILY_RETURN, HOG_PRODUCER_FLAG)",
+            "operators": {
+              "HOG_INDUSTRY_MEAN_RETURN": "按交易日分组；对同日 HOG_PRODUCER_FLAG=1 且 STOCK_DAILY_RETURN 有效的股票取等权平均；min_periods=5 只有效猪企，否则当日返回缺失；滞后=0，使用同一交易日收盘到收盘复权收益；不排名、不取百分位，并列不影响等权平均。",
+              "PORK_SEGMENT_COST_SHARE": "按股票和观察日分组；取公告日期不晚于观察日的最新主营业务分项报告及同一报告期利润表营业成本；对 PORK_SEGMENT_FLAG=1 的分项 SEGMENT_COST 求和，除以 TOTAL_OPERATING_COST；min_periods=1 个有效猪肉相关分项且分母>0，否则返回缺失；无额外滞后，严格 point-in-time，不插值、不回填。"
+            },
+            "inputs": {
+              "SEGMENT_COST": "AShareSalesSegment 中每个主营业务分项的营业成本，货币单位，报告期频率；按公告日不晚于观察日的最新可得版本；用于识别猪肉相关分项的成本规模。",
+              "TOTAL_OPERATING_COST": "AShareIncome 中同一报告期的营业成本合计，货币单位，报告期频率；按公告日不晚于观察日的最新可得版本；作为分项成本占比分母。",
+              "PORK_SEGMENT_FLAG": "由 AShareSalesSegment 分项名称或说明文本判定的逻辑标记：1 表示该分项产品/业务以猪肉为主要原料之一，0 表示否；按公告日可得版本；无猪肉相关分项时该股敞口缺失。",
+              "STOCK_DAILY_RETURN": "AShareEODPrices 复权日收盘价计算的前收盘到当日收盘收益率，日频，单位小数；停牌或无有效价格日缺失；逐股取自己的日收益，并用于构造同日猪企等权基准。",
+              "HOG_PRODUCER_FLAG": "由 AShareSWIndustriesClass 在观察日有效的申万行业归属判定：1 表示生猪养殖、畜牧养殖等猪企，0 表示否；仅用于构造同日猪企等权收益基准，不用于筛选因子股票池。"
+            },
+            "daily_update_variables": [
+              "STOCK_DAILY_RETURN"
+            ],
+            "daily_change_mechanism": "每个交易日重新计算猪企等权日收益，该共同成本冲击代理的变化会与个股最新低频猪肉分项成本占比相乘，从而改变每只股票的因子值；即使财务敞口不变，新增日收益观测仍直接改变信号值。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；猪企等权收益取同一交易日收盘到收盘复权收益；猪肉相关分项成本占比取观察日之前已公告的最新报告期，严格按公告日对齐，不插值、不机械衰减。",
+            "comparison": "横截面比较：每个观察日，因子值越高表示该股猪肉相关分项成本占比越高、且当日猪企等权收益所代理的猪价/成本压力缓解越强，预期单位成本改善敏感度越高；不是与自身历史比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文只提供猪肉成本红利推动部分品类毛利率提升的案例证据，没有提供日频猪价或个股猪肉原料成本占比；本因子把机制推广为“猪肉相关分项成本占比×猪企等权日收益反向”的可检验假设。",
+              "可用 Wind A 股表索引中没有生猪出场价、猪肉批发价或生猪期货价格表，因此使用申万生猪养殖、畜牧养殖等猪企的等权日收益作为市场隐含猪价/猪周期冲击代理；该代理受权益市场风险偏好、猪企盈利预期等影响，不是物理猪价。",
+              "猪肉相关分项由主营业务分项名称或说明文本判定；分项营业成本占比是猪肉原料成本占比的近似，可能高估或低估真实猪肉成本敞口；公司不披露分项成本或猪肉原料未单列时保留缺失。",
+              "财务及分项数据按实际公告日 point-in-time 对齐；分项成本与利润表营业成本须属于同一报告期，无法匹配时保留缺失，不使用未来修订值回填。",
+              "猪企等权收益基准要求同日至少 5 只有效猪企股票，否则当日因子缺失；停牌、退市、未上市或窗口不足的股票保留缺失，不虚构覆盖。",
+              "未建模采购锁价、库存成本、产品售价调整、促销投入和线上占比变化对毛利率的抵消；原文也提示线上占比提升及促销可能部分抵消成本红利。",
+              "该因子仅表达成本冲击敏感度的横截面假设，不保证猪价方向或未来收益表现。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务分项名称或说明文本、分项营业成本、报告期、公告日期或可匹配的披露日期；用于识别猪肉相关业务并计算其成本占比，按观察日只取已公告版本。"
+                ]
+              },
+              {
+                "table": "AShareIncome",
+                "requirements": [
+                  "利润表营业成本合计、报告期、公告日期或可匹配的披露日期；作为同一报告期分项成本占比分母，按观察日只取已公告版本。"
+                ]
+              },
+              {
+                "table": "AShareEODPrices",
+                "requirements": [
+                  "股票代码、交易日期、复权收盘价或可计算复权收益的收盘价与复权因子；用于计算个股日收益和猪企等权日收益基准，停牌或无有效价格日缺失。"
+                ]
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "requirements": [
+                  "申万行业名称或代码、生效日期或调整日期；用于在观察日识别生猪养殖、畜牧养殖等猪企，构造同日猪企等权收益基准，不用于筛选因子股票池。"
+                ]
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "requirements": [
+                  "定期报告实际披露日期、更正披露日期、报告期和证券代码；用于将财务及分项数据按观察日实际可得时间对齐，避免使用未来修订值。"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "f5d7066e19532fea5cfda22828836b17390d55feaaff9297a94c04b7bb248e0c"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_cost",
+                  "crncy_code"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "less_oper_cost",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "crncy_code"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_adjclose",
+                  "s_dq_adjpreclose",
+                  "s_dq_tradestatus"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareSWIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "sw_ind_code",
+                  "entry_dt",
+                  "remove_dt"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIssuingDatePredict",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_stm_actual_issuingdate",
+                  "s_stm_correct_issuingdate",
+                  "s_stm_correct_num"
+                ],
+                "date_filter_column": "s_stm_actual_issuingdate"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文证据显示，猪肉成本红利推动小食、冷冻调理菜肴等品类毛利率同比提升，并进一步支撑整体毛利率微增，形成“猪肉等原材料成本下降→相关品类单位营业成本降低→毛利率改善→盈利能力改善”的投资传导。将该机制推广到任何披露猪肉相关业务分项成本的公司：猪肉相关分项营业成本占总营业成本比例越高，单位成本对猪肉价格冲击越敏感。由于可用 A 股表索引中没有生猪或猪肉现货、期货价格表，本因子采用申万生猪养殖、畜牧养殖等猪企的等权日收益作为市场隐含的猪价/猪周期冲击代理；猪企等权日收益越低，越倾向于代理猪肉成本压力缓解。个股差异来自各公司最新公告的猪肉相关分项成本占比：在同一个猪企等权日收益冲击下，占比越高的公司成本改善敏感度越高。因子值越高，表示当日猪价冲击代理所隐含的猪肉成本缓解对该股单位成本改善越有利。",
+      "formula": "-1 * pork_segment_cost_share(SEGMENT_COST, TOTAL_OPERATING_COST, PORK_SEGMENT_FLAG) * hog_industry_mean_return(STOCK_DAILY_RETURN, HOG_PRODUCER_FLAG)",
+      "daily_update_variables": [
+        "STOCK_DAILY_RETURN"
+      ],
+      "daily_change_mechanism": "每个交易日重新计算猪企等权日收益，该共同成本冲击代理的变化会与个股最新低频猪肉分项成本占比相乘，从而改变每只股票的因子值；即使财务敞口不变，新增日收益观测仍直接改变信号值。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确猪肉成本红利→小食、冷冻调理菜肴及其他毛利率同比+1.58pct/+2.49pct→整体毛利率+0.14pct，构成投入成本下行→单位成本下降→毛利率与盈利改善的可投资传导。日频端存在直接相关的每日新增观测：生猪出场价或猪肉批发价的日度变动，直接刻画该机制的投入成本冲击；个股用营业成本中的猪肉原料占比作为敞口，把共同价格冲击转换为个股当日成本冲击增量。截面上各股猪肉成本占比、定价模式与锁价周期不同，同一猪价冲击下毛利敏感度存在真实差异，规则可复用于多家食品加工或餐饮供应链公司，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "猪肉等原材料成本下降→单位营业成本降低→相关品类毛利率提升→整体盈利能力改善",
+            "generalized_logic": "将案例公司替换为任何猪肉原料占营业成本一定比例、且产品售价和促销策略可观测的食品加工或餐饮供应链公司；用每日猪价变动乘以个股猪肉成本敞口，构造成本冲击因子。",
+            "removed_constraints": [
+              "解除对千味央厨单一公司及小食、冷冻调理菜肴品类的限定；只要公司有猪肉成本敞口即可。",
+              "解除对特定报告期成本红利的限定；保留原材料价格向毛利率传导的机制。"
+            ],
+            "retained_constraints": [
+              "必须能取得或合理估计个股猪肉原料成本占营业成本比例。",
+              "必须保留原材料成本变化向毛利率传导这一必要条件；若公司锁价或售价同步调整，传导会弱化。"
+            ],
+            "proxies": [
+              "生猪出场价、猪肉批发价或生猪期货价格可作为每日成本冲击代理；捕捉投入成本变化，局限在于未覆盖锁价、库存成本和产品结构变化。",
+              "个股猪肉成本占比可用年报营业成本拆分或行业投入产出表估计；低频更新，属于辅助敞口数据。"
+            ],
+            "daily_driver": "每日生猪或猪肉价格变动，以及由个股猪肉成本敞口转换得到的每日成本冲击增量。",
+            "cross_section": "各公司猪肉原料成本占比、采购锁价周期、产品定价能力和品类结构不同，同一猪价冲击下毛利率敏感度不同。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 未实现申万行业代码到生猪养殖/畜牧养殖等猪企的映射，HOG_PRODUCER_FLAG 被全置为 0，导致猪企等权日收益恒缺失、因子全为 NaN；应补充可依据的行业映射或明确报 [MAPPING]，不能以空集合替代。；停牌状态仅匹配文本“停”，未使用 s_dq_tradestatus 的编码映射；若状态为数值编码，停牌日会被当作有效收益，违反停牌缺失要求。应补充交易状态映射或明确报 [MAPPING]。"
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "9bea8d0360ea7f0ee95efff36dd0e34943d313110f8b6c385f5581a63fab36c7",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T052605_807819Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "9bea8d0360ea7f0ee95efff36dd0e34943d313110f8b6c385f5581a63fab36c7",
+    "source_line_count": 334,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 2,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 1,
+    "Semantic_Review": 1
+  },
+  "generation_completed": true,
+  "source_report": "24_2094470292645490689_8270551294149947155.md",
+  "source_index": 172
+}

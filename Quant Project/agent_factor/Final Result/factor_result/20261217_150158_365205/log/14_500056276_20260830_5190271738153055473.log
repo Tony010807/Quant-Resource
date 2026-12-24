@@ -1,0 +1,101 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056276_20260830_5190271738153055473.md
+研报编号  104 / 500
+开始时间  2026-12-17 19:13:47
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[19:13:47] 原文读取完成  15,145 字符（全文读取）
+[19:15:15] Discover  进入审核 15 个
+[19:17:16] Generalize_Review  审核通过 4 个
+[19:20:04] Quantify  完成量化 2 个
+
+最终因子
+  01. OverseasRevenueCostShockExposure
+  02. RegulatoryEventOverreactionExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  376.88 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+
+  [未通过] OverseasRevenueCostShockExposure
+         → 未匹配到表
+
+  [通过] RegulatoryEventOverreactionExposure
+         → AShareEODPrices、AShareIncome、AShareIssuingDatePredict、AShareSalesSegment
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  OverseasRevenueCostShockExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 USDCNY_RETURN：wind_catalog 无美元兑人民币即期汇率日收益率字段；缺少 FREIGHT_INDEX_RETURN：wind_catalog 无全球或中国出口集装箱运价指数日收益率字段；缺少 OVERSEAS_REVENUE_SHARE：AShareSalesSegment 无公告日期 ann_dt，且无海外/地区标识字段，无法按公告日对齐海外营业收入占营业收入比例
+
+    [方案 2/3] Quantify ✗
+      原因：无法在Wind能力范围内构造可检验的日频横截面因子：缺少美元兑人民币汇率日收益率、运价或物流成本指数日收益率等日频冲击字段；AShareSalesSegment等低频主营构成缺少可用的公告日期与海外/地区标识，无法按观察日对齐海外收入占比。若仅用低频海外收入占比或仅用共同市场冲击，均不能保留原文“海外收入敞口×汇率/运价成本冲击”的个股差异机制，故拒绝。
+    [跳过] 2 个量化方案均无法匹配
+
+[第 2/2 组] 1 个因子
+
+  RegulatoryEventOverreactionExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 RESTRICTED_MARKET_REVENUE_SHARE：AShareSalesSegment 无公告日期 ann_dt，且无美国/受限市场地区标识字段，无法按公告日对齐受限市场营业收入占比；缺少 MARKET_RETURN：wind_catalog 无 A 股市场基准指数日收益率字段；缺少 REGULATORY_EVENT_DATE：wind_catalog 无美国第14421号行政令或对应监管事件公告日期字段
+
+    [方案 2/3] Quantify ✓
+      调整：保留名称RegulatoryEventOverreactionExposure、candidate_0001和原经济机制：监管事件冲击→暴露公司短期情绪过度计价→实际执行不确定→后续估值修复。针对上一方案WindFieldsUnmapped做三项物理实现调整：第一，将失败的RESTRICTED_MARKET_REVENUE_SHARE（需美国区域收入和ann_dt）改为ASOF_RESTRICTED_REVENUE_SHARE，使用AShareSalesSegment的产品分部名称与收入匹配行政令列明设备类别，并以AShareIncome同一报告期营业总收入为分母，按AShareAnnInf/AShareIssuingDatePredict的REPORT_DISCLOSURE_DATE对齐，避开区域字段和分部表ann_dt缺失。第二，将不可得的MARKET_RETURN改为由STOCK_RETURN逐日横截面等权平均再复利累计得到的全A市场基准。第三，将不可得的REGULATORY_EVENT_DATE改为上游研究设定的固定事件参数2025-08-26，仅用于锚定事件窗口，不作为股票筛…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 0｜重构通过 1｜跳过 1｜失败 0
+[阶段耗时] 220.70 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] RegulatoryEventOverreactionExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] RegulatoryEventOverreactionExposure  Python 生成  语义评价，详见 factor.json
+  因子耗时  2008.58 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  2008.61 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 15  审核通过 4  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 247,652  输出 388,641  合计 636,293
+  总耗时      2606.22 秒
+================================================================

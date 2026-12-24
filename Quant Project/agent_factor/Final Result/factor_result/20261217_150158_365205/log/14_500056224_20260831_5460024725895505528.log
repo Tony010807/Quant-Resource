@@ -1,0 +1,298 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500056224_20260831_5460024725895505528.md
+研报编号  85 / 500
+开始时间  2026-12-17 18:14:44
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[18:14:44] 原文读取完成  28,933 字符（全文读取）
+[18:16:05] Discover  进入审核 12 个
+[18:17:24] Generalize_Review  审核通过 7 个
+[18:19:09] Quantify  完成量化 7 个
+
+最终因子
+  01. BrokerageTurnoverExposure
+  02. InvestmentBankingUnderwritingFlow
+  03. LeverageMarketElasticity
+  04. LowPBRiskAppetiteRepair
+  05. MarginFinancingBalanceExposure
+  06. ProprietaryEquityStability
+  07. WealthManagementFundFlowExposure
+
+  [阶段耗时] 一、投资逻辑挖掘  265.11 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 7 个因子
+
+  [通过] BrokerageTurnoverExposure
+         → AShareEODPrices、AShareIncome
+
+  [通过] InvestmentBankingUnderwritingFlow
+         → AShareBalanceSheet、AShareDescription、AShareIncome、AShareLeadUnderwriter
+
+  [通过] LeverageMarketElasticity
+         → AShareBalanceSheet、AShareEODPrices、AShareIncome、AShareTTMAndMRQ
+
+  [通过] LowPBRiskAppetiteRepair
+         → AShareEODDerivativeIndicator、AShareEODPrices、AShareIncome
+
+  [通过] MarginFinancingBalanceExposure
+         → AShareBalanceSheet、AShareMarginTradeSum
+
+  [通过] ProprietaryEquityStability
+         → AShareEODPrices、AShareIBrokerIndicator
+
+  [通过] WealthManagementFundFlowExposure
+         → AShareEODPrices、AShareIncome、AShareMoneyflow
+
+[自动分组] 7 个因子 → 7 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/7 组] 1 个因子
+
+  BrokerageTurnoverExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/7 组] 1 个因子
+
+  InvestmentBankingUnderwritingFlow
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00904: "W"."S_INFO_COMPCOD": invalid identifier
+
+    [方案 2/3] Quantify ✓
+      调整：上一版SQL预检因AShareLeadUnderwriter/AShareDescription中误写s_info_compcod触发ORA-00904；本版将主承销商公司代码统一为s_info_compcode，并明确通过AShareDescription.s_info_compcode关联到s_info_windcode。公式保留承销事件流与投行收入敞口的经济机制，仅修正物理字段和映射口径；财务字段改用AShareIncome.NET_INC_SEC_UW_BUS、OPER_REV与AShareBalanceSheet.TOT_ASSETS，承销金额改用AShareLeadUnderwriter.S_LU_TOTALISSUECOLLECTION按公告日归集。
+    Wind_Mapping ✗
+      原因：缺少将承销事件按主承销商归集到个股的有效关联键：wind_catalog 的 AShareLeadUnderwriter/AShareDescription 仅有 s_info_compcod，但上一轮 Oracle 预检对该字段报 ORA-00904；adjustment 提到的 s_info_compcode 不在 wind_catalog 中。因此无法可靠地把 S_LU_TOTALISSUECOLLECTION 按主承销商关联到 s_info_windcode，InvestmentBankingUnderwritingFlow 无法构建。
+
+    [方案 3/3] Quantify ✓
+      调整：上一轮因AShareLeadUnderwriter/AShareDescription公司代码字段不可用（s_info_compcod报ORA-00904，s_info_compcode不在wind_catalog）导致无法将承销事件按主承销商归集到个股。本版保留承销事件流与投行收入敞口的经济机制，改用AShareLeadUnderwriter.s_lu_name与AShareDescription.s_info_compname精确规范化匹配到唯一s_info_windcode，仅唯一匹配时归集S_LU_TOTALISSUECOLLECTION；财务字段沿用AShareIncome.NET_INC_SEC_UW_BUS、OPER_REV与AShareBalanceSheet.TOT_ASSETS。该调整只改变事件到个股的物理映射路径，不改变因子名称、候选和经济机制。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 3/7 组] 1 个因子
+
+  LeverageMarketElasticity
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 MARKET_INDEX_CLOSE：wind_catalog 无基准市场指数日收盘点位字段，无法按公式计算60个交易日市场收益
+
+    [方案 2/3] Quantify ✗
+      原因：重构缺少具体调整依据 adjustment
+
+    [方案 3/3] Quantify ✓
+      调整：本版保留因子名称LeverageMarketElasticity、candidate_0006及“杠杆放大市场冲击下盈利弹性”的核心机制。相较上一版，市场冲击的物理实现明确为基于AShareEODPrices的S_DQ_CLOSE/S_DQ_PRECLOSE逐日截面等权平均收益（CS_MEAN，min_periods=20），以替代不可得的基准指数收盘点位；个股差异仍由各股TOTAL_ASSETS/EQUITY杠杆与MAX(ROE_TTM,0)提供。该调整仅改变共同市场冲击的代理路径，不改变经济机制、候选编号或比较口径。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 4/7 组] 1 个因子
+
+  LowPBRiskAppetiteRepair
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 5/7 组] 1 个因子
+
+  MarginFinancingBalanceExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 6/7 组] 1 个因子
+
+  ProprietaryEquityStability
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 MARKET_INDEX_RETURN：wind_catalog 无基准市场指数日收益率字段，无法按公式计算市场冲击绝对值
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 failed because MARKET_INDEX_RETURN was unavailable in Wind. Plan 2 replaces the missing official index return with a broad A-share equal-weighted daily return cross-sectional mean computed from AShareEODPrices, then takes its absolute value as the common market shock. This preserves the original mechanism: individual self-operated equity/net capital exposure times the same market shock, with daily variation from DAILY_RETURN and cross-sectional variation from the exposure ratio. No index …
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 7/7 组] 1 个因子
+
+  WealthManagementFundFlowExposure
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 DISTRIBUTION_FEE_REVENUE：wind_catalog 无代销金融产品业务收入或可比的财富管理代销手续费收入字段；缺少 EQUITY_FUND_INDEX_CLOSE：wind_catalog 无偏股混合型基金指数或可比权益类基金指数日收盘点位字段
+
+    [方案 2/3] Quantify ✓
+      调整：上一版因缺少代销金融产品业务收入与偏股基金指数字段失败。本版改用A股利润表的手续费及佣金净收入/营业收入作为费用型财富管理敞口的更宽代理，并用A股资金流向表的全市场净流入额/日行情成交额作为日频资金流强度代理；保留‘财富管理景气×个股代销/费用收入敞口’的核心机制，不改变候选经济逻辑。
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 7 个因子｜首方案通过 3｜重构通过 4｜跳过 0｜失败 0
+[阶段耗时] 746.17 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/7] BrokerageTurnoverExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] BrokerageTurnoverExposure  字段映射  ReviewBlocked: AShareIncome 的 statement_type 未被使用，同一报告期多口径记录被置为 NaN，且可能对仅存单一非目标口径的股票使用错误口径，导致不同股票混用累计/单季或合并/母公司数据并丢失有效股票；应依据 Wind 映射固定选择同一报表类型后再计算经纪业务手续费净收入与营业收入之比。
+  因子耗时  334.16 秒
+
+[因子 2/7] InvestmentBankingUnderwritingFlow
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] InvestmentBankingUnderwritingFlow  Python 生成  语义评价，详见 factor.json
+  因子耗时  1099.90 秒
+
+[因子 3/7] LeverageMarketElasticity
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] LeverageMarketElasticity  字段映射  ReviewBlocked: 代码未按 statement_type 选择报表口径，而是将同一报告期多个报表类型的值视为冲突并置 NaN；Wind 资产负债表和 TTM 表通常包含合并/母公司等多个报表类型，这会导致总资产、净资产和 ROE 大面积缺失。应依据数据字典确定并筛选正确的 statement_type，若无法确定则报 [MAPPING]。
+  因子耗时  1401.32 秒
+
+[因子 4/7] LowPBRiskAppetiteRepair
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  2024.32 秒
+
+[因子 5/7] MarginFinancingBalanceExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 3 次
+  因子耗时  581.21 秒
+
+[因子 6/7] ProprietaryEquityStability
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] ProprietaryEquityStability  Python 生成  语义评价，详见 factor.json
+  因子耗时  589.14 秒
+
+[因子 7/7] WealthManagementFundFlowExposure
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  545.07 秒
+
+已保存 3 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  6575.22 秒
+
+四、全量因子计算
+================================================================
+[20:21:10] 观察截止日  2026-12-17  本次待算 3 个
+
+[因子 1/3] LowPBRiskAppetiteRepair
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareEODPrices__trade_dt
+    [Wind 全量取数] AShareIncome__ann_dt，608055 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  7,514 个证券代码  有效 4,441,348 行  缺失率 64.94%  最高同值占比 67.05%
+  数据读取  711.86 秒（含缓存）
+  输出文件  LowPBRiskAppetiteRepair_factor_values.parquet  12,668,604 行
+  Python 计算  109.660 秒
+  [成功]
+
+[因子 2/3] MarginFinancingBalanceExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareBalanceSheet__ann_dt，231963 行
+    [Wind 全量取数] AShareMarginTradeSum__trade_dt，4297 行
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  7,365 个证券代码  有效 49,597 行  缺失率 99.60%  最高同值占比 0.00%
+  数据读取  20.73 秒（含缓存）
+  输出文件  MarginFinancingBalanceExposure_factor_values.parquet  12,424,755 行
+  Python 计算  15.244 秒
+  [成功]
+
+[因子 3/3] WealthManagementFundFlowExposure
+----------------------------------------------------------------
+  Wind 数据读取
+    [缓存] AShareIncome__ann_dt
+    [Wind 全量取数] AShareMoneyflow__trade_dt，5480523 行
+    [缓存] AShareEODPrices__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  98 个证券代码  有效 78,074 行  缺失率 50.62%  最高同值占比 0.00%
+  数据读取  269.33 秒（含缓存）
+  输出文件  WealthManagementFundFlowExposure_factor_values.parquet  158,094 行
+  Python 计算  31.487 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  1208.01 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 7  量化 7
+  代码生成    保存 3  跳过 2  失败 2
+  因子计算    成功 3  复用 0  失败 0
+  Token用量   输入 553,471  输出 1,216,877  合计 1,770,348
+  总耗时      8794.56 秒
+================================================================

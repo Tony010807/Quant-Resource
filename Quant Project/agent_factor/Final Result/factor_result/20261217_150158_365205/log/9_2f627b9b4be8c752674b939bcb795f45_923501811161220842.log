@@ -1,0 +1,107 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  9_2f627b9b4be8c752674b939bcb795f45_923501811161220842.md
+研报编号  478 / 500
+开始时间  2026-12-19 20:02:47
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[20:02:47] 原文读取完成  10,125 字符（全文读取）
+[20:04:03] Discover  进入审核 12 个
+[20:05:59] Generalize_Review  审核通过 3 个
+[20:07:18] Quantify  完成量化 2 个
+
+最终因子
+  01. CoreEarningsGrowthAnnouncementEvent
+  02. NonRecurringEarningsQualityAnnouncementEvent
+
+  [阶段耗时] 一、投资逻辑挖掘  271.56 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+
+[通过] 第 1 组 · 2 个因子 · 3 张表
+  因子：CoreEarningsGrowthAnnouncementEvent,
+        NonRecurringEarningsQualityAnnouncementEvent
+  表名：AShareFinancialIndicator, AShareIncome, AShareIssuingDatePredict
+
+[自动分组] 2 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 2 个因子
+
+  CoreEarningsGrowthAnnouncementEvent
+    [方案 1/3] Quantify ✓
+      候选表：AShareIncome、AShareFinancialIndicator、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+  NonRecurringEarningsQualityAnnouncementEvent
+    [方案 1/3] Quantify ✓
+      候选表：AShareIncome、AShareFinancialIndicator、AShareIssuingDatePredict
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 2｜重构通过 0｜跳过 0｜失败 0
+[阶段耗时] 56.90 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] CoreEarningsGrowthAnnouncementEvent
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [跳过] CoreEarningsGrowthAnnouncementEvent  字段映射  ReviewBlocked: AShareIncome.statement_type 的合并报表筛选使用“文本含合并”或编码 408001000，属于无依据的编码猜测；因子定义未给出该映射，可能误删营业收入记录。应使用上游明确提供的报表口径映射，或按因子定义不擅自过滤；若必须过滤，需有数据字典依据。；代码将 opdate 与披露日取 max 作为实际可得时间，但因子输入未定义 opdate 含义；若 opdate 不是修订/可得日期，会错误延迟或丢弃财务数据。应确认 opdate 的业务含义或改用定义明确的公告可得时间，避免猜测编码。
+  因子耗时  808.32 秒
+
+[因子 2/2] NonRecurringEarningsQualityAnnouncementEvent
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [退回] 静态校验，准备第 3/3 次尝试
+
+  Python 生成  [第 3/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] NonRecurringEarningsQualityAnnouncementEvent  Python 生成  语义评价，详见 factor.json
+  因子耗时  2865.94 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  3674.35 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 12  审核通过 3  量化 2
+  代码生成    保存 0  跳过 1  失败 1
+  因子计算    无已保存因子
+  Token用量   输入 185,874  输出 610,994  合计 796,868
+  总耗时      4002.85 秒
+================================================================

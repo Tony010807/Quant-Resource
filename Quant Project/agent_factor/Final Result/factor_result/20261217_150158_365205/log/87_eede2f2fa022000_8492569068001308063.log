@@ -1,0 +1,129 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  87_eede2f2fa022000_8492569068001308063.md
+研报编号  458 / 500
+开始时间  2026-12-19 19:17:28
+观察日期  2026-12-17
+运行模式  续跑从 Discover 重挖
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[19:17:28] 原文读取完成  37,352 字符（全文读取）
+[19:19:16] Discover  进入审核 17 个
+[19:20:59] Generalize_Review  审核通过 7 个
+[19:22:21] Quantify  完成量化 2 个
+
+最终因子
+  01. LowValuationEarningsRecovery
+  02. RecurringEarningsQualityAnnouncement
+
+  [阶段耗时] 一、投资逻辑挖掘  292.55 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 2 个因子
+
+[通过] 第 1 组 · 1 个因子 · 2 张表
+  因子：LowValuationEarningsRecovery
+  表名：AShareEODDerivativeIndicator, AShareFinancialIndicator
+
+[通过] 第 2 组 · 1 个因子 · 4 张表
+  因子：RecurringEarningsQualityAnnouncement
+  表名：AShareEODDerivativeIndicator, AShareFinancialIndicator, AShareIncome,
+        AShareIssuingDatePredict
+
+[自动分组] 2 个因子 → 2 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/2 组] 1 个因子
+
+  LowValuationEarningsRecovery
+    [方案 1/3] Quantify ✓
+      候选表：AShareEODDerivativeIndicator、AShareFinancialIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+[第 2/2 组] 1 个因子
+
+  RecurringEarningsQualityAnnouncement
+    [方案 1/3] Quantify ✓
+      候选表：AShareIssuingDatePredict、AShareFinancialIndicator、AShareTTMAndMRQ、AShareEODDerivativeIndicator
+      首次映射失败：WindFieldsUnmapped: Wind 字典无法匹配：AShareIssuingDatePredict 仅提供日期字段，缺少公告时间戳，无法按公式确定 EARN_EFFECTIVE_DATE 的收盘后顺延规则
+      补选后：AShareAnnInf、AShareIssuingDatePredict、AShareFinancialIndicator、AShareTTMAndMRQ、AShareEODDerivativeIndicator
+    补选表 ✓ → Wind_Mapping ✗
+      原因：EARN_EFFECTIVE_DATE 缺少公告发布时间戳（精确到时刻）：AShareAnnInf 仅有 ann_dt 公告日期，AShareIssuingDatePredict 仅有预计/实际/更正披露日期，均无法判断公告是否在收盘后发布并按规则顺延至下一A股交易日；因此无法确定事件窗口生效日，需返回 unmapped。
+
+    [方案 2/3] Quantify ✓
+      调整：将EARN_EFFECTIVE_DATE的物理实现改为：最近一次定期报告实际披露日期后的第一个A股交易日，不再要求公告发布时间戳。依据是日粒度披露日期无法区分盘后发布，统一按披露日收盘后可得处理，次一交易日生效以避免前视；同时将同比项改为当前期与上年同期同口径原值相除，保留原经济机制、候选覆盖、20日事件窗口和估值锚。其他机制与候选不变。
+      候选表：AShareIssuingDatePredict、AShareFinancialIndicator、AShareIncome、AShareTTMAndMRQ、AShareEODDerivativeIndicator
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 2 个因子｜首方案通过 1｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 652.06 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/2] LowValuationEarningsRecovery
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [退回] 静态校验，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+  [失败] LowValuationEarningsRecovery  审核回复格式  ReviewBlocked: RD-Agent 审核回复格式无法识别，未放行
+  因子耗时  466.24 秒
+
+[因子 2/2] RecurringEarningsQualityAnnouncement
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [通过] RD-Agent 语义审核
+  [成功] Python 生成 2 次
+  因子耗时  751.82 秒
+
+已保存 1 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1218.20 秒
+
+四、全量因子计算
+================================================================
+[22:23:39] 观察截止日  2026-12-17  本次待算 1 个
+
+[因子 1/1] RecurringEarningsQualityAnnouncement
+----------------------------------------------------------------
+  Wind 数据读取
+    [Wind 全量取数] AShareIssuingDatePredict，180439 行
+    [Wind 全量取数] AShareFinancialIndicator，300918 行
+    [Wind 全量取数] AShareIncome，608055 行
+    [缓存] AShareEODDerivativeIndicator__trade_dt
+    [缓存] AShareCalendar__trade_days
+  [通过] 输出格式、日期与证券唯一性、交易日连续性、数值有效性
+  计算结果  5,819 个证券代码  有效 8,007,031 行  缺失率 4.15%  最高同值占比 100.00%
+  数据读取  22.82 秒（含缓存）
+  输出文件  RecurringEarningsQualityAnnouncement_factor_values.parquet  8,353,995 行
+  Python 计算  28.159 秒
+  [成功]
+
+  [阶段耗时] 四、全量因子计算  67.59 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 17  审核通过 7  量化 2
+  代码生成    保存 1  跳过 0  失败 1
+  因子计算    成功 1  复用 0  失败 0
+  Token用量   输入 190,707  输出 343,089  合计 533,796
+  总耗时      11238.29 秒
+================================================================

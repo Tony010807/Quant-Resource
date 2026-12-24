@@ -1,0 +1,87 @@
+================================================================
+研报运行日志
+================================================================
+研报名称  14_500055953_20260829_6927446992808776401.md
+研报编号  61 / 500
+开始时间  2026-12-17 17:31:08
+观察日期  2026-12-17
+运行模式  新生成
+模型      openai/deepseek-v4.1-flash-1017
+
+一、投资逻辑挖掘
+================================================================
+[17:31:08] 原文读取完成  9,881 字符（全文读取）
+[17:32:18] Discover  进入审核 10 个
+[17:34:06] Generalize_Review  审核通过 6 个
+[17:35:19] Quantify  完成量化 1 个
+
+最终因子
+  01. CoveredRegularDividendYield
+
+  [阶段耗时] 一、投资逻辑挖掘  251.18 秒
+
+二、Wind 选表与字段映射
+================================================================
+[批量选表] 共 1 个因子
+
+  [通过] CoveredRegularDividendYield
+         → AShareCapitalization、AShareCashFlow、AShareDividend、AShareEODPrices
+
+[自动分组] 1 个因子 → 1 组（相同候选表的因子归为一组）
+----------------------------------------------------------------
+
+[第 1/1 组] 1 个因子
+
+  CoveredRegularDividendYield
+    [方案 1/3] Quantify ✓
+    Wind_Mapping ✗
+      原因：缺少 DIVIDEND_TYPE：给定 wind_catalog 的 AShareDividend 未提供结构化的分红类型字段（仅有税前/税后每股派息、每股送转、备注、方案进度等），无法按公式定义可靠区分常规现金分红与特别现金分红；若并入特别股息会改变公式口径。；缺少 DIVIDEND_PLAN_ID：给定 wind_catalog 的 AShareDividend 未提供明确的“分红方案唯一标识”字段；object_id 仅描述为对象ID，无法确认可作为同一分红方案跨多次公告版本的稳定分组键。
+
+    [方案 2/3] Quantify ✓
+      调整：Plan 1 failed because Wind AShareDividend lacks structured DIVIDEND_TYPE and reliable DIVIDEND_PLAN_ID. This plan keeps the CoveredRegularDividendYield mechanism and OCF coverage but replaces type-based regular/special filtering with recurrence: regular cash dividend = MIN(sum of implemented cash dividends in trailing 365 days, sum in prior 365 days), deduplicated by EX_DIVIDEND_DATE with the latest ANNOUNCEMENT_DATE version. One-off special dividends that do not repeat across adjacent years dro…
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✗
+      原因：Oracle SQL 预检失败：ORA-00942: table or view does not exist
+
+    [方案 3/3] Quantify ✓
+      调整：Plan 2 failed at Oracle precheck because the TTM-history table/view path was unavailable. This plan replaces AShareTTMHistory with AShareCashFlow quarterly operating cash flow and computes TTM via TTM_OCF, so no dependency on AShareTTMHistory remains. It keeps the recurrence-based regular dividend approximation and operating-cash-flow coverage cap, and documents the lack of structured dividend type and plan identifier.
+    Wind_Mapping ✓ → SQL 静态校验 ✓ → Oracle 预检 ✓
+
+----------------------------------------------------------------
+[Wind 汇总] 共 1 个因子｜首方案通过 0｜重构通过 1｜跳过 0｜失败 0
+[阶段耗时] 298.60 秒
+================================================================
+
+三、因子代码生成与校验
+================================================================
+
+[因子 1/1] CoveredRegularDividendYield
+----------------------------------------------------------------
+
+  Python 生成  [第 1/3 次]
+    [通过] AST 静态校验
+    [通过] Ruff 与性能检查
+    [退回] 语义评价，准备第 2/3 次尝试
+
+  Python 生成  [第 2/3 次]
+    [通过] AST 静态校验
+  [跳过] CoveredRegularDividendYield  字段映射  ReviewBlocked: AShareCashFlow 中同一报告期同一公告日可能包含多个 statement_type 记录，当前仅按字符串排序保留最后一条，未依据数据字典明确并统一报表类型，可能导致不同报告期混用母公司/合并报表口径；应在去重前按明确且唯一的报表类型筛选，避免经营现金流 TTM 口径不一致。
+  因子耗时  1202.71 秒
+
+已保存 0 个因子
+
+  [阶段耗时] 三、因子代码生成与校验  1202.76 秒
+
+四、全量因子计算
+================================================================
+  [跳过] 无已保存因子
+
+  [阶段耗时] 四、全量因子计算  0.00 秒
+
+五、研报运行汇总
+================================================================
+  因子挖掘    候选 10  审核通过 6  量化 1
+  代码生成    保存 0  跳过 1  失败 0
+  因子计算    无已保存因子
+  Token用量   输入 261,163  输出 333,174  合计 594,337
+  总耗时      1752.55 秒
+================================================================

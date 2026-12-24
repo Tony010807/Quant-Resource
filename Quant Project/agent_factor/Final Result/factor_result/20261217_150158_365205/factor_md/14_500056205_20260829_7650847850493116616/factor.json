@@ -1,0 +1,523 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 13,
+    "reviewed": 1,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797501366.109654,
+    "tokens": "输入 283,385  输出 250,378  合计 533,763"
+  },
+  "candidate_count": 1,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "齐鲁银行估值",
+      "mechanism": "原文基于公司历史PB估值中枢和基本面情况，给予最新财报每股净资产对应的目标PB，对应合理价值8.03元，维持买入；当前PB低于目标PB，盈利增长和ROE改善是估值修复的基础。",
+      "causal_chain": "投资判断：低PB叠加盈利增长和基本面改善带来估值修复空间。传导路径：归母净利润增长和ROE改善→基本面预期改善→PB向历史中枢或目标PB修复→股价预期回报。预期含义：PB相对历史中枢的折价、盈利增速和ROE变化是估值修复的关键变量。",
+      "observable_variables": [
+        "PB(LF)",
+        "历史PB估值中枢",
+        "归母净利润同比增速",
+        "ROE",
+        "BVPS",
+        "PE",
+        "目标PB",
+        "当前股价与合理价值"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s16"
+        },
+        {
+          "source_id": "report_s185"
+        }
+      ],
+      "candidate_id": "candidate_0013",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持“低PB叠加归母净利润增长和ROE改善→基本面预期改善→PB向历史中枢或目标PB修复→股价预期回报”的投资逻辑，估值修复机制清晰。日频方面，PB(LF)可由每日股价与最新每股净资产直接计算，日频价格变化提供每日新增观测，低频ROE和盈利增速可作为辅助验证。截面方面，可在有正净资产和每日价格的银行间比较PB相对历史/行业中枢的折价及ROE差异。",
+      "generalization": {
+        "core_mechanism": "低PB相对历史或行业中枢的折价，在归母净利润增长和ROE改善支撑下向合理估值修复，形成预期回报。",
+        "generalized_logic": "将齐鲁银行目标PB和合理价值案例抽象为银行板块的估值修复机制；以各银行PB相对自身历史或行业中枢的折价、ROE和盈利增速差异解释预期回报差异。",
+        "removed_constraints": [
+          "解除齐鲁银行单一主体限制，可迁移至其他有每日价格和每股净资产的银行。",
+          "解除目标价8.03元和特定历史PB中枢限制，改为滚动窗口或行业相对估值。",
+          "解除2026H1时点限制，可按每日价格和最新披露净资产滚动计算。"
+        ],
+        "retained_constraints": [
+          "必须保留PB、ROE和盈利增长之间的估值修复逻辑。",
+          "需有正净资产、每日价格和可比的每股净资产/ROE披露；亏损或净资产为负的样本不适用。"
+        ],
+        "proxies": [
+          "PB(LF)、PB相对行业中枢或自身历史中枢的折价、ROE、归母净利润同比增速可作为代理；局限是历史中枢和ROE为低频辅助，日频信号主要来自价格和PB变化。"
+        ],
+        "daily_driver": "每日股价变化与最新每股净资产共同形成日频PB，直接刻画估值折价和修复。",
+        "cross_section": "各银行PB、ROE和盈利增速不同，可在同日比较估值折价与基本面改善的匹配程度。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "原文认为扩表速度较快带来规模效应，生息资产规模是26H1营收和归母净利润增长的主要拉动项；贷款增长尤其是对公贷款高增贡献扩表。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确将生息资产和贷款扩张作为营收与利润增长的主要拉动项，具备“规模扩张→净利息收入增加→盈利增长”的投资传导机制。但生息资产、贷款和对公贷款增速均为季度/半年度披露，个股层面没有直接日频新增观测；若仅用旧值、插值或无关行情拼接，不能直接刻画该机制，因此日频信号不成立。截面方面，可在有披露的银行间比较生息资产和贷款增长差异，具备构造空间。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "原文指出公司紧扣山东省19条标志性产业链布局，作为石油化工、轻工两条省级产业链金融链主，对公贷款快速增长；并聚焦济南市13+34产业链体系，对链主企业授信余额大幅增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“产业金融/对公贷款增长→生息资产扩张→净利息收入增加”的投资逻辑，对公贷款高增是扩表的重要来源。但山东省19条产业链、济南13+34链主授信余额等属于公司专属事实，不能直接作为全市场通用变量；可保留一般化的对公及行业贷款增长机制。该机制的数据仍为季度/半年度披露，个股层面没有直接日频新增观测，因此日频信号不成立。截面方面，可在披露行业贷款结构的银行间比较对公和行业贷款增长差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "原文将净息差列为26H1营收和利润的主要拖累项：净息差较25年末下降，贷款收益率和投资类资产收益率下行幅度较大，资产端收益率下行拖累净利息收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文明确净息差下行是营收和利润的主要拖累项，具备“资产端收益率下降→净息差收窄→净利息收入承压”的投资传导机制。但净息差、生息资产收益率、贷款收益率等均为季度/半年度披露，个股层面没有直接日频新增观测；日频利率或利差多为宏观共同变量，不能直接形成个股截面日频信号。截面方面，可在有披露的银行间比较净息差和资产收益率差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "原文指出负债端改善较为明显，存款付息率环比下降33bp，公司将通过精细化定价管理和结构调整稳定净息差。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“存款付息率和计息负债成本率下降→净息差收窄放缓→净利息收入相对稳定”的投资逻辑，负债成本改善可部分对冲资产端压力。但存款付息率、存款结构和计息负债成本率均为季度/半年度披露，个股层面没有直接日频新增观测；日频货币市场利率不能直接刻画各银行存款结构差异。截面方面，可在有披露的银行间比较负债成本和存款结构差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "原文指出公司加强成本端管控、推动结构优化，成本收入比同比下降，营业支出增速低于营收，支撑拨备前利润。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“成本管控→成本收入比下降→拨备前利润增速高于营收”的投资逻辑，成本效率提升体现经营杠杆。但成本收入比、业务及管理费和营业支出增速均为季度/半年度披露，个股层面没有直接日频新增观测；日频费用数据不可得。截面方面，可在有披露的银行间比较成本收入比和费用增速差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "原文指出信用减值损失同比下降，贷款减值损失同比大幅下降，公司计提拨备力度下降，拨备反哺利润；同时拨备覆盖率继续提升，风险抵补较充足。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“信用减值损失和贷款减值损失下降→拨备计提压力减轻→归母净利润增长；拨备覆盖率高位提供风险缓冲”的投资逻辑。但信用减值损失、贷款减值损失和拨备覆盖率均为季度/半年度披露，个股层面没有直接日频新增观测；日频行情不能直接刻画拨备计提。截面方面，可在有披露的银行间比较拨备计提和拨备覆盖率差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "原文指出资产质量指标连续八年改善，不良率、关注率、逾期率下降，测算不良净生成率下行，资产质量稳健，降低信用风险和拨备压力。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“不良率、关注率和逾期率下降→不良净生成率和信用成本下降→拨备压力减轻→利润增长”的投资逻辑，资产质量改善可支撑盈利和估值。但不良率、关注率、逾期率和不良净生成率均为季度/半年度披露，个股层面没有直接日频新增观测；日频行情不能直接刻画资产质量。截面方面，可在有披露的银行间比较资产质量指标差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "原文指出零售贷款表现较弱，个人贷款同比下降，按揭和信用卡降幅较大，拖累贷款增长和零售相关收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“个人贷款、按揭和信用卡余额下降→零售贷款占比下降→贷款增速和零售相关收入受拖累”的投资逻辑，零售贷款收缩是扩表和营收的负向因素。但个人贷款、按揭和信用卡余额均为季度/半年度披露，个股层面没有直接日频新增观测；日频消费或地产数据不能直接形成个股零售贷款信号。截面方面，可在有披露的银行间比较零售贷款增速和占比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0009",
+      "mechanism": "原文表格显示个人贷款不良率上升、个人贷款不良余额占比提高，结合正文零售贷款表现较弱，零售资产质量压力可能部分抵消对公资产质量改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“个人贷款不良率和个人不良余额占比上升→零售信用成本上升→整体资产质量和拨备压力受影响”的投资逻辑，零售资产质量是资产质量结构中的潜在风险。但个人贷款不良率、个人不良余额占比和关注/逾期余额均为季度/半年度披露，个股层面没有直接日频新增观测；日频行情不能直接刻画零售不良。截面方面，可在有披露的银行间比较零售不良率和不良结构差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0010",
+      "mechanism": "原文将净手续费收入列为26H1营收的主要拖累项；净手续费收入增长疲弱，手续费结构中的代理业务、支付结算等分项变化影响收入。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“净手续费收入增长乏力→非息收入贡献下降→营收增速受拖累”的投资逻辑，手续费收入是营收的重要拖累项。但净手续费收入及代理、支付结算、银行卡等分项均为季度/半年度披露，个股层面没有直接日频新增观测；日频交易量或市场成交不能直接刻画银行手续费收入。截面方面，可在有披露的银行间比较手续费收入增速和结构差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "原文指出其他非息收入同比下降，主要受交易性金融资产投资收益减少影响，投资收益同比大幅下降，拖累营收；非息收入波动是盈利的扰动项。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“交易性金融资产投资收益减少→投资收益和其他非息收入下降→非息收入和营收增速承压”的投资逻辑，投资收益波动是盈利扰动项。但投资收益、公允价值变动和交易性金融资产收益均为季度/半年度披露，个股层面没有直接日频新增观测；日频债券或权益市场收益不能直接映射各银行交易账簿敞口。截面方面，可在有披露的银行间比较投资收益和非息收入占比差异。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原文指出核心一级资本充足率11.27%，资本安全边际充足，支撑扩表；资本充足率水平是资产扩张和风险加权资产增长的基础。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“核心一级资本充足率和资本充足率较高→风险加权资产扩张空间较大→生息资产和贷款增长→盈利增长”的投资逻辑，资本充足率是扩表可持续性的基础。但资本充足率、风险加权资产和分红率均为季度/半年度披露，个股层面没有直接日频新增观测；日频股价不能直接刻画资本充足率。截面方面，可在有披露的银行间比较资本充足率和风险加权资产增速差异。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "PBValuationRepairStrength",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "PBValuationRepairStrength",
+            "entity": "具备正净资产、PB_LF>0、至少120个交易日PB_LF历史，且最新已披露ROE_TTM与上年同期同口径归母净利润TTM均为正的股票；不预设固定股票池。",
+            "family": "BankValuationRepair",
+            "logic": "原文认为低PB叠加盈利增长和ROE改善会带来基本面预期改善，并推动PB向历史中枢或目标中枢修复。将该机制推广为：个股当前PB相对自身历史PB中枢的折价越大，且ROE_TTM与归母净利润TTM同比增速越高，其估值修复空间和预期回报越高。个股差异来自每只股票自身的PB折价程度、ROE水平和盈利增速；每日PB变化使同一股票即使财务数据未更新也会产生日频信号变化。",
+            "formula": "cs_rank((ts_mean(PB_LF,252) - PB_LF) / ts_mean(PB_LF,252)) * (cs_rank(ROE_TTM) + cs_rank((NET_PROFIT_TTM_CURRENT - NET_PROFIT_TTM_PRIOR_YEAR) / NET_PROFIT_TTM_PRIOR_YEAR))",
+            "operators": {
+              "CS_RANK": "同一观察日截面内将输入值转换为0到1的百分位秩，方向为数值越大秩越高；并列取平均秩；有效样本N=1时返回0.5；输入缺失的股票不参与当日排名，其因子值保留缺失。",
+              "TS_MEAN": "按股票分组，对PB_LF取包含观察日在内的过去252个交易日简单算术平均；min_periods=120；不做ddof调整；少于120个有效值或PB_LF<=0时结果缺失。"
+            },
+            "inputs": {
+              "PB_LF": "每只股票每日市净率（最新财报净资产口径），倍，日频；取观察日收盘后的日行情估值字段，观察日使用当日收盘值；PB_LF<=0或缺失不参与计算。",
+              "ROE_TTM": "每只股票最新已披露的TTM净资产收益率，小数，低频；按公告日实际可得版本对齐，公告前使用旧值，公告后按可得时点更新；缺失保留。",
+              "NET_PROFIT_TTM_CURRENT": "每只股票最新已披露的TTM归母净利润，元，低频；按公告日实际可得版本对齐；缺失保留。",
+              "NET_PROFIT_TTM_PRIOR_YEAR": "每只股票与NET_PROFIT_TTM_CURRENT同口径的上年同期TTM归母净利润快照，元，低频；由上游按观察时点可得版本提供，不使用最新修正值回填，也不以shift(252)替代财务同比对齐；该值<=0或缺失时增速分项缺失。"
+            },
+            "daily_update_variables": [
+              "PB_LF"
+            ],
+            "daily_change_mechanism": "每日收盘PB_LF变化直接改变当前PB相对过去252日均值的折价程度，并改变PB折价的截面百分位；即使ROE_TTM和净利润TTM不变，估值折价分项及其截面排名仍随日频PB更新，从而驱动因子值逐日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB_LF为当日收盘估值；历史PB中枢为过去252个交易日（含当日，min_periods=120）的PB_LF均值；ROE_TTM、NET_PROFIT_TTM_CURRENT、NET_PROFIT_TTM_PRIOR_YEAR按最新公告日实际可得版本对齐，公告前使用旧值，公告后按可得时点更新；2020-01-01之前的原始记录不读取，历史窗口或基期不足时保留缺失。",
+            "comparison": "在同日所有有效样本中进行截面比较：先计算个股PB相对自身252日历史均值的折价百分位，再计算ROE_TTM百分位与归母净利润TTM同比增速百分位，并将估值折价百分位乘以两项基本面百分位之和；因子值越高表示低估值与强基本面匹配越好。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文目标PB、合理价值8.03元和齐鲁银行案例仅作为证据，不作为参数、默认值或股票池；以个股自身252日PB历史均值替代原文目标PB/历史中枢，属于研究约定。",
+              "PB_LF优先使用日频估值字段；若物理实现需由日收盘价和最新披露每股净资产构造，必须使用观察时点已披露的净资产，不得使用未来报表数据。",
+              "ROE_TTM与归母净利润TTM同比为低频基本面验证变量，按公告时点滞后使用；上年同期TTM快照独立提供，不使用全样本最新修正值回填。",
+              "252日窗口、min_periods=120、等权相加与截面百分位排名为缺失细节的研究约定，原文未指定；缺失值不填充、不插值。",
+              "原文机制源于银行估值修复；跨行业使用需确认PB、ROE与归母净利润口径可比，本定义不另设行业或代码筛选条件。",
+              "因子为截面排序信号，不保证收益方向绝对成立；未包含交易成本、停牌、涨跌停等交易约束。"
+            ],
+            "candidate_ids": [
+              "candidate_0013"
+            ],
+            "definition_sha256": "c53dcecef7e3256ad267ed4717bf657375fe06d806c003ebbf677328302571e8"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareTTMAndMRQ",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "statement_type",
+                  "s_fa_roe_ttm",
+                  "opdate"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareTTMHistory",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "statement_type",
+                  "net_profit_parent_comp_ttm",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "response": {
+            "factors": [
+              {
+                "name": "PBValuationRepairStrength",
+                "candidate_ids": [
+                  "candidate_0013"
+                ],
+                "entity": "具备正净资产、PB_LF>0、至少120个交易日PB_LF历史，且最新已披露ROE_TTM与上年同期同口径归母净利润TTM均为正且公告日可得的股票",
+                "family": "BankValuationRepair",
+                "logic": "原文认为低PB叠加归母净利润增长和ROE改善会带来基本面预期改善，并推动PB向历史中枢或目标中枢修复。将该机制推广为：个股当前PB相对自身历史PB中枢的折价越大，且ROE_TTM与归母净利润TTM同比增速越高，其估值修复空间和预期回报越高。个股差异来自每只股票自身的PB折价程度、ROE水平和盈利增速；每日PB变化使同一股票即使财务数据未更新也会产生日频信号变化。",
+                "formula": "CS_RANK((TS_MEAN(PB_LF,252) - PB_LF) / TS_MEAN(PB_LF,252)) * (CS_RANK(ROE_TTM) + CS_RANK((NET_PROFIT_TTM_CURRENT - NET_PROFIT_TTM_PRIOR_YEAR) / NET_PROFIT_TTM_PRIOR_YEAR))",
+                "operators": {
+                  "CS_RANK": "同一观察日截面内将输入值转换为0到1的百分位秩，方向为数值越大秩越高；并列取平均秩；有效样本N=1时返回0.5；输入缺失的股票不参与当日排名，其因子值保留缺失。",
+                  "TS_MEAN": "按股票分组，对PB_LF取包含观察日在内的过去252个交易日简单算术平均；min_periods=120；不做ddof调整；少于120个有效值或PB_LF<=0时结果缺失。"
+                },
+                "inputs": {
+                  "PB_LF": "每只股票每日市净率（最新财报净资产口径），倍，日频；取观察日收盘后的日行情估值字段，观察日使用当日收盘值；物理来源为AShareEODDerivativeIndicator的日估值PB字段；PB_LF<=0或缺失不参与计算。",
+                  "ROE_TTM": "每只股票最新已披露的TTM净资产收益率，小数，低频；按公告日实际可得版本对齐，公告前使用旧值，公告后按可得时点更新；物理来源为AShareFinancialIndicator的ROE口径字段，并按最近四个已披露季度滚动形成TTM快照；缺失保留。",
+                  "NET_PROFIT_TTM_CURRENT": "每只股票最新已披露的TTM归母净利润，元，低频；按公告日实际可得版本对齐；物理来源为AShareIncome的归母净利润字段，由上游按同一公告时点将最近四个已披露季度转换为TTM快照；缺失保留。",
+                  "NET_PROFIT_TTM_PRIOR_YEAR": "每只股票与NET_PROFIT_TTM_CURRENT同口径的上年同期TTM归母净利润快照，元，低频；由上游按观察时点可得版本提供，不使用最新修正值回填，也不以shift(252)替代财务同比对齐；物理来源同样为AShareIncome的归母净利润字段；该值<=0或缺失时增速分项缺失。"
+                },
+                "daily_update_variables": [
+                  "PB_LF"
+                ],
+                "daily_change_mechanism": "每日收盘PB_LF变化直接改变当前PB相对过去252日均值的折价程度，并改变PB折价的截面百分位；同时252日滚动窗口每日纳入新PB并剔除最旧PB，使历史PB中枢随时间更新。即使ROE_TTM和净利润TTM不变，估值折价分项及其截面排名仍随日频PB更新，从而驱动因子值逐日变化。",
+                "low_frequency_dependency": true,
+                "period": "日频输出；PB_LF为观察日收盘估值；历史PB中枢为过去252个交易日（含观察日，min_periods=120）的PB_LF简单均值；ROE_TTM、NET_PROFIT_TTM_CURRENT、NET_PROFIT_TTM_PRIOR_YEAR为观察日已公告的最新快照，公告前沿用旧值，公告后按可得时点更新；2020-01-01之前原始记录不读取，历史窗口或基期不足时保留缺失。",
+                "comparison": "在同日所有有效样本中进行截面比较：先计算个股PB相对自身252日历史均值的折价百分位，再计算ROE_TTM百分位与归母净利润TTM同比增速百分位，并将估值折价百分位乘以两项基本面百分位之和；因子值越高表示低估值与强基本面匹配越好。",
+                "expected_direction": 1,
+                "assumptions": [
+                  "原文目标PB、合理价值8.03元和齐鲁银行案例仅作为证据，不作为参数、默认值或股票池；以个股自身252日PB历史均值替代原文目标PB/历史中枢，属于研究约定。",
+                  "上一方案因Oracle SQL预检报ORA-00942（table or view does not exist）失败；本方案不再依赖上一方案的TTM专表路径，PB_LF改用AShareEODDerivativeIndicator日估值字段，ROE_TTM改用AShareFinancialIndicator，归母净利润TTM及其上年同期快照改用AShareIncome并按公告日生成TTM快照，保持原经济机制、名称、候选和公式结构不变。",
+                  "ROE_TTM与归母净利润TTM同比为低频基本面验证变量，按公告时点滞后使用；上年同期TTM快照独立提供，不使用全样本最新修正值回填。",
+                  "252日窗口、min_periods=120、等权相加与截面百分位排名为缺失细节的研究约定，原文未指定；缺失值不填充、不插值。",
+                  "原文机制源于银行估值修复；跨行业使用需确认PB、ROE与归母净利润口径可比，本定义不另设行业或代码筛选条件。",
+                  "因子为截面排序信号，不保证收益方向绝对成立；未包含交易成本、停牌、涨跌停等交易约束。"
+                ],
+                "evidence": [
+                  {
+                    "source_id": "report_s8"
+                  },
+                  {
+                    "source_id": "report_s16"
+                  },
+                  {
+                    "source_id": "report_s185"
+                  }
+                ]
+              }
+            ],
+            "rejected_candidates": []
+          },
+          "error": "ValueError: 重构缺少具体调整依据 adjustment"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PBValuationRepairStrength",
+            "entity": "具备有效PB_LF日频估值、至少120个交易日PB_LF历史、最新已披露ROE_TTM，以及与当期同口径的上年同期归母净利润TTM快照的股票；不预设行业、指数成分或代码清单。",
+            "family": "BankValuationRepair",
+            "logic": "原文认为低PB叠加盈利增长和ROE改善会带来基本面预期改善，并推动PB向历史中枢或目标中枢修复。将该机制推广为：个股当前PB相对自身历史PB中枢的折价越大，且ROE_TTM与归母净利润TTM同比增速越高，其估值修复空间和预期回报越高。个股差异来自每只股票自身的PB折价程度、ROE水平和盈利增速；每日PB变化使同一股票即使财务数据未更新也会产生日频信号变化。",
+            "formula": "CS_RANK((TS_MEAN(PB_LF,252) - PB_LF) / TS_MEAN(PB_LF,252)) * (CS_RANK(ROE_TTM) + CS_RANK((NET_PROFIT_TTM_CURRENT - NET_PROFIT_TTM_PRIOR_YEAR) / NET_PROFIT_TTM_PRIOR_YEAR))",
+            "operators": {
+              "CS_RANK": "同一观察日截面内将输入值转换为0到1的百分位秩，方向为数值越大秩越高；并列取平均秩；有效样本N=1时返回0.5；输入缺失或分母非正等无效值不参与当日排名，其因子值保留缺失。",
+              "TS_MEAN": "按股票分组，对PB_LF取包含观察日在内的过去252个交易日简单算术平均；min_periods=120；不做ddof调整；少于120个有效值或存在非正PB_LF导致结果无效时缺失。"
+            },
+            "inputs": {
+              "PB_LF": "每只股票每日市净率（最新财报净资产口径），倍，日频；取观察日收盘后的日行情估值字段，来源需求为A股日行情估值表（如AShareEODDerivativeIndicator）的PB字段；观察日使用当日收盘值；PB_LF<=0或缺失不参与计算。",
+              "ROE_TTM": "每只股票最新已披露的TTM净资产收益率，小数，低频；按公告日实际可得版本对齐，公告前使用旧值，公告后按可得时点更新；来源需求为A股财务指标/利润表按最近四个已披露季度滚动形成TTM快照；缺失保留。",
+              "NET_PROFIT_TTM_CURRENT": "每只股票最新已披露的TTM归母净利润，元，低频；按公告日实际可得版本对齐；来源需求为A股利润表归母净利润字段，由上游按同一公告时点将最近四个已披露季度转换为TTM快照；缺失保留。",
+              "NET_PROFIT_TTM_PRIOR_YEAR": "每只股票与NET_PROFIT_TTM_CURRENT同口径的上年同期TTM归母净利润快照，元，低频；由上游按观察时点可得版本提供，不使用最新修正值回填，也不以shift(252)替代财务同比对齐；来源需求同为A股利润表归母净利润字段；该值<=0或缺失时增速分项缺失。"
+            },
+            "daily_update_variables": [
+              "PB_LF"
+            ],
+            "daily_change_mechanism": "每日收盘PB_LF变化直接改变当前PB相对过去252日均值的折价程度，并改变PB折价的截面百分位；同时252日滚动窗口每日纳入新PB并剔除最旧PB，使历史PB中枢随时间更新。即使ROE_TTM和归母净利润TTM不变，估值折价分项及其截面排名仍随日频PB更新，从而驱动因子值逐日变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；PB_LF为观察日收盘估值；历史PB中枢为过去252个交易日（含观察日，min_periods=120）的PB_LF简单均值；ROE_TTM、NET_PROFIT_TTM_CURRENT、NET_PROFIT_TTM_PRIOR_YEAR为观察日已公告的最新快照，公告前沿用旧值，公告后按可得时点更新；2020-01-01之前原始记录不读取，历史窗口或基期不足时保留缺失。",
+            "comparison": "在同日所有有效样本中进行截面比较：先计算个股PB相对自身252日历史均值的折价百分位，再计算ROE_TTM百分位与归母净利润TTM同比增速百分位，并将估值折价百分位乘以两项基本面百分位之和；因子值越高表示低估值与强基本面匹配越好。",
+            "expected_direction": 1,
+            "assumptions": [
+              "原文目标PB、合理价值8.03元和齐鲁银行案例仅作为证据，不作为参数、默认值或股票池；以个股自身252日PB历史均值替代原文目标PB/历史中枢，属于研究约定。",
+              "前次方案2仅因缺少 adjustment 字段未通过重构校验；本方案在不改变名称、候选、经济机制和主公式的前提下，补充 adjustment，并明确日频PB_LF、按公告时点对齐的ROE_TTM与归母净利润TTM快照，以及上年同期快照独立提供的要求。",
+              "PB_LF优先使用日频估值字段；若物理实现需由日收盘价和最新披露每股净资产构造，必须使用观察时点已披露的净资产，不得使用未来报表数据；此时PB_LF仍作为输入由上游准备。",
+              "ROE_TTM与归母净利润TTM同比为低频基本面验证变量，按公告时点滞后使用；上年同期TTM快照独立提供，不使用全样本最新修正值回填。",
+              "252日窗口、min_periods=120、等权相加与截面百分位排名为缺失细节的研究约定，原文未指定；缺失值不填充、不插值。",
+              "原文机制源于银行估值修复；跨行业使用需确认PB、ROE与归母净利润口径可比，本定义不另设行业或代码筛选条件。",
+              "因子为截面排序信号，不保证收益方向绝对成立；未包含交易成本、停牌、涨跌停等交易约束。"
+            ],
+            "candidate_ids": [
+              "candidate_0013"
+            ],
+            "adjustment": "方案2的失败原因为“重构缺少具体调整依据 adjustment”，不是公式或数据路径失败；本方案保持 PBValuationRepairStrength 名称、candidate_0013、原估值修复机制及主公式不变，补充 adjustment 并明确具体调整：继续使用日频PB_LF作为每日驱动，ROE_TTM及归母净利润TTM当期/上年同期快照按公告日实际可得版本对齐，上年同期值独立提供而非用最新值回填或shift(252)替代；该调整的依据是原文以历史PB中枢和基本面改善判断修复空间，同时满足公告时点可得性和日频截面计算要求。",
+            "definition_sha256": "37fd522b28854623a292a1a6de6db11e08b5349f7f113f88fea6b4d60914b9e1"
+          },
+          "adjustment": "方案2的失败原因为“重构缺少具体调整依据 adjustment”，不是公式或数据路径失败；本方案保持 PBValuationRepairStrength 名称、candidate_0013、原估值修复机制及主公式不变，补充 adjustment 并明确具体调整：继续使用日频PB_LF作为每日驱动，ROE_TTM及归母净利润TTM当期/上年同期快照按公告日实际可得版本对齐，上年同期值独立提供而非用最新值回填或shift(252)替代；该调整的依据是原文以历史PB中枢和基本面改善判断修复空间，同时满足公告时点可得性和日频截面计算要求。",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODDerivativeIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_val_pb_new"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareFinancialIndicator",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "s_fa_roe",
+                  "s_qfa_roe",
+                  "opdate"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "net_profit_excl_min_int_inc",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              },
+              {
+                "table": "AShareBalanceSheet",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "tot_shrhldr_eqy_excl_min_int",
+                  "opdate"
+                ],
+                "date_filter_column": "actual_ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "原文认为低PB叠加盈利增长和ROE改善会带来基本面预期改善，并推动PB向历史中枢或目标中枢修复。将该机制推广为：个股当前PB相对自身历史PB中枢的折价越大，且ROE_TTM与归母净利润TTM同比增速越高，其估值修复空间和预期回报越高。个股差异来自每只股票自身的PB折价程度、ROE水平和盈利增速；每日PB变化使同一股票即使财务数据未更新也会产生日频信号变化。",
+      "formula": "CS_RANK((TS_MEAN(PB_LF,252) - PB_LF) / TS_MEAN(PB_LF,252)) * (CS_RANK(ROE_TTM) + CS_RANK((NET_PROFIT_TTM_CURRENT - NET_PROFIT_TTM_PRIOR_YEAR) / NET_PROFIT_TTM_PRIOR_YEAR))",
+      "daily_update_variables": [
+        "PB_LF"
+      ],
+      "daily_change_mechanism": "每日收盘PB_LF变化直接改变当前PB相对过去252日均值的折价程度，并改变PB折价的截面百分位；同时252日滚动窗口每日纳入新PB并剔除最旧PB，使历史PB中枢随时间更新。即使ROE_TTM和归母净利润TTM不变，估值折价分项及其截面排名仍随日频PB更新，从而驱动因子值逐日变化。",
+      "candidate_ids": [
+        "candidate_0013"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0013",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持“低PB叠加归母净利润增长和ROE改善→基本面预期改善→PB向历史中枢或目标PB修复→股价预期回报”的投资逻辑，估值修复机制清晰。日频方面，PB(LF)可由每日股价与最新每股净资产直接计算，日频价格变化提供每日新增观测，低频ROE和盈利增速可作为辅助验证。截面方面，可在有正净资产和每日价格的银行间比较PB相对历史/行业中枢的折价及ROE差异。",
+          "generalization": {
+            "core_mechanism": "低PB相对历史或行业中枢的折价，在归母净利润增长和ROE改善支撑下向合理估值修复，形成预期回报。",
+            "generalized_logic": "将齐鲁银行目标PB和合理价值案例抽象为银行板块的估值修复机制；以各银行PB相对自身历史或行业中枢的折价、ROE和盈利增速差异解释预期回报差异。",
+            "removed_constraints": [
+              "解除齐鲁银行单一主体限制，可迁移至其他有每日价格和每股净资产的银行。",
+              "解除目标价8.03元和特定历史PB中枢限制，改为滚动窗口或行业相对估值。",
+              "解除2026H1时点限制，可按每日价格和最新披露净资产滚动计算。"
+            ],
+            "retained_constraints": [
+              "必须保留PB、ROE和盈利增长之间的估值修复逻辑。",
+              "需有正净资产、每日价格和可比的每股净资产/ROE披露；亏损或净资产为负的样本不适用。"
+            ],
+            "proxies": [
+              "PB(LF)、PB相对行业中枢或自身历史中枢的折价、ROE、归母净利润同比增速可作为代理；局限是历史中枢和ROE为低频辅助，日频信号主要来自价格和PB变化。"
+            ],
+            "daily_driver": "每日股价变化与最新每股净资产共同形成日频PB，直接刻画估值折价和修复。",
+            "cross_section": "各银行PB、ROE和盈利增速不同，可在同日比较估值折价与基本面改善的匹配程度。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"AShareIncome 的 statement_type 未参与筛选和去重，同一报告期/公告日可能混入合并报表、母公司报表等多口径归母净利润，导致 TTM 和同比增速错误；应按定义固定合并报表口径后再拆单季、滚动求和。；日频面板由全部证券×全部交易日构造，ROE_TTM 和归母净利润同比增速的截面排名包含了当日无有效 PB 的股票，未按当日有效 PB 确定计算对象，会改变有效 PB 股票的分位和因子值；应先按当日有效 PB 及所需财务数据确定样本，再在有效样本内做截面排名。\", \"evaluation\": {\"static_warnings\": [\"L179 PERF401 Use `list.extend` to create a transformed list\", \"L249 PERF401 Use `list.extend` to create a transformed list\"], \"attempts\": 3, \"review\": {\"errors\": [\"AShareIncome 的 statement_type 未参与筛选和去重，同一报告期/公告日可能混入合并报表、母公司报表等多口径归母净利润，导致 TTM 和同比增速错误；应按定义固定合并报表口径后再拆单季、滚动求和。\", \"日频面板由全部证券×全部交易日构造，ROE_TTM 和归母净利润同比增速的截面排名包含了当日无有效 PB 的股票，未按当日有效 PB 确定计算对象，会改变有效 PB 股票的分位和因子值；应先按当日有效 PB 及所需财务数据确定样本，再在有效样本内做截面排名。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "归母净利润 TTM 段把 first_avail 合并进 panel 后新增的报告期列名是 report_period，但紧接着却按 'current_report_period' 排序、并以 by=['instrument','current_report_period'] 与 ttm_events_cur 做 as-of 关联（prior_report_period 也由该列派生），该列从未创建会直接抛 KeyError 导致因子无法计算；ROE 段同样在合并 roe_first 后按不存在的 'roe_current_report_period' 排序/关联，并与已存在的 report_period 列发生冲突。应在各自“首次公告日”合并后把新增报告期列改名为 current_report_period / roe_current_report_period，再用于排序、按报告期 as-of 关联和 prior 派生。；AShareIncome 含 statement_type，代码未选定合并报表口径，而是对同一 (证券, 报告期, 可得日) 内 net_profit_excl_min_int_inc 取值种类>1 即整体置 NaN 并删除；当同一报告期同时存在合并/母公司/调整等多种报表类型且同日可得时，会把真实合并口径记录一并清空，导致 TTM 归母净利润与同比增速大面积为缺失。应依据该表文档说明的 statement_type 枚举选择合并报表记录后再去重，而不是把多口径视为冲突清空。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "多处 merge_asof 的排序方式错误：使用 by 参数时，左右表必须先按分组列（如 instrument、报告期）排序，再按日期键排序；当前代码按日期键在前排序，会导致合并结果错位或报错。应调整所有 merge_asof 前的排序顺序。；归母净利润 TTM 公式对 Q4 处理错误：`cum + cum_prev_q4 - cum_r4` 在 Q4 时两项上年 Q4 应抵消，但代码仍要求 2019Q4 数据，而 2020 年前数据被过滤，导致 2020Q4 TTM 缺失。应对 Q4 直接使用当期累计值，或改为四个单季净利润求和。；代码猜测 `statement_type='1'` 为合并报表口径，但输入未提供该枚举映射，可能误删记录。应移除该过滤或依据明确映射处理；若映射必要且未提供，应报 [MAPPING]。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "74df3c4e0092a4c819bdd6a6db8faca5fd96b452af6cc449eb99d526f7c7e923",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T100020_549672Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "74df3c4e0092a4c819bdd6a6db8faca5fd96b452af6cc449eb99d526f7c7e923",
+    "source_line_count": 1432,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 3,
+    "Wind_Mapping": 2,
+    "Python_Generation": 3,
+    "Semantic_Review": 3
+  },
+  "generation_completed": true,
+  "source_report": "14_500056205_20260829_7650847850493116616.md",
+  "source_index": 76
+}

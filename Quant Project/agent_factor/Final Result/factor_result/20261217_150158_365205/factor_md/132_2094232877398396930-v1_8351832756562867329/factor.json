@@ -1,0 +1,599 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 4,
+    "reviewed": 2,
+    "sql": 1,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 2,
+    "started": 1797497375.575584,
+    "tokens": "输入 268,041  输出 283,366  合计 551,407"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "涤纶长丝行业协同与Q2盈利修复（新凤鸣）",
+      "mechanism": "原文判断行业协同成效显著、Q2长丝盈利持续修复：行业协同下公司涤纶长丝等产量下降，供给收缩推动产品价格和POY价差上行，进而修复长丝盈利并带动公司利润高增。",
+      "causal_chain": "行业协同减产→公司长丝销量同比下降、供给收缩→长丝、短纤、PTA不含税价格及POY价差同比环比上升→长丝盈利修复→2026Q2营收、归母净利润和扣非归母净利润同比环比高增→支撑“买入”判断。",
+      "observable_variables": [
+        "涤纶长丝销量（万吨）",
+        "涤纶短纤销量（万吨）",
+        "PTA销量（万吨）",
+        "公司长丝产量变化",
+        "涤纶长丝不含税价格（元/吨）",
+        "涤纶短纤不含税价格（元/吨）",
+        "PTA不含税价格（元/吨）",
+        "POY价差（元/吨）",
+        "涤纶长丝、短纤、PTA营收（亿元）",
+        "2026Q2营收同比及环比",
+        "2026Q2归母净利润同比及环比",
+        "2026Q2扣非归母净利润同比及环比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s7"
+        },
+        {
+          "source_id": "report_s8"
+        },
+        {
+          "source_id": "report_s9"
+        },
+        {
+          "source_id": "report_s10"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确把行业协同减产、长丝供给收缩、POY价差和产品价格上行与长丝盈利修复及Q2利润高增连接，并给出“买入”判断，具备完整的投资传导逻辑。POY价差、涤纶长丝/短纤/PTA现货价存在日频行情，可用每日价差和价格变化刻画供给收缩与盈利修复；个股可按长丝/短纤/PTA收入或产能敞口形成同日差异，因此三项均成立。",
+      "generalization": {
+        "core_mechanism": "行业协同减产使涤纶长丝供给收缩，推动长丝价格和POY价差上行，修复长丝盈利并带动公司利润增长。",
+        "generalized_logic": "适用于具有涤纶长丝、短纤或PTA业务且可披露分部收入/产能的上市企业；用每日产品价差和价格变化观察供给收缩与盈利修复，并以个股业务敞口形成同日可比差异，不限定新凤鸣、2026Q2或指数成分。",
+        "removed_constraints": [
+          "解除仅限新凤鸣的案例公司限制，其他具有长丝/短纤/PTA产能和收入披露的上市企业可按同口径计算。",
+          "解除仅限2026Q2的固定窗口，改为滚动使用每日价差、价格变化及最新可得销量/财务数据。",
+          "解除研报“买入”评级作为因子条件，只保留其经济机制。"
+        ],
+        "retained_constraints": [
+          "必须保留行业协同/供给收缩通过产品价差和盈利改善传导的链条，不能以无关股价动量替代。",
+          "必须使用与涤纶长丝盈利直接相关的价格/价差和个股业务敞口；仅有行业共同价格而无个股敞口不足以形成截面。",
+          "公司需有长丝/短纤/PTA等聚酯产业链暴露，允许数据缺失，但不得用无关行业填充。"
+        ],
+        "proxies": [
+          "每日POY价差、涤纶长丝/短纤/PTA现货价：捕捉供给收缩和盈利修复；失效于原料价格剧烈波动、需求崩塌或装置意外停产主导价格时。",
+          "个股长丝/短纤/PTA收入占比或产能占比：捕捉行业价差向公司利润的传导弹性；失效于分部数据滞后、贸易业务占比高或套保改变敞口时。",
+          "行业开工率、工厂和织造库存（周频辅助）：确认减产和库存去化；非日频，不能单独作为日频信号。"
+        ],
+        "daily_driver": "每日POY价差、长丝/短纤/PTA现货价及其变化；周频开工率和库存用于辅助确认减产，不作为唯一日频观测。",
+        "cross_section": "同日各股的长丝/短纤/PTA收入或产能占比、库存位置、成本曲线和套保情况不同，对行业价差上行的盈利弹性不同。"
+      }
+    },
+    {
+      "entity": "涤纶长丝行业淡季价差与旺季量价（新凤鸣）",
+      "mechanism": "头部企业从“规模扩张”转向“效益优先”，行业协同使7-8月传统淡季POY价差仍维持高位；当前长丝工厂和织造端库存均低，金九银十旺季需求弹性有望超预期，带来量价齐升。",
+      "causal_chain": "经营策略转向效益优先+行业协同→7-8月淡季POY价差维持高位→长丝工厂和织造端库存低位→金九银十旺季需求弹性释放→长丝销量和价格齐升→盈利改善。",
+      "observable_variables": [
+        "7-8月POY价差平均值（元/吨）",
+        "7-8月POY价差较2025Q3变化",
+        "7-8月POY价差较2026Q2变化",
+        "长丝工厂库存水位",
+        "织造端库存水位",
+        "旺季需求及订单变化",
+        "长丝销量",
+        "长丝价格"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s12"
+        },
+        {
+          "source_id": "report_s16"
+        }
+      ],
+      "candidate_id": "candidate_0002",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文指出头部企业转向效益优先和行业协同，使7-8月淡季POY价差维持高位；低库存下金九银十旺季需求弹性可能超预期，带来长丝量价齐升和盈利改善，具备投资逻辑。每日POY价差和长丝现货价可刻画淡季价差韧性和旺季提价，库存可作辅助；个股可按长丝业务敞口形成截面差异，故三项均成立。",
+      "generalization": {
+        "core_mechanism": "头部企业转向效益优先和行业协同使淡季POY价差维持高位，低库存下旺季需求弹性释放，带来长丝量价齐升和盈利改善。",
+        "generalized_logic": "适用于有涤纶长丝业务且能获得产品价差、库存和开工数据的上市企业；保留淡旺季窗口和低库存条件，用每日价差/价格与库存变化构造旺季前后的截面敞口，不限定新凤鸣。",
+        "removed_constraints": [
+          "解除仅限新凤鸣的案例公司限制，其他长丝生产企业可按相同价差、库存和敞口规则计算。",
+          "解除仅限2026年7-8月的固定日期，改为按每年淡旺季窗口滚动评估；但保留淡旺季事件本身。",
+          "解除“买入”评级作为条件。"
+        ],
+        "retained_constraints": [
+          "必须保留淡季价差高位、低库存和旺季需求弹性释放的时序条件；不能删除季节窗口。",
+          "必须使用与长丝量价直接相关的价差、价格和库存观测，不能用无关行业景气指标替代。",
+          "公司需有长丝业务或可比的聚酯纤维暴露。"
+        ],
+        "proxies": [
+          "每日POY价差和长丝现货价：捕捉淡季价差韧性和旺季提价；失效于协同破裂、需求不及预期或原料成本急变时。",
+          "长丝工厂/织造端库存（周频）：捕捉旺季前的库存缓冲；非日频，需与日频价差配合。",
+          "个股长丝收入/产能占比：捕捉行业量价向个股盈利的弹性；失效于分部披露滞后或产品结构差异大时。"
+        ],
+        "daily_driver": "每日POY价差、长丝现货价及其相对季节性均值的偏离；库存和订单数据按可得频率辅助。",
+        "cross_section": "各股长丝业务占比、产能、库存和产品结构不同，在淡季价差高位和旺季量价释放中的受益程度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "长丝行业产能投放高峰期已过，2026H2/2027新增产能占当前总产能比例较低，叠加投产超20年老旧装置退出和头部企业经营策略调整，供给格局优化推动长丝利润中枢逐步抬升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持“新增产能有限+老旧产能退出+经营策略调整→供给格局优化→长丝利润中枢抬升→公司盈利改善”的投资传导。但核心变量是2026H2/2027新增产能、投产超20年产能占比等年度/事件型慢变量，缺乏与机制直接对应的每日新增观测；用每日POY价差替代会变成短期景气或价格趋势交易，改变原机制，故日频项不通过。截面可按公司长丝产能规模、新旧产能占比和项目pipeline构造敞口，故截面项成立；因日频项不通过，整体不进入量化。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司拥有较大涤纶长丝、短纤和PTA产能，并推进智能化功能性差别化纤维、差别化短纤维新材料及埃及项目；项目和产能扩张有望带来未来产销量和营收增长，支撑盈利改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文把现有产能、差别化项目和埃及项目推进与未来产销量/营收增长连接，并服务于盈利改善和“买入”判断，具备投资逻辑。但项目进度、ODI审批、注册、变电站落地和方案敲定均为低频公司事件，不是每日连续新增观测；只能依赖稀疏公告事件，不能构造稳定的日频信号，故日频项不通过。截面可将公告新增产能/现有产能、在建工程和项目进度状态用于有其他披露的公司，故截面项成立；因日频项不通过，整体不进入量化。"
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "PolyesterFilamentSpreadExposure",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "PolyesterFilamentSpreadExposure",
+            "entity": "A-share stocks with valid daily POY spread, positive latest disclosed polyester filament segment revenue, and positive total operating revenue for the same report period",
+            "family": "Commodity spread exposure",
+            "logic": "Industry coordination and supply discipline in polyester filament can raise the POY spread, which is the direct market-observable proxy for filament profitability. Firms with a higher share of revenue from polyester filament have greater earnings sensitivity to the same industry spread improvement. The factor therefore combines the daily industry POY spread with each company's own filament revenue exposure, producing same-day cross-sectional differences through company-specific business mix rather than through a common industry signal alone.",
+            "formula": "POY_SPREAD * FILAMENT_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE",
+            "operators": {},
+            "inputs": {
+              "POY_SPREAD": "Industry-wide daily POY cash spread, yuan/ton, daily frequency, observed at each A-share trading day close; source requires daily polyester industry commodity data; missing when not published.",
+              "FILAMENT_SEGMENT_REVENUE": "Company-specific revenue from polyester filament products (POY/FDY/DTY), currency units, quarterly/annual frequency, taken from the latest main-business composition disclosed and available as of the observation date; missing when not disclosed.",
+              "TOTAL_OPERATING_REVENUE": "Company total operating revenue for the same report period as FILAMENT_SEGMENT_REVENUE, currency units, quarterly/annual frequency, aligned to the announcement date available as of the observation date; missing when not disclosed or non-positive."
+            },
+            "daily_update_variables": [
+              "POY_SPREAD"
+            ],
+            "daily_change_mechanism": "Each new trading day's POY_SPREAD changes the product for every covered stock; FILAMENT_SEGMENT_REVENUE and TOTAL_OPERATING_REVENUE update only when a new segment disclosure becomes available and are otherwise held at the latest observable snapshot.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; current daily POY_SPREAD is used; segment revenue and total operating revenue are aligned to the latest disclosure available at the observation date; no pre-2020 records are used; missing when required inputs or report-period alignment are unavailable.",
+            "comparison": "Cross-sectional comparison on the same trading day: higher current POY spread multiplied by the company's filament revenue share indicates greater earnings sensitivity to industry supply discipline and spread repair.",
+            "expected_direction": 1,
+            "assumptions": [
+              "POY spread is used as the industry-level daily proxy for polyester filament profitability; it reflects supply discipline but is not a pure measure of industry coordination alone.",
+              "The latest disclosed filament segment revenue divided by total operating revenue is a proxy for company exposure to filament spread changes; segment disclosures may lag and may not isolate POY/FDY/DTY perfectly.",
+              "If filament segment revenue is missing or zero, or if total operating revenue is non-positive, the stock is treated as missing rather than assigned a zero exposure.",
+              "Segment revenue is aligned to the announcement date available at the observation date; no look-ahead or full-sample restatement is used.",
+              "The formula applies uniformly to any stock with the required data; the original case company and fixed 2026 dates are used only as evidence, not as filters or constants."
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "definition_sha256": "602d585260fe52e0d587fc4fed9fd14dfb959f54db0604d7c74f7e321e75f1e7"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "POY_SPREAD：wind_catalog 中无日频聚酯/Poy 现货价差或商品行业价格表，无法映射行业日频价差。",
+              "FILAMENT_SEGMENT_REVENUE：AShareSalesSegment 有主营业务构成收入字段 s_segment_sales 和产品项目字段 s_segment_item，但缺少公告日期/可得时点字段（仅有 report_period、opdate），无法按观察日对齐最新披露的长丝分部收入。",
+              "TOTAL_OPERATING_REVENUE：AShareIncome 有 oper_rev/tot_oper_rev、report_period、ann_dt/actual_ann_dt，但整体因子因 POY_SPREAD 缺失且分部收入缺少可得时点而无法构建。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：POY_SPREAD：wind_catalog 中无日频聚酯/Poy 现货价差或商品行业价格表，无法映射行业日频价差。；FILAMENT_SEGMENT_REVENUE：AShareSalesSegment 有主营业务构成收入字段 s_segment_sales 和产品项目字段 s_segment_item，但缺少公告日期/可得时点字段（仅有 report_period、opdate），无法按观察日对齐最新披露的长丝分部收入。；TOTAL_OPERATING_REVENUE：AShareIncome 有 oper_rev/tot_oper_rev、report_period、ann_dt/actual_ann_dt，但整体因子因 POY_SPREAD 缺失且分部收入缺少可得时点而无法构建。"
+        },
+        {
+          "number": 2,
+          "stage": "Oracle 预检",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓"
+          ],
+          "definition": {
+            "name": "PolyesterFilamentSpreadExposure",
+            "entity": "A-share stocks with positive latest disclosed polyester filament segment revenue, positive total operating revenue for the same report period, and on each observation date enough other stocks in the filament and PTA proxy groups with non-missing daily returns to compute peer means; the target stock's own daily return need not be present.",
+            "family": "Commodity spread exposure / market-implied margin",
+            "logic": "The original investment logic is that industry coordination and supply discipline raise polyester filament product prices and the POY spread, repairing filament profitability and increasing earnings for firms with filament exposure. Because Wind does not provide a daily physical POY spread table, this definition uses a daily market-implied margin proxy: the equal-weight return of A-share polyester filament industry stocks minus the equal-weight return of PTA/upstream industry stocks. A rising filament-minus-PTA return spread is interpreted as the market repricing expected filament margin repair relative to feedstock/upstream conditions. The common daily spread is then scaled by each company's own latest disclosed filament segment revenue share of total operating revenue. Firms with a higher filament revenue share have greater earnings sensitivity to the same industry spread change, so cross-sectional differences come from company-specific business mix rather than from the common industry signal alone.",
+            "formula": "(MEAN_IF_EXCLUDING_SELF(DAILY_PCT_CHANGE, FILAMENT_INDUSTRY_FLAG) - MEAN_IF_EXCLUDING_SELF(DAILY_PCT_CHANGE, PTA_INDUSTRY_FLAG)) * FILAMENT_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE",
+            "operators": {
+              "MEAN_IF_EXCLUDING_SELF": "For each A-share trading date and each target stock row, compute the equal-weight arithmetic mean of DAILY_PCT_CHANGE across all other stocks in the target universe whose specified flag equals 1. Exclude the current stock from the peer set regardless of its own flag. Exclude missing DAILY_PCT_CHANGE values. min_periods=1 other valid flagged stock; if fewer than one valid peer remains, return missing. No ranking, no percentile transformation, no window smoothing, and no tie handling is required because the output is a continuous mean."
+            },
+            "inputs": {
+              "DAILY_PCT_CHANGE": "Each stock's daily close-to-close percentage change on the observation date, expressed as a decimal fraction (0.01 = 1%), from Wind A-share daily prices (e.g., pct_chg or equivalent adjusted daily return). Daily frequency; aligned to the trading date; missing on suspension or when no valid current and previous close are available.",
+              "FILAMENT_INDUSTRY_FLAG": "Stock-level 0/1 industry-group snapshot derived from the observation-date Wind industry classification identifying A-share polyester filament/chemical fiber producers. 1 = member of the filament proxy group, 0 = otherwise. Updated only when the industry classification snapshot changes; missing when classification is unavailable.",
+              "PTA_INDUSTRY_FLAG": "Stock-level 0/1 industry-group snapshot derived from the observation-date Wind industry classification identifying A-share PTA/upstream petrochemical producers. 1 = member of the PTA/upstream proxy group, 0 = otherwise. Updated only when the industry classification snapshot changes; missing when classification is unavailable.",
+              "FILAMENT_SEGMENT_REVENUE": "Company-specific revenue from polyester filament products (POY/FDY/DTY), currency units, quarterly or annual frequency, taken from AShareSalesSegment segment sales items and aggregated for filament product items for the latest report period whose periodic report announcement date is on or before the observation date. Availability is aligned to the same report period's AShareIncome announcement date; missing when the segment item is not disclosed, ambiguous, or non-positive.",
+              "TOTAL_OPERATING_REVENUE": "Company total operating revenue for the same report period as FILAMENT_SEGMENT_REVENUE, currency units, quarterly or annual frequency, from AShareIncome and aligned to the same announcement date available on or before the observation date. Missing when not disclosed or non-positive."
+            },
+            "daily_update_variables": [
+              "DAILY_PCT_CHANGE"
+            ],
+            "daily_change_mechanism": "Each new trading day updates DAILY_PCT_CHANGE for all stocks, changing the peer equal-weight filament and PTA industry mean returns and therefore their daily spread. That spread is multiplied by the stock's latest available filament revenue share. Segment revenue, total operating revenue, and industry flags change only when a new disclosure or classification snapshot becomes available and are otherwise held at the latest observable version.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. DAILY_PCT_CHANGE uses the current trading day's close-to-close return, and the industry peer means are computed on the same observation date without a smoothing window. FILAMENT_SEGMENT_REVENUE and TOTAL_OPERATING_REVENUE use the latest report period with periodic-report announcement date on or before the observation date. No pre-2020 records are used; missing when required report-period alignment, industry classification, or enough peer returns are unavailable.",
+            "comparison": "Same-day cross-sectional comparison: higher positive filament-minus-PTA peer return spread multiplied by the company's filament revenue share indicates greater positive earnings sensitivity to market-implied filament margin repair. Because the first term is common across stocks on a given date, the cross-sectional ordering is driven by each company's own filament revenue share; stocks with missing or non-positive segment revenue share are omitted rather than assigned zero.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind does not expose a daily physical POY spread table in the available catalog; the daily equal-weight return spread between A-share filament industry stocks and PTA/upstream industry stocks is used as a market-implied proxy for expected POY spread and filament margin repair. This equity-return proxy can diverge from the physical commodity spread and is not a direct price series.",
+              "Industry-group flags are based on observation-date Wind industry classifications and are broad proxies for polyester filament and PTA/upstream exposure; they may include diversified chemical firms or omit firms classified elsewhere. No fixed company list or case-specific code is used.",
+              "Filament segment revenue is aggregated from disclosed POY/FDY/DTY product items when available. If the product-item mapping is ambiguous, the disclosed segment revenue is non-positive, or total operating revenue is non-positive, the stock is treated as missing for that observation date.",
+              "The availability date for segment revenue is aligned to the periodic report announcement date for the same report period from AShareIncome; no look-ahead or full-sample restatement is used. If the announcement date cannot be established, the observation is missing.",
+              "Peer means are equal-weighted and exclude the current stock to avoid mechanical own-return contamination. If the filament or PTA peer group has no valid other stock on a date, the factor is missing for that date.",
+              "Missing DAILY_PCT_CHANGE values are excluded from peer means; suspended stocks do not contribute that day. The target stock can still receive a factor value if its own return is missing but its revenue exposure and both peer means are available.",
+              "The formula applies uniformly to any stock with the required data; the original case company, fixed 2026 dates, and rating conclusion are used only as evidence, not as filters, constants, or defaults."
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Previous plan failed because Wind had no daily POY physical spread table and because segment revenue lacked a disclosed availability timestamp. This reconstruction keeps the mechanism and name, replaces the unavailable physical POY spread with a daily market-implied margin proxy: equal-weight return of A-share polyester filament industry stocks minus equal-weight return of PTA/upstream industry stocks. It retains the company-specific filament revenue exposure and aligns segment revenue availability to the same report period's AShareIncome announcement date. This uses daily A-share prices, industry classification, AShareSalesSegment, and AShareIncome instead of requiring an unmapped commodity price table.",
+            "definition_sha256": "d5019147303adb5cfb5da5809978f4864a0935b99918bbd538400fd088efb50e"
+          },
+          "adjustment": "Previous plan failed because Wind had no daily POY physical spread table and because segment revenue lacked a disclosed availability timestamp. This reconstruction keeps the mechanism and name, replaces the unavailable physical POY spread with a daily market-implied margin proxy: equal-weight return of A-share polyester filament industry stocks minus equal-weight return of PTA/upstream industry stocks. It retains the company-specific filament revenue exposure and aligns segment revenue availability to the same report period's AShareIncome announcement date. This uses daily A-share prices, industry classification, AShareSalesSegment, and AShareIncome instead of requiring an unmapped commodity price table.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClassView",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "industriesname",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          },
+          "error": "ValueError: Oracle SQL 预检失败：ORA-00942: table or view does not exist"
+        },
+        {
+          "number": 3,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "PolyesterFilamentSpreadExposure",
+            "entity": "A-share stocks with valid observation-date industry flags, positive latest disclosed polyester filament segment revenue, positive total operating revenue for the same report period, and at least one valid peer return in each of the filament and PTA/upstream groups on the observation date; the target stock's own daily return may be missing because it is excluded from peer means.",
+            "family": "Commodity spread exposure / market-implied margin",
+            "logic": "The original investment logic is that industry coordination and supply discipline reduce polyester filament supply, raise filament product prices and the POY spread, repair filament profitability, and increase earnings for firms with filament exposure. Because Wind does not provide a daily physical POY spread table, this definition uses a daily market-implied margin proxy: the equal-weight return of A-share polyester filament industry stocks minus the equal-weight return of PTA/upstream industry stocks. A rising filament-minus-PTA return spread is interpreted as the market repricing expected filament margin repair relative to feedstock/upstream conditions. The common daily spread is then scaled by each company's own latest disclosed filament segment revenue share of total operating revenue. Firms with a higher filament revenue share have greater earnings sensitivity to the same industry spread change, so cross-sectional differences come from company-specific business mix rather than from the common industry signal alone.",
+            "formula": "(MEAN_IF_EXCLUDING_SELF(DAILY_PCT_CHANGE, FILAMENT_INDUSTRY_FLAG) - MEAN_IF_EXCLUDING_SELF(DAILY_PCT_CHANGE, PTA_INDUSTRY_FLAG)) * FILAMENT_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE",
+            "operators": {
+              "MEAN_IF_EXCLUDING_SELF": "For each A-share trading date and each target stock row, compute the equal-weight arithmetic mean of DAILY_PCT_CHANGE across all other stocks in the target universe whose specified flag equals 1. Exclude the current stock from the peer set regardless of its own flag. Exclude missing DAILY_PCT_CHANGE values. min_periods=1 other valid flagged stock; if fewer than one valid peer remains, return missing. No ranking, no percentile transformation, no window smoothing, and no tie handling is required because the output is a continuous mean."
+            },
+            "inputs": {
+              "DAILY_PCT_CHANGE": "Each stock's daily close-to-close percentage change on the observation date, expressed as a decimal fraction (0.01 = 1%), from AShareEODPrices.s_dq_pctchange or equivalent adjusted daily return. Daily frequency; aligned to trade_dt; missing on suspension or when no valid current and previous close are available.",
+              "FILAMENT_INDUSTRY_FLAG": "Stock-level 0/1 industry-group snapshot derived from the observation-date AShareIndustriesClass Wind industry classification identifying A-share polyester filament/chemical fiber producers. 1 = member of the filament proxy group, 0 = otherwise. Updated only when the industry classification snapshot changes; missing when classification is unavailable.",
+              "PTA_INDUSTRY_FLAG": "Stock-level 0/1 industry-group snapshot derived from the observation-date AShareIndustriesClass Wind industry classification identifying A-share PTA/upstream petrochemical producers. 1 = member of the PTA/upstream proxy group, 0 = otherwise. Updated only when the industry classification snapshot changes; missing when classification is unavailable.",
+              "FILAMENT_SEGMENT_REVENUE": "Company-specific revenue from polyester filament products (POY/FDY/DTY), currency units, quarterly or annual frequency, taken from AShareSalesSegment.s_segment_sales and aggregated for filament product items for the latest report period whose periodic report announcement date is on or before the observation date. Availability is aligned to the same report period's AShareIncome.ann_dt or actual_ann_dt; missing when the segment item is not disclosed, ambiguous, or non-positive.",
+              "TOTAL_OPERATING_REVENUE": "Company total operating revenue for the same report period as FILAMENT_SEGMENT_REVENUE, currency units, quarterly or annual frequency, from AShareIncome.tot_oper_rev and aligned to the same announcement date available on or before the observation date. Missing when not disclosed or non-positive."
+            },
+            "daily_update_variables": [
+              "DAILY_PCT_CHANGE"
+            ],
+            "daily_change_mechanism": "Each new trading day updates DAILY_PCT_CHANGE for all stocks, changing the equal-weight filament and PTA/upstream peer mean returns and therefore their daily spread. That spread is multiplied by the stock's latest available filament revenue share. Segment revenue, total operating revenue, and industry flags change only when a new disclosure or classification snapshot becomes available and are otherwise held at the latest observable version.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days. DAILY_PCT_CHANGE uses the current trading day's close-to-close return, and the industry peer means are computed on the same observation date without a smoothing window. FILAMENT_SEGMENT_REVENUE and TOTAL_OPERATING_REVENUE use the latest report period with periodic-report announcement date on or before the observation date. No pre-2020 records are used; missing when required report-period alignment, industry classification, or enough peer returns are unavailable.",
+            "comparison": "Same-day cross-sectional comparison: higher positive filament-minus-PTA peer return spread multiplied by the company's filament revenue share indicates greater positive earnings sensitivity to market-implied filament margin repair. Because the first term is common across stocks on a given date, the cross-sectional ordering is driven by each company's own filament revenue share; stocks with missing or non-positive segment revenue share are omitted rather than assigned zero.",
+            "expected_direction": 1,
+            "assumptions": [
+              "Wind does not expose a daily physical POY spread table in the available catalog; the daily equal-weight return spread between A-share filament industry stocks and PTA/upstream industry stocks is used as a market-implied proxy for expected POY spread and filament margin repair. This equity-return proxy can diverge from the physical commodity spread and is not a direct price series.",
+              "Industry-group flags are based on observation-date AShareIndustriesClass Wind industry classifications and are broad proxies for polyester filament and PTA/upstream exposure; they may include diversified chemical firms or omit firms classified elsewhere. No fixed company list or case-specific code is used.",
+              "Filament segment revenue is aggregated from disclosed POY/FDY/DTY product items when available. If the product-item mapping is ambiguous, the disclosed segment revenue is non-positive, or total operating revenue is non-positive, the stock is treated as missing for that observation date.",
+              "The availability date for segment revenue is aligned to the periodic report announcement date for the same report period from AShareIncome; no look-ahead or full-sample restatement is used. If the announcement date cannot be established, the observation is missing.",
+              "Peer means are equal-weighted and exclude the current stock to avoid mechanical own-return contamination. If the filament or PTA/upstream peer group has no valid other stock on a date, the factor is missing for that date.",
+              "Missing DAILY_PCT_CHANGE values are excluded from peer means; suspended stocks do not contribute that day. The target stock can still receive a factor value if its own return is missing but its revenue exposure and both peer means are available.",
+              "The formula applies uniformly to any stock with the required data; the original case company, fixed 2026 dates, and rating conclusion are used only as evidence, not as filters, constants, or defaults."
+            ],
+            "candidate_ids": [
+              "candidate_0001"
+            ],
+            "adjustment": "Previous plan 2 failed Oracle SQL precheck because the referenced industry classification view/table was unavailable. This reconstruction keeps the factor name, candidate coverage, and economic mechanism, but replaces AShareIndustriesClassView with the base AShareIndustriesClass table for industry flags. It retains the daily market-implied filament-minus-PTA return spread and the company-specific filament segment revenue share, and explicitly aligns segment revenue availability to the same report period's AShareIncome announcement date. No fixed company list, case-specific code, or 2026 constant is used.",
+            "definition_sha256": "bafe1a9fee173c16cb697b8dfe0338cfc894f7f49b8c4cac377c50c4dbd04503"
+          },
+          "adjustment": "Previous plan 2 failed Oracle SQL precheck because the referenced industry classification view/table was unavailable. This reconstruction keeps the factor name, candidate coverage, and economic mechanism, but replaces AShareIndustriesClassView with the base AShareIndustriesClass table for industry flags. It retains the daily market-implied filament-minus-PTA return spread and the company-specific filament segment revenue share, and explicitly aligns segment revenue availability to the same report period's AShareIncome announcement date. No fixed company list, case-specific code, or 2026 constant is used.",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareEODPrices",
+                "columns": [
+                  "s_info_windcode",
+                  "trade_dt",
+                  "s_dq_pctchange"
+                ],
+                "date_filter_column": "trade_dt"
+              },
+              {
+                "table": "AShareIndustriesClass",
+                "columns": [
+                  "s_info_windcode",
+                  "wind_ind_code",
+                  "entry_dt",
+                  "remove_dt",
+                  "cur_sign"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareIndustriesCode",
+                "columns": [
+                  "industriescode",
+                  "industriesname",
+                  "levelnum",
+                  "used"
+                ],
+                "date_filter_column": null
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_itemcode",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIncome",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "ann_dt",
+                  "actual_ann_dt",
+                  "statement_type",
+                  "tot_oper_rev"
+                ],
+                "date_filter_column": "ann_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 3,
+      "logic": "The original investment logic is that industry coordination and supply discipline reduce polyester filament supply, raise filament product prices and the POY spread, repair filament profitability, and increase earnings for firms with filament exposure. Because Wind does not provide a daily physical POY spread table, this definition uses a daily market-implied margin proxy: the equal-weight return of A-share polyester filament industry stocks minus the equal-weight return of PTA/upstream industry stocks. A rising filament-minus-PTA return spread is interpreted as the market repricing expected filament margin repair relative to feedstock/upstream conditions. The common daily spread is then scaled by each company's own latest disclosed filament segment revenue share of total operating revenue. Firms with a higher filament revenue share have greater earnings sensitivity to the same industry spread change, so cross-sectional differences come from company-specific business mix rather than from the common industry signal alone.",
+      "formula": "(MEAN_IF_EXCLUDING_SELF(DAILY_PCT_CHANGE, FILAMENT_INDUSTRY_FLAG) - MEAN_IF_EXCLUDING_SELF(DAILY_PCT_CHANGE, PTA_INDUSTRY_FLAG)) * FILAMENT_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE",
+      "daily_update_variables": [
+        "DAILY_PCT_CHANGE"
+      ],
+      "daily_change_mechanism": "Each new trading day updates DAILY_PCT_CHANGE for all stocks, changing the equal-weight filament and PTA/upstream peer mean returns and therefore their daily spread. That spread is multiplied by the stock's latest available filament revenue share. Segment revenue, total operating revenue, and industry flags change only when a new disclosure or classification snapshot becomes available and are otherwise held at the latest observable version.",
+      "candidate_ids": [
+        "candidate_0001"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确把行业协同减产、长丝供给收缩、POY价差和产品价格上行与长丝盈利修复及Q2利润高增连接，并给出“买入”判断，具备完整的投资传导逻辑。POY价差、涤纶长丝/短纤/PTA现货价存在日频行情，可用每日价差和价格变化刻画供给收缩与盈利修复；个股可按长丝/短纤/PTA收入或产能敞口形成同日差异，因此三项均成立。",
+          "generalization": {
+            "core_mechanism": "行业协同减产使涤纶长丝供给收缩，推动长丝价格和POY价差上行，修复长丝盈利并带动公司利润增长。",
+            "generalized_logic": "适用于具有涤纶长丝、短纤或PTA业务且可披露分部收入/产能的上市企业；用每日产品价差和价格变化观察供给收缩与盈利修复，并以个股业务敞口形成同日可比差异，不限定新凤鸣、2026Q2或指数成分。",
+            "removed_constraints": [
+              "解除仅限新凤鸣的案例公司限制，其他具有长丝/短纤/PTA产能和收入披露的上市企业可按同口径计算。",
+              "解除仅限2026Q2的固定窗口，改为滚动使用每日价差、价格变化及最新可得销量/财务数据。",
+              "解除研报“买入”评级作为因子条件，只保留其经济机制。"
+            ],
+            "retained_constraints": [
+              "必须保留行业协同/供给收缩通过产品价差和盈利改善传导的链条，不能以无关股价动量替代。",
+              "必须使用与涤纶长丝盈利直接相关的价格/价差和个股业务敞口；仅有行业共同价格而无个股敞口不足以形成截面。",
+              "公司需有长丝/短纤/PTA等聚酯产业链暴露，允许数据缺失，但不得用无关行业填充。"
+            ],
+            "proxies": [
+              "每日POY价差、涤纶长丝/短纤/PTA现货价：捕捉供给收缩和盈利修复；失效于原料价格剧烈波动、需求崩塌或装置意外停产主导价格时。",
+              "个股长丝/短纤/PTA收入占比或产能占比：捕捉行业价差向公司利润的传导弹性；失效于分部数据滞后、贸易业务占比高或套保改变敞口时。",
+              "行业开工率、工厂和织造库存（周频辅助）：确认减产和库存去化；非日频，不能单独作为日频信号。"
+            ],
+            "daily_driver": "每日POY价差、长丝/短纤/PTA现货价及其变化；周频开工率和库存用于辅助确认减产，不作为唯一日频观测。",
+            "cross_section": "同日各股的长丝/短纤/PTA收入或产能占比、库存位置、成本曲线和套保情况不同，对行业价差上行的盈利弹性不同。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"长丝分部收入筛选过窄且误排合计项：只匹配 POY/FDY/DTY 等，未包含“涤纶长丝/长丝/聚酯长丝”，并先排除所有含“合计/小计/TOTAL”的行，会漏掉仅披露“涤纶长丝合计”等有效长丝分部收入的股票，导致 FILAMENT_SEGMENT_REVENUE 缺失和输出股票减少。应按最终定义的长丝产品/长丝分部口径聚合，仅排除与长丝无关的总收入总计项，并保留对非正/歧义记录置缺失的处理。；AShareIncome 的 statement_type 被硬编码为 408001000 且无口径中的编码映射依据，可能误删总营业收入记录或选错报表类型；应移除该未经确认的筛选，或依据明确提供的 Wind statement_type 映射选择合并报表口径。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"长丝分部收入筛选过窄且误排合计项：只匹配 POY/FDY/DTY 等，未包含“涤纶长丝/长丝/聚酯长丝”，并先排除所有含“合计/小计/TOTAL”的行，会漏掉仅披露“涤纶长丝合计”等有效长丝分部收入的股票，导致 FILAMENT_SEGMENT_REVENUE 缺失和输出股票减少。应按最终定义的长丝产品/长丝分部口径聚合，仅排除与长丝无关的总收入总计项，并保留对非正/歧义记录置缺失的处理。\", \"AShareIncome 的 statement_type 被硬编码为 408001000 且无口径中的编码映射依据，可能误删总营业收入记录或选错报表类型；应移除该未经确认的筛选，或依据明确提供的 Wind statement_type 映射选择合并报表口径。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "unterminated string literal (detected at line 279) (<unknown>, line 279)"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "AShareIncome 未按 statement_type 筛选合并报表口径，直接对同一 report_period/avail_date 的 tot_oper_rev 去重或取首值；存在母公司报表、合并报表等多口径时会产生 NaN 或错取，导致总营收及因子错误。建议先按 Wind 合并报表 statement_type 过滤，再按 instrument/report_period/公告日去重取数。；行业分类区间仅通过 merge_asof 取每个证券最新 entry_dt 的一条匹配，未汇总观察日所有仍 active 的 AShareIndustriesClass 记录；多级或多行业代码同时有效时会漏掉长丝或 PTA 标志，影响同业均值与自身剔除。建议按观察日展开所有 active 区间后，按 instrument/date 对 filament_flag、pta_flag 取 union/max。；分部收入聚合仅按名称包含 POY/FDY/DTY 等 token 全量相加，未按 s_segment_itemcode 等唯一项去重，也未排除“合计/总计”类聚合项；同一报告期存在明细与合计或多版本记录时会重复计算长丝收入。建议先按 segment item code/name 去重并排除合计项，再聚合正的长丝产品收入。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "name": "SeasonalFilamentSpreadInventoryElasticity",
+      "stage": "quantify",
+      "error": "WindFieldsUnmapped: 无法在现有可得数据中同时构造日频行业POY价差、低库存状态和个股长丝收入敞口，且不改变原文机制。可用Wind目录无日频聚酯POY现货价差/产品价格或长丝工厂/织造端库存序列；AShareSalesSegment的分部收入缺少可按观察日对齐的可靠公告/可得时点，AShareIncome与资产负债表仅有低频财务数据。若改用股价、成交、资金流或财务毛利率/存货作为代理，要么不是原文的产品价差与行业库存机制，要么只在季度披露时变化，无法由真实日频观测驱动截面信号；加入日频股价/收益仅制造变化并会变成动量或估值叠加。故按规则拒绝，不虚构替代数据。",
+      "candidate_ids": [
+        "candidate_0002"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0002",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文指出头部企业转向效益优先和行业协同，使7-8月淡季POY价差维持高位；低库存下金九银十旺季需求弹性可能超预期，带来长丝量价齐升和盈利改善，具备投资逻辑。每日POY价差和长丝现货价可刻画淡季价差韧性和旺季提价，库存可作辅助；个股可按长丝业务敞口形成截面差异，故三项均成立。",
+          "generalization": {
+            "core_mechanism": "头部企业转向效益优先和行业协同使淡季POY价差维持高位，低库存下旺季需求弹性释放，带来长丝量价齐升和盈利改善。",
+            "generalized_logic": "适用于有涤纶长丝业务且能获得产品价差、库存和开工数据的上市企业；保留淡旺季窗口和低库存条件，用每日价差/价格与库存变化构造旺季前后的截面敞口，不限定新凤鸣。",
+            "removed_constraints": [
+              "解除仅限新凤鸣的案例公司限制，其他长丝生产企业可按相同价差、库存和敞口规则计算。",
+              "解除仅限2026年7-8月的固定日期，改为按每年淡旺季窗口滚动评估；但保留淡旺季事件本身。",
+              "解除“买入”评级作为条件。"
+            ],
+            "retained_constraints": [
+              "必须保留淡季价差高位、低库存和旺季需求弹性释放的时序条件；不能删除季节窗口。",
+              "必须使用与长丝量价直接相关的价差、价格和库存观测，不能用无关行业景气指标替代。",
+              "公司需有长丝业务或可比的聚酯纤维暴露。"
+            ],
+            "proxies": [
+              "每日POY价差和长丝现货价：捕捉淡季价差韧性和旺季提价；失效于协同破裂、需求不及预期或原料成本急变时。",
+              "长丝工厂/织造端库存（周频）：捕捉旺季前的库存缓冲；非日频，需与日频价差配合。",
+              "个股长丝收入/产能占比：捕捉行业量价向个股盈利的弹性；失效于分部披露滞后或产品结构差异大时。"
+            ],
+            "daily_driver": "每日POY价差、长丝现货价及其相对季节性均值的偏离；库存和订单数据按可得频率辅助。",
+            "cross_section": "各股长丝业务占比、产能、库存和产品结构不同，在淡季价差高位和旺季量价释放中的受益程度不同。"
+          }
+        }
+      ],
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "Wind_Mapping",
+          "checks": [],
+          "definition": {
+            "name": "SeasonalFilamentSpreadInventoryElasticity",
+            "entity": "A-share stocks with valid daily POY spread, sufficient historical POY spread for seasonal baseline, positive latest disclosed polyester filament segment revenue, positive total operating revenue for the same report period, and valid weekly industry filament inventory percentile",
+            "family": "Seasonal inventory-demand elasticity",
+            "logic": "When the POY spread remains high relative to its normal seasonal level and industry filament inventory is low, the stage is set for stronger peak-season price-volume elasticity. Firms with higher filament revenue exposure benefit more from the same spread and inventory conditions. The factor measures the seasonal spread premium and amplifies it when industry inventory is low, with cross-sectional differences coming from each company's own filament revenue share.",
+            "formula": "(POY_SPREAD / seasonal_mean(POY_SPREAD, 5) - 1) * FILAMENT_SEGMENT_REVENUE / TOTAL_OPERATING_REVENUE * (1 - INDUSTRY_FILAMENT_INVENTORY_PERCENTILE)",
+            "operators": {
+              "SEASONAL_MEAN": "For each observation date t, average POY_SPREAD values on the same calendar month-day, using the nearest trading day within +/-3 calendar days in the prior 5 years (t-1 to t-5), using only data with publication date <= t; min_periods=3; return missing if fewer than 3 prior years are available; no stock grouping is needed because POY_SPREAD is an industry series; no look-ahead."
+            },
+            "inputs": {
+              "POY_SPREAD": "Industry-wide daily POY cash spread, yuan/ton, daily frequency, observed at each A-share trading day close; source requires daily polyester industry commodity data; missing when not published.",
+              "FILAMENT_SEGMENT_REVENUE": "Company-specific revenue from polyester filament products (POY/FDY/DTY), currency units, quarterly/annual frequency, taken from the latest main-business composition disclosed and available as of the observation date; missing when not disclosed.",
+              "TOTAL_OPERATING_REVENUE": "Company total operating revenue for the same report period as FILAMENT_SEGMENT_REVENUE, currency units, quarterly/annual frequency, aligned to the announcement date available as of the observation date; missing when not disclosed or non-positive.",
+              "INDUSTRY_FILAMENT_INVENTORY_PERCENTILE": "Industry-wide polyester filament factory inventory expressed as a percentile over trailing 156 weekly observations, unit interval 0 to 1, weekly frequency, aligned to publication date available as of the observation date; lower values mean lower inventory; missing when insufficient history."
+            },
+            "daily_update_variables": [
+              "POY_SPREAD"
+            ],
+            "daily_change_mechanism": "New daily POY_SPREAD observations change both the current spread and, over time, the seasonal baseline; the weekly inventory percentile updates when new industry inventory data are released; segment revenue updates only on disclosure. The signal changes whenever an available input updates, with daily variation driven primarily by POY_SPREAD.",
+            "low_frequency_dependency": true,
+            "period": "Daily output on A-share trading days; current daily POY_SPREAD; seasonal_mean uses prior 5 years with min_periods 3; industry inventory is weekly and aligned to publication date; segment revenue and total operating revenue are aligned to the latest disclosure available at the observation date; no pre-2020 records are used; missing when required inputs or sufficient history are unavailable.",
+            "comparison": "Cross-sectional comparison on the same trading day: higher POY spread relative to its seasonal baseline, multiplied by filament revenue share and by one minus the industry inventory percentile, indicates greater expected peak-season earnings elasticity from low inventory and high spread.",
+            "expected_direction": 1,
+            "assumptions": [
+              "The seasonal baseline is a research convention using prior 5 years of same-calendar-day POY spread; it preserves the original mechanism's off-season versus peak-season context without using a hard calendar dummy.",
+              "Low industry filament inventory is a common industry condition that amplifies peak-season price-volume elasticity; cross-sectional differences come from company-specific filament revenue exposure.",
+              "Industry filament inventory percentile is constructed from weekly industry inventory observations over a trailing 156-week window; it is aligned to its publication date and is missing when history is insufficient.",
+              "If POY_SPREAD, the seasonal baseline, filament segment revenue, total operating revenue, or inventory percentile is missing or non-positive where required, the stock is treated as missing rather than assigned a default value.",
+              "Segment revenue is aligned to the announcement date available at the observation date; no look-ahead or full-sample restatement is used.",
+              "The original case company and fixed 2026 seasonal dates are used only as evidence; the factor is applied uniformly to any stock with the required data."
+            ],
+            "candidate_ids": [
+              "candidate_0002"
+            ],
+            "definition_sha256": "827c0a940e2a311a29b758affe80bdc30681ed7ef8d199a308c4b55771df947f"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [],
+            "unmapped": [
+              "POY_SPREAD：wind_catalog 中无日频聚酯/Poy 现货价差或商品行业价格表，无法映射行业日频价差及季节性均值计算所需历史序列。",
+              "INDUSTRY_FILAMENT_INVENTORY_PERCENTILE：wind_catalog 中无周频聚酯长丝工厂库存或行业库存百分位数据表，无法映射行业库存百分位。",
+              "FILAMENT_SEGMENT_REVENUE：AShareSalesSegment 有主营业务构成收入字段 s_segment_sales 和产品项目字段 s_segment_item，但缺少公告日期/可得时点字段（仅有 report_period、opdate），无法按观察日对齐最新披露的长丝分部收入。",
+              "TOTAL_OPERATING_REVENUE：AShareIncome 有 oper_rev/tot_oper_rev、report_period、ann_dt/actual_ann_dt，但整体因子因 POY_SPREAD 和行业库存百分位缺失且分部收入缺少可得时点而无法构建。"
+            ]
+          },
+          "error": "WindFieldsUnmapped: Wind 字典无法匹配：POY_SPREAD：wind_catalog 中无日频聚酯/Poy 现货价差或商品行业价格表，无法映射行业日频价差及季节性均值计算所需历史序列。；INDUSTRY_FILAMENT_INVENTORY_PERCENTILE：wind_catalog 中无周频聚酯长丝工厂库存或行业库存百分位数据表，无法映射行业库存百分位。；FILAMENT_SEGMENT_REVENUE：AShareSalesSegment 有主营业务构成收入字段 s_segment_sales 和产品项目字段 s_segment_item，但缺少公告日期/可得时点字段（仅有 report_period、opdate），无法按观察日对齐最新披露的长丝分部收入。；TOTAL_OPERATING_REVENUE：AShareIncome 有 oper_rev/tot_oper_rev、report_period、ann_dt/actual_ann_dt，但整体因子因 POY_SPREAD 和行业库存百分位缺失且分部收入缺少可得时点而无法构建。"
+        },
+        {
+          "number": 2,
+          "stage": "quantify",
+          "checks": [],
+          "error": "WindFieldsUnmapped: 无法在现有可得数据中同时构造日频行业POY价差、低库存状态和个股长丝收入敞口，且不改变原文机制。可用Wind目录无日频聚酯POY现货价差/产品价格或长丝工厂/织造端库存序列；AShareSalesSegment的分部收入缺少可按观察日对齐的可靠公告/可得时点，AShareIncome与资产负债表仅有低频财务数据。若改用股价、成交、资金流或财务毛利率/存货作为代理，要么不是原文的产品价差与行业库存机制，要么只在季度披露时变化，无法由真实日频观测驱动截面信号；加入日频股价/收益仅制造变化并会变成动量或估值叠加。故按规则拒绝，不虚构替代数据。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "cbe0310ee7574e6de309abc2413e914fb5d3cb8fe22098c64342f0775be46b8e",
+    "text_sha256": "4198537fa454eb7abdb1af4758480582ff2b95c193f3c4088a9c8ec479658e20",
+    "prompt_sha256": "09f914e798005f9fb05849c23a6924ab37f3feea4cf0665d3fa686a308783c4c",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261217T085356_131460Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "4198537fa454eb7abdb1af4758480582ff2b95c193f3c4088a9c8ec479658e20",
+    "source_line_count": 267,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 4,
+    "Wind_Mapping": 3,
+    "Python_Generation": 3,
+    "Semantic_Review": 2
+  },
+  "generation_completed": true,
+  "source_report": "132_2094232877398396930-v1_8351832756562867329.md",
+  "source_index": 44
+}

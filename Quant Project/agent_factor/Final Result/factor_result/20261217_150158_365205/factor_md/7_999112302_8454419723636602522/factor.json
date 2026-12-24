@@ -1,0 +1,283 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 2,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797675897.236202,
+    "tokens": "输入 25,908  输出 26,181  合计 52,089"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "不锈钢冷轧行业及甬金股份",
+      "mechanism": "国内不锈钢表观消费和粗钢产量增长，需求延续恢复，带动公司冷轧不锈钢销量和营业收入同步增长，进而支撑盈利恢复。",
+      "causal_chain": "国内不锈钢需求恢复→公司冷轧不锈钢销量增长→营业收入增长→盈利延续恢复；因此行业需求与公司销量、收入是业绩恢复的观测变量。",
+      "observable_variables": [
+        "国内不锈钢表观消费量",
+        "粗钢产量",
+        "公司冷轧不锈钢销量",
+        "营业收入",
+        "毛利率",
+        "归母净利润"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s11"
+        },
+        {
+          "source_id": "report_s5"
+        },
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持‘不锈钢需求恢复→冷轧不锈钢销量/收入增长→盈利恢复’的传导，且可推广为行业需求冲击与个股业务敞口的同日截面信号。日频可用不锈钢现货/期货价格、库存等景气代理刻画，个股销量和收入为低频校准变量，无需插值成日频。",
+      "generalization": {
+        "core_mechanism": "不锈钢终端需求恢复或供需趋紧→冷轧不锈钢销量和收入增长→盈利恢复。",
+        "generalized_logic": "将甬金股份案例推广为：对任何具有冷轧不锈钢或相近不锈钢加工业务敞口的上市股票，当行业需求/供需紧张度改善时，其销量、收入和盈利预期上升；可用日频行业景气代理与个股收入敞口构造同日横截面信号。",
+        "removed_constraints": [
+          "解除仅限甬金股份的案例主体限制，按业务敞口映射到其他不锈钢加工公司。",
+          "解除单一研报期限制，规则可按日滚动使用最新行业观测。",
+          "解除仅限国内表观消费口径的限制，允许用可交易行业景气代理近似供需状态。"
+        ],
+        "retained_constraints": [
+          "必须保留不锈钢冷轧/加工业务收入或销量敞口这一必要条件。",
+          "必须保留需求改善向销量、收入、盈利传导的经济链，不能只用无关价格动量替代。",
+          "行业专属指标可只覆盖有不锈钢业务披露的股票。"
+        ],
+        "proxies": [
+          "日频不锈钢期货/现货价格及库存变化作为行业供需景气代理；捕捉需求与供给紧张度，但当价格由原料成本或供给扰动主导时失效。",
+          "个股冷轧不锈钢收入占比或销量占比作为敞口；用于横截面加权，披露滞后或业务结构变化时失效。"
+        ],
+        "daily_driver": "每日新增的不锈钢现货/期货价格、库存、原料价格等行业景气观测，以及与个股业务敞口相乘后的每日信号。",
+        "cross_section": "各股不锈钢冷轧/加工业务收入占比、销量规模、产品结构和库存敞口不同，导致对同一行业需求冲击的弹性不同。"
+      }
+    },
+    {
+      "entity": "甬金股份加工费与盈利预测",
+      "mechanism": "不锈钢价格波动导致公司加工费下降，进而下调2026-2027年归母净利润预测。",
+      "causal_chain": "不锈钢价格波动→加工费下降→盈利预测下调；不锈钢价格、加工费和归母净利润预测是观测变量。",
+      "observable_variables": [
+        "不锈钢价格",
+        "加工费",
+        "归母净利润预测"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s10"
+        }
+      ],
+      "candidate_id": "candidate_0007",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文支持‘不锈钢价格/原料价格波动→加工费或加工利差变化→盈利预测调整’的负向传导。可推广为不锈钢加工企业的单位加工利差因子：每日产品价格与镍等原料价格相对变化构成日频信号，个股加工业务敞口形成截面差异。",
+      "generalization": {
+        "core_mechanism": "不锈钢产品价格与原料成本相对变化→加工费或加工利差变化→盈利预测调整。",
+        "generalized_logic": "推广到不锈钢加工/冷轧企业：产品价格与原料成本相对变化改变单位加工利差，利差扩张利好高敞口公司盈利预期，收缩则相反；可用日频产品与原料价格构造利差代理。",
+        "removed_constraints": [
+          "解除仅针对甬金股份盈利预测的限制，按加工业务敞口映射到其他不锈钢加工企业。",
+          "解除研报特定预测年份限制，改为逐日更新利差信号。",
+          "允许用公开日频价格序列估计加工利差，而不必等待公司披露加工费。"
+        ],
+        "retained_constraints": [
+          "必须保留加工费/加工利差是盈利核心变量的条件。",
+          "必须保留产品价格与原料成本相对变化向利差和盈利传导的链条。",
+          "仅覆盖有明确不锈钢加工业务和成本暴露的股票。"
+        ],
+        "proxies": [
+          "不锈钢产品价格与镍/废钢等原料价格之差作为加工利差代理；捕捉单位加工毛利方向，但当加工费固定、库存会计或价格传导滞后时失效。",
+          "个股加工业务收入占比作为敞口；用于横截面差异，业务结构变化时失效。"
+        ],
+        "daily_driver": "每日不锈钢产品价格、镍等原料价格及其相对变化（加工利差代理）的新增观测。",
+        "cross_section": "各股加工业务收入占比、产品定价方式、原料库存和成本转嫁能力不同，导致对加工利差变化的盈利敏感度不同。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "靖江甬金、越南新越等存量新增产能释放，以及泰国精密不锈钢带项目和募投精密不锈钢板带项目推进，推动冷轧不锈钢入库产量上升，进而推动业绩继续释放。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经济链成立：新增产能/项目投产→入库产量增长→业绩释放。但产能投放、项目安装/投产筹备和入库产量均为季度披露或离散公告事件，缺乏每日新增观测，不能用旧项目状态、插值或机械衰减构造日频信号。项目进度可按公司形成截面差异，但日频不成立，整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "钛材、复合材料、水管等新材料业务逐步放量，预镀镍电池外壳材料产业化和钛材、金属复合材料3C应用导入有望贡献新增量，带来业绩弹性。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "新材料放量→入库量/项目投产→业绩弹性具备经济逻辑；但钛材、复合材料、水管入库量及3C应用导入进度为定期或事件披露，无每日新增观测，不能日频化。新材料业务敞口可形成个股截面差异，但日频不成立，整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0004",
+      "mechanism": "公司钛材业务在3C产品领域未来空间较大，因而给予公司2026年高于可比公司均值的15倍PE估值，形成估值溢价。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "仅为估值定价判断：以钛材3C空间为由给予15倍PE和目标价，缺少从经营变量到未来收益/风险的传导；可比PE是估值口径而非日频经济信号；也不能从原文推出可复用的同日截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0005",
+      "mechanism": "公司首次推出中期现金分红，股东回报显著提升。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "首次中期分红是公司行为事实，原文只称股东回报提升，未论证分红公告或股息率对未来股票收益的传导；DPS低频更新，日度股息率变化主要由股价驱动，不是机制新增信息；无截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司整体毛利率同比基本持平，经营活动现金流净额同比大幅增长，盈利质量明显改善。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "销量/收入与毛利率稳定→经营现金流大增→盈利质量改善是投资相关的会计质量传导；但经营现金流为定期披露，毛利率也非日频，无法形成每日新增观测，不能用旧值或插值。现金流质量可按个股截面比较，故截面可行，但日频不成立，整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司产能投放不及预期会削弱产量增长和业绩释放。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "产能投放不及预期→产量增长受限→业绩释放不及预期，具备负向传导逻辑；但原文仅为风险提示，项目进度和产量为公告或季度数据，缺乏每日新增观测，不能日频化。项目进度可按公司形成截面差异，但日频不成立，整体拒绝。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "镍价格大幅波动可能影响公司成本和盈利稳定性。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "仅为风险提示：镍价大幅波动可能影响成本和盈利稳定性，未给出方向、敞口或收益含义；单一镍价日频序列不足以形成公司间同日可比差异，需额外成本转嫁假设且原文未论证。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "国内不锈钢表观消费和粗钢产量增长，需求延续恢复，带动公司冷轧不锈钢销量和营业收入同步增长，进而支撑盈利恢复。",
+      "reason": "原文机制的核心日频观测是国内不锈钢表观消费、粗钢产量、不锈钢现货/期货价格及库存等行业供需景气变量，但给定 Wind A 股表索引仅覆盖股票行情、财务、股本、公告等数据，没有可用的不锈钢行业日频价格或库存序列。若改用个股日行情动量或换手率代替行业需求，会改变原文‘需求恢复→销量/收入增长→盈利恢复’的机制；若仅用主营业务收入和毛利率等低频财务数据，则无法在日频上由新增行业观测驱动信号，且不满足真实日频截面要求。因此不构造因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持‘不锈钢需求恢复→冷轧不锈钢销量/收入增长→盈利恢复’的传导，且可推广为行业需求冲击与个股业务敞口的同日截面信号。日频可用不锈钢现货/期货价格、库存等景气代理刻画，个股销量和收入为低频校准变量，无需插值成日频。",
+          "generalization": {
+            "core_mechanism": "不锈钢终端需求恢复或供需趋紧→冷轧不锈钢销量和收入增长→盈利恢复。",
+            "generalized_logic": "将甬金股份案例推广为：对任何具有冷轧不锈钢或相近不锈钢加工业务敞口的上市股票，当行业需求/供需紧张度改善时，其销量、收入和盈利预期上升；可用日频行业景气代理与个股收入敞口构造同日横截面信号。",
+            "removed_constraints": [
+              "解除仅限甬金股份的案例主体限制，按业务敞口映射到其他不锈钢加工公司。",
+              "解除单一研报期限制，规则可按日滚动使用最新行业观测。",
+              "解除仅限国内表观消费口径的限制，允许用可交易行业景气代理近似供需状态。"
+            ],
+            "retained_constraints": [
+              "必须保留不锈钢冷轧/加工业务收入或销量敞口这一必要条件。",
+              "必须保留需求改善向销量、收入、盈利传导的经济链，不能只用无关价格动量替代。",
+              "行业专属指标可只覆盖有不锈钢业务披露的股票。"
+            ],
+            "proxies": [
+              "日频不锈钢期货/现货价格及库存变化作为行业供需景气代理；捕捉需求与供给紧张度，但当价格由原料成本或供给扰动主导时失效。",
+              "个股冷轧不锈钢收入占比或销量占比作为敞口；用于横截面加权，披露滞后或业务结构变化时失效。"
+            ],
+            "daily_driver": "每日新增的不锈钢现货/期货价格、库存、原料价格等行业景气观测，以及与个股业务敞口相乘后的每日信号。",
+            "cross_section": "各股不锈钢冷轧/加工业务收入占比、销量规模、产品结构和库存敞口不同，导致对同一行业需求冲击的弹性不同。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0007",
+      "mechanism": "不锈钢价格波动导致公司加工费下降，进而下调2026-2027年归母净利润预测。",
+      "reason": "原文机制要求日频比较不锈钢产品价格与镍等原料价格以形成加工费/加工利差代理，但给定 Wind A 股表索引没有不锈钢产品价格、镍价或废钢价格等商品价格字段。用不锈钢加工企业股价与上游资源股股价之差代替产品—原料价差缺乏原文依据，且会混入市场风险溢价，改变‘产品价格与原料成本相对变化→加工利差→盈利预测调整’的机制；仅依赖低频盈利预测或财务数据无法构造日频加工利差。因此不构造因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0007",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文支持‘不锈钢价格/原料价格波动→加工费或加工利差变化→盈利预测调整’的负向传导。可推广为不锈钢加工企业的单位加工利差因子：每日产品价格与镍等原料价格相对变化构成日频信号，个股加工业务敞口形成截面差异。",
+          "generalization": {
+            "core_mechanism": "不锈钢产品价格与原料成本相对变化→加工费或加工利差变化→盈利预测调整。",
+            "generalized_logic": "推广到不锈钢加工/冷轧企业：产品价格与原料成本相对变化改变单位加工利差，利差扩张利好高敞口公司盈利预期，收缩则相反；可用日频产品与原料价格构造利差代理。",
+            "removed_constraints": [
+              "解除仅针对甬金股份盈利预测的限制，按加工业务敞口映射到其他不锈钢加工企业。",
+              "解除研报特定预测年份限制，改为逐日更新利差信号。",
+              "允许用公开日频价格序列估计加工利差，而不必等待公司披露加工费。"
+            ],
+            "retained_constraints": [
+              "必须保留加工费/加工利差是盈利核心变量的条件。",
+              "必须保留产品价格与原料成本相对变化向利差和盈利传导的链条。",
+              "仅覆盖有明确不锈钢加工业务和成本暴露的股票。"
+            ],
+            "proxies": [
+              "不锈钢产品价格与镍/废钢等原料价格之差作为加工利差代理；捕捉单位加工毛利方向，但当加工费固定、库存会计或价格传导滞后时失效。",
+              "个股加工业务收入占比作为敞口；用于横截面差异，业务结构变化时失效。"
+            ],
+            "daily_driver": "每日不锈钢产品价格、镍等原料价格及其相对变化（加工利差代理）的新增观测。",
+            "cross_section": "各股加工业务收入占比、产品定价方式、原料库存和成本转嫁能力不同，导致对加工利差变化的盈利敏感度不同。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "233b73b6cb353baaad33e64700ba08d63a5239bfea8c471a5a63bb887af37bf2",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T102755_927712Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "233b73b6cb353baaad33e64700ba08d63a5239bfea8c471a5a63bb887af37bf2",
+    "source_line_count": 256,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "7_999112302_8454419723636602522.md",
+  "source_index": 418
+}

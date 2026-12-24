@@ -1,0 +1,258 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "empty",
+  "log_stats": {
+    "discovered": 14,
+    "reviewed": 1,
+    "sql": 0,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 12,
+    "started": 1797568328.0190897,
+    "tokens": "输入 34,038  输出 34,237  合计 68,275"
+  },
+  "candidate_count": 0,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "马应龙原材料价格与成本",
+      "mechanism": "原材料价格或大幅波动，可能推高营业成本并压制毛利率。",
+      "causal_chain": "原材料价格上涨→营业成本上升→毛利率下降→利润承压；若原材料价格回落，则毛利率改善。",
+      "observable_variables": [
+        "原材料价格",
+        "营业成本",
+        "毛利率"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s12"
+        }
+      ],
+      "candidate_id": "candidate_0012",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原材料价格波动通过营业成本压制毛利率的机制成立；大宗原材料价格/PPI等有日频来源，且不同公司原材料成本敞口不同，可形成同日截面差异。",
+      "generalization": {
+        "core_mechanism": "原材料价格上涨→营业成本上升→毛利率下降→利润承压；价格回落则毛利率改善。",
+        "generalized_logic": "可推广至原材料成本占比较高的公司，以每日原材料价格变动乘以成本敞口构造盈利压力信号。",
+        "removed_constraints": [
+          "马应龙单一公司",
+          "未指定具体原材料",
+          "医药行业限制"
+        ],
+        "retained_constraints": [
+          "原材料是重要成本项",
+          "价格变动能传导至营业成本",
+          "需有成本敞口数据"
+        ],
+        "proxies": [
+          "商品价格指数/PPI作为原材料价格代理，捕捉投入成本冲击；局限是公司实际采购结构、库存和套保可能使传导偏离",
+          "原材料成本占营业收入或营业成本比重作为敞口代理，捕捉截面敏感度；局限是披露频率和口径差异"
+        ],
+        "daily_driver": "每日原材料/大宗商品价格变动及PPI等日频或高频价格数据",
+        "cross_section": "各公司原材料成本敞口、库存覆盖和定价能力差异"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0001",
+      "mechanism": "治痔类产品保持较强经营韧性，头部连锁终端产出实现两位数增长，肛肠药品基本盘整体稳固，带动医药工业分部收入增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持治痔类产品终端动销增长带动医药工业收入的机制，但终端产出和分部收入为低频披露，缺乏直接日频新增观测；该规则可复用于有同类产品分部数据的公司，形成截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "公司围绕肛肠护理场景向预防、保健及康复延展，卫生湿巾销售规模同比增长超100%，大健康业务营收同比增长超25%、净利润同比增长近12%，成为当前最主要的边际增量来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "大健康新品放量带动收入利润的机制成立，但卫生湿巾等销售规模为低频披露，缺乏直接日频新增观测；可复用于有新品销售数据的消费健康公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "龙珠软膏销售收入同比增长超20%，皮肤健康业务呈现较好增长势头，形成新的业务增长点。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "龙珠软膏销售增长带动皮肤健康业务的机制成立，但产品销售收入为低频披露，缺乏日频新增观测；可复用于有皮肤健康产品数据的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "眼美康业务受终端需求和经营模式调整影响阶段性承压，新业务增长呈现结构性分化特征。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "眼美康业务承压拖累新业务增速的机制成立，但终端需求和业务收入为低频披露，缺乏日频新增观测；可复用于有眼健康业务数据的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0005",
+      "mechanism": "2026年上半年销售费用、管理费用、研发费用分别同比下降4.55%、38.22%、14.88%，费用管控推动利润增速快于收入增速。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "费用管控推动利润增速快于收入的机制成立，但费用和利润率数据为定期报告披露，缺乏日频新增观测；可复用于有费用率数据的公司进行截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0006",
+      "mechanism": "经营活动现金流净额同比增长38.53%，利润质量有所提升。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "经营现金流增长提升利润质量的机制成立，但现金流数据为定期披露，缺乏日频新增观测；可复用于有现金流数据的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "期末应收账款较年初增长65.41%，反映公司对部分优质客户给予更积极的信用支持，后续需关注应收回款节奏。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "应收账款上升和回款质量影响利润质量的机制成立，但应收和回款数据为定期披露，缺乏日频新增观测；可复用于有应收数据的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0008",
+      "mechanism": "公司品牌辨识度高且具备一定提价能力，预计2026-2028年医药工业毛利率为68%/70%/70%；但2026H1医药工业毛利率有所下降，2026年预测毛利率低于2025年的72.16%。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "品牌定价能力影响毛利率的机制成立，但毛利率和提价数据为定期披露，缺乏日频新增观测；可复用于有毛利率和定价数据的公司。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0009",
+      "mechanism": "参考2026H1医药商业业务同比增速及往年业绩表现，预计2026年医药商业业务收入增速为-1.5%，2027-2028年恢复至3%/5%，毛利率为9%。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为医药商业业务收入增速和毛利率的预测假设，未展开可检验的经济传导机制，属于盈利预测参数而非独立投资逻辑；且无日频新增观测和可复用的截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0010",
+      "mechanism": "参考2026H1医疗服务业务同比增速及品牌效应，预计2026-2028年医疗服务业务收入增速为2.5%/5%/5%，毛利率为15%。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "原文仅为医疗服务业务收入增速和毛利率的预测假设，品牌效应仅一笔带过，未形成可检验的传导机制；且无日频新增观测和可复用截面规则。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0011",
+      "mechanism": "预计2026-2028年EPS分别为1.44元、1.56元、1.62元，对应动态PE分别为16倍、15倍、14倍；报告关注公司核心业务持续放量以及大健康业务增长。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "盈利增长和估值吸引力的投资判断成立，但核心驱动EPS和盈利预测为低频数据，动态PE的日频变化主要来自价格而非新增基本面信息；可复用于有盈利和估值数据的公司进行截面比较，但日频信号不足。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0013",
+      "mechanism": "提价不及预期风险可能使产品均价、收入或毛利率低于预测。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "提价不及预期影响均价和毛利率的机制成立，但产品提价和均价数据为低频披露，缺乏直接日频新增观测；可复用于有定价数据的公司进行截面比较。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0014",
+      "mechanism": "竞争加剧风险可能带来价格压力或市场份额流失，影响收入和毛利率。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "竞争加剧通过价格或份额压力影响收入和毛利率的机制成立，但竞争格局和份额数据为低频披露，缺乏直接日频新增观测；可复用于有竞争和份额数据的公司。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0012",
+      "mechanism": "原材料价格或大幅波动，可能推高营业成本并压制毛利率。",
+      "reason": "原文仅以风险提示形式指出原材料价格波动可能推高营业成本并压制毛利率，未给出可观测的原材料品种、采购结构、库存或套保信息，也未说明提价能力与成本传导时滞。Wind A股表索引中没有可直接提供日频原材料价格、商品期货价格或PPI数据且与个股原材料敞口关联的表；AShareFinancialIndicator等财务表仅能提供低频营业成本、营业收入和毛利率，AShareEODPrices仅为个股行情，不能作为原材料价格代理。若以季度财务毛利率变化构造信号，则同一报告期内日频观测不参与计算，新增交易日不会改变信号，不满足日频要求；若以股价或成交量作为日频变量，则与原文原材料成本传导机制无直接经济关系，属于无关变量。因此无法在保留原机制的前提下构造每日可计算、个股间可比较的因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0012",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原材料价格波动通过营业成本压制毛利率的机制成立；大宗原材料价格/PPI等有日频来源，且不同公司原材料成本敞口不同，可形成同日截面差异。",
+          "generalization": {
+            "core_mechanism": "原材料价格上涨→营业成本上升→毛利率下降→利润承压；价格回落则毛利率改善。",
+            "generalized_logic": "可推广至原材料成本占比较高的公司，以每日原材料价格变动乘以成本敞口构造盈利压力信号。",
+            "removed_constraints": [
+              "马应龙单一公司",
+              "未指定具体原材料",
+              "医药行业限制"
+            ],
+            "retained_constraints": [
+              "原材料是重要成本项",
+              "价格变动能传导至营业成本",
+              "需有成本敞口数据"
+            ],
+            "proxies": [
+              "商品价格指数/PPI作为原材料价格代理，捕捉投入成本冲击；局限是公司实际采购结构、库存和套保可能使传导偏离",
+              "原材料成本占营业收入或营业成本比重作为敞口代理，捕捉截面敏感度；局限是披露频率和口径差异"
+            ],
+            "daily_driver": "每日原材料/大宗商品价格变动及PPI等日频或高频价格数据",
+            "cross_section": "各公司原材料成本敞口、库存覆盖和定价能力差异"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "skipped_factors": [],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "e3a51718047572555a58449533acee15d5621a6a04c162d32a0e7105109ebd88",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261218T043556_340260Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "e3a51718047572555a58449533acee15d5621a6a04c162d32a0e7105109ebd88",
+    "source_line_count": 341,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 0,
+    "Python_Generation": 0,
+    "Semantic_Review": 0
+  },
+  "generation_completed": true,
+  "source_report": "22_166912_7744353459453247997.md",
+  "source_index": 146
+}
