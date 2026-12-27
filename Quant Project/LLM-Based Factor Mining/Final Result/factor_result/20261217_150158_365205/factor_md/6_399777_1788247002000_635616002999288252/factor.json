@@ -1,0 +1,706 @@
+{
+  "note": "投资逻辑研究假设及配套 SQL、Python 代码。",
+  "status": "failed",
+  "log_stats": {
+    "discovered": 9,
+    "reviewed": 4,
+    "sql": 2,
+    "first": 0,
+    "retried": 0,
+    "daily_rejected": 6,
+    "started": 1797673949.1812167,
+    "tokens": "输入 119,609  输出 276,778  合计 396,387"
+  },
+  "candidate_count": 2,
+  "source_format": "markdown",
+  "chunk_count": 1,
+  "reviewed_candidates": [
+    {
+      "entity": "华熙生物功能性护肤品业务（皮肤科学创新转化业务）",
+      "mechanism": "公司主动优化护肤品产品结构并收缩营销投入，导致护肤品收入下滑、毛利率和净利率短期承压；若品牌与渠道变革逐步显效，业务有望企稳修复。",
+      "causal_chain": "投资判断：护肤品业务仍处战略调整期，是整体业绩短期承压的主因；传导路径：收缩营销投入→销售费用和销售费率下降，但产品结构优化期收入下降→毛利率、净利率承压；预期含义：跟踪收入降幅收窄和费用投放效率，判断业务修复拐点。",
+      "observable_variables": [
+        "皮肤科学创新转化业务收入",
+        "护肤品收入同比",
+        "销售费用",
+        "销售费用同比",
+        "销售费率",
+        "毛利率",
+        "归母净利率",
+        "品牌与渠道变革进展"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s25"
+        },
+        {
+          "source_id": "report_s26"
+        },
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s30"
+        }
+      ],
+      "candidate_id": "candidate_0001",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确护肤品战略调整通过收缩营销、产品结构优化影响收入与利润率，并给出跟踪收入降幅和费用效率的判断；日频可用电商销售、广告投放、搜索热度等代理，截面可比较不同护肤品/化妆品公司的营销强度与线上销售变化。",
+      "generalization": {
+        "core_mechanism": "主动收缩营销和优化产品结构在短期压低护肤品收入并改变费用率与毛利率，若品牌渠道改革见效则收入降幅收窄、费用效率改善并带来盈利修复。",
+        "generalized_logic": "适用于具有品牌护肤/化妆品业务且可观测线上销售与营销投放的公司；将案例公司的战略调整替换为各公司营销收缩与产品结构变化，比较其收入与费用效率的边际变化。",
+        "removed_constraints": [
+          "解除仅限华熙生物的限制，机制可迁移至其他有护肤品业务的公司",
+          "解除仅限26H1的窗口，改为按日频/高频代理滚动观察",
+          "解除仅限特定品牌与渠道变革的案例背景，保留营销投入与产品结构变化的一般机制"
+        ],
+        "retained_constraints": [
+          "必须保留护肤品/化妆品业务口径",
+          "必须保留营销投入变化与产品结构优化这一传导链",
+          "必须能观测收入或销售代理与费用/毛利率的边际变化"
+        ],
+        "proxies": [
+          "日频电商GMV、店铺销量、客单价、搜索热度作为护肤品收入代理；局限是未覆盖线下渠道和退货",
+          "日频广告投放/流量购买数据作为营销投入代理；局限是可能包含品牌广告而非直接销售费用",
+          "季度销售费用率、毛利率作为低频验证"
+        ],
+        "daily_driver": "每日新增的线上销售、广告投放、搜索热度等变化，用于刻画护肤品收入与营销效率的边际变化。",
+        "cross_section": "各公司护肤品业务占比、线上销售增速、营销收缩幅度和产品结构优化进度的差异。"
+      }
+    },
+    {
+      "entity": "华熙生物医美代理产品JUVELOOK",
+      "mechanism": "代理韩国高端再生材料JUVELOOK获批，拓宽医美产品布局，有望贡献医疗终端业务增量。",
+      "causal_chain": "投资判断：医美产品布局拓宽；传导路径：JUVELOOK获批→产品矩阵扩充→医疗终端收入或销量增长；预期含义：跟踪获批产品上市销售和代理产品收入，验证医美放量。",
+      "observable_variables": [
+        "JUVELOOK获批时间",
+        "上市销售进度",
+        "代理医美产品收入",
+        "代理医美产品销量",
+        "医疗终端收入"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s26"
+        }
+      ],
+      "candidate_id": "candidate_0005",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文明确JUVELOOK获批拓宽医美产品布局并可能贡献医疗终端增量；日频可用NMPA批准、产品上市、渠道铺货等事件代理，截面可比较不同医美公司的获批产品数量和上市进度。",
+      "generalization": {
+        "core_mechanism": "代理/自研医美产品获批并上市销售，扩充产品矩阵，进而带动医疗终端业务收入或销量增长。",
+        "generalized_logic": "适用于具有医美或医疗器械产品管线的公司；将特定JUVELOOK替换为各公司新获批产品事件，比较获批产品数量、上市进度和终端放量。",
+        "removed_constraints": [
+          "解除仅限JUVELOOK和华熙生物的限制",
+          "解除仅限26年7月的窗口，改为按事件日滚动",
+          "解除仅限代理模式的限制，自研或代理获批均可"
+        ],
+        "retained_constraints": [
+          "必须保留产品获批→上市销售→医疗终端收入/销量增长的传导链",
+          "必须能观测获批事件和上市放量",
+          "必须保留医美/医疗器械业务口径"
+        ],
+        "proxies": [
+          "NMPA/药监局批准公告作为获批事件代理；局限是批准不等于商业放量",
+          "产品上市、医院准入、渠道铺货数据作为放量代理；局限是数据可得性因公司而异",
+          "医疗终端收入/销量作为低频验证"
+        ],
+        "daily_driver": "每日新增的产品获批、上市、医院准入和渠道铺货事件。",
+        "cross_section": "各公司医美产品管线、获批数量、上市进度和终端覆盖的差异。"
+      }
+    },
+    {
+      "entity": "华熙生物研发投入与新品培育",
+      "mechanism": "公司持续保持高研发投入、研发费率提升，短期加大费用压力并导致盈利预测下调，但支持新品培育和中长期成长。",
+      "causal_chain": "投资判断：研发投入加大是盈利预测下修的原因之一，但中长期成长仍可期；传导路径：研发费用增加→研发费率上升→短期净利率承压；新品培育→未来收入增长；预期含义：跟踪研发费率和新品兑现。",
+      "observable_variables": [
+        "研发费用",
+        "研发费率",
+        "研发费率同比",
+        "新品数量",
+        "新品收入",
+        "新品培育进度"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s28"
+        },
+        {
+          "source_id": "report_s30"
+        },
+        {
+          "source_id": "report_s32"
+        }
+      ],
+      "candidate_id": "candidate_0006",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文将研发投入加大与新品培育、短期费用压力和长期成长联系起来；日频可用专利申请/授权、研发公告等代理新品培育，截面可比较不同公司的研发产出和费用投入。",
+      "generalization": {
+        "core_mechanism": "研发投入增加在短期抬升费用率并压制利润率，但通过新品培育和专利产出支持中长期收入增长。",
+        "generalized_logic": "适用于研发驱动型公司；将案例公司的研发费率上升替换为各公司研发投入和专利产出的边际变化，比较短期费用压力与长期成长。",
+        "removed_constraints": [
+          "解除仅限华熙生物的限制",
+          "解除仅限26H1的窗口",
+          "解除仅限特定新品（无菌级HA、重组胶原蛋白）的限制，保留研发投入→新品培育的一般机制"
+        ],
+        "retained_constraints": [
+          "必须保留研发投入/费用率变化",
+          "必须保留新品培育或专利产出作为未来增长代理",
+          "必须能观测短期利润率压力"
+        ],
+        "proxies": [
+          "专利申请/授权数量作为新品培育代理；局限是专利质量与商业化转化不确定",
+          "研发公告、临床进展作为事件代理；局限是披露频率低",
+          "季度研发费率、净利润率作为低频验证"
+        ],
+        "daily_driver": "每日新增的专利申请、授权、研发公告和临床进展。",
+        "cross_section": "各公司研发投入强度、专利产出、新品管线和费用率变化的差异。"
+      }
+    },
+    {
+      "entity": "华熙生物季度业绩预期差",
+      "mechanism": "Q2收入和利润同比下滑且低于预期，主因护肤品战略调整，短期业绩承压；若调整接近尾声，后续季度存在修复可能。",
+      "causal_chain": "投资判断：业绩短期承压；传导路径：护肤品战略调整→Q2收入同比下降、归母净利润同比下降→业绩低于预期；预期含义：跟踪季度收入/利润同比和预期差，判断后续修复。",
+      "observable_variables": [
+        "Q2营业收入",
+        "Q2营业收入同比",
+        "Q2归母净利润",
+        "Q2扣非净利润",
+        "Q2业绩预期差",
+        "季度收入环比",
+        "季度净利润环比"
+      ],
+      "evidence": [
+        {
+          "source_id": "report_s22"
+        },
+        {
+          "source_id": "report_s44"
+        }
+      ],
+      "candidate_id": "candidate_0009",
+      "is_investment_logic": true,
+      "has_daily_signal": true,
+      "is_cross_sectional": true,
+      "reason": "原文以Q2收入利润低于预期和护肤品战略调整解释短期承压，并隐含后续修复；日频可用分析师预测修正、业绩预告/快报事件代理预期差，截面可比较不同公司的业绩预期差和调整性质。",
+      "generalization": {
+        "core_mechanism": "战略调整导致季度收入/利润低于预期，若调整接近尾声则后续存在预期修复和盈利改善。",
+        "generalized_logic": "适用于经历暂时性战略调整或一次性负面冲击的公司；将案例公司的Q2业绩预期差替换为各公司实际业绩与分析师预期的差异，并区分暂时性与持续性冲击。",
+        "removed_constraints": [
+          "解除仅限华熙生物和Q2的限制",
+          "解除仅限护肤品战略调整的案例背景，保留业绩预期差与修复的一般机制",
+          "解除仅限26H1的窗口"
+        ],
+        "retained_constraints": [
+          "必须保留实际业绩与预期之间的差异",
+          "必须能判断冲击的暂时性/持续性",
+          "必须能观测后续预期修正"
+        ],
+        "proxies": [
+          "分析师预测修正（EPS/收入）作为日频预期差代理；局限是覆盖度和滞后",
+          "业绩预告/快报事件作为预期差代理；局限是频率低",
+          "季度收入/利润同比和环比作为低频验证"
+        ],
+        "daily_driver": "每日新增的分析师预测修正、业绩预告/快报和公司公告。",
+        "cross_section": "各公司业绩预期差、冲击性质（暂时/持续）和分析师修正幅度的差异。"
+      }
+    }
+  ],
+  "rejected_candidates": [
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0002",
+      "mechanism": "国际市场原料收入增长、新活性物原料收入增长明显，叠加新品产业化和海外拓展，驱动原料业务稳健增长并对冲护肤品业务下滑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持原料业务国际收入增长和新活性物放量的投资判断，但国际原料收入、新活性物收入和海外拓展进度均为定期披露或事件性信息，缺乏与公司国际原料收入直接对应的每日新增观测；日频商品价格/出口数据不能直接刻画公司份额和产品结构。截面规则可复用于有原料业务的公司，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0003",
+      "mechanism": "三类医疗器械产品销量高速增长带动医疗终端业务收入，医美产品布局拓宽，形成业务结构优化和增长支撑。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持医疗终端业务和三类医疗器械销量增长的投资判断，但销量、收入和医美产品布局为定期披露或事件性信息，缺乏直接日频新增观测；批准事件仅覆盖产品管线，不能直接刻画销量增长。截面可比较医疗器械公司，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0004",
+      "mechanism": "威海PDRN/PN车间投产，以及无菌级HA、重组胶原蛋白等新品产业化，有望加速新品放量和海外拓展，形成中期增长来源。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持新原料车间投产和新品产业化带来中期增长的投资判断，但投产、产业化和新品收入为事件性或定期信息，缺乏持续每日新增观测；事件日可作离散信号，但不足以刻画新品放量和海外拓展的连续变化。截面可比较有新增产能的公司，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected_frequency",
+      "candidate_id": "candidate_0007",
+      "mechanism": "业务结构调整导致毛利率同比下降、盈利能力短期承压；若结构优化完成，利润率有望修复。",
+      "is_investment_logic": true,
+      "has_daily_signal": false,
+      "is_cross_sectional": true,
+      "reason": "原文支持业务结构调整导致毛利率和净利率承压、后续修复的投资判断，但分业务收入占比、毛利率和净利率为定期披露，缺乏直接日频新增观测；日频价格/成本利差只能间接代理毛利率，不能刻画业务结构变化。截面可比较业务结构不同的公司，但日频信号不成立。"
+    },
+    {
+      "stage": "review",
+      "status": "rejected",
+      "candidate_id": "candidate_0008",
+      "mechanism": "新品培育与研发投入加大导致26/27年净利润预测下调，目标价随之下调；估值切换至27年并参考医美产品放量节奏，若放量兑现则目标价仍有上行空间。",
+      "is_investment_logic": false,
+      "has_daily_signal": false,
+      "is_cross_sectional": false,
+      "reason": "候选核心是盈利预测下调、目标价下调和P/E估值切换，属于分析师估值输出和评级调整，缺乏独立于估值指标的经济传导机制；不能作为投资逻辑因子。日频和截面均不成立。"
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0001",
+      "mechanism": "公司主动优化护肤品产品结构并收缩营销投入，导致护肤品收入下滑、毛利率和净利率短期承压；若品牌与渠道变革逐步显效，业务有望企稳修复。",
+      "reason": "核心观测变量为护肤品收入、销售费用率、毛利率等财务/经营数据，Wind索引中无日频电商GMV、广告投放或搜索热度数据；仅能用季度财务数据，信号只在财报发布时更新，不满足日频观测要求。品牌与渠道变革进展不可直接观测。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0001",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确护肤品战略调整通过收缩营销、产品结构优化影响收入与利润率，并给出跟踪收入降幅和费用效率的判断；日频可用电商销售、广告投放、搜索热度等代理，截面可比较不同护肤品/化妆品公司的营销强度与线上销售变化。",
+          "generalization": {
+            "core_mechanism": "主动收缩营销和优化产品结构在短期压低护肤品收入并改变费用率与毛利率，若品牌渠道改革见效则收入降幅收窄、费用效率改善并带来盈利修复。",
+            "generalized_logic": "适用于具有品牌护肤/化妆品业务且可观测线上销售与营销投放的公司；将案例公司的战略调整替换为各公司营销收缩与产品结构变化，比较其收入与费用效率的边际变化。",
+            "removed_constraints": [
+              "解除仅限华熙生物的限制，机制可迁移至其他有护肤品业务的公司",
+              "解除仅限26H1的窗口，改为按日频/高频代理滚动观察",
+              "解除仅限特定品牌与渠道变革的案例背景，保留营销投入与产品结构变化的一般机制"
+            ],
+            "retained_constraints": [
+              "必须保留护肤品/化妆品业务口径",
+              "必须保留营销投入变化与产品结构优化这一传导链",
+              "必须能观测收入或销售代理与费用/毛利率的边际变化"
+            ],
+            "proxies": [
+              "日频电商GMV、店铺销量、客单价、搜索热度作为护肤品收入代理；局限是未覆盖线下渠道和退货",
+              "日频广告投放/流量购买数据作为营销投入代理；局限是可能包含品牌广告而非直接销售费用",
+              "季度销售费用率、毛利率作为低频验证"
+            ],
+            "daily_driver": "每日新增的线上销售、广告投放、搜索热度等变化，用于刻画护肤品收入与营销效率的边际变化。",
+            "cross_section": "各公司护肤品业务占比、线上销售增速、营销收缩幅度和产品结构优化进度的差异。"
+          }
+        }
+      ]
+    },
+    {
+      "status": "rejected_low_frequency",
+      "stage": "quantify",
+      "candidate_id": "candidate_0006",
+      "mechanism": "公司持续保持高研发投入、研发费率提升，短期加大费用压力并导致盈利预测下调，但支持新品培育和中长期成长。",
+      "reason": "研发费用和研发费率仅为季度低频数据；Wind索引无专利、临床进展等日频研发产出数据；公告事件不能可靠度量研发投入强度，且短期费用压力与长期成长方向不一致，无法构造方向明确的日频截面因子。",
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0006",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文将研发投入加大与新品培育、短期费用压力和长期成长联系起来；日频可用专利申请/授权、研发公告等代理新品培育，截面可比较不同公司的研发产出和费用投入。",
+          "generalization": {
+            "core_mechanism": "研发投入增加在短期抬升费用率并压制利润率，但通过新品培育和专利产出支持中长期收入增长。",
+            "generalized_logic": "适用于研发驱动型公司；将案例公司的研发费率上升替换为各公司研发投入和专利产出的边际变化，比较短期费用压力与长期成长。",
+            "removed_constraints": [
+              "解除仅限华熙生物的限制",
+              "解除仅限26H1的窗口",
+              "解除仅限特定新品（无菌级HA、重组胶原蛋白）的限制，保留研发投入→新品培育的一般机制"
+            ],
+            "retained_constraints": [
+              "必须保留研发投入/费用率变化",
+              "必须保留新品培育或专利产出作为未来增长代理",
+              "必须能观测短期利润率压力"
+            ],
+            "proxies": [
+              "专利申请/授权数量作为新品培育代理；局限是专利质量与商业化转化不确定",
+              "研发公告、临床进展作为事件代理；局限是披露频率低",
+              "季度研发费率、净利润率作为低频验证"
+            ],
+            "daily_driver": "每日新增的专利申请、授权、研发公告和临床进展。",
+            "cross_section": "各公司研发投入强度、专利产出、新品管线和费用率变化的差异。"
+          }
+        }
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "stage": "generate_python",
+      "name": "RecentMedicalAestheticProductApprovalIntensity",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "RecentMedicalAestheticProductApprovalIntensity",
+            "entity": "具有医美/医疗器械业务且公告产品获批的A股股票",
+            "family": "Event-driven medical aesthetics product approval",
+            "logic": "原文判断代理医美产品获批可拓宽产品矩阵并贡献医疗终端收入增量。传导机制为：产品获批→产品矩阵扩充→医院准入与渠道铺货→医疗终端收入或销量增长。个股差异来自各公司近期获批产品数量、业务管线与医美/医疗器械业务敞口；获批事件越密集，未来收入增长预期越强。",
+            "formula": "MEDICAL_DEVICE_SEGMENT_FLAG * COUNT_KEYWORD_EVENTS(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_DATE, 60)",
+            "operators": {
+              "COUNT_KEYWORD_EVENTS": "对每只股票和每个观察日，统计过去60个交易日（含观察日）内公告标题包含“获批”“注册证”“上市”“批准”任一关键词的公告数量；仅使用公告日期不晚于观察日的公告；同一天多条公告分别计数；无公告返回0；缺失公告标题或公告日期时该股票该日因子缺失。"
+            },
+            "inputs": {
+              "ANNOUNCEMENT_TITLE": "个股公告标题，字符串，日频，按公告发布日期可得；用于识别产品获批/注册/上市事件。",
+              "ANNOUNCEMENT_DATE": "公告发布日期，日频，用于确定事件是否进入60个交易日窗口。",
+              "MEDICAL_DEVICE_SEGMENT_FLAG": "个股是否具有医美/医疗器械业务的0/1标记，取最新可得主营业务构成或经营范围快照；1表示存在医美/医疗器械业务，0表示不存在。"
+            },
+            "daily_update_variables": [
+              "ANNOUNCEMENT_TITLE",
+              "ANNOUNCEMENT_DATE"
+            ],
+            "daily_change_mechanism": "每日新增公告进入60个交易日窗口，旧公告移出窗口，关键词匹配计数随之变化；业务段标记为静态条件，不单独制造日频变化。",
+            "low_frequency_dependency": true,
+            "period": "日频输出；公告事件窗口为过去60个交易日；业务段标记取最新可得报告期。",
+            "comparison": "过去60个交易日产品获批相关公告数量，横截面比较；仅对医美/医疗器械业务标记为1的股票计算。",
+            "expected_direction": 1,
+            "assumptions": [
+              "公告标题关键词匹配是产品获批事件的代理，可能漏报或误报。",
+              "业务段标记基于最新可得主营业务构成或经营范围，存在披露滞后。",
+              "60个交易日窗口为研究约定，用于刻画近期获批事件强度。",
+              "产品获批不等于商业放量，因子仅捕捉事件强度。",
+              "缺失公告或业务段数据时因子缺失，不进行填充。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareAnnInf",
+                "requirements": [
+                  "公告标题",
+                  "公告日期",
+                  "证券代码"
+                ]
+              },
+              {
+                "table": "AShareMajorEvent",
+                "requirements": [
+                  "事件类型",
+                  "事件内容",
+                  "发生日",
+                  "披露日",
+                  "证券代码"
+                ]
+              },
+              {
+                "table": "AShareSalesSegment",
+                "requirements": [
+                  "主营业务项目",
+                  "营业收入",
+                  "报告期",
+                  "证券代码"
+                ]
+              },
+              {
+                "table": "AShareIntroduction",
+                "requirements": [
+                  "经营范围",
+                  "证券代码"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0005"
+            ],
+            "definition_sha256": "8e6e6ddb95f6ec26033b4c7ce33121551a7f3ed5cf0973fe462f93abd76a6a4a"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareAnnInf",
+                "columns": [
+                  "s_info_windcode",
+                  "ann_dt",
+                  "n_info_title"
+                ],
+                "date_filter_column": "ann_dt"
+              },
+              {
+                "table": "AShareSalesSegment",
+                "columns": [
+                  "s_info_windcode",
+                  "report_period",
+                  "s_segment_item",
+                  "s_segment_sales"
+                ],
+                "date_filter_column": "report_period"
+              },
+              {
+                "table": "AShareIntroduction",
+                "columns": [
+                  "s_info_windcode",
+                  "s_info_businessscope"
+                ],
+                "date_filter_column": null
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断代理医美产品获批可拓宽产品矩阵并贡献医疗终端收入增量。传导机制为：产品获批→产品矩阵扩充→医院准入与渠道铺货→医疗终端收入或销量增长。个股差异来自各公司近期获批产品数量、业务管线与医美/医疗器械业务敞口；获批事件越密集，未来收入增长预期越强。",
+      "formula": "MEDICAL_DEVICE_SEGMENT_FLAG * COUNT_KEYWORD_EVENTS(ANNOUNCEMENT_TITLE, ANNOUNCEMENT_DATE, 60)",
+      "daily_update_variables": [
+        "ANNOUNCEMENT_TITLE",
+        "ANNOUNCEMENT_DATE"
+      ],
+      "daily_change_mechanism": "每日新增公告进入60个交易日窗口，旧公告移出窗口，关键词匹配计数随之变化；业务段标记为静态条件，不单独制造日频变化。",
+      "candidate_ids": [
+        "candidate_0005"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0005",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文明确JUVELOOK获批拓宽医美产品布局并可能贡献医疗终端增量；日频可用NMPA批准、产品上市、渠道铺货等事件代理，截面可比较不同医美公司的获批产品数量和上市进度。",
+          "generalization": {
+            "core_mechanism": "代理/自研医美产品获批并上市销售，扩充产品矩阵，进而带动医疗终端业务收入或销量增长。",
+            "generalized_logic": "适用于具有医美或医疗器械产品管线的公司；将特定JUVELOOK替换为各公司新获批产品事件，比较获批产品数量、上市进度和终端放量。",
+            "removed_constraints": [
+              "解除仅限JUVELOOK和华熙生物的限制",
+              "解除仅限26年7月的窗口，改为按事件日滚动",
+              "解除仅限代理模式的限制，自研或代理获批均可"
+            ],
+            "retained_constraints": [
+              "必须保留产品获批→上市销售→医疗终端收入/销量增长的传导链",
+              "必须能观测获批事件和上市放量",
+              "必须保留医美/医疗器械业务口径"
+            ],
+            "proxies": [
+              "NMPA/药监局批准公告作为获批事件代理；局限是批准不等于商业放量",
+              "产品上市、医院准入、渠道铺货数据作为放量代理；局限是数据可得性因公司而异",
+              "医疗终端收入/销量作为低频验证"
+            ],
+            "daily_driver": "每日新增的产品获批、上市、医院准入和渠道铺货事件。",
+            "cross_section": "各公司医美产品管线、获批数量、上市进度和终端覆盖的差异。"
+          }
+        }
+      ],
+      "error": "ValueError: {\"stage\": \"code\", \"error\": \"算子明确要求“缺失公告标题或公告日期时该股票该日因子缺失”，但实现把 ann_dt 缺失的公告直接丢弃，既不计数也不置缺失，改变了必要条件；应将公告日期缺失的记录按缺失口径处理，使受影响股票/观察日因子为缺失，与算子定义一致。；业务标记判定在“最新报告期分部完整但无匹配项”时直接固定为 0 且不再参考经营范围；而定义为主营业务构成“或”经营范围，应按两者任一命中即为 1（或明确以哪一来源为准），否则会漏标分部未单列但经营范围含医美/医疗器械的公司，造成截面标记差异。；输出被硬编码限制在 2020-01-01 及以后，删除了日历中更早的有效交易日，定义未给出该起点；应移除任意日期截断，除非确有数据起始口径依据，否则会缩小有效输出范围。\", \"evaluation\": {\"static_warnings\": [], \"attempts\": 3, \"review\": {\"errors\": [\"算子明确要求“缺失公告标题或公告日期时该股票该日因子缺失”，但实现把 ann_dt 缺失的公告直接丢弃，既不计数也不置缺失，改变了必要条件；应将公告日期缺失的记录按缺失口径处理，使受影响股票/观察日因子为缺失，与算子定义一致。\", \"业务标记判定在“最新报告期分部完整但无匹配项”时直接固定为 0 且不再参考经营范围；而定义为主营业务构成“或”经营范围，应按两者任一命中即为 1（或明确以哪一来源为准），否则会漏标分部未单列但经营范围含医美/医疗器械的公司，造成截面标记差异。\", \"输出被硬编码限制在 2020-01-01 及以后，删除了日历中更早的有效交易日，定义未给出该起点；应移除任意日期截断，除非确有数据起始口径依据，否则会缩小有效输出范围。\"], \"warnings\": [], \"mapping\": []}}}",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "业务段标记应按定义取最新可得主营业务构成或经营范围快照，作为静态 0/1 条件；代码按 report_period 做 merge_asof 使标记随日期动态变化，违反“业务段标记为静态条件，不单独制造日频变化”。应改为每只股票一次性确定标记并应用到所有观察日。；最新报告期业务分部缺失时，代码先过滤掉 flag_seg 为 NA 的报告期，再由 merge_asof 回退到更早的 0/1，导致使用过期业务标记；应先保留每只股票最新可得报告期，缺失时按定义回退经营范围或置缺失，不能用旧报告期替代。；代码硬编码只输出 2020-01-01 起的日期，因子定义未包含该起始限制，会丢弃更早的有效结果；应移除该日期截断或按数据可用范围输出。；缺失公告日期的处理用全样本公告把该股票所有历史观察日置为缺失，若该记录发生在未来会造成未来信息污染和过度缺失；应按观察日可得信息判断缺失，不能因全表任意缺失日期记录使历史因子全部失效。"
+        },
+        {
+          "attempt": 2,
+          "stage": "static",
+          "step": "静态校验",
+          "error": "第 315 行 merge_asof 右表需要按 'trade_day' 全局升序。请在参数中显式使用 .sort_values('trade_day', kind='stable')，证券、报告期等分组列不能排在时间键之前。"
+        }
+      ]
+    }
+  ],
+  "skipped_factors": [
+    {
+      "stage": "wind_mapping",
+      "name": "ConsensusEPSRevisionMomentum",
+      "plan_history": [
+        {
+          "number": 1,
+          "stage": "passed",
+          "checks": [
+            "Wind_Mapping ✓",
+            "SQL 静态校验 ✓",
+            "Oracle 预检 ✓"
+          ],
+          "definition": {
+            "name": "ConsensusEPSRevisionMomentum",
+            "entity": "具有分析师一致盈利预测覆盖的A股股票",
+            "family": "Earnings expectation revision",
+            "logic": "原文判断战略调整导致季度收入利润低于预期，若调整接近尾声则后续存在预期修复和盈利改善。传导机制为：暂时性负面冲击→实际业绩低于预期→分析师下修后逐步修复→一致预测EPS上修。个股差异来自分析师一致预测EPS的边际修订幅度；上修幅度越大，预期修复越强。",
+            "formula": "(CONSENSUS_EPS_FY1 - TS_LAG(CONSENSUS_EPS_FY1, 20)) / ABS(TS_LAG(CONSENSUS_EPS_FY1, 20))",
+            "operators": {
+              "ABS": "取绝对值。",
+              "TS_LAG": "对每只股票，取观察日往前20个交易日的CONSENSUS_EPS_FY1值；若该日缺失则返回缺失；不使用未来信息。"
+            },
+            "inputs": {
+              "CONSENSUS_EPS_FY1": "个股下一财年一致预测每股收益均值，单位元/股，日频，按观察日可得的最新一致预测快照；缺失或覆盖分析师数量过少时因子缺失。"
+            },
+            "daily_update_variables": [
+              "CONSENSUS_EPS_FY1"
+            ],
+            "daily_change_mechanism": "每日一致预测EPS更新改变分子，20个交易日前值滚动改变分母，形成日频修订信号。",
+            "low_frequency_dependency": false,
+            "period": "日频输出；20个交易日修订窗口；使用观察日可得的最新一致预测。",
+            "comparison": "20个交易日一致预测EPS变动幅度除以20日前一致预测EPS绝对值，横截面比较。",
+            "expected_direction": 1,
+            "assumptions": [
+              "一致预测EPS日频更新，且按公告/更新日期可得。",
+              "20个交易日窗口为研究约定，用于刻画预期修订。",
+              "若覆盖分析师数量过少或缺失，因子缺失。",
+              "分母为零时因子缺失。",
+              "原研报为单公司案例，本因子推广至所有有分析师覆盖的股票。"
+            ],
+            "candidate_tables": [
+              {
+                "table": "AShareConsensusRollingData",
+                "requirements": [
+                  "一致预测EPS(FY1)",
+                  "预测基准年度",
+                  "预测类型",
+                  "更新日期",
+                  "证券代码"
+                ]
+              },
+              {
+                "table": "AShareConsensusData",
+                "requirements": [
+                  "一致预测均值",
+                  "预测机构家数",
+                  "更新日期",
+                  "证券代码"
+                ]
+              },
+              {
+                "table": "AShareEarningEst",
+                "requirements": [
+                  "分析师预测EPS",
+                  "预测年度",
+                  "公告日期",
+                  "证券代码"
+                ]
+              }
+            ],
+            "candidate_ids": [
+              "candidate_0009"
+            ],
+            "definition_sha256": "1ebc9ec8ca98680ac0387bc7b4ffe95ee0fba876d85334d38d77a040c545ead5"
+          },
+          "adjustment": "",
+          "selection": {
+            "mapping": [
+              {
+                "table": "AShareConsensusData",
+                "columns": [
+                  "s_info_windcode",
+                  "est_dt",
+                  "est_report_dt",
+                  "eps_avg",
+                  "num_est_inst",
+                  "s_est_yeartype"
+                ],
+                "date_filter_column": "est_dt"
+              }
+            ],
+            "unmapped": []
+          }
+        }
+      ],
+      "successful_plan": 1,
+      "logic": "原文判断战略调整导致季度收入利润低于预期，若调整接近尾声则后续存在预期修复和盈利改善。传导机制为：暂时性负面冲击→实际业绩低于预期→分析师下修后逐步修复→一致预测EPS上修。个股差异来自分析师一致预测EPS的边际修订幅度；上修幅度越大，预期修复越强。",
+      "formula": "(CONSENSUS_EPS_FY1 - TS_LAG(CONSENSUS_EPS_FY1, 20)) / ABS(TS_LAG(CONSENSUS_EPS_FY1, 20))",
+      "daily_update_variables": [
+        "CONSENSUS_EPS_FY1"
+      ],
+      "daily_change_mechanism": "每日一致预测EPS更新改变分子，20个交易日前值滚动改变分母，形成日频修订信号。",
+      "candidate_ids": [
+        "candidate_0009"
+      ],
+      "candidate_reviews": [
+        {
+          "candidate_id": "candidate_0009",
+          "is_investment_logic": true,
+          "has_daily_signal": true,
+          "is_cross_sectional": true,
+          "reason": "原文以Q2收入利润低于预期和护肤品战略调整解释短期承压，并隐含后续修复；日频可用分析师预测修正、业绩预告/快报事件代理预期差，截面可比较不同公司的业绩预期差和调整性质。",
+          "generalization": {
+            "core_mechanism": "战略调整导致季度收入/利润低于预期，若调整接近尾声则后续存在预期修复和盈利改善。",
+            "generalized_logic": "适用于经历暂时性战略调整或一次性负面冲击的公司；将案例公司的Q2业绩预期差替换为各公司实际业绩与分析师预期的差异，并区分暂时性与持续性冲击。",
+            "removed_constraints": [
+              "解除仅限华熙生物和Q2的限制",
+              "解除仅限护肤品战略调整的案例背景，保留业绩预期差与修复的一般机制",
+              "解除仅限26H1的窗口"
+            ],
+            "retained_constraints": [
+              "必须保留实际业绩与预期之间的差异",
+              "必须能判断冲击的暂时性/持续性",
+              "必须能观测后续预期修正"
+            ],
+            "proxies": [
+              "分析师预测修正（EPS/收入）作为日频预期差代理；局限是覆盖度和滞后",
+              "业绩预告/快报事件作为预期差代理；局限是频率低",
+              "季度收入/利润同比和环比作为低频验证"
+            ],
+            "daily_driver": "每日新增的分析师预测修正、业绩预告/快报和公司公告。",
+            "cross_section": "各公司业绩预期差、冲击性质（暂时/持续）和分析师修正幅度的差异。"
+          }
+        }
+      ],
+      "error": "ReviewBlocked: 最终定义将“覆盖分析师数量过少时因子缺失”列为必要条件，但实现仅剔除 num_est_inst 为空或 <=0 的快照，未对“过少”的正覆盖数做缺失处理；该阈值属必要业务映射且原文未给依据，需明确阈值（或确认无需阈值）后据此置空，避免低覆盖样本进入截面对比。",
+      "rejections": [
+        {
+          "attempt": 1,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码硬编码 2020-01-01 作为输出起点，因子定义未限定起始日期，会丢弃此前所有可计算数据；应移除该日期截断，按交易日历和有效数据输出全部可计算日期，并仅为最早输出日保留 20 个交易日预热窗口。；未实现“覆盖分析师数量过少时因子缺失”的必要条件，当前仅剔除 num_est_inst 缺失或非正，低覆盖股票仍会生成因子；需按最终定义补充覆盖数过少的阈值判断，若阈值无法确定应作为映射缺失处理。"
+        },
+        {
+          "attempt": 2,
+          "stage": "code",
+          "step": "语义评价",
+          "error": "代码在解析后无条件返回空结果，未按公式计算任何股票的因子值；不能因覆盖分析师数量阈值未给出而整体置空。应基于 AShareConsensusData 的 FY1 一致预测 EPS 构建日频观察面板，按 instrument 和交易日排序，取20个交易日前值，计算 (eps_avg - lag_eps)/ABS(lag_eps)，分母为零或缺失时置缺失，并保留有效股票输出。"
+        }
+      ]
+    }
+  ],
+  "factors": [],
+  "reproducibility": {
+    "version": "markdown_investment_logic_v5",
+    "max_plans": 3,
+    "wind_summary_sha256": "a188fc954f571f1e5af3c50a26711289e8c283b5debe76d4b2d4cc5dea866d6e",
+    "text_sha256": "53d67af0acbb2f63684f1b4a454c746e68896a17b437b7be3adafc2c2851d8b0",
+    "prompt_sha256": "5ce6b1e370b8398493a050cebcaab34dc6adb41d8012be6eb19004319bf9d045",
+    "model": "openai/deepseek-v4.1-flash-1017",
+    "temperature": "0",
+    "gateway": "",
+    "definitions_reused": false,
+    "definition_version": "20261219T095646_348937Z",
+    "code_reused": false,
+    "source_format": "markdown",
+    "source_sha256": "53d67af0acbb2f63684f1b4a454c746e68896a17b437b7be3adafc2c2851d8b0",
+    "source_line_count": 508,
+    "evidence_location": "markdown_lines"
+  },
+  "model_calls": {
+    "Discover": 1,
+    "Generalize_Review": 1,
+    "Quantify": 1,
+    "Wind_Mapping": 1,
+    "Python_Generation": 6,
+    "Semantic_Review": 5
+  },
+  "generation_completed": true,
+  "source_report": "6_399777_1788247002000_635616002999288252.md",
+  "source_index": 400
+}
